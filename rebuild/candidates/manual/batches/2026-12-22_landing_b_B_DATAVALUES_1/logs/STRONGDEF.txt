@@ -1,0 +1,3 @@
+HEAD	00427216 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00add920 (strong) v 0x00ADD690 (strong): ?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z
+HEAD	00c78150 (pickany) v 0x00C3FF70 (strong): ?RoundHalfDownToLong@@YAJM@Z

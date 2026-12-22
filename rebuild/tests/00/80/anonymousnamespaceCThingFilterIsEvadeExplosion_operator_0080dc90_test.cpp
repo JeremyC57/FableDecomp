@@ -38,7 +38,7 @@ private:
 };
 bool CThingFilter_IsEvadeExplosion::IsTravellingAway(const C3DVector& a, const C3DVector& b) const
 {
-    return b.Dot(a) > cos((double)0.43633232f);
+    return b.Dot(a) > cos(0.43633234594658177);
 }
 bool CThingFilter_IsEvadeExplosion::operator()(const CThing& thing) const
 {
@@ -67,7 +67,7 @@ static bool expect(const CThing& t,const C3DVector& lo,bool& wants_lineout,bool&
  double mx=(double)t.PhysicsTC->Position.X-t.PhysicsTC->OldPosition.X,my=(double)t.PhysicsTC->Position.Y-t.PhysicsTC->OldPosition.Y;
  double m=sqrt(mx*mx+my*my);if(!(m>1e-4))return false;wants_lineout=true;
  double lx=lo.X,ly=lo.Y;double l2=lx*lx+ly*ly;if(!(l2>1e-8))return false;wants_norm=true;
- double l=sqrt(l2);return (mx/m)*(lx/l)+(my/m)*(ly/l)>cos(0.43633232);}
+ double l=sqrt(l2);return (mx/m)*(lx/l)+(my/m)*(ly/l)>cos(0.43633234594658177);}
 int main(){
  C3DVector start(1.0f,2.0f,3.0f),end(-4.0f,5.0f,6.0f);CThingFilter_IsEvadeExplosion f(start,end);
  CTCPhysicsBase phys;CThing thing;thing.PhysicsTC=&phys;

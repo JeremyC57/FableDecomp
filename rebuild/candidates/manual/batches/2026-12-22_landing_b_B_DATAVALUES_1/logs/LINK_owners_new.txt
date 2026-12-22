@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+006d7f20.obj : error LNK2005: "public: long __thiscall CTCHeroExperience::GetExperienceFallbackMultiplier(void)const " (?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ) already defined in 006d7de0.obj
+006d80e0.obj : error LNK2005: "public: long __thiscall CTCHeroExperience::GetExperienceFallbackMultiplier(void)const " (?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ) already defined in 006d7de0.obj
+006d86d0.obj : error LNK2005: "public: long __thiscall CTCHeroExperience::GetExperienceFallbackMultiplier(void)const " (?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ) already defined in 006d7de0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_DATAVALUES_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

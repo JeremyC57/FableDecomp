@@ -1,4 +1,4 @@
-// CTCAmbientBird::FrameUpdate() -- a resting bird takes off when the hero comes within 5.6 units (squared distance < 31.36): it marks
+// CTCAmbientBird::FrameUpdate() -- a resting bird takes off when the hero comes within 5.6 units (squared distance < 5.6f * 5.6f = 31.359999f): it marks
 //   itself flying, records its take-off height, plays "ST_FLY" if it animates, faces away from the hero (fast-normalised, or +Y when
 //   the hero is on top of it) pitched up about the side axis, and turns gravity off; a flying bird climbs along its facing vector
 //   (0.8 units a frame, straight up when that leaves the loaded world map) and is killed 40 units above its take-off height.
@@ -80,7 +80,7 @@ void CTCAmbientBird::FrameUpdate()
     CThing* parent = ParentThing;
     const C3DVector& away = parent->GetPos() - hero->GetPos();
     float distanceSquared = away.X * away.X + away.Y * away.Y + away.Z * away.Z;
-    if (distanceSquared < 31.36f) {
+    if (distanceSquared < 5.6f * 5.6f) {
         Flying = true;
         InitialHeight = ParentThing->GetPos().Z;
         CTCAnimatingObject* anim;

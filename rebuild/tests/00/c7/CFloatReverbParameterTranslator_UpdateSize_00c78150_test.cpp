@@ -38,10 +38,10 @@ static Result Update(float room, unsigned long rate, unsigned long lineBase, uns
     Result out;
     memset(&out, 0, sizeof(out));
     float scale;
-    if (room < 0.9f)
-        room = 0.9f;
+    if (room < 0.90000004f)
+        room = 0.90000004f;
     if (room < 2.5f)
-        scale = (room - 0.8f) * 0.5882353f;
+        scale = (room - 0.8f) * 0.58823526f;
     else
         scale = 1.0f;
     out.base = (RoundHalfDownToLong((float)rate * scale) + 3) & ~3;

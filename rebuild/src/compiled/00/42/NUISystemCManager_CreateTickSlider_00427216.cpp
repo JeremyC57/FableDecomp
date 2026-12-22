@@ -15,7 +15,7 @@
 //   SetValue(const CCharString&, bool, bool) (+0x244).
 // Float pool: 0.125f 0x0123095C, 144.0f 0x01230898, 32.0f 0x01230894, 140.0f 0x01230890, 4.0f 0x0123088C, 136.0f 0x01230888,
 //   12.0f 0x01230884, 3.0f (immediate 0x40400000), 14.0f (immediate 0x41600000), 20.0f 0x0122F160, 31.0f 0x012307B0, 139.0f 0x01230790,
-//   0.25f 0x0123078C, 1/7 (0.142857f) 0x01230788, 255.0f 0x01230014 (the byte scale of every CRGBFloatColour -> CRGBColour
+//   0.25f 0x0123078C, 1/7 (0.142857149f) 0x01230788, 255.0f 0x01230014 (the byte scale of every CRGBFloatColour -> CRGBColour
 //   conversion), 0.0f 0x0122DEDC, -1.0f 0x0122DEE0, L"" 0x0122D70C.
 // Layout: [ebp-4] this, [ebp-8] startTick then the tick loop counter, [ebp-0xC] levelText, [ebp-0x1C] (float)maxValue, [ebp-0x28]
 //   sliderStates, [ebp-0x30] back3 then middleX, [ebp-0x48] rightPart, [ebp-0x50] the per-tick counted pointer, [ebp-0x3C] the
@@ -169,7 +169,7 @@ CComponent* CManager::CreateTickSlider(const CWideString& name, const C2DCoordI&
         fillStates[0].Zoom.X = (float)value * tickSpacing * 0.25f;
     } else {
         // the morality bar: the alignment runs -7..7 levels either side of the middle marker; the icons fade with it
-        float morality = possibleValue * 0.142857f;
+        float morality = possibleValue * 0.142857149f;
         CCountedPointer<CComponent> veryBad(CreateComponent("UI_MORALITY_VERY_BAD_SPRITE", false));
         CCountedPointer<CComponent> veryGood(CreateComponent("UI_MORALITY_VERY_GOOD_SPRITE", false));
         CCountedPointer<CComponent> neutral(CreateComponent("UI_MORALITY_NEUTRAL_SPRITE", false));

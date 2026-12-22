@@ -8,11 +8,11 @@
 // Callees: OnComboMultiplierDecrease() @ 0x006D7E70 (landed), __ftol2 @ 0x00BFEA70 (x3), the file-local
 // PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) @ 0x006D7640 (this chunk, `__fastcall`),
 // GetActiveComboMultiplierData() const @ 0x006D72D0, GetExperienceFallbackMultiplierForMultiplier(long) const
-// @ 0x006D73D0 (this chunk). Constants: 0.5 (double) @ 0x01237F00; the integer frame rate @ 0x01375550.
+// @ 0x006D73D0 (this chunk). Constants: 1.0 (double) @ 0x01237F00; the integer frame rate @ 0x01375550.
 // Layout: CTCHeroExperience retail (ParentThing +0x04, ExperienceMultiplierParam +0x30, ExperienceAttenuationTimer +0x38,
 // PDef +0x54); CHeroExperienceDef retail: ExperienceMultiplierParamPerUnitComboMultiplier +0x64, ComboMultiplierLost
 // map<long, CDefString> +0x84 (as in the landed 0x006D7F20); CComboMultiplierData NumSecondsForAttenuation +0x0C.
-// Shape: the inline GetExperiencePickUpMultiplier (`(long)(param / perUnit + 0.5)` clamped to 1) of the landed 0x006D7F20
+// Shape: the inline GetExperiencePickUpMultiplier (`(long)(param / perUnit + 1.0)` clamped to 1) of the landed 0x006D7F20
 // into a named local -- the clamp then folds into the `> 1` test (calling the accessor twice keeps a second clamp), then the timer as in AddSuccessfulStrikeOfType, then the param set through the
 // inline GetExperienceMultiplierParamForMultiplier(GetExperienceFallbackMultiplier()) = `(fallback - 1) * perUnit`.
 enum EDamageAttribute { EDamageAttribute_Force32 = 0x7fffffff };
@@ -69,7 +69,7 @@ public:
 
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;

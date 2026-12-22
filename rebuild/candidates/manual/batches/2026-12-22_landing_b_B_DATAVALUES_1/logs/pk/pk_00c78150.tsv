@@ -1,0 +1,3 @@
+# leaf ?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+EQ	EQ	00c3ff70	b,c	pickany	32	32	n	n	?RoundHalfDownToLong@@YAJM@Z

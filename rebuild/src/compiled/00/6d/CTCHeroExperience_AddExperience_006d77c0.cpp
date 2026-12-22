@@ -13,7 +13,7 @@
 // interface lookups: CTCHero 0x29, CTCHeroStats 4, CTCHeroOnlineScoreboard 0x10D), CTCHero::GiveTutorialForCategory
 // 0x006C9FA0, malloc 0x00BFEA0E (STLport list node), CTCHeroStats::AddHeroStatExperience 0x0057A8DA,
 // CTCHeroOnlineScoreboard::UpdateScoreForActivity 0x0055F3B0.
-// Shape: the pickup multiplier is the landed inline GetExperiencePickUpMultiplier (`+ 0.5` then ftol, clamped to >= 1);
+// Shape: the pickup multiplier is the landed inline GetExperiencePickUpMultiplier (`+ 1.0` then ftol, clamped to >= 1);
 // the spendable clamp is an upper-only GFLimit taking the def maximum by reference (`add eax,60h ; mov eax,[eax]`); the
 // tutorial lookup is the checked out-parameter GetInterface, the stats and scoreboard lookups the unchecked one (the absent
 // arm reads the never-written out pointer from the dead `amount` slot the key was homed in); the entry pick is one ternary
@@ -154,7 +154,7 @@ public:
 
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;

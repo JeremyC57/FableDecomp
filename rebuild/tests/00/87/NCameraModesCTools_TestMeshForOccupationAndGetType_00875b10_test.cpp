@@ -25,7 +25,7 @@ static int Test(Mesh& mesh, const V& position, const V& up, float& height)
         height = isect.Pos.Z; ++hits;
     }
     for (long j = 0; j < 4; ++j) {
-        double angle = (float)j * 0.25f * 6.283185307179586;
+        double angle = (float)j * 0.25f * (double)6.2831855f;
         V to = position + normal * (float)std::cos(angle) + side * (float)std::sin(angle);
         if (mesh.Probe(position, to, isect)) ++hits;
     }

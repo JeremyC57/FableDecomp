@@ -8,7 +8,7 @@ struct Experience {
     float param; Def* def; long next; long fallbackOf[16];
     long GetExperiencePickupMultiplierForParam(float p) const
     {
-        long m = (long)(p / def->perUnit + 0.5);
+        long m = (long)(p / def->perUnit + 1.0);
         if (m < 1) m = 1;
         return m;
     }
@@ -31,9 +31,9 @@ int main()
     Def d; d.perUnit = 1.0f; d.thresholds[0] = 10; d.thresholds[1] = 50; d.thresholds[2] = 100; d.count = 3;
     Experience e; e.def = &d; e.next = 5;
     for (int i = 0; i < 16; ++i) e.fallbackOf[i] = 1;
-    e.param = 2.2f;                                   // multiplier 2: 100 - 100 * 2 / 3 = 33.3
+    e.param = 1.2f;                                   // multiplier 2: 100 - 100 * 2 / 3 = 33.3
     if (e.GetOnHitSoundIntensity() != 33) { std::printf("006d86d0_TEST FAIL\n"); return 1; }
-    e.param = 0.0f;                                   // clamped to 1 == fallback: silent
+    e.param = 0.0f;                                   // 0 + 1 = 1 == fallback: silent
     if (e.GetOnHitSoundIntensity() != 0) { std::printf("006d86d0_TEST FAIL\n"); return 1; }
     e.param = 3.6f;                                   // multiplier 4 == next - 1: full intensity
     if (e.GetOnHitSoundIntensity() != 100) { std::printf("006d86d0_TEST FAIL\n"); return 1; }

@@ -28,6 +28,7 @@ public:
 };
 }
 
+extern const float DELTA_NOTIONAL_ZERO = 1e-4f;     // the source object only declares it
 static int g_lengthCalls = 0;
 float NBBBMaths::CLinearSpline::GetLength() const
 {

@@ -8,7 +8,7 @@
 //   6 GetPos, 75 IsAlive; the thing impl's slots 10 GetHeading, 75 IsAlive; GameCalls slots 7 NewScriptFrame, 100 CreateEffect,
 //   108 RemoveThing, 274 HeroReceiveMessageFromGuildMaster, 474 EntitySetFacingAngle.
 // Data: "NEW_RED_FORCEFIELD_01/02" 0x012C7D6C / 0x012C7D54, "..._IDLE_01/02" 0x012C354C / 0x012C3530, "..._IDLE_01/02_OFF"
-//   0x012C3470 / 0x012C3450, "TEXT_QST_045_GUILDMASTER_UNLOCKED_BARRIER" 0x012D74E4, "" 0x0122D70E, -1.0f 0x0122DEDC,
+//   0x012C3470 / 0x012C3450, "TEXT_QST_045_GUILDMASTER_UNLOCKED_BARRIER" 0x012D74E4, "" 0x0122D70E, 0.0f 0x0122DEDC,
 //   90.0f 0x012B7B74.
 // Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (barrier-unlocked flag +0x4c, descriptive).
 // Shape: the same script as the landed CATO_MagicBarrier::Main 0x00CFD6C0 with one wait loop; the respawn assignments use the
@@ -57,7 +57,7 @@ class CScriptThing : public CBaseClass { public:                       // 12 byt
     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
     virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return g_ZeroPos; return imp->GetPos(); }   // slot 6
     virtual void v07() const; virtual void v08() const; virtual void v09() const;
-    virtual float GetHeading() const { return PImp.Data == 0 ? -1.0f : PImp.Data->GetHeading(); }         // slot 10
+    virtual float GetHeading() const { return PImp.Data == 0 ? 0.0f : PImp.Data->GetHeading(); }         // slot 10
     VPAD64(t11_0)                                                                                        // slots 11..74
     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
 };

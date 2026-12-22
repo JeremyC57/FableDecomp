@@ -50,7 +50,7 @@ const NCameraModes::EMeshType NCameraModes::CTools::TestMeshForOccupationAndGetT
         ++hits;
     }
     for (long j = 0; j < 4; ++j) {
-        double angle = (float)j * 0.25f * 6.283185307179586;
+        double angle = (float)j * 0.25f * (double)6.2831855f;
         C3DVector to = position + normal * (float)cos(angle) + side * (float)sin(angle);
         if (mesh.GetPointIntersectionFromTo(position, to, intersection))
             ++hits;

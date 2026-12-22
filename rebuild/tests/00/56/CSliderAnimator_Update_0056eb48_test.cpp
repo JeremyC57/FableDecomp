@@ -17,7 +17,7 @@ class CSliderAnimator { public:
     CSlider* pSlider; float StartValue, EndValue, MaxValue, a, Overall; bool Play, Finished;
     void Update()
     {
-        if ((EndValue - StartValue) / Overall == -1.0f) { Play = false; Finished = false; return; }
+        if ((EndValue - StartValue) / Overall == 0.0f) { Play = false; Finished = false; return; }
         float speed = fabs((EndValue - StartValue) / Overall);
         CComponent* fill = pSlider->FindChild("UI_LEVEL_SLIDER_FILL_SPRITE");
         CComponent* number = pSlider->FindChild("UI_LEVEL_SLIDER_NUMBER");
@@ -46,9 +46,12 @@ int main()
     ok = ok && an.a == 1.0f;
     an.Finished = false; an.Update();              // not playing, not finished -> 0
     ok = ok && an.a == 0.0f && s.number.shownValue == 10;
-    CSliderAnimator stop = { &s, 5.0f, 4.0f, 1.0f, 0.5f, 1.0f, true, true };
-    int before = s.lookups; stop.Update();         // step -1 -> stopped, nothing looked up
+    CSliderAnimator stop = { &s, 5.0f, 5.0f, 1.0f, 0.5f, 1.0f, true, true };
+    int before = s.lookups; stop.Update();         // step 0 -> stopped, nothing looked up
     ok = ok && !stop.Play && !stop.Finished && s.lookups == before;
+    CSliderAnimator down = { &s, 5.0f, 4.0f, 1.0f, 0.5f, 1.0f, true, false };
+    down.Update();                                 // step -1 -> an ordinary step of size 1
+    ok = ok && down.Play && s.lookups == before + 2 && fabs(down.a - (0.5f + 1.0f / 15.0f)) < 1e-6f;
     if (!ok) { std::printf("0056eb48_TEST FAIL\n"); return 1; }
     std::printf("0056eb48_TEST PASS\n");
     return 0;

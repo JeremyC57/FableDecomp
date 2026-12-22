@@ -1,12 +1,12 @@
 // CThingCreatureBase::IsThingInFrontCone(const CThing* thing) const -- true when the direction to the other thing lies within 20 degrees of this thing's physics facing (normalised dot product against cos 20 degrees)
-// Leaf: ?IsThingInFrontCone@
+// Leaf: ?IsThingInFrontCone@CThingCreatureBase@@QBE_NPBVCThing@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local Normalise replaced by the header Normalise (same computation); local free operator- removed (the header member operator- is the same inline member-wise computation).
 // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00661D70, 256 bytes (248 without padding), thiscall `ret 4`, bool in al. No code or data
 //   reference to it was found in Fable.exe (an unreferenced member of the CThingCreatureBase TU 0x0066xxxx).
 // Callees: the physics TC's virtual GetFacing (slot 70, +0x118, C3DVector by hidden pointer, on PhysicsTC +0x60), the out-of-line
 //   CThing::PeekPos() const 0x006A4D00 (twice: this, then the other thing); inline FastInvSqrt over the mantissa table
-//   0x013CE558 (3.0f 0x0122DED4, 0.5f 0x0122F59C); the constant 20-degree angle 0x0125AAE0 (0.349065850398866, double) goes
+//   0x013CE558 (3.0f 0x0122DED4, 0.5f 0x0122F59C); the constant 20-degree angle 0x0125AAE0 (GFCos(20.0f / 360.0f): 0.34906586271325146, double) goes
 //   through the cos intrinsic (`fcos` at run time).
 // Label: catalog "CVertexBufferWin32_DistanceSqr" -- no PDB name matches this one-argument shape, so the name is descriptive.
 // Layout: retail CThing PhysicsTC +0x60 (the landed CThing models); C3DVector X/Y/Z.
@@ -15,8 +15,8 @@
 //   the float cast makes VC park the cosine in the dead stack slot (`fstp st(3)`, two `fxch`, `fcompp`); the explicit
 //   `if (...) return true; return false;` gives the `mov al,1` / `xor al,al` exits.
 #include "fable_compiler.h"
-extern "C" double __cdecl cos(double);
-#pragma intrinsic(cos)
+#include "rebuild_abi.h"
+#include "engine/GFCos.h"
 extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
 FABLE_FORCEINLINE float FastInvSqrt(float lengthSquared)
 {
@@ -65,7 +65,7 @@ bool CThingCreatureBase::IsThingInFrontCone(const CThing* thing) const
     const C3DVector& position = PeekPos();
     C3DVector direction = thing->PeekPos() - position;
     direction.Normalise();
-    if (Dot(forward, direction) > (float)cos(0.34906585039886590))
+    if (Dot(forward, direction) > (float)GFCos(20.0f / 360.0f))
         return true;
     return false;
 }

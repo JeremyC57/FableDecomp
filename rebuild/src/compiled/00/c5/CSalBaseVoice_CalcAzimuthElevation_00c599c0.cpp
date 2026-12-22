@@ -2,7 +2,7 @@
 // Leaf: ?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C599C0, 318 bytes, __cdecl (`ret`): (azimuth, elevation, direction) on the stack.
-//   Float pool: 0.0f 0x0122DEDC, 57.29578f (180/pi) 0x012B8F70, 90.0f 0x012B7B74, 180.0f 0x012783A0, -180.0f 0x012B7B64;
+//   Float pool: 0.0f 0x0122DEDC, 57.295776f (180/pi) 0x012B8F70, 90.0f 0x012B7B74, 180.0f 0x012783A0, -180.0f 0x012B7B64;
 //   the -180 fold stores 180.0f as the immediate 0x43340000.
 // Callers: the software voice's parameter update 0x00C54C10 (call at 0x00C54C71) passes (&voice+0x210, &voice+0x214,
 //   &params+0x120) when bit 15 of its change mask is set.
@@ -30,20 +30,20 @@ void FABLE_CDECL CSalBaseVoice::CalcAzimuthElevation(float& azimuth, float& elev
     float y = direction.y < 0.0f ? -direction.y : direction.y;
     float horizontal = (float)sqrt(direction.x * direction.x + direction.z * direction.z);
     if (y < horizontal)
-        elevation = (float)atan2(y, horizontal) * 57.29578f;
+        elevation = (float)atan2(y, horizontal) * 57.295776f;
     else
-        elevation = 90.0f - (float)atan2(horizontal, y) * 57.29578f;
+        elevation = 90.0f - (float)atan2(horizontal, y) * 57.295776f;
     if (direction.y < 0.0f)
         elevation = -elevation;
 
     float x = direction.x < 0.0f ? -direction.x : direction.x;
     float z = direction.z < 0.0f ? -direction.z : direction.z;
     if (z > x)
-        azimuth = (float)atan2(x, z) * 57.29578f;
+        azimuth = (float)atan2(x, z) * 57.295776f;
     else if (x == 0.0f)
         azimuth = 0.0f;
     else
-        azimuth = 90.0f - (float)atan2(z, x) * 57.29578f;
+        azimuth = 90.0f - (float)atan2(z, x) * 57.295776f;
     if (direction.z < 0.0f)
         azimuth = 180.0f - azimuth;
     if (direction.x < 0.0f)

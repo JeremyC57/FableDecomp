@@ -21,7 +21,7 @@ static Out Aim(long handedness, V pos, V forward, bool targetAlive, V targetPos,
     if (direction.X * direction.X + direction.Y * direction.Y > eps * eps) {
         float l = std::sqrt(direction.X * direction.X + direction.Y * direction.Y);
         direction.X /= l; direction.Y /= l;
-        if (forward.X * direction.X + forward.Y * direction.Y + forward.Z * direction.Z < std::cos(1.0471976f)) {
+        if (forward.X * direction.X + forward.Y * direction.Y + forward.Z * direction.Z < std::cos(1.0471975803375246)) {
             direction = forward;
             float cross = forward.X * direction.Y - direction.X * forward.Y;
             Rotate(direction, (cross > 0.0f ? -1.0f : 1.0f) * 0.16666667f);

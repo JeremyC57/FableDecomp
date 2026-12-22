@@ -1,0 +1,6 @@
+# leaf ?SetAsHit@CTCHeroExperience@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+EQ	EQ	006d6570	b,c	pickany	31	31	n	n	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetExperienceMultiplierParamForMultiplier@CTCHeroExperience@@QBEMJ@Z
+EQ	EQ	006d7de0	c	pickany	43	43	n	n	?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ

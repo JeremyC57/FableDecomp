@@ -5,12 +5,12 @@
 // chunk). The manifest label "Flourish_UpdateMultiplier" is descriptive and wrong.
 // Callees: GetNextExperienceFallbackMultiplier() const @ 0x006D7430 and GetExperienceFallbackMultiplierForMultiplier(long)
 // const @ 0x006D73D0 (both this chunk), __ftol2 @ 0x00BFEA70 (x3), the map const_iterator operator--() @ 0x006DA140
-// (landed; STLport `_M_decrement` body, `return *this`). Constant: 0.5 (double) @ 0x01237F00.
+// (landed; STLport `_M_decrement` body, `return *this`). Constant: 1.0 (double) @ 0x01237F00.
 // Layout: CTCHeroExperience retail (ExperienceMultiplierParam +0x30, PDef +0x54, as in the landed 0x006D7F20);
 // CHeroExperienceDef retail (CDefClassBase 0x28 bytes, 12-byte STLport vectors / maps): FallbackMultipliers +0x40,
 // SoundIntensityThresholds map<long, CDefString> +0x4C, ExperienceMultiplierParamPerUnitComboMultiplier +0x64.
 // Shape: GetExperiencePickUpMultiplier / GetExperienceFallbackMultiplier are the inline accessors of the landed
-// 0x006D7F20 (`(long)(param / perUnit + 0.5)` clamped to 1); the top threshold is `rbegin()->first` (STLport
+// 0x006D7F20 (`(long)(param / perUnit + 1.0)` clamped to 1); the top threshold is `rbegin()->first` (STLport
 // reverse_iterator: copy end() into a frame word, `--tmp`, dereference); the result is
 // `(long)(top - top * (float)(next - 1 - multiplier) / (next - 1 - fallback))`.
 // Pragma: the iterator's operator-- body (the landed 0x006DA140) sits above under `#pragma auto_inline(off)`, so it stays
@@ -117,7 +117,7 @@ public:
 
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;

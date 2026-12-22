@@ -6,7 +6,7 @@ struct Experience {
     float param; float perUnit; long fallbacks[4]; int count;
     long GetExperiencePickUpMultiplier() const
     {
-        long m = (long)(param / perUnit + 0.5);
+        long m = (long)(param / perUnit + 1.0);
         if (m < 1) m = 1;
         return m;
     }
@@ -24,13 +24,15 @@ struct Experience {
 int main()
 {
     Experience e; e.perUnit = 2.0f; e.fallbacks[0] = 1; e.fallbacks[1] = 3; e.fallbacks[2] = 6; e.fallbacks[3] = 10; e.count = 4;
-    e.param = 0.0f;                                   // multiplier clamped to 1 -> 3
+    e.param = 0.0f;                                   // 0 + 1 = 1 -> 3
     if (e.GetNextExperienceFallbackMultiplier() != 3) { std::printf("006d7430_TEST FAIL\n"); return 1; }
-    e.param = 7.0f;                                   // 3.5 + 0.5 -> 4 -> 6
+    e.param = 7.0f;                                   // 3.5 + 1 -> 4 -> 6
     if (e.GetNextExperienceFallbackMultiplier() != 6) { std::printf("006d7430_TEST FAIL\n"); return 1; }
-    e.param = 11.8f;                                  // 6.4 -> 6 -> 10
+    e.param = 4.0f;                                   // 2 + 1 = 3 -> 6
+    if (e.GetNextExperienceFallbackMultiplier() != 6) { std::printf("006d7430_TEST FAIL\n"); return 1; }
+    e.param = 11.8f;                                  // 5.9 + 1 -> 6 -> 10
     if (e.GetNextExperienceFallbackMultiplier() != 10) { std::printf("006d7430_TEST FAIL\n"); return 1; }
-    e.param = 40.0f;                                  // 20: none above -> last (10)
+    e.param = 40.0f;                                  // 21: none above -> last (10)
     if (e.GetNextExperienceFallbackMultiplier() != 10) { std::printf("006d7430_TEST FAIL\n"); return 1; }
     std::printf("006d7430_TEST PASS\n");
     return 0;

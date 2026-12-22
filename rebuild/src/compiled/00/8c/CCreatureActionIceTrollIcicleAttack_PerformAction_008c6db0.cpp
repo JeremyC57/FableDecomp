@@ -209,7 +209,7 @@ void CCreatureAction_IceTrollIcicleAttack::PerformAction()
     direction.Z = 0.0f;
     if (direction.GetSquaredMagnitude2D() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO) {
         direction.AccurateNormalise();
-        if (forward.X * direction.X + (direction.Y * forward.Y + direction.Z * forward.Z) < cos(1.0471976f)) {
+        if (forward.X * direction.X + (direction.Y * forward.Y + direction.Z * forward.Z) < cos(1.0471975803375246)) {
             direction = forward;
             float cross = forward.X * direction.Y - direction.X * forward.Y;
             direction.Rotate(C3DVector(0.0f, 0.0f, 1.0f), (cross > 0.0f ? -1.0f : 1.0f) * 0.16666667f);

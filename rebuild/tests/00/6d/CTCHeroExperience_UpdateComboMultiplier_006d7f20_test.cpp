@@ -78,7 +78,7 @@ public:
 
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
@@ -145,17 +145,17 @@ int main()
     CTCHeroExperience* e = (CTCHeroExperience*)calloc(1, sizeof(CTCHeroExperience));
     e->ParentThing = &thing; e->PDef = &def;
     int ok = 1;
-    // rise 2 -> 6: fallback 2 > 0 -> lock sound with 2
-    stats.MaximumMultiplier = 4; e->LastExperienceMultiplierParam = 2.0f; e->ExperienceMultiplierParam = 6.0f;
+    // multiplier (param + 1) rises 2 -> 6: fallback 2 > 0 -> lock sound with 2
+    stats.MaximumMultiplier = 4; e->LastExperienceMultiplierParam = 1.0f; e->ExperienceMultiplierParam = 5.0f;
     e->UpdateComboMultiplier(false);
     if (g_flourish != 1 || stats.MaximumMultiplier != 6 || g_act != 2 || g_score != 6.0f) ok = 0;
     if (g_sound != &def.ComboMultiplierLock || g_soundMult != 2 || g_soundThing != &thing) ok = 0;
-    // rise 4 -> 5: same fallback (1) -> increase sound with 5; max stays 6
-    g_flourish = -1; e->LastExperienceMultiplierParam = 4.0f; e->ExperienceMultiplierParam = 5.0f;
+    // multiplier rises 4 -> 5: same fallback (1) -> increase sound with 5; max stays 6
+    g_flourish = -1; e->LastExperienceMultiplierParam = 3.0f; e->ExperienceMultiplierParam = 4.0f;
     e->UpdateComboMultiplier(false);
     if (g_flourish != 1 || stats.MaximumMultiplier != 6 || g_sound != &def.ComboMultiplierIncrease || g_soundMult != 5) ok = 0;
-    // no rise (0.2 clamps to 1, last 1): running-hits sound, no flourish
-    g_flourish = -1; e->LastExperienceMultiplierParam = 1.0f; e->ExperienceMultiplierParam = 0.2f;
+    // no rise (0.2 + 1 -> 1, last 1): running-hits sound, no flourish
+    g_flourish = -1; e->LastExperienceMultiplierParam = 0.0f; e->ExperienceMultiplierParam = 0.2f;
     e->UpdateComboMultiplier(true);
     if (g_flourish != -1 || g_score != 1.0f || g_sound != &def.ComboMultiplierRunningHitsIncrease || g_soundMult != 77) ok = 0;
     if (!ok) { std::printf("006d7f20_TEST FAIL\n"); return 1; }

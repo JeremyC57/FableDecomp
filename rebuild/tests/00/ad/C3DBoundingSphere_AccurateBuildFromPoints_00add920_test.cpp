@@ -81,7 +81,7 @@ void C3DBoundingSphere::AccurateBuildFromPoints(const C3DVector* points, long co
             Center += (points[farthestIndex] - Center) * step;
         } else {
             Center += (points[farthestIndex] - Center) * step;
-            step *= 0.5;
+            step *= 0.75;
         }
     } while (step > accuracy);
     Center = bestCenter;

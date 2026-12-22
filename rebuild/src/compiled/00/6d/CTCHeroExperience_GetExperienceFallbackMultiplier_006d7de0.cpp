@@ -1,11 +1,11 @@
-// CTCHeroExperience::GetExperienceFallbackMultiplier() const -- the fallback multiplier for the hero's current experience pick-up multiplier (max(1, round(param / per-unit)))
-// Leaf: GetExperienceFallbackMultiplier
+// CTCHeroExperience::GetExperienceFallbackMultiplier() const -- the fallback multiplier for the hero's current experience pick-up multiplier (max(1, (long)(param / per-unit + 1)))
+// Leaf: ?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7DE0, length 43 bytes (+ int3 padding). Manifest label
 // "GetExperiencePickUpMultiplier" is the INLINED callee's name; Ego_r.pdb ?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ.
 // Callees: __ftol2 @ 0x00BFEA70, CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier(long) const @ 0x006D73D0
-// (manifest "CEngine_GetExperienceMultiplier" is propagated); the double 0.5 @ 0x01237F00.
+// (manifest "CEngine_GetExperienceMultiplier" is propagated); the double 1.0 @ 0x01237F00.
 // Shape: the inline GetExperiencePickUpMultiplier(): `(long)(ExperienceMultiplierParam / PDef->ExperienceMultiplierParamPerUnit
-// ComboMultiplier + 0.5)` (`fld +30h ; fdiv [def+64h] ; fadd qword 0.5 ; call __ftol2`), clamped up to 1 (`cmp eax,1 ; jge ;
+// ComboMultiplier + 1.0)` (`fld +30h ; fdiv [def+64h] ; fadd qword 1.0 ; call __ftol2`), clamped up to 1 (`cmp eax,1 ; jge ;
 // mov eax,1`), pushed straight into the out-of-line lookup.
 // Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
 // TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
@@ -224,7 +224,7 @@ public:
     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;

@@ -81,7 +81,7 @@ struct Action {
     {
         Vec flat = PCreature->pos - MoveToPos;
         float d2 = mutation == 1 ? flat.X * flat.X + flat.Y * flat.Y + flat.Z * flat.Z : flat.X * flat.X + flat.Y * flat.Y;
-        if (d2 > 0.04f)
+        if (d2 > 0.2f * 0.2f)
             return;
         if (mutation != 2 && fabs(PCreature->pos.Z - MoveToPos.Z) > 1.0f)
             return;

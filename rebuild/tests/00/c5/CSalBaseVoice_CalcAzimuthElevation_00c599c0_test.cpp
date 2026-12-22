@@ -13,19 +13,19 @@ static void ComputeAzimuthElevation(float* azimuth, float* elevation, const C3DV
     float y = direction->Y < 0.0f ? -direction->Y : direction->Y;
     float horizontal = (float)sqrt(direction->X * direction->X + direction->Z * direction->Z);
     if (y < horizontal)
-        *elevation = (float)atan2(y, horizontal) * 57.29578f;
+        *elevation = (float)atan2(y, horizontal) * 57.295776f;
     else
-        *elevation = 90.0f - (float)atan2(horizontal, y) * 57.29578f;
+        *elevation = 90.0f - (float)atan2(horizontal, y) * 57.295776f;
     if (direction->Y < 0.0f)
         *elevation = -*elevation;
     float x = direction->X < 0.0f ? -direction->X : direction->X;
     float z = direction->Z < 0.0f ? -direction->Z : direction->Z;
     if (z > x)
-        *azimuth = (float)atan2(x, z) * 57.29578f;
+        *azimuth = (float)atan2(x, z) * 57.295776f;
     else if (x == 0.0f)
         *azimuth = 0.0f;
     else
-        *azimuth = 90.0f - (float)atan2(z, x) * 57.29578f;
+        *azimuth = 90.0f - (float)atan2(z, x) * 57.295776f;
     if (direction->Z < 0.0f)
         *azimuth = 180.0f - *azimuth;
     if (direction->X < 0.0f)

@@ -1,0 +1,10 @@
+# leaf ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ  source_a=yes  
+EQ	EQ	0041c830	b	pickany	22	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QBEABU?$pair@$$CBJVCComboMultiplierData@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+NEQ	NEQ	004292c0	b,c	pickany	54	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NEQ	NEQ	004294e2	b	pickany	64	57	n	n	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Const_traits@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAEAAU01@XZ

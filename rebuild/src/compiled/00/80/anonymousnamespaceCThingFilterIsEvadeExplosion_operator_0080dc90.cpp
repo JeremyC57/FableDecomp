@@ -1,5 +1,5 @@
 // `anonymous namespace'::CThingFilter_IsEvadeExplosion::operator()(const CThing& thing) const -- a rolling thing passes when its flattened travel direction since the last frame is within about 25 degrees of the flattened direction from the explosion line (StartPos..EndPos) to it
-// Leaf: ??RCThingFilter_IsEvadeExplosion@
+// Leaf: ??RCThingFilter_IsEvadeExplosion@?A0xbab98db8@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0080DC90, 240 bytes (+ int3 pad), thiscall `ret 4`, bool in al.
 // Name: Ego_r.pdb public ??RCThingFilter_IsEvadeExplosion@?A0x41ace303@@QBE_NABVCThing@@@Z + FableWin.pdb same symbol (debug 0x02770220);
 //   const CThing& (not CThing*). Ego_d.pdb type 0x43D13: `anonymous-namespace'::CThingFilter_IsEvadeExplosion, sizeof 8, base
@@ -51,7 +51,7 @@ private:
 // (0x0080DCBE..0x0080DCC8); declared only, it keeps Y and homes X (DIFFER 245v242, the residue every earlier draft had).
 bool CThingFilter_IsEvadeExplosion::IsTravellingAway(const C3DVector& a, const C3DVector& b) const
 {
-    return b.Dot(a) > cos((double)0.43633232f);   // the double cos: the shared headers bring <math.h>'s float overload, which adds an
+    return b.Dot(a) > cos(0.43633234594658177);   // the double cos: the shared headers bring <math.h>'s float overload, which adds an
                                                   // fxch pair (the landed row 0x0080C140 text has no <math.h>); with the cast this TU's
                                                   // copy also grades RELOCATION_MATCH at 0x0080C140
 }

@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@MMM@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??_0C3DVector@@QAEABV0@M@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetAccurateMagnitude@C3DVector@@QBEMXZ
+?GetLastPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?IsNonZero@C3DVector@@QBE_NXZ
+?sqrt@@YAMM@Z
+_sqrtf

@@ -82,7 +82,7 @@ static Slider CreateTickSlider(long posX, long posY, long value, long maxValue, 
         fill.states[0].x = labelWidth + 139.0f;
         fill.states[0].zoomX = (float)value * tickSpacing * 0.25f;
     } else {
-        float morality = possibleValue * 0.142857f;
+        float morality = possibleValue * 0.142857149f;
         Component& veryBad = s.Part("UI_MORALITY_VERY_BAD_SPRITE");
         Component& veryGood = s.Part("UI_MORALITY_VERY_GOOD_SPRITE");
         Component& neutral = s.Part("UI_MORALITY_NEUTRAL_SPRITE");
@@ -166,7 +166,7 @@ int main()
     if (!Near(e.parts[e.added[6]].states[0].x, tx) || e.middleX != (long)(tx + 12.0f)) ok = 0;
     if (!Near(e.parts[e.added[7]].states[0].x, tx + 20.0f + mSpacing) || e.added[0] != "UI_TICK_SLIDER_LEVEL_TICK_SPRITEWLO#1") ok = 0;
     if (e.parts.count("UI_TICK_SLIDER_MAXED_OUT") != 0 || e.parts.count("UI_TICK_SLIDER_GHOST_SPRITE") != 0 || e.parts.count("UI_TICK_SLIDER_CAP_SPRITE") != 0) ok = 0;
-    float morality = -3.5f * 0.142857f;
+    float morality = -3.5f * 0.142857149f;
     if (e.parts["UI_MORALITY_NEUTRAL_SPRITE"].states[1].colour.A != (unsigned char)((1.0f - (float)std::fabs(morality)) * 255.0f)) ok = 0;
     if (e.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != (unsigned char)((float)std::fabs(morality) * 255.0f)) ok = 0;
     if (e.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != 0) ok = 0;
@@ -175,7 +175,7 @@ int main()
     if (!Near(e.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].x, mSpacing * -3.5f + (float)(e.middleX - 12))) ok = 0;
     // towards good: the fill starts right of the marker, the good icon fades in
     Slider g = CreateTickSlider(0, 0, 15, 15, red, 7.0f, 303.0f, true, false, black, 73.0f);
-    if (g.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != (unsigned char)(7.0f * 0.142857f * 255.0f) || g.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != 0) ok = 0;
+    if (g.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != (unsigned char)(7.0f * 0.142857149f * 255.0f) || g.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != 0) ok = 0;
     if (!Near(g.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].x, (float)(g.middleX + 12)) || !Near(g.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].zoomX, 7.0f * mSpacing * 0.25f)) ok = 0;
     if (ok) std::printf("00427216_TEST PASS\n"); else std::printf("00427216_TEST FAIL\n");
     return ok ? 0 : 1;

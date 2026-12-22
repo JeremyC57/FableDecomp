@@ -1,4 +1,4 @@
-// CSliderAnimator::Update() -- advance the slider animation: the step is |(EndValue - StartValue) / Overall| (a step of exactly -1 stops the animation), the fraction `a` grows by 1 / (15 * step) while playing and clamps to 1 (finishing it), otherwise it sits at 1 when finished or 0; the interpolated value is written as "<value><parenthesised suffix>" to the UI_LEVEL_SLIDER_NUMBER text and the UI_LEVEL_SLIDER_FILL_SPRITE is zoomed to value / MaxValue * 32 wide
+// CSliderAnimator::Update() -- advance the slider animation: the step is |(EndValue - StartValue) / Overall| (a step of zero stops the animation), the fraction `a` grows by 1 / (15 * step) while playing and clamps to 1 (finishing it), otherwise it sits at 1 when finished or 0; the interpolated value is written as "<value><parenthesised suffix>" to the UI_LEVEL_SLIDER_NUMBER text and the UI_LEVEL_SLIDER_FILL_SPRITE is zoomed to value / MaxValue * 32 wide
 // Leaf: ?Update@CSliderAnimator@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056EB48, length 305 bytes (`ret`, frame pointer + `leave`). FableWin.pdb
 // CSliderAnimator (class) is 28 bytes {CComponent* pSlider, float StartValue, EndValue, MaxValue, a, Overall, bool Play, Finished};
@@ -13,7 +13,7 @@
 // Shape (what matched): the step is `float speed = fabs(quotient)` through <math.h>'s C++ `float fabs(float)` overload (fabsf ->
 //   (float)fabs((double))): the fstp of the step then lands after `push ecx ; mov ecx,esp ; push -1` of the first by-value
 //   CCharString argument, as retail. A hand-declared `(float)fabs(double)` intrinsic stores it before the argument setup. The
-//   declared CCharString copy constructor makes VC build the by-value argument in place; the -1 test is written on the unnamed
+//   declared CCharString copy constructor makes VC build the by-value argument in place; the zero test is written on the unnamed
 //   quotient so it stays on the x87 stack (fld st(1)); `if (!Play)` first gives retail's block layout.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
@@ -91,7 +91,7 @@ public:
 
 void CSliderAnimator::Update()
 {
-    if ((EndValue - StartValue) / Overall == -1.0f) {
+    if ((EndValue - StartValue) / Overall == 0.0f) {
         Play = false;
         Finished = false;
         return;

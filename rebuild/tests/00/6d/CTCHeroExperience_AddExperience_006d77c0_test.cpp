@@ -131,7 +131,7 @@ public:
     CDefinitionManager* GetDefinitionManager() const;       // 0x006869D0 (CTCBase)
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
@@ -208,14 +208,14 @@ int main()
     if (e->TotalExperiencePoints != 5 || head._M_next != &head) ok = 0;
     e->AbleToGainExperience = true;
     e->AddExperience(10);
-    if (e->TotalExperiencePoints != 25 || e->ExperiencePointsAvailableToSpend != 100) ok = 0;
+    if (e->TotalExperiencePoints != 35 || e->ExperiencePointsAvailableToSpend != 100) ok = 0;
     if (g_tutCat != 0x18 || g_tutForce != 0) ok = 0;
     CListNode<SPickup>* n = (CListNode<SPickup>*)head._M_next;
-    if (n == &head || n->_M_next != &head || head._M_prev != n || n->_M_data.first != 60 || n->_M_data.second != 20) ok = 0;
-    if (g_statCat != 3 || g_statAmt != 20 || g_scoreAct != 3 || g_score != 25.0f) ok = 0;
-    g_tutCat = -1; g_between = true; e->ExperienceMultiplierParam = 0.0f;   // multiplier clamps to 1
+    if (n == &head || n->_M_next != &head || head._M_prev != n || n->_M_data.first != 60 || n->_M_data.second != 30) ok = 0;
+    if (g_statCat != 3 || g_statAmt != 30 || g_scoreAct != 3 || g_score != 35.0f) ok = 0;
+    g_tutCat = -1; g_between = true; e->ExperienceMultiplierParam = 0.0f;   // 0 + 1: multiplier 1
     e->AddExperience(3);
-    if (g_tutCat != -1 || e->TotalExperiencePoints != 28 || e->ExperiencePointsAvailableToSpend != 100 || g_statAmt != 3) ok = 0;
+    if (g_tutCat != -1 || e->TotalExperiencePoints != 38 || e->ExperiencePointsAvailableToSpend != 100 || g_statAmt != 3) ok = 0;
     if (!ok) { std::printf("006d77c0_TEST FAIL\n"); return 1; }
     std::printf("006d77c0_TEST PASS\n");
     return 0;

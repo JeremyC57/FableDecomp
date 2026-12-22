@@ -94,7 +94,7 @@ bool CThingCreatureBase::IsThingInFrontCone(const CThing* thing) const
     const C3DVector& position = GetPosition();
     C3DVector direction = thing->GetPosition() - position;
     direction.Normalise();
-    if (Dot(forward, direction) > (float)cos(0.34906585039886590))
+    if (Dot(forward, direction) > (float)cos(0.34906586271325146))
         return true;
     return false;
 }

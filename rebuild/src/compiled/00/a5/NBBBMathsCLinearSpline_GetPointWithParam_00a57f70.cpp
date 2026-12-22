@@ -5,16 +5,17 @@
 //   manifest "CPSCSplineBase_GetPathLength"); sqrt intrinsic.
 // Name: Ego_r.pdb 0x00BAFFF0 ?GetPointWithParam@CLinearSpline@NBBBMaths@@QBE?AVC3DVector@@M@Z (the class is in namespace
 //   NBBBMaths; C3DVector is a class).
-//   Float pool: 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8, 1e-5f @ 0x0129BA3C.
+//   Float pool: 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8, DELTA_NOTIONAL_ZERO (1e-4f) @ 0x0129BA3C.
 // Layout: Ego_r.pdb CLinearSpline with retail 12-byte STLport vectors: ControlPoints +0x00, ProcessedPoints +0x0C (PDB 16-byte
 //   containers put it at +0x10). No engine header.
 // Shape: the clamp writes back into the parameter, which is then reused as the travelled distance; the segment test is
-//   `travelled + length > target - 1e-5f` (the sum stays on the x87 stack and becomes the new distance); the answer is
+//   `travelled + length > target - DELTA_NOTIONAL_ZERO` (the sum stays on the x87 stack and becomes the new distance); the answer is
 //   `prev + delta * (target - travelled) * (1.0f / length)` through inline C3DVector operators (the reciprocal is the
 //   by-value operand, homed in the dead hidden-pointer slot); C3DVector needs its user copy constructor (pointer-register
 //   copies of `prev`); the travelled reset precedes the first copy.
 #include <math.h>
 #pragma intrinsic(sqrt)
+extern const float DELTA_NOTIONAL_ZERO;            // 0x0129BA3C (1e-4f)
 class C3DVector {
 public:
     float X, Y, Z;
@@ -54,7 +55,7 @@ C3DVector NBBBMaths::CLinearSpline::GetPointWithParam(float t) const
     for (++it; it != ProcessedPoints._M_finish; ++it) {
         C3DVector delta = *it - prev;
         float length = delta.GetLength();
-        if (t + length > target - 1e-5f)
+        if (t + length > target - DELTA_NOTIONAL_ZERO)
             return prev + delta * (target - t) * (1.0f / length);
         t += length;
         prev = *it;

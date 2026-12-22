@@ -1,0 +1,3 @@
+# leaf ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

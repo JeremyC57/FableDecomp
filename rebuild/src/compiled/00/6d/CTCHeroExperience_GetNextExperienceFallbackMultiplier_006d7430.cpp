@@ -4,7 +4,7 @@
 // Ego_r.pdb `?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ`; caller 0x006D86D6 (GetOnHitSoundIntensity,
 // this chunk). The manifest label "Combat_GetNextFlourishLevelAsFloat" is descriptive and wrong (it returns a long).
 // Callees: __ftol2 @ 0x00BFEA70, std::__find_if<const long*, binder2nd<greater<long> > > @ 0x006DADD0 (this chunk;
-// `__fastcall` first/last in ecx/edx, the binder and the tag reference pushed). Constant: 0.5 (double) @ 0x01237F00.
+// `__fastcall` first/last in ecx/edx, the binder and the tag reference pushed). Constant: 1.0 (double) @ 0x01237F00.
 // Layout: CTCHeroExperience retail (ExperienceMultiplierParam +0x30, PDef +0x54); CHeroExperienceDef retail:
 // FallbackMultipliers vector<long> +0x40 (12-byte STLport vector), ExperienceMultiplierParamPerUnitComboMultiplier +0x64.
 // Shape: `find_if(begin, end, bind2nd(greater<long>(), GetExperiencePickUpMultiplier()))` (STLport `find_if` inline
@@ -132,7 +132,7 @@ public:
 
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;

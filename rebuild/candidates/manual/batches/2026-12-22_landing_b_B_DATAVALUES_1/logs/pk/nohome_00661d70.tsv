@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@MMM@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Dot@@YAMABVC3DVector@@0@Z
+?GFCos@@YINM@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?Normalise@C3DVector@@QAEAAV1@XZ

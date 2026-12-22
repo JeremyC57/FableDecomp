@@ -1,0 +1,12 @@
+stand-in 006d7f20 -> 006d7640 ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J | home self ?PlayCombatMultiplierSound@?A0x@@YIXAAVCThing@@ABV?$map@JVCDefString@@
+stand-in 006d7f20 -> 006d7640 ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J | home self ?PlayCombatMultiplierSound@?A0x@@YIXAAVCThing@@ABV?$map@JVCDefString@@
+stand-in 006d7f20 -> 006d7640 ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J | home self ?PlayCombatMultiplierSound@?A0x@@YIXAAVCThing@@ABV?$map@JVCDefString@@
+stand-in 006d80e0 -> 006d7640 ?PlayCombatMultiplierSound@@YIXAAVCThing@@ABVCComboMultiplierSounds@@J | home self ?PlayCombatMultiplierSound@?A0x@@YIXAAVCThing@@ABV?$map@JVCDefString@@
+stand-in 006d86d0 -> 006da140 ??F?$_Rb_tree_iterator@JVCDefString@@@std@@QAEAAU01@XZ | home self ?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+stand-in 0087f3a0 -> 0078b230 ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@ | home self ?GetDef_0078b230@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefC
+stand-in 00c599c0 -> 00c3ea60 ?GetOutputMode@CCodaSystem@@QAEJXZ | home self ?GetData@CGuiControlListBox@@QAEHXZ
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+CALLTARGETS B_DATAVALUES_1: 684 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

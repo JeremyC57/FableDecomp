@@ -7,7 +7,7 @@
 //   the thing impl's slots 10 GetHeading, 75 IsAlive; GameCalls slots 7, 100 CreateEffect, 108 RemoveThing,
 //   474 EntitySetFacingAngle.
 // Data: "NEW_RED_FORCEFIELD_01/02" 0x012C7D6C / 0x012C7D54, "..._IDLE_01/02" 0x012C354C / 0x012C3530, "..._IDLE_01/02_OFF"
-//   0x012C3470 / 0x012C3450, "" 0x0122D70E, -1.0f 0x0122DEDC, 90.0f 0x012B7B74.
+//   0x012C3470 / 0x012C3450, "" 0x0122D70E, 0.0f 0x0122DEDC, 90.0f 0x012B7B74.
 // Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (stage +0x4c, counter +0x60).
 // Shape: the respawn test goes through an inline helper taking const CScriptThing& (BothGone), so its IsAlive calls stay
 //   virtual; the first test on the locals is devirtualised and the inline IsAlive expands.
@@ -58,7 +58,7 @@ class CScriptThing : public CBaseClass { public:                     // vtable 0
     CScriptThing(const CScriptThing& other);           // 0x004ABE90
     virtual ~CScriptThing();                                   // 0x004AA840
     CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-    float GetHeading() const { return !PImp.Data ? -1.0f : PImp.Data->GetHeading(); }
+    float GetHeading() const { return !PImp.Data ? 0.0f : PImp.Data->GetHeading(); }
 };
 namespace NScript {
 class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };

@@ -36,7 +36,7 @@ static void FrameUpdate(Bird& b, const V* hero, bool heroDead)
     if (!hero || heroDead) return;
     V away = { b.pos.X - hero->X, b.pos.Y - hero->Y, b.pos.Z - hero->Z };
     float d = away.X * away.X + away.Y * away.Y + away.Z * away.Z;
-    if (d < 31.36f) {
+    if (d < 5.6f * 5.6f) {
         b.flying = true; b.initialHeight = b.pos.Z; b.animPlayed = true;
         V f = away;
         if (d > DELTA * DELTA) { float r = FastOneOverSqrt(d); f.X *= r; f.Y *= r; f.Z *= r; }

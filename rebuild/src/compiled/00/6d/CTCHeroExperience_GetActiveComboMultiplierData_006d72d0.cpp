@@ -1,4 +1,4 @@
-// CTCHeroExperience::GetActiveComboMultiplierData() const -- the def's combo-multiplier entry for the hero's current experience multiplier: the first ComboMultiplierMap entry whose key bracket [previous key, key) holds the rounded multiplier, else the last entry
+// CTCHeroExperience::GetActiveComboMultiplierData() const -- the def's combo-multiplier entry for the hero's current experience multiplier: the first ComboMultiplierMap entry whose key bracket [previous key, key) holds the multiplier (whole units of the param plus one), else the last entry
 // Leaf: ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006D72D0, 243 bytes, thiscall `ret`, returns a const reference (eax = &entry.second).
 // Identity (proven): Ego_r.pdb ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ (donor 0x00588900,
@@ -144,7 +144,7 @@ class CTCHeroExperience : public CTCHeroExperienceLayout {
 
 const CComboMultiplierData& CTCHeroExperience::GetActiveComboMultiplierData() const
 {
-    long multiplier = (long)(ExperienceMultiplierParam / ((const CHeroExperienceDef*)PDef_Object)->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+    long multiplier = (long)(ExperienceMultiplierParam / ((const CHeroExperienceDef*)PDef_Object)->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
     if (multiplier < 1)
         multiplier = 1;
     const std::map<long, CComboMultiplierData>& combos = ((const CHeroExperienceDef*)PDef_Object)->ComboMultiplierMap;

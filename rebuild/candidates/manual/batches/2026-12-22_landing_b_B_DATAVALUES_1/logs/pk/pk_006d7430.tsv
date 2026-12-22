@@ -1,0 +1,14 @@
+# leaf ?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+EQ	EQ	006d6570	b,c	pickany	31	31	n	n	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@J@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@J@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@?$vector@J@std@@QBEABJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$binder2nd@U?$greater@J@std@@@std@@QAE@ABU?$greater@J@1@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$__ITERATOR_CATEGORY@J@std@@YA?AUrandom_access_iterator_tag@0@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$greater@J@std@@QBE_NABJ0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$bind2nd@U?$greater@J@std@@J@std@@YA?AV?$binder2nd@U?$greater@J@std@@@0@ABU?$greater@J@0@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??R?$binder2nd@U?$greater@J@std@@@std@@QBE_NABJ@Z
+EQ	EQ	006dadd0	a,b,c	pickany	102	102	y	y	??$__find_if@PBJV?$binder2nd@U?$greater@J@std@@@std@@@std@@YIPBJPBJ0V?$binder2nd@U?$greater@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$find_if@PBJV?$binder2nd@U?$greater@J@std@@@std@@@std@@YAPBJPBJ0V?$binder2nd@U?$greater@J@std@@@0@@Z

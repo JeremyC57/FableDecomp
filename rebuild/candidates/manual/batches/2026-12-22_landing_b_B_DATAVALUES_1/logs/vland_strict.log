@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00427216   RELOCATION_MATCH PASS   CreateTickSlider
+00875b10   RELOCATION_MATCH PASS   TestMeshForOccupationAndGetType
+00c599c0   WARN RELOC_NAME: ?GetOutputMode@CCodaSystem@@QAEJXZ -> 00c3ea60 labelled 'CGuiControlListBox::GetCurrentSelectedEntryData'
+00c599c0   RELOCATION_MATCH PASS   CalcAzimuthElevation
+
+WINS: 3
+  00427216 RELOCATION_MATCH NUISystem::CManager::?CreateTickSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBFloatColour@@MM_N32M@Z
+  00875b10 RELOCATION_MATCH NCameraModes::CTools::?TestMeshForOccupationAndGetType@CTools@NCameraModes@@QBE?BW4EMeshType@2@ABVCPhysicsMeshObject@@ABVC3DVector@@1AAM@Z
+  00c599c0 RELOCATION_MATCH CSalBaseVoice::?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z
+addr       parity           behav  name
+007e1fc0   RELOCATION_MATCH PASS   FrameUpdate
+0087f3a0   RELOCATION_MATCH PASS   PerformAction
+00c78150   WARN RELOC_NAME: _sc_fDefaultLongReverbInputDelay -> 012bf138 labelled 'CReverbProcessor::s_tapTimes'
+00c78150   RELOCATION_MATCH PASS   UpdateSize
+
+WINS: 3
+  007e1fc0 RELOCATION_MATCH CTCAmbientBird::?FrameUpdate@CTCAmbientBird@@UAEXXZ
+  0087f3a0 RELOCATION_MATCH CCombatAction_KickThingOnGround::?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
+  00c78150 RELOCATION_MATCH CFloatReverbParameterTranslator::?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
+addr       parity           behav  name
+0080dc90   RELOCATION_MATCH PASS   operator()
+00c0aad0   WARN STANDIN_LEAF ?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z (catalog _global::Container_GetElement_WithBounds; address-only name)
+00c0aad0   RELOCATION_MATCH PASS   Container_GetElement_WithBounds
+01210e2c   RELOCATION_MATCH PASS   Unwind@01210e2c
+
+WINS: 3
+  0080dc90 RELOCATION_MATCH `anonymous namespace::??RCThingFilter_IsEvadeExplosion@?A0xbab98db8@@QBE_NABVCThing@@@Z
+  00c0aad0 RELOCATION_MATCH _unattributed::?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z
+  01210e2c RELOCATION_MATCH _global::Unwind@01210e2c

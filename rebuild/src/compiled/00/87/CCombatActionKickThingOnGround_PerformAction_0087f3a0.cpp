@@ -5,7 +5,7 @@
 //   ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ. Landed siblings: Initialise 0x0087E860, GetNextPos 0x0087E770,
 //   FinishAction 0x0087EBD0, the constructor 0x0087FD20.
 // Flow (retail addresses):
-//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared 0.04, pool 0x01277D30) away from MoveToPos in the ground plane,
+//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared: 0.2f * 0.2f = 0.040000003f, pool 0x01277D30) away from MoveToPos in the ground plane,
 //      more than 1.0 above / below it (fabs, 0x0087F412), or while the target is null / dead (IS_THING_ALIVE, 0x0087F425).
 //   2. 0x0087F44E the target's CTCEntityEvents (interface 0x42) gets a new NEntityEvents::CEventKicked (8 bytes, vtable 0x01277B5C).
 //   3. 0x0087F4AF kickable_def = target def's CKickableDef sub-def. With a ShotToAttach: is_kickable, and a creature target
@@ -32,7 +32,7 @@
 //   overload) 0x007BF790, CTCCreatureModeManager::AddMode 0x0073AE10, CTCRotate::SetRotationInfo 0x0072A530,
 //   CTCDParticleEmitter::Create 0x006E0880, CTCHeroOpinionDeedLog::PostDeed 0x006C6990. Data: GFastOneOverSqrtTable 0x013CE558
 //   (GFFastOneOverSqrt inside C3DVector::Normalise, table load at 0x0087F969), vtables CEventKicked 0x01277B5C,
-//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.04f 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
+//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.040000003f (0.2f * 0.2f) 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
 //   0.5f 0x0122F59C, 0.3f 0x01238170; strings 0x01277D10, 0x0123C260 "CTCAnimatingObject", 0x0123A014 "CTCRotate".
 // Shape (what each spelling buys; PROVEN = a second source besides this row's grade, FITTED = the row grade only):
 //   - Visible shared bodies of GetSubDef / GetDef (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY, .._GETDEF_GLOBAL_BODY) give retail's
@@ -151,7 +151,7 @@ class CMeleeCombatAbilityDef;
 
 void CCombatAction_KickThingOnGround::PerformAction()
 {
-    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.04f)
+    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.2f * 0.2f)
         return;
     if (fabs(PCreature->GetPos().Z - MoveToPos.Z) > 1.0f)
         return;

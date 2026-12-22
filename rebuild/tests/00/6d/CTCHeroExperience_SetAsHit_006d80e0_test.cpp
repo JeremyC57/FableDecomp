@@ -7,7 +7,7 @@ struct Experience {
     int decreases; int lostSounds; long lostMultiplier; long fallbackOf[16];
     long GetExperiencePickUpMultiplier() const
     {
-        long m = (long)(param / perUnit + 0.5);
+        long m = (long)(param / perUnit + 1.0);
         if (m < 1) m = 1;
         return m;
     }
@@ -34,6 +34,9 @@ int main()
     e.param = 0.5f;                                   // multiplier 1: no sound, fallback 1 -> param 0
     e.SetAsHit();
     if (e.decreases != 2 || e.lostSounds != 1 || e.param != 0.0f) { std::printf("006d80e0_TEST FAIL\n"); return 1; }
+    e.param = 8.0f;                                   // 4 + 1 = multiplier 5 -> fallback 3 -> param 4
+    e.SetAsHit();
+    if (e.decreases != 3 || e.lostSounds != 2 || e.lostMultiplier != 5 || e.param != 4.0f) { std::printf("006d80e0_TEST FAIL\n"); return 1; }
     std::printf("006d80e0_TEST PASS\n");
     return 0;
 }

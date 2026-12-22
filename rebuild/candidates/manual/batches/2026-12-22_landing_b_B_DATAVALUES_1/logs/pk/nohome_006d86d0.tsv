@@ -1,0 +1,8 @@
+??0?$_Rb_tree_iterator@JVCDefString@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??0?$reverse_iterator@U?$_Rb_tree_iterator@JVCDefString@@@std@@U?$_Rb_tree_node@JVCDefString@@@2@@std@@QAE@U?$_Rb_tree_iterator@JVCDefString@@@1@@Z
+??C?$reverse_iterator@U?$_Rb_tree_iterator@JVCDefString@@@std@@U?$_Rb_tree_node@JVCDefString@@@2@@std@@QBEPAU?$_Rb_tree_node@JVCDefString@@@1@XZ
+??D?$_Rb_tree_iterator@JVCDefString@@@std@@QBEAAU?$_Rb_tree_node@JVCDefString@@@1@XZ
+??D?$reverse_iterator@U?$_Rb_tree_iterator@JVCDefString@@@std@@U?$_Rb_tree_node@JVCDefString@@@2@@std@@QBEAAU?$_Rb_tree_node@JVCDefString@@@1@XZ
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+?end@?$map@JVCDefString@@@std@@QBE?AU?$_Rb_tree_iterator@JVCDefString@@@2@XZ
+?rbegin@?$map@JVCDefString@@@std@@QBE?AU?$reverse_iterator@U?$_Rb_tree_iterator@JVCDefString@@@std@@U?$_Rb_tree_node@JVCDefString@@@2@@2@XZ

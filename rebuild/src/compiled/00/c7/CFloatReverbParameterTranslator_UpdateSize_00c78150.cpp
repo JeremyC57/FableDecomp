@@ -1,8 +1,8 @@
 // CFloatReverbParameterTranslator::UpdateSize(CFloatReverbParameters* pReverbParams, CHLRvbParams* pSrcParams) -- map the clamped environment size (0.9..2.5) to 0..1, set both long-reverb modules' feedback delay, then lay out each module's four input delays from the default long-reverb input delay table, one long-reverb input segment per delay, recording the first three column maxima as the input filter delays
 // Leaf: ?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
 // Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C78150, 561 bytes, thiscall `ret 8`. Constants 0.9f (0x012BF1B4), 0.8f (0x01254DA8),
-//   1/1.7 = 0.5882353f (0x012BF1B0), 2.5f (0x01241D68), 0.5f (0x0122F59C), 1.0f (0x0122DED8), 0.0f (0x0122DEDC), 2^32 (0x0122DCB4,
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C78150, 561 bytes, thiscall `ret 8`. Constants 0.90000004f (0x012BF1B4), 0.8f (0x01254DA8),
+//   1/1.7 = 0.58823526f (0x012BF1B0), 2.5f (0x01241D68), 0.5f (0x0122F59C), 1.0f (0x0122DED8), 0.0f (0x0122DEDC), 2^32 (0x0122DCB4,
 //   the unsigned fix-up); the early-reflection time table sc_fDefaultLongReverbInputDelay[2][4] at 0x012BF138 (rows at 0x012BF138 / 0x012BF148).
 // Retail-asm: 0x00C781CB `fld dword ptr [esp+28h]` + 0x00C781CF `fistp dword ptr [esp+8]`, 0x00C7827D `fld dword ptr [esp+20h]` +
 //   0x00C78281 `fistp dword ptr [esp+24h]`, 0x00C782E1 `fld dword ptr [esp+20h]` + 0x00C782E5 `fistp dword ptr [esp+2Ch]` -- libpk's
@@ -11,7 +11,7 @@
 //   callee call __ftol2, /QIfist emits `fistp qword`, `_mm_cvtss_si32` / `_mm_cvttss_si32` emit cvtss2si / cvttss2si (NOTES.md
 //   "C++ attempts before helper"), so the dword fistp is the original's inline asm, taken from the shared libpk/FtoL.h helper.
 // Helper: libpk/FtoL.h (two-path: the byte-matching asm, and the FABLE_PORTABLE C++ twin); this row carries no asm of its own.
-// Shape: the clamp is `if (room < 0.9f) room = 0.9f;` then `room < 2.5f ? (room - 0.8f) * k : 1.0f` (retail keeps the
+// Shape: the clamp is `if (room < 0.90000004f) room = 0.90000004f;` then `room < 2.5f ? (room - 0.8f) * k : 1.0f` (retail keeps the
 //   clamped value on the x87 stack); the column offset `i * segment` is a local of the inner loop body (VC7.1 hoists the
 //   multiply but converts it per tap); the first-column factor is the inline `?:` (kept on the x87 stack and popped).
 // Name (NF99P2, q11499; was the descriptive CReverbProcessor::UpdateTapDelays over local models): GameCODA 2.10 CodeView private
@@ -46,10 +46,10 @@ void CFloatReverbParameterTranslator::UpdateSize(CFloatReverbParameters* pReverb
 {
     float room = pSrcParams->m_fSize;
     float scale;
-    if (room < 0.9f)
-        room = 0.9f;
+    if (room < 0.90000004f)
+        room = 0.90000004f;
     if (room < 2.5f)
-        scale = (room - 0.8f) * 0.5882353f;
+        scale = (room - 0.8f) * 0.58823526f;
     else
         scale = 1.0f;
     long base = (RoundHalfDownToLong((float)m_pReverbConstants->m_uiSamplesPerSecond * scale) + 3) & ~3;

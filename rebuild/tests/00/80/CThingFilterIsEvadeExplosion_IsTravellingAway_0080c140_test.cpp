@@ -3,9 +3,9 @@ static int fails = 0;
 #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL line %d\n", __LINE__); } } while (0)
 #include <math.h>
 // Behaviour test for 0x0080C140 CThingFilter_IsEvadeExplosion::IsTravellingAway: true when the dot product of the two unit
-// directions exceeds cos(0.43633232 rad) (25 degrees).
+// directions exceeds cos(0.43633234594658177 rad) (25 degrees).
 class C3DVector { public: float X, Y, Z; float Dot(const C3DVector& o) const { return X * o.X + Y * o.Y + Z * o.Z; } };
-static bool IsTravellingAway(const C3DVector& a, const C3DVector& b) { return b.Dot(a) > cos(0.43633232f); }
+static bool IsTravellingAway(const C3DVector& a, const C3DVector& b) { return b.Dot(a) > cos(0.43633234594658177); }
 int main()
 {
     C3DVector x = { 1, 0, 0 };

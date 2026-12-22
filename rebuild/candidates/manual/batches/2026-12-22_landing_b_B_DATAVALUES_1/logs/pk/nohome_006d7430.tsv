@@ -1,0 +1,11 @@
+??$__ITERATOR_CATEGORY@J@std@@YA?AUrandom_access_iterator_tag@0@PBJ@Z
+??$bind2nd@U?$greater@J@std@@J@std@@YA?AV?$binder2nd@U?$greater@J@std@@@0@ABU?$greater@J@0@ABJ@Z
+??$find_if@PBJV?$binder2nd@U?$greater@J@std@@@std@@@std@@YAPBJPBJ0V?$binder2nd@U?$greater@J@std@@@0@@Z
+??0?$binder2nd@U?$greater@J@std@@@std@@QAE@ABU?$greater@J@1@ABJ@Z
+??0random_access_iterator_tag@std@@QAE@XZ
+??R?$binder2nd@U?$greater@J@std@@@std@@QBE_NABJ@Z
+??R?$greater@J@std@@QBE_NABJ0@Z
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+?back@?$vector@J@std@@QBEABJXZ
+?begin@?$vector@J@std@@QBEPBJXZ
+?end@?$vector@J@std@@QBEPBJXZ
