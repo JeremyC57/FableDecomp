@@ -54,7 +54,7 @@ namespace NProgressDisplay {
 #pragma auto_inline(off)
 // 0x0040FE60 / 0x0040F8A0: the scalar traits readers (an inline ReadType<T> of 4 bytes each).
 template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream,long& val) { val=stream.ReadSLONG(); }
-template<> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
+template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
 #pragma auto_inline(on)
 template<> inline void CPersistContext::Transfer<long>(long& val) {
     CheckCRC("");

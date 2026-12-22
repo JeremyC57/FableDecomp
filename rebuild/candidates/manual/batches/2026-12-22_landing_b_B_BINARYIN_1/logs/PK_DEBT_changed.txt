@@ -1,0 +1,8 @@
+004312b4 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004312b4 no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+0045c95a no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+0045c95a no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+0046461d no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+0046461d no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+004648a1 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004648a1 no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ

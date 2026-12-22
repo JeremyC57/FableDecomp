@@ -1,0 +1,18 @@
+addr       parity           behav  name
+004312b4   WARN RELOC_NAME: ?clear@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEXXZ -> 00430046 labelled 'CTCCarryable::OnKill'
+004312b4   RELOCATION_MATCH PASS   less<unsigned long>>
+004648a1   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<unsigned long>
+
+WINS: 2
+  004312b4 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@KKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z
+  004648a1 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z
+addr       parity           behav  name
+0045c95a   RELOCATION_MATCH PASS   less<unsigned long>>
+
+WINS: 1
+  0045c95a RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+addr       parity           behav  name
+0046461d   RELOCATION_MATCH PASS   less<EWorldMapNameGraphic>>
+
+WINS: 1
+  0046461d RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@KW4EWorldMapNameGraphic@@U?$less@W4EWorldMapNameGraphic@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EWorldMapNameGraphic@@KU?$less@W4EWorldMapNameGraphic@@@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@@Z

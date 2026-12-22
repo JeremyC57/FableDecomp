@@ -1,0 +1,6 @@
+006ec380 EQUAL LEAFEQ PASS (295 bytes, 8 relocations, map 3 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f10f0 EQUAL LEAFEQ PASS (131 bytes, 4 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f1180 EQUAL LEAFEQ PASS (113 bytes, 4 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f3f00 EQUAL LEAFEQ PASS (257 bytes, 7 relocations, map 4 lines) | NEQ at HEAD 2, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f42a0 EQUAL LEAFEQ PASS (59 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+LEAFEQ 5 rows, 0 not equal
