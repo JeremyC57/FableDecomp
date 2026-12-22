@@ -1,45 +1,9 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
-
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// std::_List_base<CIEngine*, std::allocator<CIEngine*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
+// Leaf: ??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00436900, 62 bytes, thiscall. The 5-byte jump to it at 0x00436A00 is ~list.
+// Element type: CEngineManager::Engines (Ego_r.pdb: list<CIEngine*>); called by ~CEngineManager 0x00437040.
+// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+class CIEngine;
+template std::_List_base<CIEngine*, std::allocator<CIEngine*> >::~_List_base();

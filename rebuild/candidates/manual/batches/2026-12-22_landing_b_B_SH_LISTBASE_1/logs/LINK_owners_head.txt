@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+0044b970.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+0048ca60.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+0055c300.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+00615420.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+00729900.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+00a376a0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+00af6710.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+00af6770.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00436900.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_SH_LISTBASE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,5 @@
+00a37360.obj ??_7CClassFactory@@6B@ retail 0129cf70 slots 2 BAD notes 1
+  0 BAD 00a38080 ??_ECClassFactory@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (80; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00a36f90 ?v00@CClassFactory@@UAEXXZ want ?AddNewClassType@CClassFactory@@MAEXABVCClassTypeInit@@@Z;_ForwardTarget_00a36f90
+  RETAIL_LONGER next dword 0051da20 is a manifest function start
+GATE2 BAD

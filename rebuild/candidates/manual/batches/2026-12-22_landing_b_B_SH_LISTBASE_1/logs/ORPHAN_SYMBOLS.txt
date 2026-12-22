@@ -1,0 +1,13 @@
+??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z	0055c4c0
+??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ	0055c300
+??1?$list@PAVCIEngine@@@@QAE@XZ	00436900
+??1CList_00a376a0@@QAE@XZ	00a376a0
+??1CPlayerModeList@@QAE@XZ	0044b970
+??1SClassList@@QAE@XZ	00a376a0
+??1SDecalList@NParticleEngine@@QAE@XZ	00af6770
+??1SParticleList@NParticleEngine@@QAE@XZ	00af6710
+?Invoke_0055c300@AutoTinyThunkTarget@@QAEXXZ	0055c300
+?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A	013b8ad4
+?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A	013b8ad4
+@FableBaseDtor_00a379c0@4	00a376a0
+@FableMemberDtor_00a379c0@4	0099eae0

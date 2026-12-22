@@ -1,5 +1,5 @@
 // CPlayer::~CPlayer() -- player destructor: clears the cached manager pointers, releases the player def, destroys the player-mode list, deletes the 66 input-process scoped pointers (reverse order), releases the hero log book counted pointer and the two creature intelligent pointers, then tail-calls ~CInitBaseClass
-// Leaf: ??1CPlayer
+// Leaf: ??1CPlayer@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members Count->RefCount, Object->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -19,6 +19,9 @@ class CInitBaseClass { public:
     virtual ~CInitBaseClass();                  // 0x0099A410
     bool m_flag04;                              // +0x04
 };
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector Up, Forward; };
 class CCamera { public:                                // 0x38 bytes
@@ -118,11 +121,6 @@ template<class T> struct scoped_ptr {
     ~scoped_ptr() { delete ptr; }
 };
 enum EPlayerMode { PLAYER_MODE_NONE };
-struct SListNode;
-struct CPlayerModeList {                        // STLport list<EPlayerMode> (4 bytes: the node proxy)
-    SListNode* _M_node;
-    ~CPlayerModeList();                         // 0x0044B970
-};
 class CPlayerDef { public:
     virtual void v00();
     virtual void Delete() const;                // slot 1 (+0x04)
@@ -238,7 +236,7 @@ class CPlayer : public CInitBaseClass { public:               // vtable 0x01231C
     bool ZTargeting;                            // +0x20a
     bool ProjectileTargetLocked;                // +0x20b
     bool RightTriggerTargetLocked;              // +0x20c
-    CPlayerModeList PlayerModes;                // +0x210
+    std::list<EPlayerMode> PlayerModes;         // +0x210, ~_List_base 0x0044B970
     bool SuppressFullModeRemoval;               // +0x214
     bool DisallowModeChanges;
     bool InitialPlayerModeSet;

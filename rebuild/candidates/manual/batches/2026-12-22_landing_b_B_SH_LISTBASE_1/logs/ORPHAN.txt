@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14513 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 35205 landed candidate objects
+orphan check: preprocessor cache 35076 hits, 129 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35203 hits, 2 compiled ($S/orphan_cache)
+  ??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCIEngine@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CList_00a376a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPlayerModeList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SClassList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SDecalList@NParticleEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SParticleList@NParticleEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_0055c300@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00a379c0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00a379c0@4: 0 landed objects define or reference it, 0 not cleared

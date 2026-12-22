@@ -1,9 +1,10 @@
 // Leaf: ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
 // NUISystem::CHoverable::UpdateHovering() -- per-frame hover tracking: read the mouse box from the front end, and when this component becomes hovered (and no other component claims the mouse) unhover every lower-priority hovered component, mark this one hovered and append it to the global hover list; unhover it when the mouse leaves
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BF10, 594 bytes.
-#include <new>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+#include "stlport/fable_containers.h"
 
-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
 
 namespace NUISystem {
 struct C2DVector { float X, Y; };
@@ -26,46 +27,8 @@ class CManager { public:
     static CManager* __fastcall GetInstance();       // 0x0041E5F2
     CMouse* GetMouse() const { return PMouse; }
 };
-template <class T> struct SListNode {
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-template <class T> struct CRetailList {              // STLport list: one word, the sentinel node
-    struct iterator {
-        SListNode<T>* _M_node;
-        iterator(SListNode<T>* n) : _M_node(n) {}
-        iterator(const iterator& o) : _M_node(o._M_node) {}
-        T& operator*() const { return _M_node->_M_data; }
-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-    };
-    SListNode<T>* _M_node;
-    CRetailList(const CRetailList& other);           // 0x0055C4C0
-    ~CRetailList();                                  // 0x0055C300
-    iterator begin() { return iterator(_M_node->_M_next); }
-    iterator end() { return iterator(_M_node); }
-    SListNode<T>* _M_create_node(const T& x)
-    {
-        SListNode<T>* node = (SListNode<T>*)malloc(sizeof(SListNode<T>));
-        new (&node->_M_data) T(x);
-        return node;
-    }
-    void insert(iterator position, const T& x)
-    {
-        SListNode<T>* node = _M_create_node(x);
-        SListNode<T>* n = position._M_node;
-        SListNode<T>* previous = n->_M_prev;
-        node->_M_next = n;
-        node->_M_prev = previous;
-        previous->_M_next = node;
-        n->_M_prev = node;
-    }
-    void push_back(const T& x) { insert(end(), x); }
-};
 class CComponent;
 class CHoverable;
-extern CRetailList<CHoverable*> g_HoverList;         // 0x013B8AD4
 bool __fastcall GIsAnyAlreadyHovered(C2DBoxI* mouse, CComponent* component);   // 0x0055BB40
 class CObserver { public:
     virtual void o00(); virtual void o01();
@@ -113,6 +76,7 @@ class CHoverable : public CComponentBase, public CObserver { public:
     bool          Hovered;                           // +0x160
     protected:
     virtual void UpdateHovering();
+    static std::list<CHoverable*> GAlreadyHovered;   // 0x013B8AD4
     public:
 };
 
@@ -133,8 +97,8 @@ void CHoverable::UpdateHovering()
     }
     if (!Hovered) {
         if (IsHovered(mouse) && !GIsAnyAlreadyHovered(&mouse, (CComponent*)this)) {
-            CRetailList<CHoverable*> hovered(g_HoverList);
-            for (CRetailList<CHoverable*>::iterator it = hovered.begin(); it != hovered.end(); ++it) {
+            std::list<CHoverable*> hovered(GAlreadyHovered);
+            for (std::list<CHoverable*>::iterator it = hovered.begin(); it != hovered.end(); ++it) {
                 CHoverable* other = *it;
                 if (CanBeHovered() && other->CanBeHovered() && other->IsHovered(mouse)
                     && GetHoverPriority() < other->GetHoverPriority()) {
@@ -146,7 +110,7 @@ void CHoverable::UpdateHovering()
             OnHovered();
             Hovered = true;
             HoverStateChanged();
-            g_HoverList.push_back(this);
+            GAlreadyHovered.push_back(this);
             return;
         }
     }

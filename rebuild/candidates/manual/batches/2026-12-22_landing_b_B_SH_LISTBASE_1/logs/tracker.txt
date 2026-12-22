@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00436900	split_unknown	->	agree_std	1	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+MOVE	0044b970	split_unknown	->	agree_std	1	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ
+MOVE	0055c300	split_unknown	->	agree_std	1	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+MOVE	0055c4c0	split_fixable	->	agree_pdb	1	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+MOVE	00af6710	split_unknown	->	agree_std	1	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ
+MOVE	00af6770	split_unknown	->	agree_std	1	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
+MOVE	01228e50	split_unknown	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,107 @@
+addr       parity           behav  name
+00437040   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00437040   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00437040   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00437040   RELOCATION_MATCH PASS   ~CEngineManager
+00a37360   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a37360   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00a37360   WARN RELOC_NAME: ?_Destroy_range@@YIXPAVCClassTypeInfo@@0ABUSScalarTag@@@Z -> 00a37af0 labelled 'std::__destroy_aux'
+00a37360   RELOCATION_MATCH PASS   ~CClassFactory
+
+WINS: 2
+  00437040 RELOCATION_MATCH CEngineManager::??1CEngineManager@@UAE@XZ
+  00a37360 RELOCATION_MATCH CClassFactory::??1CClassFactory@@UAE@XZ
+addr       parity           behav  name
+00488020   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessBButtonExitMode (engine/CInputProcessBButtonExitMode.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessBetting (engine/CInputProcessBetting.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessBlock (engine/CInputProcessBlock.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessBoastUI (engine/CInputProcessBoastUI.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCameraLookAround (engine/CInputProcessCameraLookAround.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessClickPastText (engine/CInputProcessClickPastText.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCombat (engine/CInputProcessCombat.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessConsole (engine/CInputProcessConsole.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlCreature (engine/CInputProcessControlCreature.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlCreatureActivateZTarget (engine/CInputProcessControlCreatureActivateZTarget.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlCreatureActivateZTargetOnPress (engine/CInputProcessControlCreatureActivateZTargetOnPress.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlCreatureRightStick (engine/CInputProcessControlCreatureRightStick.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlFreeCamera (engine/CInputProcessControlFreeCamera.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessControlSpirit (engine/CInputProcessControlSpirit.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCreatureMovement (engine/CInputProcessCreatureMovement.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCreatureMovementWatchForControlAngleChange (engine/CInputProcessCreatureMovementWatchForControlAngleChange.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCreditsUI (engine/CInputProcessCreditsUI.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCutScene (engine/CInputProcessCutScene.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessCycleSpecialCameraModes (engine/CInputProcessCycleSpecialCameraModes.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessDead (engine/CInputProcessDead.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessDebugControls (engine/CInputProcessDebugControls.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessDigging (engine/CInputProcessDigging.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFireheartMinigame (engine/CInputProcessFireheartMinigame.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFirstPerson (engine/CInputProcessFirstPerson.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFirstPersonLookAround (engine/CInputProcessFirstPersonLookAround.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFirstPersonTargeting (engine/CInputProcessFirstPersonTargeting.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFishing (engine/CInputProcessFishing.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessFreezeControls (engine/CInputProcessFreezeControls.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessHeroAbilitiesScreen (engine/CInputProcessHeroAbilitiesScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessHeroInformationScreens (engine/CInputProcessHeroInformationScreens.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInGameMenu (engine/CInputProcessInGameMenu.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventory (engine/CInputProcessInventory.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryClothing (engine/CInputProcessInventoryClothing.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryExperienceScreen (engine/CInputProcessInventoryExperienceScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryMagicScreen (engine/CInputProcessInventoryMagicScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryMapScreen (engine/CInputProcessInventoryMapScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryQuestsScreen (engine/CInputProcessInventoryQuestsScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryStatsScreen (engine/CInputProcessInventoryStatsScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryTradeScreen (engine/CInputProcessInventoryTradeScreen.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryWeapons (engine/CInputProcessInventoryWeapons.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessJumpingAndRolling (engine/CInputProcessJumpingAndRolling.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessLightning (engine/CInputProcessLightning.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessMain (engine/CInputProcessMain.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessOracleMinigame (engine/CInputProcessOracleMinigame.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessParalysed (engine/CInputProcessParalysed.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessPhotojournalCapture (engine/CInputProcessPhotojournalCapture.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessProjectileTargetingAnalogueZoom (engine/CInputProcessProjectileTargetingAnalogueZoom.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessQuestCompletionUI (engine/CInputProcessQuestCompletionUI.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessQuickAccessItems (engine/CInputProcessQuickAccessItems.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessQuickAccessMenu (engine/CInputProcessQuickAccessMenu.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessRebootGame (engine/CInputProcessRebootGame.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessSetRangedWeaponMode (engine/CInputProcessSetRangedWeaponMode.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessSetRangedWeaponThirdPersonMode (engine/CInputProcessSetRangedWeaponThirdPersonMode.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessSpecialAbilities (engine/CInputProcessSpecialAbilities.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessStrafe (engine/CInputProcessStrafe.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessTargetLockCycleTargets (engine/CInputProcessTargetLockCycleTargets.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessTargetLockRightStickTargetSelect (engine/CInputProcessTargetLockRightStickTargetSelect.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessTavernGame (engine/CInputProcessTavernGame.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessToggleViewHeroMode (engine/CInputProcessToggleViewHeroMode.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessUseEnvironment (engine/CInputProcessUseEnvironment.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessUseRangedWeapon (engine/CInputProcessUseRangedWeapon.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessUseRangedWeaponZLock (engine/CInputProcessUseRangedWeaponZLock.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessWatchForRangedWeaponThirdPersonModeTermination (engine/CInputProcessWatchForRangedWeaponThirdPersonModeTermination.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessWatchForWillChargeUpThirdPersonModeTermination (engine/CInputProcessWatchForWillChargeUpThirdPersonModeTermination.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessYesNoQuestion (engine/CInputProcessYesNoQuestion.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CInputProcessZTarget (engine/CInputProcessZTarget.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00488020   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00488020   RELOCATION_MATCH PASS   ~CPlayer
+00af5900   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af5900   WARN RELOC_NAME: ??1SUpdateParameters@NParticleEngine@@QAE@XZ -> 006e2500 labelled 'NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>::~CParticleUpdateParameters'
+00af5900   RELOCATION_MATCH PASS   ~CParticleSystem
+
+WINS: 2
+  00488020 RELOCATION_MATCH CPlayer::??1CPlayer@@UAE@XZ
+  00af5900 RELOCATION_MATCH NParticleEngine::CParticleSystem::??1CParticleSystem@NParticleEngine@@QAE@XZ
+addr       parity           behav  name
+0055bf10   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bf10   RELOCATION_MATCH PASS   UpdateHovering
+0044be30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0055bf10 RELOCATION_MATCH NUISystem::CHoverable::?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+  0044be30 RELOCATION_MATCH CPlayer::??_GCPlayer@@UAEPAXI@Z

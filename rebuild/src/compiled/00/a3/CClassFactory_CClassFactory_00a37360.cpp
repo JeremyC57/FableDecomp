@@ -9,9 +9,11 @@
 // by const reference -- homed in the high byte of the `push ecx` frame slot, `lea eax,[esp+7]`), then
 // `free` 0x00BFEA14 of the block under a null test; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (not a tail jump:
 // the frame slot is popped after it).
-// Leaf: ??1CClassFactory
+// Leaf: ??1CClassFactory@@UAE@XZ
 
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 struct SScalarTag {
     SScalarTag() { }
@@ -33,10 +35,6 @@ struct SClassTypeInfoVector {
 };
 
 class CClass;
-struct SClassList {                                // std::list<CClass*>: retail keeps only the head
-    void* head;
-    ~SClassList();                                 // 0x00A376A0
-};
 
 struct CBaseClassNonCopyable {
 protected:
@@ -48,7 +46,7 @@ class CClassFactory : public CBaseClassNonCopyable { public:                    
     SClassTypeInfoVector ClassTypeInfo;            // +0x04
     unsigned long MaxClassTypeID;                  // +0x10
     unsigned long NoAllocatedClasses;              // +0x14
-    SClassList ClassList;                          // +0x18
+    std::list<CClass*> ClassList;                  // +0x18, ~_List_base 0x00A376A0
     virtual void v00();
     ~CClassFactory();
 };

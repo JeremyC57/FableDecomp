@@ -1,51 +1,33 @@
+// Behaviour test for 0x00436900 std::_List_base<CIEngine*>::~_List_base(): frees both nodes and the sentinel, once each.
 #include <stdio.h>
-#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
 
-class TreeNode
-{ public:
-    TreeNode* next;
-    TreeNode* prev;
-};
-
-struct TreeList
-{
-    TreeNode* head;
-};
-
-static int g_deletes = 0;
-
-// spy on the MSVCR71 free thunk (0x00BFEA14) the source calls: counts only while armed around the
-// call under test and never releases (the nodes are static); CRT start-up/exit frees are ignored
 static int g_armed = 0;
+static int g_frees = 0;
+static void* g_freed[8];
+// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
 extern "C" void __cdecl free(void* p)
 {
-    if (g_armed) ++g_deletes;
+    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
 }
 
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr);
+class CIEngine;
+typedef std::_List_base<CIEngine*, std::allocator<CIEngine*> > CEngineListBase;
+typedef std::_List_node<CIEngine*> CNode;
 
 int main(void)
 {
-    // Build a circular list: head <-> a <-> b <-> head
-    static TreeNode nodes[3];
-    TreeNode* head = &nodes[0];
-    TreeNode* a = &nodes[1];
-    TreeNode* b = &nodes[2];
-
-    head->next = a;  head->prev = b;
-    a->next = b;     a->prev = head;
-    b->next = head;  b->prev = a;
-
-    TreeList list;
-    list.head = head;
-
-    g_armed = 1; SortTreeRecursively_00436900(&list); g_armed = 0;
-
-    // Expect a, b, and head all freed => 3 deletes.
-    if (g_deletes == 3)
+    static CNode head, a, b;
+    head._M_next = &a; a._M_next = &b; b._M_next = &head;
+    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
+    CNode* storage = &head;                     // the list is one word: the sentinel pointer
+    g_armed = 1;
+    ((CEngineListBase*)&storage)->~CEngineListBase();
+    g_armed = 0;
+    if (g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CEngineListBase) == 4)
         printf("OK_00436900_3\n");
     else
-        printf("FAIL_%d\n", g_deletes);
-
+        printf("FAIL_%d\n", g_frees);
     return 0;
 }

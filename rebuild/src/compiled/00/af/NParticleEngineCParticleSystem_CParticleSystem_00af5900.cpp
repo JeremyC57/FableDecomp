@@ -10,9 +10,11 @@
 // `__fastcall` _Destroy_range 0x00AF6F90 (first in ecx, last in edx, the empty allocator temporary by
 // const reference in the high byte of the `push ecx` frame slot) and `free` 0x00BFEA14 of the block;
 // finally the base destructor 0x0099A2E0 (a call: the frame slot is popped after it).
-// Leaf: ??1CParticleSystem
+// Leaf: ??1CParticleSystem@NParticleEngine@@QAE@XZ
 
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 namespace NParticleEngine {
 
@@ -36,15 +38,8 @@ struct SComponentMap {                             // CVectorMap<EPSCType, CComp
     }
 };
 
-struct SParticleList {                             // std::list<CParticle*> (retail: head only)
-    void* head;
-    ~SParticleList();                              // 0x00AF6710
-};
-
-struct SDecalList {                                // std::list<CDecal*> (retail: head only)
-    void* head;
-    ~SDecalList();                                 // 0x00AF6770
-};
+class CParticle;
+class CDecal;
 
 struct SUpdateParameters {                         // CParticleUpdateParameters<unsigned long, unsigned long>
     unsigned char _body[0x24];
@@ -70,8 +65,8 @@ class CParticleSystem : public CBase { public:                   // vtable 0x012
     CParticleEmitter* PParentEmitter;              // +0x04
     CIEngine* PEngine;                             // +0x08
     SComponentMap Components;                      // +0x0C
-    SParticleList Particles;                       // +0x1C
-    SDecalList Decals;                             // +0x20
+    std::list<CParticle*> Particles;               // +0x1C, ~_List_base 0x00AF6710
+    std::list<CDecal*> Decals;                     // +0x20, ~_List_base 0x00AF6770
     SUpdateParameters UpdateParameters;            // +0x24
     long NoActiveParticles;                        // +0x48
     long NoActiveDecals;                           // +0x4C

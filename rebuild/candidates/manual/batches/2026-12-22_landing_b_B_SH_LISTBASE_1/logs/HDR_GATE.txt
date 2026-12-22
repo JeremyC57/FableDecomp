@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp: 1 declarations added to the local model of CHoverable, which has a shared header

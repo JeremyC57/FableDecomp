@@ -1,0 +1,6 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCHoverable@NUISystem@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCHoverable@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCHoverable@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	30	-	n	n	_$E1

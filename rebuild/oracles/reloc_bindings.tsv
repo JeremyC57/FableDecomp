@@ -3459,10 +3459,7 @@ _iswdigit	00bfede2	00a0ce90
 ?SortRecords@@YIXPAUCRecord38@@0UCRecordCompare@@@Z	00a351b0	00a35330
 ?resize@CMeshVolumeVector@@QAEXIABUSMeshVolumePair@@@Z	00a35430	00a35580
 ??_7CClass@@6B@	0129cf60	00a372d0
-??1SClassList@@QAE@XZ	00a376a0	00a37360
 ??_7CClassFactory@@6B@	0129cf70	00a37360
-@FableBaseDtor_00a379c0@4	00a376a0	00a379c0
-@FableMemberDtor_00a379c0@4	0099eae0	00a379c0
 ??H@YI?AVCCharString@@ABV0@0@Z	0099f570	00a381d0
 ??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	00a381d0
 _vsprintf	00bfedd0	00a381d0
@@ -3810,8 +3807,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?Reset@CParticleSystem@@QAEXXZ	00af5770	00af5870
 ?Stop@CParticleSystem@@QAEXXZ	00af56e0	00af5870
 ??1CBase@NParticleEngine@@QAE@XZ	0099a2e0	00af5900
-??1SDecalList@NParticleEngine@@QAE@XZ	00af6770	00af5900
-??1SParticleList@NParticleEngine@@QAE@XZ	00af6710	00af5900
 ??_7CParticleSystem@NParticleEngine@@6B@	0129f4e8	00af5900
 ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ	00af56e0	00af5900
 ?_Destroy_range@NParticleEngine@@YIXPAUCComponentEntry@1@0ABUSScalarTag@1@@Z	00af6f90	00af5900
@@ -5128,7 +5123,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??_7CBufferedFileDataOutputStream@@6B@	0129a710	009944a0
 ?CInner_dtor@@YIXPAUCInner@@@Z	009d2110	009d3100
 ?clear@list_T_00a17510@std@@QAEXXZ	00a17390	00a17510
-??1CList_00a376a0@@QAE@XZ	00a376a0	00a377a0
 ?CountBits@CPackedUIntArray@@ABEKPBXKJK@Z	00a62b70	00a62d80
 ?PackArray@CPackedUIntArray@@AAEXPBXKJK@Z	00a62c90	00a62d80
 ??_7CContainmentVolume@@6B@	0129dc94	00a752f0
@@ -5967,7 +5961,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070
 ?RenderHeroDrunkenness@CTCHeroStats@@QAEXPAVCIEngine@@@Z	0057b43f	00435070
 ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	004354a0
-??1?$list@PAVCIEngine@@@@QAE@XZ	00436900	00437040
 ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@	0123156c	00437040
 ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	004372a0
 ?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXABVC2DBoxF@@0@Z	0048dba6	004375f0
@@ -6701,7 +6694,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?SetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QAEXPAUObject@2@@Z	00a01b90	006a23e0
 ??0CThingPlayerCreature@@QAE@XZ	0052ab20	006ac910
 ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	006a9dd0	006ac910
-??1CPlayerModeList@@QAE@XZ	0044b970	00488020
 ??1CBaseClassNonCopyable@@MAE@XZ	0099a300	00401630
 ?resize@CActivityVector@@QAEXI@Z	0056a230	00562710
 ??$destroy@U__false_type@X_004eaad0@@@X_004eaad0@@YIXPAUCPrizeScoreDef@0@0ABU__false_type@0@@Z	004da5e2	004eaad0
@@ -11292,10 +11284,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Redefine@CKeyRedefiner@NUISystem@@QAEXPAVCActionInputControl@@_N@Z	00557d20	005580b0
 ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z	00557ca0	005586a0
 ?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A	013b8ac8	00558b30
-??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z	0055c4c0	0055bf10
-??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ	0055c300	0055bf10
 ?GIsAnyAlreadyHovered@NUISystem@@YI_NPAUC2DBoxI@1@PAVCComponent@1@@Z	0055bb40	0055bf10
-?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A	013b8ad4	0055bf10
 ?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A	013b8ad8	0055c580
 ?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	0055d770
 ?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055f480	00561450
@@ -41957,7 +41946,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Intersects2D@C2DLineF@@QBE_NABV1@@Z	00a57030	00a57430
 ?InvalidateEdge@CPatchEdges@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be5ca0	00be63f0
 ?Invoke_004d1d50@AutoTinyThunkTarget@@QAEXXZ	004d1d50	01228dd0
-?Invoke_0055c300@AutoTinyThunkTarget@@QAEXXZ	0055c300	01228e50
 ?Invoke_00687180@AutoTinyThunkTarget@@QAEXXZ	00687180	01229270
 ?Invoke_006fd040@AutoTinyThunkTarget@@QAEXXZ	006fd040	01229b20
 ?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ	0090b750	0122a230
@@ -42432,7 +42420,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
 ?g_AutoTinyThunkObject_013b875c@@3UAutoTinyThunkTarget@@A	013b875c	01228ae7
 ?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	013b8a54	01228dd0
-?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A	013b8ad4	01228e50
 ?g_AutoTinyThunkObject_013b8b0c@@3UAutoTinyThunkTarget@@A	013b8b0c	01228eba
 ?g_AutoTinyThunkObject_013b8b38@@3UAutoTinyThunkTarget@@A	013b8b38	01228ec4
 ?g_AutoTinyThunkObject_013b8b3c@@3UAutoTinyThunkTarget@@A	013b8b3c	01228ece
@@ -47540,3 +47527,12 @@ __imp___onexit	01440170	00401296
 ??_GCScriptDef@@UAEPAXI@Z	00f29510	00f29510
 ??1CScriptDef@@UAE@XZ	00f29530	00f29510
 ??_GCFeatDef@@UAEPAXI@Z	00f2d300	00f2d300
+??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	00436900	00436900
+??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ	0044b970	0044b970
+??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ	0055c300	0055bf10
+??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV01@@Z	0055c4c0	0055bf10
+?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	013b8ad4	0055bf10
+??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	00615420	00615420
+??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ	00729900	00729900
+??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ	00af6710	00af5900
+??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ	00af6770	00af5900

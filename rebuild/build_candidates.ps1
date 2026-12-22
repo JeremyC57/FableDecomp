@@ -7669,7 +7669,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00436900'
-        Module = '_global'
+        Module = 'std'
         Source = '00/43/global_SortTreeRecursively_00436900.cpp'
         TestSource = '00/43/global_SortTreeRecursively_00436900_test.cpp'
         PassPattern = 'OK_00436900_3'
@@ -15062,7 +15062,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01228e50'
-        Module = '_global'
+        Module = 'NUISystem::CHoverable'
         Source = '01/22/global_GlobalMethodTailThunk01228e50_01228e50.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk01228e50_01228e50_test.cpp'
         PassPattern = 'AUTO_TINY_01228e50_TEST PASS'
@@ -87598,7 +87598,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0044b970'
-        Module = '_global'
+        Module = 'std'
         Source = '00/44/CGuiControlTreePane_SortTreeRecursively_0044b970.cpp'
         TestSource = '00/44/CGuiControlTreePane_SortTreeRecursively_0044b970_test.cpp'
         PassPattern = 'PASS_0044b970'
@@ -87612,7 +87612,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048ca60'
-        Module = '_global'
+        Module = 'std'
         Source = '00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60.cpp'
         TestSource = '00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60_test.cpp'
         PassPattern = 'PASS_0048ca60'
@@ -87703,7 +87703,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055c300'
-        Module = '_global'
+        Module = 'std'
         Source = '00/55/CGuiControlTreePane_SortTreeRecursively_0055c300.cpp'
         TestSource = '00/55/CGuiControlTreePane_SortTreeRecursively_0055c300_test.cpp'
         PassPattern = 'PASS_0055c300'
@@ -87738,7 +87738,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00615420'
-        Module = '_global'
+        Module = 'std'
         Source = '00/61/CGuiControlTreePane_SortTreeRecursively_00615420.cpp'
         TestSource = '00/61/CGuiControlTreePane_SortTreeRecursively_00615420_test.cpp'
         PassPattern = 'PASS_00615420'
@@ -87822,7 +87822,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00729900'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/CGuiControlTreePane_SortTreeRecursively_00729900.cpp'
         TestSource = '00/72/CGuiControlTreePane_SortTreeRecursively_00729900_test.cpp'
         PassPattern = 'PASS_00729900'
@@ -88018,7 +88018,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a376a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0.cpp'
         TestSource = '00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0_test.cpp'
         PassPattern = 'PASS_00a376a0'
@@ -88060,14 +88060,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af6710'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/CGuiControlTreePane_SortTreeRecursively_00af6710.cpp'
         TestSource = '00/af/CGuiControlTreePane_SortTreeRecursively_00af6710_test.cpp'
         PassPattern = 'PASS_00af6710'
     }
     [pscustomobject]@{
         Address = '00af6770'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/CGuiControlTreePane_SortTreeRecursively_00af6770.cpp'
         TestSource = '00/af/CGuiControlTreePane_SortTreeRecursively_00af6770_test.cpp'
         PassPattern = 'PASS_00af6770'

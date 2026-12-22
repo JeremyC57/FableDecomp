@@ -1,0 +1,4 @@
+00488020.obj ??_7CPlayer@@6B@ retail 01231cc4 slots 1 BAD notes 0
+  0 OK 0044be30 ??_ECPlayer@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a340 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,3 @@
+00af5900.obj ??_7CParticleSystem@NParticleEngine@@6B@ retail 0129f4e8 slots 1 BAD notes 0
+  0 BAD 00af7cc0 ?v00@CParticleSystem@NParticleEngine@@UAEXXZ want ?ScalarDeletingDestructor@CParticleSystem@@QAEPAXI@Z
+GATE2 BAD

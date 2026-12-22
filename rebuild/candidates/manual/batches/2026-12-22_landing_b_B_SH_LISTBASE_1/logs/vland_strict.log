@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00436900   RELOCATION_MATCH PASS   ~_List_base
+0055c300   RELOCATION_MATCH PASS   ~_List_base
+00a376a0   RELOCATION_MATCH PASS   ~_List_base
+00af6710   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 4
+  00436900 RELOCATION_MATCH std::??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+  0055c300 RELOCATION_MATCH std::??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+  00a376a0 RELOCATION_MATCH std::??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+  00af6710 RELOCATION_MATCH std::??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+0044b970   RELOCATION_MATCH PASS   ~_List_base
+00615420   RELOCATION_MATCH PASS   ~_List_base
+00a377a0   WARN STANDIN_LEAF ?DestroyMembers@CObject_00a377a0@@QAEXXZ (catalog _global::Dtor_SortTreeRecursivelyBase_00a377a0; address-only name)
+00a377a0   RELOCATION_MATCH PASS   Dtor_SortTreeRecursivelyBase_00a377a0
+00af6770   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 4
+  0044b970 RELOCATION_MATCH std::??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ
+  00615420 RELOCATION_MATCH std::??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
+  00a377a0 RELOCATION_MATCH _global::?DestroyMembers@CObject_00a377a0@@QAEXXZ
+  00af6770 RELOCATION_MATCH std::??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+0048ca60   RELOCATION_MATCH PASS   ~_List_base
+00729900   RELOCATION_MATCH PASS   ~_List_base
+00a379c0   WARN STANDIN_LEAF @FableDestVal_00a379c0@4 (catalog _global::Dtor_SortTreeRecursivelyBase_00a379c0; address-only name)
+00a379c0   RELOCATION_MATCH PASS   Dtor_SortTreeRecursivelyBase_00a379c0
+01228e50   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GAlreadyHovered'`
+
+WINS: 4
+  0048ca60 RELOCATION_MATCH std::??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  00729900 RELOCATION_MATCH std::??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+  00a379c0 RELOCATION_MATCH _global::@FableDestVal_00a379c0@4
+  01228e50 RELOCATION_MATCH NUISystem::CHoverable::_$E2

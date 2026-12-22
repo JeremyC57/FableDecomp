@@ -1,0 +1,5 @@
+# leaf ??1CEngineManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CMallocVector@VC2DBoxI@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyEngineManager@@YAXPAVCEngineManager@@@Z

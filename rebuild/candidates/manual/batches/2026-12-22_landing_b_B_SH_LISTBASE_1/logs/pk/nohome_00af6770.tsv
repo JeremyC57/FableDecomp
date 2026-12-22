@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCDecal@NParticleEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z

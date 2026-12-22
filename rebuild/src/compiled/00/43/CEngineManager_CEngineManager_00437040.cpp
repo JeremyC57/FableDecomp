@@ -10,15 +10,13 @@
 // Shape: CEngineManager's destructor is implicit (no derived vptr store); CTBaseSingleton's is user-declared and empty.
 // The qualified call in DestroyEngineManager makes VC7.1 emit the implicit destructor out of line.
 #include <stdlib.h>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#include "stlport/fable_containers.h"
 class CIEngine;
 template <class T> class CTBaseSingleton {
 public:
     virtual ~CTBaseSingleton() {}
-};
-template <class T> class list {                          // STLport list<T>: one pointer to the sentinel node
-public:
-    ~list();                                             // 0x00436900
-    void* _M_node;
 };
 template <class T> class CMallocVector {                 // STLport vector<T> over the malloc allocator
 public:
@@ -30,7 +28,7 @@ public:
 class C2DBoxI { public: long Left, Top, Right, Bottom; };
 class CEngineManager : public CTBaseSingleton<CEngineManager> {
 public:
-    list<CIEngine*>        Engines;                      // +0x04
+    std::list<CIEngine*>   Engines;                      // +0x04, ~_List_base 0x00436900
     CMallocVector<C2DBoxI> ChangedAreas;                 // +0x08
 };
 void DestroyEngineManager(CEngineManager* p)             // emission helper, not a retail function

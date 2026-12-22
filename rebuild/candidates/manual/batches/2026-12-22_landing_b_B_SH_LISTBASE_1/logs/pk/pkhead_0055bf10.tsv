@@ -1,0 +1,12 @@
+# leaf ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMouse@CManager@NUISystem@@QBEPAUCMouse@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QBEAAPAVCHoverable@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@PAU?$SListNode@PAVCHoverable@NUISystem@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAEPAU?$SListNode@PAVCHoverable@NUISystem@@@2@ABQAVCHoverable@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?insert@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAEXUiterator@12@ABQAVCHoverable@2@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAEXABQAVCHoverable@2@@Z
