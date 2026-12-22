@@ -2,6 +2,7 @@
 // Leaf: ??0CBankFileAsyncData@@AAE@PAXKAAVCBankFileAsync@@@Z
 // Retail: 0x009D5D30, 179 bytes, thiscall ret 12.
 // Retail-volatile: original Finished +0x44, BufferLocked +0x45 and AllowRestart +0x46 are LF_MODIFIER(T_BOOL,flags=2) in Ego_r c09d and FableWin bd67; completion 0x009D54C0/+44, 0x009D54CC/+46 and native write 0x009D5566/+45 write them. Aborted +0x47 is ordinary bool.
+#define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CBANKFILEASYNC_DATA

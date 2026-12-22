@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14373 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 38877 landed candidate objects
+orphan check: preprocessor cache 38419 hits, 458 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38779 hits, 98 compiled ($S/orphan_cache)
+  ??0CCombatAbilityBlockingData@@QAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityData_Calls@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailSet_WeaponClass@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCombatAbilityBlockingData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1EdgeStrip@Native@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1Patch@Native@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00451b07@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CBankFileAsyncData@@6BCBaseClassNonCopyable@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CBankFileAsyncData@@6BCThreadedFileRequest@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCombatAbilityBlockingData_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCombatAbilityData_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CThreadedFileRequest@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7Movable@Native@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7Patch@Native@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAbilityBlockingData@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFileAsyncData_dtor@@YIXPAVCBankFileAsyncData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFileAsyncData_scalar_deleting_destructor@@YIPAXPAVCBankFileAsyncData@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLHFileCompletionCallback_dtor@@YIXPAUCLHFileCompletionCallback@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLHFileCompletionCallback_scalar_deleting_destructor@@YIPAXPAUCLHFileCompletionCallback@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_IsPatch@@YI_NPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CThreadedFileCallback@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InvalidateEdge@CLandscapeBackgroundPatchMethods@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InvalidateEdge@CPatchEdges@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InvalidateEdge@CPatchEdges@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lock@CCriticalSectionLock_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00be8db0@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnFileReadBegin@CThreadedFileCallback@@QAE_NHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnFileReadCompletion@CThreadedFileCallback@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Override_009d8180@CMulti_009d8180@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_009d8180@CMulti_009d8180@@W3AEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RelocateData@CLandscapeBackgroundPatch_RelocateData@@QAEXJPAX0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThreadedFileCallback@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00451b07@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CAsyncDataSet@@QAEIABQAVCBankFileAsyncData@@@Z: 0 landed objects define or reference it, 0 not cleared

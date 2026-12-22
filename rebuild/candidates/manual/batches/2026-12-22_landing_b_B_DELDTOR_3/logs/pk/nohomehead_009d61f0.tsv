@@ -1,0 +1,6 @@
+??1CThreadedFileRequest@@UAE@XZ
+??_GCMemoryAllocator@@IAEPAXI@Z
+??_GCThreadedFileRequest@@UAEPAXI@Z
+?Deallocate@CMemoryAllocator@@SIXPAX@Z
+?Destroy@CMemoryAllocator@@KIXXZ
+?GetThreadedFile@CBankFileAsync@@QBEPAVCThreadedFile@@XZ

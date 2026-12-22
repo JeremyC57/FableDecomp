@@ -1,0 +1,5 @@
+??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z
+??1?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EWeaponClass@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@I@Z

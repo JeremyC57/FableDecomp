@@ -1,25 +1,18 @@
-// CThreadedFileCallback::CThreadedFileCallback() -- base CBase() then this class's vtable
+// CThreadedFileCallback::CThreadedFileCallback() -- the base constructor 0x0099A2F0, then this class's table 0x0129B388; returns this
 // Leaf: ??0CThreadedFileCallback@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BDBE0, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CThreadedFileCallback::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x0129B388
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                           // 0x0099A2F0
-};
+// Inline-budget: #pragma inline_depth(0) round the scaffold MakeOne only, set back directly after it -- the call of the inline constructor in it stays a call and VC7.1 emits the constructor, which retail has out of line; the retail function of this row is compiled outside it.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BDBE0, 18 bytes. One of 57 bodies of this shape.
+// Model (2026-12-22, kit B_DELDTOR_3): the shared header, where the constructor is inline; this is its out-of-line copy, pick-any like those of the units that build
+//   the class. Was a strong definition on a local model, which clashed with them in the link. Retail has it directly before 0x009BDC00, 0x009BDC10 and 0x009BDC30.
+#define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+#include "engine/CThreadedFileCallback.h"
 
-struct CThreadedFileCallback : CBaseClassNonCopyable {
-    CThreadedFileCallback();
-};
-
-CThreadedFileCallback::CThreadedFileCallback()
-    : CBaseClassNonCopyable()
+namespace {
+#pragma inline_depth(0)
+// Fidelity: scaffolding, not retail: a call that is not expanded makes VC7.1 emit the constructor. Never called.
+void* MakeOne()
 {
+    return new CThreadedFileCallback;
+}
+#pragma inline_depth()
 }

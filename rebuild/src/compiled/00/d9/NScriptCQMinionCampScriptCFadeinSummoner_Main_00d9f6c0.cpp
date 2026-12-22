@@ -1,5 +1,6 @@
 // NScript::CQ_MinionCampScript::CFadeinSummoner::Main() -- a Minion Camp summoner that fades in: take scripted control, make Me an inert neutral prop with an altar effect, wait for mission stage 2, then while the stage is 2 or 3: become the hero's ally when he hits Me, keep fading (PhaseMe), re-create the altar effect when it died, and every 20-25 seconds play one of two special idles before going back to breathing; afterwards remove the effect and idle unscripted until the thread ends
 // Leaf: ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ
+// Inline-budget: #pragma inline_depth(1) round the constructor and (0) round the destructor of the filter CIsThingAlive -- retail calls 0x004ABE90 and 0x004AA840 there and expands the copy at the by-value call; plain inline and /d2inlT20 to 145, /d2inlS5 to 25 do not split them so.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
@@ -17,9 +18,9 @@
 //   +0x20, AlphaMax +0x24 (used by PhaseMe). CScriptThing copy is expanded inline at the by-value SetIsPushableByHero argument.
 // Naming wave 35: identity reg 00d9e7e5 "FadeinSummoner" in 00d9e5e0; Alloc 00d9f5b0; vtable 012d6dc8 slot 1; PDB ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@; refs=1; was under-qualified CFadeinSummoner::Main (wave3/labels_alloc.tsv); PDB ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CFadeinSummoner@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_MinionCampScript moved into NScript); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
+// Model (2026-12-22, kit B_DELDTOR_3): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with 77 slots under made-up names). The local NScript::CIsThingAlive has the three slots of 0x012C32F0.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
-enum EHeroAbility { HERO_ABILITY_NONE };
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
@@ -27,65 +28,45 @@ class CCharString { public:
 };
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
-struct CScriptThingImpl;
-struct CBase {                                          // vtable 0x01231710
-    CBase() { }                                         // out-of-line copy 0x0099A2D0
-    virtual ~CBase();                                   // 0x0099A2E0
-};
+#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
 #include "engine/C3DVector.h"
-class CScriptThing : public CBase { public:                           // vtable 0x01238C8C, 12 bytes
-    virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const;
-    virtual const C3DVector& GetPos() const;   // slot 6 (+0x18)
-    virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const; virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const;
-    virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const; virtual void s020() const;
-    virtual bool MsgIsHitBy(const CCharString& name) const;   // slot 21 (+0x54)
-    virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const; virtual void s027() const; virtual void s028() const; virtual void s029() const;
-    virtual void s030() const; virtual void s031() const; virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const; virtual void s036() const; virtual void s037() const;
-    virtual void s038() const; virtual void s039() const; virtual void s040() const;
-    virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbility ability, const CCharString& name) const;   // slot 41 (+0xa4)
-    virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const;   // slot 42 (+0xa8)
-    virtual void s043() const; virtual void s044() const; virtual void s045() const; virtual void s046() const; virtual void s047() const; virtual void s048() const; virtual void s049() const; virtual void s050() const;
-    virtual void s051() const; virtual void s052() const; virtual void s053() const; virtual void s054() const; virtual void s055() const; virtual void s056() const; virtual void s057() const; virtual void s058() const;
-    virtual void s059() const; virtual void s060() const; virtual void s061() const; virtual void s062() const; virtual void s063() const; virtual void s064() const; virtual void s065() const; virtual void s066() const;
-    virtual void s067() const; virtual void s068() const; virtual void s069() const; virtual void s070() const; virtual void s071() const; virtual void s072() const; virtual void s073() const; virtual void s074() const;
-    virtual bool IsAlive() const;   // slot 75 (+0x12c)
-    virtual bool IsDead() const { return !IsAlive(); }   // slot 76 (+0x130)
-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04
-    CScriptThing(const CScriptThing& other) : CBase(), PImp(other.PImp) { }   // out-of-line copy 0x004ABE90
-    CScriptThing& operator=(const CScriptThing& other);   // 0x008AB980
-    struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
-    CScriptThing(const CScriptThing& other, InlineCopy) : CBase(), PImp(other.PImp) { }
-    virtual ~CScriptThing();                                    // 0x004AA840
-};
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with 77 slots under made-up names)
+inline CScriptThing::~CScriptThing() { }                // 0x004AA840, expanded in the deleting destructor 0x004AB170
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // 0x004ABE90, expanded at by-value call sites
+inline bool CScriptThing::IsDead() const { return !IsAlive(); }   // 0x004AA890, expanded here
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 #include "engine/CScriptGameResourceObjectBase.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 namespace NScript {
-class __declspec(novtable) CPredicateBase
+class __declspec(novtable) CPredicateBase                // class table 0x012C2FF4; no unit of its own stores it here
 {
 public:
-    virtual void v00();
+    virtual bool operator()() const = 0;                // slot 0
+    virtual CPredicateBase* Clone() const = 0;          // slot 1
 };
 }
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
     CScriptThing m_thing;                               // +0x04 (copied and destroyed out of line)
     CIsThingAlive(const CScriptThing& thing);
-    virtual ~CIsThingAlive() { }
+    virtual bool operator()() const;                    // slot 0  0x00CDF120
+    virtual CPredicateBase* Clone() const;              // slot 1  0x00CDF130
+    virtual ~CIsThingAlive();
 };
 }
 using NScript::CIsThingAlive;
 // The filter's constructor is inlined into Main, but its CScriptThing copy stays an out-of-line call (0x004ABE90) while
 // the by-value SetIsPushableByHero argument expands the same copy constructor inline.
-#pragma inline_depth(0)
+#pragma inline_depth(1)
 inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+#pragma inline_depth(0)
+inline CIsThingAlive::~CIsThingAlive() { }                                    // the destructor 0x004AA840 is called here
 #pragma inline_depth()
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail

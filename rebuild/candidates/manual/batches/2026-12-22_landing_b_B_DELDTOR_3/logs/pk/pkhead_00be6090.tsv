@@ -1,0 +1,6 @@
+# leaf ??1Patch@Native@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1Movable@Native@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GMovable@Native@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1SubNodeBase@Native@@UAE@XZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GPatch@Native@@UAEPAXI@Z

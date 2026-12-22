@@ -1,0 +1,32 @@
+moves 29 expected 29
+
+MOVE	004512da	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ
+MOVE	00451b07	split_fixable	->	agree_descriptive	1	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+MOVE	00453572	split_unknown	->	split_fixable	2	?map@map_T_00453572@std@@QAEPAU12@XZ
+MOVE	00453de0	split_unknown	->	split_fixable	2	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+MOVE	00453e16	rtti_identified	->	agree_pdb	1	?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ
+MOVE	00453e1a	split_fixable	->	agree_pdb	1	??1CCombatAbilityBlockingData@@UAE@XZ
+MOVE	004549b2	rtti_conflict	->	agree_pdb	1	??_GCCombatAbilityBlockingData@@UAEPAXI@Z
+MOVE	00738dc0	split_fixable	->	agree_pdb	1	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z
+MOVE	00739760	split_fixable	->	agree_pdb	1	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z
+MOVE	009bdc00	agree_unverified	->	agree_pdb	1	?OnFileReadBegin@CThreadedFileCallback@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+MOVE	009bdc10	agree_unverified	->	agree_pdb	1	?OnFileReadCompletion@CThreadedFileCallback@@UAEX_N@Z
+MOVE	009bdc30	agree_unverified	->	agree_pdb	1	??_GCThreadedFileCallback@@UAEPAXI@Z
+MOVE	009d61f0	split_fixable	->	agree_pdb	1	??1CBankFileAsyncData@@UAE@XZ
+MOVE	009d7f40	split_unknown	->	agree_std	1	?erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEIABQAVCBankFileAsyncData@@@Z
+MOVE	009d80a0	standin	->	agree_pdb	1	??_GCBankFileAsyncData@@W3AEPAXI@Z
+MOVE	009d8180	rtti_identified	->	agree_pdb	1	??_GCBankFileAsyncData@@UAEPAXI@Z
+MOVE	00add5d0	agree_unverified	->	agree_std	1	??_GCLHFileCompletionCallback@@UAEPAXI@Z
+MOVE	00be5ca0	split_unknown	->	agree_pdb	1	?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+MOVE	00be6090	split_fixable	->	agree_pdb	1	??1CLandscapeBackgroundPatch@@UAE@XZ
+MOVE	00be63f0	rtti_identified	->	agree_pdb	1	?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+MOVE	00be65a0	rtti_identified	->	agree_pdb	1	?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z
+MOVE	00be8db0	rtti_identified	->	agree_pdb	1	?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z
+MOVE	00be8dc0	rtti_identified	->	agree_pdb	1	?IsPatch@CLandscapeBackgroundPatch@@EAE_NXZ
+MOVE	01232484	split_fixable	->	agree_pdb	1	
+MOVE	01232dec	split_fixable	->	agree_pdb	1	
+MOVE	0129b860	split_fixable	->	agree_pdb	1	
+MOVE	0129b8a0	split_fixable	->	agree_pdb	1	
+MOVE	0129b8b4	split_fixable	->	agree_pdb	1	
+MOVE	012a803c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

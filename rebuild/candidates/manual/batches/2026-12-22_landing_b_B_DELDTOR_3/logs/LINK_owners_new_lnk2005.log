@@ -1,0 +1,2 @@
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d85b40.obj
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d85b40.obj

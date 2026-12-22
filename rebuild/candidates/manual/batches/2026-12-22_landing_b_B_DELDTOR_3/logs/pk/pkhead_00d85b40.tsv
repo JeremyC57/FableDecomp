@@ -1,0 +1,22 @@
+# leaf ?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	0099a2f0	b	pickany	9	9	n	n	??0CBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	n	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NEQ	NEQ	00e241b0	b,c	pickany	14	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NEQ	NEQ	00cdf160	b	pickany	39	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	a,b,c	pickany	20	20	y	y	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CScriptThing@@QAE@ABV0@UInlineCopy@0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z

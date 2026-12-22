@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	9d18bf5e9ef5bf698a72ad6ffa3cb853db186813	9d18bf5e9ef5bf698a72ad6ffa3cb853db186813	same
+relocs	2	2	same
+  reloc	+7	type 20	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+  reloc	+d	type 6	??_7CCombatAbilityData@@6B@
+IDENTICAL

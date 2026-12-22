@@ -15,6 +15,14 @@ class CMovableResource;
 
 class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable {
 public:
+#ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_RELOCATEDATA
+    // Opt-in (row 0x00BE65A0): Ego_r.pdb + FableWin.pdb ?RelocateData@CPatchTesselationEdgeStrip@@QAE_NPAX0@Z. Declaration only.
+    bool RelocateData(void* oldBase, void* newBase);                     // 0x00BFC590
+#endif
+#ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_DTOR
+    // Opt-in (row 0x00BE6090): Ego_r.pdb + FableWin.pdb ??1CPatchTesselationEdgeStrip@@UAE@XZ, out of line in retail. Declaration only.
+    virtual ~CPatchTesselationEdgeStrip();                               // 0x00BFC410
+#endif
 #ifdef FABLE_RETAIL_LANDSCAPE_BUILD_DEFAULT_SECTION_PASS28
     // Ego_r and FableWin spellings, called by BuildDefaultSection at 0x00BE6B91 and 0x00BE6E49.
     void Reset(long start_pos, long size, bool vertical, class CMovableResource* owner);

@@ -6,20 +6,9 @@
 //   constructor and store the arguments around the own vtable store; retail has no identical-code folding).
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() 0x0099A2F0 (??0CBaseClassNonCopyable@@IAE@XZ, catalog-bound, PDB-confirmed).
 // Shape: the CThreadedFileCallback constructor is inline and its vtable store dead; VC7.1 schedules the +4 store before the own vtable store (the landed CLHFile::Read inline copy has the same order).
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                                    // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                           // 0x0099A300
-};
-enum EThreadedFilePriority { EThreadedFilePriority_Force32 = 0x7fffffff };
-class CThreadedFileCallback : public CBaseClassNonCopyable {   // RTTI .?AVCThreadedFileCallback@@
-public:
-    CThreadedFileCallback() { }                                 // ??0CThreadedFileCallback@@QAE@XZ (inline here)
-    virtual ~CThreadedFileCallback();
-    virtual bool OnFileReadBegin(void** buffer, EThreadedFilePriority priority);
-    virtual void OnFileReadCompletion(bool success);
-};
+// Model (2026-12-22, kit B_DELDTOR_3): CThreadedFileCallback is the shared engine/CThreadedFileCallback.h with a compiler-generated destructor, so this copy of its deleting destructor equals 0x009BDC30.
+#define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+#include "engine/CThreadedFileCallback.h"              // class table 0x0129B388; CBaseClassNonCopyable() 0x0099A2F0, ~CBaseClassNonCopyable 0x0099A300
 class CLHFileCompletionCallback : public CThreadedFileCallback {   // vtable 0x0129F084 (RTTI), 0xC bytes
 public:
     CLHFileCompletionCallback(void* callback, void* userData);

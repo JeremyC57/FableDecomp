@@ -1,0 +1,66 @@
+addr       parity           behav  name
+00453de0   WARN RELOC_NAME: ??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ -> 00453572 labelled 'std::map<T_00453572>::map'
+00453de0   RELOCATION_MATCH PASS   CCombatAbilityBlockingData
+009bdbe0   RELOCATION_MATCH PASS   CThreadedFileCallback
+009bdc30   WARN STANDIN_LEAF ??_GCThreadedFileCallback@@UAEPAXI@Z (catalog CThreadedFileCallback::`scalar_deleting_destructor'; names another function)
+009bdc30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00add1c0   RELOCATION_MATCH PASS   CLHFileCompletionCallback
+00be63f0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00be63f0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00be63f0   RELOCATION_MATCH PASS   InvalidateEdge
+00d85b40   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d85b40   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d85b40   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d85b40   RELOCATION_MATCH PASS   Main
+00add5d0   WARN STANDIN_LEAF ??_GCLHFileCompletionCallback@@UAEPAXI@Z (catalog CLHFileCompletionCallback::`scalar_deleting_destructor'; names another function)
+00add5d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  00453de0 RELOCATION_MATCH CCombatAbilityBlockingData::??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+  009bdbe0 RELOCATION_MATCH CThreadedFileCallback::??0CThreadedFileCallback@@QAE@XZ
+  009bdc30 RELOCATION_MATCH CThreadedFileCallback::??_GCThreadedFileCallback@@UAEPAXI@Z
+  00add1c0 RELOCATION_MATCH CLHFileCompletionCallback::??0CLHFileCompletionCallback@@QAE@PAX0@Z
+  00be63f0 RELOCATION_MATCH CLandscapeBackgroundPatch::?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00d85b40 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00add5d0 RELOCATION_MATCH CLHFileCompletionCallback::??_GCLHFileCompletionCallback@@UAEPAXI@Z
+addr       parity           behav  name
+00453e1a   RELOCATION_MATCH PASS   ~CCombatAbilityBlockingData
+009bdc00   MATCH            PASS   OnFileReadBegin
+009d61f0   WARN RELOC_NAME: ?GetNoAllocations@CMemoryAllocator@@QAEKXZ -> 009f1f10 labelled 'CMemoryAllocator::GetAllocationCount'
+009d61f0   RELOCATION_MATCH PASS   ~CBankFileAsyncData
+00add240   WARN SHARED_HEADER_AVAILABLE CThreadedFileObjectDesc (engine/CThreadedFileObjectDesc.h)
+00add240   RELOCATION_MATCH PASS   Read
+00be65a0   WARN SHARED_HEADER_AVAILABLE CEngineWaterBackgroundSubPatch (engine/CEngineWaterBackgroundSubPatch.h)
+00be65a0   RELOCATION_MATCH PASS   RelocateData
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d9f6c0   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00453e1a RELOCATION_MATCH CCombatAbilityBlockingData::??1CCombatAbilityBlockingData@@UAE@XZ
+  009bdc00 MATCH CThreadedFileCallback::?OnFileReadBegin@CThreadedFileCallback@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+  009d61f0 RELOCATION_MATCH CBankFileAsyncData::??1CBankFileAsyncData@@UAE@XZ
+  00add240 RELOCATION_MATCH CLHFile::?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z
+  00be65a0 RELOCATION_MATCH CLandscapeBackgroundPatch::?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z
+  00d9f6c0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CFadeinSummoner::?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ
+addr       parity           behav  name
+004549b2   WARN STANDIN_LEAF ??_GCCombatAbilityBlockingData@@UAEPAXI@Z (catalog CCombatAbilityBlockingData::`scalar_deleting_destructor'; names another function)
+004549b2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009bdc10   MATCH            PASS   OnFileReadCompletion
+009d8180   WARN STANDIN_LEAF ??_GCBankFileAsyncData@@UAEPAXI@Z (catalog CBankFileAsyncData::`scalar_deleting_destructor'; names another function)
+009d8180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be5ca0   RELOCATION_MATCH PASS   InvalidateEdge
+00d1fa00   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d1fa00   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d1fa00   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1fa00   RELOCATION_MATCH PASS   Main
+00453e16   MATCH            PASS   GetCombatAbilityDataType
+
+WINS: 6
+  004549b2 RELOCATION_MATCH CCombatAbilityBlockingData::??_GCCombatAbilityBlockingData@@UAEPAXI@Z
+  009bdc10 MATCH CThreadedFileCallback::?OnFileReadCompletion@CThreadedFileCallback@@UAEX_N@Z
+  009d8180 RELOCATION_MATCH CBankFileAsyncData::??_GCBankFileAsyncData@@UAEPAXI@Z
+  00be5ca0 RELOCATION_MATCH CLandscapeBackgroundPatch::?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00d1fa00 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditFirstWave::?Main@CBanditFirstWave@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00453e16 MATCH CCombatAbilityBlockingData::?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ

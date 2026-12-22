@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00451b07   RELOCATION_MATCH PASS   ~_Rb_tree
+00739760   RELOCATION_MATCH PASS   CCombatAbilityBlockingData
+009d80a0   WARN RELOC_NAME: ??_ECBankFileAsyncData@@UAEPAXI@Z -> 009d8180 labelled 'CBankFileAsyncData::`scalar_deleting_destructor''
+009d80a0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00be8db0   MATCH            PASS   OnPostParentRelocation
+
+WINS: 4
+  00451b07 RELOCATION_MATCH std::??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+  00739760 RELOCATION_MATCH CCombatAbilityBlockingData::??0CCombatAbilityBlockingData@@QAE@ABV0@@Z
+  009d80a0 RELOCATION_MATCH _unattributed::??_ECBankFileAsyncData@@W3AEPAXI@Z
+  00be8db0 MATCH CLandscapeBackgroundPatch::?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z
+addr       parity           behav  name
+00453e16   MATCH            PASS   GetCombatAbilityDataType
+009d5d30   RELOCATION_MATCH PASS   CBankFileAsyncData
+00add5d0   WARN STANDIN_LEAF ??_GCLHFileCompletionCallback@@UAEPAXI@Z (catalog CLHFileCompletionCallback::`scalar_deleting_destructor'; names another function)
+00add5d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be8dc0   MATCH            PASS   IsPatch
+
+WINS: 4
+  00453e16 MATCH CCombatAbilityBlockingData::?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ
+  009d5d30 RELOCATION_MATCH CBankFileAsyncData::??0CBankFileAsyncData@@AAE@PAXKAAVCBankFileAsync@@@Z
+  00add5d0 RELOCATION_MATCH CLHFileCompletionCallback::??_GCLHFileCompletionCallback@@UAEPAXI@Z
+  00be8dc0 MATCH CLandscapeBackgroundPatch::?IsPatch@CLandscapeBackgroundPatch@@EAE_NXZ
+addr       parity           behav  name
+00465c54   WARN RELOC_NAME: ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z -> 00463f3c labelled 'CPersistContext::TransferBinary_00463f3c'
+00465c54   WARN RELOC_NAME: ??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABU?$less@W4EWeaponClass@@@1@ABV?$allocator@W4EWeaponClass@@@1@@Z -> 00451add labelled 'CList_Initialize'
+00465c54   RELOCATION_MATCH PASS   Transfer
+009d5df0   RELOCATION_MATCH PASS   CBankFileAsyncData
+00be6090   RELOCATION_MATCH PASS   ~CLandscapeBackgroundPatch
+009d8180   WARN STANDIN_LEAF ??_GCBankFileAsyncData@@UAEPAXI@Z (catalog CBankFileAsyncData::`scalar_deleting_destructor'; names another function)
+009d8180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00465c54 RELOCATION_MATCH CCombatAbilityBlockDefBase::?Transfer@CCombatAbilityBlockDefBase@@UAEXAAVCPersistContext@@@Z
+  009d5df0 RELOCATION_MATCH CBankFileAsyncData::??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z
+  00be6090 RELOCATION_MATCH CLandscapeBackgroundPatch::??1CLandscapeBackgroundPatch@@UAE@XZ
+  009d8180 RELOCATION_MATCH CBankFileAsyncData::??_GCBankFileAsyncData@@UAEPAXI@Z

@@ -25,91 +25,44 @@
 //          8-aligned (`and esp,-8`); the wait is a peeled test plus a do-while that unlocks around Sleep(0), the threaded
 //          file reached through an inline accessor so the object loads before the UID push (a direct member chain pushes
 //          first); the buffer free is the inlined GFFreeFromGlobalAllocator with the buffer read into edi before the lock.
+// Model (2026-12-22, kit B_DELDTOR_3): the shared CBankFileAsyncData, CBankFileAsync and CCriticalSectionLock (were local models). The first base is CThreadedFileCallback, table 0x0129B8B4 with three slots; its destructor is compiler-generated (Ego_r.pdb, FableWin.pdb, Ego_d.pdb), so no table of that base is stored here.
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // retail stores no table of the base here (0x009D633D stores only 0x0129B860)
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#define FABLE_RETAIL_CRITICAL_SECTION_LOCK_METHODS_PASS32
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_FREERESOURCE
-#include "fable_compiler.h"
-#include "engine/CMovableResourceMemoryPool.h"   // FreeResource 0x00A62ED0 (Ego_r.pdb / FableWin.pdb ?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z)
-// NF140 (q4197 / q4198): the allocation is the inline public static CMemoryAllocator::Allocate(size, flags) of engine/CMemoryAllocator.h
-// (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
-// statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
-// PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
-// NF140 (q4197 / q4198): the frees are the inline public static CMemoryAllocator::Deallocate(block) (FableWin.pdb ?Deallocate@CMemoryAllocator@@SIXPAX@Z,
-// out of line at 0x009A4350; engine/CMemoryAllocator.h opt-in FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, the body of the landed 0x009F2B20).
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x009D7F40 declared only: no copies of it or of the range erase 0x009D7760 here
 #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
+#include "fable_compiler.h"
+#include "engine/CBankFileAsyncData.h"
+#include "engine/CBankFileAsync.h"
+#include "engine/CCriticalSectionLock.h"
+#include "engine/CMovableResourceMemoryPool.h"
 #include "engine/CMemoryAllocator.h"
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);   // import 0x0143FE1C
-
-struct CRITICAL_SECTION_Fable { unsigned char _body[0x18]; };
-struct __declspec(align(8)) CCriticalSectionLock_Retail {   // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;
-    bool                    m_locked;
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-    void Unlock();                                                                // 0x00A62960
-    void Lock();                                                                  // 0x00A62980
-};
-
-class CThreadedFile {
+class CThreadedFile {                              // no shared header: the one member this row calls
 public:
     bool RemoveObject(unsigned long uid);          // 0x0098EC90 ?RemoveObject@CThreadedFile@@QAE_NK@Z (Ego_r.pdb / FableWin.pdb)
-};
-class CBankFileAsyncData;
-struct CAsyncDataSet {                             // set<CBankFileAsyncData*> (STLport _Rb_tree)
-    void* _M_header;
-    unsigned int _M_node_count;
-    unsigned char _M_key_compare;
-    unsigned int erase(CBankFileAsyncData* const& key);   // 0x009D7F40
-};
-class CBankFileAsync { public:
-    unsigned char _pad000[0x110];
-    CThreadedFile* ThreadedFile;                   // +0x110 (counted pointer object)
-    unsigned char _pad114[0x14];
-    CAsyncDataSet AsyncDataInstances;              // +0x128
-    CAsyncDataSet ReadsToRestart;                  // +0x134
-    unsigned char _pad140[0xc];
-    CRITICAL_SECTION_Fable CriticalSection;        // +0x14c
-    CThreadedFile* GetThreadedFile() const { return ThreadedFile; }
-};
-
-// CBaseClassNonCopyable: engine/CBaseClassNonCopyable.h (via the pool header); ~CBaseClassNonCopyable 0x0099A300.
-struct CThreadedFileRequest {                      // the second base (vtable 0x0129B860): the file thread's callback interface
-    virtual ~CThreadedFileRequest() { }
-};
-class CBankFileAsyncData : public CBaseClassNonCopyable, public CThreadedFileRequest {   // vtables 0x0129B8B4 / 0x0129B8A0
-public:
-    void*                   Data;                  // +0x08
-    void*                   Buffer;                // +0x0c
-    unsigned long           Length;                // +0x10
-    unsigned long           SkipBytes;             // +0x14
-    unsigned long           ThreadedFileUID;       // +0x18
-    CMovableResourceMemoryPool* MemoryPool;        // +0x1c
-    long                    MemoryHandle;          // +0x20
-    unsigned long           InternalAllocatedBufferSize;   // +0x24
-    CBankFileAsync*         BankFile;              // +0x28
-    unsigned char           LoadDesc[0x18];        // +0x2c
-    bool                    Finished;              // +0x44
-    bool                    BufferLocked;          // +0x45
-    bool                    AllowRestart;          // +0x46
-    bool                    Aborted;               // +0x47
-    virtual ~CBankFileAsyncData();
 };
 
 CBankFileAsyncData::~CBankFileAsyncData()
 {
     if (!Aborted) {
-        CCriticalSectionLock_Retail lock(&BankFile->CriticalSection, false);
-        BankFile->AsyncDataInstances.erase(this);
-        BankFile->ReadsToRestart.erase(this);
+        CCriticalSectionLock lock(BankFile.CriticalSection, false);
+        BankFile.AsyncDataInstances.erase(this);
+        BankFile.ReadsToRestart.erase(this);
         if (ThreadedFileUID) {
-            if (!BankFile->GetThreadedFile()->RemoveObject(ThreadedFileUID)) {
+            if (!BankFile.ThreadedFile->RemoveObject(ThreadedFileUID)) {
                 do {
-                    lock.Unlock();
+                    lock.Release();
                     Sleep(0);
                     lock.Lock();
-                } while (!BankFile->GetThreadedFile()->RemoveObject(ThreadedFileUID));
+                } while (!BankFile.ThreadedFile->RemoveObject(ThreadedFileUID));
             }
         }
         if (MemoryPool && MemoryHandle != -1) {

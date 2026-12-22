@@ -1,0 +1,6 @@
+# leaf ??1CLandscapeBackgroundPatch@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CLandscapeBackgroundSubNodeBase@@UAE@XZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOHOME_EQ	NOHOME_EQ	00be8e60	nohome	pickany	38	38	n	y	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z

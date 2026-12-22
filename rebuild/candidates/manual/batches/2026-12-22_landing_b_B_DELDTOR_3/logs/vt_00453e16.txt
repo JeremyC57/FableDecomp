@@ -1,0 +1,5 @@
+00453e16.obj ??_7CCombatAbilityBlockingData@@6B@ retail 01232dec slots 4 OK notes 0
+  0 OK 004549b2 ??_ECCombatAbilityBlockingData@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e16.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

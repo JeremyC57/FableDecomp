@@ -1,0 +1,8 @@
+# leaf ?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThreadedFileCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThreadedFileCallback@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CThreadedFileObjectDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CLHFileCompletionCallback@@QAE@PAVCFileReadCallback@LHA@@PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+EQ	EQ	009bdc30	b,c	pickany	30	30	n	n	??_GCThreadedFileCallback@@UAEPAXI@Z
+EQ	EQ	00add5d0	b,c	pickany	30	30	n	y	??_GCLHFileCompletionCallback@@UAEPAXI@Z

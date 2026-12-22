@@ -1,0 +1,7 @@
+??1CMovableResource@@UAE@XZ
+??1CThreadedFileCallback@@UAE@XZ
+??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+??_GCMemoryAllocator@@IAEPAXI@Z
+?Deallocate@CMemoryAllocator@@SIXPAX@Z
+?Destroy@CMemoryAllocator@@KIXXZ
+?erase@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEIABQAVCBankFileAsyncData@@@Z

@@ -1,0 +1,13 @@
+# leaf ??0CBankFileAsyncData@@AAE@PAXKAAVCBankFileAsync@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThreadedFileCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CThreadedFileCallback@@UAE@XZ
+NEQ	NEQ	009bdc30	b,c	pickany	36	30	n	n	??_GCThreadedFileCallback@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CThreadedFileObjectDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@U?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@1@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@QAE@ABU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Nonconst_traits@PAVCBankFileAsyncData@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?insert@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@_N@2@ABQAVCBankFileAsyncData@@@Z
+EQ	EQ	009d8180	b,c	pickany	30	30	n	y	??_GCBankFileAsyncData@@UAEPAXI@Z
+EQ	EQ	009d80a0	b,c	pickany	8	8	n	y	??_ECBankFileAsyncData@@W3AEPAXI@Z
