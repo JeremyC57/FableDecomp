@@ -1,0 +1,1556 @@
+diff --git a/rebuild/src/compiled/00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580.cpp b/rebuild/src/compiled/00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580.cpp
+index d3e9bed18c..c8bd21fd7f 100644
+--- a/rebuild/src/compiled/00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580.cpp
++++ b/rebuild/src/compiled/00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580.cpp
+@@ -1,47 +1,25 @@
+-// CArray<NThingManager::CEntityScriptInfo>::DeallocateMemory() -- release the array's storage: erase every element, detach and zero the three pointers, destroy the detached range and free the block
+-// Leaf: ?DeallocateMemory@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052C580, length 123 bytes (+ int3 padding); called twice by NThingManager::CEntityRuntimePersistence::Clear 0x005236F0 (landed; its two persistent entity-script
+-// arrays). The manifest's CArray<std::pair<unsigned long,...>> label is propagated; `imul 2AAAAAABh ; sar 2` is the 24-byte stride.
+-// Callees: the element copy-down 0x0052BD10 (__fastcall: first in ecx, last in edx, result + an empty tag + a null word on the
+-// stack), the range destroy 0x0052BD70 (__fastcall first, last, tag), free 0x00BFEA14.
+-// Shape: the CArray<CMapInfo>::DeallocateMemory 0x0051A350 form (same TU-independent template): erase(begin(), end()) is
+-// `copy(end, end, begin)` + the destroy of the left-over tail + the finish store; the detach goes through `Exchange(slot, 0)`
+-// (a store through a `T*&` keeps the member reload after it); both empty tags are one-byte temporaries homed in the
+-// `push ecx` frame word.
+-extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
+-
+-struct CEntityScriptInfo {                      // 0x18 bytes (NThingManager, landed Clear 0x005236F0)
+-    unsigned char _body[0x18];
+-};
+-struct SCopyTag { SCopyTag() { } };
+-struct __false_type { __false_type() { } };
+-
+-CEntityScriptInfo* __fastcall CopyDown(CEntityScriptInfo* first, CEntityScriptInfo* last, CEntityScriptInfo* result, const SCopyTag& tag, long* distance);   // 0x0052BD10
+-void __fastcall DestroyRange(CEntityScriptInfo* first, CEntityScriptInfo* last, const __false_type& tag);   // 0x0052BD70
+-
+-template<class T> class CArray { public:
+-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+-    unsigned long capacity() const { return (unsigned long)(_M_end_of_storage - _M_start); }
+-    void erase(T* f, T* l)
+-    {
+-        T* i = CopyDown(l, _M_finish, f, SCopyTag(), (long*)0);
+-        DestroyRange(i, _M_finish, __false_type());
+-        _M_finish = i;
+-    }
+-    void DeallocateMemory();
+-};
+-
+-template<class P> P Exchange(P& slot, P value) { P old = slot; slot = value; return old; }
+-
+-template<> void CArray<CEntityScriptInfo>::DeallocateMemory()
++// CArray<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::DeallocateMemory() -- release the storage: erase every element, then swap the storage out into an empty array
++// Leaf: ?DeallocateMemory@?$CArray@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052C580, length 123 bytes (+ int3 padding); called twice by CEntityRuntimePersistence::Clear 0x005236F0.
++// Callees: __copy 0x0052BD10, __destroy_aux 0x0052BD70 (both `__fastcall`), free 0x00BFEA14.
++// Form: the body of the landed CArray<CCharString>::DeallocateMemory 0x009D3FB0, on the real element type.
++#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template<class T> void CArray<T>::DeallocateMemory()
+ {
+-    if (capacity() > 0) {
+-        erase(_M_start, _M_finish);
+-        CEntityScriptInfo* p = Exchange(_M_start, (CEntityScriptInfo*)0);
+-        CEntityScriptInfo* l = Exchange(_M_finish, (CEntityScriptInfo*)0);
+-        _M_end_of_storage = 0;
+-        DestroyRange(p, l, __false_type());
+-        if (p)
+-            free(p);
++    if (this->capacity() > 0) {
++        this->clear();
++        CArray<T> empty;
++        this->swap(empty);
+     }
+-}
+\ No newline at end of file
++}
++template void CArray<TElement>::DeallocateMemory();
+diff --git a/rebuild/src/compiled/00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0.cpp b/rebuild/src/compiled/00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0.cpp
+index 5ee8805329..aae857f1b3 100644
+--- a/rebuild/src/compiled/00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0.cpp
++++ b/rebuild/src/compiled/00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0.cpp
+@@ -1,73 +1,14 @@
+-// CKeyedTablePair::~CKeyedTablePair() -- implicit destructor of a non-polymorphic record holding two STLport vectors of the same 8-byte element (+0x00, +0x0c) and an STLport map (header +0x18, count +0x1c): clear and free the tree, then destroy and free the second and the first vector
+-// Leaf: ??1CKeyedTablePair
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052C4B0, length 135 bytes. Catalogued as
+-// CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures (a propagated label): its callers (0x005234A2, 0x00524892) are
+-// the record's deleting destructors; the record's real name is not recoverable from the bodies.
+-// Callees: the tree's recursive _M_erase(root) @ 0x00527860 (__fastcall on the tree), the element range destroy @ 0x0052BD70
+-// (__fastcall: first in ecx, last in edx, the empty allocator tag by reference on the stack, twice), free @ 0x00BFEA14.
+-// Shape: the same STLport member destructors as the record destructor @ 0x0048D7C0 (members die in reverse order; STLport
+-// `clear()` re-reads the header for every store; each block is freed only when non-null; the tag temporaries share the
+-// high byte of the `push ecx` frame word).
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-struct SScalarTag {
+-    SScalarTag() { }
+-};
+-
+-struct SRbNodeBase {
+-    long         m_color;                          // +0x00
+-    SRbNodeBase* m_pParent;                        // +0x04 (the header's parent is the root)
+-    SRbNodeBase* m_pLeft;                          // +0x08 (the header's left is the leftmost)
+-    SRbNodeBase* m_pRight;                         // +0x0c (the header's right is the rightmost)
+-};
+-
+-struct CRbTree_0052c4b0 {
+-    SRbNodeBase*  m_pHeader;                       // +0x00
+-    unsigned long m_nodeCount;                     // +0x04
+-    void Erase(SRbNodeBase* root);                 // 0x00527860
+-    void clear()
+-    {
+-        if (m_nodeCount != 0) {
+-            Erase(m_pHeader->m_pParent);
+-            m_pHeader->m_pLeft = m_pHeader;
+-            m_pHeader->m_pParent = 0;
+-            m_pHeader->m_pRight = m_pHeader;
+-            m_nodeCount = 0;
+-        }
+-    }
+-    ~CRbTree_0052c4b0()
+-    {
+-        clear();
+-        if (m_pHeader)
+-            free(m_pHeader);
+-    }
+-};
+-
+-struct SKeyedDefString {                           // 8-byte element with a non-trivial destructor (destroyed out of line)
+-    unsigned long m_key;
+-    void*         m_pString;
+-};
+-void __fastcall DestroyRange_0052bd70(SKeyedDefString* first, SKeyedDefString* last, const SScalarTag& tag);   // 0x0052BD70
+-
+-struct CKeyedDefStringVector {
+-    SKeyedDefString* m_pFirst;
+-    SKeyedDefString* m_pLast;
+-    SKeyedDefString* m_pEnd;
+-    ~CKeyedDefStringVector()
+-    {
+-        DestroyRange_0052bd70(m_pFirst, m_pLast, SScalarTag());
+-        if (m_pFirst)
+-            free(m_pFirst);
+-    }
+-};
+-
+-struct CKeyedTablePair {
+-    CKeyedDefStringVector m_first;                 // +0x00
+-    CKeyedDefStringVector m_second;                // +0x0c
+-    CRbTree_0052c4b0      m_index;                 // +0x18 (header +0x18, count +0x1c)
+-    ~CKeyedTablePair();
+-};
+-
+-CKeyedTablePair::~CKeyedTablePair()
++// NThingManager::CEntityRuntimePersistence::~CEntityRuntimePersistence() -- destroys the map of dead entities, then the two arrays of entity script records
++// Leaf: ??1CEntityRuntimePersistence@NThingManager@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0052C4B0. Ego_r.pdb / FableWin.pdb name; callers 0x00523440 and SaveGameState 0x00524290.
++// Callees: _Rb_tree::_M_erase 0x00527860, __destroy_aux 0x0052BD70 (twice), free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_DTOR_DECL
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++
++NThingManager::CEntityRuntimePersistence::~CEntityRuntimePersistence()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_Clear_005236f0.cpp b/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_Clear_005236f0.cpp
+index 650d2a6ec1..6491c383e1 100644
+--- a/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_Clear_005236f0.cpp
++++ b/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_Clear_005236f0.cpp
+@@ -1,84 +1,24 @@
+-// NThingManager::CEntityRuntimePersistence::Clear() -- empty both persistent entity-script arrays (releasing their storage) and the persisted-dead-entity map
++// NThingManager::CEntityRuntimePersistence::Clear() -- empties the two arrays of entity script records and releases their storage, then empties the map of dead entities
+ // Leaf: ?Clear@CEntityRuntimePersistence@NThingManager@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005236F0, length 158 bytes. The catalog label "CDrawQuestInfo::OracleSymbolPopBack" is
+-// propagated: the body clears two 24-byte-element arrays and a red-black tree, and its callers are CEntityRuntimePersistence
+-// ::LoadFromGameStateScript (0x005248B0) and its neighbours (0x00524340, 0x00524ECE), all with the persistence object as `this`.
+-// Callees (per array, twice): `__fastcall _Move(first, last, dest, tag, bool)` @ 0x0052BD10, `__fastcall _Destroy(first, last, tag)`
+-// @ 0x0052BD70, CArray<CEntityScriptInfo>::DeallocateMemory() @ 0x0052C580; the map's _Erase(node*) @ 0x00527860.
+-// Layout: PDB NThingManager::CEntityRuntimePersistence: LevelPersistentEntityScripts +0, GamePersistentEntityScripts +0x10,
+-// PersistedDeadEntities +0x20 -> retail +0, +0xc, +0x18 (12-byte arrays; the map is head pointer +0x18, node count +0x1c, as the
+-// landed AddPersistedDeadEntity 0x00520330). Tree nodes: parent +4, leftmost/left +8, rightmost/right +0xc.
+-// Shape: each array clear is the inlined VC `erase(begin(), end())` (last read before first, the moved-to end kept in a callee-saved
+-// register, both empty tag temporaries homed in the high byte of the one `push ecx` frame slot, no empty-range test) followed by
+-// the out-of-line DeallocateMemory; the map clear only runs for a non-empty map: erase from the root, then leftmost = head,
+-// root = 0, rightmost = head (the head re-read for every store), count = 0.
+-struct SMoveTag_005236f0 { SMoveTag_005236f0() { } };
+-struct SAllocatorTag_005236f0 { SAllocatorTag_005236f0() { } };
+-
+-namespace NThingManager {
+-
+-struct CEntityScriptInfo { unsigned char _body[0x18]; };   // 24 bytes
+-
+-CEntityScriptInfo* __fastcall Move_0052bd10(CEntityScriptInfo* first, CEntityScriptInfo* last, CEntityScriptInfo* dest,
+-                                            const SMoveTag_005236f0& tag, bool overlap);   // 0x0052BD10
+-void __fastcall Destroy_0052bd70(CEntityScriptInfo* first, CEntityScriptInfo* last,
+-                                 const SAllocatorTag_005236f0& allocator);              // 0x0052BD70
+-
+-struct CArray_EntityScriptInfo {                   // CArray<CEntityScriptInfo>: retail vector, three words
+-    CEntityScriptInfo* m_first;
+-    CEntityScriptInfo* m_last;
+-    CEntityScriptInfo* m_end;
+-    void DeallocateMemory();                       // 0x0052C580
+-    void Clear()
+-    {
+-        CEntityScriptInfo* last = m_last;
+-        CEntityScriptInfo* first = m_first;
+-        CEntityScriptInfo* kept = Move_0052bd10(last, last, first, SMoveTag_005236f0(), false);
+-        Destroy_0052bd70(kept, m_last, SAllocatorTag_005236f0());
+-        m_last = kept;
+-        DeallocateMemory();
+-    }
+-};
+-
+-struct SDeadEntityNode {
+-    long             _color;                       // +0x00
+-    SDeadEntityNode* _parent;                      // +0x04
+-    SDeadEntityNode* _left;                        // +0x08
+-    SDeadEntityNode* _right;                       // +0x0c
+-};
+-
+-struct CRetailDeadEntityMap {                      // map<unsigned __int64, CPersistedDeadEntity>: head node, size
+-    SDeadEntityNode* m_pHead;
+-    unsigned long    m_size;
+-    SDeadEntityNode*& _Root() { return m_pHead->_parent; }
+-    SDeadEntityNode*& _Lmost() { return m_pHead->_left; }
+-    SDeadEntityNode*& _Rmost() { return m_pHead->_right; }
+-    void _Erase(SDeadEntityNode* node);            // 0x00527860
+-    void clear()
+-    {
+-        if (m_size != 0) {
+-            _Erase(_Root());
+-            _Lmost() = m_pHead;
+-            _Root() = 0;
+-            _Rmost() = m_pHead;
+-            m_size = 0;
+-        }
+-    }
+-};
+-
+-class CEntityRuntimePersistence { public:
+-    CArray_EntityScriptInfo LevelPersistentEntityScripts;   // +0x00
+-    CArray_EntityScriptInfo GamePersistentEntityScripts;    // +0x0c
+-    CRetailDeadEntityMap    PersistedDeadEntities;          // +0x18
+-    long                    SaveFormatVersion;              // +0x20
+-    void Clear();
+-};
+-
+-void CEntityRuntimePersistence::Clear()
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005236F0. Ego_r.pdb / FableWin.pdb name.
++// Callees: __copy 0x0052BD10, __destroy_aux 0x0052BD70, CArray::DeallocateMemory 0x0052C580 (each twice), _Rb_tree::_M_erase 0x00527860.
++#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_LOADSCRIPT
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++
++void NThingManager::CEntityRuntimePersistence::Clear()
+ {
+-    LevelPersistentEntityScripts.Clear();
+-    GamePersistentEntityScripts.Clear();
++    LevelPersistentEntityScripts.clear();
++    LevelPersistentEntityScripts.DeallocateMemory();
++    GamePersistentEntityScripts.clear();
++    GamePersistentEntityScripts.DeallocateMemory();
+     PersistedDeadEntities.clear();
+ }
+-
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/52/STLVector24symbol24_InsertGrow0052c150_0052c150.cpp b/rebuild/src/compiled/00/52/STLVector24symbol24_InsertGrow0052c150_0052c150.cpp
+index 20fc411bc7..10e1e7e00e 100644
+--- a/rebuild/src/compiled/00/52/STLVector24symbol24_InsertGrow0052c150_0052c150.cpp
++++ b/rebuild/src/compiled/00/52/STLVector24symbol24_InsertGrow0052c150_0052c150.cpp
+@@ -1,46 +1,16 @@
+-// 0052c150 STL::Vector24_symbol24::InsertGrow_0052c150
++// std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::_M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend) -- STLport grow and insert
+ // Flags: /O2 /Oy /Gr
+-// Leaf: InsertGrow
+-// Layout: element stride24 derived from retail pointer division and allocation; concrete identity uncertain except cited caller.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-struct Tag_0052c150 {Tag_0052c150(){}};
+-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
+-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
+-// Layout: CSymbolInfo has string+0, vector12+4, int+16, byte+20; stride24, caller CSymbolMap::Insert.
+-struct Inner_0052c150{int* start;int* finish;int* end;Inner_0052c150():start(0),finish(0),end(0){}Inner_0052c150(const Inner_0052c150&);~Inner_0052c150();};
+-struct Element_0052c150{CCharString name;Inner_0052c150 vector;int kind;char flag;Element_0052c150(){}FABLE_FORCEINLINE Element_0052c150(const Element_0052c150& o):name(o.name),vector(o.vector),kind(o.kind),flag(o.flag){}};
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct Vector_0052c150 {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void InsertGrow(T*,const T&,const Tag_0052c150&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) Element_0052c150* __fastcall UninitializedCopy(const Element_0052c150* first,const Element_0052c150* last,Element_0052c150* out,const Tag_0052c150&) {
+- for(;first!=last;++first,++out)if(out)new(out)Element_0052c150(*first);
+- return out;
+-}
+-__declspec(noinline) Element_0052c150* __fastcall UninitializedFill(Element_0052c150* out,unsigned int count,const Element_0052c150& value,const Tag_0052c150&) {
+- for(;count;--count,++out)if(out)new(out)Element_0052c150(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall DestroyRange(Element_0052c150* first,Element_0052c150* last,const Tag_0052c150&) {
+- for(;first!=last;++first)first->~Element_0052c150();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& Max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void Vector_0052c150<T>::InsertGrow(T* position,const T& value,const Tag_0052c150&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+Max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=UninitializedCopy(start,position,newStart,Tag_0052c150());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=UninitializedFill(newFinish,count,value,Tag_0052c150());
+- if(!atEnd)newFinish=UninitializedCopy(position,finish,newFinish,Tag_0052c150());
+- DestroyRange(start,finish,Tag_0052c150());if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void Vector_0052c150<Element_0052c150>::InsertGrow(Element_0052c150*,const Element_0052c150&,const Tag_0052c150&,unsigned int,bool);
+\ No newline at end of file
++// Leaf: ?_M_insert_overflow@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@IAEXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV345@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052C150. Caller: 0x0052C300 (_M_fill_insert).
++// Callees: __uninitialized_copy @ 0x0052BBE0, __uninitialized_fill_n @ 0x0052B510, __destroy_aux @ 0x0052BD70.
++// Layout: CEntityScriptInfo (Ego_r.pdb, 24 bytes): Script +0x00, SaveData +0x04, UncompressedSize +0x10, Valid +0x14.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template void std::vector<TElement>::_M_insert_overflow(TElement*, const TElement&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/52/STL_destroyauxCEntityScriptInfo_0052bd70.cpp b/rebuild/src/compiled/00/52/STL_destroyauxCEntityScriptInfo_0052bd70.cpp
+index 6ec1ad0efa..b728435fdd 100644
+--- a/rebuild/src/compiled/00/52/STL_destroyauxCEntityScriptInfo_0052bd70.cpp
++++ b/rebuild/src/compiled/00/52/STL_destroyauxCEntityScriptInfo_0052bd70.cpp
+@@ -1,5 +1,5 @@
+ // std::__destroy_aux<CEntityScriptInfo*>(first, last, const __false_type&) -- STLport range destroy of NThingManager::CEntityRuntimePersistence::CEntityScriptInfo records: run each element's destructor from first to last (free the SaveData buffer, destroy the Script string)
+-// Leaf: ??$__destroy_aux
++// Leaf: ??$__destroy_aux@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0052BD70, 51 bytes, `ret 4` (/Gr `__fastcall`: first in ecx, last in edx, the
+ //   `__false_type` reference on the stack).
+ // Callees: free 0x00BFEA14 (the STLport malloc allocator's deallocate in ~_Vector_base), ~CCharString 0x0099EAE0.
+@@ -12,105 +12,18 @@
+ // Shape: STLport 4.x `for ( ; __first != __last; ++__first) _Destroy(&*__first);` with the implicit ~CEntityScriptInfo
+ //   inlined: ~vector<unsigned char> (trivial element destroy, then ~_Vector_base's `if (_M_start != 0) deallocate`) and the
+ //   out-of-line ~CCharString. An explicit instantiation emits only this function.
+-extern "C" void* __cdecl malloc(unsigned int size);                       // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CCharString {
+-public:
+-    void* PData;                                                          // CBasicString<char>* (4 bytes)
+-    CCharString(const CCharString& other);                                // 0x0099EC30
+-    ~CCharString();                                                       // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);                     // 0x0099EFB0
+-};
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result :
+-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+-        ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class _Tp> class allocator {                                    // STLport allocator over the malloc allocator: empty
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {                     // the end-of-storage word over the empty allocator
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(unsigned int __n, const _Alloc& __a)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(__n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + __n;
+-    }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                                        // +0x0
+-    _Tp* _M_finish;                                                       // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;               // +0x8
+-};
+-
+-template <class _Tp> inline _Tp* __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
+-{
+-    return (_Tp*)__copy_trivial(__first, __last, __result);
+-}
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Alloc allocator_type;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    vector(const vector& __x) : _Vector_base<_Tp, _Alloc>(__x.size(), __x.get_allocator())
+-    {
+-        this->_M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start, __true_type());
+-    }
+-    ~vector() { }
+-    vector& operator=(const vector& __x);                                 // 0x005295B0 (vector<unsigned char>)
+-};
+-}
+-
+-template <class T> class CArray : public std::vector<T> {               // retail CArray<T>: an STLport vector (12 bytes)
+-};
+-
+-namespace NThingManager {
+-struct CEntityScriptInfo {                                                // NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, 24 bytes
+-    CCharString          Script;                                          // +0x00
+-    CArray<unsigned char> SaveData;                                       // +0x04 (PDB 16 bytes, retail 12)
+-    long                 UncompressedSize;                                // +0x10
+-    bool                 Valid;                                           // +0x14
+-};
+-}
+-using NThingManager::CEntityScriptInfo;
+-
+-namespace std {
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-// STLport 4.x __destroy_aux; the algorithm TU is compiled /Gr, so the template is __fastcall.
+-template <class _ForwardIterator>
+-inline void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template void __fastcall __destroy_aux<CEntityScriptInfo*>(CEntityScriptInfo*, CEntityScriptInfo*, const __false_type&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template void __fastcall std::__destroy_aux<TElement*>(TElement*, TElement*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/52/STL_fill_0052bca0.cpp b/rebuild/src/compiled/00/52/STL_fill_0052bca0.cpp
+index 12ed771489..89f884e49a 100644
+--- a/rebuild/src/compiled/00/52/STL_fill_0052bca0.cpp
++++ b/rebuild/src/compiled/00/52/STL_fill_0052bca0.cpp
+@@ -1,5 +1,5 @@
+ // std::fill(NThingManager::CEntityRuntimePersistence::CEntityScriptInfo* first, NThingManager::CEntityRuntimePersistence::CEntityScriptInfo* last, const NThingManager::CEntityRuntimePersistence::CEntityScriptInfo& value) -- assign one entity-script save record to every element of a range
+-// Leaf: ??$fill@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@
++// Leaf: ??$fill@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0ABV123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052BCA0, 62 bytes, `__fastcall` (first ecx, last edx, value pointer
+ //   on the stack), `ret 4`.
+ // Identity: 24-byte stride = {CCharString +0 (0x0099EFB0), 12-byte member +4 assigned through 0x005295B0 (a vector
+@@ -10,42 +10,18 @@
+ //   One caller, 0x0052C410.
+ // Callees: CCharString::operator= @ 0x0099EFB0, CArray<unsigned char>::operator= @ 0x005295B0.
+ // Shape: STLport fill with CEntityScriptInfo's implicit operator= inline, member by member; &val.SaveData hoisted.
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);    // 0x0099EFB0
+-};
+-template <class T> class CArray {                        // STLport vector, 12 bytes
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    CArray& operator=(const CArray& other);              // 0x005295B0 for unsigned char
+-};
+-
+-namespace NThingManager {
+-class CEntityRuntimePersistence {
+-public:
+-    class CEntityScriptInfo {                            // 24 bytes
+-    public:
+-        CCharString           Script;                    // +0x00
+-        CArray<unsigned char> SaveData;                  // +0x04
+-        long                  UncompressedSize;          // +0x10
+-        bool                  Valid;                     // +0x14
+-    };
+-};
+-}
+-typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo CEntityScriptInfo;
+-
+-namespace std {
+-// STLport 4.6 fill; the algorithm templates are __fastcall here (first/last in ecx/edx, callee pops the value pointer).
+-template <class _ForwardIter, class _Tp>
+-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{
+-    for ( ; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-}
+-
+-template void __fastcall std::fill<CEntityScriptInfo*, CEntityScriptInfo>(CEntityScriptInfo*, CEntityScriptInfo*, const CEntityScriptInfo&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template void __fastcall std::fill<TElement*,TElement>(TElement*, TElement*, const TElement&);
+diff --git a/rebuild/src/compiled/00/52/STL_uninitializedcopyconstCEntityScriptInfoCEntitySc_0052bbe0.cpp b/rebuild/src/compiled/00/52/STL_uninitializedcopyconstCEntityScriptInfoCEntitySc_0052bbe0.cpp
+index 18be5775b8..ca0317df58 100644
+--- a/rebuild/src/compiled/00/52/STL_uninitializedcopyconstCEntityScriptInfoCEntitySc_0052bbe0.cpp
++++ b/rebuild/src/compiled/00/52/STL_uninitializedcopyconstCEntityScriptInfoCEntitySc_0052bbe0.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_copy<const CEntityScriptInfo*, CEntityScriptInfo*>(first, last, result, const __false_type&) -- STLport uninitialized copy of NThingManager::CEntityRuntimePersistence::CEntityScriptInfo records: copy-construct each source element into raw storage from result on, return the end of the constructed range
+-// Leaf: ??$__uninitialized_copy
++// Leaf: ??$__uninitialized_copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0052BBE0, 145 bytes, `ret 8` (/Gr `__fastcall`: first in ecx, last in edx; result and
+ //   the `__false_type` reference on the stack).
+ // Callees: CCharString copy ctor 0x0099EC30, malloc 0x00BFEA0E and memmove 0x00BFEAE6 (the inlined STLport
+@@ -14,109 +14,18 @@
+ //   with `mov eax,0` (keeps the size compare's flags), the malloc of the byte count unless zero, start/finish/end set, then
+ //   the memmove of the source bytes. VC strength-reduces the destination into a second pointer at element + 8
+ //   (`[esi-4]`, `[esi]`, `[esi+4]`). An explicit instantiation emits only this function.
+-extern "C" void* __cdecl malloc(unsigned int size);                       // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CCharString {
+-public:
+-    void* PData;                                                          // CBasicString<char>* (4 bytes)
+-    CCharString(const CCharString& other);                                // 0x0099EC30
+-    ~CCharString();                                                       // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);                     // 0x0099EFB0
+-};
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result :
+-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+-        ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class _Tp> class allocator {                                    // STLport allocator over the malloc allocator: empty
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {                     // the end-of-storage word over the empty allocator
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(unsigned int __n, const _Alloc& __a)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(__n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + __n;
+-    }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                                        // +0x0
+-    _Tp* _M_finish;                                                       // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;               // +0x8
+-};
+-
+-template <class _Tp> inline _Tp* __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
+-{
+-    return (_Tp*)__copy_trivial(__first, __last, __result);
+-}
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Alloc allocator_type;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    vector(const vector& __x) : _Vector_base<_Tp, _Alloc>(__x.size(), __x.get_allocator())
+-    {
+-        this->_M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start, __true_type());
+-    }
+-    ~vector() { }
+-    vector& operator=(const vector& __x);                                 // 0x005295B0 (vector<unsigned char>)
+-};
+-}
+-
+-template <class T> class CArray : public std::vector<T> {               // retail CArray<T>: an STLport vector (12 bytes)
+-};
+-
+-namespace NThingManager {
+-struct CEntityScriptInfo {                                                // NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, 24 bytes
+-    CCharString          Script;                                          // +0x00
+-    CArray<unsigned char> SaveData;                                       // +0x04 (PDB 16 bytes, retail 12)
+-    long                 UncompressedSize;                                // +0x10
+-    bool                 Valid;                                           // +0x14
+-};
+-}
+-using NThingManager::CEntityScriptInfo;
+-
+-namespace std {
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-// STLport 4.x __uninitialized_copy for a non-trivial element; the algorithm TU is compiled /Gr, so it is __fastcall.
+-template <class _InputIter, class _ForwardIter>
+-inline _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+-                                                    const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template CEntityScriptInfo* __fastcall __uninitialized_copy<const CEntityScriptInfo*, CEntityScriptInfo*>(
+-    const CEntityScriptInfo*, const CEntityScriptInfo*, CEntityScriptInfo*, const __false_type&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template TElement* __fastcall std::__uninitialized_copy<TElement*,TElement*>(TElement*, TElement*, TElement*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/52/STL_uninitializedfilln_0052b510.cpp b/rebuild/src/compiled/00/52/STL_uninitializedfilln_0052b510.cpp
+index 9ef29174a2..ee6d10f80f 100644
+--- a/rebuild/src/compiled/00/52/STL_uninitializedfilln_0052b510.cpp
++++ b/rebuild/src/compiled/00/52/STL_uninitializedfilln_0052b510.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_fill_n(CEntityScriptInfo* first, unsigned int n, const CEntityScriptInfo& x, const __false_type&) -- STLport uninitialized fill of n entity script persistence records into raw storage: copy-construct x into each slot in place
+-// Leaf: ??$__uninitialized_fill_n@PAVCEntityScriptInfo@
++// Leaf: ??$__uninitialized_fill_n@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@IABV123@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0052B510, 153 bytes, `ret 8` (/Gr algorithm TU, explicit __fastcall here: first in
+ //   ecx, n in edx, then &x and the __false_type tag on the stack).
+ // Callers: 0x0052BCEA, 0x0052C1FB (in 0x0052C150, the vector's _M_insert_overflow) and 0x0052C3D3 (in 0x0052C300,
+@@ -11,112 +11,18 @@
+ // Shape: STLport 4.x `__uninitialized_fill_n(..., __false_type)` verbatim: the count runs down in a register, each pass
+ //   is placement new of the implicit copy constructor (CCharString copy, then the SaveData vector's _Vector_base(n, a)
+ //   and trivial memmove copy inline).
+-extern "C" void* __cdecl malloc(unsigned int size);                       // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CCharString {
+-public:
+-    void* PData;                                                          // CBasicString<char>* (4 bytes)
+-    CCharString(const CCharString& other);                                // 0x0099EC30
+-    ~CCharString();                                                       // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);                     // 0x0099EFB0
+-};
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result :
+-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+-        ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class _Tp> class allocator {                                    // STLport allocator over the malloc allocator: empty
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {                     // the end-of-storage word over the empty allocator
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(unsigned int __n, const _Alloc& __a)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(__n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + __n;
+-    }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                                        // +0x0
+-    _Tp* _M_finish;                                                       // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;               // +0x8
+-};
+-
+-template <class _Tp> inline _Tp* __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
+-{
+-    return (_Tp*)__copy_trivial(__first, __last, __result);
+-}
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Alloc allocator_type;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    vector(const vector& __x) : _Vector_base<_Tp, _Alloc>(__x.size(), __x.get_allocator())
+-    {
+-        this->_M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start, __true_type());
+-    }
+-    ~vector() { }
+-    vector& operator=(const vector& __x);                                 // 0x005295B0 (vector<unsigned char>)
+-};
+-}
+-
+-template <class T> class CArray : public std::vector<T> {               // retail CArray<T>: an STLport vector (12 bytes)
+-};
+-
+-namespace NThingManager {
+-class CEntityRuntimePersistence {
+-public:
+-    class CEntityScriptInfo {                                             // Ego_r.pdb, 24 bytes in retail
+-    public:
+-        CCharString           Script;                                     // +0x00
+-        CArray<unsigned char> SaveData;                                   // +0x04 (PDB 16 bytes, retail 12)
+-        long                  UncompressedSize;                           // +0x10
+-        bool                  Valid;                                      // +0x14
+-    };
+-};
+-}
+-typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo CEntityScriptInfo;
+-
+-namespace std {
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-// STLport 4.x __uninitialized_fill_n for a non-trivial element; the algorithm TU is compiled /Gr, so it is __fastcall.
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template CEntityScriptInfo* __fastcall __uninitialized_fill_n<CEntityScriptInfo*, unsigned int, CEntityScriptInfo>(
+-    CEntityScriptInfo*, unsigned int, const CEntityScriptInfo&, const __false_type&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template TElement* __fastcall std::__uninitialized_fill_n<TElement*,unsigned int,TElement>(TElement*, unsigned int, const TElement&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/52/STLvectorNThingManagerCEntityRuntimePersistenceCEntityScriptInfo_operator_0052bff0.cpp b/rebuild/src/compiled/00/52/STLvectorNThingManagerCEntityRuntimePersistenceCEntityScriptInfo_operator_0052bff0.cpp
+index 308a6336cd..a3ca4c1311 100644
+--- a/rebuild/src/compiled/00/52/STLvectorNThingManagerCEntityRuntimePersistenceCEntityScriptInfo_operator_0052bff0.cpp
++++ b/rebuild/src/compiled/00/52/STLvectorNThingManagerCEntityRuntimePersistenceCEntityScriptInfo_operator_0052bff0.cpp
+@@ -1,38 +1,16 @@
+-// 0052bff0 std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::operator=
++// std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::operator=(const vector&) -- STLport vector assignment of entity script persistence records
+ // Flags: /O2 /Oy /W3 
+-// Leaf: ??4?$vector@UCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@
+-#include <stdlib.h>
+-#include <new>
+-namespace X_0052bff0 {
+-// Layout: 0052b5e0 assigns CCharString+0, nested vector+0x04, scalar+0x10,
+-// bool+0x14, stride0x18; vector pointers+0x00,+0x04,+0x08.
+-// Nested byte-vector verified by 005295b0 byte-count allocation and memmove.
+-} // (hoisted to global scope: naming wave 9)
+-class CCharString{ public:void*p;CCharString();CCharString(const CCharString&);~CCharString();const CCharString&operator=(const CCharString&);};
+-namespace X_0052bff0 {
+-template<class T>struct CArray;
+-template<>struct CArray<unsigned char>{unsigned char*first,*last,*limit;CArray();CArray(const CArray&);~CArray();CArray&operator=(const CArray&);};
+-typedef CArray<unsigned char> ByteVector;
+-namespace NThingManager {struct CEntityRuntimePersistence {struct CEntityScriptInfo{CCharString Script;ByteVector SaveData;long UncompressedSize;bool Valid;CEntityScriptInfo():UncompressedSize(0),Valid(false){} CEntityScriptInfo(const CEntityScriptInfo&x):Script(x.Script),SaveData(x.SaveData),UncompressedSize(x.UncompressedSize),Valid(x.Valid){} CEntityScriptInfo&operator=(const CEntityScriptInfo&x){Script=x.Script;SaveData=x.SaveData;UncompressedSize=x.UncompressedSize;Valid=x.Valid;return *this;}};};}
+-typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo CEntityScriptInfo;
+-struct __false_type{__false_type(){}};
+-template<class EmptyTag> __declspec(noinline) CEntityScriptInfo* __fastcall uninitialized_copy(CEntityScriptInfo*a,CEntityScriptInfo*b,CEntityScriptInfo*out,const EmptyTag&){while(a!=b){new(out)CEntityScriptInfo(*a);++a;++out;}return out;}
+-template<class EmptyTag> __declspec(noinline) CEntityScriptInfo* __fastcall copy(CEntityScriptInfo*a,CEntityScriptInfo*b,CEntityScriptInfo*out,const EmptyTag&,bool){int n=b-a;while(n>0){*out=*a;++a;++out;--n;}return out;}
+-template<class EmptyTag> __declspec(noinline) void __fastcall destroy(CEntityScriptInfo*a,CEntityScriptInfo*b,const EmptyTag&){while(a!=b){a->~CEntityScriptInfo();++a;}}
+-namespace std {
+-template<class T>struct vector{T*first,*last,*limit;vector&operator=(const vector&);};
+-template<class T>vector<T>&vector<T>::operator=(const vector&rhs){
+- if(&rhs!=this){T*end=rhs.last;T*begin=rhs.first;unsigned n=end-begin;
+- if(n>unsigned(limit-first)){T*p=n?(T*)malloc(n*sizeof(T)):0;__false_type t;uninitialized_copy(begin,end,p,t);destroy(first,last,t);if(first)free(first);first=p;limit=p+n;}
+- else {
+- unsigned old=last-first;
+- if(old>=n){__false_type t;T*p=copy(begin,end,first,t,false);destroy(p,last,t);}
+- else {__false_type t;copy(begin,begin+old,first,t,false);uninitialized_copy(rhs.first+(last-first),rhs.last,last,t);}
+- }
+- last=first+n;
+- }return *this;
+-}
+-template struct vector<CEntityScriptInfo>;
+-}
+-using std::vector;
+-}
+\ No newline at end of file
++// Leaf: ??4?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052BFF0. Caller: 0x00524290.
++// Layout: CEntityScriptInfo (Ego_r.pdb, 24 bytes): Script +0x00, SaveData +0x04, UncompressedSize +0x10, Valid +0x14.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template std::vector<TElement>& std::vector<TElement>::operator=(const std::vector<TElement>&);
+diff --git a/rebuild/src/compiled/00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640.cpp b/rebuild/src/compiled/00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640.cpp
+index 99e513a62e..0b39a54565 100644
+--- a/rebuild/src/compiled/00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640.cpp
++++ b/rebuild/src/compiled/00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640.cpp
+@@ -1,34 +1,20 @@
+-// _global::CopyBackward_SSymbolInfo18_0052b640(SSymbolInfo18* first, SSymbolInfo18* last, SSymbolInfo18* result, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over 24-byte {CCharString, 12-byte vector, long, byte} records: counted backward copy, returns the moved-back result
+-// Leaf: CopyBackward_SSymbolInfo18_0052b640
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052B640, length 91 bytes (+ int3 padding), `ret 0Ch`.
+-// Callees: CCharString::operator= @ 0x0099EFB0, the vector's operator= @ 0x005295B0 (catalog "std::vector_assign_buffer").
+-// Shape: SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` -- `for (n = last - first;
+-// n > 0; --n) *--result = *--last;`, the moved-back result returned (landed 0x00517430 family). /Gr TU (__fastcall: first
+-// in ecx, last in edx, result + the two tags on the stack, `ret 0Ch`). The element's implicit operator= is inlined
+-// memberwise: the CCharString, the vector at +4, then the word +0x10 and the byte +0x14 (scheduled after the `dec ebx`).
+-// Label correction: the catalog's `_Copy_backward<CSymbolMap::CSymbolInfo*>` is propagated; member names are descriptive.
+-class CCharString { public:
+-    void* m_pData;                               // +0x00
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-struct SVector_005295b0 {                       // 12 bytes
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    SVector_005295b0& operator=(const SVector_005295b0& other);   // 0x005295B0
+-};
+-struct SSymbolInfo18 {                          // 24 bytes
+-    CCharString m_name;                          // +0x00
+-    SVector_005295b0 m_values;                   // +0x04
+-    long m_type;                                 // +0x10
+-    bool m_flag;                                 // +0x14
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SSymbolInfo18* __fastcall CopyBackward_SSymbolInfo18_0052b640(SSymbolInfo18* first, SSymbolInfo18* last, SSymbolInfo18* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward(CEntityScriptInfo* first, last, result, const random_access_iterator_tag&, int*) -- STLport backward copy of entity script persistence records (24 bytes)
++// Leaf: ??$__copy_backward@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052B640, length 91 bytes (+ int3 padding), `__fastcall`, `ret 0Ch`.
++// Callees: CCharString::operator= @ 0x0099EFB0, CArray<unsigned char>::operator= @ 0x005295B0 (the implicit operator= of the element is inline).
++// Caller: 0x0052C300 (_M_fill_insert).
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template TElement* __fastcall std::__copy_backward<TElement*,TElement*,int>(TElement*, TElement*, TElement*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300.cpp b/rebuild/src/compiled/00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300.cpp
+index 11dc38b368..478f2bb42e 100644
+--- a/rebuild/src/compiled/00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300.cpp
++++ b/rebuild/src/compiled/00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300.cpp
+@@ -1,105 +1,20 @@
+-// std::vector<SSymbolEntry>::_M_fill_insert(iterator pos, size_type n, const SSymbolEntry& x) -- STLport insert of n copies: in place (shift the tail up by n, or fill past the end first) when the capacity allows, else through _M_insert_overflow
+-// Leaf: _M_fill_insert
+-// Retail 0x0052C300, 346 bytes, `ret 0Ch`. Label: catalogued as "CSymbolMap::Insert"; the body is the STLport 4.x
+-// vector<T>::_M_fill_insert instantiation for a 24-byte element of the symbol-map TU (CCharString name, a POD vector,
+-// a long and a flag; descriptive name SSymbolEntry).
+-// Callees: CCharString copy ctor 0x0099EC30, the POD vector's copy ctor 0x005290E0 (malloc + memmove), ~CCharString 0x0099EAE0,
+-// free 0x00BFEA14 (the copy's inline vector dtor); `__fastcall` STLport helpers: __uninitialized_copy(first, last, result,
+-// const __false_type&) 0x0052BBE0, __copy_backward(first, last, result, const random_access_iterator_tag&, int*)
+-// 0x0052B640, fill(first, last, const T&) 0x0052BCA0, __uninitialized_fill_n(first, n, const T&, const __false_type&)
+-// 0x0052B510; the member _M_insert_overflow(pos, x, const __false_type&, n, bool) 0x0052C150.
+-// Shape: the STLport text with the vector<CCombatWheel::SSlot>::operator= model (landed 0x006F3C20): same-TU stand-ins
+-// for the out-of-line helpers (auto_inline(off), above the caller) keep every tag temporary in the dead `n` slot.
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-struct __false_type { __false_type() {} };
+-struct random_access_iterator_tag { random_access_iterator_tag() {} };
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                 // 0x0099EC30
+-    ~CCharString();                                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);
+-};
+-namespace N_005290e0 { struct CLongVector {                                       // vector<POD> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    CLongVector(const CLongVector& other);                 // 0x005290E0
+-    ~CLongVector() { if (_M_start) free(_M_start); }
+-    CLongVector& operator=(const CLongVector& other);
+-}; } using N_005290e0::CLongVector;
+-struct SSymbolEntry {                                      // 0x18 bytes
+-    CCharString Name;                                      // +0x00
+-    CLongVector Values;                                    // +0x04
+-    long        Value;                                     // +0x10
+-    bool        Flag;                                      // +0x14
+-};
+-
+-void ConstructEntry(SSymbolEntry* p, const SSymbolEntry& x);
+-#pragma auto_inline(off)
+-SSymbolEntry* __fastcall __uninitialized_copy(SSymbolEntry* first, SSymbolEntry* last, SSymbolEntry* result, const __false_type&)   // 0x0052BBE0
+-{
+-    for (; first != last; ++first, ++result)
+-        ConstructEntry(result, *first);
+-    return result;
+-}
+-SSymbolEntry* __fastcall __copy_backward(SSymbolEntry* first, SSymbolEntry* last, SSymbolEntry* result,
+-                                         const random_access_iterator_tag&, int*)   // 0x0052B640
+-{
+-    for (int n = int(last - first); n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+-void __fastcall fill(SSymbolEntry* first, SSymbolEntry* last, const SSymbolEntry& value)   // 0x0052BCA0
+-{
+-    for (; first != last; ++first)
+-        *first = value;
+-}
+-SSymbolEntry* __fastcall __uninitialized_fill_n(SSymbolEntry* first, unsigned int n, const SSymbolEntry& x, const __false_type&)   // 0x0052B510
+-{
+-    for (; n > 0; --n, ++first)
+-        ConstructEntry(first, x);
+-    return first;
+-}
+-#pragma auto_inline(on)
+-inline SSymbolEntry* __copy_backward_ptrs(SSymbolEntry* first, SSymbolEntry* last, SSymbolEntry* result, const __false_type&)
+-{
+-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+-}
+-inline SSymbolEntry* uninitialized_fill_n(SSymbolEntry* first, unsigned int n, const SSymbolEntry& x)
+-{
+-    return __uninitialized_fill_n(first, n, x, __false_type());
+-}
+-
+-struct CSymbolEntryVector {                                // STLport vector<SSymbolEntry> (12 bytes)
+-    typedef unsigned int size_type;
+-    SSymbolEntry* _M_start;
+-    SSymbolEntry* _M_finish;
+-    SSymbolEntry* _M_end_of_storage;
+-    void _M_insert_overflow(SSymbolEntry* pos, const SSymbolEntry& x, const __false_type&, size_type fill_len, bool atend = false);   // 0x0052C150
+-    void _M_fill_insert(SSymbolEntry* pos, size_type n, const SSymbolEntry& x);
+-};
+-
+-void CSymbolEntryVector::_M_fill_insert(SSymbolEntry* pos, size_type n, const SSymbolEntry& x)
+-{
+-    if (n != 0) {
+-        if (size_type(_M_end_of_storage - _M_finish) >= n) {
+-            SSymbolEntry x_copy = x;
+-            const size_type elems_after = _M_finish - pos;
+-            SSymbolEntry* old_finish = _M_finish;
+-            if (elems_after > n) {
+-                __uninitialized_copy(_M_finish - n, _M_finish, _M_finish, __false_type());
+-                _M_finish += n;
+-                __copy_backward_ptrs(pos, old_finish - n, old_finish, __false_type());
+-                fill(pos, pos + n, x_copy);
+-            } else {
+-                uninitialized_fill_n(_M_finish, n - elems_after, x_copy);
+-                _M_finish += n - elems_after;
+-                __uninitialized_copy(pos, old_finish, _M_finish, __false_type());
+-                _M_finish += elems_after;
+-                fill(pos, old_finish, x_copy);
+-            }
+-        } else
+-            _M_insert_overflow(pos, x, __false_type(), n);
+-    }
+-}
+\ No newline at end of file
++// std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::_M_fill_insert(iterator pos, size_type n, const T& x) -- STLport insert of n copies of an entity script persistence record
++// Leaf: ?_M_fill_insert@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IABV345@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052C300, 346 bytes, `ret 0Ch`. Callers: 0x005248B0, 0x0052C630.
++// Callees: __uninitialized_copy @ 0x0052BBE0, __copy_backward @ 0x0052B640, fill @ 0x0052BCA0, __uninitialized_fill_n @ 0x0052B510, _M_insert_overflow @ 0x0052C150.
++// Layout: CEntityScriptInfo (Ego_r.pdb, 24 bytes): Script +0x00, SaveData +0x04, UncompressedSize +0x10, Valid +0x14.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
++template void std::vector<TElement>::_M_fill_insert(TElement*, unsigned int, const TElement&);
+diff --git a/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cb170.cpp b/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cb170.cpp
+index 3a267e75e5..5ba7fd0cbf 100644
+--- a/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cb170.cpp
++++ b/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cb170.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_fill_n(CEngineTextureMorph* first, unsigned int n, const CEngineTextureMorph& x, const __false_type&) -- STLport fill of n raw texture morph records with copies of x; returns the end
+-// Leaf: ??$__uninitialized_fill_n@
++// Leaf: ??$__uninitialized_fill_n@PAVCEngineTextureMorph@@IV1@@std@@YIPAVCEngineTextureMorph@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CB170, length 135 bytes (+ int3 padding), `__fastcall` (first in ecx,
+ // n in edx, x and the empty tag reference on the stack), `ret 8`. Single caller: vector<CEngineTextureMorph>::
+ // _M_insert_overflow 0x006CB390 (the `fill_len != 1` arm). The manifest label "Std_UninitCopyArray" is descriptive.
+@@ -12,91 +12,7 @@
+ // null-tests the slot, the implicit record copy is two dwords and the inline STLport vector copy constructor
+ // (_Vector_base(n, a) zeroes the three words, allocates, sets start/finish/end, then __uninitialized_copy of the
+ // blends); the count lives in the `push ecx` frame word and the inner tag is homed over the dead `x` argument slot.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CRGBColour {                                   // D3DCOLOR byte order
+-public:
+-    unsigned char B, G, R, A;
+-};
+-
+-class CCompositeBlendDesc {                          // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long TextureIndex;                       // +0x00
+-    long          BlendType;                          // +0x04 ECompositeBlendType
+-    CRGBColour    DiffuseColour;                      // +0x08
+-    CRGBColour    SpecularColour;                     // +0x0C
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-// Same-TU body of the blends copy (0x005BAF28), noinline.
+-#pragma auto_inline(off)
+-__declspec(noinline) CCompositeBlendDesc* __fastcall __uninitialized_copy(const CCompositeBlendDesc* first,
+-    const CCompositeBlendDesc* last, CCompositeBlendDesc* result, const __false_type&)   // 0x005BAF28
+-{
+-    CCompositeBlendDesc* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(cur, *first);
+-    return cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class T> struct allocator {
+-    T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p) free(p); }
+-};
+-
+-template <class T, class A> class _Vector_base {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    struct : A { T* _M_data; } _M_end_of_storage;
+-    _Vector_base(unsigned int n) : _M_start(0), _M_finish(0)
+-    {
+-        _M_end_of_storage._M_data = 0;
+-        _M_start = _M_end_of_storage.allocate(n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + n;
+-    }
+-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-};
+-
+-template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> {
+-public:
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    vector(const vector& x) : _Vector_base<T, A>(x.size())
+-    {
+-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start,
+-                                               __false_type());
+-    }
+-};
+-}
+-
+-class CEngineTextureMorph {                          // Ego_r.pdb; 20 bytes in retail
+-public:
+-    long                                  OriginalTextureIndex;   // +0x00
+-    long                                  MorphID;                // +0x04
+-    std::vector<CCompositeBlendDesc>      Blends;                 // +0x08
+-};
+-
+-namespace std {
+-template <class ForwardIter, class Size, class T>
+-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+-{
+-    ForwardIter cur = first;
+-    for (; n > 0; --n, ++cur)
+-        _Construct(&*cur, x);
+-    return cur;
+-}
+-
+-template CEngineTextureMorph* __fastcall __uninitialized_fill_n<CEngineTextureMorph*, unsigned int, CEngineTextureMorph>(
+-    CEngineTextureMorph*, unsigned int, const CEngineTextureMorph&, const __false_type&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_ENGINE_MORPH_GROWTH_PASS33
++#include "engine/CEngineTextureMorph.h"
++template CEngineTextureMorph* __fastcall std::__uninitialized_fill_n<CEngineTextureMorph*, unsigned int, CEngineTextureMorph>(CEngineTextureMorph*, unsigned int, const CEngineTextureMorph&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp b/rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp
+index 7b88e9c07e..5af00c3d9d 100644
+--- a/rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp
++++ b/rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp
+@@ -10,11 +10,10 @@
+ //          The not-found path constructs the static once (guard bit 0) and then clears Loaded and Size on EVERY call before returning it.
+ // DEF77 (F-DEF73-2, queue line 3947): self on the two-PDB private spelling (was the public ?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z over
+ //   a global-scope CSectionDesc); `this`, CSectionDesc and the map on engine/CCodeSectionManager.h (opt-in _GETSECTIONDESC) and stlport/fable_map.h
+-//   (find declared only: FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30 + _OBJECT_FIND_DECL, the opaque out-of-line call retail makes). Was a row-local
++//   (find declared only: FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL, the opaque out-of-line call retail makes). Was a row-local
+ //   pad model (CSectionMap::find, static s_empty, member Handle for the PDB Size). Bytes unchanged.
+ #define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
+-#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+-#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
+ #include "engine/CCodeSectionManager.h"
+ 
+ CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+diff --git a/rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp b/rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
+index 0ffc6b9526..cb279db409 100644
+--- a/rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
++++ b/rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
+@@ -7,34 +7,36 @@
+ //   whose name fits (class at global scope; the others are the Load / UnloadSectionLongName wrappers); the body erases the name from ShortNameToHandle, LongNameToHandle and
+ //   SectionDesc, and ~CScriptInfoManager 0x00CB5B90 calls it for every section name it registered. GetSection is the PDB private
+ //   ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z (0x009F0240); its `name` / `active` are LongName +4 / Loaded +8.
+-// Debt: the three maps are still walked through the row-local tree views below (namespace CodeSections, made-up; five table lines).
+-#include "fable_compiler.h"
+-#include <stdlib.h>
++// Pick-any: ??MCCharString@@QBE_NABV0@@Z, 39 bytes, not called by this row; the same copy as in 0x009A80B0.
++
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_CCODESECTIONMANAGER_DEREGISTERSECTION
+ #define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+ #include "engine/CCodeSectionManager.h"
+-namespace CodeSections {
+-// Layout: CCharString4 bytes, map12 bytes, tree node string+10/value+14.
+-struct _Rb_tree_node {unsigned color;_Rb_tree_node*parent,*left,*right;CCharString name;unsigned value;};
+-struct _Rb_index_node {unsigned color;_Rb_index_node*parent,*left,*right;unsigned key,value;};
+-struct _Rb_tree_iterator{_Rb_tree_node*node;_Rb_tree_iterator(){} FABLE_FORCEINLINE _Rb_tree_iterator(const _Rb_tree_iterator&v):node(v.node){}};
+-_Rb_tree_node* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node*,_Rb_tree_node*&, _Rb_tree_node*&, _Rb_tree_node*&);
+-struct CStringSectionMap{_Rb_tree_node*header;unsigned count,pad;_Rb_tree_node*find(const CCharString&);void erase(_Rb_tree_iterator);};
+-struct CSectionIndexMap{_Rb_tree_node*header;unsigned count,pad;_Rb_tree_iterator find(const unsigned&);void erase(_Rb_tree_iterator);};
+-__declspec(noinline) _Rb_tree_iterator CSectionIndexMap::find(const unsigned&key){
+- _Rb_index_node*x=(_Rb_index_node*)header->parent;_Rb_index_node*y=(_Rb_index_node*)header;
+- while(x){if(x->key>=key){y=x;x=x->left;}else x=x->right;}
+- if(y==(_Rb_index_node*)header||key<y->key)y=(_Rb_index_node*)header;_Rb_tree_iterator out;out.node=(_Rb_tree_node*)y;return out;
+-}
+-}
+-using namespace CodeSections;
+-void CCodeSectionManager::DeregisterSection(CCharString name){
+- CStringSectionMap&names=*(CStringSectionMap*)&ShortNameToHandle;
+- _Rb_tree_node*node=names.find(name);
+- if(node!=names.header){unsigned index=node->value;
+-  if(GetSectionDesc(index).Loaded && index!=~0u && GetSectionDesc(index).Loaded)GetSectionDesc(index).Loaded=false;
+-  _Rb_tree_node*removed=_Rb_tree_rebalance_for_erase(node,names.header->parent,names.header->left,names.header->right);
+-  removed->name.~CCharString();if(removed)free(removed);--names.count;
+-  if(index>0){CCharString copy(GetSectionDesc(index).LongName);_Rb_tree_node*p=((CStringSectionMap*)&LongNameToHandle)->find(copy);if(p!=((CStringSectionMap*)&LongNameToHandle)->header){_Rb_tree_iterator it;it.node=p;((CStringSectionMap*)&LongNameToHandle)->erase(it);}_Rb_tree_iterator it=((CSectionIndexMap*)&SectionDesc)->find(index);if(it.node!=((CSectionIndexMap*)&SectionDesc)->header)((CSectionIndexMap*)&SectionDesc)->erase(it);}
+- }
++
++void CCodeSectionManager::DeregisterSection(CCharString short_name)
++{
++    std::map<CCharString, unsigned long>::iterator it = ShortNameToHandle.find(short_name);
++    if (it != ShortNameToHandle.end()) {
++        unsigned long handle = it->second;
++        if (GetSectionDesc(handle).Loaded && handle != ~0UL && GetSectionDesc(handle).Loaded)
++            GetSectionDesc(handle).Loaded = false;
++        ShortNameToHandle.erase(it);
++        if (handle > 0) {
++            CCharString long_name(GetSectionDesc(handle).LongName);
++            std::map<CCharString, unsigned long>::iterator long_it = LongNameToHandle.find(long_name);
++            if (long_it != LongNameToHandle.end())
++                LongNameToHandle.erase(long_it);
++            std::map<unsigned long, CSectionDesc>::iterator desc = SectionDesc.find(handle);
++            if (desc != SectionDesc.end())
++                SectionDesc.erase(desc);
++        }
++    }
+ }
+diff --git a/rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp b/rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp
+index 33584cdcae..9501140fa0 100644
+--- a/rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp
++++ b/rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::find(const key_type& k) -- map<unsigned long, CCodeSectionManager::CSectionDesc> lookup (STLport 4.6, iterator, the non-const overload): lower-bound walk from the root, end() unless the found node's key equals k
+-// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
++// Leaf: ??$find@K@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@1@ABK@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009F0D90, 71 bytes, thiscall, `ret 8` (hidden iterator result + key reference); keys compare unsigned (`jb` / `jae`).
+ // Identity (sweep2 1b, owner decision 1b): callers CCodeSectionManager::GetSectionDesc 0x9F0240 [QAE, non-const] (+ RemoveSection 0x9F03B0) (name-set constness in brackets); Ego_r.pdb CCodeSectionManager::SectionDesc is map<unsigned long,CSectionDesc> (CSectionDesc is a struct in the name sets)
+ //   The catalog name CRetailTree_ulongkey::find was a generated stand-in shared by every byte-identical body of this shape; retail has no
+@@ -70,14 +70,15 @@ public:
+     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+ 
+-    _Link_type _M_find(const key_type& __k) const;
+-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
++    // STLport 4.6 _tree.h under _STLP_MEMBER_TEMPLATES: _M_find and find are member templates (owner decision D1, 2026-11-03).
++    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
++    template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
++    template <class _KT> const_iterator find(const _KT& __x) const { return const_iterator(_M_find(__x)); }
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
+-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& __k) const
++template <class _KT>
++_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
+ {
+     _Link_type __y = _M_header._M_data;                 // last node which is not less than k
+     _Link_type __x = _M_root();                         // current node
+@@ -92,5 +93,5 @@ _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& _
+ }
+ 
+ typedef _Rb_tree<unsigned long, pair<const unsigned long, CCodeSectionManager::CSectionDesc >, _Select1st<pair<const unsigned long, CCodeSectionManager::CSectionDesc > >, less<unsigned long >, allocator<pair<const unsigned long, CCodeSectionManager::CSectionDesc > > > _Tree;
+-template _Tree::iterator _Tree::find(const _Tree::key_type&);
++template _Tree::iterator _Tree::find<unsigned long>(const unsigned long&);
+ }
+diff --git a/rebuild/src/compiled/00/be/std_sortheap_00bef350.cpp b/rebuild/src/compiled/00/be/std_sortheap_00bef350.cpp
+index 4a1b8d7a89..761e50d29b 100644
+--- a/rebuild/src/compiled/00/be/std_sortheap_00bef350.cpp
++++ b/rebuild/src/compiled/00/be/std_sortheap_00bef350.cpp
+@@ -1,108 +1,16 @@
+-// std::sort_heap(SDecalEntry* first, SDecalEntry* last, CKeyPairCompareLess comp) -- SGI sort_heap over the (pair<long,long>, CEngineTextureDecal) decal table: pop the root to the back until one element remains
+-// Leaf: sort_heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEF350, length 231 bytes (+ int3 padding), `ret 4`.
+-// Identity: the catalog label `_Sort_heap<pair<unsigned long,C3DHelperPoint>*,...>` is propagated over the
+-// byte-identical skeleton. Stride 0x1C (0x92492493 / add / sar 4); the callee 0x00BEEDA0 (manifest `_Cons_val<...
+-// pair<CCharString,C3DVector>>`, propagated) is the SGI `__pop_heap` of a 0x1C-byte pair: four dword moves and the
+-// blend vector's operator= 0x006CADE0, then __adjust_heap 0x00BEDD70. Its neighbours carry the manifest names
+-// `_Push_heap / _Adjust_heap / _Move_backward<pair<pair<long,long>,CEngineTextureDecal>*,...>`, and Ego_r.pdb
+-// CEngineTextureDecal = OriginalTextureIndex, DecalID, vector<CCompositeBlendDesc> OverlaidBlends (12-byte STLport
+-// vector in retail), so the element is pair<pair<long,long>, CEngineTextureDecal> (8 + 0x14).
+-// Callees: __pop_heap @ 0x00BEEDA0 (out of line, __fastcall), malloc @ 0x00BFEA0E, the blend descriptors'
+-// __uninitialized_copy @ 0x005BAF28 (__fastcall: first/last in ecx/edx, result and the __false_type tag on the
+-// stack; per-element CCompositeBlendDesc copy constructor 0x005BA48A).
+-// Shape: /Gr SGI algorithm TU -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap and
+-// __pop_heap_aux inline. The value copy is the implicit pair copy: the two key dwords, OriginalTextureIndex and
+-// DecalID, then STLport's vector copy constructor inline (`_Vector_base(n, a)`: three zero stores, malloc(n*16) when
+-// n != 0, start/finish/end-of-storage, then the non-POD `__uninitialized_copy`). `push 0` for the Distance* shares
+-// eax with the vector's zero stores. __uninitialized_copy gets a same-TU __declspec(noinline) stand-in body so the
+-// empty `__false_type()` tag overlays the dead comparator slot (`lea ecx,[esp+40h]`) as retail (the 0x00A85420
+-// recipe). The key pair<long,long> has STLport's explicit memberwise copy constructor (`pair(const pair<_T1,_T2>&)`):
+-// with an implicit one the `lea ebp,[ebx-14h]` (last - 1) is scheduled two instructions early.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-struct __false_type { __false_type() { } };
+-
+-class CCompositeBlendDesc { public:                            // Ego_r.pdb, 16 bytes
+-    unsigned long TextureIndex;                         // +0x00
+-    long          BlendType;                            // +0x04 ECompositeBlendType
+-    unsigned long DiffuseColour;                        // +0x08 CRGBColour
+-    unsigned long SpecularColour;                       // +0x0c CRGBColour
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU body of the STLport __uninitialized_copy instantiation 0x005BAF28 (the tag is never read).
+-__declspec(noinline) CCompositeBlendDesc* __fastcall __uninitialized_copy(const CCompositeBlendDesc* first, const CCompositeBlendDesc* last,
+-                                                                          CCompositeBlendDesc* result, const __false_type&)
+-{
+-    for (; first != last; ++first, ++result)
+-        new (result) CCompositeBlendDesc(*first);
+-    return result;
+-}
+-#pragma auto_inline(on)
+-
+-template <class T> struct allocator {
+-    allocator() { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-};
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    FABLE_FORCEINLINE _Vector_base(unsigned int n, const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + n;
+-    }
+-};
+-template <class T> struct vector : _Vector_base<T> {
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    allocator<T> get_allocator() const { return allocator<T>(); }
+-    FABLE_FORCEINLINE vector(const vector& x) : _Vector_base<T>(x.size(), x.get_allocator())
+-    {
+-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, __false_type());
+-    }
+-};
+-
+-class CEngineTextureDecal { public:                            // 0x14 bytes in retail
+-    long                         OriginalTextureIndex;  // +0x00
+-    long                         DecalID;               // +0x04
+-    vector<CCompositeBlendDesc>  OverlaidBlends;        // +0x08
+-};
+-struct SLongPair {                                      // std::pair<long, long>
+-    SLongPair(const SLongPair& o) : first(o.first), second(o.second) { }
+-    long first;
+-    long second;
+-};
+-struct SDecalEntry {                                    // std::pair<pair<long,long>, CEngineTextureDecal> (0x1C bytes)
+-    SLongPair           first;                          // +0x00
+-    CEngineTextureDecal second;                         // +0x08
+-};
+-struct CKeyPairCompareLess { };                         // empty, passed by value
+-
+-void __fastcall __pop_heap(SDecalEntry* first, SDecalEntry* last, SDecalEntry* result, SDecalEntry value,
+-                           CKeyPairCompareLess comp, int*);   // 0x00BEEDA0
+-
+-inline void __pop_heap_aux(SDecalEntry* first, SDecalEntry* last, SDecalEntry*, CKeyPairCompareLess comp)
+-{
+-    __pop_heap(first, last - 1, last - 1, SDecalEntry(*(last - 1)), comp, (int*)0);
+-}
+-
+-inline void pop_heap(SDecalEntry* first, SDecalEntry* last, CKeyPairCompareLess comp)
+-{
+-    __pop_heap_aux(first, last, (SDecalEntry*)0, comp);
+-}
+-
+-void __fastcall sort_heap(SDecalEntry* first, SDecalEntry* last, CKeyPairCompareLess comp)
+-{
+-    while (last - first > 1)
+-        pop_heap(first, last--, comp);
+-}
+\ No newline at end of file
++// std::sort_heap(pair<pair<long, long>, CEngineTextureDecal>* first, last, CKeyPairCompareLess comp) -- STLport sort_heap over the decal table: pop the root to the back until one element remains
++// Leaf: ??$sort_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEF350, length 231 bytes (+ int3 padding), `__fastcall`, `ret 4`. Caller: 0x00BEF700.
++// Callees: __pop_heap @ 0x00BEEDA0 (out of line), malloc @ 0x00BFEA0E, __uninitialized_copy of the blend descriptors @ 0x005BAF28.
++// Layout: CEngineTextureDecal (Ego_r.pdb): OriginalTextureIndex, DecalID, vector<CCompositeBlendDesc> OverlaidBlends; with the key pair 28 bytes.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26
++#define FABLE_RETAIL_STLP_SORT_HEAP_POP_HEAP_DECL
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CEngineTextureDecal.h"
++#include "engine/CEngineTextureDecal_STLHelpers.h"
++typedef std::pair<std::pair<long, long>, CEngineTextureDecal> TextureDecalEntry;
++template void __fastcall std::sort_heap(TextureDecalEntry*, TextureDecalEntry*, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal>);
+diff --git a/rebuild/src/compiled/01/22/global_E2_0122a940.cpp b/rebuild/src/compiled/01/22/global_E2_0122a940.cpp
+index 9d0ba5e46b..29069f5f8f 100644
+--- a/rebuild/src/compiled/01/22/global_E2_0122a940.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122a940.cpp
+@@ -14,103 +14,9 @@
+ //   SectionDesc +0x1C (STLport 12-byte maps), SectionLoadingEnabled +0x28; the STLport _Rb_tree text needed by find / end.
+ // Shape: the TU is GetSectionDesc itself (the leaf is the compiler-generated thunk; GetSectionDesc's own COMDAT is a separate
+ //   landed row 0x009F0240): the PDB order -- find, compare with end(), the function-local static on the miss path.
+-class CCharStringData;
+-class CCharString {
+-public:
+-    CCharString();                                      // 0x0099E4B0
+-    ~CCharString();                                     // 0x0099EAE0
+-private:
+-    CCharStringData* PStringData;                       // +0x00
+-};
+-
+-namespace std {
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;                                 // +0x00
+-    _Base_ptr _M_parent;                                // +0x04
+-    _Base_ptr _M_left;                                  // +0x08
+-    _Base_ptr _M_right;                                 // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-struct _Rb_tree_base_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    typename _Traits::pointer operator->() const { return &((_Link_type)_M_node)->_M_value_field; }
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef _Key key_type;
+-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    iterator begin() { return iterator((_Link_type)_M_header._M_data->_M_left); }
+-    iterator end() { return iterator(_M_header._M_data); }
+-    iterator find(const key_type& __x);                 // out of line (0x009F0D90)
+-protected:
+-    _STLP_alloc_proxy<_Link_type, _Node, allocator<_Node> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                         // +0x04
+-    _Compare     _M_key_compare;                        // +0x08
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    iterator end() { return _M_t.end(); }
+-    iterator find(const _Key& __x) { return _M_t.find(__x); }
+-private:
+-    _Rep_type _M_t;                                     // 12 bytes
+-};
+-}
+-
+-template <class T> class CTBaseSingleton {             // RTTI base of CCodeSectionManager (+0), vptr only
+-public:
+-    virtual ~CTBaseSingleton();
+-};
+-
+-class CCodeSectionManager : public CTBaseSingleton<CCodeSectionManager> {
+-public:
+-    struct CSectionDesc {                               // Ego_r.pdb, 16 bytes (implicit ctor / dtor)
+-        CCharString ShortName;                          // +0x00
+-        CCharString LongName;                           // +0x04
+-        bool        Loaded;                             // +0x08
+-        long        Size;                               // +0x0C
+-    };
+-    void LoadSection(unsigned long handle);             // 0x009F02C0
+-private:
+-    CSectionDesc& GetSectionDesc(unsigned long handle); // 0x009F0240
+-    std::map<CCharString, unsigned long>  ShortNameToHandle;     // +0x04
+-    std::map<CCharString, unsigned long>  LongNameToHandle;      // +0x10
+-    std::map<unsigned long, CSectionDesc> SectionDesc;           // +0x1C
+-    bool                                  SectionLoadingEnabled; // +0x28
+-};
++#define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
++#include "engine/CCodeSectionManager.h"
+ 
+ CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+ {
+@@ -122,4 +28,4 @@ CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned
+         return desc;
+     }
+     return it->second;
+-}
+\ No newline at end of file
++}
