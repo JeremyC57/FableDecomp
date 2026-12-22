@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 3 landed candidate objects
+orphan check: preprocessor cache 3 hits, 0 preprocessed, 3 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z: 0 landed objects define or reference it, 0 not cleared

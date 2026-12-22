@@ -1,6 +1,6 @@
 // CBaseRenderer::SendEndOfStream() -- DirectShow BaseClasses renbase.cpp: once EOS is pending and not yet delivered, deliver EC_COMPLETE now (no clock, or under 50 ms to go) or arm a one-shot multimedia timer for the last sample's end time
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/renbase.cpp) ?SendEndOfStream@CBaseRenderer@@UAEJXZ -- 154 bytes verified against Fable.exe 0x00CA6F90
-// Leaf: ?SendEndOfStream@CBaseRenderer@@
+// Leaf: ?SendEndOfStream@CBaseRenderer@@UAEJXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA6F90, 154 bytes (+6 int3). __fastcall (primary slot 24), plain `ret`.
 // Callees: IReferenceClock::GetTime (slot 3, `call [ecx+0Ch]`); _alldiv (CRT 0x00F3FC50) for the / 10000;
 //   CompatibleTimeSetEvent 0x00CB0C10 (wxutil.cpp, C++ __stdcall: /Gz build; built with WINVER < 0x0501 its body is only
@@ -213,8 +213,8 @@ public:
 
 typedef void (__stdcall* LPTIMECALLBACK)(unsigned int uTimerID, unsigned int uMsg, unsigned long dwUser,
                                          unsigned long dw1, unsigned long dw2);
-extern "C" unsigned int __stdcall timeSetEvent(unsigned int uDelay, unsigned int uResolution, LPTIMECALLBACK lpTimeProc,
-                                               unsigned long dwUser, unsigned int fuEvent);  // 0x00CB0C10 WINMM timeSetEvent (import thunk)
+unsigned int __stdcall CompatibleTimeSetEvent(unsigned int uDelay, unsigned int uResolution, LPTIMECALLBACK lpTimeProc,
+                                               unsigned long dwUser, unsigned int fuEvent);  // 0x00CB0C10 (wxutil.cpp)
 void __stdcall EndOfStreamTimer(unsigned int uID, unsigned int uMsg, unsigned long dwUser,
                                 unsigned long dw1, unsigned long dw2);                                   // 0x00CA6F80 (renbase.cpp)
 #define TIMEOUT_DELIVERYWAIT 50
@@ -247,7 +247,7 @@ long CBaseRenderer::SendEndOfStream()
 
     // Signal a timer callback on another worker thread
 
-    m_EndOfStreamTimer = timeSetEvent((unsigned int) Delay,  // Period of timer
+    m_EndOfStreamTimer = CompatibleTimeSetEvent((unsigned int) Delay,  // Period of timer
                                                 TIMEOUT_RESOLUTION,     // Timer resolution
                                                 EndOfStreamTimer,       // Callback function
                                                 (unsigned long)(this),  // Used information

@@ -16307,7 +16307,6 @@ _swd_insertdict	00c06e50	00c06f30
 __onexit	00401296	004012bc
 _D3DXFilterTexture@16	00bfefce	009f9e60
 _D3DXMatrixInverse@12	00bfefe0	00a5cb00
-_timeSetEvent@20	00cb0c10	00ca6f90
 ?Shutdown@CIME@NUISystem@@QAEXXZ	004051c0	00401b80
 ?ImeUi_SetCaretPosition@@YIXII@Z	00cb2860	00404b80
 ?ImeUi_GetCaretStatus@@YI_NXZ	00cb2ec0	00404ba0
@@ -47510,3 +47509,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ	00ee1e40	00ee1e40
 ?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	00efc500	00efc500
 __imp___onexit	01440170	00401296
+?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z	00cb0c10	00ca6f90
