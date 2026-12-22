@@ -39,6 +39,19 @@ for f in glob.glob(W+'/ghidra_out/labels_*.tsv')+[W+'/rebuild/manifest/functions
 def after_ret(x):
     b=rd(x-3,3); return b[2]==0xC3 or (b[0]==0xC2 and b[2]==0)
 def is_code(x): return TXT[0]<=x<TXT[1] and (x in FN or rd(x-1,1)==b'\xcc' or after_ret(x))
+# GEN5 2026-12-22: a retail table also ends where the next one starts. Without RTTI no locator stands between two tables, so the dword behind the last slot is slot 0 of the next table (libpk's two-slot visitors,
+# GEN_HAND_2 and GEN_GDP_A). The start of a table is PROVEN only by an instruction that stores its address in an object: mov dword ptr [reg / esp + d], imm32 (C7 /0). A binding or a slot value is no proof.
+# Checked against all 2,665 tables whose start retail's type information gives: every start is stored that way, and none of the 71,222 words behind their slot 0 is (coordinator).
+_T=rd(TXT[0],[rs for nm,v,sz,rs,rp in SEC if nm==b'.text'][0])
+def table_stores(x):
+    b=struct.pack('<I',x); i=_T.find(b); r=[]
+    while i>=0:
+        for k in (2,3,4,6,7):   # C7 modrm [sib] [disp8 | disp32] imm32
+            if i-k<0 or _T[i-k]!=0xc7: continue
+            m=_T[i-k+1]; md,rm=m>>6,m&7
+            if not m&0x38 and md!=3 and k==2+(rm==4)+{0:4 if rm==5 else 0,1:1,2:4}[md]: r.append(TXT[0]+i-k); break
+        i=_T.find(b,i+1)
+    return r
 # BEH16: the dword after a retail table that is in .text but no proven function start. It ends the table (END) only when it is PROVEN
 # mid-instruction: a capstone linear sweep from the nearest known function entry at or below it steps OVER it. Anything else (an
 # instruction boundary, a sweep that cannot reach it, no entry within MIDCAP bytes) fails as RETAIL_LONGER (the safe direction).
@@ -114,6 +127,9 @@ if sys.argv[1:2]==['--selftest']:
     chk('004cbfb3 boundary -> not proven mid (fail)',mid_instruction(0x004cbfb3)[0],False)
     chk('00444e45 (CThing END) proven mid',mid_instruction(0x00444e45)[0],True)
     chk('004cbfb1 mid (inside sub esp,8)',mid_instruction(0x004cbfb1)[0],True)
+    chk('012b4788 is a table start (stored at 00c2de99)',table_stores(0x012b4788)[:1],[0x00c2de99])
+    chk('012b3ab4 is a table start (stored on the stack at 00c243ec)',table_stores(0x012b3ab4)[:1],[0x00c243ec])
+    chk('012b4790 (slot 2 of 012b4788) is no table start',table_stores(0x012b4790),[])
     far=[x for x in FNS if x>0x00500000 and x-FNS[FNS.index(x)-1]>MIDCAP+0x10][:1]
     chk('%08x+0x%x beyond cap -> fail'%(far[0]-0x10 if far else 0,0),mid_instruction(far[0]-1)[0] if far else False,False)
     print('SELFTEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
@@ -154,7 +170,9 @@ for o in sys.argv[1:]:
             nb+=not ok
             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]
-        if is_code(nx): nb+=1; lines.append('  RETAIL_LONGER next dword %08x is a code address (function entry, or after CC / C3 / C2 xx 00)'%nx)
+        nt=table_stores(rv+4*nslot)
+        if nt: lines.append('  END next table %08x starts here: its address is stored by the instruction at %08x'%(rv+4*nslot,nt[0]))
+        elif is_code(nx): nb+=1; lines.append('  RETAIL_LONGER next dword %08x is a code address (function entry, or after CC / C3 / C2 xx 00)'%nx)
         elif TXT[0]<=nx<TXT[1]:
             mid,why=mid_instruction(nx)
             if mid: lines.append('  END next dword %08x is in .text but proven mid-instruction: %s'%(nx,why))
