@@ -1,0 +1,50 @@
+address	group	status	current_self	method	lead	extra	claimed_by
+00412970			?push_back@CRetailVector_00412970@@QAEXABUSInputRecord_00412970@@@Z	class:CRetailVector_00412970			
+0041c7b0			?Step@Iter@@QAEXXZ	class:Iter			
+0043f750				class:CRecordWithWideStringAt10			
+004506c0			?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	class:CTextTreeWalkThrough			
+00451add			?CList_Initialize@ListNodeOwner_00451add@@QAEPAU1@KK@Z	class:ListNodeOwner_00451add			
+00451b82			?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	class:CTextTreeWalkThrough			
+004857e0			?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	class:CTextTreeWalkThrough			
+00493503			?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z	class:CRetailAllocator_20			
+004b8c00			?clear@CRetailList_StringRecord@@QAEXXZ	class:CRetailList_StringRecord			
+004b99e0			?Insert@CRetailList_004b99e0@@QAE?AUSIterator_004b99e0@@U2@ABUSValue_004b99e0@@@Z	class:CRetailList_004b99e0			
+004cb640			?_Push_heap@N004cb640@@YIXPAUSPair@1@JJU21@USLess@1@@Z	class:N004cb640			
+004e35d4			?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	class:CTextTreeWalkThrough			
+0053cb02			?Insert@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1@Z	class:CRetailList_0053cb02			
+005664b0			??$fill@PAUSQuestStringRecord@@U1@@std@@YIXPAUSQuestStringRecord@@0ABU1@@Z	class:PAUSQuestStringRecord			
+00579786			?Insert@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1@Z	class:CRetailList_00579786			
+0057988c			??1list_T_0057988c@std@@QAE@XZ	class:list_T_0057988c			
+00579cfb			??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z	class:SPairLongCSecond_00579c35			
+00579fc1			??1list_T_00579fc1@std@@QAE@XZ	class:list_T_00579fc1			
+005bb4e6			?_M_insert_overflow@SValue04Vector@@QAEXPAUSValue04@@ABU2@ABU__false_type@@K_N@Z	class:SValue04Vector			
+0065f4e2			??0CVector_0065f4e2@@QAE@USIterator@@0@Z	class:CVector_0065f4e2			
+0065f50a			??0CVector_0065f50a@@QAE@USIterator@@0@Z	class:CVector_0065f50a			
+0065f532			??0CVector_0065f532@@QAE@USIterator@@0@Z	class:CVector_0065f532			
+0065f55a			??0CVector_0065f55a@@QAE@USIterator@@0@Z	class:CVector_0065f55a			
+0065f582			??0CVector_0065f582@@QAE@USIterator@@0@Z	class:CVector_0065f582			
+0065f5aa			??0CVector_0065f5aa@@QAE@USIterator@@0@Z	class:CVector_0065f5aa			
+00709510			?Destroy_CRetailVector_00709510@CRetailVector_00709510@@QAEXXZ	class:CRetailVector_00709510			
+0070b8a0			?Clear@CRetailList_0070b8a0@@QAEXXZ	class:CRetailList_0070b8a0			
+0071f2e0			?_M_allocate_and_copy@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBV2@0@Z	class:CDefPointerVector			
+00720810			?erase@CRetailVector_DefPointer@@QAEPAUCDefPointer@@PAU2@@Z	class:CRetailVector_DefPointer			
+00721150			??4CDefPointerVector@@QAEAAU0@ABU0@@Z	class:CDefPointerVector			
+00721600			?clear@CDefPointerVector@@QAEXXZ	class:CDefPointerVector			
+00777080			??$random_shuffle@PAPAVCUnprovenElement_00777080@@@std@@YIXPAPAVCUnprovenElement_00777080@@0@Z	class:PAPAVCUnprovenElement_00777080			
+00789515			?PushBack_CElement12_00788d88_00789515@CRetailVector_CElement12_00788d88@@QAEXABUCElement12_00788d88@@@Z	class:CRetailVector_CElement12_00788d88			
+007a6dd0				class:DestPair			
+007bed30				class:C_007bed30			
+007f3de0			??1CDualArrayRecord@@QAE@XZ	class:CDualArrayRecord			
+0081e960			?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z	class:CMapBrushList_0081e960			
+0085e9c0			?Destroy_CRetailVector_0085e9c0@CRetailVector_0085e9c0@@QAEXXZ	class:CRetailVector_0085e9c0			
+008aca50			??1CRetailVector_poly0xc@@QAE@XZ	class:CRetailVector_poly0xc			
+0090ba20			??1CDualArrayRecord@@QAE@XZ	class:CDualArrayRecord			
+009b20b0			?DestroyCountedPairValue_009b20b0@DestPair@@QAEXXZ	class:DestPair			
+009b3550			?DestroyCountedPairValue_009b3550@DestPair@@QAEXXZ	class:DestPair			
+009ee7b0			?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ	class:CRetailList_009ee7b0			
+00a5d4d0				class:C_00a5d4d0			
+00a85810			??$fill@PAUSNavContainerRecord@@U1@@std@@YIXPAUSNavContainerRecord@@0ABU1@@Z	class:PAUSNavContainerRecord			
+00b20b60			?CopyFrom@CSplineData_00b20b60@@QAEXPBU1@@Z	class:CSplineData_00b20b60			
+00bf5fe0			?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	class:CRetailVector_SRecord28			
+00d34e80			??1CRetailVector_poly0x34@@QAE@XZ	class:CRetailVector_poly0x34			
+00e54c10			??1CRetailVector_poly0x5c@@QAE@XZ	class:CRetailVector_poly0x5c			
