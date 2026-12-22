@@ -1,0 +1,5 @@
+00def730.n.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00def730.n.obj ??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@ retail 012ddf3c slots 7 OK notes 0
+  0 OK 00def730 ??_ECSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

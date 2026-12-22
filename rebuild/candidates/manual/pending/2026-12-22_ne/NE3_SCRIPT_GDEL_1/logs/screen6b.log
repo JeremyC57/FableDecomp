@@ -1,0 +1,24 @@
+scan of NE3_SCRIPT_GDEL_1 in wt_ne3 at 84ebea3f79 15:42:21
+new-self definers (N4_TOOLS3): 29 landed objects outside the kit define 13 of the 17 new selves (orphan cache census)
+strong-definition pre-check: 17 row objects, 61 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 17 new selves (0 homes define no copy, 0 anonymous-namespace), 300 candidate objects read (28 landed compiled, 0 not compilable), 28 define the self: 13 identical pick-any copies, 0 T3 pick-any debt, 15 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00cef9a0 DIFFERS GATE2 BAD
+00d27270 DIFFERS GATE2 BAD
+00d2f620 DIFFERS GATE2 BAD
+00d83330 DIFFERS GATE2 BAD
+00d87ab0 DIFFERS GATE2 BAD
+00dc2540 DIFFERS GATE2 BAD
+00dd1f20 DIFFERS GATE2 BAD
+00def730 DIFFERS GATE2 BAD
+00dfa080 DIFFERS GATE2 BAD
+00e0e7b0 DIFFERS GATE2 BAD
+00e5de50 DIFFERS GATE2 BAD
+00ea86c0 DIFFERS GATE2 BAD
+00eae8e0 DIFFERS GATE2 BAD
+00f270b0 DIFFERS GATE2 BAD
+00f29510 DIFFERS GATE2 BAD
+00f2d300 DIFFERS GATE2 BAD
+VT NE3_SCRIPT_GDEL_1 objects 16 ok 0 same_as_HEAD 0 differ 16
+GATE5 NE3_SCRIPT_GDEL_1 rows 17 leaf_bad 0 reached_new 0 reached_changed 0
+STRONGDEF NE3_SCRIPT_GDEL_1 EXIT 0 15:45:21

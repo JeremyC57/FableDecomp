@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00e95740	Module	_gapscan	NScript::CV_HauntedHouseScript::CM_UndeadHere	the row's own symbol in this kit (Leaf line, self_symbols.tsv)

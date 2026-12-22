@@ -1,0 +1,6 @@
+00e5de50.n.obj ??_7CBodyGuard@CV_BodyGuardScript@NScript@@6B@ retail 012e701c slots 7 BAD notes 0
+  0 OK 00e5de50 ??_ECBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00e5e0a0 is a manifest function start
+00e5de50.n.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD
