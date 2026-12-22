@@ -6,7 +6,7 @@
 // Callees: CCombatActionBase::Initialise 0x00857520 (direct, first), CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::
 //   LowerBound 0x0040F020 (inlined lookup of 0x31 = CTCCreatureModeManager, bit 17 of +0x24), CTCCreatureModeManager::
 //   IsModeActive 0x0073A8A0 / RemoveMode 0x0073ABA0 / AddMode 0x0073AE10, CDefClassBase::GetSubDef<CSpecialEffectsDef>
-//   0x00669580, CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0 ("DEATH" 0x01277C9C), CCRC::CalcAndLookup(const
+//   0x00669580, CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0 ("DEATH" 0x01277C9C), CSpecialEffectsDef::GetEffectFromString(const
 //   CCharString&, long*) 0x00669D30 (on the def), CThing::GetPos 0x004C73D0, the special-effect Create(long, const
 //   C3DVector*, bool) 0x006E0880 (__fastcall).
 // Shape: the mode manager is a zero-initialised out variable of the landed out-parameter GetInterface (one GetPItem, the
@@ -14,76 +14,25 @@
 //   a by-value CDefPointer copy (addref, GetSubDef, release in the full expression); the sub-def and the looked-up
 //   effect id are zero-initialised locals of their own `{}` block after the mode code (so the inlined lookup key shares
 //   the effect id's frame word, not the sub-def's); the name string is a named local in its own block and shares
-//   the sub-def's frame word (the def stays in esi) -- which needs the same-TU GetSubDef stand-in below (retail's LTCG
-//   knowledge that the def pointer's address does not escape).
+//   the sub-def's frame word (the def stays in esi); the shared GetSubDef body is visible, so VC7.1 knows that the def
+//   pointer's address does not escape.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CTCBase;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CSpecialEffectsDef { public:
-    virtual void v00();
-    virtual void Destroy();                           // slot 1
-    long RefCount;                                    // +0x04
-    bool GetEffectFromString(const CCharString& name, long& value) const;   // 0x00669D30 (CCRC, at the def) // agentNF16: Ego_r/FableWin ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(T* object) : Object(object) { if (Object) ++Object->RefCount; }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CDefinitionManager { public:
-    CDefPointer<CSpecialEffectsDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-class CDefClassBase { public:
-    virtual void v00(); virtual void Destroy(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual long* GetSubDefIndex(const CCharString& name);   // slot 14 (+0x38)
-    long RefCount;                                    // +0x04
-    unsigned char _pad08[0x1c - 8];
-    CDefinitionManager* m_pManager;                   // +0x1c
-    bool GetSubDef(CDefPointer<CSpecialEffectsDef>* out);   // 0x00669580
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef<CSpecialEffectsDef> 0x00669580 (its landed body): VC7.1 then knows the sub-def pointer's
-// address does not escape, so the def is held in esi and the name string reuses its frame word, as in retail.
-bool CDefClassBase::GetSubDef(CDefPointer<CSpecialEffectsDef>* out)
-{
-    long* pIndex;
-    {
-        CCharString name("CSpecialEffectsDef");
-        pIndex = GetSubDefIndex(name);
-    }
-    if (pIndex) {
-        CDefPointer<CSpecialEffectsDef> result = m_pManager->GetPDefFromGlobalIndex(*pIndex);
-        *out = result;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 is declared only: this row emits no copy of it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -92,7 +41,7 @@ class CThing { public:
     unsigned long m_presentBits[9];                   // +0x20
     CInterfaceMap m_interfaces;                       // +0x44
     unsigned char _pad54[0x1c];
-    CDefClassBase* m_pDef;                            // +0x70
+    CDefPointer<const CDefClassBase> m_pDef;   // +0x70
     const C3DVector& GetPos() const;             // 0x004C73D0
     unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
     CTCBase* GetTC(long interfaceType)
@@ -117,7 +66,7 @@ class CThing { public:
         }
         return false;
     }
-    CDefPointer<CDefClassBase> GetDef() const { return CDefPointer<CDefClassBase>(m_pDef); }
+    CDefPointer<const CDefClassBase> GetDef() const { return m_pDef; }
 };
 class CBaseObject;
 class CBaseObjectPointer;
@@ -165,10 +114,10 @@ void CCreatureAction_JackDeathInto::Initialise()
         modes->RemoveMode(0x34);
     modes->AddMode(0x35);
 {
-    CDefPointer<CSpecialEffectsDef> effects;
+    CDefPointer<const CSpecialEffectsDef> effects;
     long effect = 0;
     PCreature.GetPItem()->GetDef()->GetSubDef(&effects);
-    if (effects.Object) {
+    if (!effects.IsNull()) {
         bool found;
         {
             CCharString name("DEATH");

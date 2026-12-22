@@ -1,0 +1,14 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXXZ
+?StatGetTypeName@CSpecialEffectsDef@@SI?AVCCharString@@XZ

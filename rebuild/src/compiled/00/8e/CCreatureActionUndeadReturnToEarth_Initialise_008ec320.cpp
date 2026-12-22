@@ -1,48 +1,34 @@
 // CCreatureAction_UndeadReturnToEarth::Initialise() -- the undead sinks back into the ground: spawn the creature definition's "SINK" special effect at its position (when its special-effects sub-def maps that name), suspend its animation, then the combat-action Initialise
+// Leaf: ?Initialise@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC320, length 208 bytes (plain `ret`, virtual).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature +8, three times), CDefClassBase::GetSubDef<
-// CSpecialEffectsDef>(CDefPointer<CSpecialEffectsDef>&) 0x00669580 on the thing's definition (+0x70), CCharString(const char*,
-// long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&, long&) 0x00669D30
-// (landed as CCRC::CalcAndLookup), CThing::GetPos 0x004C73D0, __fastcall CreateEffectThing(long, const C3DVector*, bool)
+// CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>&) 0x00669580 on the thing's definition (+0x70), CCharString(const char*,
+// long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&, long&) 0x00669D30,
+// CThing::GetPos 0x004C73D0, __fastcall CreateEffectThing(long, const C3DVector*, bool)
 // 0x006E0880, CThingAICreature::SetSuspendAnimation(bool, long) 0x00833A10, CCombatActionBase::Initialise 0x00857520 (direct
 // base call, after the effect).
-// Shape: the TeleportIn/TeleportOut lookup (0x008B9F20) without the CreateEffects gate: the def from the plain out-slot is
-// copied into a named pointer (ebp) and released by hand at the very end; the creature is a named local; the `found && ...`
-// condition with the implicitly converted string temporary keeps its construction flag in ebx (zeroed at entry) and the
-// condition in a frame byte. The suspend call goes through a second named creature local so GetPItem runs before the
+// Shape: the TeleportIn/TeleportOut lookup (0x008B9F20) without the CreateEffects gate: the creature's def is a
+// named local, both lookups stand in one `&&`, and the sub-def pointer (ebp) is released at the very end; the implicitly converted
+// string temporary keeps its construction flag in ebx (zeroed at entry) and the condition stands in a frame byte. The suspend call goes through a second named creature local so GetPItem runs before the
 // two constant arguments are pushed.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                            // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-template <class T> class CDefPointer { public:      // the out-slot GetSubDef fills (counted reference handed over)
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-template <class T> FABLE_FORCEINLINE void ReleaseDef(T* def)
-{
-    if (def && --def->m_refCount == 0)
-        def->Destroy();
-}
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00669580 (T = CSpecialEffectsDef)
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 is declared only: this row emits no copy of it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
 class CThingAICreature { public:
 public:
@@ -90,16 +76,12 @@ class CCreatureAction_UndeadReturnToEarth : public CCombatActionBase { public:
 
 void CCreatureAction_UndeadReturnToEarth::Initialise()
 {
-    CDefPointer<CSpecialEffectsDef> effectsSlot;
+    CDefPointer<const CSpecialEffectsDef> effectsSlot;
     long effectType = 0;
-    CThing* creature = PCreature.GetPItem();
-    CDefClassBase* def = creature->m_pDef;
-    bool found = def->GetSubDef(effectsSlot);
-    CSpecialEffectsDef* effects = effectsSlot.m_p;
-    if (found && effects->GetEffectFromString("SINK", effectType))
+    CDefClassBase* def = PCreature.GetPItem()->m_pDef;
+    if (def->GetSubDef(&effectsSlot) && effectsSlot->GetEffectFromString("SINK", effectType))
         CTCDParticleEmitter::Create(effectType, *(&PCreature.GetPItem()->GetPos()), false);
     CThing* sinking = PCreature.GetPItem();
     sinking->SuspendAI(true, 0);
     CCombatActionBase::Initialise();
-    ReleaseDef(effects);
 }

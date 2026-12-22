@@ -10,17 +10,16 @@
 //   vector<CIntelligentPointer<CThing> > (push_back inline; _M_insert_overflow 0x004AC940 visible but out of line). Retail is
 //   link-time code generated, so VC7.1's inliner decides per call site: the first GetEffectFromString (0x00669D30) and the first
 //   push_back (0x004AD520) are calls, the second ones are expanded (CCRC::Calc and the map find included); the visible inline
-//   bodies (NF74 overlay opt-in FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_INLINE, the existing FABLE_RETAIL_CCRC_PASS22_BODY, the
+//   bodies (the helper GetEffectFromString_Expanded below, the existing FABLE_RETAIL_CCRC_PASS22_BODY, the
 //   STLport const find FABLE_RETAIL_STLP_TREE_CONSTFIND, CIntelligentPointer's copy ctor FABLE_RETAIL_CINTELLIGENTPOINTER_COPY) let it
-//   decide. Locals carry the Ego_d.pdb names. FITTED: the NF74 overlay opt-in FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_NAMED_ARGS
-//   (length then text as named locals before the CRC; Ego_d lists only `it` in GetEffectFromString) gives retail's index-first
+//   decide. Locals carry the Ego_d.pdb names. FITTED: in the helper, the length and then the text as
+//   named locals before the CRC (Ego_d lists only `it` in GetEffectFromString) give retail's index-first
 //   `movzx edi,byte ptr [ecx+esi]` (0x008DDC00); without it the only difference is that SIB order (661 v 661).
 #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
 #define FABLE_RETAIL_SKYBEAM_ORIGINAL
-#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_INLINE
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_DECL_ONLY   // 0x00669D30 declared only: this row emits no copy of it
 #define FABLE_RETAIL_CCRC_PASS22_BODY
 #define FABLE_RETAIL_CRC32TAB_PASS29                 // NFB5: 0x0129A168 by its PDB name ?CRC32TAB@@3QBKB (Ego_r / FableWin / Ego_d), was g_CRCTable
-#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_NAMED_ARGS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -49,10 +48,23 @@
 #include "engine/C3DVector.h"
 #include "engine/CSpecialAbilitiesThunderLightningStormDef.h"
 #include "engine/CSpecialEffectsDef.h"
+#include "engine/CCRC.h"
 #include "engine/CDefinitionManager.h"
 #include "engine/CTCDParticleEmitter.h"
 #include "engine/NCreatureMode_CModeThunderLightningStorm.h"
 #include "engine/ThingAlive.h"
+
+// Fidelity: scaffolding, not retail. Retail calls CSpecialEffectsDef::GetEffectFromString 0x00669D30 at the first site and expands the same
+// body at the second (link-time code generation). The member is declared only, so that this row emits no copy that differs from the home;
+// the second site takes the same body through this helper (length, then text, as the landed row had it).
+static FABLE_FORCEINLINE bool GetEffectFromString_Expanded(const CSpecialEffectsDef& def,const CCharString& name,long& effect)
+{
+ unsigned long len=name.GetLength();
+ const char* str=name.GetAsCharArray();
+ std::map<unsigned long,long>::const_iterator it=def.SpecialEffectsMap.ContainmentMap.find(CCRC::Calc(0,str,len));
+ if(it!=def.SpecialEffectsMap.ContainmentMap.end()){effect=it->second;return true;}
+ return false;
+}
 
 void NCreatureMode::CModeThunderLightningStorm::CreateLightningBeams()
 {
@@ -67,7 +79,7 @@ void NCreatureMode::CModeThunderLightningStorm::CreateLightningBeams()
    if(IS_THING_ALIVE(p_emitter_thing))LightningBeamParticleEmitters.push_back(CIntelligentPointer<CThing>(p_emitter_thing));
   }
  }
- if(pspecial_fx_def->GetEffectFromString("LIGHTNING_BEAM_END_EFFECT",effect_index)) {
+ if(GetEffectFromString_Expanded(*pspecial_fx_def,"LIGHTNING_BEAM_END_EFFECT",effect_index)) {
   C3DVector weapon_pos=GetParentThing().GetPos();
   for(long n=0;n<PLightningStormDef->NumBeams;++n) {
    CThing* p_emitter_thing=CTCDParticleEmitter::Create(effect_index,weapon_pos,false);

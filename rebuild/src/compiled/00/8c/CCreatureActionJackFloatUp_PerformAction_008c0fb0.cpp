@@ -6,64 +6,27 @@
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Layout: retail CCombatActionBase is 0x114 (Ego_r.pdb +0x18): FloatHeight +0x114, FloatSpeed +0x118, Moving +0x11c;
 //   RunningTimeSeconds +0x40; CThing interface bitset +0x20, map +0x44, PTCDriver +0x5c, def +0x70, flags +0x91.
-// Shape: the landed 0x008C4B80 model (counted def reference, same-TU GetSubDef / GetEffectFromString / LowerBound stand-ins,
-//   explicit release inside if (effects)).
+// Shape: the landed 0x008C4B80 model (counted def reference, release inside if (effects)).
 #include "fable_compiler.h"
 class CTCBase;
 #include "engine/C3DVector.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual ~CDefVirtual();                           // slot 0
-    virtual void Destroy();                           // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                                  // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-long Lookup_CSpecialEffectsDef_GetEffectFromString(const void* def, const CCharString& name);
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
-{
-    long found = Lookup_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00669580 (T = CSpecialEffectsDef)
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>& out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out.m_p = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CDefClassReference {                           // a counted CDefClassBase reference (AddRef / Release)
-    CDefClassBase* m_p;
-    CDefClassReference(CDefClassBase* p) : m_p(p) { if (m_p) ++m_p->m_refCount; }
-    ~CDefClassReference() { if (m_p && --m_p->m_refCount == 0) m_p->Destroy(); }
-    CDefClassBase* operator->() const { return m_p; }
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 is declared only: this row emits no copy of it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 class CTCDParticleEmitter {
 public:
     void AttachToThing(class CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
@@ -79,7 +42,8 @@ public:
     unsigned char  _pad54[0x8];
     CTCDParticleEmitter* PTCDriver;                   // +0x5c (the cached interface-0x4b component)
     unsigned char  _pad60[0x70 - 0x60];
-    CDefClassBase* m_pDef;                            // +0x70
+    CDefPointer<const CDefClassBase> m_pDef;   // +0x70
+    CDefPointer<const CDefClassBase> GetDef() const { return m_pDef; }
     unsigned char  _pad74[0x91 - 0x74];
     unsigned char  m_flags91;                         // +0x91 bit 0: dead
     const C3DVector& GetPos() const;             // 0x004C73D0
@@ -152,10 +116,10 @@ void CCreatureAction_JackFloatUp::PerformAction()
 {
     FloatSpeed = FloatHeight / (reinterpret_cast<const CThingCreatureBase*>(GetCreature())->GetAnimDuration(GetAnimationIndex()) - RunningTimeSeconds);
     Moving = true;
-    CDefPointer<CSpecialEffectsDef> effectsSlot;
+    CDefPointer<const CSpecialEffectsDef> effectsSlot;
     long effectType = 0;
-    CDefClassReference(GetCreature()->m_pDef)->GetSubDef(effectsSlot);
-    CSpecialEffectsDef* effects = effectsSlot.m_p;
+    GetCreature()->GetDef()->GetSubDef(&effectsSlot);
+    const CSpecialEffectsDef* effects = effectsSlot.Get();
     if (effects) {
         if (effects->GetEffectFromString("RISE_EFFECT", effectType))
             CTCDParticleEmitter::Create(effectType, GetCreature()->GetPos(), false);
@@ -171,7 +135,5 @@ void CCreatureAction_JackFloatUp::PerformAction()
                 }
             }
         }
-        if (--effects->m_refCount == 0)
-            effects->Destroy();
     }
 }

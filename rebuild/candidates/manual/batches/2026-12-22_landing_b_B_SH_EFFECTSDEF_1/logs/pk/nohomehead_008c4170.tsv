@@ -1,0 +1,8 @@
+??0?$CDefCopy@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+??0?$CDefHolder@VCSpecialEffectsDef@@@@QAE@PAVCSpecialEffectsDef@@@Z
+??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+??1?$CDefCopy@VCDefClassBase@@@@QAE@XZ
+??1?$CDefHolder@VCSpecialEffectsDef@@@@QAE@XZ
+??C?$CDefCopy@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??C?$CDefHolder@VCSpecialEffectsDef@@@@QBEPAVCSpecialEffectsDef@@XZ
+?GetOwner@CCombatActionBase@@QBEPAVCThing@@XZ

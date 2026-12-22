@@ -1,0 +1,10 @@
+# leaf ?Initialise@CCreatureAction_ScorpionKingDeath@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00669580	a,b	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetOwner@CCombatActionBase@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CDefCopy@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefCopy@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefCopy@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCSpecialEffectsDef@@@@QAE@PAVCSpecialEffectsDef@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefHolder@VCSpecialEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCSpecialEffectsDef@@@@QBEPAVCSpecialEffectsDef@@XZ

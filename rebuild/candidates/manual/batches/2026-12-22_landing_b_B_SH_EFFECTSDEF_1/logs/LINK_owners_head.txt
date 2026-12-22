@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+008c0ea0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008c4170.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008c87a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008ddad0.obj : error LNK2005: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 008c0fb0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_SH_EFFECTSDEF_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

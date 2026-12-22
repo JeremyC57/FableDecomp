@@ -1,0 +1,62 @@
+addr       parity           behav  name
+0080fad0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CNymphDef (engine/CNymphDef.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h)
+0080fad0   RELOCATION_MATCH PASS   FrameUpdate
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackFloatUp (engine/CCreatureAction_JackFloatUp.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c0fb0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008c0fb0   RELOCATION_MATCH PASS   PerformAction
+008ec320   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008ec320   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ec320   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008ec320   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008ec320   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ec320   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UndeadReturnToEarth (engine/CCreatureAction_UndeadReturnToEarth.h)
+008ec320   RELOCATION_MATCH PASS   Initialise
+
+WINS: 3
+  0080fad0 RELOCATION_MATCH CTCNymph::?FrameUpdate@CTCNymph@@UAEXXZ
+  008c0fb0 RELOCATION_MATCH CCreatureAction_JackFloatUp::?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+  008ec320 RELOCATION_MATCH CCreatureAction_UndeadReturnToEarth::?Initialise@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+addr       parity           behav  name
+008b8d30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008b8d30   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008b8d30   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8d30   RELOCATION_MATCH PASS   Initialise
+008c4170   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c4170   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008c4170   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c4170   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ScorpionKingDeath (engine/CCreatureAction_ScorpionKingDeath.h)
+008c4170   RELOCATION_MATCH PASS   Initialise
+
+WINS: 2
+  008b8d30 RELOCATION_MATCH CCreatureAction_ScreamerDie::?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ
+  008c4170 RELOCATION_MATCH CCreatureAction_ScorpionKingDeath::?Initialise@CCreatureAction_ScorpionKingDeath@@UAEXXZ
+addr       parity           behav  name
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c0ea0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackDeathInto (engine/CCreatureAction_JackDeathInto.h)
+008c0ea0   RELOCATION_MATCH PASS   Initialise
+008c87a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c87a0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008c87a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c87a0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 2
+  008c0ea0 RELOCATION_MATCH CCreatureAction_JackDeathInto::?Initialise@CCreatureAction_JackDeathInto@@UAEXXZ
+  008c87a0 RELOCATION_MATCH CCreatureAction_BanditKingStuckGetHit::?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ

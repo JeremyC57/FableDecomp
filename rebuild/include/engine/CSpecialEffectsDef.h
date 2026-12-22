@@ -28,6 +28,9 @@ public:
  CSpecialEffectsDef & operator=(const CSpecialEffectsDef & p0);
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CSpecialEffectsDef)==52);
+#ifndef FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_DECL_ONLY
+// Opt-in FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_DECL_ONLY (off by default, row 0x008DDAD0): the class above only declares
+// GetEffectFromString 0x00669D30, so the includer emits no copy of it. No layout change; this text is unchanged without the opt-in.
 #ifdef FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_INLINE
 // NF74 opt-in (row 0x008DDAD0 CModeThunderLightningStorm::CreateLightningBeams): retail is link-time code generated, so VC7.1's inliner
 // decides per call site (as FABLE_RETAIL_CCRC_CALC_BODY): that row calls GetEffectFromString 0x00669D30 out of line at its first site and
@@ -58,6 +61,7 @@ inline bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name,long
  if(it!=SpecialEffectsMap.ContainmentMap.end()){effect=it->second;return true;}
  return false;
 }
+#endif // FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_DECL_ONLY
 #else
 #include "engine/CSubDefClassBase.h"
 class CCharString;

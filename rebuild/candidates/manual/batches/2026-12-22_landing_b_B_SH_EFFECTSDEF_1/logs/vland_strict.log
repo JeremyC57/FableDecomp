@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008ddad0   RELOCATION_MATCH PASS   CreateLightningBeams
+
+WINS: 1
+  008ddad0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ

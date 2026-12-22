@@ -36,7 +36,6 @@ class CDefClassBase { public:
     virtual void v00();
     virtual void Destroy() const;                           // slot 1
     mutable long RefCount;                                  // +0x04
-    bool GetSubDef(CDefPointer<const class CSpecialEffectsDef>* out) const;   // GetSubDef<CSpecialEffectsDef> 0x00669580
 };
 template <class T> class CDefPointer { public:
     T* Object;
@@ -48,27 +47,11 @@ template <class T> class CDefPointer { public:
     }
     T* operator->() const { return Object; }
 };
-class CSpecialEffectsDef : public CDefClassBase { public:
-    bool GetEffectFromString(const CCharString& name, long* effect) const;   // 0x00669D30
-};
 
 class CTCBaseComponent;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-long Lookup_CSpecialEffectsDef_GetEffectFromString(const void* def, const CCharString& name);   // stand-in callee
-// Stand-in body (out of line in retail @ 0x00669D30): it writes the out value only, so VC7.1 knows the local's address
-// does not escape the call (the 0x008D9740 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long* value) const
-{
-    long found = Lookup_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    *value = found;
-    return true;
-}
-#pragma auto_inline(on)
 
 struct CInterfaceBits {                                     // bitset<> at CThing+0x20
     unsigned long _M_w[9];
@@ -110,19 +93,6 @@ class CThing { public:
     }
     const C3DVector& GetPos() const;                   // 0x004C73D0
 };
-// Same-TU stand-in for the GetSubDef<T> COMDAT (as the landed 0x00801A50): with the body visible VC7.1 sees that the out
-// pointer does not escape and keeps the def object in ebp through to its release, as retail.
-const CDefClassBase* LookUpSubDef(const CDefClassBase* def);
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDef(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSpecialEffectsDef* def = (const CSpecialEffectsDef*)LookUpSubDef(this);
-    out->Object = def;
-    return def != 0;
-}
-#pragma auto_inline(on)
-
-
 
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
 namespace NGraphicAppearance {
@@ -242,7 +212,6 @@ class CTCNymph : public CTCBase { public:
     public:
                                 // 0x0080F270
 };
-
 
 void CTCNymph::FrameUpdate()
 {

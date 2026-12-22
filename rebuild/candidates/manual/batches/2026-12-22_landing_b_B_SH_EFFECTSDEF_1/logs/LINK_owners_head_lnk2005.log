@@ -1,0 +1,4 @@
+008c0ea0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008c4170.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008c87a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CSpecialEffectsDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z) already defined in 008b8d30.obj
+008ddad0.obj : error LNK2005: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 008c0fb0.obj
