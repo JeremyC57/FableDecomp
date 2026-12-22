@@ -2667,3 +2667,4 @@ date	account	item	kind	status	note
 2026-12-22	B	004e3d4a,004e493e	naming	claimed	TREE_ERASE_2 callers
 2026-12-22	B	004c4f70,004c4a20,007929a0,00797ca0,007ae1d0	naming	claimed	TREEIT_DEC callers
 2026-12-22	B	0059474e	naming	claimed	CTXDEF_PAIR
+2026-12-22	B	005797fa,0092c520,0046fedb,0066c000,0066c150	naming	claimed	TREE_ERASE_1, B_LINK_ROWBUGS_2, OWNNAMES_SINGLETON
