@@ -148,3 +148,20 @@
 ## 2026-12-22 06:38 no second header kit
 - Sheets that wait for "the second header kit" (ACTIVESCRIPT, OVF_PRONG, TARGETSORT, scalar_readers 004fde80 and 005079c0) do not wait: each new opt-in or friend line goes inside the kit that uses it, off by default, every other includer unchanged (HDR_AS_HEAD), listed in the README. A protected method stays protected (friend, not public).
 - Two spellings for one row in two sheets: 0070b240 takes TEXTUREDECAL's; 00ad54f0 uses FABLE_RETAIL_THEME_FILL_HELPERS_PASS30 (its callee ends in ret 8).
+- Census of your own rows (06:30, from B6): FABLE_CENSUS_CACHE alone is not read by respell_batch.py; pass --cache YOURDIR/census/cache to prep AND build (/opt/fable_lane/p9_b6/CENSUS_HOWTO.txt).
+- A PK_DEBT line does not help where HEAD already has a differing copy that the edit changes: gate step 5 stops on it. Use a new opt-in, off by default (005e2c20: FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY).
+
+## 2026-12-22 06:38 grant from A for 0098de70 (this row only, not thin deleting-destructor rows in general)
+All of these, else the row stays as at HEAD:
+ (a) unit 0098dd10 emits ??_G by itself, 30 bytes as retail, RELOCATION_MATCH at 0098de70, its calls go to the retail destructor and operator delete;
+ (b) the row only includes the unit; no helper added to bring ??_G out;
+ (c) step 6b shows no other landed object that defines the new self;
+ (d) the ?A0x hash depends on the compiled file: the row's self is the spelling its own object emits; README says which of the two spellings the vftable 0129a078 binds in the linked game, and that the unit's own ??_G is the one the link uses;
+ (e) listed under Home changes in the README.
+- 0041e6d3: only NE3_NR6_A edits it now (NE3_STL_1 no longer does). B_GETSUBDEF_1 waits for NR6_A.
+
+## 2026-12-22 07:05
+- GetEffectFromString (00669d30): about 29 landed rows define it strongly. No row moves to engine/CSpecialEffectsDef.h before sheets EFFECTSDEF_1 / EFFECTSDEF_2 (SR21 writes them). 008cb940, 008c1f70 and 008ddd70 go there.
+- 0063e950 (ROUGHAREA_0063FD40) stays as it is: no spelling gives equal copies of both filter bodies, and landing it would depend on the final link order. Explained, not open.
+- 00721f70 stays out of B_SH_TATTOO until A's 00768210 is equal.
+- 007ae3d0 waits until 006c9490 and 008315c0 hold an equal copy of 00403ff0 (sheet scalar_readers).
