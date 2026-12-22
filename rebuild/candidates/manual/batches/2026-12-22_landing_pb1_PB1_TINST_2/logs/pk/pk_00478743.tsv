@@ -1,0 +1,4 @@
+# leaf ??1?$_Vector_base@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCAbilityTrackLevelDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCAbilityTrackLevelDef@@@std@@QAEXPAVCAbilityTrackLevelDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCAbilityTrackLevelDef@@V1@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ

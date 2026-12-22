@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/81/CRetailVectorpod8_erase_0081c080.cpp: new local class CEntry (no shared header)
+NOTE	rebuild/src/compiled/00/81/CRetailVectorpod8_erase_0081c080.cpp: new local class CSkeletalMorphs (no shared header)
+NOTE	rebuild/src/compiled/00/b6/CRetailVectorpod8_erase_00b6c0d0.cpp: new local class CSubPatchSorterEntry (no shared header)

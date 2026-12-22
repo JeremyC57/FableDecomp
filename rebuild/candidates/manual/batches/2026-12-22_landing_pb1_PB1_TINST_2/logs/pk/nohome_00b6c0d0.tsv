@@ -1,0 +1,10 @@
+??$_Destroy@PAUCSubPatchSorterEntry@@@std@@YAXPAUCSubPatchSorterEntry@@0@Z
+??$_Destroy@UCSubPatchSorterEntry@@@std@@YAXPAUCSubPatchSorterEntry@@@Z
+??$__copy@PAUCSubPatchSorterEntry@@PAU1@H@std@@YIPAUCSubPatchSorterEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAUCSubPatchSorterEntry@@PAU1@@std@@YAPAUCSubPatchSorterEntry@@PAU1@00ABU__false_type@0@@Z
+??$__destroy@PAUCSubPatchSorterEntry@@U1@@std@@YAXPAUCSubPatchSorterEntry@@00@Z
+??$__destroy_aux@PAUCSubPatchSorterEntry@@@std@@YAXPAUCSubPatchSorterEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

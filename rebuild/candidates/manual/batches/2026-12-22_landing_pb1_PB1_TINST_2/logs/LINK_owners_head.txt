@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0081c080.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006c7fe0.obj
+00b6c0d0.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006c7fe0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_pb1_PB1_TINST_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

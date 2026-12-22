@@ -1,0 +1,10 @@
+??$_Destroy@PAVCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@0@Z
+??$_Destroy@VCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@@Z
+??$__copy@PAVCEntry@CSkeletalMorphs@@PAV12@H@std@@YIPAVCEntry@CSkeletalMorphs@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCEntry@CSkeletalMorphs@@PAV12@@std@@YAPAVCEntry@CSkeletalMorphs@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVCEntry@CSkeletalMorphs@@V12@@std@@YAXPAVCEntry@CSkeletalMorphs@@00@Z
+??$__destroy_aux@PAVCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

@@ -1,0 +1,2 @@
+0081c080.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006c7fe0.obj
+00b6c0d0.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006c7fe0.obj
