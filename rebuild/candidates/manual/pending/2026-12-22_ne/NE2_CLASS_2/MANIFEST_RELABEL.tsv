@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+00458504	CAttackPatternDef	~CAttackPatternDef	OnDie	CTCInventoryItem
+00457b56	CSpecialAbilitiesFireballSpellDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CSpecialAbilitiesFireballSpellDef
+00457e5b	CSpecialAbilitiesBurntEffectDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CSpecialAbilitiesBurntEffectDef
+004584e8	CAttackPatternDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CAttackPatternDef
+004e080b	CTCActivationReceptorChest	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCActivationReceptorChest
+004e0844	CTCActivationReceptorCreatureGenerator	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCActivationReceptorCreatureGenerator
+004e08ab	CTCActivationReceptorDoor	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCActivationReceptorDoor
+004e08e4	CTCActivationReceptorRelay	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCActivationReceptorRelay
+007f7a50	CTCActivationReceptorBase	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCActivationReceptorBase
