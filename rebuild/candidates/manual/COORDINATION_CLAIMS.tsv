@@ -2757,3 +2757,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CV_BookCollectingScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
 2026-12-22	B	rebuild/include/engine/CV_ArcheryCompetitionScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN
 2026-12-22	B	0056a370	naming	claimed	B_TREEITER_1: hinted insert_unique, caller of 00565d50 and 005662b0
+2026-12-22	B	00ca6370,00ca9690,00a3b970,00a3b5f0,00a3bdc0,00ca6080,00ca6620,00ca6a30,00ca7620,00ca77f0,00ca8420,00ca8590,00ca9ec0,00caa290,00ca4f40,00cabe00	naming	claimed	B_DSHOW_2: DirectShow class tables, slot rows and parents (sheet DSHOW_MODEL)
