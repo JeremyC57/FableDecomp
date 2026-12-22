@@ -1,28 +1,12 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_008701d0(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_008701d0(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<...> >::Update() -- when Dirty, sort the entries and clear Dirty
+// Leaf: ?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00870250, 32 bytes, thiscall, plain `ret`.
+// Identity: in the PDB name sets (?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@...). The body is engine/CVectorMap.h's Update with
+//   Sort expanded; its callee 0x008701D0 is the std::sort of the same map. The earlier CTCVillage::OnInitialActivate label was propagated.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CExpressionSet.h"
+template void CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::Update();

@@ -1,0 +1,10 @@
+??$_Construct@USKeyRecord32@@U1@@std@@YAXPAUSKeyRecord32@@ABU1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0SKeyRecord32@@QAE@ABU0@@Z
+??0SRecord12@@QAE@ABU0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXPAUSKeyRecord32@@00@Z
+?allocate@?$allocator@USKeyRecord32@@@std@@QAEPAUSKeyRecord32@@I@Z
+?deallocate@?$allocator@USKeyRecord32@@@std@@QAEXPAUSKeyRecord32@@I@Z
+?size@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@QBEIXZ

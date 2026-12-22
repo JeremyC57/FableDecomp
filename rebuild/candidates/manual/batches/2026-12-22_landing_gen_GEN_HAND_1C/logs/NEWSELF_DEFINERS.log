@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 32868 landed candidate objects
+orphan check: preprocessor cache 32868 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32868 hits, 0 compiled ($S/orphan_cache)
+  ??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__final_insertion_sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__insertion_sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@HV?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@00HV?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@00V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YIPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CExpressionSet@@QAEXABVCEntry@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CParticleMorphs@@QBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CTextureMorphs@@QBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CWoundMorphs@@QBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QBEPBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@ABW4EExpressionType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__false_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?push_back@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXABVC3DVertex2@@@Z: 1 landed objects define or reference it, 1 not cleared

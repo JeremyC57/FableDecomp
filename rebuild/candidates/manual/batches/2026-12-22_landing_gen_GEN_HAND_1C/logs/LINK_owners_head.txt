@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+007294a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00729410.obj
+0081ace0.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj
+0081ad50.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj
+0086f590.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_HAND_1C\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

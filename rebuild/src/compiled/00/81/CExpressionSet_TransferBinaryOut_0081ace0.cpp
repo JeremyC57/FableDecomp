@@ -1,4 +1,6 @@
-// CExpressionSet::TransferBinaryOut(CDataOutputStream& stream) -- write the element count, the raw 24-byte elements and the end marker
+// CTextureMorphs::TransferBinaryOut(CDataOutputStream& stream) -- write the element count, the raw 24-byte elements and the end marker
+// Leaf: ?TransferBinaryOut@CTextureMorphs@@QBEXAAVCDataOutputStream@@@Z
+// Identity: ?TransferBinaryOut@CTextureMorphs@@QBEXAAVCDataOutputStream@@@Z in Ego_r.pdb and FableWin.pdb; the landed caller CPersistContext::Transfer<CTextureMorphs> 0x004E7822 binds it. The 24-byte element is that class's entry.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0081ACE0, 102 bytes (+ int3 padding).
 // Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0 (x2; the manifest "WriteCBYTE" writes 4 bytes),
 //          CDataOutputStream::Write(const void*, long) virtual slot 4 (`call [edx+10h]`).
@@ -17,26 +19,19 @@ public:
 
 struct SRecord24 { long m_words[6]; };                // 24-byte element
 
-template <class T> struct CRecordVector {
-    T* m_first;                                        // +0x00
-    T* m_last;                                         // +0x04
-    T* m_end;                                          // +0x08
+class CTextureMorphs {
+    SRecord24* m_first;                                 // +0x00 the entries, a vector (three pointers)
+    SRecord24* m_last;                                  // +0x04
+    SRecord24* m_end;                                   // +0x08
     long size() const { return m_last - m_first; }
-    const void* GetData(long count) const { return count ? (const void*)m_first : (const void*)this; }
-    void TransferBinaryOut(CDataOutputStream& stream) const
-    {
-        stream.WriteSLONG(size());
-        long count = size();
-        stream.Write(GetData(count), count * sizeof(T));
-        stream.WriteSLONG(0x01AB6CBB);
-    }
-};
-
-class CExpressionSet : public CRecordVector<SRecord24> { public:
+public:
     void TransferBinaryOut(CDataOutputStream& stream) const;
 };
 
-void CExpressionSet::TransferBinaryOut(CDataOutputStream& stream) const
+void CTextureMorphs::TransferBinaryOut(CDataOutputStream& stream) const
 {
-    CRecordVector<SRecord24>::TransferBinaryOut(stream);
+    stream.WriteSLONG(size());
+    long count = size();
+    stream.Write(count ? (const void*)m_first : (const void*)this, count * sizeof(SRecord24));
+    stream.WriteSLONG(0x01AB6CBB);
 }

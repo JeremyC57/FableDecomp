@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryOut@?$CRecordVector@USRecord44@@@@QBEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRecordVector@USRecord44@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetData@?$CRecordVector@USRecord44@@@@QBEPBXJ@Z
+NEQ	NEQ	0086f590	b,c	strong	5	100	n	n	?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z

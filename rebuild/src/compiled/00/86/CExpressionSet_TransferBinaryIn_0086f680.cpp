@@ -1,3 +1,4 @@
+// Leaf: ?TransferBinaryIn@CExpressionSet@@QAEXAAVCMemoryDataInputStream@@@Z
 // CExpressionSet::TransferBinaryIn(CMemoryDataInputStream& stream) -- read a CVectorMap of 12-byte pairs: count, resize, raw block, re-sort if dirty, end marker
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086F680, length 369 bytes (`ret 4`).
 // The manifest label is propagated across the CVectorMap<K,V>::TransferBinaryIn template instances; the
@@ -10,7 +11,11 @@
 // with the value-initialised pair as a 3-dword frame temporary, the inlined block read into GetData()
 // (the vector's own address when empty), the re-sort of a dirty map, then a trailing marker read whose
 // unused result drops the fast-path copy (as in the landed COpinionSet 0x007020D0 / CSimVoice 0x00680950).
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_CVECTORMAP_SORT
 #include "fable_compiler.h"
+#include "engine/CExpressionSet.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -59,45 +64,19 @@ class CMemoryDataInputStream { public:
     FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
 };
 
-struct SExpressionValue {                  // 8-byte mapped value
-    long m_words[2];
-};
-struct SExpressionPair {                   // 12-byte pair<key, value>
-    long first;
-    SExpressionValue second;
-    SExpressionPair() : first(long()), second(SExpressionValue()) {}
-};
-struct SExpressionCompare {};              // empty comparator
-
-void __fastcall SortExpressionPairs(SExpressionPair* first, SExpressionPair* last, SExpressionCompare comp);  // 0x008701D0
-
-struct CExpressionPairVector {
-    SExpressionPair* m_begin; SExpressionPair* m_end; SExpressionPair* m_capacity;
-    unsigned long size() const { return (unsigned long)(m_end - m_begin); }
-    void resize(unsigned long n, const SExpressionPair& value);         // 0x00870040
-};
-inline SExpressionPair* GetData(CExpressionPairVector& a)
+typedef std::pair<EExpressionType, CExpressionSet::CEntry> TExpressionPair;
+inline TExpressionPair* GetData(CArray<TExpressionPair>& a)
 {
     if (a.size() > 0)
-        return a.m_begin;
-    return reinterpret_cast<SExpressionPair*>(&a);
+        return a.begin();
+    return reinterpret_cast<TExpressionPair*>(&a);
 }
-
-class CExpressionSet { public:
-    CExpressionPairVector Pairs;           // +0x00
-    SExpressionCompare Compare;            // +0x0C
-    bool Dirty;                            // +0x0D
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
 
 void CExpressionSet::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
     unsigned long count = stream.ReadULong();
-    Pairs.resize(count, SExpressionPair());
-    stream.ReadBlock(GetData(Pairs), Pairs.size() * sizeof(SExpressionPair));
-    if (Dirty) {
-        SortExpressionPairs(Pairs.m_begin, Pairs.m_end, Compare);
-        Dirty = false;
-    }
+    Expressions.resize(count, TExpressionPair());
+    stream.ReadBlock(GetData(Expressions), Expressions.size() * sizeof(TExpressionPair));
+    Expressions.Update();
     stream.ReadULong();
 }

@@ -1,0 +1,4 @@
+# leaf ?FindRandomElement@CThingVectorMap@@QBEPAVCThing@@JAAUCRandomGenerator@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Next@CRandomGenerator@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Random@CRandomGenerator@@QAEKK@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPItem@CIntelligentPointer_CThing@@QBEPAVCThing@@XZ

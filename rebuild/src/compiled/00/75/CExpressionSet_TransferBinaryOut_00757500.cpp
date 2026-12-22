@@ -1,4 +1,6 @@
-// CExpressionSet::TransferBinaryOut(CDataOutputStream& stream) -- write the element count, the raw 44-byte elements and the end marker
+// CWoundMorphs::TransferBinaryOut(CDataOutputStream& stream) -- write the element count, the raw 44-byte elements and the end marker
+// Leaf: ?TransferBinaryOut@CWoundMorphs@@QBEXAAVCDataOutputStream@@@Z
+// Identity: ?TransferBinaryOut@CWoundMorphs@@QBEXAAVCDataOutputStream@@@Z in Ego_r.pdb and FableWin.pdb; the landed caller CCreatureDef::Transfer 0x00675E20 binds it. The 44-byte element is that class's entry.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00757500, 99 bytes (+ int3 padding).
 // Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0 (x2; the manifest "WriteCBYTE" writes 4 bytes),
 //          CDataOutputStream::Write(const void*, long) virtual slot 4 (`call [edx+10h]`).
@@ -15,28 +17,12 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-struct SRecord44 { long m_words[11]; };                // 44-byte element
+#include "engine/CWoundMorphs.h"
 
-template <class T> struct CRecordVector {
-    T* m_first;                                        // +0x00
-    T* m_last;                                         // +0x04
-    T* m_end;                                          // +0x08
-    long size() const { return m_last - m_first; }
-    const void* GetData(long count) const { return count ? (const void*)m_first : (const void*)this; }
-    void TransferBinaryOut(CDataOutputStream& stream) const
-    {
-        stream.WriteSLONG(size());
-        long count = size();
-        stream.Write(GetData(count), count * sizeof(T));
-        stream.WriteSLONG(0x01AB6CEE);
-    }
-};
-
-class CExpressionSet : public CRecordVector<SRecord44> { public:
-    void TransferBinaryOut(CDataOutputStream& stream) const;
-};
-
-void CExpressionSet::TransferBinaryOut(CDataOutputStream& stream) const
+void CWoundMorphs::TransferBinaryOut(CDataOutputStream& stream) const
 {
-    CRecordVector<SRecord44>::TransferBinaryOut(stream);
+    stream.WriteSLONG(Morphs.size());
+    long count = Morphs.size();
+    stream.Write(count ? (const void*)Morphs.begin() : (const void*)&Morphs, count * 44);
+    stream.WriteSLONG(0x01AB6CEE);
 }

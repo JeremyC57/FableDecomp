@@ -1,0 +1,14 @@
+# leaf ?_M_insert_overflow@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXPAUSKeyRecord32@@ABU3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SRecord12@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0SKeyRecord32@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXPAUSKeyRecord32@@00@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@USKeyRecord32@@@std@@QAEXPAUSKeyRecord32@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@USKeyRecord32@@@std@@QAEPAUSKeyRecord32@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$_Construct@USKeyRecord32@@U1@@std@@YAXPAUSKeyRecord32@@ABU1@@Z
+EQ	EQ	00a94950	a	pickany	80	80	y	y	??$__uninitialized_fill_n@PAUSKeyRecord32@@IU1@@std@@YIPAUSKeyRecord32@@PAU1@IABU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXXZ
+EQ	EQ	00a95a10	a	pickany	87	87	y	y	??$__uninitialized_copy@PAUSKeyRecord32@@PAU1@@std@@YIPAUSKeyRecord32@@PAU1@00ABU__false_type@0@@Z

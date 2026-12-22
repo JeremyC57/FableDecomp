@@ -1,23 +1,14 @@
-// SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086EFF0, oracle length 76 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; mov ecx,eax ; mov eax,[result] ; push edi ; L: sub esi,0xc ; sub eax,0xc ; dec ecx ; (block copy of 12 bytes from [esi] to [eax]) ; jne L ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
-// stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement12* __fastcall CopyBackward_SElement12_0086eff0(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward(first, last, result, const random_access_iterator_tag&, int*) over pair<EExpressionType, CExpressionSet::CEntry> -- counted backward copy
+// Leaf: ??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0086EFF0, 76 bytes, `ret 0Ch`, /Gr __fastcall.
+// Identity: the landed vector<pair<EExpressionType, CExpressionSet::CEntry> >::_M_fill_insert 0x0086FD20 calls it with this spelling; the other callers,
+//   __linear_insert 0x0086FA00 and __insertion_sort 0x0086FAC0, are in the sort of the same map (CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<...> >).
+// Callees: none.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?CopyBackward_SElement12_0086eff0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CExpressionSet.h"
+typedef std::pair<EExpressionType, CExpressionSet::CEntry> TExpressionPair;
+template TExpressionPair* FABLE_FASTCALL std::__copy_backward<TExpressionPair*, TExpressionPair*, int>(TExpressionPair*, TExpressionPair*, TExpressionPair*, const std::random_access_iterator_tag&, int*);

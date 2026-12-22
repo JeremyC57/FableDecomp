@@ -1,0 +1,4 @@
+007294a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00729410.obj
+0081ace0.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj
+0081ad50.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj
+0086f590.obj : error LNK2005: "public: void __thiscall CExpressionSet::TransferBinaryOut(class CDataOutputStream &)const " (?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z) already defined in 00757500.obj

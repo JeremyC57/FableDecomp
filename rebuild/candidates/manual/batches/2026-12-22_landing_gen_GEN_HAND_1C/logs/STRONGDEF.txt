@@ -1,0 +1,14 @@
+OUTSIDE	0x00A96B30 new self (pickany) v 0x00A91640 (pickany): ?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__f [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00A91640's own copy at HEAD: pre-existing, listed; referenced (.text), reviewed: DIFFCOPY_REF.tsv]
+SAME	0x0086EFF0 new self (pickany) v 0x0086FA00 (pickany): ??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpr [comdat_cmp IDENTICAL]
+SAME	0x0086EFF0 new self (pickany) v 0x0086FAC0 (pickany): ??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpr [comdat_cmp IDENTICAL]
+SAME	0x0086FA00 new self (pickany) v 0x0086FAC0 (pickany): ??$__linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EEx [comdat_cmp IDENTICAL]
+SAME	0x00870230 new self (pickany) v 0x0086F600 (pickany): ?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntr [comdat_cmp IDENTICAL]
+SAME	0x00870230 new self (pickany) v 0x0086F680 (pickany): ?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntr [comdat_cmp IDENTICAL]
+SAME	0x00870230 new self (pickany) v 0x00870250 (pickany): ?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntr [comdat_cmp IDENTICAL]
+SAME	0x00870250 new self (pickany) v 0x0086F680 (pickany): ?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEn [comdat_cmp IDENTICAL]
+SAME	0x00A94950 new self (pickany) v 0x00A96B30 (pickany): ??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YIPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A94950 new self (pickany) v 0x00A97040 (pickany): ??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YIPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A95A10 new self (pickany) v 0x00A96B30 (pickany): ??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A95A10 new self (pickany) v 0x00A97040 (pickany): ??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+HEAD	00729410 (strong) v 0x00485815 (pickany): ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+HEAD	007294a0 (strong) v 0x00485815 (pickany): ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z

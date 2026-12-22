@@ -1,22 +1,17 @@
-// 008700a0 SGI::IntrosortLoop_Element12_008700a0
+// std::__introsort_loop(first, last, T*, depth_limit, comp) over pair<EExpressionType, CExpressionSet::CEntry> -- median-of-three quicksort, heap sort at depth 0
+// Leaf: ??$__introsort_loop@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@HV?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@00HV?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008700A0, 242 bytes, /Gr __fastcall.
 // Flags: /O2 /Oy /Gr
-// Leaf: IntrosortLoop
-// Layout: retail element stride12; compare object4 bytes; introsort threshold16, depth argument and dummy type pointer.
-#include "fable_compiler.h"
-struct Element_008700a0{int key,a,b;Element_008700a0(){}Element_008700a0(const Element_008700a0& p):key(p.key),a(p.a),b(p.b){}};
-struct Compare_008700a0{int state;bool operator()(const Element_008700a0&a,const Element_008700a0&b)const{return a.key<b.key;}};
-template<class T,class C> FABLE_FORCEINLINE const T& Median(const T&a,const T&b,const T&c,C comp){
- if(comp(a,b)){if(comp(b,c))return b;else if(comp(a,c))return c;else return a;}
- else if(comp(a,c))return a;else if(comp(b,c))return c;else return b;
-}
-Element_008700a0* __fastcall Partition(Element_008700a0*,Element_008700a0*,Element_008700a0,Compare_008700a0);
-void __fastcall PartialSort(Element_008700a0*,Element_008700a0*,Element_008700a0*,Element_008700a0*,Compare_008700a0);
-template<class T,class C> void IntrosortLoop(T* first,T* last,T*,int depth,C comp){
- while(last-first>16){
-  if(depth==0){PartialSort(first,last,last,(T*)0,comp);return;}
-  --depth;
-  T* cut=Partition(first,last,T(Median(*first,*(first+(last-first)/2),*(last-1),comp)),comp);
-  IntrosortLoop(cut,last,(T*)0,depth,comp);last=cut;
- }
-}
-template void IntrosortLoop<Element_008700a0,Compare_008700a0>(Element_008700a0*,Element_008700a0*,Element_008700a0*,int,Compare_008700a0);
+// Identity: the element is pair<EExpressionType, CExpressionSet::CEntry> (12 bytes, signed key). CExpressionSet::TransferBinaryIn 0x0086F680 and
+//   CExpressionSet::Add 0x0086F600 (both PDB names) sort their one member, Expressions (Ego_r.pdb: CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<...> >),
+//   through std::sort 0x008701D0, and this body is in that sort's call tree.
+// Callees: __unguarded_partition 0x0086F820, __partial_sort 0x0086FEB0, itself. Caller: std::sort 0x008701D0.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ??$IntrosortLoop@UElement_008700a0@@UCompare_008700a0@@@@YIXPAUElement_008700a0@@00HUCompare_008700a0@@@Z.
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CExpressionSet.h"
+typedef std::pair<EExpressionType, CExpressionSet::CEntry> TExpressionPair;
+typedef CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> TExpressionLess;
+template void __fastcall std::__introsort_loop<TExpressionPair*, TExpressionPair, int, TExpressionLess>(TExpressionPair*, TExpressionPair*, TExpressionPair*, int, TExpressionLess);

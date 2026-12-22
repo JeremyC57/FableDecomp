@@ -1,0 +1,1 @@
+007294a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00729410.obj

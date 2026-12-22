@@ -1,39 +1,14 @@
-// CVectorMap_0086f1e0::UpperBound(const long&) -- binary search for the first 12-byte entry whose signed dword key at +0 is greater than the key
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086F1E0, oracle length 82 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,[ecx] ; mov ecx,[ecx+4] ; sub ecx,esi ; mov eax,magic ; imul ecx ; sar edx,k ; mov ecx,edx ; shr ecx,1Fh ; add ecx,edx ; test ecx,ecx ; jle R ; mov eax,[key] ; push ebx ; push edi ; mov edi,[eax] ; L: mov eax,ecx ; cdq ; sub eax,edx ; sar eax,1 ; lea edx,[eax*N] ; mov ebx,[esi+edx*4] ; cmp edi,ebx ; lea edx,[esi+edx*4] ; jl H ; lea esi,[edx+0xc] ; or edx,-1 ; sub edx,eax ; add ecx,edx ; jmp T ; H: mov ecx,eax ; T: test ecx,ecx ; jg L ; pop edi ; pop ebx ; R: mov eax,esi ; pop esi ; ret 4
-// Dinkumware `upper_bound` over the map's contiguous 12-byte entries (count = byte span divided
-// by 12 through the multiply-by-reciprocal idiom): halve the count, and unless the key is less
-// than the middle entry's key step past the middle (`count -= half + 1`), else keep the lower
-// half; the key reference is read once. The negated comparison puts the advance in the
-// fall-through block. The manifest label is propagated; the entry's payload is opaque. One of
-// 8 bodies of this shape.
-struct SEntry {
-    long m_key;                            // +0 signed key
-    unsigned char _payload[0xc - 4];
-};
-
-struct CVectorMap_0086f1e0 {
-    SEntry* m_begin;
-    SEntry* m_end;
-    SEntry* UpperBound_CVectorMap_0086f1e0(const long& key);
-};
-
-SEntry* CVectorMap_0086f1e0::UpperBound_CVectorMap_0086f1e0(const long& key)
-{
-    SEntry* first = m_begin;
-    long count = m_end - m_begin;
-    while (0 < count) {
-        long half = count / 2;
-        SEntry* mid = first + half;
-        if (!(key < mid->m_key)) {
-            first = ++mid;
-            count -= half + 1;
-        }
-        else
-            count = half;
-    }
-    return first;
-}
+// CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<...> >::UpperBound(const EExpressionType& key) const -- first entry whose key is above `key`
+// Leaf: ?UpperBound@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QBEPBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@ABW4EExpressionType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0086F1E0, 82 bytes, thiscall `ret 4`.
+// Identity: its only caller is CExpressionSet::GetRandomExpression 0x0086F510 (Ego_r.pdb, a const member), right after the const LowerBound 0x0086F180
+//   (landed) of the same map, Expressions. The spelling is the landed LowerBound's with UpperBound.
+// Body: engine/CVectorMap.h's UpperBound body opt-in.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?UpperBound_CVectorMap_0086f1e0@CVectorMap_0086f1e0@@QAEPAUSEntry@@ABJ@Z.
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CExpressionSet.h"
+template CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::const_iterator
+    CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::UpperBound(const EExpressionType&) const;

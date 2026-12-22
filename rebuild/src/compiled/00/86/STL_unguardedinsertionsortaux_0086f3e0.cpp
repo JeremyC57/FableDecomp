@@ -1,61 +1,18 @@
-// std::__unguarded_insertion_sort_aux(pair<long, CLongMapValue8>* first, pair<long, CLongMapValue8>* last, pair<long, CLongMapValue8>*, CKeyPairCompareLess comp) -- STLport insertion-sort pass with no lower-bound test over a long-keyed vector map of 12-byte entries, each entry sifted down by its signed key
-// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCLongMapValue8@@
-// Retail 0x0086F3E0, 0x67 bytes (+ int3 padding to 0x70), `ret 8` (/Gr: first in ecx, last in edx, the value-type tag
-// pointer and the empty comparator on the stack). No callees.
-// Callers: 0x0086FE95 (__final_insertion_sort 0x0086FE60: insertion sort over the first 16 entries, then this over
-// [first + 16, last)) and 0x0086F8A7 (__unguarded_insertion_sort); the sort (0x008701D0) is reached from the map's
-// Insert (0x0086F600) and its mem-dump reader 0x0086F680 (called from CCreatureDef::Transfer-family code at 0x00675E93).
-// Element: pair<long, 8-byte POD> (0x0C bytes). The value type is NOT identified: the FableWin/Ego_r name sets hold
-// several long-keyed maps of 8-byte values (CTCHeroMorph::CTextureLayer, CMusicManager::CRegisteredMusicEntry), none tied
-// to this code by a second source, so CLongMapValue8 is a descriptive name. Byte twin of 0x0086AEA0 (the unsigned-key
-// CRandomAppearanceMorph::CTextureMorph map) with the signed compare (`jge`/`jl`).
-// Shape: STLport `for (i = first; i != last; ++i) __unguarded_linear_insert(i, T(*i), comp)` with the linear insert
-// inlined: the by-value T(*i) is three registers/frame slots (key in edi), `*last = *next` and `*last = val` the
-// implicit assignment.
-// Label: the manifest's "_Copy_impl<CNavigationPosition*,CNavigationPosition*>" is a propagated label.
-class CLongMapValue8                                 // 8 bytes of POD (descriptive)
-{
-public:
-    unsigned long Words[2];
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair
-{
-    _T1 first;                                       // +0x00
-    _T2 second;                                      // +0x04
-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
-};
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-inline void __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{
-    for (_RandomAccessIter __i = __first; __i != __last; ++__i)
-        __unguarded_linear_insert(__i, _Tp(*__i), __comp);
-}
-}
-
-template <class K, class V> class CKeyPairCompareLess
-{
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
-typedef std::pair<long, CLongMapValue8> TLongMapPair;
-
-template void __fastcall std::__unguarded_insertion_sort_aux<TLongMapPair*, TLongMapPair,
-    CKeyPairCompareLess<long, CLongMapValue8> >(TLongMapPair*, TLongMapPair*,
-    TLongMapPair*, CKeyPairCompareLess<long, CLongMapValue8>);
+// std::__unguarded_insertion_sort_aux(first, last, T*, comp) over pair<EExpressionType, CExpressionSet::CEntry> -- insertion-sort pass with no lower-bound test
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@00V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0086F3E0, 103 bytes, `ret 8`, /Gr __fastcall.
+// Identity: the element is pair<EExpressionType, CExpressionSet::CEntry> (12 bytes, signed key). CExpressionSet::TransferBinaryIn 0x0086F680 and
+//   CExpressionSet::Add 0x0086F600 (both PDB names) sort their one member, Expressions (Ego_r.pdb: CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<...> >),
+//   through std::sort 0x008701D0, and this body is in that sort's call tree.
+// Callees: none. Callers: __final_insertion_sort 0x0086FE60 and __unguarded_insertion_sort 0x0086F8A0.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCLongMapValue8@@@std@@U12@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@std@@YIXPAU?$pair@JVCLongMapValue8@@@0@00V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@Z.
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CExpressionSet.h"
+typedef std::pair<EExpressionType, CExpressionSet::CEntry> TExpressionPair;
+typedef CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> TExpressionLess;
+template void __fastcall std::__unguarded_insertion_sort_aux<TExpressionPair*, TExpressionPair, TExpressionLess>(TExpressionPair*, TExpressionPair*, TExpressionPair*, TExpressionLess);
