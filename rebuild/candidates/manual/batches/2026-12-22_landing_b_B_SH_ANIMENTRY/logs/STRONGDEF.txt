@@ -1,0 +1,15 @@
+SAME	0x00454404 new self (pickany) v 0x005E2B30 (pickany): ??$__destroy_aux@PAU?$pair@KVCAnimationEntry@@@std@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0ABU__false_type@ [comdat_cmp IDENTICAL]
+SAME	0x004858B7 new self (pickany) v 0x0047D5A3 (pickany): ??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005E0E70 new self (pickany) v 0x005E2C20 (pickany): ??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00A [comdat_cmp IDENTICAL]
+SAME	0x005E0E70 new self (pickany) v 0x005E32F0 (pickany): ??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00A [comdat_cmp IDENTICAL]
+SAME	0x005E16F0 new self (pickany) v 0x005E2B30 (pickany): ??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10 [comdat_cmp IDENTICAL]
+SAME	0x005E16F0 new self (pickany) v 0x005E2C20 (pickany): ??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10 [comdat_cmp IDENTICAL]
+SAME	0x005E16F0 new self (pickany) v 0x005E32F0 (pickany): ??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10 [comdat_cmp IDENTICAL]
+SAME	0x00749AC0 new self (pickany) v 0x007498E0 (pickany): ??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007CD760 new self (pickany) v 0x008E6690 (pickany): ??$GetDef@VCSpecialAbilitiesMultiStrikeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilities [comdat_cmp IDENTICAL]
+SAME	0x007CD760 new self (pickany) v 0x008E6BB0 (pickany): ??$GetDef@VCSpecialAbilitiesMultiStrikeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilities [comdat_cmp IDENTICAL]
+SAME	0x007CD760 new self (pickany) v 0x008E6C90 (pickany): ??$GetDef@VCSpecialAbilitiesMultiStrikeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilities [comdat_cmp IDENTICAL]
+SAME	0x00A43F80 new self (pickany) v 0x00A440F0 (pickany): ??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A43F80 new self (pickany) v 0x00A495F0 (pickany): ??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+HEAD	005e0e70 (pickany) v 0x00471A09 (strong): ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+HEAD	005e2c20 (pickany) v 0x00471A09 (strong): ??4CAnimationEntry@@QAEAAV0@ABV0@@Z

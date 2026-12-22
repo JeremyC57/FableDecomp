@@ -14,35 +14,15 @@
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 void operator delete(void* block);                      // 0x00BFE9BC
 
-#include "engine/CArray.h"
-
-class CLipSyncPhoneme {                               // 12 bytes, led by a CCharString
-public:
-    unsigned char Data[0xC];
-    ~CLipSyncPhoneme();
-};
-class CLipSyncFrameData {                             // 12 bytes in retail (Ego_r.pdb: one CArray<CLipSyncPhoneme> Phonemes)
-public:
-    CArray<CLipSyncPhoneme> Phonemes;
-};
-class CLipSyncSampleData {                            // 0x10 bytes in retail
-public:
-    CArray<CLipSyncFrameData> FrameData;               // +0x0
-    float FramesPerSecond;                              // +0xC
-};
-
-// Same-TU stand-in for the out-of-line __destroy_aux 0x00A43F80: a plain function above the caller under auto_inline(off)
-// that never touches the tag, so VC7.1 homes the empty tag temporary on the live flags slot as retail does (a declared-only
-// callee opens a `push ecx` frame word; a template stand-in is inlined despite the pragma -- GOTCHAS 2026-10-20).
-namespace std {
-#pragma auto_inline(off)
-void __fastcall __destroy_aux(CLipSyncFrameData* __first, CLipSyncFrameData* __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(__first);
-}
-#pragma auto_inline(on)
-}
+// The out-of-line __destroy_aux 0x00A43F80 is the shared STLport template (fable_containers.h, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL):
+// its body stays visible, so VC7.1 homes the empty tag temporary on the live flags slot as retail does.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CLipSyncSampleData.h"
 
 // The CCountedPointer<CLipSyncSampleData> deleter (retail 0x00A44130): the delete that emits the COMDAT.
 void __fastcall DeleteLipSyncSampleData_00a440f0(CLipSyncSampleData* p) { delete p; }

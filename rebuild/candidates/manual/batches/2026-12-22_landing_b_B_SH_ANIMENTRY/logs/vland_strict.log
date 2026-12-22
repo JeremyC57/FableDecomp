@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00454404   WARN RELOC_NAME: ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z -> 00451c83 labelled '_global::ScalarDeletingDtor_00451c83'
+00454404   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 1
+  00454404 RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@KVCAnimationEntry@@@std@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0ABU__false_type@0@@Z
+addr       parity           behav  name
+00a43f80   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 1
+  00a43f80 RELOCATION_MATCH std::??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z

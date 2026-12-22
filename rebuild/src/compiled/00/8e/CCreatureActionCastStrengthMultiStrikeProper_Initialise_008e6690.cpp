@@ -11,102 +11,50 @@
 // Shape: the def-name string is a named local in its own block (as the landed CTCHeroStats::OnInitialActivate 0x0057D1A4); the
 // def pointer is a function-scope local released at the end (refcount at +4); Sounds[SpellLevel - 1] reads `[def+level*4+3Ch]`.
 // Layout: SpellLevel at retail +0x114 (PDB +0x12c); CSpecialAbilitiesMultiStrikeDef Sounds (CDefString[4]) at +0x40 (Ego_r.pdb).
-class CTCBase;
-
+// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007CD760 is called under the home row's own name.
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-
-class CDefString { public: long Index; };
-
-class CDefStringTable { public:
-    CCharString GetString(long index) const;     // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
-
-class CSpecialAbilitiesMultiStrikeDef { public:
-    virtual void v00();
-    virtual void Release();                     // slot 1 (+4): destroys the def when the last reference goes
-    long          RefCount;                     // +0x04
-    unsigned char _pad08[0x40 - 0x08];
-    CDefString    Sounds[4];                    // +0x40
-    CDefString    Animations[4];                // +0x50
-};
-
-struct CDefPointerMultiStrike {                 // CDefPointer<const CSpecialAbilitiesMultiStrikeDef>
-    CSpecialAbilitiesMultiStrikeDef* Object;
-    CDefPointerMultiStrike() : Object(0) { }
-    ~CDefPointerMultiStrike()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Release();
-    }
-    CSpecialAbilitiesMultiStrikeDef* operator->() const { return Object; }
-};
-
-class CDefinitionManager { public:
-    long GetGlobalIndexFromClassIndex(CCharString const&a0, long a1) const;   // 0x009AD390 (Ego_r.pdb ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z)
-};
-class CGameDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();                      // 0x0044C6B0
-    bool GetDef(long index, CDefPointerMultiStrike* out);                 // 0x007CD760
-};
-void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CGameDefinitionManager::GetDef(long index, CDefPointerMultiStrike* out)
-{
-    void* def = FindDef_CGameDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-class CTCSoundPlayer { public:
-    unsigned long PlayAttachedCriteria(CCharString const&a0, bool a1, bool a2, bool a3, long a4);   // 0x0066BD00 (Ego_r.pdb ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z)
-};
-#pragma auto_inline(on)
-
-struct CTCSound {                               // the interface-0x10 component
-};
-
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-class CCombatActionBase {
-public:
-    virtual void Initialise();                  // 0x00857520
-    unsigned char           _pad04[4];
-    CIntelligentPointer<CThing> PCreature;          // +0x08
-    unsigned char           _pad10[0x114 - 0x10];
-};
-
-class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase {
-public:
-    long SpellLevel;                            // +0x114 (PDB +0x12c)
-    virtual void Initialise();
-};
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
+#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_VIRTUAL_MODEL
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CCreatureAction_CastStrengthMultiStrikeProper.h"
 
 void CCreatureAction_CastStrengthMultiStrikeProper::Initialise()
 {
-    CDefPointerMultiStrike def;
-    long index;
-    {
-        CCharString name("SPECIAL_ABILITIES_MULTI_STRIKE_DEF");
-        index = ((CDefinitionManager*)&(CGameDefinitionManager::Get()))->GetGlobalIndexFromClassIndex(name, 1);
-    }
+    CDefPointer<const CSpecialAbilitiesMultiStrikeDef> def;
+    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("SPECIAL_ABILITIES_MULTI_STRIKE_DEF", 1);
     CGameDefinitionManager::Get().GetDef(index, &def);
-    CTCSound* sound;
-    if (PCreature.Get()->GetTC(TCI_SOUND_PLAYER, &sound)) {
-        CCharString soundName = GDefStringTable.GetString((def->Sounds[SpellLevel - 1]).Index);
-        ((CTCSoundPlayer*)sound)->PlayAttachedCriteria(soundName, 1, 0, 0, -1);
-    }
+    CTCSoundPlayer* sound_player;
+    if (PCreature->GetTC(&sound_player))
+        sound_player->PlayAttachedCriteria(def->Sounds[SpellLevel].GetString(), true, false, false, -1);
     CCombatActionBase::Initialise();
 }

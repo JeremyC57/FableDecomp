@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@PAVCThingCreatureBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerMultiStrike@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointerMultiStrike@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointerMultiStrike@@QBEPAVCSpecialAbilitiesMultiStrikeDef@@XZ
+NEQ	NEQ	007cd760	a	strong	25	108	y	y	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ

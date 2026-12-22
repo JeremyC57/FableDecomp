@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0047d5a3   RELOCATION_MATCH PASS   PeekGuiDef
+005e16f0   MATCH            PASS   __uninitialized_copy
+007498e0   RELOCATION_MATCH PASS   OnCreate
+008e6690   RELOCATION_MATCH PASS   Initialise
+00a440f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0047d5a3 RELOCATION_MATCH CTCInGameMenu::?PeekGuiDef@CTCInGameMenu@@ABEABVCPlayerGuiDef@@XZ
+  005e16f0 MATCH std::??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+  007498e0 RELOCATION_MATCH CTCNoise::?OnCreate@CTCNoise@@UAEXXZ
+  008e6690 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrikeProper::?Initialise@CCreatureAction_CastStrengthMultiStrikeProper@@UAEXXZ
+  00a440f0 RELOCATION_MATCH CLipSyncSampleData::??_GCLipSyncSampleData@@QAEPAXI@Z
+addr       parity           behav  name
+004858b7   RELOCATION_MATCH PASS   GetDef<CPlayerGuiDef>
+005e2b30   RELOCATION_MATCH PASS   reserve
+00749ac0   RELOCATION_MATCH PASS   GetDef<CThingNoiseDef>
+008e6bb0   RELOCATION_MATCH PASS   CCreatureAction_CastStrengthMultiStrikeProper
+00ad9470   RELOCATION_MATCH PASS   RemoveLast
+
+WINS: 5
+  004858b7 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+  005e2b30 RELOCATION_MATCH vector<pair<unsigned long, CAnimationEntry> >::?reserve@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z
+  00749ac0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z
+  008e6bb0 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrikeProper::??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@0J@Z
+  00ad9470 RELOCATION_MATCH CVertexGroupBlock::?RemoveLast@CVertexGroupBlock@@QAEXK@Z
+addr       parity           behav  name
+005e0e70   MATCH            PASS   __copy_backward
+005e2c20   RELOCATION_MATCH PASS   _M_range_insert
+007cd760   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesMultiStrikeDef>
+008e6c90   RELOCATION_MATCH PASS   CCreatureAction_CastStrengthMultiStrikeProper
+
+WINS: 4
+  005e0e70 MATCH std::??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  005e2c20 RELOCATION_MATCH std::vector::??$_M_range_insert@PAU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@00ABUforward_iterator_tag@1@@Z
+  007cd760 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesMultiStrikeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@@Z
+  008e6c90 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrikeProper::??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@J@Z

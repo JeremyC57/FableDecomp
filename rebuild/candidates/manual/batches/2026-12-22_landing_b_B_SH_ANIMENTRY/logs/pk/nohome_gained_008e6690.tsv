@@ -1,0 +1,14 @@
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@@Z
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSoundPlayer@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QBEPBVCSpecialAbilitiesMultiStrikeDef@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QBEPBVCSpecialAbilitiesMultiStrikeDef@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ

@@ -91925,7 +91925,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454404'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404.cpp'
         TestSource = '00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404_test.cpp'
         PassPattern = 'PASS_00454404'
@@ -283440,7 +283440,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e16f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0.cpp'
         TestSource = '00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0_test.cpp'
         PassPattern = '005e16f0_TEST PASS'
@@ -284768,7 +284768,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e0e70'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp'
         TestSource = '00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70_test.cpp'
         PassPattern = '005e0e70_TEST PASS'
@@ -287509,7 +287509,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a43f80'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a4/global_DestroyStringRecordVector00a43f80_00a43f80.cpp'
         TestSource = '00/a4/global_DestroyStringRecordVector00a43f80_00a43f80_test.cpp'
         PassPattern = '00a43f80_TEST PASS'

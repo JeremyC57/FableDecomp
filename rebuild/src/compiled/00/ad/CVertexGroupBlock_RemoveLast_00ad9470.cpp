@@ -1,4 +1,5 @@
 // CVertexGroupBlock::RemoveLast(unsigned long count) -- pop the last `count` entries of the pointer vector, erasing each one's key range from the owning tree before the pop
+// Leaf: ?RemoveLast@CVertexGroupBlock@@QAEXK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD9470, length 84 bytes.
 // Callees: the tree's equal_range(const key&) @ 0x005D8676 (hidden-pointer pair<iterator, iterator> result,
 // lower bound @ 0x005D8446 and upper bound @ 0x005D84F2 inside; manifest "CompareDataOffset::operator()" is
@@ -10,60 +11,29 @@
 // value; a const-reference key would be copied into the frame first), the pair words re-read from the frame for the two
 // by-value iterators (second then first), then `--m_pLast` as load/add -4/store, `dec ebx ; jne`.
 // Layout: the vector's `last` at +4 (4-byte elements), the tree (VC6-era _Tree: head pointer) at +0xc.
-struct SNode;
+// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x005D8676 is called under the home row's own name.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
+#define FABLE_RETAIL_CVERTEXGROUPBLOCK_REMOVELAST
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED
+#define FABLE_RETAIL_STLP_MAP_RANGE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#include "fable_compiler.h"
+#include "engine/CVertexGroupBlock.h"
 
-struct CNodeIterator {                         // 4-byte tree iterator with a user copy constructor
-    SNode* m_pNode;
-    CNodeIterator() { }
-    CNodeIterator(const CNodeIterator& other) : m_pNode(other.m_pNode) { }
-};
-
-struct SIteratorPair {                         // pair<iterator, iterator>: non-POD, returned by hidden pointer
-    CNodeIterator first;
-    CNodeIterator second;
-    SIteratorPair() { }
-};
-
-struct CVertexGroupTree {                      // the key -> group multimap at +0xc
-    SNode* m_pHead;
-    SIteratorPair equal_range(void* const& key);                             // 0x005D8676 (key BY VALUE: `push eax` of the pointer)
-    void erase(CNodeIterator first, CNodeIterator last);              // 0x005D8561
-};
-
-struct CPtrIterator {
-    void** p;
-    CPtrIterator(void** q) : p(q) { }
-    CPtrIterator& operator--() { --p; return *this; }
-    CPtrIterator operator-(long n) const { CPtrIterator t(p); t.p -= n; return t; }
-    CPtrIterator operator+(long n) const { CPtrIterator t(p); t.p += n; return t; }
-    void*& operator*() const { return *p; }
-};
-class CVertexGroupBlock { public:
-    void*            m_pFirst;                 // +0x00
-    void**           m_pLast;                  // +0x04 (one past the last 4-byte entry)
-    void*            m_pEnd;                   // +0x08
-    CVertexGroupTree m_groups;                 // +0x0c
-    CPtrIterator end() { return CPtrIterator(m_pLast); }
-    void*& back() { return *(end() - 1); }
-    void RemoveLast(unsigned long count);
-};
-
-// R&D I-3 sweep: a same-TU out-of-line equal_range (the key is only read) lets the key reference's load be scheduled as in retail.
-#pragma auto_inline(off)
-SIteratorPair CVertexGroupTree::equal_range(void* const&)
-{
-    SIteratorPair range;
-    range.first.m_pNode = m_pHead;
-    range.second.m_pNode = m_pHead;
-    return range;
-}
-#pragma auto_inline(on)
 void CVertexGroupBlock::RemoveLast(unsigned long count)
 {
     while (count > 0) {
-        SIteratorPair range = m_groups.equal_range(back());
-        m_groups.erase(range.first, range.second);
-        --m_pLast;
+        std::pair<std::map<unsigned long, long>::iterator, std::map<unsigned long, long>::iterator> range = GroupToIndexMap.equal_range(Groups.back());
+        GroupToIndexMap.erase(range.first, range.second);
+        Groups.pop_back();
         --count;
     }
 }
+#pragma optimize("s", on)

@@ -1,0 +1,13 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingNoiseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCThingNoiseDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingNoiseDef@@@@QAE@XZ
+??4CSubDefClassBase@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCThingNoiseDef@@@@QBEPBVCThingNoiseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCThingNoiseDef@@@@QBEPBVCThingNoiseDef@@XZ
+?GetDefGlobalIndex@CThing@@QBEKXZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCThingNoiseDef@@@@QAEXXZ

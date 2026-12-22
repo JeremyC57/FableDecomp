@@ -11,70 +11,33 @@
 // destroyed before the def is read back); the release tail (`dec [esi+4]`) needs VC7.1 to see that the def slot does not
 // escape GetDef, hence the in-TU stand-in body (landed 0x00835B90 idiom).
 // Opt: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`, unaligned entry).
+// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x004858B7 is called under the home row's own name.
+// CTCInGameMenu::PeekGuiDef: the PLAYER_GUI definition by class index 1 (the handle releases its reference on return).
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual void v000();
-    virtual void DestroyDef();                           // slot 1 (+4): called when the count drops to zero
-};
-struct CRefCounted {
-    long m_refCount;                                     // +4
-};
-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
-    void ReleaseDef()
-    {
-        if (--m_refCount == 0)
-            DestroyDef();
-    }
-};
-template<class T> class CDefPointer { public:
-    T* m_pObject;
-    CDefPointer() : m_pObject(0) { }
-    ~CDefPointer()
-    {
-        if (m_pObject)
-            m_pObject->ReleaseDef();
-    }
-    T& operator*() const { return *m_pObject; }
-};
-class CPlayerGuiDef : public CDefPointeeBase {
-};
-class CGameDefinitionManager {
-public:
-    static CGameDefinitionManager& __fastcall Get();     // 0x0044C6B0
-    bool GetDef(const CCharString& type_name, long index, CDefPointer<CPlayerGuiDef>& out);   // 0x004858B7
-};
-void* FindDef_PlayerGui();                                // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00835B90 / 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CGameDefinitionManager::GetDef(const CCharString& type_name, long index, CDefPointer<CPlayerGuiDef>& out)
-{
-    void* def = FindDef_PlayerGui();
-    if (!def)
-        return false;
-    *(void**)&out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CTCInGameMenu {
-private:
-    const CPlayerGuiDef& PeekGuiDef() const;
-    friend struct CTCInGameMenu_Test;                    // behaviour-test hook
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINGAMEMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_PEEKGUIDEF
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#include "fable_string.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInGameMenu.h"
+
 const CPlayerGuiDef& CTCInGameMenu::PeekGuiDef() const
 {
-    CDefPointer<CPlayerGuiDef> def;
-    {
-        const CCharString name("PLAYER_GUI");
-        CGameDefinitionManager::Get().GetDef(name, 1, def);
-    }
+    CDefPointer<const CPlayerGuiDef> def;
+    CGameDefinitionManager::Get().GetDef("PLAYER_GUI", 1, &def);
     return *def;
 }

@@ -81,6 +81,22 @@ public:
     CIVCountedPointer<CAnimComponentMap>   Components;    // +0x0c
 };
 FABLE_STATIC_ASSERT_AT(58, sizeof(CAnimationEntry) == 0x10);
+#if defined(FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY) && defined(FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27)
+// Opt-in (row 0x005E2C20 vector<pair<unsigned long, CAnimationEntry> >::_M_range_insert). Fidelity: scaffolding, not retail; retail's
+// operator= is the implicit one, kept from a size-optimised TU (0x00471A09). The same memberwise body under optimize("s"), so a row's
+// pick-any copy equals its home. Needs FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN, _ASSIGN_FORCEINLINE and _RELEASE_FORCEINLINE; no row-head
+// optimize pragma before this include.
+#pragma optimize("s", on)
+inline CAnimationEntry& CAnimationEntry::operator=(const CAnimationEntry& other)
+{
+    BankIndex = other.BankIndex;
+    AnimName = other.AnimName;
+    GroupName = other.GroupName;
+    Components = other.Components;
+    return *this;
+}
+#pragma optimize("", on)
+#endif
 #ifdef FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
 // Opt-in (row 0x005E2B30 vector<pair<unsigned long, CAnimationEntry> >::reserve). Fidelity: scaffolding, not retail; the per-type form of
 // FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_LONG_CCHARSTRING_SIZE_BODY (stlport/fable_containers.h). Retail kept the 37-byte range destroy

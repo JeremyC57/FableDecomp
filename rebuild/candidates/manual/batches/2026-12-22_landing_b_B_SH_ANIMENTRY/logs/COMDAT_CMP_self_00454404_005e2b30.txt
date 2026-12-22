@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	61a9de48e14efe4767cb8df2057086acbac611be	61a9de48e14efe4767cb8df2057086acbac611be	same
+relocs	1	1	same
+  reloc	+d	type 20	??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z
+IDENTICAL

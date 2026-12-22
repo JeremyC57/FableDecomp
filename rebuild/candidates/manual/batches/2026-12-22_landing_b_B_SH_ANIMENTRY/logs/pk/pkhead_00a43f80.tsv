@@ -1,0 +1,9 @@
+# leaf ?Destroy_StringRecordVector_00a43f80@@YIXPAUSStringRecordVector_00a43f80@@0ABU__false_type@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@USStringRecord12_00a43f80@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1SStringRecord12_00a43f80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GSStringRecord12_00a43f80@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@USStringRecord12_00a43f80@@@@YAXPAUSStringRecord12_00a43f80@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@USStringRecord12_00a43f80@@@@YAXPAUSStringRecord12_00a43f80@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1SStringRecordVector_00a43f80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??_GSStringRecordVector_00a43f80@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$_Destroy@USStringRecordVector_00a43f80@@@@YAXPAUSStringRecordVector_00a43f80@@@Z

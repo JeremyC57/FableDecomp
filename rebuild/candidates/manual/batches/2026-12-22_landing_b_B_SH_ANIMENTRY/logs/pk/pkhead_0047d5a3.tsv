@@ -1,0 +1,6 @@
+# leaf ?PeekGuiDef@CTCInGameMenu@@ABEABVCPlayerGuiDef@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseDef@CDefPointeeBase@@QAEXXZ
+NEQ	NEQ	004858b7	a	strong	27	101	y	y	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@VCPlayerGuiDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@VCPlayerGuiDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCPlayerGuiDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@VCPlayerGuiDef@@@@QBEAAVCPlayerGuiDef@@XZ

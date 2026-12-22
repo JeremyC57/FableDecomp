@@ -1,0 +1,11 @@
+004858b7 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+005e2c20 no-home debt copy changed: ??1CAnimationEntry@@QAE@XZ
+00749ac0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+007cd760 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00a440f0 no-home debt copy changed: ??$_Destroy@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0@Z
+00a440f0 no-home debt copy changed: ??$_Destroy@VCLipSyncFrameData@@@std@@YAXPAVCLipSyncFrameData@@@Z
+00a440f0 no-home debt copy changed: ??$_Destroy@VCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@@Z
+00a440f0 no-home debt copy changed: ??$__destroy@PAVCLipSyncPhoneme@@V1@@std@@YAXPAVCLipSyncPhoneme@@00@Z
+00a440f0 no-home debt copy changed: ??1?$CArray@VCLipSyncPhoneme@@@@QAE@XZ
+00a440f0 no-home debt copy changed: ??1CLipSyncFrameData@@QAE@XZ
+00a440f0 no-home debt copy changed: ??_GCLipSyncPhoneme@@QAEPAXI@Z

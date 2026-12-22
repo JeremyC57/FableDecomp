@@ -1,0 +1,6 @@
+00451c83	??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z
+00454404	?__destroy_aux@std@@YIXPAU?$pair@KVCAnimationEntry@@@1@0ABU__false_type@1@@Z
+00471a09	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+005e0e20	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z
+005e0e70	?__copy_backward@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z
+005e18b0	?__copy@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PBU21@0PAU21@ABUrandom_access_iterator_tag@1@PAH@Z

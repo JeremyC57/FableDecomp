@@ -1,0 +1,5 @@
+# leaf ?CopyBackward_PairULongAnimationEntry_005e0e70@@YIPAUPairULongAnimationEntry@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00471a09	b,c	pickany	73	70	n	n	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??4PairULongAnimationEntry@@QAEAAU0@ABU0@@Z

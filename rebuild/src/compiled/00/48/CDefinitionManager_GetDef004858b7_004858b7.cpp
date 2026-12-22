@@ -1,4 +1,5 @@
 // CDefinitionManager::GetDef<T>(const CCharString&, long, CDefPointer&) -- GetPDefFromClassIndex @ 0x009ADE10 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false; frame-pointer size TU
+// Leaf: ??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004858B7, oracle length 101 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,73 +16,19 @@
 // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
 // test (re-read in the size TU: `dec [eax] ; cmp [eax],0`) and the def is kept in ecx for the virtual call. Frame pointer and size optimisation from the TU's pragmas. The manifest
 // label names one instantiation; the def type is opaque. One of 6 bodies of this shape.
-#include "fable_compiler.h"
+// B_SH_ANIMENTRY (2026-12-22): renamed from the placeholder GetDef_004858b7 to CDefinitionManager::GetDef<CPlayerGuiDef> and compiled from the shared template (engine/CDefinitionManager.h), instantiated here.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+class CPlayerGuiDef;
 
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()                         // inlined into CDefPointer::operator=
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()                // inlined into ~CDefPointer
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CCharString;
-class CDefClassBase;
-template <class T> class CDefPointer { public:
-    CDefBase* m_p;
-    CDefPointer() { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& other)   // forced: the size TU would call it out of line
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
-
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& name, long index) const;   // 0x009ADE10 ?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@J@Z (hidden result pointer)
-    bool GetDef_004858b7(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out);
-};
-
-bool CDefinitionManager::GetDef_004858b7(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out)
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(kind, index);
-    if (def.m_p) {
-        out = def;
-        return true;
-    }
-    return false;
-}
+template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, long, CDefPointer<const CPlayerGuiDef>*) const;

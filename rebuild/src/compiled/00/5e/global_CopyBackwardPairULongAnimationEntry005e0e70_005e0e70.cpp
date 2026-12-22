@@ -1,5 +1,5 @@
 // _global::CopyBackward_PairULongAnimationEntry_005e0e70(PairULongAnimationEntry*, PairULongAnimationEntry*, PairULongAnimationEntry*, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over pair<unsigned long, CAnimationEntry>, returns the moved-back result
-// Leaf: CopyBackward_PairULongAnimationEntry_005e0e70
+// Leaf: ??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0E70, length 144 bytes.
 // Callees: the shared component map's virtual slot 1 (+0x04, destroy on the last reference); no direct calls.
 // SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in ecx,
@@ -11,58 +11,15 @@
 // CIVCountedPointer::operator=: when the pointers differ, release the old object (`dec [obj+4]`, virtual slot 1 at
 // zero, store 0), adopt the source's pointer and add a reference. The count lives in the dead `result` argument
 // slot; the strength-reduced src+0x10/dst+0x10 pointer pair addresses the counted pointer.
-#include "fable_compiler.h"
-class CAnimComponentMap { public:                      // intrusively counted: count at +4
-    virtual void v00();
-    virtual void Destroy();                      // slot 1 (+0x04)
-    long m_refCount;                             // +0x04
-};
-
-template <class T>
-class CIVCountedPointer { public:                       // one word: the counted object
-    T* Object;
-    FABLE_FORCEINLINE void Release()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->m_refCount == 0)
-                object->Destroy();
-            Object = 0;
-        }
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                ++Object->m_refCount;
-        }
-        return *this;
-    }
-};
-
-class CDefString { public:                              // Ego_r.pdb: 4 bytes
-    long TablePos;                               // +0x00
-};
-
-class CAnimationEntry { public:                         // Ego_r.pdb: 16 bytes
-    long                                 BankIndex;    // +0x00
-    CDefString                           AnimName;     // +0x04
-    CDefString                           GroupName;    // +0x08
-    CIVCountedPointer<CAnimComponentMap> Components;   // +0x0C
-};
-
-struct PairULongAnimationEntry {                 // std::pair<unsigned long, CAnimationEntry>, 20 bytes
-    unsigned long   first;                       // +0x00
-    CAnimationEntry second;                      // +0x04
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-PairULongAnimationEntry* __fastcall CopyBackward_PairULongAnimationEntry_005e0e70(PairULongAnimationEntry* first, PairULongAnimationEntry* last, PairULongAnimationEntry* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// B_SH_ANIMENTRY (2026-12-22): renamed to std::__copy_backward over pair<unsigned long, CAnimationEntry>* and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#include "stlport/fable_containers.h"
+#include "engine/CAnimationEntry.h"
+typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
+template CEntryPair* __fastcall std::__copy_backward<CEntryPair*, CEntryPair*, int>(CEntryPair*, CEntryPair*, CEntryPair*, const std::random_access_iterator_tag&, int*);

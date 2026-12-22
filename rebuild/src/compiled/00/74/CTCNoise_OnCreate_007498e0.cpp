@@ -14,82 +14,42 @@
 // Shape: a zeroed local CDefPointer filled by GetDef, its object taken into a pointer local and released by hand at the end
 // (`test ebp ; dec [ebp+4] ; jne`, no clear); the implicit
 // CTCNoiseDef operator= (base operator= then the three member copies); `switch` with case 0 / case 1.
-class CThing { public:
-    unsigned char _pad00[0x8c];
-    unsigned short DefIndex;                    // +0x8c
-};
-class CDefClassBase { public:
-    virtual void Destroy();
-    virtual void Release();                     // slot 1
-    long RefCount;                              // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
-class CTCNoiseDef : public CDefClassBase { public:            // 0x34
-    long  Type;                                 // +0x28 ENoiseType
-    float LifeTime;                             // +0x2c (seconds)
-    float DistanceCanBeHeardFrom;               // +0x30
-};
-class CThingNoiseDef : public CDefClassBase { public:
-    unsigned char _pad28[0x70 - 0x28];
-    CTCNoiseDef Noise;                          // +0x70 (PDB +0x74)
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    T* operator->() const { return Object; }
-};
-class CDefinitionManager { public:
-    bool GetDef(long globalIndex, CDefPointer<CThingNoiseDef>* out) const;   // 0x00749AC0
-};
-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefinitionManager::GetDef(long globalIndex, CDefPointer<CThingNoiseDef>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-struct CIntelligentPointerConstThing {
-    virtual void v00();
-    const CThing* m_pItem;
-};
-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-class CTCBase { public:                         // the component base (members this row reads)
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
-    const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
-};
-class CTCNoise : public CTCBase { public:
-    CTCNoiseDef Definition;                     // +0x0c
-    long  LifeTimer;                            // +0x40
-    float DistanceCanBeHeardFrom;               // +0x44
-    CIntelligentPointerConstThing Creator;      // +0x48
-public:
-    virtual void OnCreate();
-};
+// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00749AC0 is called under the home row's own name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_HEARING
+#define FABLE_RETAIL_CTHINGNOISEDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE_COMPONENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_ASSIGN
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTCNoiseDef.h"
+#include "engine/CThingNoiseDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCNoise.h"
 
 void CTCNoise::OnCreate()
 {
-    CDefPointer<CThingNoiseDef> def;
-    GetDefinitionManager().GetDef(ParentThing->DefIndex, &def);
-    CThingNoiseDef* noiseDef = def.Object;
-    Definition = noiseDef->Noise;
+    CDefPointer<const CThingNoiseDef> def;
+    GetDefinitionManager().GetDef(ParentThing->GetDefGlobalIndex(), &def);
+    Definition = def->Noise;
     DistanceCanBeHeardFrom = Definition.DistanceCanBeHeardFrom;
     switch (Definition.Type) {
     case 0:
@@ -99,6 +59,4 @@ void CTCNoise::OnCreate()
         LifeTimer = 5;
         break;
     }
-    if (noiseDef && --noiseDef->RefCount == 0)
-        noiseDef->Release();
 }

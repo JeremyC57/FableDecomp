@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14713 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 29399 landed candidate objects
+orphan check: preprocessor cache 29261 hits, 138 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29397 hits, 2 compiled ($S/orphan_cache)
+  ??$_M_range_insert@PBU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@PBU21@1ABUforward_iterator_tag@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_PairULongAnimationEntry_005e0e70@@YIPAUPairULongAnimationEntry@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_StringRecordVector_00a43f80@@YIXPAUSStringRecordVector_00a43f80@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CFlash@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@VCPlayerGuiDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_004858b7@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_00749ac0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_007cd760@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_PairULongAnimationEntry_005e16f0@@YIPAU?$pair@KVCAnimationEntry@@@std@@PBU12@0PAU12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PBU21@0PAU21@ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@@YIXPAU?$pair@KVCAnimationEntry@@@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAU?$pair@KVCAnimationEntry@@@1@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PBU21@0PAU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CVertexGroupTree@@QAEXUCNodeIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared

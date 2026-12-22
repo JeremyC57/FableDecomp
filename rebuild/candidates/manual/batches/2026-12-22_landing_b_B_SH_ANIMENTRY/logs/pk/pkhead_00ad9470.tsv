@@ -1,0 +1,11 @@
+# leaf ?RemoveLast@CVertexGroupBlock@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CNodeIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CNodeIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SIteratorPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPtrIterator@@QAE@PAPAX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??GCPtrIterator@@QBE?AU0@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??DCPtrIterator@@QBEAAPAXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?end@CVertexGroupBlock@@QAE?AUCPtrIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CVertexGroupBlock@@QAEAAPAXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	y	??0SIteratorPair@@QAE@ABU0@@Z
+NEQ	NEQ	005d8676	a	strong	39	42	y	y	?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z
