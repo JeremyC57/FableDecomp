@@ -1,0 +1,2 @@
+Step 6b: 55 definers of the new selves, 54 identical. The other one is the copy of 0x004D796E (??_G of std::pair<CCharString, CTCBase::CRegisteredTCInfo>) in landed 0x00687180: it is identical to that row's own copy at HEAD (this kit does
+not change it) and no code or data refers to it (OUTSIDE_COPIES.txt: pre-existing, unreferenced). The home 0x004D796E comes first in catalog order, so the link keeps the home's body, which is retail's.

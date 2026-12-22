@@ -1,0 +1,16 @@
+NE2_LINK_1 at 68f5a52fce
+catalog edits 28 oracle edits 26
+regrade 41 / 41, rows 41, strict headers + strict leaf
+004e1b5d   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e1b5d   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z -> 004dbe8e labelled '_global::ForEachElem0x10__Des
+008f8870   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8910   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8c70   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8cc0   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8cc0   WARN RELOC_NAME: ??0CNetErrorString@@QAE@PBDABV?$allocator@D@std@@@Z -> 00568440 labelled 'std::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string'
+008f96e0   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f9780   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f9820   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0090b080   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+VT NE2_LINK_1 objects 3 ok 3 same_as_HEAD 0 differ 0
+REGRADE_PASS NE2_LINK_1 12:19:11
