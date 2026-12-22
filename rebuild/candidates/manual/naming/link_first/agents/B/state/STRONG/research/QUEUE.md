@@ -35,6 +35,8 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | B6 | |
 | B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | free | |
 | B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 19 | B7 | |
+| B_DATAVALUES_1 | DATA_VALUES_1 (wrong constants, 27 test edits; job from A) | 29 | B4, after VECCLEAR_1 | |
+| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + globals | ~16 | free, soon | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
 | B_SALREVERB_1 | SALREVERB (10 rows, 1 header patch) + CODA_DTORS (2 left); + LIST etc. where room | 12 | B4 | |
@@ -57,3 +59,4 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - Side finding (B6, LISTBASE_1): bodies landed as ~list that are ~_List_base: 004db5bb 0053c9bc 0090b7d0 009c6730 009c67d0 00a16cb0. Later kit, with 006153c0 005fbd90 00936910 00936c70.
 - 16:20: after B_VECCLEAR_1 has landed: small kit B_REFPAIRS_1 = 005bc080 005bc0a3 (B6 sources), 004da6f7 with FWD_LIGHTNING (B6), 00440bd0 0053cc6a (B7), with DIFFCOPY_REF.tsv. Six wrong ~list bodies are ours if we want them (after link-breaking rows).
 - Follow-up from A, no hurry: engine/CBaseVideoRenderer.h: give its CAMEvent the destructor behind an opt-in, 00ca6370 and 00cb01b0 use it instead of local models (with the next kit that edits that header).
+- PAIRS_2 (005b26e9 with four rows): A says yes, after B_VECCLEAR_1; joins B_REFPAIRS_1.

@@ -1,0 +1,13 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?g_maxDrawDistance@@3MA | 01399508 | 00aeaa00	?OneOverTickRate@NParticleEngine@@3MA | 01399508 | 00aeaa00	Ego_d.pdb data symbol
+rebuild/oracles/reloc_bindings.tsv	?g_value_01399504@@3HA | 01399504 | 00aea9f0	?TickRate@NParticleEngine@@3JA | 01399504 | 00aea9f0	only with 00aea9f0; Ego_d.pdb data symbol
+rebuild/oracles/descriptive_names.tsv	01399508 | ?g_maxDrawDistance@@3MA | style | ...	-	the PDB name needs no descriptive line
+rebuild/oracles/reloc_bindings.tsv	?g_defaults_0139c988@@3USBlock160@@A | 0139c988 | 00c33400	-	?g_SalCaps@@3U_CCAPS@@A is bound already (witness 00c3db80)
+rebuild/oracles/reloc_bindings.tsv	?g_cmp@@3P6GHPAD0@ZA | 0143feac | 00c36150	-	__imp__WaitForSingleObject@8 is bound already (witness 00caf8f0)
+rebuild/oracles/reloc_bindings.tsv	?Wait@CWaitableHandle@@QAEJK@Z | 00c36150 | 00c2a2a0	?Wait@CSemaphore@@QAEJK@Z | 00c36150 | 00c2a2a0	with 00c2a2a0
+rebuild/oracles/self_symbols.tsv	00c33400 | ?GetDefaults_0139c988@CDefaultsProvider@@QBEXAAUSBlock160@@@Z | RELOCATION_MATCH | GetDefaults_0139c988	00c33400 | _CODA_GetCaps@4 | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	00c36150 | ?StrPtr_operator_ne@@YIHPAVStrPtr@@HPAD@Z | RELOCATION_MATCH | ??9StrPtr@	00c36150 | ?Wait@CSemaphore@@QAEJK@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/descriptive_names.tsv	-	00c33400 | _CODA_GetCaps@4 | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib, equal 23 bytes, relocation g_SalCaps; no PDB name	
+rebuild/oracles/descriptive_names.tsv	-	00c36150 | ?Wait@CSemaphore@@QAEJK@Z | style | WaitForSingleObject on the handle of the landed CSemaphore, 1 on WAIT_TIMEOUT; libpk, no PDB name	
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c33400 _unattributed / GetDefaults_0139c988	_global / CODA_GetCaps	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c36150 StrPtr / operator!=, PassPattern 'STRPTR_NE_OK'	CSemaphore / Wait, PassPattern '00c36150_TEST PASS'	label; the draft test prints the new pattern

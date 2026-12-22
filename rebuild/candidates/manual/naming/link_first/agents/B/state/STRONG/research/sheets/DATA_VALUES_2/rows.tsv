@@ -1,0 +1,31 @@
+address	source file	retail	what to edit	old value	new value	test edit	claim
+00828360	rebuild/src/compiled/00/82/CRegionConnectionNode_GetNextNodeOnWayToRegion_00828360.cpp	013847BC .data, first value 1	definition -> declaration	long g_RegionSearchID;	extern long g_RegionSearchID;	no	B (list)
+00827e40	rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp	013847BC, second definition	definition -> declaration	long g_RegionSearchID;	extern long g_RegionSearchID;	no	A (in flight): edit is A's
+0088fc00	rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp	013833D4 .data, first value 1.0f	definition deleted (the header declares it)	float CTCAIScratchpad::TradingPriceMult;	-	no	B (list)
+0099e260	rebuild/src/compiled/00/99/global_InitExternalStrings_0099e260.cpp	0138E060 .data, first value 0x0409	definition -> declaration	unsigned short gApplicationLanguage;	extern unsigned short gApplicationLanguage;	no	B (list)
+00aeaa00	rebuild/src/compiled/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00.cpp	01399508 .data, first value 1/15	definition -> declaration, PDB name; tables.tsv	float g_maxDrawDistance = 0.0f;	extern float NParticleEngine::OneOverTickRate	yes	B (list)
+00aea9f0	rebuild/src/compiled/00/ae/NParticleEngine_GetParticleUpdateRate_00aea9f0.cpp	01399504 .data, first value 15	PDB name of the neighbour; tables.tsv	extern int g_value_01399504	extern long NParticleEngine::TickRate	no	NOT CLAIMED, optional
+00c33400	rebuild/src/compiled/00/c3/unattributed_GetDefaults0139c988_00c33400.cpp	0139C988 .data, 160 bytes	own definition dropped; g_SalCaps of engine/CodaCaps.h; self name; tables.tsv	SBlock160 g_defaults_0139c988; CDefaultsProvider::GetDefaults_0139c988	g_SalCaps; CODA_GetCaps	yes	B (list)
+00c36150	rebuild/src/compiled/00/c3/StrPtr_operator_00c36150.cpp	0143FEAC import slot of WaitForSingleObject	row rewritten; tables.tsv	CmpFn g_cmp; StrPtr_operator_ne	WaitForSingleObject; CSemaphore::Wait	yes	B (list)
+00c2a2a0	rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp	calls 00c36150 on its member at +4	class of the member	CWaitableHandle	CSemaphore	no	NOT CLAIMED, needed by 00c36150
+00c90d40	rebuild/src/compiled/00/c9/libvorbis_todB_00c90d40.cpp	00c90d55 [012BF260] float 443f115b	todB constant	764.6161886f	764.27118f	yes	B (list)
+00c9dd40	rebuild/src/compiled/00/c9/libvorbis_todB_00c9dd40.cpp	00c9dd55 [012BF260] float 443f115b	todB constant	764.6161886f	764.27118f	yes	NOT CLAIMED, wrong value, not in the list
+00c9ef70	rebuild/src/compiled/00/c9/libvorbis_todB_00c9ef70.cpp	00c9ef85 [012BF260] float 443f115b	todB constant	764.6161886f	764.27118f	yes	NOT CLAIMED, wrong value, not in the list
+00c90d60	rebuild/src/compiled/00/c9/libvorbis_analysisoutputalways_00c90d60.cpp	its object carries a copy of todB	todB constant in the same-TU copy	764.6161886f	764.27118f	yes	NOT CLAIMED, not in the list
+00c9dd60	rebuild/src/compiled/00/c9/libvorbis_veamp_00c9dd60.cpp	its object carries a copy of todB	todB constant in the same-TU copy	764.6161886f	764.27118f	yes	NOT CLAIMED, not in the list
+00c9e280	rebuild/src/compiled/00/c9/libvorbis_veenvelopesearch_00c9e280.cpp	its object carries a copy of todB	todB constant in the same-TU copy	764.6161886f	764.27118f	no	NOT CLAIMED, not in the list
+00c9ef90	rebuild/src/compiled/00/c9/libvorbis_mapping0forward_00c9ef90.cpp	its object carries a copy of todB	todB constant in the same-TU copy	764.6161886f	764.27118f	no	NOT CLAIMED, not in the list
+006d6370	rebuild/src/compiled/00/6d/CTCHeroExperience_IsAbleToBreakDownDoors_006d6370.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d64b0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetRoughExperienceLevel_006d64b0.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6590	rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d65e0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetSoundRadiusMultiplier_006d65e0.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6620	rebuild/src/compiled/00/6d/CTCHeroExperience_GetVisibilityMultiplier_006d6620.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6770	rebuild/src/compiled/00/6d/CTCHeroExperience_GetTrainableStatMaxLevel_006d6770.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d67b0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetCostToUpgradeTrainableStat_006d67b0.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6870	rebuild/src/compiled/00/6d/CTCHeroExperience_GetMeleeStrikeAnimationSpeedMultiplier_006d6870.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6ea0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetShotAccuracyPercentage_006d6ea0.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d6f60	rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d7120	rebuild/src/compiled/00/6d/CTCHeroExperience_GetAttackVariationMultiplier_006d7120.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	yes	NOT CLAIMED for this, optional text repair
+006d7570	rebuild/src/compiled/00/6d/CTCHeroExperience_OnRegionLoad_006d7570.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d7e70	rebuild/src/compiled/00/6d/CTCHeroExperience_OnComboMultiplierDecrease_006d7e70.cpp	none: inline is not used here	unused inline	+ 0.5	+ 1.0	no	NOT CLAIMED for this, optional text repair
+006d8580	rebuild/src/compiled/00/6d/CTCHeroExperience_FrameUpdate_006d8580.cpp	source is right (1.0)	stale comments only	0.5 in the comments	1.0	no	NOT CLAIMED, optional

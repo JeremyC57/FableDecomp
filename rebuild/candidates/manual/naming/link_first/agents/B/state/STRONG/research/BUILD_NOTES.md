@@ -275,3 +275,4 @@ All of these, else the row stays as at HEAD:
 - 16:20: step 4c of the shared gate now also compares every __real@ constant with retail (BAD VALUE stops). A kit row with a wrong number is mended in the kit (README); the 35 known rows are in DATA_VALUES.tsv, tell me before you touch one.
 - 16:30 (B6): FABLE_STATIC_ASSERT is named by its line number: lines added above it in a shared header change the text of every includer and step 4b stops. Write FABLE_STATIC_ASSERT_AT(<HEAD line>, ..) for the asserts below your insertion.
 - 16:45: disk is tight (5.9 GB). Every builder removes the build and pre-check folders of a kit as soon as it is handed over; the gate folder's lv/ goes after my review.
+- 16:55: 'rewitness' lines with the note 'still references this spelling' may name a row that uses the spelling for ANOTHER address (B_OWN_1). Check them by hand until agents/B/tools/respell_batch_witness.patch is on FullDecomp.
