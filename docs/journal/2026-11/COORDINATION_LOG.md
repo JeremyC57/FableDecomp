@@ -3070,3 +3070,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: 0x0098DE70, the one thin deleting-destructor row A allowed; its five conditions are answered in the README. NOHOME_BOOK.tsv has two addr: lines (0x0098DE70, 0x0098DD90).
   Order: none.
   Correction to B's entry on the anonymous-namespace names: the shop strings are not all fixed in sources. 0x005A94BD can lose its copies (9 of the 33 names, not compiled yet); 0x005AC10E uses three of the strings itself and its test links its object, so it stays as it is and the other 24 names need the pick by address in analyze.py. ANON_TRIAGE.tsv is corrected.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_BINARYIN_1, 7 rows, 0 tracker moves, no header edit, no Option S, no table line. Full gate PASS at b74ed83542, kit_tests 7 rows, 0 not PASS.
+  B's separate review: 7 of 7 rows recompiled; no differing copy of 0x0040F8A0 is left in them. The differing copies that stay in 0x00520670, 0x00521620 and 0x0045C95A are at HEAD too.
+  Why it matters for the link: six rows defined CPersistTraits<unsigned long>::TransferBinaryIn strongly beside its home, four of them with other bytes.
+  Left: the long reader (home 0x0040FE60) has the same problem in about 25 landed rows; B plans one kit for it.
+  Order: none.
