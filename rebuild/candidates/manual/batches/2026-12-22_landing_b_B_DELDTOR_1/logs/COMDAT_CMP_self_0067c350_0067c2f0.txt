@@ -1,0 +1,8 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	feae4f7fe3457bdca19656a6be8f0f8e0f282063	feae4f7fe3457bdca19656a6be8f0f8e0f282063	same
+relocs	2	2	same
+  reloc	+c	type 20	_free
+  reloc	+15	type 6	??_7CReactionMatch@@6B@
+IDENTICAL

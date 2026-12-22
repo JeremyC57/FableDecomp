@@ -1,0 +1,3 @@
+0067c350.obj ??_7CReactionMatch@@6B@ retail 0125b6d0 slots 5 OK notes 0
+  0 OK 00677520 ??_ECReactionMatch@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

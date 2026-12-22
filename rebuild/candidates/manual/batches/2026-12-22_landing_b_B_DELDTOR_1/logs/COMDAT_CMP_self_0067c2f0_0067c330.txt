@@ -1,0 +1,8 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	4f519f2c11c493c41fafff076c52a82f7de68256	4f519f2c11c493c41fafff076c52a82f7de68256	same
+relocs	2	2	same
+  reloc	+14	type 6	??_7CReactionMatch_Sphere@@6B@
+  reloc	+19	type 20	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

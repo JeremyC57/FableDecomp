@@ -1,0 +1,7 @@
+??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+??1CReactionMatch_Sphere@@UAE@XZ
+??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
+??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+??_GCReactionMatch_Sphere@@UAEPAXI@Z

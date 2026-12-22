@@ -17,26 +17,13 @@
 // Layout: CMainGameComponent world pointer at +0x24 (retail).
 // Shape: the bank name is a NAMED CCharString local (`lea eax,[ebp-4] ; push eax` after the constructor; a bare temporary pushes the
 //   constructor's eax), destroyed before the counted pointer.
+// The class header stands above the size setting: the deleting destructor this unit emits is then retail's 31-byte speed form (0x00419300).
+#define FABLE_RETAIL_CAENVIRONMENTINTERACTION_INLINE_DTOR
+#include "engine/CParticleEnvironmentInteraction.h"   // RTTI .?AVCParticleEnvironmentInteraction@@, vftable 0x0122ED8C, 0x24 bytes; both classes declare their retail slots
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-class CCharString { public:
-    void* m_pStringData;
-    CCharString(const char* text, long length);    // 0x0099EBF0
-    ~CCharString();                                // 0x0099EAE0
-};
 class CWorld;
-namespace NParticleEngine {
-class CAEnvironmentInteraction { public:
-    virtual void v00();
-};
-}
-struct CParticleEnvironmentInteraction : NParticleEngine::CAEnvironmentInteraction {   // RTTI .?AVCParticleEnvironmentInteraction@@ (vtable 0x0122ED8C; Ego_r.pdb, 0x24 bytes)
-    CWorld*       PWorld;                          // +0x04
-    unsigned char _pad08[0x1c];                    // +0x08 WindVelocity, WindActive, CameraPos (not touched here)
-    CParticleEnvironmentInteraction(const CWorld& world) : PWorld(const_cast<CWorld*>(&world)) { }   // Ego_r.pdb ??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z (inline here)
-    virtual void v00();
-};
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0041956C (retail calls it); no copy here
 #include "engine/CCountedPointer.h"
 namespace NParticleEngine {

@@ -1,28 +1,22 @@
-// CSystemRegistry destructor @ 0067c350
-// Leaf: ??1CSystemRegistry@
-// push esi; mov esi,ecx; mov eax,[esi+8]; test eax; je; push eax; call free; add esp,4
-// mov [esi], 0x125b6d0 (vtable); pop esi; ret
-//
-// Non-virtual model so only ONE function is emitted (a virtual dtor makes MSVC also
-// emit a larger vector-deleting-destructor thunk that the harness would mis-select).
-// The trailing vtable store is modeled as an explicit assignment of the class vtable
-// address into [this+0] (a reloc slot, masked by the harness).
-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+// CReactionMatch_Sphere::~CReactionMatch_Sphere() -- free the values of Centre (+8), then the base's inline empty destructor stores the vftable of CReactionMatch
+// Leaf: ??1CReactionMatch_Sphere@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0067C350. Callee: free 0x00BFEA14.
+// Identity: called only by 0x0067C330, slot 0 of the vftable 0x0125B7C4 (RTTI .?AVCReactionMatch_Sphere@@); FableWin.pdb ??1CReactionMatch_Sphere@@UAE@XZ.
+// Naming (2026-12-22, kit B_DELDTOR_1): was a stand-in CSystemRegistry::dtor.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
+#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
+#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
+#include "engine/CReactionMatch_Sphere.h"
 
-extern void* const CSystemRegistry_vftable[];
-
-struct CSystemRegistry
+namespace {
+// Fidelity: scaffolding, not retail: an explicit call makes VC7.1 emit the implicit destructor. Never called.
+#pragma inline_depth(0)
+void DestroyOne(CReactionMatch_Sphere& match)
 {
-    void* vtbl;      // +0x00 vtable ptr
-    int   pad4;      // +0x04
-    void* buffer;    // +0x08 owned allocation
-
-    void dtor();
-};
-
-void CSystemRegistry::dtor()   // ~CSystemRegistry
-{
-    if (buffer)
-        free(buffer);
-    vtbl = (void*)CSystemRegistry_vftable;
+    match.CReactionMatch_Sphere::~CReactionMatch_Sphere();
+}
+#pragma inline_depth()
 }

@@ -1,0 +1,3 @@
+stand-in 004174f1 -> 00ae8980 ?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString | home self ?OpenBank@CParticleEmitterDatabase@@QAEXABVCCharString@@@Z
+stand-in 0067c2f0 -> 00477428 ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z | home self ??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z
+CALLTARGETS B_DELDTOR_1: 284 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

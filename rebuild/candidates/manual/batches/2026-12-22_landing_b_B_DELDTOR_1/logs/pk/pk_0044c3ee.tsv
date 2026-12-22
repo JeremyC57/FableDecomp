@@ -1,0 +1,4 @@
+# leaf ??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	0044c45b	b,c	pickany	3	3	n	y	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z

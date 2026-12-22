@@ -20,6 +20,9 @@
 #include "engine/CTCCreatureOpinionOfHero.h"
 class CReactionMatch_Sphere : public CReactionMatch {
 public:
+#ifdef FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
+    __declspec(noinline)   // opt-in (rows 0x0067C2F0, 0x0067C330, 0x0067C350): keeps the header constructor as a copy of its own in a unit that only builds one
+#endif
     CReactionMatch_Sphere(EOpinionReactionType type, const COpinionSet& centre, float radius)
         : CReactionMatch(type), Centre(centre), SqRadius(radius * radius) {}
     virtual float Match(const COpinionSet& opinions);                  // 0x00700400
@@ -29,7 +32,7 @@ public:
     COpinionSet Centre;                                                // +0x08
     float       SqRadius;                                              // +0x14
 };
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_Sphere) == 0x18);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CReactionMatch_Sphere) == 0x18);
 #else
 #pragma pack(push, 1)
 struct CReactionMatch_Sphere {

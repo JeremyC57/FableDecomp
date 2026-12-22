@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00678760   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 1
+  00678760 RELOCATION_MATCH CPersistTraits<std::list<CReactionMatch*> >::?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+addr       parity           behav  name
+0067f570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0067f570 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveBase::??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z

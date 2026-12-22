@@ -1,0 +1,3 @@
+0067f570.obj ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@ retail 0125b97c slots 12 OK notes 0
+  0 OK 0067f570 ??_ECPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

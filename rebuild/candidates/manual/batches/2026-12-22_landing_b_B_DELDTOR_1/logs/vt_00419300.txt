@@ -1,0 +1,5 @@
+00419300.obj ??_7CAEnvironmentInteraction@NParticleEngine@@6B@ retail 0122ed10 slots 7 OK notes 0
+  0 OK 00415d10 ??_ECAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (31)
+00419300.obj ??_7CParticleEnvironmentInteraction@@6B@ retail 0122ed8c slots 7 OK notes 0
+  0 OK 00419300 ??_ECParticleEnvironmentInteraction@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,15 @@
+# leaf ??1CReactionMatch_Sphere@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch@@UAE@XZ
+EQ	EQ	00677520	b	pickany	31	31	n	y	??_GCReactionMatch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAMM@std@@YAXPAM00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAM@std@@YAXPAM0@Z
+EQ	EQ	0041971e	b,c	pickany	14	14	n	n	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1COpinionSet@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyOne@?A0xdc1dbb10@@YAXAAVCReactionMatch_Sphere@@@Z

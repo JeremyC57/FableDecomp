@@ -1,0 +1,7 @@
+# leaf ??_GCParticleEnvironmentInteraction@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAEnvironmentInteraction@NParticleEngine@@UAE@XZ
+EQ	EQ	00415d10	b,c	pickany	31	31	n	y	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAEnvironmentInteraction@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?MakeOne@?A0xb790abaa@@YAPAXABVCWorld@@@Z
