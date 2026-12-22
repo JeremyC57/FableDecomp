@@ -3344,3 +3344,7 @@ Nine functions landed as CActiveFile::OnReadFinished are std::vector<T>::_M_clea
 ## 2026-12-22, B: kit B_LINKREPAIR_1 handed over (8 rows, 7 moves, one header opt-in, one new header)
 
 Our first kit for `link_first/LINK_ROWS_TO_REPAIR.tsv`: 0x00C33770, 0x00C3FF90, 0x00C6BDC0, 0x00C6BE60 and their callers. The HRTF filter table, its index table and the MacroFX tables get their real type, size and GameCODA name in engine/CSalHrtf.h and the new engine/SalMacroFx.h; the three open data names close. filter44 has 2,222 records, not 2,221: record 2,221 holds data in the exe and all of _PDATA behind it is zero. 0x00C33770 keeps its old self; `_CODA_HRTFFull@0` follows in GEN_SDK_3 together with 0x00C1C1A0. Reviewed by the main session: 8 of 8 match, 0 wrong references, tables and the four accepted data relocations read in the exe.
+
+## 2026-12-22, B: kit B_PRIMHANDLE_2 handed over (23 rows, 1 move, one header opt-in)
+
+Twenty-two rows stop emitting wrong pick-any copies of ~CEnginePrimitiveHandle (eighteen of them a 5-byte copy that releases nothing), of its deleting destructor and of its class table 0x0122F598; SetData 0x00B38780 becomes the inline member retail has (strong to pick-any). Reviewed by the main session: 23 of 23 match, 383 references, 0 wrong. The two differing outside copies (0x00BFAC70, 0x00BFB590, class table only, as at HEAD) are named in DIFFCOPY_OK.txt; 0x00BFAC70 is a row of the coming B_DELDTOR_4.
