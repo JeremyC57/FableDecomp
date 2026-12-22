@@ -110,7 +110,8 @@ object for the same name do not collide.
 
 Where a retail table starts and ends: every table is stored into an object by `mov dword ptr [reg+d], imm32`, and no word inside one is
 (all 2,665 tables with type information, `rtti.stored`); so the next stored address bounds a table. `tables_norightcopy.tsv` is the list for
-repairing the rows (committed as `rebuild/candidates/manual/naming/link_first/LINK_TABLES.tsv`: names and addresses only).
+repairing the rows (committed as `rebuild/candidates/manual/naming/link_first/LINK_TABLES.tsv`: names and addresses only;
+`LINK_TABLES_OPEN.tsv` beside it lists the 189 tables whose copy the build takes from an object without a comparison, with the rows that emit them).
 
 Known differences from retail: no type locators (the word before a table is reserved, zero; the exe imports neither `__RTDynamicCast` nor
 `__RTtypeid`). `tables_open.tsv` lists the tables whose object copies stay although none is right, `shared.tsv` the names that several rows claim.
