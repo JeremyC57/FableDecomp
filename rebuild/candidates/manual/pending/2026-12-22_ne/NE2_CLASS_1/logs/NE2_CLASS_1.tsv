@@ -1,9 +1,0 @@
-address	family	kind	side	route	target_spelling	owner_rows	flags
-00c08720	HAND	binding	binding	respell_existing_model	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	00a0ba40,00aabd50	
-00c08720	HAND	self	self	respell_existing_model	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	00c08720	
-00c08750	HAND	binding	binding	respell_existing_model	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	00a0b790,00a0b850,00a0b900,00aabf60	
-00c08750	HAND	self	self	respell_existing_model	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	00c08750	
-00c08780	HAND	binding	binding	respell_existing_model	??1CET@LHA@@UAE@XZ	00a0b790,00a0b850,00a0b900,00a0ba40,00aabd50,00aabf60,00c08790	
-00c08780	HAND	self	self	respell_existing_model	??1CET@LHA@@UAE@XZ	00c08780	
-00c08790	HAND	self	self	respell_existing_model	??_GCET@LHA@@UAEPAXI@Z	00c08790	
-012b1a54	HAND	binding	binding	respell_existing_model	??_7CET@LHA@@6B@	00c08720,00c08750,00c08780	
