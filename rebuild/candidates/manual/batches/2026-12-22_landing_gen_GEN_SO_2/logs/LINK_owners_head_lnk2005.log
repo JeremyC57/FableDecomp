@@ -1,0 +1,9 @@
+004da3e7.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 0042a1e3.obj
+00592ccd.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 0042a1e3.obj
+00c22a20.obj : error LNK2005: "long __fastcall GetNoLevels(class CTexture *,int,void *)" (?GetNoLevels@@YIJPAVCTexture@@HPAX@Z) already defined in 00c22820.obj
+00c22b20.obj : error LNK2005: "long __fastcall GetNoLevels(class CTexture *,int,void *)" (?GetNoLevels@@YIJPAVCTexture@@HPAX@Z) already defined in 00c22820.obj
+00c31b70.obj : error LNK2005: "public: void __thiscall CMainGameComponent::BeginInputLoading(void *)" (?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z) already defined in 00c31b60.obj
+00c31b80.obj : error LNK2005: "public: void __thiscall CMainGameComponent::BeginInputLoading(void *)" (?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z) already defined in 00c31b60.obj
+00c628c0.obj : error LNK2005: "void * __fastcall DrawGetWorldMap(struct S *)" (?DrawGetWorldMap@@YIPAXPAUS@@@Z) already defined in 00c62780.obj
+00c628d0.obj : error LNK2005: "public: int __thiscall CAIBrain::GetCurrentStateGroupDebugText(void)" (?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ) already defined in 00c628a0.obj
+00c70a60.obj : error LNK2005: "public: static void __cdecl CPreTransposedBoneMatrix::Set(struct CPreTransposedBoneMatrix *,class CMatrix3x4 const *)" (?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z) already defined in 00c70040.obj

@@ -1,0 +1,19 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_0042a1e3@List@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_004da3e7@List@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_00592ccd@List@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

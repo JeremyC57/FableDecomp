@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0042a1e3   WARN STANDIN_LEAF ?clear_0042a1e3@List@@QAEXXZ (catalog _global::StdList_Clear_0042a1e3; generic placeholder)
+0042a1e3   RELOCATION_MATCH PASS   StdList_Clear_0042a1e3
+004da3e7   WARN STANDIN_LEAF ?clear_004da3e7@List@@QAEXXZ (catalog _global::StdList_Clear_004da3e7; generic placeholder)
+004da3e7   RELOCATION_MATCH PASS   StdList_Clear_004da3e7
+00592ccd   WARN STANDIN_LEAF ?clear_00592ccd@List@@QAEXXZ (catalog _global::StdList_Clear_00592ccd; generic placeholder)
+00592ccd   RELOCATION_MATCH PASS   StdList_Clear_00592ccd
+00c62780   WARN STANDIN_LEAF ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z (catalog CEditWorld::DrawGetWorldMap; address-only name)
+00c62780   MATCH            PASS   DrawGetWorldMap
+00c628c0   WARN STANDIN_LEAF ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z (catalog CEditWorld::DrawGetWorldMap; address-only name)
+00c628c0   MATCH            PASS   DrawGetWorldMap
+
+WINS: 5
+  0042a1e3 RELOCATION_MATCH _global::?clear_0042a1e3@List@@QAEXXZ
+  004da3e7 RELOCATION_MATCH _global::?clear_004da3e7@List@@QAEXXZ
+  00592ccd RELOCATION_MATCH _global::?clear_00592ccd@List@@QAEXXZ
+  00c62780 MATCH CEditWorld::?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z
+  00c628c0 MATCH CEditWorld::?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z

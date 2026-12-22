@@ -1,0 +1,50 @@
+addr       parity           behav  name
+00c22820   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00c22820   WARN STANDIN_LEAF ?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z (catalog CTexture::GetNoLevels; address-only name)
+00c22820   MATCH            PASS   GetNoLevels
+00c22a20   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00c22a20   WARN STANDIN_LEAF ?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z (catalog CTexture::GetNoLevels; address-only name)
+00c22a20   MATCH            PASS   GetNoLevels
+00c22b20   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00c22b20   WARN STANDIN_LEAF ?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z (catalog CTexture::GetNoLevels; address-only name)
+00c22b20   MATCH            PASS   GetNoLevels
+00c2d8e0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+00c2d8e0   WARN STANDIN_LEAF ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z (catalog CTCTavernGame::IsBetting; address-only name)
+00c2d8e0   MATCH            PASS   IsBetting
+00c31b60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00c31b60   WARN RELOC_NAME: ?bil_helper@@YGXPAXH@Z -> 00c31b30 labelled 'PKSerialiseCParser::Transfer'
+00c31b60   WARN STANDIN_LEAF ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z (catalog CMainGameComponent::BeginInputLoading; address-only name)
+00c31b60   RELOCATION_MATCH PASS   BeginInputLoading
+00c31b70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00c31b70   WARN RELOC_NAME: ?bil_helper@@YGXPAXH@Z -> 00c31b30 labelled 'PKSerialiseCParser::Transfer'
+00c31b70   WARN STANDIN_LEAF ?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z (catalog CMainGameComponent::BeginInputLoading; address-only name)
+00c31b70   RELOCATION_MATCH PASS   BeginInputLoading
+00c31b80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00c31b80   WARN RELOC_NAME: ?bil_helper@@YGXPAXH@Z -> 00c31b30 labelled 'PKSerialiseCParser::Transfer'
+00c31b80   WARN STANDIN_LEAF ?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z (catalog CMainGameComponent::BeginInputLoading; address-only name)
+00c31b80   RELOCATION_MATCH PASS   BeginInputLoading
+00c628a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00c628a0   WARN STANDIN_LEAF ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ (catalog CAIBrain::GetCurrentStateGroupDebugText; address-only name)
+00c628a0   MATCH            PASS   GetCurrentStateGroupDebugText
+00c628d0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00c628d0   WARN STANDIN_LEAF ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ (catalog CAIBrain::GetCurrentStateGroupDebugText; address-only name)
+00c628d0   MATCH            PASS   GetCurrentStateGroupDebugText
+00c70040   WARN SHARED_HEADER_AVAILABLE CPreTransposedBoneMatrix (engine/CPreTransposedBoneMatrix.h)
+00c70040   WARN STANDIN_LEAF ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z (catalog CPreTransposedBoneMatrix::Set; address-only name)
+00c70040   MATCH            PASS   Set
+00c70a60   WARN SHARED_HEADER_AVAILABLE CPreTransposedBoneMatrix (engine/CPreTransposedBoneMatrix.h)
+00c70a60   WARN STANDIN_LEAF ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z (catalog CPreTransposedBoneMatrix::Set; address-only name)
+00c70a60   MATCH            PASS   Set
+
+WINS: 11
+  00c22820 MATCH CTexture::?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z
+  00c22a20 MATCH CTexture::?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z
+  00c22b20 MATCH CTexture::?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z
+  00c2d8e0 MATCH CTCTavernGame::?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z
+  00c31b60 RELOCATION_MATCH CMainGameComponent::?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z
+  00c31b70 RELOCATION_MATCH CMainGameComponent::?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z
+  00c31b80 RELOCATION_MATCH CMainGameComponent::?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z
+  00c628a0 MATCH CAIBrain::?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ
+  00c628d0 MATCH CAIBrain::?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ
+  00c70040 MATCH CPreTransposedBoneMatrix::?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+  00c70a60 MATCH CPreTransposedBoneMatrix::?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z

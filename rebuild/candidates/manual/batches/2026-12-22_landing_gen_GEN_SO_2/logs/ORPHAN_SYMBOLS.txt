@@ -1,0 +1,4 @@
+?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z	00c31b60,00c31b70,00c31b80
+?DrawGetWorldMap@@YIPAXPAUS@@@Z	00c62780,00c628c0
+?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ	00c628a0,00c628d0
+?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70040,00c70a60
