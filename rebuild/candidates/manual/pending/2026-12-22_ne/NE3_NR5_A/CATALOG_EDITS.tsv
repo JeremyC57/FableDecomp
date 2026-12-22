@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+004453e0	Module	_gapscan	CCountedPointer<NPlayerGui::CMultiStatBar>	FableWin.pdb, reset(T*) wrapper of CCountedPointer (kit NE3_NR5_A)

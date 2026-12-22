@@ -1,0 +1,2 @@
+address	field	old	new
+004453e0	name	sub_004453e0	CCountedPointer<NPlayerGui::CMultiStatBar>::reset
