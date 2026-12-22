@@ -3238,4 +3238,4 @@ B's own review: 12 of 12 rows recompiled and match, 394 references with 0 BAD an
 27 rows of DATA_VALUES.tsv (26 listed, and 0x0080DC90, which carries a copy of 0x0080C140) get the floating point constant that Fable.exe holds. No name, flag or instruction changes; 25 tests follow retail's numbers.
 Gate `KIT_B_DATAVALUES_1_GATES_PASS` at 70cad4153c, no tracker move, no debt, no header edit.
 B's own review: 27 of 27 rows recompiled and match, 684 references with 0 BAD and 0 BAD VALUE, no differing copy gained.
-The other 14 entries of the list follow in B_DATAVALUES_2, with 0x009A25D0 and 0x006D7E10.
+The other 11 listed rows follow in B_DATAVALUES_2, 0x009A25D0 and 0x006D7E10 among them.
