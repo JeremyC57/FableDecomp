@@ -151696,14 +151696,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d0740'
-        Module = 'CRetailTree_erase004cf810'
+        Module = 'std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >'
         Source = '00/4d/CRetailTreeerase004cf810_CRetailTreeerase004cf810_004d0740.cpp'
         TestSource = '00/4d/CRetailTreeerase004cf810_CRetailTreeerase004cf810_004d0740_test.cpp'
         PassPattern = '004d0740_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d0e20'
-        Module = 'CRetailTree_erase004cf810'
+        Module = 'std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >'
         Source = '00/4d/CRetailTreeerase004cf810_CRetailTreeerase004cf810_004d0e20.cpp'
         TestSource = '00/4d/CRetailTreeerase004cf810_CRetailTreeerase004cf810_004d0e20_test.cpp'
         PassPattern = '004d0e20_TEST PASS'
@@ -416993,6 +416993,13 @@ $catalog = @(
         Source = '00/56/boostscopedptrLHNetworkLibLHHttp2_get_00564b80.cpp'
         TestSource = '00/56/boostscopedptrLHNetworkLibLHHttp2_get_00564b80_test.cpp'
         PassPattern = '00564b80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ee91e0'
+        Module = 'NScript::CGlobal_DebugCycleThroughSpeechScript'
+        Source = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Main_00ee91e0.cpp'
+        TestSource = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Main_00ee91e0_test.cpp'
+        PassPattern = '00ee91e0_TEST PASS'
     }
 )
 

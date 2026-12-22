@@ -1,0 +1,9 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	96eeca1374f7e9f7da041a4be5341e2bf4c191d5	96eeca1374f7e9f7da041a4be5341e2bf4c191d5	same
+relocs	3	3	same
+  reloc	+a	type 20	??2@YAPAXI@Z
+  reloc	+1a	type 20	??0CScriptBase@@QAE@XZ
+  reloc	+27	type 6	??_7CV_TrophyDealerScript@NScript@@6B@
+IDENTICAL

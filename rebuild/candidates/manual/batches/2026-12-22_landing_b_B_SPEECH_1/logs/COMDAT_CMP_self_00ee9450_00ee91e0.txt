@@ -1,0 +1,9 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	2d4ff836ae4a84ac39713432d503feadd44ac400	2d4ff836ae4a84ac39713432d503feadd44ac400	same
+relocs	3	3	same
+  reloc	+7	type 20	??2@YAPAXI@Z
+  reloc	+17	type 20	??0CScriptBase@@QAE@XZ
+  reloc	+21	type 6	??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@
+IDENTICAL

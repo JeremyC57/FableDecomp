@@ -1,7 +1,6 @@
 // NScript::CV_TrophyDealerScript::Main() -- the Trophy Dealer quest main: switch off Witchwood2's creature generators, bind the TrophyDealerInCave and DemonDoorFace entity scripts, activate V_SingingStones without loading resources, spawn HilightGuildTeleporter, wait for Witchwood1 to load, then set the quest card objective (FIND_TROPHY_DEALER_OBJECTIVE_02, Witchwood2) and kick off the V_TrophyDealer quest start screen
 // Leaf: ?Main@CV_TrophyDealerScript@NScript@@UAEXXZ
-// Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
-//   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
+// Flags: /O2 /Oy /W3
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE6E90, 767 bytes, thiscall, plain `ret`.
 // Identity (proven): slot 2 (Main) of the quest-script vtable 0x012F51F4 [dtor 0x00EE80E0, RegisterMain 0x00EE6DF0 (landed as
 //   NScript::CV_TrophyDealerScript::RegisterMain), Main 0x00EE6E90, Init 0x00EE6D60 (landed ...::Init), OnPersist 0x00CBD4E0];
@@ -19,97 +18,79 @@
 //   0x012F2DDC, "HilightGuildTeleporter" 0x012F527C, "" 0x0122D70E, "Witchwood1" 0x012CC268,
 //   "TEXT_QUEST_FIND_TROPHY_DEALER_OBJECTIVE_02" 0x012F5250, "V_TrophyDealer" 0x012C5200.
 // Layout (retail = Ego_r.pdb - 0x14): Game +0x40, PMasterData +0x44; Main reads no member of its own.
-// Model: the landed NScript::CV_RockTrollFirstEncounterScript::Main 0x00EC3D40 (CEntityScriptBinding / CSpawnedFunc /
-//   SpawnFunction, polymorphic CScriptBase, CGameScriptInterfaceBase keeping its padding virtuals).
-#include "fable_compiler.h"
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
-// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
-//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
-//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
-#define FABLE_RETAIL_SUSPENDABLE_PROCESS
-#include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CSpawnedFuncBase::PPredicate (header contract)
-#include "engine/CSpawnedFuncBase.h"
-#include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-class CScriptThing;
-class CScriptDataBase;
-class CEntityScriptBase;
-#include "engine/CCountedPointer.h"
-class __declspec(novtable) CEntityScriptBindingBase {
-public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
-public:
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
-// CGameScriptInterfaceBase / CGameScriptInterface are the retail script interface from the shared headers
-//   (FABLE_RETAIL_NSCRIPT opt-in: CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-class CScriptBase {                                     // retail 0x40 bytes
-public:
-    virtual ~CScriptBase();
-    virtual void RegisterMain();                        // slot 1
-    virtual void Main() = 0;                            // slot 2
-    virtual void Init();                                // slot 3
-    unsigned char _body[0x3c];                          // +0x04 .. +0x40
-    bool IsActiveThreadTerminating();                                                 // 0x00CB7940
-    void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
-    void AddEntityScriptBinding(CEntityScriptBindingBase* binding);                   // 0x00CB8230
-    void PostAddScriptedEntities();                                                   // 0x00CB8930
-    FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const char* regionName = "") { AddSpawnedFunction(func, CCharString(regionName)); }
-};
-namespace NScript {
-class CV_TrophyDealerScript : public CScriptBase {
-public:
-    class CTrophyDealerInCave {
-    public:
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& thing);   // 0x00EE7340
-    };
-    class CDemonDoorFace {
-    public:
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& thing);   // 0x00EE7430
-    };
-    CGameScriptInterface* Game;                         // +0x40
-    void* PMasterData;                                  // +0x44
-    virtual void Main();
-    void HilightGuildTeleporter();                      // 0x00EE71A0
-};
+// Model: engine/CV_TrophyDealerScript.h with the in-class Alloc, Main and HilightGuildTeleporter (FABLE_RETAIL_TROPHY_MAIN_PASS33), the shared text of the
+//   0x00EE91E0 row, so every copy the header emits is one pick-any body. It replaces the row's own class model (speech kit respell, 2026-12-21).
+#define FABLE_RETAIL_SPEECH_CLASS_PASS33
+#define FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
+#define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#define FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC
+// Inline-budget: retain the final marker cleanup call and expand the speech actor query and release.
+#define FABLE_RETAIL_SPEECH_EXIT_PASS33
+#define FABLE_RETAIL_SPEECH_SET_CLEANUP_PASS31
+#define FABLE_RETAIL_SPEECH_SET_DTOR26
+#define FABLE_RETAIL_SPEECH_CTOR_DECL26
 
-void CV_TrophyDealerScript::Main()
+#define FABLE_RETAIL_SPEECH_EXPAND_INCREMENT26
+#define FABLE_RETAIL_SPEECH_POINTER_COPY_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#include "fable_compiler.h"
+#define FABLE_RETAIL_LEVEL_NOMASTER_ORIGINAL_REFERENCE_PASS29
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#include "engine/EScriptAIPriority.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/fable_script_text.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_SPEECH_THING_FUNCTIONS_PASS31
+#include "engine/CScriptThing.h"
+#include "stlport/fable_map.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+// Inline-budget: the out-of-line iterator increment expands the tree walk.
+// The speech loop calls the same tree walk out of line.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+namespace std {
+template<> inline _Rb_tree_iterator<unsigned long, _Const_traits<unsigned long> >&
+_Rb_tree_iterator<unsigned long, _Const_traits<unsigned long> >::operator++()
 {
-    Game->SetCreatureGeneratorsEnabled("Witchwood2", false);
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_TrophyDealerScript>("TrophyDealerInCave", this, &CTrophyDealerInCave::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_TrophyDealerScript>("DemonDoorFace", this, &CDemonDoorFace::Alloc, 0));
-    PostAddScriptedEntities();
-    Game->PostAddScriptedEntities();
-    Game->ActivateQuestWithoutLoadingResources("V_SingingStones");
-    SpawnFunction(new CSpawnedFunc<CV_TrophyDealerScript>("HilightGuildTeleporter", 0, this, &CV_TrophyDealerScript::HilightGuildTeleporter));
-    while (!Game->IsRegionLoaded("Witchwood1")) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating())
-            return;
-    }
-    if (IsActiveThreadTerminating())
-        return;
-    Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_FIND_TROPHY_DEALER_OBJECTIVE_02", "Witchwood2", "");
-    Game->KickOffQuestStartScreen("V_TrophyDealer", true, false);
+    _M_node = _Rb_global<bool>::_M_increment(_M_node);
+    return *this;
 }
-}   // namespace NScript
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+template void std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::clear();
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_TROPHY_MAIN_PASS33
+#include "engine/CSpawnedFunc.h"
+#include "engine/CEntityScriptBinding.h"
+// Reuse the landed spawn wrapper as a local free function. Its member owner is unproven.
+#include "engine/CScriptBase.h"
+namespace {
+inline void SpawnFunction(CScriptBase& owner, CSpawnedFuncBase* function, const char* regionName = "")
+{
+    owner.AddSpawnedFunction(function, CCharString(regionName));
+}
+}
+#include "engine/CV_TrophyDealerScript.h"
+// Fidelity: scaffolding, not retail (owner approval 2026-12-21 for the 0x00EE91E0 group; findings in docs/journal/2026-12/2026-12-21_00ee91e0_unblock.md). R2 keeps the Trophy Dealer factory callable.
+namespace {
+typedef CScriptBase* (FABLE_FASTCALL *TrophyFactory)(CScriptDataBase*, CGameScriptInterfaceBase&);
+TrophyFactory TrophyFactoryAddress()
+{
+    return &NScript::CV_TrophyDealerScript::Alloc;
+}
+}

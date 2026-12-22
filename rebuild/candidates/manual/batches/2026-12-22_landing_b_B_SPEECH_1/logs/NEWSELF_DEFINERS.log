@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 38418 landed candidate objects
+orphan check: preprocessor cache 37998 hits, 420 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38354 hits, 64 compiled ($S/orphan_cache)
+  ??0CV_TrophyDealerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ: 20 landed objects define or reference it, 20 not cleared
+  ??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ: 19 landed objects define or reference it, 19 not cleared
+  ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CV_TrophyDealerScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CV_TrophyDealerScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

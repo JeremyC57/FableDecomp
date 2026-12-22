@@ -555,7 +555,7 @@ _FreeThing@4	00451b82	00453630
 ?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	004c9d20
 ??_7CMessageClearPrimitives@@6B@	01239a8c	004cb750
 ?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
-?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	004d0740
+?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	00ae7150
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
 ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	004cfd40	004d1000
 ?LinearInsert_004d0f10@@YIXPAUSElement8@@0U1@USCompare@@@Z	004d0f10	004d14a0
@@ -47332,3 +47332,10 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?GetSizeofClass@CHeroSoulsRoundDef@@UAEKXZ	00f26de0	00f26de0
 ?GetSizeofClass@CHeroSoulsWaveDef@@UAEKXZ	00f26f30	00f26f30
 ?GetSizeofClass@CCutsceneDef@@UAEKXZ	00f29d90	00f29d90
+??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	004d0740	00ee91e0
+??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	004d0e20	00ee91e0
+??_G?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z	00ee76a0	00ee6e90
+?SuspendableProcess@?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEXXZ	00ee6e80	00ee6e90
+?GetEntityScriptName@?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@UBEABVCCharString@@XZ	00ee7190	00ee6e90
+?Main@CV_TrophyDealerScript@NScript@@UAEXXZ	00ee6e90	00ee80a0
+??_GCV_TrophyDealerScript@NScript@@UAEPAXI@Z	00ee80e0	00ee80a0

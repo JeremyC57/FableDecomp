@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00ee91e0   RELOCATION_MATCH PASS   Main
+00ee9450   RELOCATION_MATCH PASS   Alloc
+00ee80a0   RELOCATION_MATCH PASS   Alloc
+00ee6d30   RELOCATION_MATCH PASS   CV_TrophyDealerScript
+00ee80e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee6e90   RELOCATION_MATCH PASS   Main
+00ee71a0   RELOCATION_MATCH PASS   HilightGuildTeleporter
+004d0740   RELOCATION_MATCH PASS   ~_Rb_tree
+004d0e20   RELOCATION_MATCH PASS   ~set
+
+WINS: 9
+  00ee91e0 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
+  00ee9450 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee80a0 RELOCATION_MATCH NScript::CV_TrophyDealerScript::?Alloc@CV_TrophyDealerScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee6d30 RELOCATION_MATCH NScript::CV_TrophyDealerScript::??0CV_TrophyDealerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee80e0 RELOCATION_MATCH NScript::CV_TrophyDealerScript::??_GCV_TrophyDealerScript@NScript@@UAEPAXI@Z
+  00ee6e90 RELOCATION_MATCH NScript::CV_TrophyDealerScript::?Main@CV_TrophyDealerScript@NScript@@UAEXXZ
+  00ee71a0 RELOCATION_MATCH NScript::CV_TrophyDealerScript::?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+  004d0740 RELOCATION_MATCH std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >::??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+  004d0e20 RELOCATION_MATCH std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >::??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ

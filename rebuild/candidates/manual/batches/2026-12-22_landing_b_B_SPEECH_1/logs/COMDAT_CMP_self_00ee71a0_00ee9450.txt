@@ -1,0 +1,29 @@
+selection	2	2	same
+size	405	405	same
+value	0	0	same
+bytes	6c34e3b1c4c1e65ab9cc891d7bd8f20e7f9d35b3	6c34e3b1c4c1e65ab9cc891d7bd8f20e7f9d35b3	same
+relocs	23	23	same
+  reloc	+a	type 6	??_C@_0BH@MCELMLFB@HeroGuildComplexInside?$AA@
+  reloc	+13	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+31	type 20	??1CCharString@@QAE@XZ
+  reloc	+4b	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+5a	type 6	??_C@_0BH@MCELMLFB@HeroGuildComplexInside?$AA@
+  reloc	+63	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+81	type 20	??1CCharString@@QAE@XZ
+  reloc	+8c	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+9b	type 6	??_C@_0BL@NAPEFPPI@HERO_GUILD_TELEPORT_MARKER?$AA@
+  reloc	+a4	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+c2	type 20	??1CCharString@@QAE@XZ
+  reloc	+c9	type 6	??_C@_0BD@PKOJAOF@HUD_ORB_QUEST_CORE?$AA@
+  reloc	+d2	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+f0	type 20	??1CCharString@@QAE@XZ
+  reloc	+f7	type 6	??_C@_0L@EEPOMAPD@Witchwood1?$AA@
+  reloc	+100	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+11e	type 20	??1CCharString@@QAE@XZ
+  reloc	+131	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+13c	type 6	??_C@_0L@EEPOMAPD@Witchwood1?$AA@
+  reloc	+145	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+163	type 20	??1CCharString@@QAE@XZ
+  reloc	+16e	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+18b	type 20	??1CScriptThing@@UAE@XZ
+IDENTICAL

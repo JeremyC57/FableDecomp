@@ -1,0 +1,61 @@
+selection	2	2	same
+size	767	767	same
+value	0	0	same
+bytes	cb1370601a12c4002684da1a732dca0f9a49d4bc	cb1370601a12c4002684da1a732dca0f9a49d4bc	same
+relocs	55	55	same
+  reloc	+d	type 6	??_C@_0L@GPNDJDDA@Witchwood2?$AA@
+  reloc	+1a	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+34	type 20	??1CCharString@@QAE@XZ
+  reloc	+3b	type 20	??2@YAPAXI@Z
+  reloc	+4b	type 6	??_C@_0BD@KFHBHJGC@TrophyDealerInCave?$AA@
+  reloc	+54	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+67	type 6	??_7?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@6B@
+  reloc	+6c	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+76	type 6	?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  reloc	+8c	type 20	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z
+  reloc	+9d	type 20	??1CCharString@@QAE@XZ
+  reloc	+a4	type 20	??2@YAPAXI@Z
+  reloc	+b4	type 6	??_C@_0O@GIOBALIK@DemonDoorFace?$AA@
+  reloc	+bd	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+ce	type 6	??_7?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@6B@
+  reloc	+d3	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+dd	type 6	?Alloc@CDemonDoorFace@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  reloc	+f4	type 20	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z
+  reloc	+105	type 20	??1CCharString@@QAE@XZ
+  reloc	+10c	type 20	?PostAddScriptedEntities@CScriptBase@@QAEXXZ
+  reloc	+11e	type 6	??_C@_0BA@FDHLBDFJ@V_SingingStones?$AA@
+  reloc	+127	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+140	type 20	??1CCharString@@QAE@XZ
+  reloc	+147	type 20	??2@YAPAXI@Z
+  reloc	+157	type 6	??_C@_0BH@KGDHPMGC@HilightGuildTeleporter?$AA@
+  reloc	+160	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+171	type 20	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+  reloc	+177	type 6	??_7?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@6B@
+  reloc	+17e	type 6	?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+  reloc	+18c	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+195	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+19e	type 20	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+  reloc	+1a7	type 20	??1CCharString@@QAE@XZ
+  reloc	+1b5	type 20	??1CCharString@@QAE@XZ
+  reloc	+1bc	type 6	??_C@_0L@EEPOMAPD@Witchwood1?$AA@
+  reloc	+1c5	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+1e3	type 20	??1CCharString@@QAE@XZ
+  reloc	+1fb	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+20a	type 6	??_C@_0L@EEPOMAPD@Witchwood1?$AA@
+  reloc	+213	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+231	type 20	??1CCharString@@QAE@XZ
+  reloc	+23c	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+24b	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+254	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+25b	type 6	??_C@_0L@GPNDJDDA@Witchwood2?$AA@
+  reloc	+264	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+26b	type 6	??_C@_0CL@NHGNDABO@TEXT_QUEST_FIND_TROPHY_DEALER_OB@
+  reloc	+274	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+2aa	type 20	??1CCharString@@QAE@XZ
+  reloc	+2b3	type 20	??1CCharString@@QAE@XZ
+  reloc	+2bc	type 20	??1CCharString@@QAE@XZ
+  reloc	+2c5	type 20	??1CCharString@@QAE@XZ
+  reloc	+2cc	type 6	??_C@_0P@PLJJHECE@V_TrophyDealer?$AA@
+  reloc	+2d5	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+2f4	type 20	??1CCharString@@QAE@XZ
+IDENTICAL
