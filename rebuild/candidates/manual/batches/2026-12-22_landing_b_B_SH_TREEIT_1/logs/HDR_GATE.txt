@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/4c/stdRbtreevoidpairvoidconstNGraphicAppearanceCTCGraphicAppearanceCMeshEffectPrior_Minsert_004c4f70.cpp: new local class _Nonconst_traits (no shared header)

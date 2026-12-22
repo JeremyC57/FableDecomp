@@ -1,0 +1,4 @@
+0078e650.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c29f0.obj
+00793bb0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c29f0.obj
+007ac970.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c29f0.obj
+00b960c0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c29f0.obj

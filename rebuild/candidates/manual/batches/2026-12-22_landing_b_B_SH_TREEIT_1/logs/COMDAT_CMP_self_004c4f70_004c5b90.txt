@@ -1,0 +1,9 @@
+selection	2	2	same
+size	201	201	same
+value	0	0	same
+bytes	f3d6b808709f2ec768ffdcbca487ac9879e1f3da	f3d6b808709f2ec768ffdcbca487ac9879e1f3da	same
+relocs	3	3	same
+  reloc	+2c	type 20	?_M_create_node@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@ABU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@2@@Z
+  reloc	+45	type 20	_malloc
+  reloc	+af	type 20	?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+IDENTICAL

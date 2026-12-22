@@ -1,0 +1,5 @@
+??0CBulletTimeInfo@CBulletTimeManagerTypes@@QAE@XZ
+??0SBulletTimeIterator@@QAE@ABU0@@Z
+??0SBulletTimeIterator@@QAE@PAUSBulletTimeNode@@@Z
+??0SBulletTimeValue@@QAE@ABQAXABUCBulletTimeInfo@CBulletTimeManagerTypes@@@Z
+?lower_bound@CBulletTimeInfoMap@@QAE?AUSBulletTimeIterator@@ABQAX@Z

@@ -48,7 +48,15 @@ public:
 #endif
  PerEffectInfo & operator=(const PerEffectInfo & p0);
  };
+#ifdef FABLE_RETAIL_CTCDIVINEWRATH_CREATURE_MAP_PUBLIC
+ // Per-TU opt-in (rows 0x00792A70 / 0x00792C40, the map's insert_unique): the same private typedef, readable outside the class. VC7.1 refuses the
+ // private PerCreatureInfo in the parameter list of an explicit instantiation (C2248). No layout or name change.
+public:
  typedef std::map<CThingCreatureBase*,PerCreatureInfo> MapOfCreaturesToPerCreatureInfo;
+private:
+#else
+ typedef std::map<CThingCreatureBase*,PerCreatureInfo> MapOfCreaturesToPerCreatureInfo;
+#endif
  typedef std::vector<PerEffectInfo> VectorOfCreaturesToPerEffectInfo;
 public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();

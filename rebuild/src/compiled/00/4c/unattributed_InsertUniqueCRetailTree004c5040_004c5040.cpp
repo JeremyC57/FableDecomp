@@ -1,70 +1,17 @@
-// CRetailTree_004c5040::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x004C29F0 unless at begin, insert through the hidden-pointer _M_insert @ 0x004C4F70; returns {iterator, inserted} through the hidden pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5040, oracle length 180 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
-// the iterator steps back through the out-of-line decrement @ 0x004C29F0; a key that is not
-// already present is inserted through _M_insert @ 0x004C4F70 (x, y, value, null; the inserted
-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
-// value at +0x10). Labels are propagated; names are descriptive. One of 18 bodies.
-struct SNode {
-    long m_color;                          // +0
-    SNode* m_parent;                       // +4
-    SNode* m_left;                         // +8
-    SNode* m_right;                        // +0xC
-    unsigned long m_key;             // +0x10
-};
-
-struct SValue {
-    unsigned long m_key;
-};
-
-namespace N_004c29f0 { struct SIterator {
-    SNode* m_node;
-    SIterator(SNode* node) : m_node(node) { }
-    SIterator(const SIterator& other) : m_node(other.m_node) { }
-    SIterator& operator--();               // 0x004C29F0
-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
-}; } using N_004c29f0::SIterator;
-
-struct SPairIB {
-    SIterator first;
-    bool second;
-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
-};
-
-
-struct CRetailTree_004c5040 {
-    SNode* m_header;                       // +0
-    unsigned long m_size;                  // +4
-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x004C4F70
-    SIterator begin() { return SIterator(m_header->m_left); }
-    SPairIB InsertUnique_CRetailTree_004c5040(const SValue& value);
-};
-
-SPairIB CRetailTree_004c5040::InsertUnique_CRetailTree_004c5040(const SValue& value)
-{
-        SNode* y = m_header;
-    SNode* x = m_header->m_parent;
-    bool less = true;
-    while (x != 0) {
-        y = x;
-        less = value.m_key < x->m_key;
-        x = less ? x->m_left : x->m_right;
-    }
-    SIterator j(y);
-    if (less) {
-        if (j == begin())
-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
-        --j;
-    }
-    if (j.m_node->m_key < value.m_key)
-        return SPairIB(*Insert(&j, x, y, value, 0), true);
-    return SPairIB(j, false);
-}
+// std map<void*, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
+// Leaf: ?insert_unique@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Nonconst_traits@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@_N@2@ABU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004C5040.
+// Identity: the landed row 0x004C5480 calls this address under exactly this spelling (reloc_bindings). STLport spelling, in no PDB name set (the PDB builds use another STL); the element type is proven by the owner class layout.
+// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+typedef std::pair<void* const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry> TValue;
+typedef std::_Rb_tree<void*, TValue, std::_Select1st<TValue>, std::less<void*>, std::allocator<TValue> > TTree;
+template std::pair<TTree::iterator, bool> TTree::insert_unique(const TValue&);

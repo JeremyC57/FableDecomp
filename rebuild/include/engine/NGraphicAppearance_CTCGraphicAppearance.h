@@ -132,12 +132,20 @@ public:
 protected:
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
  // Both original TPI records: struct U, public fields and generated copy/destructor.
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
+ // Nested opt-in (rows 0x004C5040 / 0x004C5480, the MeshEffects map's insert_unique): the same protected entry, readable outside the class.
+ // VC7.1 refuses a protected type in the parameter list of an explicit instantiation (C2248). No layout or name change.
+public:
+#endif
  struct CMeshEffectPriorityEntry {
   CIVCountedPointer<CEngineMeshEffect> PEffect;
   EAppearanceMeshEffectPriority Priority;
   bool EffectsCarriedItems,EffectsWeapons,InheritedFromCarrier;
   CMeshEffectPriorityEntry();
  };
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
+protected:
+#endif
 #else
  class CMeshEffectPriorityEntry;
 #endif

@@ -32,7 +32,13 @@ public:
     // (the landed 0x00419680 body, expanded there: `mov cl,[eax+0Ch] ; test cl,cl ; jne` then the map's node count +4) and Ego_r.pdb
     // ?ConvertInterpolateToBulletTimeInterpolate@CBulletTimeManager@@QBEMM@Z (out of line at 0x004C6010). Needs FABLE_RETAIL_STLP_MAP_EMPTY and
     // FABLE_RETAIL_STLP_SET_EMPTY defined before the first STLport include.
+#ifdef FABLE_RETAIL_CBULLETTIMEINFO_CTOR
+    // Per-TU opt-in (row 0x004C6E00 map<void*,CBulletTimeInfo>::operator[]): FableWin.pdb ??0CBulletTimeInfo@CBulletTimeManager@@QAE@XZ,
+    // an empty body: retail inserts the default value without storing zeros, as the landed 0x004C6170 has it.
+    class CBulletTimeInfo { public: float Multiplier; float SoundPitch; CBulletTimeInfo() { } };   // Ego_r.pdb, 8 bytes
+#else
     class CBulletTimeInfo { public: float Multiplier; float SoundPitch; };   // Ego_r.pdb, 8 bytes
+#endif
     bool IsBulletTimeActive() const { return Override || !BulletTimeInfoMap.empty(); }   // 0x00419680
     float ConvertInterpolateToBulletTimeInterpolate(float interpolate) const;            // 0x004C6010
 #else

@@ -1,5 +1,5 @@
 // std::_Rb_tree<void*, pair<void* const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>, ...>::_M_create_node(const value_type& x) -- STLport: malloc a 0x20-byte map node and copy-construct the key and mesh-effect entry into it (AddRef on the counted effect)
-// Leaf: ?_M_create_node@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@U?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@ABU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@2@@Z
+// Leaf: ?_M_create_node@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@ABU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C4A20, length 73 bytes, `ret 4` (thiscall: the value reference).
 // Identity: the MeshEffects map (CTCGraphicAppearance +0x0c, map<void*, CMeshEffectPriorityEntry>): its single caller is the
 // right-hand site of _M_insert 0x004C4F70 (chunk 372), reached from insert_unique 0x004C5040 / 0x004C5480 and the landed
@@ -59,7 +59,7 @@ template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
     V _M_value_field;                                        // +0x10
 };
 
-template <class T> struct allocator {};
+template <class T> class allocator {};
 template <class T> struct less {};
 template <class P> struct _Select1st {};
 
