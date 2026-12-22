@@ -9,28 +9,22 @@
 // the same ramp for the voice's single gain. The ring at +0x1F0 is a CAudioRingBuffer (landed 0x00C5CE00.. model; read
 // pointer = data +0x1F4 + read position +0x204 * frame bytes +0x1FC); +0x5C is the channel count. Descriptive method name
 // (GameCODA, no PDB/RTTI).
-// Callees (on g_pCodaSystem->+0x58, the CMixBuffer accumulator, ctor 0x00C591F0): MixMono16Ramped 0x00C58210 / MixMono16
-// 0x00C581D0, MixStereo16Ramped 0x00C58420 / MixStereo16 0x00C58370, MixQuad16Ramped 0x00C58880 / 0x00C58740 (landed as
-// CUnprovenAudioBuffer_00C591F0::RouteShort4: same class, the un-ramped quad twin; NAME_FIXES.tsv), MixSurround16Ramped
-// 0x00C58CE0 / MixSurround16 0x00C58AB0.
+// Callees (on g_pCodaSystem->+0x58, the CSalMixer accumulator, ctor 0x00C591F0): MixFrameMonoFade 0x00C58210 / MixFrameMono
+// 0x00C581D0, MixFrameDiscreteStereoFade 0x00C58420 / MixFrameDiscreteStereo 0x00C58370, MixFrameDiscreteQuadFade 0x00C58880 / 0x00C58740 (landed as
+// CUnprovenAudioBuffer_00C591F0::RouteShort4: same class, the un-ramped quad twin; NAME_FIXES.tsv), MixFrameDiscrete5Point1Fade
+// 0x00C58CE0 / MixFrameDiscrete5Point1 0x00C58AB0.
 // Shape: the per-speaker step is `(target - level) / 128` on zero-extended words (`cdq ; and edx,7Fh ; add ; sar 7`) into
 // a short[6] local; every ramped arm ends with the same six level := target word copies, which VC7.1 cross-jumps into one
 // tail.
 
-class CMixBuffer {                                  // GameCODA block accumulator (ctor 0x00C591F0)
-public:
-    void MixMono16(const short* src, const unsigned short* gains);                                       // 0x00C581D0
-    void MixMono16Ramped(const short* src, const unsigned short* gains, const short* steps);             // 0x00C58210
-    void MixStereo16(const short* src, const unsigned short* gains);                                     // 0x00C58370
-    void MixStereo16Ramped(const short* src, const unsigned short* gains, const unsigned short* steps);  // 0x00C58420
-    void MixQuad16(const short* src, const unsigned short* gains);                                       // 0x00C58740
-    void MixQuad16Ramped(const short* src, const unsigned short* gains, const unsigned short* steps);    // 0x00C58880
-    void MixSurround16(const short* src, const unsigned short* gains);                                   // 0x00C58AB0
-    void MixSurround16Ramped(const short* src, const unsigned short* gains, const unsigned short* steps); // 0x00C58CE0
-};
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+#define FABLE_RETAIL_CSALMIXER_DISCRETE_FRAMES
+#include "rebuild_abi.h"
+#include "engine/CSalMixer.h"
 struct CCodaSystem {
     unsigned char _pad[0x58];
-    CMixBuffer*   m_pMixBuffer;                     // +0x58
+    CSalMixer*   m_pMixer;                     // +0x58
 };
 extern CCodaSystem* g_pCodaSystem;                  // 0x0143BC2C
 
@@ -64,51 +58,51 @@ public:
 void CSoftwareStreamVoice::MixRingBlock()
 {
     const short* src = (const short*)m_ring.ReadPointer();
-    CMixBuffer* mix = g_pCodaSystem->m_pMixBuffer;
+    CSalMixer* mix = g_pCodaSystem->m_pMixer;
     short steps[6];
     if (m_numChannels == 1) {
         if (m_levelRampPending) {
             m_levelRampPending = false;
             for (int i = 0; i < 6; ++i)
                 steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixMono16Ramped(src, m_channelLevel, steps);
+            mix->MixFrameMonoFade(src, m_channelLevel, steps);
             for (int j = 0; j < 6; ++j)
                 m_channelLevel[j] = m_channelTarget[j];
         } else {
-            mix->MixMono16(src, m_channelLevel);
+            mix->MixFrameMono(src, m_channelLevel);
         }
     } else if (m_numChannels == 2) {
         if (m_levelRampPending) {
             m_levelRampPending = false;
             for (int i = 0; i < 6; ++i)
                 steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixStereo16Ramped(src, m_channelLevel, (const unsigned short*)steps);
+            mix->MixFrameDiscreteStereoFade(src, m_channelLevel, steps);
             for (int j = 0; j < 6; ++j)
                 m_channelLevel[j] = m_channelTarget[j];
         } else {
-            mix->MixStereo16(src, m_channelLevel);
+            mix->MixFrameDiscreteStereo(src, m_channelLevel);
         }
     } else if (m_numChannels == 4) {
         if (m_levelRampPending) {
             m_levelRampPending = false;
             for (int i = 0; i < 6; ++i)
                 steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixQuad16Ramped(src, m_channelLevel, (const unsigned short*)steps);
+            mix->MixFrameDiscreteQuadFade(src, m_channelLevel, steps);
             for (int j = 0; j < 6; ++j)
                 m_channelLevel[j] = m_channelTarget[j];
         } else {
-            mix->MixQuad16(src, m_channelLevel);
+            mix->MixFrameDiscreteQuad(src, m_channelLevel);
         }
     } else {
         if (m_levelRampPending) {
             m_levelRampPending = false;
             for (int i = 0; i < 6; ++i)
                 steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixSurround16Ramped(src, m_channelLevel, (const unsigned short*)steps);
+            mix->MixFrameDiscrete5Point1Fade(src, m_channelLevel, steps);
             for (int j = 0; j < 6; ++j)
                 m_channelLevel[j] = m_channelTarget[j];
         } else {
-            mix->MixSurround16(src, m_channelLevel);
+            mix->MixFrameDiscrete5Point1(src, m_channelLevel);
         }
     }
 }

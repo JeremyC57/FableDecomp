@@ -1,0 +1,11 @@
+?MixMono16@CMixBuffer@@QAEXPBFPBG@Z	00c581d0
+?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	00c58210
+?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z	00c58740
+?MixQuad16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58880
+?MixStereo16@CMixBuffer@@QAEXPBFPBG@Z	00c58370
+?MixStereo16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58420
+?MixStereo32@CMixBuffer@@QAEXPBJ@Z	00c582f0
+?MixStereoFloat@CMixBuffer@@QAEXPBM@Z	00c58270
+?MixSurround16@CMixBuffer@@QAEXPBFPBG@Z	00c58ab0
+?MixSurround16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58ce0
+?Write@CSampleSink@@QAEXPAM@Z	00c58520
