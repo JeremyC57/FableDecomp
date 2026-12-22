@@ -2582,3 +2582,5 @@ date	account	item	kind	status	note
 2026-12-22	B	0041e6d3,004bfc50,0077bec0,0077c160	naming	claimed	B GetSubDef<CAppearanceDef> kit: landed definers of home 0x0042B0A2 (builder B7)
 2026-12-22	B	005ba48a,009f69b0,006d2bd0,0076e4d0,0076eb00,00a50bf0	naming	claimed	B_STRONG_12: homes and landed emitters of the groups taken out of B_STRONG_10 (builder B4)
 2026-12-22	B	00569450,004b2fe0,00766050,007660c0,00ec2240	naming	claimed	strong-copy groups SCOREBOARD, STRINGS, GETSUBDEF_CAUGMENTATIONDEF, GETDEF_CREGIONSCRIPTDEF; released by A on 2026-12-22 04:52 UTC (research SR13 / SR14)
+2026-12-22	B	00730a00,0077a180	naming	claimed	GetSubDef<CEntitySoundDef> kit: landed definers with a differing copy of home 0x0065F604 (builder B6)
+2026-12-22	B	00405bc0	naming	claimed	B_VECFILL_1: home of __copy_trivial_backward to pick-any with the vector<char> fill group (builder B6)
