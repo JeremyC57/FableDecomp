@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14613 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 29851 landed candidate objects
+orphan check: preprocessor cache 29851 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29851 hits, 0 compiled ($S/orphan_cache)
+  ??_7CVtable_012b260c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b260c@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BaseChain@@YIXPAVCThingNoiseDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingNoiseDef_baseTransfer@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoIt@CThingNoiseMember@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoIt_00c39990@CThingNoiseMember@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@@YIPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CThingNoiseSub@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared

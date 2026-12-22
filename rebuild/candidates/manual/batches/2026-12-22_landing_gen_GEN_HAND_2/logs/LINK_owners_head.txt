@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+00c10760.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c10730.obj
+00c10770.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c10730.obj
+00c2abd0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c10730.obj
+00c3a720.obj : error LNK2005: "void * __fastcall Transfer(void *)" (?Transfer@@YIPAXPAX@Z) already defined in 00c3a700.obj
+00c3a780.obj : error LNK2005: "public: class CThingNoiseDef * __fastcall CThingNoiseDef::Transfer(class CPersistContext *)" (?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z) already defined in 00c3a760.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_HAND_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

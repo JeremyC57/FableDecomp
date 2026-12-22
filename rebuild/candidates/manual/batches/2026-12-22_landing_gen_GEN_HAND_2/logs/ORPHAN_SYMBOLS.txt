@@ -1,0 +1,14 @@
+??_7CVtable_012b260c@@6B@	012b260c
+??_GCVtable_012b260c@@UAEPAXI@Z	00c10740
+?BaseChain@@YIXPAVCThingNoiseDef@@@Z	00c3a110
+?CThingNoiseDef_baseTransfer@@YIXPAX@Z	00c39d30
+?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z	00c39f10
+?DoIt@CThingNoiseMember@@QAEXPAXH@Z	00c397d0
+?DoIt_00c39990@CThingNoiseMember@@QAEXPAXH@Z	00c39990
+?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z	00c39610
+?Transfer@@YIPAXPAX@Z	00c3a700,00c3a720
+?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	00c3a760,00c3a780
+?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a310
+?Transfer@CThingNoiseSub@@QAEXPAXH@Z	00c39290
+?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z	00c39450
+?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a520

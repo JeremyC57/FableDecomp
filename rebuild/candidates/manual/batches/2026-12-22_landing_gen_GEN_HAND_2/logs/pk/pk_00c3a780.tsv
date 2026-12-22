@@ -1,0 +1,24 @@
+# leaf ??0CInstanceStopChannel@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39290@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39450@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39610@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c397d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39990@@QAE@XZ
+EQ	EQ	00c3a700	b,c	pickany	23	23	n	n	??0CInstanceFinalChannel@@QAE@XZ
+EQ	EQ	00c3a720	b,c	pickany	23	23	n	n	??0CInstanceFormatChannel@@QAE@XZ
+EQ	EQ	00c3a740	b,c	pickany	23	23	n	n	??0CInstanceFrameChannel@@QAE@XZ
+EQ	EQ	00c3a760	b,c	pickany	23	23	n	n	??0CInstanceStartChannel@@QAE@XZ
+EQ_AMBIG	EQ	00c39130	b	strong	265	265	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214acf	c	strong	265	8	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214ad7	c	strong	265	11	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214ae2	c	strong	265	11	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214aed	c	strong	265	14	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214afb	c	strong	265	14	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+EQ_AMBIG	NEQ	01214b09	c	strong	265	14	n	n	??0CActivationReceptor_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L617
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L618
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L619
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L620
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L621
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L622
+EQ	EQ	01214b17	a2	static	10	-	n	n	__ehhandler$??0CActivationReceptor_00c38b20@@QAE@XZ

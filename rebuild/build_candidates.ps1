@@ -41586,6 +41586,7 @@ $catalog = @(
         Module = 'CNavigatorStateMessage'
         Source = '00/c2/CNavigatorStateMessage_CNavigatorStateMessage_00c2a620.cpp'
         TestSource = '00/c2/CNavigatorStateMessage_CNavigatorStateMessage_00c2a620_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2a620_TEST PASS'
     }
     [pscustomobject]@{
@@ -43678,6 +43679,7 @@ $catalog = @(
         Module = 'CThingNoiseDef'
         Source = '00/c3/CThingNoiseDef_Transfer_00c3a700.cpp'
         TestSource = '00/c3/CThingNoiseDef_Transfer_00c3a700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3a700_TEST PASS'
     }
     [pscustomobject]@{
@@ -43685,6 +43687,7 @@ $catalog = @(
         Module = 'CThingNoiseDef'
         Source = '00/c3/CThingNoiseDef_Transfer_00c3a720.cpp'
         TestSource = '00/c3/CThingNoiseDef_Transfer_00c3a720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3a720_TEST PASS'
     }
     [pscustomobject]@{
@@ -43692,6 +43695,7 @@ $catalog = @(
         Module = 'CThingNoiseDef'
         Source = '00/c3/CThingNoiseDef_Transfer_00c3a740.cpp'
         TestSource = '00/c3/CThingNoiseDef_Transfer_00c3a740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3a740_TEST PASS'
     }
     [pscustomobject]@{
@@ -43699,6 +43703,7 @@ $catalog = @(
         Module = 'CThingNoiseDef'
         Source = '00/c3/CThingNoiseDef_Transfer_00c3a760.cpp'
         TestSource = '00/c3/CThingNoiseDef_Transfer_00c3a760_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3a760_TEST PASS'
     }
     [pscustomobject]@{
@@ -43734,6 +43739,7 @@ $catalog = @(
         Module = 'CThingNoiseDef'
         Source = '00/c3/CThingNoiseDef_Transfer_00c3a780.cpp'
         TestSource = '00/c3/CThingNoiseDef_Transfer_00c3a780_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3a780_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,10 @@
+??0CInstanceFinalChannel@@QAE@XZ
+??0CInstanceFormatChannel@@QAE@XZ
+??0CInstanceFrameChannel@@QAE@XZ
+??0CInstanceStartChannel@@QAE@XZ
+??0CInstanceStopChannel@@QAE@XZ
+??1CCollectAllItems@@UAE@XZ
+??1CCollectFreeMatchesA@@UAE@XZ
+??1CCollectFreeMatchesB@@UAE@XZ
+??1CGridCursorUpdateVisitor@@UAE@XZ
+??_GCItemVisitor@@UAEPAXI@Z

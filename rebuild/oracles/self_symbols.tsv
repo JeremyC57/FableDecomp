@@ -22228,7 +22228,7 @@ address	symbol	status	leaf_given
 00c102b0	?OnRightUnclicked@CClickable@@QAEXXZ	RELOCATION_MATCH	OnRightUnclicked
 00c10320	??1CNavButton_00c10320@@UAE@XZ	RELOCATION_MATCH	IsAcceptButton
 00c10400	?RunAllItems@CItemDispatcher@@QAEXXZ	RELOCATION_MATCH	RunAllItems
-00c10740	??_GCVtable_012b260c@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00c10740	??_GCItemVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCItemVisitor@@UAEPAXI@Z
 00c10790	?CallSlot3_00c10790@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c10790
 00c107c0	?CallSlot3_00c107c0@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c107c0
 00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	RELOCATION_MATCH	??0CCardPositionsDef@
@@ -23212,10 +23212,10 @@ address	symbol	status	leaf_given
 00c3a510	?GetIntMember_00c3a510@T@@QAEHXZ	MATCH	?GetIntMember_00c3a510@T@@QAEHXZ
 00c3a6e0	?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ	MATCH	?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ
 00c3a6f0	?GetIntMember_00c3a6f0@T@@QAEHXZ	MATCH	?GetIntMember_00c3a6f0@T@@QAEHXZ
-00c3a700	?Transfer@@YIPAXPAX@Z	RELOCATION_MATCH	Transfer
-00c3a720	?Transfer@@YIPAXPAX@Z	RELOCATION_MATCH	Transfer
-00c3a760	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-00c3a780	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
+00c3a700	??0CInstanceFinalChannel@@QAE@XZ	RELOCATION_MATCH	??0CInstanceFinalChannel@@QAE@XZ
+00c3a720	??0CInstanceFormatChannel@@QAE@XZ	RELOCATION_MATCH	??0CInstanceFormatChannel@@QAE@XZ
+00c3a760	??0CInstanceStartChannel@@QAE@XZ	RELOCATION_MATCH	??0CInstanceStartChannel@@QAE@XZ
+00c3a780	??0CInstanceStopChannel@@QAE@XZ	RELOCATION_MATCH	??0CInstanceStopChannel@@QAE@XZ
 00c3a8f0	?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ	RELOCATION_MATCH	?IsSettledAtZero@CRampedParam_00c3a8f0@@
 00c3a970	??0CInterpolatedFloat@@QAE@MM@Z	RELOCATION_MATCH	??0CInterpolatedFloat
 00c3a9d0	_Forward	RELOCATION_MATCH	TeleportData>
@@ -32829,3 +32829,8 @@ address	symbol	status	leaf_given
 00786da0	??$__uninitialized_copy@PAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@00ABU__false_type@0@@Z
 0076f700	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z
 00f27d50	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z
+00c10730	??1CCollectFreeMatchesA@@UAE@XZ	RELOCATION_MATCH	??1CCollectFreeMatchesA@@UAE@XZ
+00c10760	??1CCollectFreeMatchesB@@UAE@XZ	RELOCATION_MATCH	??1CCollectFreeMatchesB@@UAE@XZ
+00c10770	??1CCollectAllItems@@UAE@XZ	RELOCATION_MATCH	??1CCollectAllItems@@UAE@XZ
+00c2abd0	??1CGridCursorUpdateVisitor@@UAE@XZ	RELOCATION_MATCH	??1CGridCursorUpdateVisitor@@UAE@XZ
+00c3a740	??0CInstanceFrameChannel@@QAE@XZ	RELOCATION_MATCH	??0CInstanceFrameChannel@@QAE@XZ

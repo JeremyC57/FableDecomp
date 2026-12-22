@@ -15,16 +15,7 @@ struct CItemList {                              // vtable 0x012B1B78 (the typed 
     virtual void Add(CListItem* item);          // slot 9 (+0x24): 0x00C09C20
 };
 
-struct CItemVisitor {                           // vtable 0x012B260C
-    virtual void Visit(CListItem* item) = 0;    // slot 0
-    virtual ~CItemVisitor() { }                 // slot 1
-};
-
-struct CCollectAllItems : public CItemVisitor { // vtable 0x012B2624
-    CItemList* m_pList;                         // +4
-    CCollectAllItems(CItemList* list) : m_pList(list) { }
-    virtual void Visit(CListItem* item);        // slot 0: 0x00C10720
-};
+#include "engine/CItemVisitor.h"   // CItemVisitor and its three visitors (descriptive libpk model)
 
 void CCollectAllItems::Visit(CListItem* item)
 {

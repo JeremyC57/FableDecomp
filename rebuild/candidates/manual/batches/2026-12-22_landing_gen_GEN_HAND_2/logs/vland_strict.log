@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c10730   RELOCATION_MATCH PASS   ~CCollectFreeMatchesA
+00c10770   RELOCATION_MATCH PASS   ~CCollectAllItems
+00c3a700   RELOCATION_MATCH PASS   CInstanceFinalChannel
+
+WINS: 3
+  00c10730 RELOCATION_MATCH _global::??1CCollectFreeMatchesA@@UAE@XZ
+  00c10770 RELOCATION_MATCH _global::??1CCollectAllItems@@UAE@XZ
+  00c3a700 RELOCATION_MATCH CThingNoiseDef::??0CInstanceFinalChannel@@QAE@XZ
+addr       parity           behav  name
+00c10740   WARN STANDIN_LEAF ??_GCItemVisitor@@UAEPAXI@Z (catalog CItemVisitor::ScalarDeletingDestructor; names another function)
+00c10740   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2a620   RELOCATION_MATCH PASS   CNavigatorStateMessage
+00c3a720   RELOCATION_MATCH PASS   CInstanceFormatChannel
+
+WINS: 3
+  00c10740 RELOCATION_MATCH CVtable_012b260c::??_GCItemVisitor@@UAEPAXI@Z
+  00c2a620 RELOCATION_MATCH CNavigatorStateMessage::??0CNavigatorStateMessage@@QAE@E@Z
+  00c3a720 RELOCATION_MATCH CThingNoiseDef::??0CInstanceFormatChannel@@QAE@XZ
+addr       parity           behav  name
+00c10760   RELOCATION_MATCH PASS   ~CCollectFreeMatchesB
+00c2abd0   RELOCATION_MATCH PASS   ~CGridCursorUpdateVisitor
+
+WINS: 2
+  00c10760 RELOCATION_MATCH _global::??1CCollectFreeMatchesB@@UAE@XZ
+  00c2abd0 RELOCATION_MATCH _global::??1CGridCursorUpdateVisitor@@UAE@XZ

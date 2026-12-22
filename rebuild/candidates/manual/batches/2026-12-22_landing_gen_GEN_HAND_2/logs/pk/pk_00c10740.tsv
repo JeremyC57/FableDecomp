@@ -1,0 +1,4 @@
+# leaf ??_GCItemVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CItemVisitor@@UAE@XZ
+EQ	EQ	00c10770	b,c	pickany	7	7	n	n	??1CCollectAllItems@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?EmitVisitorDestructor@?A0xc34785ef@@YAXPAUCCollectAllItems@@@Z

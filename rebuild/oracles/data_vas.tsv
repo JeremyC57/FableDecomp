@@ -2876,7 +2876,7 @@ va	section	kind	evidence
 0x012B2438	.rdata	bound	??_7CParam_012b2438@@6B@ (witness 00c0fae0)
 0x012B2560	.rdata	bound	??_7CContainerA_00c0edf0@@6B@ (witness 00c0edf0)
 0x012B25A8	.rdata	bound	??_7CCombatAbilityStrafeDef_00c0edf0@@6B@ (witness 00c0edf0)
-0x012B260C	.rdata	bound	??_7CVtable_012b260c@@6B@ (witness 00c10740)
+0x012B260C	.rdata	bound	??_7CVisitorBase_00c19d90@@6B@ (witness 00c19d90)
 0x012B2614	.rdata	bound	??_7CCollectFreeMatchesA@@6B@ (witness 00c104f0)
 0x012B261C	.rdata	bound	??_7CCollectFreeMatchesB@@6B@ (witness 00c104f0)
 0x012B2624	.rdata	bound	??_7CCollectAllItems@@6B@ (witness 00c10400)

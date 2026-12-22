@@ -1,6 +1,6 @@
 // CItemDispatcher::RunAllItems() -- collect every item of the container at +0x10 into a local typed list (stack visitor through the container's enumerate slot), then drain the list: unlink the first item and run a stack {dispatcher, item} action on it until the list is empty
 // Flags: /EHsc
-// Leaf: RunAllItems
+// Leaf: ?RunAllItems@CItemDispatcher@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C10400, 228 bytes (`ret`). Built under /EHsc. Descriptive names (no PDB covers
 //   this library): the manifest's "Combat_InitializeStrafeDef" is propagated. No code xrefs. Sibling of 0x00C104F0
 //   (the handler the landed CEventQueue_00c08940::Process calls at +0x3c), which drains the same local list type with
@@ -41,16 +41,7 @@ struct CItemList : public CTypedListBase {      // vtable 0x012B1B78
     CListItem* GetFirst() { return m_pImpl->GetFirst(); }
 };
 
-struct CItemVisitor {                           // vtable 0x012B260C
-    virtual void Visit(CListItem* item) = 0;    // slot 0
-    virtual ~CItemVisitor() { }                 // slot 1
-};
-
-struct CCollectAllItems : public CItemVisitor { // vtable 0x012B2624
-    CItemList* m_pList;                         // +4
-    CCollectAllItems(CItemList* list) : m_pList(list) { }
-    virtual void Visit(CListItem* item);        // 0x00C10720
-};
+#include "engine/CItemVisitor.h"   // CItemVisitor and its three visitors (descriptive libpk model)
 
 struct CItemContainer {                         // typed container at +0x10
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();

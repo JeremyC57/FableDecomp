@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 17 landed candidate objects
+orphan check: preprocessor cache 17 hits, 0 preprocessed, 17 hits repeated in full, 0 differ
+orphan check: symbol cache 17 hits, 0 compiled ($S/orphan_cache)
+  ??0CInstanceFinalChannel@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CInstanceFormatChannel@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CInstanceFrameChannel@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CInstanceStartChannel@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CInstanceStopChannel@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CCollectAllItems@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCollectFreeMatchesA@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CCollectFreeMatchesB@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CGridCursorUpdateVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCItemVisitor@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

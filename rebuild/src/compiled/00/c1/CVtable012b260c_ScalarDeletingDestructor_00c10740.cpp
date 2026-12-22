@@ -1,26 +1,14 @@
-// Leaf: ??_GCVtable_012b260c@@UAEPAXI@Z
-// CVtable_012b260c::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10740, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b260c::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b260c() {}`: it
-// restores the class's vtable (0x012B260C, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-struct CVtable_012b260c {
-    virtual ~CVtable_012b260c() { }
-};
+// CItemVisitor::`scalar deleting destructor'(unsigned int) -- the inline empty destructor (the class's vtable store), then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCItemVisitor@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10740, 31 bytes, thiscall `ret 4`.
+// Identity: slot 1 of vtable 0x012B260C, whose slot 0 is _purecall: the abstract base of the three item visitors. libpk has no PDB or RTTI; the class name is descriptive.
+// Naming (GEN5, 2026-12-22, kit GEN_HAND_2): the self was ??_GCVtable_012b260c@@UAEPAXI@Z.
+#include "engine/CItemVisitor.h"   // descriptive libpk model
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
 namespace {
-void* MakeOne()
+// Fidelity: scaffolding, not retail: a visitor's destructor stores the base vtable, so this object emits that vtable and this row's leaf. File-local; never called.
+void EmitVisitorDestructor(CCollectAllItems* visitor)
 {
-    return new CVtable_012b260c;
+    visitor->CCollectAllItems::~CCollectAllItems();
 }
 }

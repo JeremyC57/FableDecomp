@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c10150	agree_unverified	->	agree_descriptive	1	?Visit@CCollectFreeMatchesA@@UAEXPAUCVisitedItem@@@Z
+MOVE	00c10190	agree_unverified	->	agree_descriptive	1	?Visit@CCollectFreeMatchesB@@UAEXPAUCVisitedItem@@@Z
+MOVE	00c10740	standin	->	agree_descriptive	1	??_GCItemVisitor@@UAEPAXI@Z
+MOVE	00c39290	split_unknown	->	standin	1	??0CScriptEntry_00c39290@@QAE@PAX0@Z
+MOVE	00c39450	split_unknown	->	standin	1	??0CScriptEntry_00c39450@@QAE@PAX0@Z
+MOVE	00c39610	split_unknown	->	standin	1	??0CScriptEntry_00c39610@@QAE@PAX0@Z
+MOVE	00c397d0	split_unknown	->	standin	1	??0CScriptEntry_00c397d0@@QAE@PAX0@Z
+MOVE	00c39990	split_unknown	->	standin	1	??0CScriptEntry_00c39990@@QAE@PAX0@Z
+MOVE	00c39d30	split_unknown	->	standin	1	??0CUnprovenBase_00c39d30@@QAE@XZ
+MOVE	00c39f10	split_unknown	->	standin	1	??0CSlotTable_00c39f10@@QAE@XZ
+MOVE	00c3a110	split_unknown	->	standin	1	??0CSlotTable_00c3a110@@QAE@XZ
+MOVE	00c3a310	split_unknown	->	standin	1	??0CSlotTable_00c3a310@@QAE@XZ
+MOVE	00c3a520	split_unknown	->	standin	1	??0CUnprovenBase_00c3a520@@QAE@XZ
+MOVE	00c3a700	standin	->	agree_descriptive	1	??0CInstanceFinalChannel@@QAE@XZ
+MOVE	00c3a720	standin	->	agree_descriptive	1	??0CInstanceFormatChannel@@QAE@XZ
+MOVE	00c3a740	agree_unverified	->	agree_descriptive	1	??0CInstanceFrameChannel@@QAE@XZ
+MOVE	00c3a760	standin	->	agree_descriptive	1	??0CInstanceStartChannel@@QAE@XZ
+MOVE	00c3a780	standin	->	agree_descriptive	1	??0CInstanceStopChannel@@QAE@XZ
+MOVE	012b2614	agree_unverified	->	agree_descriptive	1	
+MOVE	012b261c	agree_unverified	->	agree_descriptive	1	
+MOVE	012b4158	split_unknown	->	standin	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

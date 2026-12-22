@@ -4256,7 +4256,6 @@ __imp__memmove	01440144	00c0d970
 ??_7CContainerA_00c10320@@6B@	012b1c40	00c10320
 ??_7CContainerB_00c10320@@6B@	012b1b78	00c10320
 ??_7CRoot_00c10320@@6B@	012b1ab0	00c10320
-??_7CVtable_012b260c@@6B@	012b260c	00c10740
 ??_7CCardPositionsDef_00c10940@@6B@	012b263c	00c10940
 ?FableVtbl_CChunkedFileChunk_c10a10@@3PAPAXA	012b2644	00c10a10
 @FableBaseDtor_c10a10@4	00c10940	00c10a10
@@ -4748,9 +4747,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CSlotTable_00c39f10@@6B@	012b5494	00c39f10
 ??_7CSlotTable_00c3a110@@6B@	012b54a4	00c3a110
 ??_7CSlotTable_00c3a310@@6B@	012b54b4	00c3a310
-?CThingNoiseDef_baseTransfer@@YIXPAX@Z	00c39d30	00c3a700
-?Transfer@CThingNoiseSub@@QAEXPAXH@Z	00c39290	00c3a700
-?DoIt@CThingNoiseMember@@QAEXPAXH@Z	00c397d0	00c3a760
 ?Reset@CInterpolatedFloat@@QAEXM@Z	00c0b510	00c3a970
 ?SetTarget@CInterpolatedFloat@@QAEXMM@Z	00c3a950	00c3a970
 ??0CNode_00c3abf0@@QAE@J@Z	00c194f0	00c3abf0
@@ -12868,9 +12864,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetOrientationVectors@CRightHandedSet@@QAEXABVC3DVector@@0@Z	00c404f0	00c33920
 ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ	00c46eb0	00c36ea0
 ?Play@CSequenceTrack@@QAEXABVC3DVector@@M@Z	00c36220	00c36ea0
-?BaseChain@@YIXPAVCThingNoiseDef@@@Z	00c3a110	00c3a740
-?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z	00c39610	00c3a740
-?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a310	00c3a760
 ??G@YI?AVC3DVector@@ABV0@0@Z	00c257b0	00c45810
 ??H@YI?AVC3DVector@@ABV0@0@Z	00c257e0	00c458d0
 ??M@YI_NABVC2DVector@@0@Z	00c46e20	00c466c0
@@ -41863,7 +41856,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTextureRenderer_dtor@@YIXPAUCTextureRenderer@@@Z	00a3b970	00a3bdc0
 ?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z	00671100	006710e0
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
-?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z	00c39f10	00c3a720
 ?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
 ?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z	00a97850	00a97830
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
@@ -41946,7 +41938,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_00b98350@CTCCarryable@@QAEXI@Z	00b98350	00b98590
 ?Detach_00bd8a10@CTCCarryable@@QAEXI@Z	00bd8a10	00bd8cc0
 ?Device@X_00c3f110@@3PAXA	0139c9f4	00c3f110
-?DoIt_00c39990@CThingNoiseMember@@QAEXPAXH@Z	00c39990	00c3a780
 ?Draw@CFrontEndManager@NUISystem@@QAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@@Z	00595222	0042df9e
 ?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	0126deac	00948880
 ?Dtor@C3DAnimFileRootChunk@@QAEXXZ	00aa8490	00a9a2e0
@@ -42520,8 +42511,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@ABV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c9a10
 ?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	00678250	0067bfb0
 ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	006ba030	006babd0
-?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z	00c39450	00c3a720
-?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a520	00c3a780
 ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	0045da9a
 ?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z	005123a0	0099b9a0
 ?UpdateIndicatorSlider@CTCInventoryBase@NInventory@@QAEXPAUSLongVector@@JJ@Z	005bc58c	0056ec8c
@@ -43141,7 +43130,7 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b1c90	00c0a0f0
 ??_7T@@6B@	012b221c	00c0e580
 ??_7T@@6B@	012b2238	00c0f000
-??_7T@@6B@	012b260c	00c10730
+??_7T@@6B@	012b260c	00c107a0
 ??_7T@@6B@	012b27e0	00c14770
 ??_7T@@6B@	012b2834	00c15100
 ??_7T@@6B@	012b2a40	00c15a40
@@ -43152,7 +43141,6 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b3804	00c22df0
 ??_7T@@6B@	012b380c	00c22e50
 ??_7T@@6B@	012b4150	00c2ab40
-??_7T@@6B@	012b4158	00c2abd0
 ??_7T@@6B@	012b4160	00c2ac20
 ??_7T@@6B@	012b44a8	00c2bee0
 ??_7T@@6B@	012b465c	00c2cd40
@@ -47517,3 +47505,14 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	00f27d50	00f27bc0
 ?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ	00f27d10	00f27bc0
 ??$__copy_ptrs@PBVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z	00f27da0	00f27bc0
+??1CCollectFreeMatchesA@@UAE@XZ	00c10730	00c10730
+??_GCItemVisitor@@UAEPAXI@Z	00c10740	00c10740
+??1CCollectFreeMatchesB@@UAE@XZ	00c10760	00c10760
+??1CCollectAllItems@@UAE@XZ	00c10770	00c10770
+??1CGridCursorUpdateVisitor@@UAE@XZ	00c2abd0	00c2abd0
+??0CInstanceFinalChannel@@QAE@XZ	00c3a700	00c3a700
+??0CInstanceFormatChannel@@QAE@XZ	00c3a720	00c3a720
+??0CInstanceFrameChannel@@QAE@XZ	00c3a740	00c3a740
+??0CInstanceStartChannel@@QAE@XZ	00c3a760	00c3a760
+??0CInstanceStopChannel@@QAE@XZ	00c3a780	00c3a780
+??0CActivationReceptor_00c38b20@@QAE@XZ	00c39130	00c3a700
