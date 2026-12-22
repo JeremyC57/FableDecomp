@@ -1,0 +1,20 @@
+action	symbol	target	witness	note
+delete	?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z	00c41440	00c34050	respell_batch NE3_CODA_1: every binder of this spelling is respelt (00c34050)
+delete	?SetDirect@CLibpkObject1D8@@QAEXJ@Z	00c415a0	00c4ea30	respell_batch NE3_CODA_1: every binder of this spelling is respelt (00c4ea30)
+delete	?SetDirectHF@CLibpkObject1D8@@QAEXJ@Z	00c415c0	00c4ea30	respell_batch NE3_CODA_1: every binder of this spelling is respelt (00c4ea30)
+delete	?SetHeadTurnState@CLookTarget@@QAEXJ@Z	00c41530	00c34180	respell_batch NE3_CODA_1: every binder of this spelling is respelt (00c34180)
+delete	?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	00c41550	00c34180	respell_batch NE3_CODA_1: every binder of this spelling is respelt (00c34180,00c41550)
+add	_CODA_3DSourceSetMaxDistance@8	00c34050	00c34050	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c34050
+add	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	00c41440	00c34050	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c34050
+add	_CODA_3DSourceSetConeAngles@12	00c34180	00c34180	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c34180
+add	?SetConeInner@CCoda3DSource@@QAEXI@Z	00c41530	00c34180	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c34180
+add	?SetConeOuter@CCoda3DSource@@QAEXI@Z	00c41550	00c34180	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c34180
+add	?IsCreated@CCodaObjectList@@QBE_NXZ	00c3c980	00c3c980	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c3c980
+add	?SetMinDistance@CCoda3DSource@@QAEXM@Z	00c41470	00c41470	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c41470
+add	?SetRefDistance@CCoda3DSource@@QAEXM@Z	00c414a0	00c414a0	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c414a0
+add	?SetRolloff@CCoda3DSource@@QAEXM@Z	00c414d0	00c414d0	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c414d0
+add	?SetDoppler@CCoda3DSource@@QAEXM@Z	00c41500	00c41500	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c41500
+add	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	00c41570	00c41570	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c41570
+add	?SetDirect@CCoda3DSource@@QAEXH@Z	00c415a0	00c415a0	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c415a0
+add	?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c415c0	00c415c0	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c415c0
+add	?SetMacroFx@CCoda3DSource@@QAEXM@Z	00c415e0	00c415e0	respell_batch NE3_CODA_1: the PDB spelling, bound by 00c415e0
