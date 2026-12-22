@@ -1,0 +1,5 @@
+006e1f80.obj ??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@ retail 0125fee4 slots 1 OK notes 0
+  0 OK 006e1ad0 ??_E?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+006e1f80.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

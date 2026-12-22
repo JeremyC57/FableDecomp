@@ -1,0 +1,1 @@
+006efe10.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 00534760.obj

@@ -1,42 +1,83 @@
-// std::__uninitialized_copy(const SVectorFlag* first, const SVectorFlag* last, SVectorFlag* result, const __false_type&) -- pair<C3DVector, bool> elements (13 bytes): copy the vector memberwise and the flag, return the end
-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU__false_type@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFEC0, length 56 bytes, `ret 8`.
-// Element: 13 bytes = pair<C3DVector, bool> (Ego_r.pdb `_Pair_base<C3DVector,bool>` is 13 bytes: C3DVector is a
-// byte-packed record, so the flag sits at +0xC with no padding; the PDB also has a vector of this pair). The vector's
-// memberwise copy goes word by word through edx, then the flag byte; the 13-byte stride is `add ecx,0Dh`.
-// The same-shaped CThingRespawnInfo {DiedPosition, DeadInfoSet} would compile identically; the pair is preferred
-// for the vector evidence. Caller: 0x006F3260 (vector fill-insert).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
-// null-tests the destination, the advanced result is returned in eax.
-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
-namespace FableCopy_006efec0 {
+// struct std::pair<class C3DVector, bool> * __fastcall std::__uninitialized_copy<struct std::pair<class C3DVector, bool> *, struct std::pair<class C3DVector, bool> *>(struct std::pair<class C3DVector, b
+// Leaf: ??$__uninitialized_copy@PAU?$pair@VC3DVector@@_N@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFEC0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006F3260 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU_....
+// Model: the caller 0x006F3260's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* block);
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 #pragma pack(push, 1)
-struct C3DVector {                                      // byte-packed record in retail (the PDB places C3DVector members at
-    float X, Y, Z;                                      // odd offsets, e.g. CPlayerPositionInfo::Pos +1); memberwise user copy
-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
-};
+#include "engine/C3DVector.h"
 #pragma pack(pop)
-template <class T1, class T2>
-struct pair {                                           // STLport pair: explicit memberwise copy constructor
+namespace std {
+struct __false_type { __false_type() {} };
+template<class T1, class T2> struct pair {
     T1 first;
     T2 second;
-    pair(const pair& other) : first(other.first), second(other.second) { }
+    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}    
 };
-typedef pair<C3DVector, bool> SVectorFlag;
-}
-namespace std {
-FableCopy_006efec0::SVectorFlag* __fastcall __uninitialized_copy(const FableCopy_006efec0::SVectorFlag* first, const FableCopy_006efec0::SVectorFlag* last,
-    FableCopy_006efec0::SVectorFlag* result, const __false_type&)
+template<class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+template<class T1, class T2> inline void _Construct(T1* pointer, const T2& value) { new (pointer) T1(value); }
+#pragma auto_inline(off)
+template<class InputIter, class ForwardIter>
+__declspec(noinline) ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
 {
-    FableCopy_006efec0::SVectorFlag* cur = result;
+    ForwardIter cur = result;
     for (; first != last; ++first, ++cur)
-        new ((void*)cur) FableCopy_006efec0::SVectorFlag(*first);
+        _Construct(&*cur, *first);
     return cur;
 }
+template<class ForwardIter, class Size, class T>
+__declspec(noinline) ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+{
+    ForwardIter cur = first;
+    for (; n > 0; --n, ++cur)
+        _Construct(&*cur, x);
+    return cur;
 }
+#pragma auto_inline(on)
+template<class T> class allocator { public: allocator() {} };
+template<class T, class Alloc = allocator<T> > class vector {
+public:
+    T* _M_start;                                           
+    T* _M_finish;                                          
+    T* _M_end_of_storage;                                  
+    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+    void _M_clear()
+    {
+        if (_M_start)
+            free(_M_start);
+    }
+    void _M_set(T* s, T* f, T* e)
+    {
+        _M_start = s;
+        _M_finish = f;
+        _M_end_of_storage = e;
+    }
+    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);
+};
+template<class T, class Alloc>
+void vector<T, Alloc>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+{
+    const unsigned int old_size = size();
+    const unsigned int len = old_size + (max)(old_size, fill_len);
+    T* new_start = len ? (T*)malloc(len * sizeof(T)) : 0;
+    T* new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
+    if (fill_len == 1) {
+        _Construct(new_finish, x);
+        ++new_finish;
+    }
+    else
+        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+    if (!atend)
+        new_finish = __uninitialized_copy(position, _M_finish, new_finish, __false_type());
+    _M_clear();
+    _M_set(new_start, new_finish, new_start + len);
+}
+}
+
+template std::pair<C3DVector, bool> * __fastcall std::__uninitialized_copy<std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *>(std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *, std::__false_type const &);

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00623700   WARN SHARED_HEADER_AVAILABLE CTestQuest (engine/CTestQuest.h)
+00623700   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 1
+  00623700 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+006a3130   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006a3130   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 1
+  006a3130 RELOCATION_MATCH std::??$__uninitialized_copy@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@@std@@YIPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@00ABU__false_type@0@@Z
+addr       parity           behav  name
+006efec0   MATCH            PASS   __uninitialized_copy
+
+WINS: 1
+  006efec0 MATCH std::??$__uninitialized_copy@PAU?$pair@VC3DVector@@_N@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@00ABU__false_type@0@@Z

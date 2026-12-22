@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@H@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@@std@@YAPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0@Z

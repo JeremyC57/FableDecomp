@@ -1,0 +1,6 @@
+# leaf ?__uninitialized_copy@std@@YIPAUCThingGraphicArgPasser@FableCopy_006a3130@@PBU23@0PAU23@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_G?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CThingGraphicArgPasser@FableCopy_006a3130@@QAE@ABU01@@Z

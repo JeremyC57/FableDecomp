@@ -1,35 +1,123 @@
-// std::__uninitialized_copy(const CGameMapCell* first, const CGameMapCell* last, CGameMapCell* result, const __false_type&) -- CGameMapCell elements (7-byte POD): block-copy dword + word + byte per element, return the end
-// Leaf: ?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7B70, length 58 bytes, `ret 8`.
-// Element: CGameMapCell, the 7-byte element of CGameMap::Cells (Ego_r.pdb: AtmosThemes uchar[3] +0, AtmosBlends
-// uchar[2] +3, SoundTheme schar +5, Music uchar +6; the only 7-byte record in the PDB). The implicit copy of the
-// byte-aligned POD is an inline 7-byte block copy (dword, word, byte through copies of the element pointers).
-// Callers: 0x006B7CC0 / 0x006B7E20 (this vector's fill-insert and assignment) and 0x006B7F70 / 0x006B8050.
-// Byte twin: 0x006B7BB0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
-// null-tests the destination, the advanced result is returned in eax.
-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
-namespace FableCopy_006b7b70 {
-struct CGameMapCell {                                   // Ego_r.pdb, 7 bytes, POD
-    unsigned char AtmosThemes[3];                       // +0x00
-    unsigned char AtmosBlends[2];                       // +0x03
-    signed char   SoundTheme;                           // +0x05
-    unsigned char Music;                                // +0x06
+// class CGameMapCell * __fastcall std::__uninitialized_copy<class CGameMapCell const *, class CGameMapCell *>(class CGameMapCell const *, class CGameMapCell const *, class CGameMapCell *, struct std::__
+// Leaf: ??$__uninitialized_copy@PBVCGameMapCell@@PAV1@@std@@YIPAVCGameMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7B70; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006B7E20 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z.
+// Model: the caller 0x006B7E20's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* block);
+inline void* operator new(unsigned int, void* p) { return p; }
+class CGameMapCell { public:                                        
+    unsigned char AtmosThemes[3];                            
+    unsigned char AtmosBlends[2];                            
+    signed char   SoundTheme;                                
+    unsigned char Music;                                     
+    CGameMapCell() { }
 };
-}
 namespace std {
-FableCopy_006b7b70::CGameMapCell* __fastcall __uninitialized_copy(const FableCopy_006b7b70::CGameMapCell* first, const FableCopy_006b7b70::CGameMapCell* last,
-    FableCopy_006b7b70::CGameMapCell* result, const __false_type&)
+struct __false_type { __false_type() { } };
+struct random_access_iterator_tag { random_access_iterator_tag() { } };
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                  _ForwardIter __result, const __false_type&)
+{                                                                                   
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+{                                                                                   
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+#pragma auto_inline(on)
+template <class _Tp>
+inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __false_type&)
 {
-    FableCopy_006b7b70::CGameMapCell* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) FableCopy_006b7b70::CGameMapCell(*first);
-    return cur;
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+};
+template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+public:
+    _Value _M_data;
+};
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;                                           
+    _Tp* _M_finish;                                          
+    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;       
+};
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+public:
+    typedef _Tp* pointer;
+    typedef const _Tp* const_pointer;
+    typedef unsigned int size_type;
+    typedef __false_type _TrivialAss;
+    typedef __false_type _IsPODType;
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+
+    protected:
+    pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
+    {
+        pointer __result = this->_M_end_of_storage.allocate(__n);
+        __uninitialized_copy(__first, __last, __result, _IsPODType());
+        return __result;
+    }
+    public:
+    protected:
+    void _M_clear()
+    {
+        _Destroy(this->_M_start, this->_M_finish);
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    public:
+    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);
+};
+template <class _Tp, class _Alloc>
+vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
+{
+    if (&__x != this) {
+        const size_type __xlen = __x.size();
+        if (__xlen > capacity()) {
+            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
+            _M_clear();
+            this->_M_start = __tmp;
+            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
+        }
+        else if (size() >= __xlen) {
+            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0,
+                                      (pointer)this->_M_start, _TrivialAss());
+            _Destroy(__i, this->_M_finish);
+        }
+        else {
+            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start,
+                        _TrivialAss());
+            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0,
+                                 this->_M_finish, _IsPODType());
+        }
+        this->_M_finish = this->_M_start + __xlen;
+    }
+    return *this;
 }
 }
+
+template CGameMapCell * __fastcall std::__uninitialized_copy<CGameMapCell const *, CGameMapCell *>(CGameMapCell const *, CGameMapCell const *, CGameMapCell *, std::__false_type const &);

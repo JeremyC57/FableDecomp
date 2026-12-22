@@ -1,0 +1,10 @@
+# leaf ??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@ABV01@@Z
+NOHOME_EQ	NOHOME_EQ	006e1ad0	nohome	pickany	30	30	n	y	??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$_Construct@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@@std@@YAXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@ABU10@@Z

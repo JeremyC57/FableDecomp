@@ -1,0 +1,6 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	340013365dcb7823a367d610710db5030988c312	340013365dcb7823a367d610710db5030988c312	same
+relocs	0	0	same
+IDENTICAL

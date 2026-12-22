@@ -1,0 +1,7 @@
+??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ	00a01b10
+??0CCharString@FableCopy_00623700@@QAE@ABU01@@Z	0099ec30
+??0CCharString@FableCopy_006e65a0@@QAE@ABU01@@Z	0099ec30
+??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@	01238c6c
+??_7?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@6B@	0125fee4
+?GetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QBEPAVCBaseObject@2@XZ	00a01b50
+?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z	00a01b90

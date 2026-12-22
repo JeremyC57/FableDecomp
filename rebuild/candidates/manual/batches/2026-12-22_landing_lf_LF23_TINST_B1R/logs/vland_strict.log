@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00534760   WARN STANDIN_LEAF ??$__uninitialized_copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+00534760   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+006b7b70   MATCH            PASS   __uninitialized_copy
+006efe10   WARN STANDIN_LEAF ??$__uninitialized_copy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@00ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+006efe10   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+
+WINS: 3
+  00534760 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
+  006b7b70 MATCH std::??$__uninitialized_copy@PBVCGameMapCell@@PAV1@@std@@YIPAVCGameMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
+  006efe10 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@00ABU__false_type@0@@Z
+addr       parity           behav  name
+00543810   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00543810   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00543810   MATCH            PASS   __uninitialized_copy
+006e1f80   RELOCATION_MATCH PASS   __uninitialized_copy
+00b85ae0   MATCH            PASS   erase
+
+WINS: 3
+  00543810 MATCH std::??$__uninitialized_copy@PAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@@std@@YIPAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@00ABU__false_type@0@@Z
+  006e1f80 RELOCATION_MATCH std::??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  00b85ae0 MATCH CRetailVector_pod8::?erase@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV34@0@Z
+addr       parity           behav  name
+005790c3   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+005790c3   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+005790c3   MATCH            PASS   __uninitialized_copy
+006e65a0   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 2
+  005790c3 MATCH std::??$__uninitialized_copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
+  006e65a0 RELOCATION_MATCH std::??$__uninitialized_copy@PAUCConversationLine@@PAU1@@std@@YIPAUCConversationLine@@PAU1@00ABU__false_type@0@@Z

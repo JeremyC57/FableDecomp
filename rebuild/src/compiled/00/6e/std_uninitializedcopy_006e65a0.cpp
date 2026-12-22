@@ -1,40 +1,122 @@
-// std::__uninitialized_copy(const CConversationLine* first, const CConversationLine* last, CConversationLine* result, const __false_type&) -- CConversationLine elements: two speaker words, the line string, the subtitle flag, return the end
-// Leaf: ?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E65A0, length 66 bytes, `ret 8`.
-// Element: CConversationLine (Ego_r.pdb, 16 bytes: PersonSpeaking +0, PersonSpokenTo +4, LineToSay (CCharString) +8,
-// ShowSubtitle (bool) +0xC -- the only 16-byte PDB record of this shape). Implicit copy constructor: the two words
-// by register, the out-of-line string copy, the flag byte.
-// Callers: 0x006E6BC0 (vector fill-insert).
-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
-// Byte twin: 0x006E68A0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
-// null-tests the destination, the advanced result is returned in eax.
-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
-namespace FableCopy_006e65a0 {
-struct CCharString {                                    // 4 bytes: the shared string-data pointer
-    void* m_pData;
-    CCharString(const CCharString& other);              // 0x0099EC30 (out of line)
+// struct CConversationLine * __fastcall std::__uninitialized_copy<struct CConversationLine *, struct CConversationLine *>(struct CConversationLine *, struct CConversationLine *, struct CConversationLine
+// Leaf: ??$__uninitialized_copy@PAUCConversationLine@@PAU1@@std@@YIPAUCConversationLine@@PAU1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E65A0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006E6BC0 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z.
+// Model: the caller 0x006E6BC0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* p);
+inline void* operator new(unsigned int, void* __p) throw() { return __p; }
+class CCharString {
+public:
+    void* m_pStringData;
+    CCharString(const CCharString& other);                                        
+    ~CCharString();                                                               
 };
-struct CConversationLine {                              // Ego_r.pdb, 16 bytes
-    long        PersonSpeaking;                         // +0x00
-    long        PersonSpokenTo;                         // +0x04
-    CCharString LineToSay;                              // +0x08
-    bool        ShowSubtitle;                           // +0x0C
+struct CConversationLine {                                                        
+    long        PersonSpeaking;                                                   
+    long        PersonSpokenTo;                                                   
+    CCharString LineToSay;                                                        
+    bool        ShowSubtitle;                                                     
 };
-}
 namespace std {
-FableCopy_006e65a0::CConversationLine* __fastcall __uninitialized_copy(const FableCopy_006e65a0::CConversationLine* first, const FableCopy_006e65a0::CConversationLine* last,
-    FableCopy_006e65a0::CConversationLine* result, const __false_type&)
+struct __false_type { __false_type() { } };
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+{                                                                                  
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+{                                                                                  
+    _ForwardIter __cur = __first;
+    for (; __n > 0; --__n, ++__cur)
+        _Construct(&*__cur, __x);
+    return __cur;
+}
+#pragma auto_inline(on)
+template <class _ForwardIterator>
+inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
-    FableCopy_006e65a0::CConversationLine* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) FableCopy_006e65a0::CConversationLine(*first);
-    return cur;
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+{
+    __destroy_aux(__first, __last, __false_type());
+}
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+};
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
+};
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector : protected _Vector_base<_Tp, _Alloc> {
+public:
+    typedef unsigned int size_type;
+    typedef _Tp* pointer;
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    protected:
+    void _M_clear()
+    {
+        _Destroy(this->_M_start, this->_M_finish);
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    public:
+    protected:
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
+    public:
+    protected:
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                            bool __atend = false);
+    public:
+};
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                                             size_type __fill_len, bool __atend)
+{
+    const size_type __old_size = size();
+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+    pointer __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+    if (__fill_len == 1) {
+        _Construct(__new_finish, __x);
+        ++__new_finish;
+    } else
+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+    if (!__atend)
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
 }
 }
+
+template CConversationLine * __fastcall std::__uninitialized_copy<CConversationLine *, CConversationLine *>(CConversationLine *, CConversationLine *, CConversationLine *, std::__false_type const &);

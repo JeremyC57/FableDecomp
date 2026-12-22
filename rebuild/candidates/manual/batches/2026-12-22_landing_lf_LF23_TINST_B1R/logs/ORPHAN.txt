@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14705 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 28634 landed candidate objects
+orphan check: preprocessor cache 28618 hits, 16 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28618 hits, 16 compiled ($S/orphan_cache)
+  ??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@FableCopy_00623700@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@FableCopy_006e65a0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QBEPAVCBaseObject@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
