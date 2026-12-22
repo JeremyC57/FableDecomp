@@ -1,0 +1,31 @@
+action	symbol	target	witness	note
+delete	??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@V?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@0@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	00721f70	0071de20	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071de20)
+delete	??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@@@Z	005b26e9	0071de20	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071de20)
+delete	?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z	00738c20	00736590	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00736590)
+delete	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NPAVCThing@@@Z	008e7040	00736590	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00736590)
+delete	?Move@@YIPAUCDefPointer@@PAU1@00ABUSMoveTag@@_N@Z	00737cf0	00736590	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00736590)
+delete	?_Destroy@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__true_type@@@Z	005b26e9	0071d7c0	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071d7c0)
+delete	?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXXZ	005b31ec	005b3275	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (005b31ec,005b3275)
+delete	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	005b3275	00766d70	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (005b3275,00766d70)
+delete	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	005b3275	005b3325	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (005b3325)
+delete	?_M_insert_overflow@CDefPointerVector@@QAEXPAUCDefPointer@@ABU2@ABU__false_type@@K_N@Z	00739bc0	00736590	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00736590)
+rewitness	?_M_insert_overflow@CDefPointerVector@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV2@ABU__false_type@@I_N@Z	005b3275	00721f70	respell_batch B_SH_TATTOO: the witness is respelt; 1 binders remain
+delete	?_M_insert_overflow@CThingDefVector@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV2@ABU__true_type@@K_N@Z	005b3275	0071d7c0	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071d7c0)
+delete	?__copy@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@@PAJ@Z	0071fa60	0071d7c0	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071d7c0)
+delete	?__copy@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z	0071fa60	00721600	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00721600)
+delete	?__destroy_aux@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@@@Z	005b26e9	00721600	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00721600)
+delete	?__uninitialized_copy@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV2@0PAV2@ABU__false_type@1@@Z	005b1479	005b3275	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (005b3275)
+delete	?__uninitialized_fill_n@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@IABV2@ABU__false_type@1@@Z	005b149f	005b3275	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (005b3275)
+delete	?clear@CThingDefVector@@QAEXXZ	00721600	0071da70	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071da70)
+delete	?copy_sgi@@YIPAUCDefPointer@@PAU1@00ABUrandom_access_iterator_tag@@PAJ@Z	0071fa60	00720810	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (00720810)
+delete	?erase@CThingDefVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@@Z	00720810	0071d7c0	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071d7c0,0071d940,0071da70)
+delete	?push_back@CThingDefVector@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	005b3325	0071da70	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071d940,0071da70)
+delete	?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXI@Z	00721240	0071de20	respell_batch B_SH_TATTOO: every binder of this spelling is respelt (0071de20)
+add	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z	005b149f	005b149f	respell_batch B_SH_TATTOO: the PDB spelling, bound by 005b149f
+add	?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXXZ	005b31ec	005b31ec	respell_batch B_SH_TATTOO: the PDB spelling, bound by 005b31ec
+add	?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV3@@Z	00720810	0071d7c0	respell_batch B_SH_TATTOO: the PDB spelling, bound by 0071d7c0
+add	?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXXZ	00721600	0071da70	respell_batch B_SH_TATTOO: the PDB spelling, bound by 0071da70
+add	??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	00721d30	00721d30	respell_batch B_SH_TATTOO: the PDB spelling, bound by 00721d30
+add	??$__copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00737cf0	00736590	respell_batch B_SH_TATTOO: the PDB spelling, bound by 00736590
+add	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z	00738c20	00736590	respell_batch B_SH_TATTOO: the PDB spelling, bound by 00736590
+add	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z	008e7040	00736590	respell_batch B_SH_TATTOO: the PDB spelling, bound by 00736590
