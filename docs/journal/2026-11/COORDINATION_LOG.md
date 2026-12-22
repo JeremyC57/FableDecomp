@@ -2986,3 +2986,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: each of the 266 symbols compared with the symbol the row's object defines (census of the present sources): 266 of 266 agree; 15 of them differ only in the anonymous-namespace hash, which depends on the build path.
   Please look at: eight moves go from standin to split_unknown. Nothing gets worse: the callers bind another stand-in than the home defines, which the tracker could not see while the line was missing.
   Left out: 49 lines (logs/LEFT_OUT.tsv), among them 11 real duplicates; B fixes those in B_SH_HIDDENDUP_2.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_LISTCLEAR_1, 20 rows, 16 tracker moves, no header edit, Option S: 0x0122AD00, 0x0122AD20 and 0x0122AD40 are thin rows of their initializers. Full gate PASS at 2288561a16, kit_tests 20 rows, 0 not PASS.
+  B's separate review: 20 of 20 rows recompiled. One differing copy, in 0x005953E2, is the booked one below.
+  Please look at: step 6b counts 17 definers, 16 identical; the other is landed 0x0064F659's unreferenced copy of 0x00443290, there at HEAD (DIFFCOPY_OK.txt). One PK_DEBT line (0x005953E2, identical to landed 0x0041E3F6). Two NOHOME_BOOK lines, three DATUM_WITNESSES lines, three SELF_MULTI_OK lines (_$E2), four descriptive names for destructors that nothing calls.
+  Two tool points for A, no hurry: (1) the pre-check skips step 4w, so a kit with datum witnesses always stops there at the tracker step, although the full gate passes; (2) kit/datum_witness.py compares names with the ?A0x hash, so a file-local object can have no witness for its second row (0x01223CE0 stays standin for that reason in B's next Option S kit).

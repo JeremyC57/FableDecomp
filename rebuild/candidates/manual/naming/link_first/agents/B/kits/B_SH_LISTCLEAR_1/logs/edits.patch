@@ -1,0 +1,977 @@
+diff --git a/rebuild/src/compiled/00/44/CRetailListCountedPointer_clear_00441140.cpp b/rebuild/src/compiled/00/44/CRetailListCountedPointer_clear_00441140.cpp
+index 4617f286ed..84bf398c16 100644
+--- a/rebuild/src/compiled/00/44/CRetailListCountedPointer_clear_00441140.cpp
++++ b/rebuild/src/compiled/00/44/CRetailListCountedPointer_clear_00441140.cpp
+@@ -1,59 +1,18 @@
+-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00441140, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push edi ; mov edi,[eax] ; cmp edi,eax ; je E ; push ebp ; push esi ; xor ebp,ebp ; L: mov esi,edi ; mov eax,[esi+0xc] ; cmp eax,ebp ; mov edi,[edi] ; je F ; dec dword ptr [eax] ; mov eax,[esi+0xc] ; cmp [eax],ebp ; jne F ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xc] ; push eax ; call operator delete ; add esp,4 ; F: push esi ; mov [esi+0x8],ebp ; mov [esi+0xc],ebp ; call free ; mov eax,[ebx] ; add esp,4 ; cmp edi,eax ; jne L ; pop esi ; pop ebp ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
+-// Retail std::list::clear for CCountedPointer values: walks from head->next to the head,
+-// remembering each node's successor, runs the inlined CCountedPointer destructor (decrement the
+-// count block; at zero call its destroy function @ slot +4 with the object in ecx and delete the
+-// block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
+-// the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
+-// `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailList_CountedPointer {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CCountedPointer value;             // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CountedPointer::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
+-        n = n->next;
+-        victim->value.~CCountedPointer();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00441140. Callers: ~CDrawQuestInfo 0x00443D70 and the destructor twins 0x00442330, 0x00443290.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
++#include "engine/CCountedPointer.h"
++template void std::_List_base<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::clear();
+diff --git a/rebuild/src/compiled/00/44/std_list_T_00442330_dtor_00442330.cpp b/rebuild/src/compiled/00/44/std_list_T_00442330_dtor_00442330.cpp
+index 2e4c40a4bb..8463484178 100644
+--- a/rebuild/src/compiled/00/44/std_list_T_00442330_dtor_00442330.cpp
++++ b/rebuild/src/compiled/00/44/std_list_T_00442330_dtor_00442330.cpp
+@@ -1,19 +1,20 @@
+-// std::list<T_00442330>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00441140) then free the sentinel node
+-// Leaf: ??1list_T_00442330@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00442330.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00441140) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00442330, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00442330 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00441140 (_List_base::clear, out of line)
+-    ~list_T_00442330();
+-};
+-}
+-std::list_T_00442330::~list_T_00442330()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::_List_base<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>::~_List_base() -- STLport 4.6 list destructor: clear, then free the header node
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00442330. No caller in retail. 0x00443290 is its byte twin.
++// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
++// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
++#include "engine/CCountedPointer.h"
++template std::_List_base<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/44/std_list_T_00443290_dtor_00443290.cpp b/rebuild/src/compiled/00/44/std_list_T_00443290_dtor_00443290.cpp
+index 842c2dc1a6..6461228b19 100644
+--- a/rebuild/src/compiled/00/44/std_list_T_00443290_dtor_00443290.cpp
++++ b/rebuild/src/compiled/00/44/std_list_T_00443290_dtor_00443290.cpp
+@@ -1,19 +1,20 @@
+-// std::list<T_00443290>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00441140) then free the sentinel node
+-// Leaf: ??1list_T_00443290@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00443290.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00441140) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00443290, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00443290 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00441140 (_List_base::clear, out of line)
+-    ~list_T_00443290();
+-};
+-}
+-std::list_T_00443290::~list_T_00443290()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>::~list() -- STLport 4.6 list destructor: clear, then free the header node
++// Leaf: ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00443290. No caller in retail. 0x00442330 is its byte twin.
++// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
++// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
++#include "engine/CCountedPointer.h"
++template std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::~list();
+diff --git a/rebuild/src/compiled/00/59/CGuiControlTreePane_SortTreeRecursively_00592ba7.cpp b/rebuild/src/compiled/00/59/CGuiControlTreePane_SortTreeRecursively_00592ba7.cpp
+index a238e08293..d80a3fed37 100644
+--- a/rebuild/src/compiled/00/59/CGuiControlTreePane_SortTreeRecursively_00592ba7.cpp
++++ b/rebuild/src/compiled/00/59/CGuiControlTreePane_SortTreeRecursively_00592ba7.cpp
+@@ -1,18 +1,9 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Clear@List@@QAEXXZ
+-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+-struct Node { Node* next; Node* prev; };
+-struct List { Node* head; void Clear(); };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void List::Clear() {
+-    Node* n = this->head->next;
+-    while (n != this->head) {
+-        Node* cur = n;
+-        n = n->next;
+-        free(cur);
+-    }
+-    this->head->next = this->head;
+-    this->head->prev = this->head;
+-}
+\ No newline at end of file
++// std::_List_base<NUISystem::CEditBox*>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
++// Leaf: ?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592BA7. Callers: 0x00587847, 0x00587A41 (CTCInventory::EditBoxes) and ~_List_base 0x005931F5.
++// Form: explicit instantiation of the shared template on the real element type.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace NUISystem { class CEditBox; }
++template void std::_List_base<NUISystem::CEditBox*, std::allocator<NUISystem::CEditBox*> >::clear();
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+index 21168e926c..94f2e198a8 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??0CFrontEndManager@NUISystem@@QAE@XZ
+ // Retail: Fable.exe @ 0x005953E2, 203 bytes, returns this.
+ // Body: CObserver() base (0x0052D9E0, 0x14 bytes); vptr 0x012521A8 (RTTI CFrontEndManager : CObserver); member ctors in
+-// declaration order: MediaPlayerErrorString (CWideString() 0x0099AED0), UIActionParams (std::list ctor 0x0042AB01 with a
++// declaration order: MediaPlayerErrorString (CWideString() 0x0099AED0), UIActionParams (the _List_base ctor 0x0042AB01 of its std::list, with a
+ // default allocator temporary), m_stackScreens (deque ctor 0x0059B310), m_vComponents (inline zero), m_mapScreens (map ctor
+ // 0x0059B32A), m_pVirtualKeyboard = 0, m_bStartNewGame = false, the four file vectors (inline zero), the screen pointers
+ // and GoToKeyboard cleared, GameToLoad / ProfileToDelete (CWideString()), m_bQuitFromGame = false, Signatures (map ctor
+@@ -13,6 +13,7 @@
+ // Opt: size TU (unaligned entry); the two upper vectors are zeroed through `lea eax` by the size optimiser. Shape: the
+ // vector ctor is STLport's (allocator argument, _M_end_of_storage an _STLP_alloc_proxy built by its own ctor): with a plain
+ // three-member init list the next lea for m_mapScreens is scheduled one store earlier.
++// Pick-any: ??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z (unreferenced: its call of the base constructor is expanded here, as in retail) equals the copy of the landed 0x0041E3F6.
+ #pragma optimize("s", on)
+ class CWideString {
+ public:
+@@ -29,10 +30,14 @@ template <class T> class allocator {
+ public:
+     allocator() {}
+ };
+-template <class T, class A = allocator<T> > class list {
++template <class T, class A> class _List_base {
+ public:
+     void* _M_node;
+-    explicit list(const A& a = A());                     // 0x0042AB01 for NUISystem::CActionParam*
++    _List_base(const A& a);                              // 0x0042AB01 for NUISystem::CActionParam*
++};
++template <class T, class A = allocator<T> > class list : public _List_base<T, A> {
++public:
++    explicit list(const A& a = A()) : _List_base<T, A>(a) {}
+ };
+ template <class T> class deque {
+ public:
+diff --git a/rebuild/src/compiled/00/5f/CRetailListCWideString_clear_005f8b7d.cpp b/rebuild/src/compiled/00/5f/CRetailListCWideString_clear_005f8b7d.cpp
+index c5f3a2b34c..eed8e5948b 100644
+--- a/rebuild/src/compiled/00/5f/CRetailListCWideString_clear_005f8b7d.cpp
++++ b/rebuild/src/compiled/00/5f/CRetailListCWideString_clear_005f8b7d.cpp
+@@ -1,40 +1,11 @@
+-#pragma optimize("s",on)
+-// CRetailList_CWideString::clear() -- destroy every node's CWideString value (@ 0x0099B510), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F8B7D, oracle length 49 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov eax,[edi] ; mov esi,[eax] ; cmp esi,eax ; je E ; push ebx ; L: mov ebx,esi ; mov esi,[esi] ; lea ecx,[ebx+0x8] ; call CWideString::~CWideString ; push ebx ; call free ; cmp esi,[edi] ; pop ecx ; jne L ; pop ebx ; E: mov eax,[edi] ; mov [eax],eax ; mov edi,[edi] ; mov [edi+4],edi ; pop edi ; pop esi ; ret
+-// Retail std::list::clear for CWideString values: walks from head->next to the head (re-read from
+-// `this` each iteration), advancing the cursor before the old node's value is destroyed
+-// (@ 0x0099B510) and the node freed (free @ 0x00BFEA14, the argument popped into ecx: a size
+-// TU), then links the head to itself. The manifest label is propagated. One of 11 bodies.
+-extern "C" void __cdecl free(void* block);
+-
+-class CWideString { public:
+-    void* m_data;
+-    ~CWideString();                             // 0x0099B510
+-};
+-
+-struct CRetailList_CWideString {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CWideString value;                      // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CWideString::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;
+-        n = n->next;
+-        victim->value.~CWideString();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<CWideString>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
++// Leaf: ?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F8B7D. Callers: ~_List_base<CWideString> 0x005F900A.
++// Callee: ~CWideString 0x0099B510.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++template void std::_List_base<CWideString, std::allocator<CWideString> >::clear();
+diff --git a/rebuild/src/compiled/00/73/CRetailListCountedPointer_clear_0073e6a0.cpp b/rebuild/src/compiled/00/73/CRetailListCountedPointer_clear_0073e6a0.cpp
+index 3b24802f65..427b238ba4 100644
+--- a/rebuild/src/compiled/00/73/CRetailListCountedPointer_clear_0073e6a0.cpp
++++ b/rebuild/src/compiled/00/73/CRetailListCountedPointer_clear_0073e6a0.cpp
+@@ -1,59 +1,12 @@
+-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E6A0, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push edi ; mov edi,[eax] ; cmp edi,eax ; je E ; push ebp ; push esi ; xor ebp,ebp ; L: mov esi,edi ; mov eax,[esi+0xc] ; cmp eax,ebp ; mov edi,[edi] ; je F ; dec dword ptr [eax] ; mov eax,[esi+0xc] ; cmp [eax],ebp ; jne F ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xc] ; push eax ; call operator delete ; add esp,4 ; F: push esi ; mov [esi+0x8],ebp ; mov [esi+0xc],ebp ; call free ; mov eax,[ebx] ; add esp,4 ; cmp edi,eax ; jne L ; pop esi ; pop ebp ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
+-// Retail std::list::clear for CCountedPointer values: walks from head->next to the head,
+-// remembering each node's successor, runs the inlined CCountedPointer destructor (decrement the
+-// count block; at zero call its destroy function @ slot +4 with the object in ecx and delete the
+-// block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
+-// the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
+-// `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailList_CountedPointer {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CCountedPointer value;             // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CountedPointer::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
+-        n = n->next;
+-        victim->value.~CCountedPointer();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E6A0. Callers: the CTCCreatureModeManager rows 0x0073AE70, 0x0073AEA0, 0x0073B0D0 (PModes) and the destructor twins 0x00742260, 0x00743220.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++template void std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>, std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase> > >::clear();
+diff --git a/rebuild/src/compiled/00/74/std_list_T_00742260_dtor_00742260.cpp b/rebuild/src/compiled/00/74/std_list_T_00742260_dtor_00742260.cpp
+index 5b90ef1649..25fb0bc056 100644
+--- a/rebuild/src/compiled/00/74/std_list_T_00742260_dtor_00742260.cpp
++++ b/rebuild/src/compiled/00/74/std_list_T_00742260_dtor_00742260.cpp
+@@ -1,19 +1,14 @@
+-// std::list<T_00742260>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0073E6A0) then free the sentinel node
+-// Leaf: ??1list_T_00742260@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/74/CActiveFile_OnReadFinished_00742260.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0073E6A0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00742260, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00742260 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x0073E6A0 (_List_base::clear, out of line)
+-    ~list_T_00742260();
+-};
+-}
+-std::list_T_00742260::~list_T_00742260()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>>::~_List_base() -- STLport 4.6 list destructor: clear, then free the header node
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00742260. No caller in retail. 0x00743220 is its byte twin.
++// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
++// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++template std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>, std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/74/std_list_T_00743220_dtor_00743220.cpp b/rebuild/src/compiled/00/74/std_list_T_00743220_dtor_00743220.cpp
+index 37a9635889..b50e12b49b 100644
+--- a/rebuild/src/compiled/00/74/std_list_T_00743220_dtor_00743220.cpp
++++ b/rebuild/src/compiled/00/74/std_list_T_00743220_dtor_00743220.cpp
+@@ -1,19 +1,14 @@
+-// std::list<T_00743220>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0073E6A0) then free the sentinel node
+-// Leaf: ??1list_T_00743220@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/74/CActiveFile_OnReadFinished_00743220.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0073E6A0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00743220, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00743220 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x0073E6A0 (_List_base::clear, out of line)
+-    ~list_T_00743220();
+-};
+-}
+-std::list_T_00743220::~list_T_00743220()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::list<CCountedPointer<CTCCreatureModeManager::CModeBase>>::~list() -- STLport 4.6 list destructor: clear, then free the header node
++// Leaf: ??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00743220. No caller in retail. 0x00742260 is its byte twin.
++// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
++// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++template std::list<CCountedPointer<CTCCreatureModeManager::CModeBase>, std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase> > >::~list();
+diff --git a/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a20e10.cpp b/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a20e10.cpp
+index c7936dabb7..a0425d0774 100644
+--- a/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a20e10.cpp
++++ b/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a20e10.cpp
+@@ -1,17 +1,10 @@
+-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+-// Leaf: ?Clear@List@@QAEXXZ
+-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+-struct Node { Node* next; Node* prev; };
+-struct List { Node* head; void Clear(); };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void List::Clear() {
+-    Node* n = this->head->next;
+-    while (n != this->head) {
+-        Node* cur = n;
+-        n = n->next;
+-        free(cur);
+-    }
+-    this->head->next = this->head;
+-    this->head->prev = this->head;
+-}
+\ No newline at end of file
++// std::_List_base<CWall>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
++// Leaf: ?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A20E10. Callers: CSBCCorridor::Process 0x00A880C0 (Walls).
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_SB_CORRIDOR_PASS29
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CWall.h"
++#include "stlport/fable_containers.h"
++template void std::_List_base<CWall, std::allocator<CWall> >::clear();
+diff --git a/rebuild/src/compiled/00/a3/STL_unguardedlinearinsert_00a31280.cpp b/rebuild/src/compiled/00/a3/STL_unguardedlinearinsert_00a31280.cpp
+index 18406ad7ab..590c9e092a 100644
+--- a/rebuild/src/compiled/00/a3/STL_unguardedlinearinsert_00a31280.cpp
++++ b/rebuild/src/compiled/00/a3/STL_unguardedlinearinsert_00a31280.cpp
+@@ -1,42 +1,15 @@
+-// std::__unguarded_linear_insert(pair<unsigned long, SRecordInfo>* last, pair<unsigned long, SRecordInfo> val, CKeyPairCompareLess comp) -- insertion-sort inner step without a lower bound check: shift every larger element up one slot and drop the value into the gap
+-// Leaf: __unguarded_linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31280, 93 bytes (+ int3 padding), `ret 18h` (__fastcall: last in ecx, the
+-//   20-byte value and the empty comparator on the stack).
+-// Identity: called from the landed __linear_insert 0x00A33780 (which names it) and the 20-byte sort helpers; the
+-//   catalog's "std_deque_rotate" is descriptive. Element: STLport pair<unsigned long, SRecordInfo> (20 bytes, the model of
+-//   the landed 0x00A33780: a 16-byte second with a memberwise user copy constructor), ordered by the unsigned key (`jb`).
+-// Shape: SGI `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; } *last = val;` -- the
+-//   key of val stays in edx, the loop is rotated with the next key preloaded (`mov esi,[eax-14h]`), the implicit pair
+-//   assignment copies five dwords, and the final store reads val's words from the argument slots.
+-namespace std {
+-
+-struct SRecordInfo {                                   // 16 bytes
+-    unsigned long m_a, m_b, m_c, m_d;
+-    SRecordInfo(const SRecordInfo& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_d(o.m_d) { }
+-};
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-
+-typedef pair<unsigned long, SRecordInfo> TEntry;       // 20 bytes
+-
+-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<unsigned long, SRecordInfo>
+-    bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall __unguarded_linear_insert(TEntry* last, TEntry val, CKeyPairCompareLess comp)
+-{
+-    TEntry* next = last;
+-    --next;
+-    while (comp(val, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = val;
+-}
+-
+-}
+\ No newline at end of file
++// std::__unguarded_linear_insert(last, value, comp) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: move greater elements up until the slot for value is found
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31280, `__fastcall`. Callers: 0x00A32340 and 0x00A33780.
++// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
++template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/a3/global_CopyBackwardSElement2000a31480_00a31480.cpp b/rebuild/src/compiled/00/a3/global_CopyBackwardSElement2000a31480_00a31480.cpp
+index 4792eec3ca..676b04a2d3 100644
+--- a/rebuild/src/compiled/00/a3/global_CopyBackwardSElement2000a31480_00a31480.cpp
++++ b/rebuild/src/compiled/00/a3/global_CopyBackwardSElement2000a31480_00a31480.cpp
+@@ -1,23 +1,16 @@
+-// _global::CopyBackward_SElement20_00a31480(SElement20*, SElement20*, SElement20*, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over 20-byte POD elements, returns the moved-back result
+-// Leaf: CopyBackward_SElement20_00a31480
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31480, length 89 bytes. No callees.
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall:
+-// first in ecx, last in edx, result + the two tag arguments on the stack, `ret 0Ch`). The signed element count
+-// (last - first) / 20 is computed once with the reciprocal multiply, both pointers step back one element per
+-// iteration and the 20-byte trivially copyable element is moved as an inline dword block (ebx as the shuttle
+-// register, edx/edi as the per-element source/destination). The manifest label
+-// (`_Move_backward<pair<unsigned __int64, CPersistInfo>*>`) is propagated across byte-identical bodies of
+-// different element sizes, so the element is modelled as an opaque 20-byte record (same shape as the landed
+-// 0x00ADAB20).
+-struct SElement20 {
+-    unsigned char _body[0x14];
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement20* __fastcall CopyBackward_SElement20_00a31480(SElement20* first, SElement20* last, SElement20* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward(first, last, result, const random_access_iterator_tag&, int*) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: backward copy of a range
++// Leaf: ??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31480, `__fastcall`. Callers: 0x00A33780.
++// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
++template TElem* __fastcall std::__copy_backward<TElem*, TElem*, int>(TElem*, TElem*, TElem*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/a3/global_InsertionSort00a340f0_00a340f0.cpp b/rebuild/src/compiled/00/a3/global_InsertionSort00a340f0_00a340f0.cpp
+index 6d2cbdb9bf..0642cfc5dc 100644
+--- a/rebuild/src/compiled/00/a3/global_InsertionSort00a340f0_00a340f0.cpp
++++ b/rebuild/src/compiled/00/a3/global_InsertionSort00a340f0_00a340f0.cpp
+@@ -1,36 +1,14 @@
+-// _global::InsertionSort_00a340f0(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x14-byte {key, 3-long record, word} elements by linear insertion of each element
+-// Leaf: InsertionSort_00a340f0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A340F0, length 85 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x00A33780 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
+-// Callers: the __final_insertion_sort / sort helper 0x00A34720 (two calls).
+-// Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+-//   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+-//   `__linear_insert(first, i, *i, comp)` is called with the element passed BY VALUE (STLport supplies `*__i` as `__val`):
+-//   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+-//   i lives in edi, the induction register (esi) at +0x0c = &record + 8; the trailing word is read as [esi+4].
+-struct SRecord12 {                              // 3-long record with its own user copy constructor
+-    long m_a, m_b, m_c;
+-    SRecord12(const SRecord12& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c) { }
+-};
+-
+-struct SPair {                                  // 0x14-byte element
+-    long        first;                          // +0x00
+-    SRecord12   record;                         // +0x04
+-    long        tail;                           // +0x10
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_00a33780(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x00A33780
+-
+-void __fastcall InsertionSort_00a340f0(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_00a33780(first, i, *i, comp);
+-}
+\ No newline at end of file
++// std::__insertion_sort(first, last, comp) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: insertion sort of a short range
++// Leaf: ??$__insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A340F0, `__fastcall`. Callers: 0x00A34720; callee __linear_insert 0x00A33780.
++// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
++template void __fastcall std::__insertion_sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/a3/global_linearinsert_00a33780.cpp b/rebuild/src/compiled/00/a3/global_linearinsert_00a33780.cpp
+index 79cbde23ad..eb88cf2c41 100644
+--- a/rebuild/src/compiled/00/a3/global_linearinsert_00a33780.cpp
++++ b/rebuild/src/compiled/00/a3/global_linearinsert_00a33780.cpp
+@@ -1,51 +1,14 @@
+-// _global::__linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp) -- SGI insertion-sort step: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
+-// Leaf: __linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33780, length 119 bytes (`ret 18h`: the 20-byte value and the comparator on
+-// the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+-// Label correction: the manifest's "CDateAndTime::CDateAndTime" is propagated over byte-identical skeletons and wrong.
+-// Callees: __copy_backward(first, last, result, random_access_iterator_tag, Distance*) @ 0x00A31480 (manifest
+-// "_Move_backward<pair<unsigned __int64, CPersistInfo>*>" is propagated), __unguarded_linear_insert(last, value, comp)
+-// @ 0x00A31280 (`ret 18h`, 20-byte records keyed by their first word, unsigned).
+-// Element: STLport pair<unsigned long, SRecordInfo> (20 bytes); the 16-byte second has a memberwise user copy constructor
+-// (its words are copied straight from the argument slots, no re-based pointer); the comparator is an empty functor
+-// comparing the unsigned keys (`cmp edi,eax ; jae`).
+-// Shape: the key is read once into edi and serves the compare, the assignment and the by-value copy; the copy_backward
+-// front end is inlined (its empty iterator tag a const-ref temporary homed in the dead comparator slot, a null Distance*);
+-// the record's implicit assignment copies the words from the argument slots; on the other branch STLport's explicit pair
+-// copy constructor rebuilds the record in the argument area (the key, then the second's four words) after the comparator
+-// is pushed. The 24-byte twin is 0x0081BDA0.
+-struct SRecordInfo {                              // 16 bytes
+-    unsigned long m_a, m_b, m_c, m_d;
+-    SRecordInfo(const SRecordInfo& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_d(o.m_d) { }
+-};
+-
+-struct SKeyedRecord {                             // STLport std::pair<unsigned long, SRecordInfo>, 20 bytes
+-    unsigned long first;                          // +0x00 key
+-    SRecordInfo second;                           // +0x04
+-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
+-};
+-
+-struct SKeyLess {                                 // CKeyPairCompareLess<unsigned long, SRecordInfo>
+-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SKeyedRecord* __fastcall __copy_backward_00a31480(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result,
+-                                         const SRandomAccessIteratorTag& category, long* distance);   // 0x00A31480
+-void __fastcall __unguarded_linear_insert_00a31280(SKeyedRecord* last, SKeyedRecord value, SKeyLess comp);   // 0x00A31280
+-
+-static inline SKeyedRecord* copy_backward(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result)
+-{
+-    return __copy_backward_00a31480(first, last, result, SRandomAccessIteratorTag(), (long*)0);
+-}
+-
+-void __fastcall __linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = value;
+-    }
+-    else
+-        __unguarded_linear_insert_00a31280(last, value, comp);
+-}
+\ No newline at end of file
++// std::__linear_insert(first, last, value, comp) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: insert one element of a sort into the sorted range before it
++// Leaf: ??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33780, `__fastcall`. Callers: 0x00A340F0; callees __copy_backward 0x00A31480 and __unguarded_linear_insert 0x00A31280.
++// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
++template void __fastcall std::__linear_insert(TElem*, TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerLightEl_012246e0.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerLightEl_012246e0.cpp
+index e044403392..85765120e0 100644
+--- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerLightEl_012246e0.cpp
++++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerLightEl_012246e0.cpp
+@@ -1,40 +1,8 @@
+ // StaticInitialization::Initialize_LOCAL_HEAP_CEngineLightingManager__LightElementLink() -- Initialize the fixed lighting object heap.
+ // Leaf: _$E1
+-// Identity: probable. Own RTTI CDynamicObjectHeap<12,16> and global01436ed0; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__LightElementLink. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride12, NextEntry216, grow byte220. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall. No engine header for these types.
+-// Layout: original heap template, typed base and embedded block. Nested record keys follow the landed same-template constructor; template APIs not used here omitted.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-class CDynamicObjectHeapBase {
+-public:
+-    virtual ~CDynamicObjectHeapBase();
+-    long AllocCount, TotalAllocatorBlocks;
+-    bool RefCountReleaseEnabled;
+-    CDynamicObjectHeapBase* HeapNext;
+-    CDynamicObjectHeapBase();
+-protected:
+-    virtual void Release()=0;
+-};
+-template<long ObjectSize,long BlockCount> class CDynamicObjectHeap:public CDynamicObjectHeapBase {
+-public:
+-    struct CObjectEntry { CObjectEntry* NextEntry; unsigned char Pad[ObjectSize-4]; };
+-    struct CObjectAllocatorBlockEntry { CObjectEntry Blocks[BlockCount]; CObjectAllocatorBlockEntry* NextEntry; };
+-    CObjectEntry* FreeList;
+-    CObjectAllocatorBlockEntry StartBlock;
+-    bool AllowHeapToGrow;
+-    FABLE_FORCEINLINE CDynamicObjectHeap(bool allowHeapToGrow) {
+-        AllowHeapToGrow=allowHeapToGrow;
+-        FreeList=0;
+-        StartBlock.NextEntry=0;
+-        for(long i=0;i<BlockCount;++i) {
+-            CObjectEntry* entry=&StartBlock.Blocks[i];
+-            entry->NextEntry=FreeList;
+-            FreeList=entry;
+-        }
+-    }
+-    virtual ~CDynamicObjectHeap();
+-protected:
+-    virtual void Release();
+-};
++// Identity: probable. Own RTTI CDynamicObjectHeap<12,16> and global01436ed0; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__LightElementLink. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride12, NextEntry216, grow byte220. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall.
++// Layout: the engine header's CDynamicObjectHeap, with its inline constructor and destructor. The atexit thunk of this TU (`_$E2`) expands the destructor.
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_CTOR_INLINE
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
++#include "engine/CDynamicObjectHeap.h"
+ CDynamicObjectHeap<12,16> LOCAL_HEAP_CEngineLightingManager__LightElementLink(true);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224730.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224730.cpp
+index 8c294f31f5..f20f03a870 100644
+--- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224730.cpp
++++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224730.cpp
+@@ -1,40 +1,8 @@
+ // StaticInitialization::Initialize_LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight() -- Initialize the fixed lighting object heap.
+ // Leaf: _$E1
+-// Identity: probable. Own RTTI CDynamicObjectHeap<72,16> and global01436fb0; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride72, NextEntry1176, grow byte1180. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall. No engine header for these types.
+-// Layout: original heap template, typed base and embedded block. Nested record keys follow the landed same-template constructor; template APIs not used here omitted.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-class CDynamicObjectHeapBase {
+-public:
+-    virtual ~CDynamicObjectHeapBase();
+-    long AllocCount, TotalAllocatorBlocks;
+-    bool RefCountReleaseEnabled;
+-    CDynamicObjectHeapBase* HeapNext;
+-    CDynamicObjectHeapBase();
+-protected:
+-    virtual void Release()=0;
+-};
+-template<long ObjectSize,long BlockCount> class CDynamicObjectHeap:public CDynamicObjectHeapBase {
+-public:
+-    struct CObjectEntry { CObjectEntry* NextEntry; unsigned char Pad[ObjectSize-4]; };
+-    struct CObjectAllocatorBlockEntry { CObjectEntry Blocks[BlockCount]; CObjectAllocatorBlockEntry* NextEntry; };
+-    CObjectEntry* FreeList;
+-    CObjectAllocatorBlockEntry StartBlock;
+-    bool AllowHeapToGrow;
+-    FABLE_FORCEINLINE CDynamicObjectHeap(bool allowHeapToGrow) {
+-        AllowHeapToGrow=allowHeapToGrow;
+-        FreeList=0;
+-        StartBlock.NextEntry=0;
+-        for(long i=0;i<BlockCount;++i) {
+-            CObjectEntry* entry=&StartBlock.Blocks[i];
+-            entry->NextEntry=FreeList;
+-            FreeList=entry;
+-        }
+-    }
+-    virtual ~CDynamicObjectHeap();
+-protected:
+-    virtual void Release();
+-};
++// Identity: probable. Own RTTI CDynamicObjectHeap<72,16> and global01436fb0; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride72, NextEntry1176, grow byte1180. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall.
++// Layout: the engine header's CDynamicObjectHeap, with its inline constructor and destructor. The atexit thunk of this TU (`_$E2`) expands the destructor.
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_CTOR_INLINE
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
++#include "engine/CDynamicObjectHeap.h"
+ CDynamicObjectHeap<72,16> LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight(true);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224780.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224780.cpp
+index 2a2055b386..935e29bda8 100644
+--- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224780.cpp
++++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224780.cpp
+@@ -1,40 +1,8 @@
+ // StaticInitialization::Initialize_LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight() -- Initialize the fixed lighting object heap.
+ // Leaf: _$E1
+-// Identity: probable. Own RTTI CDynamicObjectHeap<56,16> and global01437450; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride56, NextEntry920, grow byte924. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall. No engine header for these types.
+-// Layout: original heap template, typed base and embedded block. Nested record keys follow the landed same-template constructor; template APIs not used here omitted.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-class CDynamicObjectHeapBase {
+-public:
+-    virtual ~CDynamicObjectHeapBase();
+-    long AllocCount, TotalAllocatorBlocks;
+-    bool RefCountReleaseEnabled;
+-    CDynamicObjectHeapBase* HeapNext;
+-    CDynamicObjectHeapBase();
+-protected:
+-    virtual void Release()=0;
+-};
+-template<long ObjectSize,long BlockCount> class CDynamicObjectHeap:public CDynamicObjectHeapBase {
+-public:
+-    struct CObjectEntry { CObjectEntry* NextEntry; unsigned char Pad[ObjectSize-4]; };
+-    struct CObjectAllocatorBlockEntry { CObjectEntry Blocks[BlockCount]; CObjectAllocatorBlockEntry* NextEntry; };
+-    CObjectEntry* FreeList;
+-    CObjectAllocatorBlockEntry StartBlock;
+-    bool AllowHeapToGrow;
+-    FABLE_FORCEINLINE CDynamicObjectHeap(bool allowHeapToGrow) {
+-        AllowHeapToGrow=allowHeapToGrow;
+-        FreeList=0;
+-        StartBlock.NextEntry=0;
+-        for(long i=0;i<BlockCount;++i) {
+-            CObjectEntry* entry=&StartBlock.Blocks[i];
+-            entry->NextEntry=FreeList;
+-            FreeList=entry;
+-        }
+-    }
+-    virtual ~CDynamicObjectHeap();
+-protected:
+-    virtual void Release();
+-};
++// Identity: probable. Own RTTI CDynamicObjectHeap<56,16> and global01437450; own lighting allocation consumers corroborate element type/size. FableWin nameset contains dynamic initializer for LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight. CDynamicObjectHeapBase ctor00f36c60, base20, FreeList20, StartBlock24, sixteen entries stride56, NextEntry920, grow byte924. Base RefCountedRelease00f36ca0 dispatches slot1; base vtable slot1 is purecall.
++// Layout: the engine header's CDynamicObjectHeap, with its inline constructor and destructor. The atexit thunk of this TU (`_$E2`) expands the destructor.
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_CTOR_INLINE
++#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
++#include "engine/CDynamicObjectHeap.h"
+ CDynamicObjectHeap<56,16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight(true);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad00.cpp b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad00.cpp
+index a8485ae69a..91486ec215 100644
+--- a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad00.cpp
++++ b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad00.cpp
+@@ -1,21 +1,11 @@
+-// `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__LightElementLink''() -- the inline ~CDynamicObjectHeap<12, 16> on the static
+-//   heap 0x01436ED0: its vftable 0x012A20E4, Release() 0x00B48C70, then ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump
+-// Leaf: ?ClearCachedDefs@@YIXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AD00, 30 bytes (+ int3 padding), registered with atexit by the heap's dynamic initializer
+-//   0x012246E0: `mov ecx,offset heap ; mov [heap],offset vtable ; call Release ; mov ecx,offset heap ; jmp ~CDynamicObjectHeapBase`.
+-// Identity: Ego_r.pdb + FableWin.pdb `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__LightElementLink''; the static is
+-//   ?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A (Ego_d name set; defined by the landed
+-//   initializer row 0x012246E0) and the vftable ??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@ (Ego_d name set). The catalog's
+-//   "CTCInventoryItem::ClearCachedDefs" label and the self are the landed stand-in (a compiler-generated static function in retail, `_$E2`
+-//   of the initializer's TU: T3).
+-// wfb1 / wfh4 F-WB1-HEAP (2026-12-01): was a stand-in struct storing the vftable address as a number; now the engine header's class and its
+-//   inline destructor (FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE), expanded on the global as retail's function does.
+-#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
+-#include "engine/CDynamicObjectHeap.h"
+-
+-extern CDynamicObjectHeap<12, 16> LOCAL_HEAP_CEngineLightingManager__LightElementLink;   // 0x01436ED0
+-
+-void __fastcall ClearCachedDefs()
+-{
+-    LOCAL_HEAP_CEngineLightingManager__LightElementLink.~CDynamicObjectHeap();
+-}
++// `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__LightElementLink''() -- the inline ~CDynamicObjectHeap<12, 16> on the static heap 0x01436ED0: its vftable 0x012A20E4,
++//   Release() 0x00B48C70, then ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AD00, 30 bytes, registered with atexit by the heap's dynamic initializer 0x012246E0.
++// Identity: Ego_r.pdb + FableWin.pdb `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__LightElementLink''. VC7.1 emits it as the compiler-local _$E2 of the
++//   initializer's translation unit (its _$E1 is 0x012246E0); the landed stand-in self ?ClearCachedDefs@@YIXXZ and the catalog's
++//   "CTCInventoryItem::ClearCachedDefs" label were made up.
++// TU: this function is produced by the translation unit of 0x012246E0, included below with no code of its own (the Option S thin-row pattern, as 0x0122AC70).
++//   That TU also emits the heap's scalar deleting destructor ??_G (vftable 0x012A20E4 slot 0, through VC7.1's ??_E weak-external alias), whose
++//   retail address is 0x00B496B0 (rebuild/oracles/nohome_copies.tsv).
++#include "../src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerLightEl_012246e0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad20.cpp b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad20.cpp
+index c49f9a3317..1c97776112 100644
+--- a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad20.cpp
++++ b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad20.cpp
+@@ -1,21 +1,11 @@
+-// `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight''() -- the inline ~CDynamicObjectHeap<72, 16> on the static
+-//   heap 0x01436FB0: its vftable 0x012A20F0, Release() 0x00B48D40, then ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump
+-// Leaf: ?ClearCachedDefs@@YIXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AD20, 30 bytes (+ int3 padding), registered with atexit by the heap's dynamic initializer
+-//   0x01224730: `mov ecx,offset heap ; mov [heap],offset vtable ; call Release ; mov ecx,offset heap ; jmp ~CDynamicObjectHeapBase`.
+-// Identity: Ego_r.pdb + FableWin.pdb `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight''; the static is
+-//   ?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A (Ego_d name set; defined by the landed
+-//   initializer row 0x01224730) and the vftable ??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@ (Ego_d name set). The catalog's
+-//   "CTCInventoryItem::ClearCachedDefs" label and the self are the landed stand-in (a compiler-generated static function in retail, `_$E2`
+-//   of the initializer's TU: T3).
+-// wfb1 / wfh4 F-WB1-HEAP (2026-12-01): was a stand-in struct storing the vftable address as a number; now the engine header's class and its
+-//   inline destructor (FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE), expanded on the global as retail's function does.
+-#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
+-#include "engine/CDynamicObjectHeap.h"
+-
+-extern CDynamicObjectHeap<72, 16> LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight;   // 0x01436FB0
+-
+-void __fastcall ClearCachedDefs()
+-{
+-    LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight.~CDynamicObjectHeap();
+-}
++// `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight''() -- the inline ~CDynamicObjectHeap<72, 16> on the static heap 0x01436FB0: its vftable 0x012A20F0,
++//   Release() 0x00B48D40, then ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AD20, 30 bytes, registered with atexit by the heap's dynamic initializer 0x01224730.
++// Identity: Ego_r.pdb + FableWin.pdb `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight''. VC7.1 emits it as the compiler-local _$E2 of the
++//   initializer's translation unit (its _$E1 is 0x01224730); the landed stand-in self ?ClearCachedDefs@@YIXXZ and the catalog's
++//   "CTCInventoryItem::ClearCachedDefs" label were made up.
++// TU: this function is produced by the translation unit of 0x01224730, included below with no code of its own (the Option S thin-row pattern, as 0x0122AC70).
++//   That TU also emits the heap's scalar deleting destructor ??_G (vftable 0x012A20F0 slot 0, through VC7.1's ??_E weak-external alias), whose
++//   retail address is 0x00B496E0 (rebuild/oracles/nohome_copies.tsv).
++#include "../src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224730.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad40.cpp b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad40.cpp
+index e3711fd2d6..3bdefa68cd 100644
+--- a/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad40.cpp
++++ b/rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad40.cpp
+@@ -1,14 +1,11 @@
+-// The atexit destructor of the static heap LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight (CDynamicObjectHeap<56, 16> at
+-// 0x01437450; dynamic initializer 0x01224780): the inline ~CDynamicObjectHeap (own vftable store, Release() 0x00B48E10), then
+-// ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump.
+-// Leaf: ?ClearCachedDefs@@YIXXZ
+-// wfb1 (2026-12-01): was AutoTinyFieldMethodsTarget methods on a stand-in object with the vftable typed in as a number. The object:
+-// Ego_d.pdb PUB32 ?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A (the table line of
+-// the initializer row 0x01224780).
+-#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
+-#include "engine/CDynamicObjectHeap.h"
+-extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;   // 0x01437450
+-void __fastcall ClearCachedDefs()
+-{
+-    LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.~CDynamicObjectHeap();
+-}
++// `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight''() -- the inline ~CDynamicObjectHeap<56, 16> on the static heap 0x01437450: its vftable 0x012A20FC,
++//   Release() 0x00B48E10, then ~CDynamicObjectHeapBase 0x00F36C90 as the tail jump
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AD40, 30 bytes, registered with atexit by the heap's dynamic initializer 0x01224780.
++// Identity: Ego_r.pdb + FableWin.pdb `dynamic atexit destructor for 'LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight''. VC7.1 emits it as the compiler-local _$E2 of the
++//   initializer's translation unit (its _$E1 is 0x01224780); the landed stand-in self ?ClearCachedDefs@@YIXXZ and the catalog's
++//   "CTCInventoryItem::ClearCachedDefs" label were made up.
++// TU: this function is produced by the translation unit of 0x01224780, included below with no code of its own (the Option S thin-row pattern, as 0x0122AC70).
++//   That TU also emits the heap's scalar deleting destructor ??_G (vftable 0x012A20FC slot 0, through VC7.1's ??_E weak-external alias), whose
++//   retail address is 0x00B49710 (rebuild/oracles/nohome_copies.tsv).
++#include "../src/compiled/01/22/StaticInitialization_InitializeLOCALHEAPCEngineLightingManagerManager_01224780.cpp"

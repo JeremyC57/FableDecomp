@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	addr:00b496b0	B_SH_LISTCLEAR_1	slot 0 of the CDynamicObjectHeap<12,16> vftable 0x012A20E4 (reached by the leaf of the Option S thin row 0x0122AD00 through the ??_E alias of VC7.1); the scalar body grades EQ at its retail address
+??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	addr:00b49710	B_SH_LISTCLEAR_1	slot 0 of the CDynamicObjectHeap<56,16> vftable 0x012A20FC (reached by the leaf of the Option S thin row 0x0122AD40 through the ??_E alias of VC7.1); the scalar body grades EQ at its retail address
