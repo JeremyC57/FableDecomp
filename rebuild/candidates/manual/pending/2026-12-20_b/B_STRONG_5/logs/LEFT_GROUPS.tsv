@@ -1,0 +1,17 @@
+group	rows	reason	next step
+GROUPRANGE	005d8676 00ad9470	landed row 005d8978 emits differing copies of map<unsigned long,long>::equal_range and ::erase	port 005d8978 first
+ANIMFILE	00aafe50 00aaf850	the shared reserve calls _M_allocate_and_copy<CMatrix3x4*>; the home 00aafd90 and its callee 00aafca0 spell the const form	respell 00aafca0 and 00aafd90 in the same kit
+LHSTRING_U	0083ebd0 0083ee10	belongs to kit B_LHNET_1 (builder B4)	there
+LEVELFILES	00518b80 006c2d40	006c2aa0 is held by account A; home 0050f980 (~CLevelFiles) is strong and the home would show a copy	after 006c2aa0 is free
+SCRIPTFIND	008ab5d0 008a80f0	the recipe keeps a row-local class in the row's own signature	port to engine/CScriptThing.h
+ANIMEVENTS	006fcf90 006f9f90	the recipe binds 0099a300 as ~CAFile and drops its right name ~CBaseClassNonCopyable	opt-in that keeps the base destructor
+TESTQUEST	00623390 00624760	needs 00623e90 respelt to its STLport name in the same kit	next wave 2 kit
+ENEMYLIST	0076d5d0 0076d1b0	needs 0065617d (list push_back) respelt	next wave 2 kit
+HOLYSITE	0048d0d0 0048d5c0 004adcb0	0048d5c0 needs a claim; home needs its element type	next wave 2 kit
+THINGSEARCH_00617780	00617780 005fd1d0	005fd1d0 shows a pick-any copy of strong home 006a80a0	home pick-any first
+PRONG	006f0640 006f14a0 006f2b00 006f3c20	006f3c20 shows a pick-any copy of strong home 006eff60	home pick-any first
+OVF_COIN	008f0450 008efa00	008efa00 shows a pick-any copy of strong home 008efd50	home pick-any first
+WEAPONFIND	008e6fb0 008e7040	008e7040 is in builder B7's file	settle the owner
+PARTICLESYSTEM	00af5430 00af5690 00af5770 00af58d0	rows in builder B7's lane; two rows gain four differing copies	settle the owner; Option S unit
+ANIMENTRY BACKINS BLENDTHEME GROUPINFO LIPSYNC MELEEABIL TRIANGLE	homes 005e0e70 005e16f0 009e9900 006b67a0 00adac30 00a43f80 00739bc0 00764bc0	flagged by the wave 2 screen: landed rows outside the group emit a differing copy or keep the home strong	port those rows first
+UNIT_00657ba0 UNIT_00aeb060	00657ba0 00657d90; 00ae9450 00ae94a0 00aeb060 00aeb600 00aeb6d0 00aeb790	Option S units	kit of their own

@@ -1,0 +1,14 @@
+old_symbol	target
+??$GetAllLeafThings@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z	004ad780
+?_M_find@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@ABW4EClothingSuitPart@@@Z	005ba986
+@CObservable_AddExclusiveObserver_0066fa50@12	0066fa50
+?find@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@2@ABJ@Z	006c77e0
+?__uninitialized_copy@std@@YIPAU?$pair@KUC3DVector@FableCopy_006e1d80@@@FableCopy_006e1d80@@PBU23@0PAU23@ABU__false_type@@@Z	006e1d80
+??4?$vector@U?$pair@IUC3DVector@FableAssign_006e2000@@@FableAssign_006e2000@@@FableAssign_006e2000@@QAEAAU01@ABU01@@Z	006e2000
+?AddMode@CTCCreatureModeManager@@QAE_NUCModePointer@@@Z	0073acc0
+?push_front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAEXABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z	007421c0
+?OnSetInLimbo@CTCAvoidRegionExit@@QAEX_N@Z	007e9360
+?OnKill@CTCAvoidRegionExit@@QAEXXZ	007e9410
+??$find_if@V?$CListIterator@UCMarkerInfo@@@@VCIsMarkerBoundToThing@@@std@@YI?AV?$CListIterator@UCMarkerInfo@@@@V1@0VCIsMarkerBoundToThing@@@Z	0082c720
+??$GetPBestThing@V?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	009650c0
+?GetMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1160
