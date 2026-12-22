@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 4 landed candidate objects
+orphan check: preprocessor cache 0 hits, 4 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 4 hits, 0 compiled ($S/orphan_cache)
+  ?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z: 0 landed objects define or reference it, 0 not cleared

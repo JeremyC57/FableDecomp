@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c58520	split_unknown	->	agree_descriptive	1	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z
+MOVE	00c58740	split_unknown	->	agree_descriptive	1	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

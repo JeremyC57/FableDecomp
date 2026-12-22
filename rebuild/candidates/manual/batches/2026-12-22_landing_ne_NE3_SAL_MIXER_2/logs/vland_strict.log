@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00c546e0   WARN RELOC_NAME: ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z -> 00c58520 labelled 'CUnprovenAudioBuffer_00C591F0::RouteFloat4'
+00c546e0   RELOCATION_MATCH PASS   PumpBlock
+00c58270   WARN STANDIN_LEAF ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z (catalog CMixBuffer::MixStereoFloat; names another function)
+00c58270   MATCH            PASS   MixStereoFloat
+00c58420   WARN STANDIN_LEAF ?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z (catalog CMixBuffer::MixStereo16Ramped; names another function)
+00c58420   MATCH            PASS   MixStereo16Ramped
+00c58880   WARN STANDIN_LEAF ?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z (catalog CMixBuffer::MixQuad16Ramped; names another function)
+00c58880   MATCH            PASS   MixQuad16Ramped
+00c5c360   WARN RELOC_NAME: ?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58210 labelled 'CMixBuffer::MixMono16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z -> 00c581d0 labelled 'CMixBuffer::MixMono16'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58420 labelled 'CMixBuffer::MixStereo16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z -> 00c58370 labelled 'CMixBuffer::MixStereo16'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58880 labelled 'CMixBuffer::MixQuad16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z -> 00c58740 labelled 'CUnprovenAudioBuffer_00C591F0::RouteShort4'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58ce0 labelled 'CMixBuffer::MixSurround16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z -> 00c58ab0 labelled 'CMixBuffer::MixSurround16'
+00c5c360   RELOCATION_MATCH PASS   MixRingBlock
+
+WINS: 5
+  00c546e0 RELOCATION_MATCH CDecodedStream::?PumpBlock@CDecodedStream@@QAEXXZ
+  00c58270 MATCH CMixBuffer::?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z
+  00c58420 MATCH CMixBuffer::?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+  00c58880 MATCH CMixBuffer::?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z
+  00c5c360 RELOCATION_MATCH CSoftwareStreamVoice::?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ
+addr       parity           behav  name
+00c581d0   WARN STANDIN_LEAF ?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z (catalog CMixBuffer::MixMono16; names another function)
+00c581d0   MATCH            PASS   MixMono16
+00c582f0   WARN STANDIN_LEAF ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z (catalog CMixBuffer::MixStereo32; names another function)
+00c582f0   MATCH            PASS   MixStereo32
+00c58520   WARN STANDIN_LEAF ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z (catalog CUnprovenAudioBuffer_00C591F0::RouteFloat4; names another function)
+00c58520   MATCH            PASS   RouteFloat4
+00c58ab0   WARN STANDIN_LEAF ?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z (catalog CMixBuffer::MixSurround16; names another function)
+00c58ab0   MATCH            PASS   MixSurround16
+
+WINS: 4
+  00c581d0 MATCH CMixBuffer::?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z
+  00c582f0 MATCH CMixBuffer::?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z
+  00c58520 MATCH CUnprovenAudioBuffer_00C591F0::?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z
+  00c58ab0 MATCH CMixBuffer::?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z
+addr       parity           behav  name
+00c58210   WARN STANDIN_LEAF ?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z (catalog CMixBuffer::MixMono16Ramped; names another function)
+00c58210   MATCH            PASS   MixMono16Ramped
+00c58370   WARN STANDIN_LEAF ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z (catalog CMixBuffer::MixStereo16; names another function)
+00c58370   MATCH            PASS   MixStereo16
+00c58740   WARN STANDIN_LEAF ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z (catalog CUnprovenAudioBuffer_00C591F0::RouteShort4; names another function)
+00c58740   MATCH            PASS   RouteShort4
+00c58ce0   WARN STANDIN_LEAF ?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z (catalog CMixBuffer::MixSurround16Ramped; names another function)
+00c58ce0   MATCH            PASS   MixSurround16Ramped
+
+WINS: 4
+  00c58210 MATCH CMixBuffer::?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+  00c58370 MATCH CMixBuffer::?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z
+  00c58740 MATCH CUnprovenAudioBuffer_00C591F0::?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z
+  00c58ce0 MATCH CMixBuffer::?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z

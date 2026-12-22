@@ -1,0 +1,11 @@
+?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z
+?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z
+?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z
+?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z
+?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z
+?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z
+?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z

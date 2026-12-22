@@ -1,0 +1,16 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14418 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: preprocessor cache 2 hits, 0 preprocessed, 2 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 1 compiled ($S/orphan_cache)
+  ?MixMono16@CMixBuffer@@QAEXPBFPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixQuad16Ramped@CMixBuffer@@QAEXPBFPBG1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixStereo16@CMixBuffer@@QAEXPBFPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixStereo16Ramped@CMixBuffer@@QAEXPBFPBG1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixStereo32@CMixBuffer@@QAEXPBJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixStereoFloat@CMixBuffer@@QAEXPBM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixSurround16@CMixBuffer@@QAEXPBFPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixSurround16Ramped@CMixBuffer@@QAEXPBFPBG1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Write@CSampleSink@@QAEXPAM@Z: 0 landed objects define or reference it, 0 not cleared

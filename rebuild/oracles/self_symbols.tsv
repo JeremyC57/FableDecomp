@@ -23649,10 +23649,10 @@ address	symbol	status	leaf_given
 00c57780	??0CVtable_012b8ed4@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b8ed4@
 00c577b0	??1CActionParamCountedPointer_00c577b0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b8ed4@
 00c57c90	?UnqueueBuffer@COpenALVoice@@QAEXXZ	RELOCATION_MATCH	?UnqueueBuffer@COpenALVoice@@QAEXXZ
-00c58210	?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	MATCH	?MixMono16Ramped@CMixBuffer@@
-00c58270	?MixStereoFloat@CMixBuffer@@QAEXPBM@Z	MATCH	?MixStereoFloat@CMixBuffer@@
-00c582f0	?MixStereo32@CMixBuffer@@QAEXPBJ@Z	MATCH	?MixStereo32@CMixBuffer@@
-00c58370	?MixStereo16@CMixBuffer@@QAEXPBFPBG@Z	MATCH	?MixStereo16@CMixBuffer@@
+00c58210	?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z	MATCH	?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58270	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z	MATCH	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z
+00c582f0	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z	MATCH	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z
+00c58370	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z	MATCH	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z
 00c591f0	??0CMixBuffer@@QAE@XZ	RELOCATION_MATCH	??0CMixBuffer@@QAE@XZ
 00c59240	?DoNothing_00c59240@T@@QAEXXZ	MATCH	?DoNothing_00c59240@T@@QAEXXZ
 00c592f0	?UpdateEnvelope@CLimiter@@QAEXXZ	RELOCATION_MATCH	?UpdateEnvelope@CLimiter@@
@@ -33183,3 +33183,10 @@ address	symbol	status	leaf_given
 00c475b0	??1CAmbientTriggerVolumeVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAmbientTriggerVolumeVisitor@@UAE@XZ
 00415d10	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
 0067f570	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+00c581d0	?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z	RELOCATION_MATCH	?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z
+00c58420	?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z	RELOCATION_MATCH	?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58520	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z	RELOCATION_MATCH	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z
+00c58740	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z	RELOCATION_MATCH	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z
+00c58880	?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z	RELOCATION_MATCH	?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58ab0	?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z	RELOCATION_MATCH	?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z
+00c58ce0	?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z	RELOCATION_MATCH	?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z

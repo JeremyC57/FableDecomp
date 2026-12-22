@@ -27,6 +27,21 @@ public:
  // Four 128-sample integer planes at 00c58630.
  void MixFrameDiscreteQuad(const int*);
 #endif
+#ifdef FABLE_RETAIL_CSALMIXER_DISCRETE_FRAMES
+ // One source frame of 128-sample planes to the output planes (0x00C581D0..0x00C58ED0, called by the software voices). Mono, Stereo and their
+ // Fade forms are SDK 2.10 members; the quad and 5.1 forms exist only in the older fork in the game and follow the SDK's spelling.
+ void MixFrameMono(const short* pInput, const unsigned short* const gains);
+ void MixFrameMonoFade(const short* pInput, const unsigned short* const gains, const short* const steps);
+ void MixFrameDiscreteStereo(const short* pInput, const unsigned short* const gains);
+ void MixFrameDiscreteStereo(const int* pInput);
+ void MixFrameDiscreteStereo(const float* pInput);
+ void MixFrameDiscreteStereoFade(const short* pInput, const unsigned short* const gains, const short* const steps);
+ void MixFrameDiscreteQuad(const short* pInput, const unsigned short* const gains);
+ void MixFrameDiscreteQuad(const float* pInput);
+ void MixFrameDiscreteQuadFade(const short* pInput, const unsigned short* const gains, const short* const steps);
+ void MixFrameDiscrete5Point1(const short* pInput, const unsigned short* const gains);
+ void MixFrameDiscrete5Point1Fade(const short* pInput, const unsigned short* const gains, const short* const steps);
+#endif
  virtual void Reset();virtual void MixFrameClear();
  virtual void MixFrame(const float*,int*);
  virtual void MixFrame(const float*,int*,unsigned short);

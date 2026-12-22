@@ -8372,7 +8372,6 @@ __imp__ceil	014400f4	00c46900
 __imp__CoInitializeEx@8	0144063c	00c53260
 _salFrameIntToFloatInplace	00c6b5d0	00c546e0
 ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	00c6af50	00c546e0
-?Write@CSampleSink@@QAEXPAM@Z	00c58520	00c546e0
 ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	00c55270	00c55680
 ?Initialize@CSalRender@@QAEXXZ	00c6e660	00c55680
 _StringCopyWorkerA@12	00c55750	00c56090
@@ -19756,14 +19755,6 @@ _drftb1@20	00c9b9f0	00c9bc30
 ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	00c71430	00c56a40
 ?InitialiseListener@CAudioContext@@QAEXXZ	00c568f0	00c56a40
 ?SetVolume@CAudioMixer@@QAEXM@Z	00c71640	00c56a40
-?MixMono16@CMixBuffer@@QAEXPBFPBG@Z	00c581d0	00c5c360
-?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	00c58210	00c5c360
-?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z	00c58740	00c5c360
-?MixQuad16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58880	00c5c360
-?MixStereo16@CMixBuffer@@QAEXPBFPBG@Z	00c58370	00c5c360
-?MixStereo16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58420	00c5c360
-?MixSurround16@CMixBuffer@@QAEXPBFPBG@Z	00c58ab0	00c5c360
-?MixSurround16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58ce0	00c5c360
 ?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	00c880a0
 ??5Is32vec4@@QAE?AV0@H@Z	00c7b8b0	00c7baf0
 ??YIs32vec4@@QAEAAV0@ABVI32vec4@@@Z	00c7b870	00c7baf0
@@ -47590,3 +47581,14 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ??_GCReactionMatch_Sphere@@UAEPAXI@Z	0067c330	0067c330
 ??1CReactionMatch_Sphere@@UAE@XZ	0067c350	0067c330
 ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	0067f570	0067f570
+?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z	00c58520	00c546e0
+?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z	00c581d0	00c581d0
+?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58210	00c58210
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z	00c58270	00c58270
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z	00c582f0	00c582f0
+?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z	00c58370	00c58370
+?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58420	00c58420
+?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z	00c58740	00c58740
+?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58880	00c58880
+?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z	00c58ab0	00c58ab0
+?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58ce0	00c58ce0
