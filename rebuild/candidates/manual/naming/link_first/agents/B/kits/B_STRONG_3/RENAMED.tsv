@@ -1,0 +1,5 @@
+old_symbol	target
+?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z	0070d0a0
+?ContainsThing@CTCThingList_00747450@@QBE_NPAVCThing@@@Z	00747450
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adba0
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adc30

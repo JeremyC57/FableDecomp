@@ -2901,3 +2901,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: all 18 rows recompiled, all MATCH or RELOCATION_MATCH; no row is stale against its HEAD hash.
   Please look at: two new pick-any debt lines (0x0064A1AE and 0x00787E12, unreached CThing::HasTC copies of home 0x004118C0); 0x00B2A010's local model renamed to SetGlobalComponentPointer (0x00B59750, both PDBs).
 2026-12-22 B: new roles from the owner: at most three agents build kits, and a larger swarm only reads: it lists every caller, callee binding, definer and table line before a kit starts. Brief: agents/B/state/STRONG/research/READER_BRIEF.md; symbol index: locindex.py beside it.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_3, 11 rows, 7 tracker moves, no header edit, Option S unit with owner 0x00747B80. Full gate PASS at 3a35be96cd from two root paths, kit_tests 11 rows, 0 not PASS.
+  Please look at: 0x00747450 is CTCStealth::IsDangerThing, and its caller 0x008AF5F0 calls it so.
+2026-12-22 B: B's half of SPLIT_2026-12-22.tsv (586 names) taken over for research. None of the 586 is on STRONG_LIST; 27 already appear in B's kits or sheets. B uses WRONG_COPY_2026-12-22.tsv and plans nothing with a trailing optimize("s", on).
