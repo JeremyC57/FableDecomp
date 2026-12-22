@@ -53,3 +53,4 @@
   FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY (not _RELEASE_SIZE_BODY), FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY (not _SIZE_DTOR). MERGED_CHECK.tsv says which recipes were regraded on it and how.
 - Gate step 6b lesson (B_STRONG_1): a caller moved to the shared headers can start emitting a pick-any copy of a destructor whose home row is strong. Before a gate, check each new pick-any symbol of the edited rows against self_symbols homes that are strong.
 - New pre-check steps (A, 2026-12-22): kit_tests.py KIT -> logs/kit_tests.log, last line `0 not PASS`; step 3b residual binders.
+- CLASS RENAMES (A, 2026-12-22; EXTRA_RULES, class-rename trial): a kit whose purpose is to replace an invented class by its real one across its rows may be built, but not sent, until the owner decides after the trial. Correcting single wrong labels on proven evidence is not affected. Say in the README when a strong-copy kit drops an invented class only as a side effect.
