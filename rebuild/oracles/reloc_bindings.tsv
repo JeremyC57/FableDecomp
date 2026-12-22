@@ -3172,7 +3172,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?InsertN@CRetailVector_0098d870@@QAEXPAJKABJ@Z	0098d000	0098d870
 ?Erase@CRetailTree_erase0098d120@@QAEXPAUnode@1@@Z	0098d120	0098d910
 ?Erase@CRbTree_0098d9f0@@QAEXPAUSRbNodeBase@@@Z	0043020a	0098d9f0
-?Erase@CShaderChangeMap@@QAEXPAUnode@1@@Z	0098d120	0098dd90
 __imp__CloseHandle@4	0143fe30	0098e0d0
 __imp__DeleteCriticalSection@4	0143fde4	0098e0d0
 __imp__EnterCriticalSection@4	0143fe0c	0098e0d0
@@ -5184,8 +5183,6 @@ _rand	00bfeb16	00d2c530
 ?g_list_013baf14@@3UCRetailList_node0x10@@A	013baf14	0121f490
 ?g_CCharString_013bafcc@@3VCCharString@@A	013bafcc	0121f740
 ?g_list_013bb664@@3UCRetailList_node0xc@@A	013bb664	01221840
-??0CStatic_0098dd10@@QAE@XZ	0098dd10	01223ce0
-?g_CStatic_0098dd10_013bc444@@3UCStatic_0098dd10@@A	013bc444	01223ce0
 ??0CThreadedFileManager@@QAE@XZ	0098f3a0	01223d20
 ?g_tree_013bca04@@3UCRetailTree_node0x14@@A	013bca04	01223d40
 ??0CStatic_009a7ac0@@QAE@XZ	009a7ac0	01224010
@@ -23347,7 +23344,6 @@ _TOTAL_FRAMES_TO_RUN	013bb738	01221cf0
 ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0bc56c7d@@3VCCharString@@A	013bb740	01221d00
 ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3af106f4@@3VCCharString@@A	013bc3a0	01223c60
 ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A	013bc3a8	01223c90
-?NoneStr@CShaderStats@?A0xf91cd596@@2VCCharString@@A	013bc440	01223cc0
 ?CurrentPath@NFile@@3VCWideString@@A	013bca10	01223d80
 ?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A	013ca7dc	01224050
 _GNullName	013caa30	01224170
@@ -41768,7 +41764,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CScriptModuleFullTransition_dtor@@YIXPAUCScriptModuleFullTransition@@@Z	005ed120	008545b0
 ?CScriptModuleSpline_dtor@@YIXPAUCScriptModuleSpline@@@Z	005ed120	008545d0
 ?CScriptModuleTavernGame_dtor@@YIXPAUCScriptModuleTavernGame@@@Z	005ed210	005ed420
-?CShaderStats_dtor@@YIXPAUCShaderStats@@@Z	0098dd90	0098de70
 ?CSharedData_dtor@@YIXPAUCSharedData@@@Z	00a3d460	00a3d440
 ?CSimplePointBase_dtor@@YIXPAUCSimplePointBase@@@Z	0056e0e0	00873b20
 ?CSpecialAbilitiesBattleChargeDef_dtor@@YIXPAX@Z	00457132	00457116
@@ -42366,7 +42361,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Invoke_006fd040@AutoTinyThunkTarget@@QAEXXZ	006fd040	01229b20
 ?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ	0090b750	0122a230
 ?Invoke_0098d710@AutoTinyThunkTarget@@QAEXXZ	0098d710	0122a820
-?Invoke_0098dd90@AutoTinyThunkTarget@@QAEXXZ	0098dd90	0122a4b0
 ?Invoke_0098e690@AutoTinyThunkTarget@@QAEXXZ	0098e690	0122a4d0
 ?Invoke_0098f1e0@AutoTinyThunkTarget@@QAEXXZ	0098f1e0	0098f370
 ?Invoke_009a5800@AutoTinyThunkTarget@@QAEXXZ	009a5800	0122a680
@@ -42914,7 +42908,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bb704@@3UAutoTinyThunkTarget@@A	013bb704	0122a3d0
 ?g_AutoTinyThunkObject_013bb708@@3UAutoTinyThunkTarget@@A	013bb708	0122a3e0
 ?g_AutoTinyThunkObject_013bc440@@3UAutoTinyThunkTarget@@A	013bc440	0122a4a0
-?g_AutoTinyThunkObject_013bc444@@3UAutoTinyThunkTarget@@A	013bc444	0122a4b0
 ?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A	013ca618	0122a680
 ?g_AutoTinyThunkObject_013ca79c@@3UAutoTinyThunkTarget@@A	013ca79c	0122a6a0
 ?g_AutoTinyThunkObject_013ca7d4@@3UAutoTinyThunkTarget@@A	013ca7d4	0122a690
@@ -47516,3 +47509,8 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??0CInstanceStartChannel@@QAE@XZ	00c3a760	00c3a760
 ??0CInstanceStopChannel@@QAE@XZ	00c3a780	00c3a780
 ??0CActivationReceptor_00c38b20@@QAE@XZ	00c39130	00c3a700
+?_M_erase@?$_Rb_tree@U?$pair@VCCharString@@V1@@std@@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@@Z	0098d120	0098dd90
+??_GCShaderStats@?A0x393418fe@@UAEPAXI@Z	0098de70	0098de70
+??1CShaderStats@?A0x393418fe@@UAE@XZ	0098dd90	0098de70
+??0CShaderStats@?A0xd0bd2142@@QAE@XZ	0098dd10	01223ce0
+?ShaderStats@?A0x2802f612@@3VCShaderStats@1@A	013bc444	0122a4b0

@@ -1,0 +1,3 @@
+0122a4b0.obj ??_7CShaderStats@?A0x9b443517@@6B@ retail 0129a078 slots 1 OK notes 0
+  0 OK 0098de70 ??_ECShaderStats@?A0x9b443517@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

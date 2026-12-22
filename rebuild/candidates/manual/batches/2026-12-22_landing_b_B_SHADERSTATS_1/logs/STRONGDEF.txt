@@ -1,0 +1,2 @@
+NOCOPY	0x0122A4B0: the home object defines no copy of its new self
+ANON	0x0098DE70: an anonymous-namespace self, unique to its unit (no other unit can define it)

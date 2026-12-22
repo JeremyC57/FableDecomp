@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??_GCShaderStats@?A0x@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E2: 0 landed objects define or reference it, 0 not cleared

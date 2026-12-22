@@ -17,10 +17,11 @@
 //   both PDBs run `anonymous namespace'::CShaderStats::NoneStr, `anonymous namespace'::ShaderStats,
 //   CShaderRenderManager::SingletonInstance = retail this ("(None)"), 0x01223CE0 (CShaderStats ctor 0x0098DD10), 0x01223D00.
 //   Anniv360 Test PDB (third source): S_LDATA32 CCharString NoneStr (internal linkage). Was g_CCharString_013bc440.
+//   Ego_r.pdb gives the static as const (?NoneStr@CShaderStats@?A0x...@@2VCCharString@@B), as the constructor 0x0098DD10 uses it.
 namespace {
 class CShaderStats {                                        // `anonymous namespace'::CShaderStats (ctor 0x0098DD10); only the static here
 public:
-    static CCharString NoneStr;                            // 0x013BC440
+    static const CCharString NoneStr;                            // 0x013BC440
 };
-CCharString CShaderStats::NoneStr("(None)", -1);
+const CCharString CShaderStats::NoneStr("(None)", -1);
 }

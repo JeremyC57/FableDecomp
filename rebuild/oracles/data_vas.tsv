@@ -5683,7 +5683,7 @@ va	section	kind	evidence
 0x013BC3AC	.data	bound	_POINT_CALL_FRIEND_DISTANCE (witness 009866c0)
 0x013BC430	.data	bound	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA (witness 00989bf0)
 0x013BC440	.data	bound	?NoneStr@CShaderStats@?A0x12593912@@2VCCharString@@B (witness 0098dd10)
-0x013BC444	.data	bound	?g_CStatic_0098dd10_013bc444@@3UCStatic_0098dd10@@A (witness 01223ce0)
+0x013BC444	.data	bound	?ShaderStats@?A0x2802f612@@3VCShaderStats@1@A (witness 0122a4b0)
 0x013BC470	.data	bound	?SingletonInstance@CShaderRenderManager@@0V1@A (witness 009da9f0)
 0x013BC860	.data	bound	?m_errorCallback@CThreadedFileManager@@0P6IXXZA (witness 00402510)
 0x013BC864	.data	bound	?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA (witness 0098e320)

@@ -1,14 +1,5 @@
-struct CShaderStats {
-    void* vftable;
-};
-
-void __fastcall CShaderStats_dtor(CShaderStats* stats);
-void operator delete(void*);
-
-void* __fastcall CShaderStats_scalar_deleting_destructor(CShaderStats* stats, int edx_unused, unsigned int flags)
-{
-    CShaderStats_dtor(stats);
-    if (flags & 1)
-        operator delete(stats);
-    return stats;
-}
+// `anonymous namespace'::CShaderStats::`scalar deleting destructor'(unsigned int) -- slot 0 of vtable 0x0129A078
+// Leaf: ??_GCShaderStats@?A0x393418fe@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0098DE70
+// Option S thin row: VC7.1 emits it beside the vftable, in the unit that holds the constructor; included below; no code of its own.
+#include "../src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp"

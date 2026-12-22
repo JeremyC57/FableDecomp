@@ -1,0 +1,5 @@
+includer	0098de70	rebuild/src/compiled/00/98/A0x2365ad56CShaderStats_scalardeletingdestructor_0098de70.cpp	../src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	rebuild/src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	carried
+includer	0098dd90	rebuild/src/compiled/00/98/CShaderStats_CShaderStats_0098dd90.cpp	../src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	rebuild/src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	carried
+includer	0122a4b0	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a4b0_0122a4b0.cpp	../src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	rebuild/src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	carried
+includer	01223ce0	rebuild/src/compiled/01/22/staticinit_gCStatic0098dd10013bc444_01223ce0.cpp	../src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	rebuild/src/compiled/00/98/CShaderStats_CShaderStats_0098dd10.cpp	carried
+include_gate: 6 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 12 file(s)
