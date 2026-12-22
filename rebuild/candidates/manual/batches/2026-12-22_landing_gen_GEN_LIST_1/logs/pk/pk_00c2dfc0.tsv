@@ -1,0 +1,7 @@
+# leaf ??_G?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	n	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCSegment@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2ddc0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCSegment@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z

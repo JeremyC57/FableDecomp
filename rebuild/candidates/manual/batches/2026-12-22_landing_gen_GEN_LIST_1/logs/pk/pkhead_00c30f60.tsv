@@ -1,0 +1,13 @@
+# leaf ?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0Callback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CBankSampleRecordReader@@QAE@PAUCBankData@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CriteriaCallback@@QAE@XZ
+EQ	EQ	00c30e90	a	static	203	203	y	y	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1741
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1743
+EQ	EQ	01214062	a2	static	10	-	n	y	__ehhandler$?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CWaveDataReader@@QAE@PAUCBankData@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CSampleTableReader_012b4d40@@QAE@PAUCBankData@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1773
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1774
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z

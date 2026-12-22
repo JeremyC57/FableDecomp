@@ -1,6 +1,7 @@
 // 00c2da20 CSegmentFile::CSegmentFile (EH parent; its generated cleanup 0x01213BA0 lands as a separate funclet row that includes this file)
 // Leaf: ??0CSegmentFile@@QAE@PAXK@Z
 // Flags: /EHsc /GS
+// Class change (GEN5, 2026-12-22, kit GEN_LIST_1): between PKCTRList<CSegment> and CSegmentList stands the keyed list of the table 0x012B4788 now (libpk/CSegmentFile.h), so slots 0 to 3, 16 and 17 of the tables in this unit carry its names. The constructor of CSegmentFile is unchanged.
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
 #include "libpk/CSegmentFile.h"
 #include <string.h>

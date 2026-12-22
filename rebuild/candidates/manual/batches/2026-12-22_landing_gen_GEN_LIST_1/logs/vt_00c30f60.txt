@@ -1,0 +1,6 @@
+??_7CBankSampleRecordReader@@6B@ retail vftable not found
+??_7CSampleTableReader_012b4d40@@6B@ retail vftable not found
+??_7CWaveDataReader@@6B@ retail vftable not found
+??_7Callback@@6B@ retail vftable not found
+??_7CriteriaCallback@@6B@ retail vftable not found
+GATE2 BAD

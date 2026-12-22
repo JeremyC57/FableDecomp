@@ -31,7 +31,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00bfd420	CLandscapeLayerMesh::CLandscapeLayerMesh	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c0c930	std::list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>::~list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c0c950	std::list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>::~list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-00c16580	CVtable_012b2ab0::CVtable_012b2ab0	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c22a00	CBankArray::~CBankArray	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c3d7b0	CVtable_012b5a80::~CVtable_012b5a80	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c5e420	CVtable_012b90e8::CVtable_012b90e8	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				

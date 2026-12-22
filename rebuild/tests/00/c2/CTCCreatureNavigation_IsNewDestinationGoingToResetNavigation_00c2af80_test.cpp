@@ -1,47 +1,33 @@
+// Behaviour test for 0x00C2AF80 (PKCTRList<CGridCursor>::Remove): the list hands the call to its container implementation (+4), slot 6, with itself and the item
 #include <cstdio>
-
-class C3DVector { public: float x, y, z; };
-
-static void* g_this;
-static C3DVector* g_p;
-static bool g_ret;
-
-struct Sub {
-    virtual bool m00() { return false; }
-    virtual bool m04() { return false; }
-    virtual bool m08() { return false; }
-    virtual bool m0c() { return false; }
-    virtual bool m10() { return false; }
-    virtual bool m14() { return false; }
-    virtual bool Check(void* origThis, C3DVector* pos) { g_this=origThis; g_p=pos; return g_ret; }
+struct Container {              // recording stand-in for the container interface: which slot ran, with what
+    int slot; void* first; const void* second; void* result;
+    Container() : slot(-1), first(0), second(0), result(0) { }
+    virtual void MorphToArray(void* list) { slot = 2; first = list; }
+    virtual void MorphToTree(void* list) { slot = 3; first = list; }
+    virtual void Add(void* list, void* item) { slot = 5; first = list; second = item; }
+    virtual void Remove(void* list, void* item) { slot = 6; first = list; second = item; }
+    virtual void* FindByKey(void* list, const void* key) { slot = 8; first = list; second = key; return result; }
 };
-
-class CTCCreatureNavigation { public:
-    void* f0;
-    Sub*  ParentThing;
+struct Item { int value; };
+struct Key { int value; };
+struct List {
+    Container* m_pImpl;
+    explicit List(Container* impl) : m_pImpl(impl) { }
+    virtual void MorphToArray() { m_pImpl->MorphToArray(this); }
+    virtual void MorphToTree() { m_pImpl->MorphToTree(this); }
+    virtual void Remove(Item* item) { m_pImpl->Remove(this, item); }
+    virtual void Add(Item* item) { m_pImpl->Add(this, item); }
+    virtual Item* FindByKey(const Key& key) { return static_cast<Item*>(m_pImpl->FindByKey(this, &key)); }
 };
-
-bool __fastcall Remove_00c2af80(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
-{
-    return self->ParentThing->Check(self, pos);
-}
-
 int main()
 {
-    Sub navSub;
-    CTCCreatureNavigation nav; nav.f0 = 0; nav.ParentThing = &navSub;
-    C3DVector v = {1.f, 2.f, 3.f};
-
-    g_ret = true;
-    bool r1 = Remove_00c2af80(&nav, 0, &v);
-    if (!r1) { printf("FAIL r1\n"); return 1; }
-    if (g_this != &nav) { printf("FAIL this\n"); return 1; }
-    if (g_p != &v) { printf("FAIL p\n"); return 1; }
-
-    g_ret = false;
-    bool r2 = Remove_00c2af80(&nav, 0, &v);
-    if (r2) { printf("FAIL r2\n"); return 1; }
-
-    printf("OK_00c2af80\n");
+    Container container, other; List list(&container); Item item, next; Key key; item.value = next.value = key.value = 0;
+    bool ok = true;
+    list.Remove(&item); ok = ok && container.slot == 6 && container.first == &list && container.second == &item;
+    list.Remove(&next); ok = ok && container.second == &next;
+    ok = ok && other.slot == -1;
+    if (!ok) { std::printf("00c2af80_TEST FAIL\n"); return 1; }
+    std::printf("OK_00c2af80\n");
     return 0;
 }

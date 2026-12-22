@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213BD0, oracle length 14 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ??1CSegmentFile@@QAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/unattributed_CTeleportDataList00c2dbe0dtor_00c2dbe0.cpp"

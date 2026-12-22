@@ -1,31 +1,15 @@
-#include "engine/C3DVector.h"
-// Leaf: ?Remove_00c0f2f0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
-// Name: Remove_00c0f2f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (Remove) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Remove; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::Remove (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00c0f270 agree_descriptive PKCTRList<struct CDriver>.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// PKCTRList<CQueuedEvent>::Remove(CQueuedEvent* item) -- take the item out of the container implementation (+4, its slot 6)
+// Leaf: ?Remove@?$PKCTRList@UCQueuedEvent@@@@UAEXPAUCQueuedEvent@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F2F0, thiscall, `ret 4`.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of the list tables 0x012b22c8, 0x012b23a0, 0x012b24d0; slot 10 of the same tables, 0x00C0F8E0, is landed as PKCTRList<CQueuedEvent>::ForEach.
+//   Slot order and method names: libpk/PKCTRList.h. Was the generated link-only name Remove_00c0f2f0.
+#include "libpk/PKCTRList.h"
 
-class CTCCreatureNavigation;
+struct CQueuedEvent;
 
-struct Helper {
-    virtual void  s0();
-    virtual void  s1();
-    virtual void  s2();
-    virtual void  s3();
-    virtual void  s4();
-    virtual void  s5();
-    virtual bool  slot6(CTCCreatureNavigation* outerThis, C3DVector* vec);
-};
-
-class CTCCreatureNavigation { public:
-    void*   pad0;
-    Helper* helper;   // +4
-};
-
-bool __fastcall Remove_00c0f2f0(CTCCreatureNavigation* self, int /*edx*/, C3DVector* dest)
+template <class T> void PKCTRList<T>::Remove(T* item)
 {
-    return self->helper->slot6(self, dest);
+    m_pImpl->Remove(this, item);
 }
+
+template void PKCTRList<CQueuedEvent>::Remove(CQueuedEvent* item);

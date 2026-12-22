@@ -120,11 +120,11 @@ CONTAINER(PKCTRRedblackTree)
 PKCContainer_00c17b70::~PKCContainer_00c17b70(){}
 PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator*p):PAllocator(p),POwnedAllocator(0),Root(&Sentinel),Count(0){assert(!p);Sentinel.Left=Sentinel.Right=&Sentinel;Sentinel.Parent=0;Sentinel.Colour=0;Sentinel.Key=0;MaybeThrow(2);}
 PKCTRRedblackTree::~PKCTRRedblackTree(){++TreeDtors;}
-int CSegmentList::IsEqual(const void*a,const void*b)const{return strcmp(((const CSegment*)a)->Name.m_pchData,((const CSegment*)b)->Name.m_pchData)==0;}
-int CSegmentList::IsLess(const void*a,const void*b)const{return strcmp(((const CSegment*)a)->Name.m_pchData,((const CSegment*)b)->Name.m_pchData)<0;}
-int CSegmentList::IsKeyEqual(const void*a,const void*b)const{return strcmp(((const CString*)a)->m_pchData,((const CSegment*)b)->Name.m_pchData)==0;}
-int CSegmentList::IsKeyLess(const void*a,const void*b)const{return strcmp(((const CString*)a)->m_pchData,((const CSegment*)b)->Name.m_pchData)<0;}
-void CSegmentList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}CSegment* CSegmentList::FindByKey(const CString&){assert(false);return 0;}
+template<> int CSegmentKeyedList::IsEqual(const void*a,const void*b)const{return strcmp(((const CSegment*)a)->Name.m_pchData,((const CSegment*)b)->Name.m_pchData)==0;}
+template<> int CSegmentKeyedList::IsLess(const void*a,const void*b)const{return strcmp(((const CSegment*)a)->Name.m_pchData,((const CSegment*)b)->Name.m_pchData)<0;}
+template<> int CSegmentKeyedList::IsKeyEqual(const void*a,const void*b)const{return strcmp(((const CString*)a)->m_pchData,((const CSegment*)b)->Name.m_pchData)==0;}
+template<> int CSegmentKeyedList::IsKeyLess(const void*a,const void*b)const{return strcmp(((const CString*)a)->m_pchData,((const CSegment*)b)->Name.m_pchData)<0;}
+template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
 CSegmentFile::~CSegmentFile(){for(unsigned i=0;i<Added;++i)delete Entries[i];}
 static void Build(unsigned mode){memset(Input,0,sizeof(Input));memcpy(Input,"LiOnHeAd",8);InputSize=8;if(mode==0){InputSize=0;return;}if(mode==1){InputSize=7;return;}if(mode==2){Input[0]='X';return;}if(mode==3)return;unsigned records=mode>=6?2:1,pos=8;for(unsigned n=0;n<records;++n){unsigned payload=mode==4?0:4+4*n;for(unsigned k=0;k<32;++k)Input[pos+k]=(unsigned char)('A'+n);if(mode!=5)Input[pos+(n?31:0)]=0;Encode32(Input+pos+32,payload);pos+=36;for(unsigned j=0;j<payload;++j)Input[pos+j]=(unsigned char)(n+j);pos+=payload;}InputSize=pos;if(mode==7)--InputSize;if(mode==8)Encode32(Input+8+32,500);}
 struct Expected{unsigned Count,Errors,Range,Read,Offset[8],Size[8];char Name[8][33];};

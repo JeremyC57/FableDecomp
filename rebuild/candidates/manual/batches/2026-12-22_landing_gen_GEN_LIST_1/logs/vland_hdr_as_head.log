@@ -1,0 +1,60 @@
+addr       parity           behav  name
+00c09e80   MATCH            PASS   Remove
+00c0f490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c238a0   MATCH            PASS   Find
+00c2bff0   MATCH            PASS   Find
+00c2ddc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2df80   RELOCATION_MATCH PASS   IsKeyEqual
+00c367e0   MATCH            PASS   Find
+00c45140   MATCH            PASS   Find
+
+WINS: 8
+  00c09e80 MATCH CVtable_012b1c00::?Remove@?$PKCTRList@VCScriptHost@@@@UAEXPAVCScriptHost@@@Z
+  00c0f490 RELOCATION_MATCH CVtable_012b2308::??_G?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z
+  00c238a0 MATCH CVtable_012b39f8::?Find@?$PKCTRList@UCSoundEventEntry@@@@UAEPAUCSoundEventEntry@@PBU2@@Z
+  00c2bff0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@PBV2@@Z
+  00c2ddc0 RELOCATION_MATCH CVtable_012b4740::??_G?$PKCTRList@UCSegment@@@@UAEPAXI@Z
+  00c2df80 RELOCATION_MATCH CVtable_012b4788::?IsKeyEqual@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c367e0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@PBV2@@Z
+  00c45140 MATCH CVtable_012b7bc8::?Find@?$PKCTRList@VCAmbientEvent@@@@UAEPAVCAmbientEvent@@PBV2@@Z
+addr       parity           behav  name
+00c0f2f0   MATCH            PASS   Remove
+00c23590   MATCH            PASS   Remove
+00c2af80   MATCH            PASS   Remove
+00c2c0a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2df40   RELOCATION_MATCH PASS   IsEqual
+00c2dfa0   RELOCATION_MATCH PASS   IsKeyLess
+00c36890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c451f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00c0f2f0 MATCH CVtable_012b22c8::?Remove@?$PKCTRList@UCQueuedEvent@@@@UAEXPAUCQueuedEvent@@@Z
+  00c23590 MATCH CVtable_012b3938::?Remove@?$PKCTRList@VCPooledResource@@@@UAEXPAVCPooledResource@@@Z
+  00c2af80 MATCH CVtable_012b4210::?Remove@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z
+  00c2c0a0 RELOCATION_MATCH CVtable_012b44c8::??_G?$PKCTRList@VCSoundEmitter@@@@UAEPAXI@Z
+  00c2df40 RELOCATION_MATCH CVtable_012b4788::?IsEqual@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c2dfa0 RELOCATION_MATCH CVtable_012b4788::?IsKeyLess@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c36890 RELOCATION_MATCH CVtable_012b50f0::??_G?$PKCTRList@VCAmbientEmitter@@@@UAEPAXI@Z
+  00c451f0 RELOCATION_MATCH CVtable_012b7bc8::??_G?$PKCTRList@VCAmbientEvent@@@@UAEPAXI@Z
+addr       parity           behav  name
+00c0f3e0   MATCH            PASS   Find
+00c237b0   MATCH            PASS   Remove
+00c2b010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2dd30   MATCH            PASS   Remove
+00c2df60   RELOCATION_MATCH PASS   IsLess
+00c2e190   WARN SHARED_HEADER_AVAILABLE CAudioFormat (libpk/CAudioFormat.h)
+00c2e190   RELOCATION_MATCH PASS   AddSample
+00c38040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2e7a0   WARN SHARED_HEADER_AVAILABLE PKCAutoDeleteArray (libpk/PKCAutoDeleteArray.h)
+00c2e7a0   WARN RELOC_NAME: ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z -> 00c2ebc0 labelled '_global::PKCAutoDeleteArray_RangeCheck_Abort'
+00c2e7a0   RELOCATION_MATCH PASS   AddEventTrigger
+
+WINS: 8
+  00c0f3e0 MATCH CVtable_012b2308::?Find@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@PBU2@@Z
+  00c237b0 MATCH CVtable_012b39b8::?Remove@?$PKCTRList@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+  00c2b010 RELOCATION_MATCH CVtable_012b4210::??_G?$PKCTRList@UCGridCursor@@@@UAEPAXI@Z
+  00c2dd30 MATCH CVtable_012b4740::?Remove@?$PKCTRList@UCSegment@@@@UAEXPAUCSegment@@@Z
+  00c2df60 RELOCATION_MATCH CVtable_012b4788::?IsLess@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c2e190 RELOCATION_MATCH CBankProcessor::?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z
+  00c38040 RELOCATION_MATCH CVtable_012b5298::??_G?$PKCTRList@VCAmbientSource@@@@UAEPAXI@Z
+  00c2e7a0 RELOCATION_MATCH CBankProcessor::?AddEventTrigger@CBankProcessor@@QAEXABUCEventRecord@@_N@Z

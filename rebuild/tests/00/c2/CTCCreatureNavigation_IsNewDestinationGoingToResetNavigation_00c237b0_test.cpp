@@ -1,35 +1,29 @@
+// Behaviour of PKCTRList<CSoundEvent>::Remove 0x00C237B0: hands the list and the item to its container implementation's Remove (slot 6), once per call.
 #include <cstdio>
-class C3DVector { public: float x, y, z; };
-class CTCCreatureNavigation;
-static int g_calls = 0;
-static void* g_seenNav = 0;
-static C3DVector* g_seenDest = 0;
-static bool g_ret = false;
-struct Helper {
+#include "libpk/PKCTRList.h"
+struct CSoundEvent;
+static int g_calls = 0; static void* g_seenOwner = 0; static void* g_seenItem = 0;
+struct Container {   // the container's class table, slots 0 to 6
     virtual void v0() {}
     virtual void v1() {}
     virtual void v2() {}
     virtual void v3() {}
     virtual void v4() {}
     virtual void v5() {}
-    virtual bool slot6(CTCCreatureNavigation* nav, C3DVector* dest) {
-        g_calls++; g_seenNav = (void*)nav; g_seenDest = dest; return g_ret;
-    }
+    virtual void Remove(void* owner, void* item) { g_calls++; g_seenOwner = owner; g_seenItem = item; }
 };
-class CTCCreatureNavigation { public: void* pad0; Helper* helper; };
-bool __fastcall Remove_00c237b0(CTCCreatureNavigation* self, int, C3DVector* dest);
-int main() {
-    Helper h;
-    CTCCreatureNavigation nav; nav.pad0 = 0; nav.helper = &h;
-    C3DVector v; v.x = 1; v.y = 2; v.z = 3;
-    g_ret = true;
-    bool r1 = Remove_00c237b0(&nav, 0, &v);
-    g_ret = false;
-    bool r2 = Remove_00c237b0(&nav, 0, &v);
-    if (g_calls != 2) { printf("FAIL calls\n"); return 1; }
-    if (g_seenNav != (void*)&nav) { printf("FAIL nav\n"); return 1; }
-    if (g_seenDest != &v) { printf("FAIL dest\n"); return 1; }
-    if (r1 != true || r2 != false) { printf("FAIL ret\n"); return 1; }
+int main()
+{
+    Container container;
+    void* list[4] = { 0, &container, 0, 0 };   // raw storage: no constructor, so no class table is needed; the implementation pointer is at +4
+    int first = 1, second = 2;
+    PKCTRList<CSoundEvent>* target = (PKCTRList<CSoundEvent>*)list;
+    target->PKCTRList<CSoundEvent>::Remove((CSoundEvent*)&first);
+    if (g_calls != 1) { printf("FAIL calls\n"); return 1; }
+    if (g_seenOwner != (void*)list) { printf("FAIL owner\n"); return 1; }
+    if (g_seenItem != (void*)&first) { printf("FAIL item\n"); return 1; }
+    target->PKCTRList<CSoundEvent>::Remove((CSoundEvent*)&second);
+    if (g_calls != 2 || g_seenOwner != (void*)list || g_seenItem != (void*)&second) { printf("FAIL second call\n"); return 1; }
     printf("OK_00c237b0\n");
     return 0;
 }

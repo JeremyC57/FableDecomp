@@ -1,0 +1,99 @@
+00c16f00.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c16f00.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c17640.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c17640.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c2acc0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c2b010.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+00c2bf90.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c2c0a0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+00c2dcc0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c2ddc0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+00c2e030.obj : error LNK2005: "public: virtual __thiscall CSegmentList::~CSegmentList(void)" (??1CSegmentList@@UAE@XZ) already defined in 00c2da20.obj
+00c36790.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c36890.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+00c37f40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c38040.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+00c3af40.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3b4d0.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b4d0.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b500.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b520.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: unsigned long const & __thiscall SSampleIndexNode::GetKey(void)const " (?GetKey@SSampleIndexNode@@QBEABKXZ) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsEqual(void const *,void const *)const " (?IsEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsLess(void const *,void const *)const " (?IsLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c3b540.obj : error LNK2005: "public: virtual int __thiscall CSampleIndexMap::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z) already defined in 00c3b0b0.obj
+00c450f0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0efa0.obj
+00c451f0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0f490.obj
+01211cc0.obj : error LNK2005: "public: virtual class LHA::CDriver * __thiscall PKCCustomDrivers::Add16BitDriver(void *,class LHA::C16BitDescriptor const &,class LHA::CResourceOptions const &)" (?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z) already defined in 00c16310.obj
+01211cd2.obj : error LNK2005: "public: virtual int __thiscall PKCCustomDrivers::RemoveDriver(class LHA::CDriver *)" (?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z) already defined in 00c164b0.obj
+01211ce4.obj : error LNK2005: "public: __thiscall PKCCustomDrivers::PKCCustomDrivers(void *)" (??0PKCCustomDrivers@@QAE@PAX@Z) already defined in 00c165a0.obj
+01211dc1.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211dc1.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16d90.obj
+01211dc1.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01211dd3.obj : error LNK2005: "long __fastcall ReadBankInfoCount(class CSegmentFile *)" (?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z) already defined in 00c16e10.obj
+01211de8.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211de8.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01211df3.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211df3.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01211dfe.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211dfe.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01211e13.obj : error LNK2005: "void __cdecl LoadBank_SameTUCaller(void *,struct CRequest_00c09110 *)" (?LoadBank_SameTUCaller@@YAXPAXPAUCRequest_00c09110@@@Z) already defined in 00c17260.obj
+01211e25.obj : error LNK2005: "bool __fastcall Process_00c172f0(struct CProcessor_00c09110 *,void *,void *,struct CRequest_00c09110 *)" (?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z) already defined in 00c172f0.obj
+01211e30.obj : error LNK2005: "bool __fastcall Process_00c172f0(struct CProcessor_00c09110 *,void *,void *,struct CRequest_00c09110 *)" (?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z) already defined in 00c172f0.obj
+01211e45.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211e45.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16d90.obj
+01211e45.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01211e82.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+01211e82.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+01212915.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+0121291d.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+01212928.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+01213b60.obj : error LNK2005: "public: __thiscall CSegmentList::CSegmentList(struct PKCTRAllocator *)" (??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z) already defined in 00c2dfe0.obj
+01213b80.obj : error LNK2005: "public: virtual __thiscall CSegmentList::~CSegmentList(void)" (??1CSegmentList@@UAE@XZ) already defined in 00c2da20.obj
+01213ba0.obj : error LNK2005: "public: __thiscall CSegmentFile::CSegmentFile(void *,unsigned long)" (??0CSegmentFile@@QAE@PAXK@Z) already defined in 00c2da20.obj
+01213ba8.obj : error LNK2005: "public: __thiscall CSegmentFile::CSegmentFile(void *,unsigned long)" (??0CSegmentFile@@QAE@PAXK@Z) already defined in 00c2da20.obj
+01213bb0.obj : error LNK2005: "public: __thiscall CSegmentFile::CSegmentFile(void *,unsigned long)" (??0CSegmentFile@@QAE@PAXK@Z) already defined in 00c2da20.obj
+01213bc8.obj : error LNK2005: "public: __thiscall CSegmentFile::~CSegmentFile(void)" (??1CSegmentFile@@QAE@XZ) already defined in 00c2dbe0.obj
+01213bd0.obj : error LNK2005: "public: __thiscall CSegmentFile::~CSegmentFile(void)" (??1CSegmentFile@@QAE@XZ) already defined in 00c2dbe0.obj
+01213bde.obj : error LNK2005: "public: __thiscall CSegmentFile::~CSegmentFile(void)" (??1CSegmentFile@@QAE@XZ) already defined in 00c2dbe0.obj
+01213c1a.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSampleNameTriggers(void)" (?AddSampleNameTriggers@CBankProcessor@@QAEXXZ) already defined in 00c2e610.obj
+01214030.obj : error LNK2005: "long __cdecl LoadWaveBank_caller(class CSegmentFile *)" (?LoadWaveBank_caller@@YAJPAVCSegmentFile@@@Z) already defined in 00c30e90.obj
+01214049.obj : error LNK2005: "long __cdecl LoadWaveBank_caller(class CSegmentFile *)" (?LoadWaveBank_caller@@YAJPAVCSegmentFile@@@Z) already defined in 00c30e90.obj
+0121406c.obj : error LNK2005: "void __fastcall ReadBankData(void *,struct CBankData *,unsigned long,class CLoadLog *)" (?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z) already defined in 00c30f60.obj
+01214077.obj : error LNK2005: "void __fastcall ReadBankData(void *,struct CBankData *,unsigned long,class CLoadLog *)" (?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z) already defined in 00c30f60.obj
+01214e60.obj : error LNK2005: "public: void __thiscall CAudioBankTableReader::Load(class CLoadLog *,struct Callback *)" (?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z) already defined in 00c3bb50.obj
+01214e75.obj : error LNK2005: "public: void __thiscall CAudioBankTableReader::LoadCriteria(class CLoadLog *,struct CriteriaCallback *)" (?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z) already defined in 00c3bcb0.obj

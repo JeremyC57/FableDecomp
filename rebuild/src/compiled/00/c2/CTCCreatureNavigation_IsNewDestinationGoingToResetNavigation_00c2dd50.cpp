@@ -1,27 +1,16 @@
-// Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
-// Leaf: ?Add_00c2dd50@T@@QAEXH@Z
-// Name: Add_00c2dd50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (Add) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Add; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::Add (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00c2dd70 agree_descriptive PKCTRList<struct CSegment>.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// `this` and the stack argument. __fastcall this=ecx (ret 4).
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void Do(T* p, int a);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void Add_00c2dd50(int a);
-};
-#pragma pack(pop)
-void T::Add_00c2dd50(int a) { this->sub->Do(this, a); }
+// PKCTRList<CSegment>::Add -- the list forwards to its container implementation at +4 (container slot 5, the list itself first)
+// Leaf: ?Add@?$PKCTRList@UCSegment@@@@UAEXPAUCSegment@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2DD50.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 9 of the abstract list vtable 0x012B4740 (slots 0..3 _purecall, slot 4 its deleting destructor 0x00C2DDC0). The item type is
+//   that of the landed PKCTRList<CSegment>::ForEach 0x00C2DDF0 in slot 10 of the same table. Template, slot map and name evidence: libpk/PKCTRList.h.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?Add_00c2dd50@T@@QAEXH@Z.
+#include "libpk/PKCTRList.h"
+
+struct CSegment;           // the item type: the landed PKCTRList<CSegment>::ForEach 0x00C2DDF0 in slot 10 of the same table
+
+template<class T> void PKCTRList<T>::Add(T* item)
+{
+    m_pImpl->Add(this, item);
+}
+
+template void PKCTRList<CSegment>::Add(CSegment* item);

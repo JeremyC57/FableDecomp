@@ -1,23 +1,16 @@
-// Leaf: ?Find_00c367e0@T@@QAE_NPAX@Z
-// Name: Find_00c367e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (Find) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Find; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::Find (masked bytes equal to its named rows); T not determinable.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forward to a virtual (vtable slot 7) on the sub-object at this+4, passing `this`
-// through as the first argument. __fastcall this=ecx, arg=stack (ret 4).
-struct T;
-struct Sub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual bool Check(T* owner, void* arg);   // slot 7 -> call [edx+0x1c]
-};
-struct T {
-    void* pad0;
-    Sub* sub;
-    bool Find_00c367e0(void* arg);
-};
-bool T::Find_00c367e0(void* arg) {
-    return this->sub->Check(this, arg);
+// PKCTRList<CAmbientEmitter>::Find -- the list forwards to its container implementation at +4 (container slot 7, the list itself as the comparator)
+// Leaf: ?Find@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@PBV2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C367E0.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 7 of the abstract list vtable 0x012B50F0 (slots 0..3 _purecall, slot 4 its deleting destructor 0x00C36890). The item type is
+//   that of the landed PKCTRList<CAmbientEmitter>::ForEach 0x00C368C0 in slot 10 of the same table. Template, slot map and name evidence: libpk/PKCTRList.h.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?Find_00c367e0@T@@QAE_NPAX@Z.
+#include "libpk/PKCTRList.h"
+
+class CAmbientEmitter;           // the item type: the landed PKCTRList<CAmbientEmitter>::ForEach 0x00C368C0 in slot 10 of the same table
+
+template<class T> T* PKCTRList<T>::Find(const T* item)
+{
+    return static_cast<T*>(m_pImpl->Find(this, item));
 }
+
+template CAmbientEmitter* PKCTRList<CAmbientEmitter>::Find(const CAmbientEmitter* item);

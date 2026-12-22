@@ -8,6 +8,7 @@
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include "libpk/PKCBufferedReader.h"
 #include "libpk/PKCTRRedblackTree.h"
+#include "libpk/PKCTRKeyedList.h"
 #include "engine/CString.h"
 #include "rebuild_abi.h"
 // Descriptive names: original libpk symbols unavailable; see NAMING_EVIDENCE.
@@ -35,12 +36,16 @@ struct CSegment {
  unsigned long Offset;
  long Size;
  CString Name;
+ const CString& GetName() const { return Name; }   // descriptive: the key getter of the keyed list below; inline, no retail address
 };
+// The keyed list between PKCTRList<CSegment> and CSegmentList: native 012b4788 (deleting destructor C2DFC0, destructor C2DDE0,
+// comparators C2DF40/60/80/A0, TransferAllFrom C2DEB0, FindByKey C2DF20); the CSegmentList table inherits all but the destructor.
+typedef PKCTRKeyedList<CSegment, CString, &CSegment::GetName> CSegmentKeyedList;
 // Layout: native012b47d0 has the shared16-slot list prefix and two keyed-list
 // methods; C2E030 destroys the40-byte tree at+8 then the true list root.
-class CSegmentList:public PKCTRList<CSegment> {
+class CSegmentList:public CSegmentKeyedList {
 public:
- CSegmentList():PKCTRList<CSegment>(&Tree),Tree(0){}
+ CSegmentList():CSegmentKeyedList(&Tree),Tree(0){}
 #ifdef FABLE_RETAIL_CSEGMENTLIST_CTOR_ALLOCATOR
  // Native C2DFE0 (ret 4): impl4=&Tree8, vtable012b47d0, tree constructed C194F0 from the argument.
  CSegmentList(PKCTRAllocator* allocator);
@@ -51,12 +56,6 @@ public:
 #else
  virtual ~CSegmentList(){}
 #endif
- virtual int IsEqual(const void*,const void*)const;
- virtual int IsLess(const void*,const void*)const;
- virtual int IsKeyEqual(const void*,const void*)const;
- virtual int IsKeyLess(const void*,const void*)const;
- virtual void TransferAllFrom(PKCTRList<CSegment>*);
- virtual CSegment* FindByKey(const CString&);
  PKCTRRedblackTree Tree;
 };
 // Layout: C2DA20/C2DBE0 construct/destroy reader0,error7c,list80/tree88.

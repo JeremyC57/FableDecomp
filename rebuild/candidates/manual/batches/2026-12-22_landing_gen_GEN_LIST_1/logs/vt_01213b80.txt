@@ -1,0 +1,3 @@
+??_7CSegmentList@@6B@ retail vftable not found
+??_7CTypedListBase@@6B@ retail vftable not found
+GATE2 BAD

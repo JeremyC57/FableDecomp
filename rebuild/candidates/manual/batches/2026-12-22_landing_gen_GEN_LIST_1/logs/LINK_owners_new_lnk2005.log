@@ -1,0 +1,8 @@
+00c16f00.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c16f00.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16d90.obj
+00c17400.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c17640.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16d90.obj
+00c17640.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 00c16d90.obj
+00c2e030.obj : error LNK2005: "public: virtual __thiscall CSegmentList::~CSegmentList(void)" (??1CSegmentList@@UAE@XZ) already defined in 00c2da20.obj

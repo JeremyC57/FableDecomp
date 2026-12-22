@@ -1,5 +1,5 @@
 // CIndexMap_00c3ab50::Add(CLoadLog* log, void* value, unsigned long index) -- register a value under a numeric index: when the index is already present (slot-17 lookup) append "Index <n> already exists!" to a fresh line of the load log, otherwise insert a new {value, index} node (slot 9; a failed allocation inserts null)
-// Leaf: ?Add@CIndexMap_00c3ab50@@
+// Leaf: ?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00c3ab50, 122 bytes (+ int3 padding), __fastcall `ret 0Ch`.
 // Library: libpk audio bank loader (no PDB/RTTI); descriptive names. The map is a member of the bank reader (caller
 //   0x00C2E469 passes the reader's log, a value and the record's index); its twin instantiation is 0x00C3B0E0.

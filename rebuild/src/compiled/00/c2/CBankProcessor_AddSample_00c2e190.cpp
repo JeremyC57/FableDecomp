@@ -1,5 +1,5 @@
 // CBankProcessor::AddSample(const SSampleHeader* header) -- build the audio format of one bank sample record (wave format tag 1 PCM -> codec 0, 2 ADPCM -> 2, 0x69 Xbox ADPCM -> 1; any other tag logs "Unknown sample format for index <n>" and skips it), convert its loop points from samples to bytes, create the sample through the manager and register it under its index
-// Leaf: AddSample
+// Leaf: ?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E190, length 224 bytes (219 + int3 padding), __fastcall, `ret 4`.
 // Caller: the landed 0x00C2E270 (CChildListLoader::AddChildren: one call per item of the bank's sample list, stopping when
 //   the log at +8 reports a failure); its owner is the bank processor built at 0x00C2E0C0 and run by 0x00C2EB00.

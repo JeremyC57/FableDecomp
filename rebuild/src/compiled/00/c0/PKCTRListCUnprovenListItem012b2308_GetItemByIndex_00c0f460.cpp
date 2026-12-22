@@ -1,20 +1,16 @@
-// PKCTRList<CUnprovenListItem_012b2308>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4) for the index-th item (container slot 9)
-// Leaf: ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@J@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F460, 8 bytes, thiscall (`ret 4` in the callee), a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x24]`;
-//   int3 padding to the next start; referenced only by the three list vtables (cells 0x012B23xx / 0x012B24xx / 0x012B25xx at this slot).
-// Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B2308 (cell 0x012B233C: slots 0..3 _purecall,
-//   slot 4 its deleting destructor), the PKCTRList instance whose slot-13 forwarder this copy is; the concrete lists
-//   0x012B23F0, 0x012B2518 inherit it unchanged (their own cells at the same slot). The body reads
-//   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer_00c17b70 GetItemByIndex; the class family, slot map and
-//   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
-//   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+// PKCTRList<CDriverGroup>::GetItemByIndex -- the list forwards to its container implementation at +4 (container slot 9)
+// Leaf: ?GetItemByIndex@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F460.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B2308 (slots 0..3 _purecall, slot 4 its deleting destructor 0x00C0F490). The item type is
+//   that of the landed PKCTRList<CDriverGroup>::ForEach 0x00C0FAE0 in slot 10 of the same table. Template, slot map and name evidence: libpk/PKCTRList.h.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@J@Z.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b2308;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct CDriverGroup;           // the item type: the landed PKCTRList<CDriverGroup>::ForEach 0x00C0FAE0 in slot 10 of the same table
 
 template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 {
     return static_cast<T*>(m_pImpl->GetItemByIndex(index));
 }
 
-template CUnprovenListItem_012b2308* PKCTRList<CUnprovenListItem_012b2308>::GetItemByIndex(long);
+template CDriverGroup* PKCTRList<CDriverGroup>::GetItemByIndex(long);

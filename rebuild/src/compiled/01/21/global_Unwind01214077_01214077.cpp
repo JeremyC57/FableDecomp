@@ -7,4 +7,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214077, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c3/global_ReadBankData_00c30f60.cpp"

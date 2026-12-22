@@ -1,5 +1,5 @@
 // CBankProcessor::AddNumberTriggers() -- when a number-trigger registry is attached (+0x70), give every driver record of the bank data an event trigger under its number holding that driver; logs unknown drivers and duplicate trigger numbers
-// Leaf: AddNumberTriggers
+// Leaf: ?AddNumberTriggers@CBankProcessor@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E4D0, length 208 bytes (204 + int3 padding), __fastcall, plain `ret`.
 // Owner: the libpk bank processor (constructed at 0x00C2E0C0, run step by step by 0x00C2EB00, which tests the log's
 //   IsOk @ 0x00C307C0 after each step): data +0x00, sound manager +0x04, log +0x08, driver map +0x0C, sample map +0x3C,

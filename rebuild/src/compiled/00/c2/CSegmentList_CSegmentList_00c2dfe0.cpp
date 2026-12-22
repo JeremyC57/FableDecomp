@@ -15,12 +15,13 @@
 // constructor; the header's inline default constructor is the same body with a null allocator). Was local CVtable_012b47d0 /
 // CVtable_012b47d0_Base / CMember_00c194f0 models named by address. Descriptive name: libpk ships no PDB; the class is
 // CSegmentList by its vftable 0x012B47D0 (CSegmentFile.h), the parameter is PKCTRRedblackTree's constructor argument.
+// Class change (GEN5, 2026-12-22, kit GEN_LIST_1): between PKCTRList<CSegment> and CSegmentList stands the keyed list of the table 0x012B4788 now (libpk/CSegmentFile.h), so slots 0 to 3, 16 and 17 of the tables in this unit carry its names. The constructor of CSegmentList is unchanged.
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
 #define FABLE_RETAIL_CSEGMENTLIST_CTOR_ALLOCATOR
 #include "libpk/CSegmentFile.h"
 
 CSegmentList::CSegmentList(PKCTRAllocator* allocator)
-    : PKCTRList<CSegment>(&Tree)
+    : CSegmentKeyedList(&Tree)
     , Tree(allocator)
 {
 }

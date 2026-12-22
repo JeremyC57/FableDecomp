@@ -1,20 +1,16 @@
-// PKCTRList<CUnprovenListItem_012b4210>::GetCount() -- the number of items: asks its container implementation (+4) for its count (container slot 10)
-// Leaf: ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4210@@@@UAEJXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B000, 8 bytes, thiscall, a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x28]`;
-//   a new function start exposed by splitting the gap-scan row 0x00C2AFC0.
-// Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B4210 (cell 0x012B424C: slots 0..3 _purecall,
-//   slot 4 its deleting destructor), the PKCTRList instance whose slot-15 forwarder this copy is; the concrete lists
-//   0x012B4340, 0x012B4460 inherit it unchanged (their own cells at the same slot). The body reads
-//   container slot 10 (+0x28) of the +4 implementation, the landed PKCContainer_00c17b70 GetCount; the class family, slot map and
-//   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
-//   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+// PKCTRList<CGridCursor>::GetCount -- the list forwards to its container implementation at +4 (container slot 10)
+// Leaf: ?GetCount@?$PKCTRList@UCGridCursor@@@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B000.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B4210 (slots 0..3 _purecall, slot 4 its deleting destructor 0x00C2B010). The item type is
+//   that of the landed PKCTRList<CGridCursor>::ForEach 0x00C2B180 in slot 10 of the same table. Template, slot map and name evidence: libpk/PKCTRList.h.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4210@@@@UAEJXZ.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b4210;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct CGridCursor;           // the item type: the landed PKCTRList<CGridCursor>::ForEach 0x00C2B180 in slot 10 of the same table
 
 template <class T> long PKCTRList<T>::GetCount()
 {
     return m_pImpl->GetCount();
 }
 
-template long PKCTRList<CUnprovenListItem_012b4210>::GetCount();
+template long PKCTRList<CGridCursor>::GetCount();

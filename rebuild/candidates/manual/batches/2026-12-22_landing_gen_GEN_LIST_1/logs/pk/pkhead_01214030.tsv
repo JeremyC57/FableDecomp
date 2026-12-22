@@ -1,0 +1,5 @@
+# leaf ?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1588
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1590
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	strong	12	-	n	n	?LoadWaveBank_caller@@YAJPAVCSegmentFile@@@Z

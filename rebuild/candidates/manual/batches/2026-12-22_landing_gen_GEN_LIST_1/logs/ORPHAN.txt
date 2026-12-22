@@ -1,0 +1,56 @@
+orphan check: 51 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14473 live self addresses added)
+orphan check: 51 symbols lose their last address
+orphan check: 701 landed candidate objects
+orphan check: preprocessor cache 701 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 701 hits, 0 compiled ($S/orphan_cache)
+  ??_7CVtable_012b1ab0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b1ab0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c0f420@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c2afa0@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c2c030@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c2dd50@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c36820@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c37fd0@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c45180@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c0efa0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2acc0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2bf90@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2dcc0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c36790@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c37f40@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c450f0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c0f3e0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c238a0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c2bff0@T@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c367e0@T@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00c45140@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c2df20@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c0f3c0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c2af40@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c2bfd0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c2dcf0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c367c0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c37f70@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray_00c45120@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c0f3d0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c2af50@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c2bfe0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c2dd00@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c367d0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c37f80@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree_00c45130@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c09e80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c0f2f0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c23590@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c237b0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c2af80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_00c2dd30@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z: 0 landed objects define or reference it, 0 not cleared

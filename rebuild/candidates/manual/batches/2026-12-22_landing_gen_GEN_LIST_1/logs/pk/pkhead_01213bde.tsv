@@ -1,0 +1,16 @@
+# leaf ??1CSegmentFile@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	ADDR_CONFLICT(EQ)	00c2dcc0	b,c	pickany	7	7	y	y	??1?$PKCTRList@UCSegment@@@@UAE@XZ
+EQ	EQ	00c2dde0	a	pickany	7	7	y	y	??1?$PKCTRList@UCSegment@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSegment@@QAE@XZ
+EQ_AMBIG	EQ	00c2e030	b	pickany	73	73	n	y	??1CSegmentList@@UAE@XZ
+EQ_AMBIG	NEQ	01213b80	c	pickany	73	8	n	y	??1CSegmentList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L824
+EQ	EQ	01213b88	a2	static	10	-	n	y	__ehhandler$??1CSegmentList@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCSegmentList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSegment@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L856
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L857
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L869
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSegmentFile@@QAE@XZ

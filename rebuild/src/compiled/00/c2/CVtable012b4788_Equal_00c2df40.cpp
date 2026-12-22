@@ -1,19 +1,14 @@
-// CSegmentNameComparator::Equal(const CSegment* a, const CSegment* b) const -- whether items a and b have the same name
-// Leaf: ?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2DF40, thiscall (this unused), `ret 8`, int result widened from a bool.
-// Descriptive. Slot 0 at 012b4788 and 012b47d0 tests two values for equality. CSegmentFile.h places Name at +8 in the 12-byte segment allocated by 00c2da20. Slot comparisons call CString::Compare at 00c0bce0 on that field.
-// Callees: CString::Compare(const char*) const @ 0x00C0BCE0 (bound ?Compare@CString@@QBEHPBD@Z by the landed
-//   CNamedSet::Find 0x00C101D0), reached through MFC's inline comparison operators and `operator LPCTSTR`.
-// Shape: MFC's `operator==` / `operator<` return bool (`neg ; sbb al,al ; inc al` / `test ; setl cl`), widened to
-//   the int result with `movzx`.
-class CString {                                 // the libpk MFC-style string: one word
-public:
-    char* m_pchData;                            // +0x00
-    int Compare(const char* lpsz) const;        // 0x00C0BCE0
-    operator const char*() const { return m_pchData; }
-};
+// PKCTRKeyedList<CSegment, CString, &CSegment::GetName>::IsEqual -- whether two segments have the same name
+// Leaf: ?IsEqual@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2DF40.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 0 of the keyed list table 0x012B4788 and of 0x012B47D0, the table of the derived CSegmentList. Class, slot map and evidence: libpk/PKCTRKeyedList.h and libpk/CSegmentFile.h.
+// Shape: `operator==` / `operator<` return bool, widened to the int result; the getter is inlined.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z.
+#define FABLE_RETAIL_CSEGMENTFILE_PASS23
+#define FABLE_RETAIL_CSTRING_COMPARE
+#include "libpk/CSegmentFile.h"
 
-inline bool operator==(const CString& s1, const CString& s2)
+inline bool operator==(const CString& s1, const CString& s2)     // MFC's inline operators over CString::Compare
 {
     return s1.Compare(s2) == 0;
 }
@@ -22,23 +17,10 @@ inline bool operator<(const CString& s1, const CString& s2)
     return s1.Compare(s2) < 0;
 }
 
-struct CSegment;
-// libpk/CSegmentFile.h places CSegment::Name at +8. The shared CString header
-// lacks Compare, so this translation unit keeps the existing CString declaration.
-inline const CString& SegmentName(const CSegment* segment)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
 {
-    return *reinterpret_cast<const CString*>(reinterpret_cast<const char*>(segment) + 8);
+    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
 }
 
-class CSegmentNameComparator {                        // comparator; this unused (vtables 0x012B4788 / 0x012B47D0)
-public:
-    virtual int Equal(const CSegment* a, const CSegment* b) const;   // slot 0
-    virtual int Less(const CSegment* a, const CSegment* b) const;    // slot 1
-    virtual int EqualToKey(const CString& key, const CSegment* b) const;          // slot 2
-    virtual int LessThanKey(const CString& key, const CSegment* b) const;         // slot 3
-};
-
-int CSegmentNameComparator::Equal(const CSegment* a, const CSegment* b) const
-{
-    return SegmentName(a) == SegmentName(b);
-}
+template int PKCTRKeyedList<CSegment, CString, &CSegment::GetName>::IsEqual(const void* a, const void* b) const;

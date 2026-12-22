@@ -1,30 +1,15 @@
-#include "engine/C3DVector.h"
-// Leaf: ?Remove_00c09e80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
-// Name: Remove_00c09e80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (Remove) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Remove; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::Remove (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00c09e00 agree_descriptive PKCTRList<struct CListItem>.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-class CTCCreatureNavigation;
+// PKCTRList<CScriptHost>::Remove(CScriptHost* item) -- take the item out of the container implementation (+4, its slot 6)
+// Leaf: ?Remove@?$PKCTRList@VCScriptHost@@@@UAEXPAVCScriptHost@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C09E80, thiscall, `ret 4`.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of the list tables 0x012b1c00, 0x012b1c98, 0x012b1de0; slot 10 of the same tables, 0x00C0A3B0, is landed as PKCTRList<CScriptHost>::ForEach.
+//   Slot order and method names: libpk/PKCTRList.h. Was the generated link-only name Remove_00c09e80.
+#include "libpk/PKCTRList.h"
 
-struct Delegate {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual bool Check(CTCCreatureNavigation* orig, C3DVector* pos);
-};
+class CScriptHost;
 
-class CTCCreatureNavigation { public:
-    void* f0;
-    Delegate* ParentThing;
-};
-
-bool __fastcall Remove_00c09e80(CTCCreatureNavigation* self, int edx, C3DVector* pos)
+template <class T> void PKCTRList<T>::Remove(T* item)
 {
-    return self->ParentThing->Check(self, pos);
+    m_pImpl->Remove(this, item);
 }
+
+template void PKCTRList<CScriptHost>::Remove(CScriptHost* item);

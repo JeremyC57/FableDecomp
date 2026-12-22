@@ -1,0 +1,5 @@
+# leaf ??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1744
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1745
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1746
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z

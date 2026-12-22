@@ -1,0 +1,3 @@
+# leaf ?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1586
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z

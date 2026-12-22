@@ -1,0 +1,8 @@
+# leaf ??0CBufferedRangeReader@@QAE@PAXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0PKCBufferedReaderParams@@QAE@KKK@Z
+NEQ_AMBIG	NEQ	00c4bab0	b,c	pickany	19	76	n	n	??1PKCMailbox@@QAE@XZ
+NEQ_AMBIG	NEQ	01215cb0	c	pickany	19	8	n	n	??1PKCMailbox@@QAE@XZ
+NEQ_AMBIG	NEQ	00c4b270	b	pickany	20	137	n	n	??1PKCBufferedReader@@QAE@XZ
+NEQ_AMBIG	NEQ	01215db0	c	pickany	20	11	n	n	??1PKCBufferedReader@@QAE@XZ
+NEQ_AMBIG	NEQ	01215dbb	c	pickany	20	11	n	n	??1PKCBufferedReader@@QAE@XZ
+NEQ_AMBIG	NEQ	01215dc6	c	pickany	20	8	n	n	??1PKCBufferedReader@@QAE@XZ

@@ -1,0 +1,13 @@
+# leaf ?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0Callback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CBankSampleRecordReader@@QAE@PAUCBankData@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CriteriaCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	static	203	-	y	y	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1742
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1744
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CWaveDataReader@@QAE@PAUCBankData@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CSampleTableReader_012b4d40@@QAE@PAUCBankData@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1774
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1775
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z

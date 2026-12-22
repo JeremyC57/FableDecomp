@@ -1,0 +1,5 @@
+??_7?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail vftable not found
+??_7?$PKCTRList@UCSegment@@@@6B@ retail vftable not found
+??_7CSegmentList@@6B@ retail vftable not found
+??_7CTypedListBase@@6B@ retail vftable not found
+GATE2 BAD

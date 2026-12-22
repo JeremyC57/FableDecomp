@@ -1,0 +1,3 @@
+# leaf ?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1625
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z

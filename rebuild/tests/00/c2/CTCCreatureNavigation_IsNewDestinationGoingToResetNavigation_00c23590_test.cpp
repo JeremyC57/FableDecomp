@@ -1,60 +1,33 @@
-#include <stdio.h>
-
-class C3DVector { public: float x, y, z; };
-class CTCCreatureNavigation;
-
-struct Helper {
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual bool slot6(CTCCreatureNavigation* nav, C3DVector* pos) { return false; }
+// Behaviour test for 0x00C23590 (PKCTRList<CPooledResource>::Remove): the list hands the call to its container implementation (+4), slot 6, with itself and the item
+#include <cstdio>
+struct Container {              // recording stand-in for the container interface: which slot ran, with what
+    int slot; void* first; const void* second; void* result;
+    Container() : slot(-1), first(0), second(0), result(0) { }
+    virtual void MorphToArray(void* list) { slot = 2; first = list; }
+    virtual void MorphToTree(void* list) { slot = 3; first = list; }
+    virtual void Add(void* list, void* item) { slot = 5; first = list; second = item; }
+    virtual void Remove(void* list, void* item) { slot = 6; first = list; second = item; }
+    virtual void* FindByKey(void* list, const void* key) { slot = 8; first = list; second = key; return result; }
 };
-
-class CTCCreatureNavigation { public:
-    void* pad0;
-    Helper* nav;
+struct Item { int value; };
+struct Key { int value; };
+struct List {
+    Container* m_pImpl;
+    explicit List(Container* impl) : m_pImpl(impl) { }
+    virtual void MorphToArray() { m_pImpl->MorphToArray(this); }
+    virtual void MorphToTree() { m_pImpl->MorphToTree(this); }
+    virtual void Remove(Item* item) { m_pImpl->Remove(this, item); }
+    virtual void Add(Item* item) { m_pImpl->Add(this, item); }
+    virtual Item* FindByKey(const Key& key) { return static_cast<Item*>(m_pImpl->FindByKey(this, &key)); }
 };
-
-bool __fastcall Remove_00c23590(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
-{
-    return self->nav->slot6(self, pos);
-}
-
-static CTCCreatureNavigation* g_expect_nav;
-static C3DVector* g_expect_pos;
-static bool g_ret;
-static int g_called;
-
-struct HelperImpl : public Helper {
-    void v0() {} void v1() {} void v2() {} void v3() {} void v4() {} void v5() {}
-    bool slot6(CTCCreatureNavigation* nav, C3DVector* pos) {
-        g_called++;
-        if (nav != g_expect_nav) { printf("FAIL nav\n"); }
-        if (pos != g_expect_pos) { printf("FAIL pos\n"); }
-        return g_ret;
-    }
-};
-
 int main()
 {
-    HelperImpl h;
-    CTCCreatureNavigation obj; obj.pad0 = 0; obj.nav = &h;
-    C3DVector pos = {1.0f, 2.0f, 3.0f};
-
-    g_expect_nav = &obj; g_expect_pos = &pos;
-
-    g_ret = true; g_called = 0;
-    bool r1 = Remove_00c23590(&obj, 0, &pos);
-    g_ret = false;
-    bool r2 = Remove_00c23590(&obj, 0, &pos);
-
-    if (r1 == true && r2 == false && g_called == 2) {
-        printf("OK_00c23590\n");
-        return 0;
-    }
-    printf("BAD r1=%d r2=%d called=%d\n", (int)r1, (int)r2, g_called);
-    return 1;
+    Container container, other; List list(&container); Item item, next; Key key; item.value = next.value = key.value = 0;
+    bool ok = true;
+    list.Remove(&item); ok = ok && container.slot == 6 && container.first == &list && container.second == &item;
+    list.Remove(&next); ok = ok && container.second == &next;
+    ok = ok && other.slot == -1;
+    if (!ok) { std::printf("00c23590_TEST FAIL\n"); return 1; }
+    std::printf("OK_00c23590\n");
+    return 0;
 }

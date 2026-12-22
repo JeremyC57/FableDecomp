@@ -1,0 +1,4 @@
+# leaf ?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??8@YA_NABVCString@@0@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?SegmentName@@YAABVCString@@PBUCSegment@@@Z

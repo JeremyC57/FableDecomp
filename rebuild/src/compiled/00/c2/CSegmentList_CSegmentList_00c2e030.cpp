@@ -13,6 +13,7 @@
 // NF52 (round 7): moved onto libpk/CSegmentFile.h: retail's out-of-line copy of the header's inline virtual destructor (called by
 // ??_GCSegmentList 0x00C2E080 and the CSegmentFile EH funclets), defined here through the overlay opt-in
 // FABLE_RETAIL_CSEGMENTLIST_DTOR_OUTOFLINE. Was local CVtable_012b47d0 / CBase_012b1ab0 / PKCTRRedblackTree models named by address.
+// Class change (GEN5, 2026-12-22, kit GEN_LIST_1): between PKCTRList<CSegment> and CSegmentList stands the keyed list of the table 0x012B4788 now (libpk/CSegmentFile.h), so slots 0 to 3, 16 and 17 of the tables in this unit carry its names. The destructor of CSegmentList is unchanged.
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
 #define FABLE_RETAIL_CSEGMENTLIST_DTOR_OUTOFLINE
 #include "libpk/CSegmentFile.h"

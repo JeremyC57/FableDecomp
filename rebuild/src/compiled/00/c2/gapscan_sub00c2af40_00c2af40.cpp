@@ -1,23 +1,16 @@
-// Leaf: ?MorphToArray_00c2af40@T@@QAEXXZ
-// Name: MorphToArray_00c2af40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (MorphToArray) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::MorphToArray; later evidence replaces it.
-//   The body is an instance of PKCTRList<T>::MorphToArray (masked bytes equal to its named rows); T not determinable.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forward to vtable slot 2 of the sub-object pointer at this+0x4, passing
-// `this` as the argument. __fastcall this=ecx.
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void Do(T* p);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void MorphToArray_00c2af40();
-};
-#pragma pack(pop)
-void T::MorphToArray_00c2af40() { this->sub->Do(this); }
+// PKCTRList<CGridCursor>::MorphToArray -- the list forwards to its container implementation at +4 (container slot 2, the list itself as the comparator)
+// Leaf: ?MorphToArray@?$PKCTRList@UCGridCursor@@@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AF40.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 5 of the abstract list vtable 0x012B4210 (slots 0..3 _purecall, slot 4 its deleting destructor 0x00C2B010). The item type is
+//   that of the landed PKCTRList<CGridCursor>::ForEach 0x00C2B180 in slot 10 of the same table. Template, slot map and name evidence: libpk/PKCTRList.h.
+// Naming (GEN5, 2026-12-22, kit GEN_LIST_1): the self was ?MorphToArray_00c2af40@T@@QAEXXZ.
+#include "libpk/PKCTRList.h"
+
+struct CGridCursor;           // the item type: the landed PKCTRList<CGridCursor>::ForEach 0x00C2B180 in slot 10 of the same table
+
+template<class T> void PKCTRList<T>::MorphToArray()
+{
+    m_pImpl->MorphToArray(this);
+}
+
+template void PKCTRList<CGridCursor>::MorphToArray();

@@ -1,0 +1,381 @@
+addr       parity           behav  name
+00c088c0   RELOCATION_MATCH PASS   Visit
+00c0eaf0   RELOCATION_MATCH PASS   DeleteAllScripts
+00c0ec90   RELOCATION_MATCH PASS   PurgeUnreferencedOwners
+00c0f3c0   MATCH            PASS   MorphToArray
+00c0f440   MATCH            PASS   GetFirst
+00c0f470   MATCH            PASS   Reserve
+00c16310   WARN RELOC_NAME: ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z -> 00c0e770 labelled '_global::Alloc'
+00c16310   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c16310   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c16310   RELOCATION_MATCH PASS   Add16BitDriver
+00c165a0   WARN RELOC_NAME: ??0CScriptHost@@QAE@PAX@Z -> 00c0edf0 labelled '_global::CCombatAbilityStrafeDef_Clone'
+00c165a0   RELOCATION_MATCH PASS   PKCCustomDrivers
+00c16f00   WARN RELOC_NAME: ??1CSegmentFile@@QAE@XZ -> 00c2dbe0 labelled '_global::TeleportData_Destructor_WithUnwind'
+00c16f00   WARN RELOC_NAME: ?GetPosition@CSegmentFile@@QAEKXZ -> 00c2da10 labelled 'CGameScriptThing::GetPThingUniqueID'
+00c16f00   RELOCATION_MATCH PASS   ReadDeferredBank
+00c17400   WARN RELOC_NAME: ?RunBankProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z -> 00c16ce0 labelled 'RunProcessor'
+00c17400   RELOCATION_MATCH PASS   ReadMetadataBank
+00c1d7d0   RELOCATION_MATCH PASS   GetAlignedPosition
+00c1d850   RELOCATION_MATCH PASS   GetBlockCount
+00c1e080   RELOCATION_MATCH PASS   ~CMemorySample
+00c1e0d0   MATCH            PASS   IsCompressed
+00c1e5a0   RELOCATION_MATCH PASS   CDriver
+00c1ea20   MATCH            PASS   IsUnreferenced
+00c1eaa0   RELOCATION_MATCH PASS   CSample
+00c1ebf0   MATCH            PASS   Remove
+00c2acc0   RELOCATION_MATCH PASS   ~PKCTRList
+00c2afa0   MATCH            PASS   Add
+00c2afe0   MATCH            PASS   GetItemByIndex
+00c2bf90   RELOCATION_MATCH PASS   ~PKCTRList
+00c2c030   MATCH            PASS   Add
+00c2c070   MATCH            PASS   GetItemByIndex
+00c2d9c0   RELOCATION_MATCH PASS   OpenSegment
+00c2dbe0   WARN RELOC_NAME: ??1CBufferedRangeReader@@QAE@XZ -> 00c3a9d0 labelled 'std::_Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript::TeleportData>'
+00c2dbe0   WARN STANDIN_LEAF ??1CSegmentFile@@QAE@XZ (catalog _global::TeleportData_Destructor_WithUnwind; names another function)
+00c2dbe0   RELOCATION_MATCH PASS   TeleportData_Destructor_WithUnwind
+00c2dd00   MATCH            PASS   MorphToTree
+00c2deb0   MATCH            PASS   TransferAllFrom
+00c2dfe0   RELOCATION_MATCH PASS   CSegmentList
+00c2e2b0   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c2e2b0   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c2e2b0   WARN RELOC_NAME: ?SetStreamed@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc30 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c2e2b0   WARN RELOC_NAME: ?SetPositional@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc50 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c2e2b0   RELOCATION_MATCH PASS   AddDriver
+00c2eb00   RELOCATION_MATCH PASS   Load
+00c30e90   RELOCATION_MATCH PASS   HasWaveBankSegments
+00c367c0   MATCH            PASS   MorphToArray
+00c36840   MATCH            PASS   GetFirst
+00c36870   MATCH            PASS   Reserve
+00c37f70   MATCH            PASS   MorphToArray
+00c37ff0   MATCH            PASS   GetFirst
+00c38020   MATCH            PASS   Reserve
+00c3aa50   RELOCATION_MATCH PASS   SetRange
+00c3ab50   RELOCATION_MATCH PASS   Add
+00c3af90   RELOCATION_MATCH PASS   IsKeyEqual
+00c3b0c0   MATCH            PASS   SSampleIndexNode
+00c3b4d0   RELOCATION_MATCH PASS   IsEqual
+00c3b540   RELOCATION_MATCH PASS   IsKeyLess
+00c450f0   RELOCATION_MATCH PASS   ~PKCTRList
+00c45180   MATCH            PASS   Add
+00c451c0   MATCH            PASS   GetItemByIndex
+01211cc0   RELOCATION_MATCH PASS   Unwind@01211cc0
+01211dc1   RELOCATION_MATCH PASS   Unwind@01211dc1
+01211df3   RELOCATION_MATCH PASS   Unwind@01211df3
+01211e25   RELOCATION_MATCH PASS   Unwind@01211e25
+01211e82   RELOCATION_MATCH PASS   Unwind@01211e82
+01212928   RELOCATION_MATCH PASS   Unwind@01212928
+01213ba0   RELOCATION_MATCH PASS   Unwind@01213ba0
+01213bc8   RELOCATION_MATCH PASS   Unwind@01213bc8
+01213c1a   RELOCATION_MATCH PASS   Unwind@01213c1a
+0121406c   RELOCATION_MATCH PASS   Unwind@0121406c
+01214e75   RELOCATION_MATCH PASS   Unwind@01214e75
+
+WINS: 58
+  00c088c0 RELOCATION_MATCH CParam_012b1b70::?Visit@CParam_012b1b70@@UAEXPAX@Z
+  00c0eaf0 RELOCATION_MATCH CScriptHost::?DeleteAllScripts@CScriptHost@@QAEXXZ
+  00c0ec90 RELOCATION_MATCH CScriptHost::?PurgeUnreferencedOwners@CScriptHost@@QAEXXZ
+  00c0f3c0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCDriverGroup@@@@UAEXXZ
+  00c0f440 MATCH CVtable_012b2308::?GetFirst@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@XZ
+  00c0f470 MATCH PKCTRList<CUnprovenListItem_012b2308>::?Reserve@?$PKCTRList@UCDriverGroup@@@@UAEXJ@Z
+  00c16310 RELOCATION_MATCH PKCCustomDrivers::?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+  00c165a0 RELOCATION_MATCH PKCCustomDrivers::??0PKCCustomDrivers@@QAE@PAX@Z
+  00c16f00 RELOCATION_MATCH _global::?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+  00c17400 RELOCATION_MATCH _global::?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+  00c1d7d0 RELOCATION_MATCH CStreamedSample::?GetAlignedPosition@CStreamedSample@@QAEKXZ
+  00c1d850 RELOCATION_MATCH CStreamedSample::?GetBlockCount@CStreamedSample@@QAEKXZ
+  00c1e080 RELOCATION_MATCH CMemorySample::??1CMemorySample@@UAE@XZ
+  00c1e0d0 MATCH CMemorySample::?IsCompressed@CMemorySample@@UAEJXZ
+  00c1e5a0 RELOCATION_MATCH CDriver::??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z
+  00c1ea20 MATCH CSample::?IsUnreferenced@CSample@@QBE_NXZ
+  00c1eaa0 RELOCATION_MATCH CSample::??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z
+  00c1ebf0 MATCH CPtrArray<struct_CSample_*>::?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z
+  00c2acc0 RELOCATION_MATCH _global::??1?$PKCTRList@UCGridCursor@@@@UAE@XZ
+  00c2afa0 MATCH CVtable_012b4210::?Add@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z
+  00c2afe0 MATCH PKCTRList<CUnprovenListItem_012b4210>::?GetItemByIndex@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@J@Z
+  00c2bf90 RELOCATION_MATCH _global::??1?$PKCTRList@VCSoundEmitter@@@@UAE@XZ
+  00c2c030 MATCH CVtable_012b44c8::?Add@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z
+  00c2c070 MATCH PKCTRList<CUnprovenListItem_012b44c8>::?GetItemByIndex@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@J@Z
+  00c2d9c0 RELOCATION_MATCH CSegmentFile::?OpenSegment@CSegmentFile@@QAEJABVCString@@@Z
+  00c2dbe0 RELOCATION_MATCH _unattributed::??1CSegmentFile@@QAE@XZ
+  00c2dd00 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCSegment@@@@UAEXXZ
+  00c2deb0 MATCH _unattributed::?TransferAllFrom@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z
+  00c2dfe0 RELOCATION_MATCH CSegmentList::??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z
+  00c2e2b0 RELOCATION_MATCH CBankProcessor::?AddDriver@CBankProcessor@@QAEXPBUSDriverRecord@@@Z
+  00c2eb00 RELOCATION_MATCH CBankProcessor::?Load@CBankProcessor@@QAEXXZ
+  00c30e90 RELOCATION_MATCH _global::?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z
+  00c367c0 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ
+  00c36840 MATCH PKCTRList<CUnprovenListItem_012b50f0>::?GetFirst@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ
+  00c36870 MATCH PKCTRList<CUnprovenListItem_012b50f0>::?Reserve@?$PKCTRList@VCAmbientEmitter@@@@UAEXJ@Z
+  00c37f70 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCAmbientSource@@@@UAEXXZ
+  00c37ff0 MATCH PKCTRList<CUnprovenListItem_012b5298>::?GetFirst@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ
+  00c38020 MATCH PKCTRList<CUnprovenListItem_012b5298>::?Reserve@?$PKCTRList@VCAmbientSource@@@@UAEXJ@Z
+  00c3aa50 RELOCATION_MATCH CBufferedRangeReader::?SetRange@CBufferedRangeReader@@QAEJKK@Z
+  00c3ab50 RELOCATION_MATCH CIndexMap_00c3ab50::?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z
+  00c3af90 RELOCATION_MATCH CDriverIndexList::?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
+  00c3b0c0 MATCH SSampleIndexNode::??0SSampleIndexNode@@QAE@PAXK@Z
+  00c3b4d0 RELOCATION_MATCH CSampleIndexMap::?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
+  00c3b540 RELOCATION_MATCH CSampleIndexMap::?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
+  00c450f0 RELOCATION_MATCH _global::??1?$PKCTRList@VCAmbientEvent@@@@UAE@XZ
+  00c45180 MATCH CVtable_012b7bc8::?Add@?$PKCTRList@VCAmbientEvent@@@@UAEXPAVCAmbientEvent@@@Z
+  00c451c0 MATCH PKCTRList<CUnprovenListItem_012b7bc8>::?GetItemByIndex@?$PKCTRList@VCAmbientEvent@@@@UAEPAVCAmbientEvent@@J@Z
+  01211cc0 RELOCATION_MATCH _global::Unwind@01211cc0
+  01211dc1 RELOCATION_MATCH _global::Unwind@01211dc1
+  01211df3 RELOCATION_MATCH _global::?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+  01211e25 RELOCATION_MATCH _global::Unwind@01211e25
+  01211e82 RELOCATION_MATCH _global::?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z
+  01212928 RELOCATION_MATCH _global::Unwind@01212928
+  01213ba0 RELOCATION_MATCH _global::??0CSegmentFile@@QAE@PAXK@Z
+  01213bc8 RELOCATION_MATCH _global::??1CSegmentFile@@QAE@XZ
+  01213c1a RELOCATION_MATCH _global::?AddSampleNameTriggers@CBankProcessor@@QAEXXZ
+  0121406c RELOCATION_MATCH _global::Unwind@0121406c
+  01214e75 RELOCATION_MATCH _global::Unwind@01214e75
+addr       parity           behav  name
+00c09890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0ec10   RELOCATION_MATCH PASS   DestroyOwner
+00c0eef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0f3d0   MATCH            PASS   MorphToTree
+00c0f450   MATCH            PASS   GetLast
+00c0f480   MATCH            PASS   GetCount
+00c164b0   RELOCATION_MATCH PASS   RemoveDriver
+00c16d90   WARN RELOC_NAME: ?RunBankProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z -> 00c16ce0 labelled 'RunProcessor'
+00c16d90   RELOCATION_MATCH PASS   ProcessBankEntry
+00c17260   RELOCATION_MATCH PASS   LoadBank
+00c17640   WARN RELOC_NAME: ??0CLoadLog@@QAE@XZ -> 00c308f0 labelled 'CThingGraphicByPassFlagState::CThingGraphicByPassFlagState'
+00c17640   WARN RELOC_NAME: ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCScriptHost@@PBGPBUSBankRequest@@@Z -> 00c174a0 labelled '_global::LoadBankFile'
+00c17640   WARN RELOC_NAME: ?SetSourceName@CLoadLog@@QAEXPBD@Z -> 00c308a0 labelled 'CVtable_012b4c28::CVtable_012b4c28'
+00c17640   WARN RELOC_NAME: ??1CLoadLog@@UAE@XZ -> 00c30940 labelled '_global::Destructor_IterateDelete_Cleanup'
+00c17640   RELOCATION_MATCH PASS   OpenBankFile
+00c1d7f0   RELOCATION_MATCH PASS   GetPaddedSize
+00c1d9a0   MATCH            PASS   GetHeaderSize
+00c1e090   MATCH            PASS   CopyData
+00c1e0e0   MATCH            PASS   GetStreamPosition
+00c1e9c0   RELOCATION_MATCH PASS   GetStreamBlockPrefix
+00c1ea50   MATCH            PASS   ReadIntoBuffer
+00c1eb10   RELOCATION_MATCH PASS   ~CSample
+00c1eee0   RELOCATION_MATCH PASS   CEventTriggerRef
+00c2af40   MATCH            PASS   MorphToArray
+00c2afc0   MATCH            PASS   GetFirst
+00c2aff0   MATCH            PASS   Reserve
+00c2bfd0   MATCH            PASS   MorphToArray
+00c2c050   MATCH            PASS   GetFirst
+00c2c080   MATCH            PASS   Reserve
+00c2da00   RELOCATION_MATCH PASS   Read
+00c2dcc0   RELOCATION_MATCH PASS   ~PKCTRList
+00c2dd50   MATCH            PASS   Add
+00c2df20   MATCH            PASS   FindByKey
+00c2e030   RELOCATION_MATCH PASS   ~CSegmentList
+00c2e4d0   WARN RELOC_NAME: ??0CEventTriggerRef@@QAE@PAUCItemDispatcher@@J@Z -> 00c1ee60 labelled 'CItemAction::CItemAction'
+00c2e4d0   RELOCATION_MATCH PASS   AddNumberTriggers
+00c30180   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c30180
+00c30f60   WARN RELOC_NAME: ??1CSegmentFile@@QAE@XZ -> 00c2dbe0 labelled '_global::TeleportData_Destructor_WithUnwind'
+00c30f60   WARN RELOC_NAME: ?GetPosition@CSegmentFile@@QAEKXZ -> 00c2da10 labelled 'CGameScriptThing::GetPThingUniqueID'
+00c30f60   RELOCATION_MATCH PASS   ReadBankData
+00c367d0   MATCH            PASS   MorphToTree
+00c36850   MATCH            PASS   GetLast
+00c36880   MATCH            PASS   GetCount
+00c37f80   MATCH            PASS   MorphToTree
+00c38000   MATCH            PASS   GetLast
+00c38030   MATCH            PASS   GetCount
+00c3aac0   RELOCATION_MATCH PASS   CBufferedRangeReader
+00c3af40   RELOCATION_MATCH PASS   IsEqual
+00c3afb0   RELOCATION_MATCH PASS   IsKeyLess
+00c3b0e0   RELOCATION_MATCH PASS   Add
+00c3b500   RELOCATION_MATCH PASS   IsLess
+00c3bb50   RELOCATION_MATCH PASS   Load
+00c45120   MATCH            PASS   MorphToArray
+00c451a0   MATCH            PASS   GetFirst
+00c451d0   MATCH            PASS   Reserve
+01211cd2   RELOCATION_MATCH PASS   Unwind@01211cd2
+01211dd3   RELOCATION_MATCH PASS   Unwind@01211dd3
+01211dfe   RELOCATION_MATCH PASS   Unwind@01211dfe
+01211e30   RELOCATION_MATCH PASS   Unwind@01211e30
+01212915   RELOCATION_MATCH PASS   Unwind@01212915
+01213b60   RELOCATION_MATCH PASS   Unwind@01213b60
+01213ba8   RELOCATION_MATCH PASS   Unwind@01213ba8
+01213bd0   RELOCATION_MATCH PASS   Unwind@01213bd0
+01214030   RELOCATION_MATCH PASS   Unwind@01214030
+01214077   RELOCATION_MATCH PASS   Unwind@01214077
+00c1e0f0   WARN STANDIN_LEAF ??_GCMemorySample@@UAEPAXI@Z (catalog CVtable_012b33a4::`scalar deleting destructor'; names another function)
+00c1e0f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 58
+  00c09890 RELOCATION_MATCH CVtable_012b1ab0::??_GCTypedListBase@@UAEPAXI@Z
+  00c0ec10 RELOCATION_MATCH CScriptHost::?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z
+  00c0eef0 RELOCATION_MATCH _global::??_GCDriver@@QAEPAXI@Z
+  00c0f3d0 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCDriverGroup@@@@UAEXXZ
+  00c0f450 MATCH PKCTRList<CUnprovenListItem_012b2308>::?GetLast@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@XZ
+  00c0f480 MATCH PKCTRList<CUnprovenListItem_012b2308>::?GetCount@?$PKCTRList@UCDriverGroup@@@@UAEJXZ
+  00c164b0 RELOCATION_MATCH PKCCustomDrivers::?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+  00c16d90 RELOCATION_MATCH _global::?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z
+  00c17260 RELOCATION_MATCH _global::?LoadBank@@YGXPAVCLoadLog@@PAXPAUCRequest_00c09110@@@Z
+  00c17640 RELOCATION_MATCH _global::?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z
+  00c1d7f0 RELOCATION_MATCH CStreamedSample::?GetPaddedSize@CStreamedSample@@QAEKXZ
+  00c1d9a0 MATCH CSample::?GetHeaderSize@CSample@@UAEJXZ
+  00c1e090 MATCH CMemorySample::?CopyData@CMemorySample@@UAEJPAX@Z
+  00c1e0e0 MATCH CSample::?GetStreamPosition@CSample@@UAEJXZ
+  00c1e9c0 RELOCATION_MATCH CSample::?GetStreamBlockPrefix@CSample@@QAEJXZ
+  00c1ea50 MATCH CSample::?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+  00c1eb10 RELOCATION_MATCH CSample::??1CSample@@UAE@XZ
+  00c1eee0 RELOCATION_MATCH CEventTriggerRef::??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z
+  00c2af40 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCGridCursor@@@@UAEXXZ
+  00c2afc0 MATCH PKCTRList<CUnprovenListItem_012b4210>::?GetFirst@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ
+  00c2aff0 MATCH PKCTRList<CUnprovenListItem_012b4210>::?Reserve@?$PKCTRList@UCGridCursor@@@@UAEXJ@Z
+  00c2bfd0 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ
+  00c2c050 MATCH PKCTRList<CUnprovenListItem_012b44c8>::?GetFirst@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ
+  00c2c080 MATCH PKCTRList<CUnprovenListItem_012b44c8>::?Reserve@?$PKCTRList@VCSoundEmitter@@@@UAEXJ@Z
+  00c2da00 RELOCATION_MATCH CSegmentFile::?Read@CSegmentFile@@QAEHPAXH@Z
+  00c2dcc0 RELOCATION_MATCH _global::??1?$PKCTRList@UCSegment@@@@UAE@XZ
+  00c2dd50 MATCH CVtable_012b4740::?Add@?$PKCTRList@UCSegment@@@@UAEXPAUCSegment@@@Z
+  00c2df20 MATCH CVtable_012b4788::?FindByKey@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAUCSegment@@ABVCString@@@Z
+  00c2e030 RELOCATION_MATCH CSegmentList::??1CSegmentList@@UAE@XZ
+  00c2e4d0 RELOCATION_MATCH CBankProcessor::?AddNumberTriggers@CBankProcessor@@QAEXXZ
+  00c30180 MATCH _unattributed::?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
+  00c30f60 RELOCATION_MATCH _global::?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z
+  00c367d0 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ
+  00c36850 MATCH PKCTRList<CUnprovenListItem_012b50f0>::?GetLast@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ
+  00c36880 MATCH PKCTRList<CUnprovenListItem_012b50f0>::?GetCount@?$PKCTRList@VCAmbientEmitter@@@@UAEJXZ
+  00c37f80 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCAmbientSource@@@@UAEXXZ
+  00c38000 MATCH PKCTRList<CUnprovenListItem_012b5298>::?GetLast@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ
+  00c38030 MATCH PKCTRList<CUnprovenListItem_012b5298>::?GetCount@?$PKCTRList@VCAmbientSource@@@@UAEJXZ
+  00c3aac0 RELOCATION_MATCH CBufferedRangeReader::??0CBufferedRangeReader@@QAE@PAXK@Z
+  00c3af40 RELOCATION_MATCH CDriverIndexList::?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+  00c3afb0 RELOCATION_MATCH CDriverIndexList::?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z
+  00c3b0e0 RELOCATION_MATCH CSampleIndexMap::?Add@CSampleIndexMap@@QAEXPAVCLoadLog@@PAXK@Z
+  00c3b500 RELOCATION_MATCH CSampleIndexMap::?IsLess@CSampleIndexMap@@UBEHPBX0@Z
+  00c3bb50 RELOCATION_MATCH CAudioBankTableReader::?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z
+  00c45120 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCAmbientEvent@@@@UAEXXZ
+  00c451a0 MATCH PKCTRList<CUnprovenListItem_012b7bc8>::?GetFirst@?$PKCTRList@VCAmbientEvent@@@@UAEPAVCAmbientEvent@@XZ
+  00c451d0 MATCH PKCTRList<CUnprovenListItem_012b7bc8>::?Reserve@?$PKCTRList@VCAmbientEvent@@@@UAEXJ@Z
+  01211cd2 RELOCATION_MATCH _global::Unwind@01211cd2
+  01211dd3 RELOCATION_MATCH _global::Unwind@01211dd3
+  01211dfe RELOCATION_MATCH _global::?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+  01211e30 RELOCATION_MATCH _global::Unwind@01211e30
+  01212915 RELOCATION_MATCH _global::Unwind@01212915
+  01213b60 RELOCATION_MATCH _global::??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z
+  01213ba8 RELOCATION_MATCH _global::??0CSegmentFile@@QAE@PAXK@Z
+  01213bd0 RELOCATION_MATCH _global::??1CSegmentFile@@QAE@XZ
+  01214030 RELOCATION_MATCH _global::Unwind@01214030
+  01214077 RELOCATION_MATCH _global::Unwind@01214077
+  00c1e0f0 RELOCATION_MATCH CVtable_012b33a4::??_GCMemorySample@@UAEPAXI@Z
+addr       parity           behav  name
+00c0ead0   RELOCATION_MATCH PASS   DeleteDriver
+00c0ec60   RELOCATION_MATCH PASS   ClearAll
+00c0efa0   RELOCATION_MATCH PASS   ~PKCTRList
+00c0f420   MATCH            PASS   Add
+00c0f460   MATCH            PASS   GetItemByIndex
+00c0f5d0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c0f5d0
+00c16580   RELOCATION_MATCH PASS   ~PKCCustomDrivers
+00c16e10   RELOCATION_MATCH PASS   ReadBankInfoCount
+00c172f0   WARN RELOC_NAME: ??0CLoadLog@@QAE@XZ -> 00c308f0 labelled 'CThingGraphicByPassFlagState::CThingGraphicByPassFlagState'
+00c172f0   WARN RELOC_NAME: ?SetSourceName@CLoadLog@@QAEXPBD@Z -> 00c308a0 labelled 'CVtable_012b4c28::CVtable_012b4c28'
+00c172f0   WARN RELOC_NAME: ??1CLoadLog@@UAE@XZ -> 00c30940 labelled '_global::Destructor_IterateDelete_Cleanup'
+00c172f0   WARN RELOC_NAME: ??1PKCAutoFile@@QAE@XZ -> 00c31d90 labelled 'NUISystem::CChangingStateComponent::AddChildDynamically'
+00c172f0   RELOCATION_MATCH PASS   Process_00c172f0
+00c17800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c1d810   RELOCATION_MATCH PASS   GetReadLength
+00c1e050   RELOCATION_MATCH PASS   CMemorySample
+00c1e0c0   MATCH            PASS   IsStreamed
+00c1e260   RELOCATION_MATCH PASS   ~CDriver
+00c1e9f0   RELOCATION_MATCH PASS   GetStreamBlockPadding
+00c1ea80   RELOCATION_MATCH PASS   GetPaddedSize
+00c1eb30   RELOCATION_MATCH PASS   Grow
+00c1f4e0   RELOCATION_MATCH PASS   InsertDriver
+00c2af50   MATCH            PASS   MorphToTree
+00c2afd0   MATCH            PASS   GetLast
+00c2b000   MATCH            PASS   GetCount
+00c2bfe0   MATCH            PASS   MorphToTree
+00c2c060   MATCH            PASS   GetLast
+00c2c090   MATCH            PASS   GetCount
+00c2da20   RELOCATION_MATCH PASS   CSegmentFile
+00c2dcf0   MATCH            PASS   MorphToArray
+00c2dde0   RELOCATION_MATCH PASS   ~PKCTRKeyedList
+00c2dfc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2e080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2e610   RELOCATION_MATCH PASS   AddSampleNameTriggers
+00c30ca0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c30ca0
+00c36790   RELOCATION_MATCH PASS   ~PKCTRList
+00c36820   MATCH            PASS   Add
+00c36860   MATCH            PASS   GetItemByIndex
+00c37f40   RELOCATION_MATCH PASS   ~PKCTRList
+00c37fd0   MATCH            PASS   Add
+00c38010   MATCH            PASS   GetItemByIndex
+00c3a9c0   MATCH            PASS   Reset
+00c3ab20   MATCH            PASS   GetKey
+00c3af70   RELOCATION_MATCH PASS   IsLess
+00c3b0b0   MATCH            PASS   GetKey
+00c3b440   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c3b440
+00c3b520   RELOCATION_MATCH PASS   IsKeyEqual
+00c3bcb0   RELOCATION_MATCH PASS   LoadCriteria
+00c45130   MATCH            PASS   MorphToTree
+00c451b0   MATCH            PASS   GetLast
+00c451e0   MATCH            PASS   GetCount
+01211ce4   RELOCATION_MATCH PASS   Unwind@01211ce4
+01211de8   RELOCATION_MATCH PASS   Unwind@01211de8
+01211e13   RELOCATION_MATCH PASS   Unwind@01211e13
+01211e45   RELOCATION_MATCH PASS   Unwind@01211e45
+0121291d   RELOCATION_MATCH PASS   Unwind@0121291d
+01213b80   RELOCATION_MATCH PASS   Unwind@01213b80
+01213bb0   RELOCATION_MATCH PASS   Unwind@01213bb0
+01213bde   RELOCATION_MATCH PASS   Unwind@01213bde
+01214049   RELOCATION_MATCH PASS   Unwind@01214049
+01214e60   RELOCATION_MATCH PASS   Unwind@01214e60
+
+WINS: 57
+  00c0ead0 RELOCATION_MATCH CScriptHost::?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z
+  00c0ec60 RELOCATION_MATCH CScriptHost::?ClearAll@CScriptHost@@QAEXXZ
+  00c0efa0 RELOCATION_MATCH _global::??1?$PKCTRList@UCDriverGroup@@@@UAE@XZ
+  00c0f420 MATCH CVtable_012b2308::?Add@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z
+  00c0f460 MATCH PKCTRList<CUnprovenListItem_012b2308>::?GetItemByIndex@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@J@Z
+  00c0f5d0 MATCH _unattributed::?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+  00c16580 RELOCATION_MATCH PKCCustomDrivers::??1PKCCustomDrivers@@QAE@XZ
+  00c16e10 RELOCATION_MATCH _global::?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z
+  00c172f0 RELOCATION_MATCH _global::?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z
+  00c17800 RELOCATION_MATCH CBankData::??_GCBankData@@QAEPAXI@Z
+  00c1d810 RELOCATION_MATCH CStreamedSample::?GetReadLength@CStreamedSample@@QAEKXZ
+  00c1e050 RELOCATION_MATCH CMemorySample::??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z
+  00c1e0c0 MATCH CMemorySample::?IsStreamed@CMemorySample@@UAEJXZ
+  00c1e260 RELOCATION_MATCH CDriver::??1CDriver@@QAE@XZ
+  00c1e9f0 RELOCATION_MATCH CSample::?GetStreamBlockPadding@CSample@@QAEJXZ
+  00c1ea80 RELOCATION_MATCH CSample::?GetPaddedSize@CSample@@QAEJXZ
+  00c1eb30 RELOCATION_MATCH CPtrArray<struct_CSample_*>::?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z
+  00c1f4e0 RELOCATION_MATCH CEventTriggerRef::?InsertDriver@CEventTriggerRef@@QAEJKPAX@Z
+  00c2af50 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCGridCursor@@@@UAEXXZ
+  00c2afd0 MATCH PKCTRList<CUnprovenListItem_012b4210>::?GetLast@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ
+  00c2b000 MATCH PKCTRList<CUnprovenListItem_012b4210>::?GetCount@?$PKCTRList@UCGridCursor@@@@UAEJXZ
+  00c2bfe0 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ
+  00c2c060 MATCH PKCTRList<CUnprovenListItem_012b44c8>::?GetLast@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ
+  00c2c090 MATCH PKCTRList<CUnprovenListItem_012b44c8>::?GetCount@?$PKCTRList@VCSoundEmitter@@@@UAEJXZ
+  00c2da20 RELOCATION_MATCH CSegmentFile::??0CSegmentFile@@QAE@PAXK@Z
+  00c2dcf0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCSegment@@@@UAEXXZ
+  00c2dde0 RELOCATION_MATCH PKCTRList<CSegment>::??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+  00c2dfc0 RELOCATION_MATCH PKCTRList<CSegment>::??_G?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z
+  00c2e080 RELOCATION_MATCH CSegmentList::??_GCSegmentList@@UAEPAXI@Z
+  00c2e610 RELOCATION_MATCH CBankProcessor::?AddSampleNameTriggers@CBankProcessor@@QAEXXZ
+  00c30ca0 MATCH _unattributed::?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+  00c36790 RELOCATION_MATCH _global::??1?$PKCTRList@VCAmbientEmitter@@@@UAE@XZ
+  00c36820 MATCH CVtable_012b50f0::?Add@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z
+  00c36860 MATCH PKCTRList<CUnprovenListItem_012b50f0>::?GetItemByIndex@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@J@Z
+  00c37f40 RELOCATION_MATCH _global::??1?$PKCTRList@VCAmbientSource@@@@UAE@XZ
+  00c37fd0 MATCH CVtable_012b5298::?Add@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z
+  00c38010 MATCH PKCTRList<CUnprovenListItem_012b5298>::?GetItemByIndex@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@J@Z
+  00c3a9c0 MATCH CBufferedRangeReader::?Reset@CBufferedRangeReader@@QAEXXZ
+  00c3ab20 MATCH SDriverIndexNode::?GetKey@SDriverIndexNode@@QBEABKXZ
+  00c3af70 RELOCATION_MATCH CDriverIndexList::?IsLess@CDriverIndexList@@UBEHPBX0@Z
+  00c3b0b0 MATCH SSampleIndexNode::?GetKey@SSampleIndexNode@@QBEABKXZ
+  00c3b440 MATCH _unattributed::?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
+  00c3b520 RELOCATION_MATCH CSampleIndexMap::?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
+  00c3bcb0 RELOCATION_MATCH CAudioBankTableReader::?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z
+  00c45130 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCAmbientEvent@@@@UAEXXZ
+  00c451b0 MATCH PKCTRList<CUnprovenListItem_012b7bc8>::?GetLast@?$PKCTRList@VCAmbientEvent@@@@UAEPAVCAmbientEvent@@XZ
+  00c451e0 MATCH PKCTRList<CUnprovenListItem_012b7bc8>::?GetCount@?$PKCTRList@VCAmbientEvent@@@@UAEJXZ
+  01211ce4 RELOCATION_MATCH _global::Unwind@01211ce4
+  01211de8 RELOCATION_MATCH _global::?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+  01211e13 RELOCATION_MATCH _global::Unwind@01211e13
+  01211e45 RELOCATION_MATCH _global::Unwind@01211e45
+  0121291d RELOCATION_MATCH _global::Unwind@0121291d
+  01213b80 RELOCATION_MATCH _global::??1CSegmentList@@UAE@XZ
+  01213bb0 RELOCATION_MATCH _global::??0CSegmentFile@@QAE@PAXK@Z
+  01213bde RELOCATION_MATCH _global::??1CSegmentFile@@QAE@XZ
+  01214049 RELOCATION_MATCH _global::Unwind@01214049
+  01214e60 RELOCATION_MATCH _global::Unwind@01214e60

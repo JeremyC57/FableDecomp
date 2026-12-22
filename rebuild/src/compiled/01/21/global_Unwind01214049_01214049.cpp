@@ -7,4 +7,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214049, oracle length 25 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x19) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c3/global_HasWaveBankSegments_00c30e90.cpp"

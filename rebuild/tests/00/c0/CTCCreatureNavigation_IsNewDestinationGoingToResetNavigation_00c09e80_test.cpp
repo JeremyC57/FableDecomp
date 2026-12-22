@@ -1,75 +1,33 @@
+// Behaviour test for 0x00C09E80 (PKCTRList<CScriptHost>::Remove): the list hands the call to its container implementation (+4), slot 6, with itself and the item
 #include <cstdio>
-
-class C3DVector { public: float x, y, z; };
-class CTCCreatureNavigation;
-
-// Model the delegate as a raw vtable pointer object so the test is fully
-// self-contained (no undefined base-class virtuals to link).
-struct Delegate {
-    void** vptr;
+struct Container {              // recording stand-in for the container interface: which slot ran, with what
+    int slot; void* first; const void* second; void* result;
+    Container() : slot(-1), first(0), second(0), result(0) { }
+    virtual void MorphToArray(void* list) { slot = 2; first = list; }
+    virtual void MorphToTree(void* list) { slot = 3; first = list; }
+    virtual void Add(void* list, void* item) { slot = 5; first = list; second = item; }
+    virtual void Remove(void* list, void* item) { slot = 6; first = list; second = item; }
+    virtual void* FindByKey(void* list, const void* key) { slot = 8; first = list; second = key; return result; }
 };
-
-class CTCCreatureNavigation { public:
-    void* f0;
-    Delegate* ParentThing;
+struct Item { int value; };
+struct Key { int value; };
+struct List {
+    Container* m_pImpl;
+    explicit List(Container* impl) : m_pImpl(impl) { }
+    virtual void MorphToArray() { m_pImpl->MorphToArray(this); }
+    virtual void MorphToTree() { m_pImpl->MorphToTree(this); }
+    virtual void Remove(Item* item) { m_pImpl->Remove(this, item); }
+    virtual void Add(Item* item) { m_pImpl->Add(this, item); }
+    virtual Item* FindByKey(const Key& key) { return static_cast<Item*>(m_pImpl->FindByKey(this, &key)); }
 };
-
-// The tested forwarder, modelled with a manual vtable dispatch that matches
-// retail: ecx=this->f4, args (this, v) on the stack, slot 6 (offset 0x18).
-typedef bool (__fastcall *Vfn6)(Delegate* self, int edx, CTCCreatureNavigation* orig, C3DVector* pos);
-
-bool __fastcall Remove_00c09e80(CTCCreatureNavigation* self, int edx, C3DVector* pos)
-{
-    Delegate* d = self->ParentThing;
-    Vfn6 fn = (Vfn6)d->vptr[6];
-    return fn(d, 0, self, pos);
-}
-
-static Delegate* g_expect_self;
-static CTCCreatureNavigation* g_expect_orig;
-static C3DVector* g_expect_vec;
-static bool g_ret;
-static int g_hits;
-
-static bool __fastcall Check(Delegate* self, int edx, CTCCreatureNavigation* orig, C3DVector* pos)
-{
-    g_hits++;
-    if (self != g_expect_self) { printf("BAD self\n"); return false; }
-    if (orig != g_expect_orig) { printf("BAD orig\n"); return false; }
-    if (pos != g_expect_vec) { printf("BAD vec\n"); return false; }
-    return g_ret;
-}
-
 int main()
 {
-    void* vt[16];
-    for (int i = 0; i < 16; i++) vt[i] = 0;
-    vt[6] = (void*)&Check;
-
-    Delegate d;
-    d.vptr = vt;
-
-    CTCCreatureNavigation nav;
-    nav.f0 = 0;
-    nav.ParentThing = &d;
-
-    C3DVector vec; vec.x = 1; vec.y = 2; vec.z = 3;
-
-    g_expect_self = &d;
-    g_expect_orig = &nav;
-    g_expect_vec = &vec;
-    g_hits = 0;
-
-    g_ret = true;
-    bool r1 = Remove_00c09e80(&nav, 0, &vec);
-
-    g_ret = false;
-    bool r2 = Remove_00c09e80(&nav, 0, &vec);
-
-    if (r1 == true && r2 == false && g_hits == 2) {
-        printf("OK_00c09e80\n");
-        return 0;
-    }
-    printf("FAIL r1=%d r2=%d hits=%d\n", (int)r1, (int)r2, g_hits);
-    return 1;
+    Container container, other; List list(&container); Item item, next; Key key; item.value = next.value = key.value = 0;
+    bool ok = true;
+    list.Remove(&item); ok = ok && container.slot == 6 && container.first == &list && container.second == &item;
+    list.Remove(&next); ok = ok && container.second == &next;
+    ok = ok && other.slot == -1;
+    if (!ok) { std::printf("00c09e80_TEST FAIL\n"); return 1; }
+    std::printf("OK_00c09e80\n");
+    return 0;
 }

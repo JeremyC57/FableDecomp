@@ -1,0 +1,4 @@
+# leaf ?AddSampleNameTriggers@CBankProcessor@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1442
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AddSampleNameTriggers@CBankProcessor@@QAEXXZ

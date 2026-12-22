@@ -38,6 +38,11 @@ public:
         LIB_ASSERT(m_pchData != NULL)
         return ((CStringData*)m_pchData)-1;
     }
+#ifdef FABLE_RETAIL_CSTRING_COMPARE
+    // libpk keyed-list comparators (0x00C2DF40 family): MFC's Compare and operator LPCTSTR, as those rows' local models had them. Declaration and inline conversion only.
+    int Compare(const char* lpsz) const;                     // 0x00C0BCE0 ?Compare@CString@@QBEHPBD@Z
+    operator const char*() const { return m_pchData; }
+#endif
 #ifdef FABLE_RETAIL_CSEGMENTFILE_PASS23
     // Original MFC signature and native C0C200; existing bindings agree on const CString&.
     const CString& operator=(const char* text);

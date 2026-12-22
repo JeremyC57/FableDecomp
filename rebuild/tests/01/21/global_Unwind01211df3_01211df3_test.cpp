@@ -255,12 +255,17 @@ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;
  int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
  int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
  int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
+#define KEYED_COMPARATORS(K) \
+ template<> int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
+ template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
+ template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
+ template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
 COMPARATORS(CLoadLog)
-COMPARATORS(CSegmentList)
+KEYED_COMPARATORS(CSegmentKeyedList)
 void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
 CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
-void CSegmentList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
-CSegment* CSegmentList::FindByKey(const CString&){assert(false);return 0;}
+template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
+template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
 template<class T> void PKCTRList<T>::Add(T*){assert(false);}
 template<class T> void PKCTRList<T>::Remove(T*){assert(false);}
 template<class T> void PKCTRList<T>::MorphToArray(){assert(false);}
