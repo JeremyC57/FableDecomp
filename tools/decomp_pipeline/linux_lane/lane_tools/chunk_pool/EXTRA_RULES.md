@@ -1885,3 +1885,5 @@ The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits 
   classes. That passes only while the verdict is HEAD's, line for line. A kit that renames such a class changes the line, and the gate stops at step 6. Before the hand-over run
   `link_first/coordinator/nortti.sh KIT write` (or `vtscan.sh KIT OBJDIR` for a quick look at HEAD's name tables): it reads every slot against the retail table and writes VT_ACCEPT.tsv and logs/vt_<address>.expected.
   A record is only for tables whose slots were read and agree; a slot that disagrees is fixed, never recorded.
+  This is about tables without RTTI. With RTTI one more record is allowed (GEN_GDEL_2 0x00B3ACD0; account B, 0x006CD890): the slot has the home's name and only the unit's own
+  pick-any copy of a base class's `??_G` differs from the home, that copy is IDENTICAL to the one in HEAD's object, it is the only BAD slot line, and a T3 line names it.
