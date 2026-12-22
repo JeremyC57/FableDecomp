@@ -1,0 +1,2 @@
+source	address	unit	reason
+B_STRONG_14	0x009E6530	pick-any debt (copy)	unreferenced pick-any NEQ copy ??MCCharString@@QBE_NABV0@@Z gained by row 0x009F03B0 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x009A80B0's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

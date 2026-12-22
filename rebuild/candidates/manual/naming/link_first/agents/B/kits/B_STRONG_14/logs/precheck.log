@@ -1,0 +1,36 @@
+[step 0] 07:44:32 +1s
+[step 0b] 07:44:47 +16s
+[step 0e] 07:44:48 +17s
+header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 9 rows
+[step 1] 07:44:49 +18s
+include_gate: 17 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 34 file(s)
+placeholder_gate: 17 staged files, 0 new placeholder identifiers
+[step 1e] 07:44:57 +26s
+header policy: 17 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 07:44:58 +27s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 17
+[step 2] 07:44:58 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 5 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 07:45:01 +30s
+table lines 43 to apply; 0 adds already in the table
+{'delete': 30, 'rewitness': 1, 'add': 12} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 1 replaced (in-place rows) 9
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 864, now 864; widened or new 0
+respelt selves 10; descriptive lines left on an old spelling 0
+no-home bookings added 1 (already present 0 )
+[step 3b] 07:45:02 +31s
+# residual binders: 0
+[step 8] 07:45:33 +62s
+moves 16 expected 16
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 07:45:48 +77s
+KIT_B_STRONG_14_PRECHECK_PASS
