@@ -1,0 +1,3 @@
+address	role	source file	self after	edit	test edit	claim
+00739760	home	rebuild/src/compiled/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760.cpp	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	second trial text of B6 (try/g3_00739760) with a comment	no	claimed (OWNNAMES_DELDTOR_1)
+00453e1a	binder	rebuild/src/compiled/00/45/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00453e1a.cpp	unchanged	the local set gets its tree member: calls ~_Rb_tree, not ~set	no	claimed (68 kits); the binder edit of HDR_TREE, drafted
