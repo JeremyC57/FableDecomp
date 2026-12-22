@@ -1,0 +1,67 @@
+address	landed	right name	evidence
+00416268	?BeginInputLoading@@YGXH@Z	?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z	calls CInputManager::StreamInputsToFile 0x009F4CF0 (writing); map P1; Ego_r + FableWin; Ego_r order BeginInputSaving, BeginInputLoading, 23 bytes each, as retail 0x00416268, 0x0041627F. FableWin CMainGameComponent::Run calls BeginInputSaving first and BeginInputLoading in the else branch, as retail 0x00418A04 / 0x00418A1A. CALLERS TO RESPELL: 004189c2 CMainGameComponent::Run only (it binds BeginInputLoading for 0x00416268; it also calls 0x0041627F, which takes the BeginInputLoading name, so both calls change; its comment and its two flag names g_LoadEventPackages / g_SaveEventPackages, 0x013B85F6 / 0x013B85F5, are the wrong way round too)
+0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z	??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z	caller 0x0041E6D3 binds it so; takes the name from 0x006C4FC0
+0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z	??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@@Z	only caller CManager::RemoveUIActionParam 0x0041D1C8
+0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z	??$find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJ@Z	only caller CManager::RemoveThingActionParam 0x0041D8A8
+00433d75	?Forward_CForwarder_00433d75@CForwarder_00433d75@@QAEPAXPAX0@Z	??$__copy_ptrs@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z	forwards to 0x00433CEC with a null int* and a tag; vector<CWideString>::operator= helper group
+00450bba		??1CAnimationEntry@@QAE@XZ	releases the counted pointer at +0xC (Ego_r: Components); 0x00451505 (add ecx,4 ; jmp here) is ~pair<ulong,CAnimationEntry>
+0046aade	?C3DGroup2@@YIPAUT3DGroup2@@PAU1@@Z	??0CSoundBankEntry@@QAE@XZ	PLACED with 0046abc4 (ruling by main; the pair can be swapped); caller 0046aa91 already binds this name, so no caller changes
+0046f68c	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ	callers are operator= 0x0046F565 and _M_insert_overflow 0x00476CBB of that vector (as the landed 0x004773CE)
+00472b63	?Dtor@WaypointData@@QAEXPAX@Z	?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z	builds a default CDialogueLayerDef (vftable 0x0123543C) and calls 0x00472B9D(n, value); Ego_r + FableWin list the spelling
+0047550f	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z	CPlayerGuiDef::Transfer passes "GameActionValues" (+0x940); its twin 0x00475026 gets "MiniMapGraphics" (+0x94C), which is the long instance
+00475bf6	?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QAEIABVCCharString@@@Z	erase(const key&) of _Rb_tree<CCharString, pair<const CCharString, EGameAction>>	called by the EGameAction TransferMap 0x0047550F; equal_range callee is already the EGameAction one
+0047be50	??4CQuestObjectiveDescVector@@QAEAAU0@ABU0@@Z	??4?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEAAV01@ABV01@@Z	12-byte elements; its __copy callee 0x0047B8E0 is already named for CQuestObjectiveDesc; Ego_r + FableWin list it
+004dfc27		??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z	callers ~vector 0x004E40A0 and the agree_std _M_insert_overflow 0x007F47F0 of that element type
+004e26f1	??1CDefPointeeBase_Derived_004e26f1@@UAE@XZ	??1CShopDef@@UAE@XZ	called by CShopDef's deleting destructor 0x004E26D5; destroys two vector<CShopItemDef>
+00559690	?Set@T@@QAEXH@Z	?SetAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z	slot 156 of CScrollBar's RTTI table 0x0124B7E4; ui_scrollbar.obj order in both PDBs
+005596b0	?Set@T@@QAEXH@Z	?SetMaxAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z	slot 158 of CScrollBar's RTTI table 0x0124B7E4; ui_scrollbar.obj order in both PDBs
+0057a3a2	?CHeroMarriageInfo@@YIPAUMI@@PAU1@HPBU1@@Z	??0CHeroMarriageInfo@@QAE@ABV0@@Z	copies 24 bytes (two ulong64, long, bool) = CHeroMarriageInfo; called only with that type
+005d864b	??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ	~list / ~_List_base<pair<CWideString,long>>	calls the clear 0x005D8517 and frees the head; check the ~list / ~_List_base twin order before landing
+006c4fc0	??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z	??$find@U?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@std@@PAVCThingAICreature@@@std@@YI?AU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@0@U10@0ABQAVCThingAICreature@@@Z	only caller is CTCHeroOpinionDeedLog::InformRelevantThingsOfDeed 0x006C6040, whose binding already uses this spelling; the CComponent* find is 0x0042A291. CALLERS TO RESPELL: none (006c6040 is the only caller and already binds the right spelling)
+00720cb0	?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z	??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z	reached only from sort 0x00721FE0, called by CTCHeroMorph::UpdateTextureMorphs 0x0071DE80
+0081d400	?FinalInsertionSort_SElement12_0081d400@@YIXPAUSElement12@@0USCompare@@@Z	??$__final_insertion_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	only caller is agree_std sort 0x0081E0F0 of that pair; threshold 16 elements, then __unguarded_insertion_sort_aux 0x0081A9E0
+0082f310	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAEXXZ	same _M_erase 0x00824830 as 0x00824E40; higher address of the pair, so set::clear (descriptive split)
+00a2b6f0		??1CMeshData@C3DMeshInfo@@UAE@XZ	called by the deleting destructor in slot 0 of C3DMeshInfo::CMeshData's RTTI table 0x0129CDD0; Ego_r + FableWin
+00b31c70	?ScalarDeletingDestructor@CEngineCamera@@QAEPAXI@Z	??_GCEngineCamera@@UAEPAXI@Z	slot 0 of the RTTI table 0x012A12A4 (.?AVCEngineCamera@@); Ego_r + FableWin
+00b59730	??1CEngineComponent@@QAE@XZ	??1CEngineComponent@@UAE@XZ	Ego_r + FableWin list only the virtual spelling (landed QAE)
+00c08720	??0CVtable_012b1a54@@QAE@PAX0@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	LHA::CET type record (Ego_r, FableWin); stores -1, -1, TextId, Bank
+00c08750	??0CVtable_012b1a54@@QAE@PAXJJ@Z	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	LHA::CET type record; stores NumType, NumId, 0, Bank
+00c08780		??1CET@LHA@@UAE@XZ	LHA::CET type record; stores the one-slot table 0x012B1A54
+00c09780	??_GCVtable_012b1a64@@UAEPAXI@Z	??_GCSystem@LHA@@UAEPAXI@Z	slot 14 of table 0x012B1A64 (LHA::CSystem type record)
+00c0e590	??_GCVtable_012b221c@@UAEPAXI@Z	??_GCBank@LHA@@UAEPAXI@Z	slot 6 of table 0x012B221C (LHA::CBank type record)
+00c0e600	?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z	?SetBinaryLocation@CScriptHost@@UAE_NPBG@Z	slot 5 of table 0x012B25A8 = LHA::CBank (const ushort*)
+00c0e6b0		?GetDeferredTriggerParams@CScriptHost@@UAEHIAAI0@Z	slot 4 of table 0x012B25A8 = LHA::CBank (uint, uint&, uint&)
+00c0e970		?DeleteMe@CScriptHost@@UAEXXZ	slot 0 of table 0x012B25A8 = LHA::CBank::DeleteMe (type record); class name itself is descriptive
+00c0e980	?Query@CHTE_Executioner_00c0e980@@QAEJXZ	?GetAudioDriverCount@CScriptHost@@UAEIXZ	slot 1 of table 0x012B25A8 = LHA::CBank
+00c0ea10	?ClearEvents@CScriptHost@@QAEXXZ	?RemoveDeferredTriggerTable@CScriptHost@@UAEXXZ	slot 3 of table 0x012B25A8 = LHA::CBank
+00c0eb70	?GetAt@CCollection_00c0eb70@@QAEPAXK@Z	?GetAudioDriver@CScriptHost@@UAEPAVCDriver@LHA@@I@Z	slot 2 of table 0x012B25A8 = LHA::CBank
+00c14780	??_GCVtable_012b27e0@@UAEPAXI@Z	??_GCAtmosSystem@LHA@@UAEPAXI@Z	slot 17 of table 0x012B27E0
+00c15a50	??_GCVtable_012b2a40@@UAEPAXI@Z	??_GCMusicSystem@LHA@@UAEPAXI@Z	slot 0 of table 0x012B2A40
+00c33120		??1CSalBufferBase@@UAE@XZ	stores table 0x012B4F74, base of CSalBuffer
+00c383b0	??_GCVtable_012b53a0@@UAEPAXI@Z	??_GCChannel@LHA@@UAEPAXI@Z	slot 3 of table 0x012B53A0
+00c3c3e0	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z	called by CSalBuffer::Create as in the SDK
+00c3c450		?Release@CSalBufferBase@@UAEXXZ	SDK SalBufferBase.obj; slot 1 of table 0x012B4F74
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	SDK SalBuffer.obj; stores table 0x012B4F84 (landed CAIStateGroupBase_00c3c660)
+00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	SDK SalBuffer.obj, same call order
+00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	?Release@CSalBuffer@@UAEXXZ	SDK SalBuffer.obj; slot 1 of table 0x012B4F84
+00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	SDK SalBuffer.obj; slot 2 of table 0x012B4F84
+00c3efa0		??0CSalMixerLimiter@@QAE@XZ	stores table 0x012B5BE0
+00c3f030		??1CSalMixerLimiter@@UAE@XZ	SDK SalPlatform.obj; six ~CSalLimiter then ~CSalMixer; landed CLimitedMixBuffer = CSalMixerLimiter, CMixBuffer = CSalMixer, CLimiter = CSalLimiter
+00c3f660	??0C3DAnimationUtil@@QAE@XZ	??0CSalMixerLimiterMMX@@QAE@XZ	stores table 0x012B5D40; the landed PDB name ??0C3DAnimationUtil is a byte-twin label
+00c3f7b0	??0C3DAnimationUtil@@QAE@XZ	??0CSalMixerLimiterSSE2@@QAE@XZ	stores table 0x012B5DE0; the landed PDB name ??0C3DAnimationUtil is a byte-twin label
+00c412d0		?GetEffectiveGain@CCoda3DSource@@UBEMXZ	slot 5 of the CCoda3DSource table 0x012B5AB0 family; 2D twin 0x00C445B0 (landed class CLibpkObject1D8)
+00c49b30	??0CScriptEntry_00c49b30@@QAE@PAX0@Z	??0CMailboxQueue@@QAE@PAXJ@Z	builds the CMailboxQueue member of CCodaFrameStreamer (landed CScriptEntry_00c49b30)
+00c4bc20	??0CScriptEntry_00c4bc20@@QAE@PAX0@Z	??0PKCMailbox@@QAE@PAXJ@Z	builds the PKCMailbox member of PKCBufferedReader (landed CScriptEntry_00c4bc20)
+00c55cd0	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	stores table 0x012B8C18
+00c56370		??1CSalOpenAL@@UAE@XZ	stores table 0x012B8C18; landed class CAudioContext = CSalOpenAL
+00c5d550	??0CFireEffectCreationSet@@QAE@XZ	??0CSalMutex@@QAE@XZ	SDK SalMutex.obj; stores table 0x012B8FC8, InitializeCriticalSection (landed CFireEffectCreationSet)
+00c5d5b0		??_GCSalMutex@@UAEPAXI@Z	slot 0 of table 0x012B8FC8
+00ca4860	?op_and@@YIPAXPAX@Z	??0CCritSec@@QAE@XZ	DirectShow BaseClasses wxutil.h; InitializeCriticalSection (landed op_and)
+00ca48c0	??1CScopedSectionLock@@QAE@XZ	??1CAutoLock@@QAE@XZ	DirectShow BaseClasses wxutil.h; LeaveCriticalSection on the held CCritSec (landed CScopedSectionLock)
+00ca71e0		??_GCRendererInputPin@@UAEPAXI@Z	calls ~CRendererInputPin; in the CRendererInputPin table
+00ca7a20	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	??1CEnumPins@@UAE@XZ	stores the CEnumPins table 0x012BF69C, releases the filter, destroys m_PinCache
+00caaf90		??_GCEnumPins@@UAEPAXI@Z	calls ~CEnumPins 0x00CA7A20
+00cabe00	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	stores the CEnumPins table 0x012BF69C
+00e95650	?GetIntMember_00e95650@T@@QAEHXZ	?GetParentScript@CM_QuestControl@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	slot 3 of the CM_QuestControl table 0x012ECCA0; returns the member at +0x14; FableWin; a generated name sits on it now
+00e95660	?DoNothing_00e95660@T@@QAEXXZ	?Init@CM_QuestControl@CV_HauntedHouseScript@NScript@@EAEXXZ	slot 2 of the CM_QuestControl table 0x012ECCA0 (slot 0 its proven ??_G, slot 1 its proven Main); empty body, FableWin Init is 11 bytes (empty); a generated name sits on it now
+00e95730	?GetIntMember_00e95730@T@@QAEHXZ	?GetParentScript@CM_UndeadHere@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	slot 3 of the CM_UndeadHere table 0x012ECCBC, between Init and OnPersist as in every entity script table; FableWin

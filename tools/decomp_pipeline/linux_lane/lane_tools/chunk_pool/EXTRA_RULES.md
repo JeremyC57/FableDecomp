@@ -1769,3 +1769,5 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
 - `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
 - Account B builds on its own machine and keeps its own full gate.
+- Extended 2026-12-22 to class tables without RTTI (script and definition classes): NR6 found landed generated names on PDB methods there. slot_name_check now reports these too (SLOT_NORTTI); 28 landed rows
+  plus 00cdcc00 and 0085a680 are booked for repair (GEN5, GEN_VSLOT_2). A class name we made up ourselves is not name evidence: a row in such a table may keep a generated name.

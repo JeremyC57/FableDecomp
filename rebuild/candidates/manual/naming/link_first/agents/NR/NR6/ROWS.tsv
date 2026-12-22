@@ -1,0 +1,115 @@
+address	group	status	current_self	method	lead	extra	claimed_by
+00412020	1	split_unknown	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00415e84	1	standin	?Hook@T@@QAEXXZ	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+0041627f	1	split_unknown	?BeginInputLoading@@YGXH@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00429418	1	split_unknown	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+004294ac	1	split_unknown	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0042a77f	1	split_unknown	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0042cda6	1	standin	?Forward_CForwarder_0042cda6@CForwarder_0042cda6@@QAE?AUSResult@@USHandle@@PAX@Z	hand:standin_R3b_UNIFY_TO_SELF	GEN4 recipe R3b_UNIFY_TO_SELF		
+00433cec	1	split_unknown	??$__copy@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00451c83	1	split_unknown		gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00453327	1	split_unknown	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0045334a	1	split_unknown	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00457b72	1	split_unknown	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00457e77	1	split_unknown	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00458504	1	split_unknown	?OnDie@CTCInventoryItem@@QAEXXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00466d9c	1	split_unknown	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00469e00	1	split_unknown	?resize@CArrayPair@@QAEXIABUPair@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0046abc4	2	standin	??0CIndexTriple_0046abc4@@QAE@XZ	hand:standin_R3b_UNIFY_TO_SELF	GEN4 recipe R3b_UNIFY_TO_SELF		
+0046bb59	1	split_unknown	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00472b9d	1	split_unknown	?resize@CArrayElem@@QAEXIABUElem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00475c3b	2	standin	?Distance_00475c3b@@YAJABUSIterator@@0@Z	hand:standin_R3b_UNIFY_TO_SELF	GEN4 recipe R3b_UNIFY_TO_SELF		
+00476505	1	split_unknown	@Fill_n_0047a6e7@12	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0047bca0	1	split_unknown		gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0048528f	1	split_unknown		gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+004de60a	1	split_unknown	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+004df907	1	split_unknown	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+004e1b08	1	split_unknown	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+004e40a0	1	split_unknown	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00550800	1	standin	??1T@@QAE@XZ	hand:standin_R9_UNIQUE_STANDIN	GEN4 recipe R9_UNIQUE_STANDIN		
+005590b0	1	standin	?Set@T@@QAEXH@Z	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+005596a0	1	standin	?Set@T@@QAEXH@Z	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+005596c0	1	standin	?Set@T@@QAEXH@Z	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+0057f4e3	1	split_unknown	?Alloc@@YGPAVCScriptDataBase@@J@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+005d8517	1	split_unknown	?clear@CRetailList_CWideString@@QAEXXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+0061a160	1	standin	?Hook@T@@QAEXXZ	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+00655164	1	standin	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+0065e17c	1	standin	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+006bbee0	1	standin	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+0071edd0	3	standin	?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hand:standin_R8c_BINDER_MODEL	GEN4 recipe R8c_BINDER_MODEL		
+0077c7d0	1	standin	?Get@T@@QAE_NXZ	hand:standin_R9_UNIQUE_STANDIN	GEN4 recipe R9_UNIQUE_STANDIN		
+0081a9e0	1	split_unknown	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@00V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00824e40	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:standin_R9_UNIQUE_STANDIN	GEN4 recipe R9_UNIQUE_STANDIN		
+0084e900	1	standin	?IsNull@T@@QAE_NXZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+008ee900	1	standin	??1T@@QAE@XZ	hand:standin_R9_UNIQUE_STANDIN	GEN4 recipe R9_UNIQUE_STANDIN		
+008feb05	1	standin	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+00a11810	1	standin	?Run@T@@QAEXXZ	hand:standin_R5_PDB_ORDER	GEN4 recipe R5_PDB_ORDER		
+00a200b0	1	standin	?Advance@T@@QAEPADXZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00a2b610	1	standin	?CMeshData_scalar_deleting_destructor@@YIPAXPAUCMeshData@@HI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+00a2b6d0	1	standin	?CMeshData_scalar_deleting_destructor@@YIPAXPAUCMeshData@@HI@Z	hand:standin_R1_RTTI_DTOR	GEN4 recipe R1_RTTI_DTOR		
+00aad110	1	standin	?Self@T@@QAEPAU1@XZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00b2aa50	1	split_unknown	?OnDie@@YIXPAVCTCInventoryItem@@@Z	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c08790	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00c09770	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c0e580	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c0ef40	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c14460	2	standin	??1CBuffer_00c14460@@QAE@XZ	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c14490	2	standin	??1CBuffer_00c14490@@QAE@XZ	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c14770	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c14a50	3	standin	?DeleteData@PKCDeferredBank@@QAEXPAVCData_00c14a50@@@Z	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00c15a40	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c169a0	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c17910	1	standin	?ReleaseWaypointData@CWaypointDataOwner_00c17910@@QAEXXZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00c17ad0	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c19f60	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c1e0f0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00c1e600	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c1ed80	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c21d80	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c26aa0	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c26f00	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c29af0	2	standin	??1CBuffer_00c29af0@@QAE@XZ	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c31e80	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c33110	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c331a0	1	split_unknown	??1CScriptDefinitionManager@@QAE@XZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c34d00	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c383a0	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c393f0	1	split_unknown	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c395b0	1	split_unknown	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c39770	1	split_unknown	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c39930	1	split_unknown	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	gen_selfonly	GEN5: not generatable, a callee / name evidence fixes the class		GEN1.txt
+00c3f680	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c3f7f0	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c445b0	1	standin	?Get@T@@QAEMXZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00c493e0	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00c49a70	2	standin	??1CPair_00c49a70@@QAE@XZ	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c4bab0	2	standin	??1CPair_00c4bab0@@QAE@XZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00c53ad0	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c554c0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00c565d0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00c5d570	2	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00c69870	2	standin		hand:standin_R3b_UNIFY_TO_SELF	GEN4 recipe R3b_UNIFY_TO_SELF		
+00c6d350	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00c73e60	1	standin		hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00ca4870	2	standin	?operator_new_00ca4870@@YIXPAX@Z	hand:standin_R8a_BINDER_HEADER	GEN4 recipe R8a_BINDER_HEADER		
+00ca7200	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00ca7a10	1	standin		hand:standin_R8b_BINDER_STANDIN	GEN4 recipe R8b_BINDER_STANDIN		
+00cef9a0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00d27270	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00d2f620	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00d83330	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00d87ab0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00dc2540	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00dd1f20	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00def730	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00dfa080	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00e0e7b0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00e5de50	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00e95740	1	standin	?Clear@T@@QAEXXZ	hand:standin_R10_NOT_SELF	GEN4 recipe R10_NOT_SELF		
+00ea86c0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00eae8e0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00eb62b0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00eb62e0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00f270b0	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00f29510	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
+00f2d300	1	standin		hand:standin_R1b_STORE_DTOR	GEN4 recipe R1b_STORE_DTOR		
