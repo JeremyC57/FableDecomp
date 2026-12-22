@@ -1,0 +1,51 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=1eba439abf
+/dev/vda        252G   63G  6.0G  92% /
+[step 0] 05:49:36 +1s
+[step 0b] 05:50:07 +32s
+[step 0e] 05:50:07 +32s
+header snapshot: 23 staged sources / tests (0 new); HDR_AS_HEAD 10 rows
+[step 1] 05:50:09 +34s
+include_gate: 23 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 46 file(s)
+placeholder_gate: 23 staged files, 0 new placeholder identifiers
+[step 1e] 05:50:38 +63s
+owner cleanup exception: rebuild/src/compiled/00/9b/std_Pushheap_009b1ca0.cpp: SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+owner cleanup exception: rebuild/src/compiled/00/9b/CVectorMapunsignedlong_LowerBound_009b2230.cpp: SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+owner cleanup exception: rebuild/src/compiled/00/9b/CVectorMapunsignedlong_LowerBound_009b2230.cpp: SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+owner cleanup exception: rebuild/src/compiled/00/9c/STL_uninitializedfilln_009ca500.cpp: SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+owner cleanup exception: rebuild/src/compiled/00/9f/std_uninitializedfilln_009fffc0.cpp: SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+owner cleanup exception: rebuild/src/compiled/00/a3/global_CopyBackwardSListRecord1400a37a80_00a37a80.cpp: SHARED_HEADER_AVAILABLE CClassTypeInfo (engine/CClassTypeInfo.h)
+owner cleanup exception: rebuild/src/compiled/00/a5/STL_uninitializedfilln_00a520b0.cpp: SHARED_HEADER_AVAILABLE C3DAnimationSequenceData (engine/C3DAnimationSequenceData.h)
+owner cleanup exception: rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp: SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+owner cleanup exception: rebuild/src/compiled/00/ae/unattributed_UpperBoundCVectorMap00ae95e0_00ae95e0.cpp: SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+owner cleanup exception: rebuild/src/compiled/00/ae/unattributed_UpperBoundCVectorMap00ae95e0_00ae95e0.cpp: SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+owner cleanup exception: rebuild/src/compiled/00/ae/unattributed_UpperBoundCVectorMap00ae95e0_00ae95e0.cpp: SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+owner cleanup exception: rebuild/src/compiled/00/ae/STLlistCCountedPointerCSpawnedFuncBase_insert_00aec6f0.cpp: SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+owner cleanup exception: rebuild/src/compiled/00/ae/STLlistCCountedPointerCSpawnedFuncBase_insert_00aec6f0.cpp: SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+owner cleanup exception: rebuild/src/compiled/00/b3/std_uninitializedfilln_00b3e390.cpp: SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+owner cleanup exception: rebuild/src/compiled/00/be/stdRbtreelongpairconstlongSEntry00be0ac0_Mcreatenode_00be0ac0.cpp: SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+header policy: 23 staged sources / tests, 0 gained warnings, 110 notes (HDR_GATE.txt)
+[step 1b] 05:50:39 +64s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 23
+[step 2] 05:50:40 +65s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:50:43 +68s
+table lines 6 to apply; 0 adds already in the table
+{'delete': 5, 'add': 1} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 2 replaced (in-place rows) 21
+descriptive lines added/replaced 23 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 873, now 871; widened or new 0
+respelt selves 23; descriptive lines left on an old spelling 0
+[step 3b] 05:50:44 +69s
+# residual binders: 0
+[step 8] 05:51:29 +114s
+moves 23 expected 23
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 05:51:59 +144s
+KIT_LF22_TINST_X1_PRECHECK_PASS
