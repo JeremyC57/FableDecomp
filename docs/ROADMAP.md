@@ -9,7 +9,7 @@ Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,A
 
 Measured on the trial link of 2026-12-22 (snapshot 60702875d4, 55,599 objects, all compile; data and method in
 `rebuild/candidates/manual/naming/link_first/probe/README.md`). 16,008 names are unresolved. The two generated alias tables
-cover 10,313 of them; 5,695 remain. "Build-only" = a generated link input; no row changes and no name in the repo depends on it.
+cover 10,457 of them; 5,551 remain. "Build-only" = a generated link input; no row changes and no name in the repo depends on it.
 
 | # | what blocks the link | size | needs | build-only input enough? | who |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ cover 10,313 of them; 5,695 remain. "Build-only" = a generated link input; no ro
 | 5 | Global data without a definition | 1,605 names at 1,274 addresses, and 62 more data names with no table | a generated data source: types from the PDB layouts, first values and pointers from the user's own exe at build time (never committed) | yes | nobody |
 | 6 | Virtual-table slots with a placeholder name | 1,287 after the alias table | read the slot's address from the retail table (`vft_alias.py` does the classes it can match) | yes | nobody |
 | 7 | Functions named only by compiler-made code (deleting destructors 759, tables 658, other helpers 446, static start-up 50) | 1,913 | read the call targets from the retail bytes of that code | yes | nobody |
-| 8 | File-private names used from another file | 269 (106 several candidates, 163 none) | match by address, like 7 | yes | B has the 106 |
+| 8 | File-private names used from another file | 125 after the alias table; 121 have no definition, mostly data | with 5 | yes | nobody |
 | 9 | System libraries | 310 imports, 162 C runtime names | import libraries for the 16 DLLs in retail's import table (make them from that table), VC7.1 `msvcrt.lib` / `msvcprt.lib` (on disk). `__imp__GetLocalTime@4`, `__imp__CrtOnExit` and `basic_string::c_str` are not in retail's import table: check the rows that use them | yes | nobody |
 | 10 | Start-up and the rest of the file | - | entry point 0x00401067 and the C runtime start-up, order of the static constructors, resources (`.rsrc`: icon, version, two named types), what the 138 KB `_PDATA` section holds | partly | nobody |
 
