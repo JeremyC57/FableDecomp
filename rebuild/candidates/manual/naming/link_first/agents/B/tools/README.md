@@ -17,3 +17,7 @@ calltargets.py, third version (2026-12-22, A's two wishes after the scan of all 
 - A `__real@` name at another address than its table line is no error when the value there is the same (0x00AEB8C0, 0x00B4AC10: 0.0).
 - The hash of an anonymous namespace (`?A0x` + 8 digits) is not compared, and an adjustor thunk `??_G..@@W..` is also looked for as `??_E`, the name VC7.1 gives it. Two anonymous functions of one name in different files count as one name, so a mix-up between those two is not reported.
 - Tested on eight rows with a hash and eight thunk rows that the second version did not read or was not asked to: all 16 read, no line; 0x00662410 (BAD) and 0x00C9DD40 (BAD VALUE) are still reported.
+
+leafeq_per_offset.patch (2026-12-22, for the gate's `leafeq.py` and one line of `land_check.sh`): a LEAFEQ.tsv line may carry a sixth column, the hex offset of one relocation. It then holds for that relocation only, and only between two `__real@` constants.
+Needed by 0x009A25D0: one wrong constant (1/256) becomes two right ones (1/1024 at +80c, 1/512 at +81a), which one new name per old name cannot say.
+Tested on the row's two objects: right offsets pass; a wrong offset, a missing line and the same map without offsets fail; a line for anything but a constant is refused; an unchanged object passes as before.
