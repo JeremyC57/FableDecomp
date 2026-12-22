@@ -1,0 +1,32 @@
+action	symbol	target	witness	note
+delete	??0CVtable_012bf1f4@@QAE@XZ	00c88a30	00c74360	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c74360,00c88a30,012167d0)
+delete	??2CDspOps@@SAPAXI@Z	00c763c0	00c74360	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c74360,012167d0)
+delete	??_7CDspOps@@6B@	012bf02c	00c74360	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c74360,012167d0)
+delete	??_7CVtable_012bf1f4@@6B@	012bf1f4	00c88a30	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c88a30)
+delete	?FreeSharedTable@@YAXPAX@Z	00c763d0	00c74450	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c74450,00c74480)
+delete	?GetIntMember_00c88a40@T@@QAEHXZ	00c88a40	00c88a40	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c88a40)
+delete	?ReturnZero_00c73fb0@T@@QAEHXZ	00c73fb0	00c73fb0	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c73fb0)
+delete	?s_pOps@CDspObject@@2PAVCDspOps@@A	0143ccdc	00c74360	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c74360,012167d0)
+delete	_ForwardCall_00c763c0	00c763c0	00c763c0	respell_batch B_REVERB_1: every binder of this spelling is respelt (00c763c0)
+add	?Type@CReverbFns@@UAE?AW4eReverbType@1@XZ	00c73fb0	00c73fb0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c73fb0
+add	?ScaleSamples@CReverbFns@@UAEXPAMMI@Z	00c73fc0	00c73fc0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c73fc0
+add	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	00c74030	00c74030	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74030
+add	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z	00c740b0	00c740b0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c740b0
+add	?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z	00c74130	00c74130	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74130
+add	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z	00c741c0	00c741c0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c741c0
+add	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z	00c74230	00c74230	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74230
+add	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z	00c742c0	00c742c0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c742c0
+add	??2CReverbFns@@SAPAXI@Z	00c763c0	00c74360	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74360
+add	??0CReverbFnsSSE@@QAE@XZ	00c88a30	00c74360	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74360
+add	??_7CReverbFns@@6B@	012bf02c	00c74360	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74360
+add	?s_pOps@CDspObject@@2PAVCReverbFns@@A	0143ccdc	00c74360	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74360
+add	??3CReverbFns@@SAXPAX@Z	00c763d0	00c74450	respell_batch B_REVERB_1: the PDB spelling, bound by 00c74450
+add	??_7CReverbFnsSSE@@6B@	012bf1f4	00c88a30	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88a30
+add	?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ	00c88a40	00c88a40	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88a40
+add	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMI@Z	00c88a50	00c88a50	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88a50
+add	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	00c88ab0	00c88ab0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88ab0
+add	?ScaleSamples@CReverbFnsSSE@@UAEXPAMMMI@Z	00c88b20	00c88b20	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88b20
+add	?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	00c88bf0	00c88bf0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88bf0
+add	?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z	00c88cd0	00c88cd0	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88cd0
+add	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	00c88d10	00c88d10	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88d10
+add	?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	00c88d80	00c88d80	respell_batch B_REVERB_1: the PDB spelling, bound by 00c88d80

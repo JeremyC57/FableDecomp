@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c74360	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ	??2CDspOps@@SAPAXI@Z	??2CReverbFns@@SAPAXI@Z
+00c74360	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ	??0CVtable_012bf1f4@@QAE@XZ	??0CReverbFnsSSE@@QAE@XZ
+00c74360	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ	??_7CDspOps@@6B@	??_7CReverbFns@@6B@
+00c74360	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ	?s_pOps@CDspObject@@2PAVCDspOps@@A	?s_pOps@CDspObject@@2PAVCReverbFns@@A
+00c88a30	??0CVtable_012bf1f4@@QAE@XZ	??0CReverbFnsSSE@@QAE@XZ	??_7CVtable_012bf1f4@@6B@	??_7CReverbFnsSSE@@6B@

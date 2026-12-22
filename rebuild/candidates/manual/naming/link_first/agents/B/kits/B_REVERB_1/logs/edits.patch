@@ -1,0 +1,817 @@
+diff --git a/rebuild/include/engine/CReverbFnsSSE.h b/rebuild/include/engine/CReverbFnsSSE.h
+index c4d2a683b0..f18430f850 100644
+--- a/rebuild/include/engine/CReverbFnsSSE.h
++++ b/rebuild/include/engine/CReverbFnsSSE.h
+@@ -6,6 +6,10 @@
+ class CFloatFilterParams;
+ class CReverbFnsSSE : public CReverbFns {
+ public:
++#ifdef FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
++ // Retail opt-in (row 0x00C74360): the constructor stands out of line at 0x00C88A30 (SDK 2.10 ReverbFns_SSE.obj). Declaration only.
++ CReverbFnsSSE();
++#endif
+  virtual eReverbType Type();
+  virtual void ScaleSamples(float*,const float*,float,float,unsigned int);
+  virtual void ScaleSamples(float*,float,float,unsigned int);
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_Add_00c741c0.cpp b/rebuild/src/compiled/00/c7/CDspOps_Add_00c741c0.cpp
+index 9ff9e3ec3a..468f8eabcb 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_Add_00c741c0.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_Add_00c741c0.cpp
+@@ -1,25 +1,16 @@
+ // CDspOps::Add(float* dst, const float* src, unsigned int count) -- add a source float block into the destination block
+-// Leaf: ?Add@CDspOps@@
++// Leaf: ?AddSamples@CReverbFns@@UAEXPAMPBMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 5 is this function, and retail 0x012BF02C slot 5 holds this address.
++//   Was the descriptive CDspOps::Add; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C741C0, 107 bytes, thiscall (this unused), ret 0Ch. No callees.
+ //   Slot 5 of 0x012BF02C (xref 0x012BF040).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+ //   CMixKernelsSSE 0x00C88A40..0x00C88D80 in the same slots). Names are the landed descriptive kernel names (libpk: no
+ //   PDB/RTTI); the CDspGain::Apply caller 0x00C74CE0 calls slot 4 as Scale(block, master, count).
+ // Shape: a counted loop over post-incremented pointers (indexing gives a [base+i*4] walk); VC7.1 /O2 unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::Add(float* dst, const float* src, unsigned int count)
++void CReverbFns::AddSamples(float* dst, const float* src, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i)
+         *dst++ += *src++;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_MixRamp_00c742c0.cpp b/rebuild/src/compiled/00/c7/CDspOps_MixRamp_00c742c0.cpp
+index 44721d5eb1..fe9d1ddcd2 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_MixRamp_00c742c0.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_MixRamp_00c742c0.cpp
+@@ -1,5 +1,7 @@
+ // CDspOps::MixRamp(float* dst, const float* src, float gain, float step, unsigned int count) -- accumulate a source float block scaled by a linearly ramped gain (gain, gain+step, ...) into the destination block
+-// Leaf: ?MixRamp@CDspOps@@UAEXPAMPBMMMI@Z
++// Leaf: ?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 6 is this function, and retail 0x012BF02C slot 6 holds this address.
++//   Was the descriptive CDspOps::MixRamp; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C742C0, thiscall (this unused). No callees.
+ //   Slot 6 of 0x012BF02C (xref 0x012BF044).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+@@ -7,20 +9,9 @@
+ //   CDspOps model (landed 0x00C73FC0..0x00C741C0 declare this very slot); libpk has no PDB/RTTI. Catalogued as gap-scan.
+ // Shape: a counted loop over post-incremented pointers (`*p++ op= x` gives retail's bumped [eax-10h].. operands); VC7.1 /O2
+ //   unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::MixRamp(float* dst, const float* src, float gain, float step, unsigned int count)
++void CReverbFns::ScaleAddSamples(float* dst, const float* src, float gain, float step, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i) {
+         *dst++ += *src++ * gain;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_Mix_00c74230.cpp b/rebuild/src/compiled/00/c7/CDspOps_Mix_00c74230.cpp
+index d1e322516e..9ae4d72647 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_Mix_00c74230.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_Mix_00c74230.cpp
+@@ -1,5 +1,7 @@
+ // CDspOps::Mix(float* dst, const float* src, float gain, unsigned int count) -- accumulate a source float block scaled by a constant gain into the destination block
+-// Leaf: ?Mix@CDspOps@@UAEXPAMPBMMI@Z
++// Leaf: ?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 7 is this function, and retail 0x012BF02C slot 7 holds this address.
++//   Was the descriptive CDspOps::Mix; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C74230, thiscall (this unused). No callees.
+ //   Slot 7 of 0x012BF02C (xref 0x012BF048).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+@@ -7,20 +9,9 @@
+ //   CDspOps model (landed 0x00C73FC0..0x00C741C0 declare this very slot); libpk has no PDB/RTTI. Catalogued as gap-scan.
+ // Shape: a counted loop over post-incremented pointers (`*p++ op= x` gives retail's bumped [eax-10h].. operands); VC7.1 /O2
+ //   unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::Mix(float* dst, const float* src, float gain, unsigned int count)
++void CReverbFns::ScaleAddSamples(float* dst, const float* src, float gain, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i)
+         *dst++ += *src++ * gain;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_ScaleCopy_00c74030.cpp b/rebuild/src/compiled/00/c7/CDspOps_ScaleCopy_00c74030.cpp
+index a527361ba9..4ad2ff3153 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_ScaleCopy_00c74030.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_ScaleCopy_00c74030.cpp
+@@ -1,25 +1,16 @@
+ // CDspOps::ScaleCopy(float* dst, const float* src, float gain, unsigned int count) -- write a source block times a constant gain into the destination block
+-// Leaf: ?ScaleCopy@CDspOps@@
++// Leaf: ?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 3 is this function, and retail 0x012BF02C slot 3 holds this address.
++//   Was the descriptive CDspOps::ScaleCopy; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74030, 119 bytes, thiscall (this unused), ret 10h. No callees.
+ //   Slot 3 of 0x012BF02C (xref 0x012BF038).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+ //   CMixKernelsSSE 0x00C88A40..0x00C88D80 in the same slots). Names are the landed descriptive kernel names (libpk: no
+ //   PDB/RTTI); the CDspGain::Apply caller 0x00C74CE0 calls slot 4 as Scale(block, master, count).
+ // Shape: a counted loop over post-incremented pointers (indexing gives a [base+i*4] walk); VC7.1 /O2 unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::ScaleCopy(float* dst, const float* src, float gain, unsigned int count)
++void CReverbFns::ScaleSamples(float* dst, const float* src, float gain, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i)
+         *dst++ = *src++ * gain;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_ScaleRampCopy_00c74130.cpp b/rebuild/src/compiled/00/c7/CDspOps_ScaleRampCopy_00c74130.cpp
+index ff2bf0660c..561b2ad531 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_ScaleRampCopy_00c74130.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_ScaleRampCopy_00c74130.cpp
+@@ -1,5 +1,7 @@
+ // CDspOps::ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count) -- write a source float block scaled by a linearly ramped gain (gain, gain+step, ...) into the destination block
+-// Leaf: ?ScaleRampCopy@CDspOps@@UAEXPAMPBMMMI@Z
++// Leaf: ?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 1 is this function, and retail 0x012BF02C slot 1 holds this address.
++//   Was the descriptive CDspOps::ScaleRampCopy; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C74130, thiscall (this unused). No callees.
+ //   Slot 1 of 0x012BF02C (xref 0x012BF030).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+@@ -7,20 +9,9 @@
+ //   CDspOps model (landed 0x00C73FC0..0x00C741C0 declare this very slot); libpk has no PDB/RTTI. Catalogued as gap-scan.
+ // Shape: a counted loop over post-incremented pointers (`*p++ op= x` gives retail's bumped [eax-10h].. operands); VC7.1 /O2
+ //   unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count)
++void CReverbFns::ScaleSamples(float* dst, const float* src, float gain, float step, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i) {
+         *dst++ = *src++ * gain;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_ScaleRamp_00c740b0.cpp b/rebuild/src/compiled/00/c7/CDspOps_ScaleRamp_00c740b0.cpp
+index 546cb2f9db..a43fca9b88 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_ScaleRamp_00c740b0.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_ScaleRamp_00c740b0.cpp
+@@ -1,25 +1,16 @@
+ // CDspOps::ScaleRamp(float* buffer, float gain, float step, unsigned int count) -- multiply a float block in place by a linearly ramped gain (gain, gain+step, ...)
+-// Leaf: ?ScaleRamp@CDspOps@@
++// Leaf: ?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 2 is this function, and retail 0x012BF02C slot 2 holds this address.
++//   Was the descriptive CDspOps::ScaleRamp; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C740B0, 120 bytes, thiscall (this unused), ret 10h. No callees.
+ //   Slot 2 of 0x012BF02C (xref 0x012BF034).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+ //   CMixKernelsSSE 0x00C88A40..0x00C88D80 in the same slots). Names are the landed descriptive kernel names (libpk: no
+ //   PDB/RTTI); the CDspGain::Apply caller 0x00C74CE0 calls slot 4 as Scale(block, master, count).
+ // Shape: a counted loop over a post-incremented pointer; the running gain stays on the x87 stack (fld st(0) per sample, fstp st(0) at the end); unrolled by four.
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::ScaleRamp(float* buffer, float gain, float step, unsigned int count)
++void CReverbFns::ScaleSamples(float* buffer, float gain, float step, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i) {
+         *buffer++ *= gain;
+diff --git a/rebuild/src/compiled/00/c7/CDspOps_Scale_00c73fc0.cpp b/rebuild/src/compiled/00/c7/CDspOps_Scale_00c73fc0.cpp
+index 7e1b46044a..d6f01551cd 100644
+--- a/rebuild/src/compiled/00/c7/CDspOps_Scale_00c73fc0.cpp
++++ b/rebuild/src/compiled/00/c7/CDspOps_Scale_00c73fc0.cpp
+@@ -1,25 +1,16 @@
+ // CDspOps::Scale(float* buffer, float gain, unsigned int count) -- multiply a float block in place by a constant gain
+-// Leaf: ?Scale@CDspOps@@
++// Leaf: ?ScaleSamples@CReverbFns@@UAEXPAMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFns@@6B@: its relocation 4 is this function, and retail 0x012BF02C slot 4 holds this address.
++//   Was the descriptive CDspOps::Scale; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73FC0, 104 bytes, thiscall (this unused), ret 0Ch. No callees.
+ //   Slot 4 of 0x012BF02C (xref 0x012BF03C).
+ // Identity: the x87 CDspOps table 0x012BF02C (landed CreateSharedOps 0x00C74360 builds it; the SIMD twin 0x012BF1F4 holds
+ //   CMixKernelsSSE 0x00C88A40..0x00C88D80 in the same slots). Names are the landed descriptive kernel names (libpk: no
+ //   PDB/RTTI); the CDspGain::Apply caller 0x00C74CE0 calls slot 4 as Scale(block, master, count).
+ // Shape: a counted loop over post-incremented pointers (indexing gives a [base+i*4] walk); VC7.1 /O2 unrolls it by four (count>=4 block, then the remainder loop).
+-class CDspOps {                                         // vtable 0x012BF02C: libpk's x87 block kernels (landed CreateSharedOps 0x00C74360)
+-public:
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880
+-};
++#include "engine/CReverbFns.h"
+ 
+-void CDspOps::Scale(float* buffer, float gain, unsigned int count)
++void CReverbFns::ScaleSamples(float* buffer, float gain, unsigned int count)
+ {
+     for (unsigned int i = 0; i < count; ++i)
+         *buffer++ *= gain;
+diff --git a/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763c0.cpp b/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763c0.cpp
+index 60743bb513..4ea3004fa5 100644
+--- a/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763c0.cpp
++++ b/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763c0.cpp
+@@ -1,12 +1,11 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _ForwardCall_00c763c0
+-// Name: ForwardCall_00c763c0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardCall) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self _Forward was a shared catalog label, also
+-//   defined at 0x004453E0, 0x00472033, 0x004AE2F0, 0x004DA6F7, 0x0051D2D0, 0x00558B00 and 35 more. Callers resolve through the alias table: they keep their spelling (??2CDspOps@@SAPAXI@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-// Vendor naming wave V1 (one address, one name): 0x00C3C360 _CodaMalloc (was _ForwardTarget_00c3c360)
+-extern "C" void CodaMalloc();
+-extern "C" void ForwardCall_00c763c0() { CodaMalloc(); }
+\ No newline at end of file
++// CReverbFns::operator new(unsigned int) -- GameCODA: forward to CodaMalloc
++// Leaf: ??2CReverbFns@@SAPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C763C0, a jump to the library allocator 0x00C3C360. Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns.obj (one source), the
++//   twin of operator delete 0x00C763D0; CreateSharedOps 0x00C74360 calls it for both kernel classes. Was the generated link-only stand-in ForwardCall_00c763c0.
++#include "engine/CReverbFns.h"
++#include "engine/CodaMemory.h"
++
++void* FABLE_CDECL CReverbFns::operator new(unsigned int size)
++{
++    return CodaMalloc(size);
++}
+diff --git a/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763d0.cpp b/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763d0.cpp
+index d09b2f3649..1604025f2c 100644
+--- a/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763d0.cpp
++++ b/rebuild/src/compiled/00/c7/CTCHeroStats_InformOfEvent_00c763d0.cpp
+@@ -1,5 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-// Vendor naming wave V1 (one address, one name): 0x00C3C370 _CodaFree (was _ForwardTarget_00c3c370)
+-extern "C" void CodaFree();
+-extern "C" void Forward() { CodaFree(); }
+\ No newline at end of file
++// CReverbFns::operator delete(void*) -- GameCODA: forward to CodaFree
++// Leaf: ??3CReverbFns@@SAXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C763D0, 5 bytes (`jmp _CodaFree`, 0x00C3C370), equal to GameCODA SDK 2.10 CODAApi.lib ReverbFns.obj.
++#include "engine/CReverbFns.h"
++#include "engine/CodaMemory.h"
++
++void FABLE_CDECL CReverbFns::operator delete(void* p)
++{
++    CodaFree(p);
++}
+diff --git a/rebuild/src/compiled/00/c7/CVtable012BF050_scalardeletingdestructor_00c74480.cpp b/rebuild/src/compiled/00/c7/CVtable012BF050_scalardeletingdestructor_00c74480.cpp
+index 947752ec19..e37c720453 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012BF050_scalardeletingdestructor_00c74480.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012BF050_scalardeletingdestructor_00c74480.cpp
+@@ -1,14 +1,14 @@
+ // CVtable_012BF050::`scalar deleting destructor'(unsigned int flags) -- runs the inlined base destructor (shared-table release) and frees the object when bit 0 of the flags is set
+ // Leaf: ??_GCVtable_012BF050
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74480, length 63 bytes.
+-// Callees: FreeSharedTable 0x00C763D0 (__cdecl), operator delete 0x00BFE9BC.
++// Callees: CReverbFns::operator delete 0x00C763D0 (was FreeSharedTable) (__cdecl), operator delete 0x00BFE9BC.
+ // Catalog label "CTCHeroStats::~CTCHeroStats" is propagated. Slot 0 of the no-RTTI vtable
+ // 0x012BF050 (the only reference to the body is that vtable slot); the destructor 0x00C74450 is
+ // inlined: vptr store, `dec [0x0143CCE0] ; jne`, free + clear of 0x0143CCDC.
+ // Shape: a `virtual` destructor plus a `new T` factory makes VC7.1 emit `??_G` in this TU; the
+ // `test byte ptr [esp+8],1` guard and the `mov eax,esi` return are the standard scalar deleting
+ // destructor.
+-void __cdecl FreeSharedTable(void* table);     // 0x00C763D0
++#include "engine/CReverbFns.h"                  // operator delete 0x00C763D0
+ 
+ struct CVtable_012BF050 {
+     virtual ~CVtable_012BF050();
+@@ -19,7 +19,7 @@ struct CVtable_012BF050 {
+ CVtable_012BF050::~CVtable_012BF050()
+ {
+     if (--s_refCount == 0) {
+-        FreeSharedTable(s_pSharedTable);
++        CReverbFns::operator delete(s_pSharedTable);
+         s_pSharedTable = 0;
+     }
+ }
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf050_CVtable012bf050_00c74450.cpp b/rebuild/src/compiled/00/c7/CVtable012bf050_CVtable012bf050_00c74450.cpp
+index 1ef4228a9b..4d8ad976c3 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf050_CVtable012bf050_00c74450.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf050_CVtable012bf050_00c74450.cpp
+@@ -4,7 +4,7 @@
+ //   0x012BF050, whose slot 0 is the deleting dtor 0x00C74480): ??1CVtable_012bf050@@UAE@XZ, the spelling the reverb rows call (were
+ //   ??1CVtable_012BF050@@QAE@XZ over a placeholder slot v00, and ??1CDspObject@@UAE@XZ in the callers)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74450, length 39 bytes (+ int3 padding).
+-// Callee: FreeSharedTable 0x00C763D0 (__cdecl; a `jmp` to the module's free hook 0x00C3C370).
++// Callee: CReverbFns::operator delete 0x00C763D0 (was FreeSharedTable) (__cdecl; a `jmp` to the module's free hook 0x00C3C370).
+ // Catalog label "CTCHeroStats::~CTCHeroStats" is propagated (byte-identical bodies). The class is a
+ // no-RTTI base (vtable 0x012BF050) whose constructor 0x00C74420 bumps the reference count
+ // 0x0143CCE0 or builds the shared table 0x0143CCDC (0x00C74360) for the first instance; 23 derived
+@@ -13,7 +13,7 @@
+ // Shape: polymorphic class (vptr store first) with a NON-virtual destructor so the TU's largest
+ // symbol is `??1` (a virtual destructor adds `??_G`); `if (--s_refCount == 0)` folds into
+ // `dec dword ptr [g] ; jne`; the pointer is cleared after the free.
+-void __cdecl FreeSharedTable(void* table);     // 0x00C763D0
++#include "engine/CReverbFns.h"                  // operator delete 0x00C763D0
+ 
+ class CVtable_012bf050 { public:                  // vtable 0x012BF050 (slot 0: the deleting dtor 0x00C74480)
+     virtual ~CVtable_012bf050();
+@@ -24,7 +24,7 @@ class CVtable_012bf050 { public:                  // vtable 0x012BF050 (slot 0:
+ CVtable_012bf050::~CVtable_012bf050()
+ {
+     if (--s_refCount == 0) {
+-        FreeSharedTable(s_pSharedTable);
++        CReverbFns::operator delete(s_pSharedTable);
+         s_pSharedTable = 0;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c73fb0_00c73fb0.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c73fb0_00c73fb0.cpp
+index 1dd32c2d2e..0d8d0f9f18 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c73fb0_00c73fb0.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c73fb0_00c73fb0.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?ReturnZero_00c73fb0@T@@QAEHXZ
+-// Name: ReturnZero_00c73fb0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int ReturnZero_00c73fb0(); };
+-int T::ReturnZero_00c73fb0() { return 0; }
+\ No newline at end of file
++// CReverbFns::Type() -- which kernel set this object is
++// Leaf: ?Type@CReverbFns@@UAE?AW4eReverbType@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73FB0; returns 0. Slot 0 of table 0x012BF02C.
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, relocation 0 of table ??_7CReverbFns@@6B@ (one source). The value is eReverb_Float of the debug CodeView
++//   enum CReverbFns::eReverbType. Was the generated link-only stand-in ReturnZero_00c73fb0.
++#include "engine/CReverbFns.h"
++
++CReverbFns::eReverbType CReverbFns::Type()
++{
++    return eReverb_Float;
++}
+diff --git a/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp b/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
+index 3db177669b..6f7b80201c 100644
+--- a/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
++++ b/rebuild/src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ?CreateSharedOps@@YA_NXZ
+ // Vendor naming wave V1 (one address, one name): 0x00C88A30 ??0CVtable_012bf1f4@@QAE@XZ (was ??0CDspOpsSimd@@QAE@XZ)
+ // Flags: /EHsc
++// Names (GameCODA SDK 2.10 CODAApi.lib): the two kernel classes are CReverbFns and CReverbFnsSSE of the shared headers (were CDspOps and CVtable_012bf1f4 / CDspOpsSimd).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74360, 138 bytes, __cdecl, returns bool.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC74360 CreateHeroStatsListener builds the shared DSP ops table"):
+ //   - its only caller is agent444's landed CDspObject::CDspObject 0x00C74420 (`if (!s_pOps) CreateSharedOps(); else
+@@ -17,42 +18,25 @@
+ //   frees the block through the class operator delete 0x00C763D0).
+ extern bool g_bUseSimd;                                 // 0x0143BC7C (CPU-feature byte)
+ 
+-class CDspOps {                                         // vtable 0x012BF02C (x87 kernels)
+-public:
+-    CDspOps() { }
+-    static void* __cdecl operator new(unsigned int size);   // 0x00C763C0 (jumps to the library allocator 0x00C3C360)
+-    static void __cdecl operator delete(void* p);           // 0x00C763D0
+-    virtual long GetKind();                                                                         // 0x00C73FB0
+-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
+-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
+-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
+-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
+-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
+-    virtual void v08();                                                                             // 0x00C76880 (shared)
+-};
++#define FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
++#include "engine/CReverbFnsSSE.h"                       // CReverbFns (table 0x012BF02C) and CReverbFnsSSE (table 0x012BF1F4)
+ 
+-class CVtable_012bf1f4 : public CDspOps {                    // vtable 0x012BF1F4 (SIMD kernels)
+-public:
+-    CVtable_012bf1f4();                                      // 0x00C88A30
+-};
+ 
+ class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+ public:
+     CDspObject();                                       // 0x00C74420
+     virtual ~CDspObject();                              // 0x00C74450
+-    static CDspOps* s_pOps;                             // 0x0143CCDC
++    static CReverbFns* s_pOps;                          // 0x0143CCDC
+     static long     s_refCount;                         // 0x0143CCE0
+ };
+ 
+ bool CreateSharedOps()
+ {
+-    CDspOps* ops;
++    CReverbFns* ops;
+     if (g_bUseSimd)
+-        ops = new CVtable_012bf1f4;
++        ops = new CReverbFnsSSE;
+     else
+-        ops = new CDspOps;
++        ops = new CReverbFns;
+     CDspObject::s_pOps = ops;
+     if (!ops)
+         return false;
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Add_00c88cd0.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Add_00c88cd0.cpp
+index 2458545894..fa2852d3f2 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Add_00c88cd0.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Add_00c88cd0.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::Add(float* dst, const float* src, unsigned long count) -- accumulate one 16-byte aligned float block into another (dst += src), four samples per SSE step
+-// Leaf: Add
++// Leaf: ?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 5 is this function, and retail 0x012BF1F4 slot 5 holds this address.
++//   Was the descriptive CMixKernelsSSE::Add; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88CD0, length 62 bytes (+ int3 padding), thiscall `ret 0Ch`; a virtual member
+ //   that never reads `this` (ecx is reused for dst at once). No callees.
+ // Identity: slot 5 of the libpk SSE mixer kernel table, vtable 0x012BF1F4 (slots 0x00C88A40, 0x00C88BF0, 0x00C88B20, 0x00C88AB0,
+@@ -33,22 +35,12 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::Add(float* dst, const float* src, unsigned long count)
++void CReverbFnsSSE::AddSamples(float* dst, const float* src, unsigned int count)
+ {
+     F32vec4* d = (F32vec4*)dst;
+     const F32vec4* s = (const F32vec4*)src;
+-    for (unsigned long i = 0; i < count / 4; i++)
++    for (unsigned int i = 0; i < count / 4; i++)
+         *d++ += *s++;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_MixRamped_00c88d80.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_MixRamped_00c88d80.cpp
+index 8590da3bf6..614be662da 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_MixRamped_00c88d80.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_MixRamped_00c88d80.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::MixRamped(float* dst, const float* src, float start, float step, unsigned long count) -- accumulate an aligned float block scaled by a linear gain ramp into another, four samples per SSE step
+-// Leaf: ?MixRamped@CMixKernelsSSE@@
++// Leaf: ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 6 is this function, and retail 0x012BF1F4 slot 6 holds this address.
++//   Was the descriptive CMixKernelsSSE::MixRamped; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88D80, length 223 bytes (+ int3 padding), `ret 14h`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -29,26 +31,16 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::MixRamped(float* dst, const float* src, float start, float step, unsigned long count)
++void CReverbFnsSSE::ScaleAddSamples(float* dst, const float* src, float start, float step, unsigned int count)
+ {
+     F32vec4 g(start + step * 3.0f, start + step * 2.0f, start + step, start);
+     float step4 = step * 4.0f;
+     F32vec4 inc(step4, step4, step4, step4);
+     F32vec4* d = (F32vec4*)dst;
+     const F32vec4* s = (const F32vec4*)src;
+-    for (unsigned long i = 0; i < count / 4; i++) {
++    for (unsigned int i = 0; i < count / 4; i++) {
+         *d = *d + *s * g;
+         d++;
+         s++;
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Mix_00c88d10.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Mix_00c88d10.cpp
+index 1fcd039159..f13109f99d 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Mix_00c88d10.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Mix_00c88d10.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::Mix(float* dst, const float* src, float gain, unsigned long count) -- accumulate a gain-scaled aligned float block into another (dst += src * gain), four samples per SSE step
+-// Leaf: ?Mix@CMixKernelsSSE@@
++// Leaf: ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 7 is this function, and retail 0x012BF1F4 slot 7 holds this address.
++//   Was the descriptive CMixKernelsSSE::Mix; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88D10, length 108 bytes (+ int3 padding), `ret 10h`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -28,24 +30,14 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::Mix(float* dst, const float* src, float gain, unsigned long count)
++void CReverbFnsSSE::ScaleAddSamples(float* dst, const float* src, float gain, unsigned int count)
+ {
+     F32vec4 g(gain, gain, gain, gain);
+     F32vec4* d = (F32vec4*)dst;
+     const F32vec4* s = (const F32vec4*)src;
+-    for (unsigned long i = 0; i < count / 4; i++) {
++    for (unsigned int i = 0; i < count / 4; i++) {
+         *d = *d + *s * g;
+         d++;
+         s++;
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0.cpp
+index 49dac8c7a0..37788eabb6 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count) -- write a copy of an aligned float block scaled by a linear gain ramp, four samples per SSE step
+-// Leaf: ?ScaleCopyRamped@CMixKernelsSSE@@
++// Leaf: ?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 1 is this function, and retail 0x012BF1F4 slot 1 holds this address.
++//   Was the descriptive CMixKernelsSSE::ScaleCopyRamped; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88BF0, length 220 bytes (+ int3 padding), `ret 14h`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -29,26 +31,16 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count)
++void CReverbFnsSSE::ScaleSamples(float* dst, const float* src, float start, float step, unsigned int count)
+ {
+     F32vec4 g(start + step * 3.0f, start + step * 2.0f, start + step, start);
+     float step4 = step * 4.0f;
+     F32vec4 inc(step4, step4, step4, step4);
+     F32vec4* d = (F32vec4*)dst;
+     const F32vec4* s = (const F32vec4*)src;
+-    for (unsigned long i = 0; i < count / 4; i++) {
++    for (unsigned int i = 0; i < count / 4; i++) {
+         _mm_store_ps((float*)d++, *s++ * g);
+         g += inc;
+     }
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0.cpp
+index f602b32e85..704d90422c 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::ScaleCopy(float* dst, const float* src, float gain, unsigned long count) -- write a gain-scaled copy of an aligned float block, four samples per SSE step
+-// Leaf: ?ScaleCopy@CMixKernelsSSE@@
++// Leaf: ?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 3 is this function, and retail 0x012BF1F4 slot 3 holds this address.
++//   Was the descriptive CMixKernelsSSE::ScaleCopy; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88AB0, length 105 bytes (+ int3 padding), `ret 10h`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -29,23 +31,13 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::ScaleCopy(float* dst, const float* src, float gain, unsigned long count)
++void CReverbFnsSSE::ScaleSamples(float* dst, const float* src, float gain, unsigned int count)
+ {
+     F32vec4 g(gain, gain, gain, gain);
+     F32vec4* d = (F32vec4*)dst;
+     const F32vec4* s = (const F32vec4*)src;
+-    for (unsigned long i = 0; i < count / 4; i++)
++    for (unsigned int i = 0; i < count / 4; i++)
+         _mm_store_ps((float*)d++, *s++ * g);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleRamped_00c88b20.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleRamped_00c88b20.cpp
+index 3d9bc83443..a4c16d5ddf 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleRamped_00c88b20.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_ScaleRamped_00c88b20.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::ScaleRamped(float* buffer, float start, float step, unsigned long count) -- multiply an aligned float block in place by a linear gain ramp (start, start+step, ...), four samples per SSE step
+-// Leaf: ?ScaleRamped@CMixKernelsSSE@@
++// Leaf: ?ScaleSamples@CReverbFnsSSE@@UAEXPAMMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 2 is this function, and retail 0x012BF1F4 slot 2 holds this address.
++//   Was the descriptive CMixKernelsSSE::ScaleRamped; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88B20, length 206 bytes (+ int3 padding), `ret 10h`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -29,25 +31,15 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::ScaleRamped(float* buffer, float start, float step, unsigned long count)
++void CReverbFnsSSE::ScaleSamples(float* buffer, float start, float step, unsigned int count)
+ {
+     F32vec4 g(start + step * 3.0f, start + step * 2.0f, start + step, start);
+     float step4 = step * 4.0f;
+     F32vec4 inc(step4, step4, step4, step4);
+     F32vec4* p = (F32vec4*)buffer;
+-    for (unsigned long i = 0; i < count / 4; i++) {
++    for (unsigned int i = 0; i < count / 4; i++) {
+         *p++ *= g;
+         g += inc;
+     }
+diff --git a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Scale_00c88a50.cpp b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Scale_00c88a50.cpp
+index 2e8a998790..dde8b062ab 100644
+--- a/rebuild/src/compiled/00/c8/CMixKernelsSSE_Scale_00c88a50.cpp
++++ b/rebuild/src/compiled/00/c8/CMixKernelsSSE_Scale_00c88a50.cpp
+@@ -1,5 +1,7 @@
+ // CMixKernelsSSE::Scale(float* buffer, float gain, unsigned long count) -- multiply a 16-byte aligned float block in place by a gain, four samples per SSE step
+-// Leaf: ?Scale@CMixKernelsSSE@@
++// Leaf: ?ScaleSamples@CReverbFnsSSE@@UAEXPAMMI@Z
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, table ??_7CReverbFnsSSE@@6B@: its relocation 4 is this function, and retail 0x012BF1F4 slot 4 holds this address.
++//   Was the descriptive CMixKernelsSSE::Scale; the lines below may still use that name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88A50, length 94 bytes (+ int3 padding), `ret 0Ch`; a virtual __fastcall member that never
+ // reads `this` (ecx is reused at once). No callees. Referenced only from the SSE kernel vtable 0x012BF1F4.
+ // Library: libpk software mixer (no PDB/RTTI): the class and method names are descriptive; the manifest's
+@@ -28,22 +30,12 @@ public:
+ // The libpk mixer's SSE kernel table (vtable 0x012BF1F4, constructor 0x00C88A30): slot 0 0x00C88A40 reports the
+ // kernels usable (returns 1), slots 1..7 are the block kernels below (all `this`-free virtual __fastcall members
+ // over 16-byte aligned float blocks, four samples per iteration), slot 8 0x00C76880 is shared with the x87 base.
+-class CMixKernelsSSE {
+-public:
+-    virtual long IsAvailable();                                                                         // 0x00C88A40
+-    virtual void ScaleCopyRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88BF0
+-    virtual void ScaleRamped(float* buffer, float start, float step, unsigned long count);              // 0x00C88B20
+-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned long count);              // 0x00C88AB0
+-    virtual void Scale(float* buffer, float gain, unsigned long count);                                 // 0x00C88A50
+-    virtual void Add(float* dst, const float* src, unsigned long count);                                // 0x00C88CD0
+-    virtual void MixRamped(float* dst, const float* src, float start, float step, unsigned long count); // 0x00C88D80
+-    virtual void Mix(float* dst, const float* src, float gain, unsigned long count);                    // 0x00C88D10
+-};
++#include "engine/CReverbFnsSSE.h"
+ 
+-void CMixKernelsSSE::Scale(float* buffer, float gain, unsigned long count)
++void CReverbFnsSSE::ScaleSamples(float* buffer, float gain, unsigned int count)
+ {
+     F32vec4 g(gain, gain, gain, gain);
+     F32vec4* p = (F32vec4*)buffer;
+-    for (unsigned long i = 0; i < count / 4; i++)
++    for (unsigned int i = 0; i < count / 4; i++)
+         *p++ *= g;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30.cpp b/rebuild/src/compiled/00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30.cpp
+index a1a0c2293f..813434a5ee 100644
+--- a/rebuild/src/compiled/00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30.cpp
++++ b/rebuild/src/compiled/00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30.cpp
+@@ -1,16 +1,9 @@
+-// CVtable_012bf1f4::CVtable_012bf1f4() -- root polymorphic class: only the vtable store
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88A30, oracle length 9 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, ecx ; mov dword ptr [eax], 0x12bf1f4 ; ret 
+-// Default constructor of a root polymorphic class with nothing to initialise: installs the vtable
+-// (0x012BF1F4, rtti-vtables.tsv) and returns `this`. One of the tiny-body shapes.
+-struct CVtable_012bf1f4 {
+-    virtual void v00();
+-    CVtable_012bf1f4();
+-};
++// CReverbFnsSSE::CReverbFnsSSE() -- the vtable store only (0x012BF1F4)
++// Leaf: ??0CReverbFnsSSE@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C88A30, 9 bytes. Name: GameCODA SDK 2.10 CODAApi.lib (ReverbDspModule.obj calls it from CreateProcessor, as retail does).
++#define FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
++#include "engine/CReverbFnsSSE.h"
+ 
+-CVtable_012bf1f4::CVtable_012bf1f4()
++CReverbFnsSSE::CReverbFnsSSE()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c8/gapscan_sub00c88a40_00c88a40.cpp b/rebuild/src/compiled/00/c8/gapscan_sub00c88a40_00c88a40.cpp
+index 13bb8fb3d6..cede1b21f1 100644
+--- a/rebuild/src/compiled/00/c8/gapscan_sub00c88a40_00c88a40.cpp
++++ b/rebuild/src/compiled/00/c8/gapscan_sub00c88a40_00c88a40.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?GetIntMember_00c88a40@T@@QAEHXZ
+-// Name: GetIntMember_00c88a40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   libvorbis 1.0.1 / libogg 1.1.1 sources searched: C only, no such member (a thiscall member of the COggVorbisStream block).
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c88a40(); };
+-int T::GetIntMember_00c88a40() { return 0x1; }
+\ No newline at end of file
++// CReverbFnsSSE::Type() -- which kernel set this object is
++// Leaf: ?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88A40; returns 1. Slot 0 of table 0x012BF1F4.
++// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, relocation 0 of table ??_7CReverbFnsSSE@@6B@ (one source). The value is eReverb_SSE of the debug CodeView
++//   enum CReverbFns::eReverbType. Was the generated link-only stand-in GetIntMember_00c88a40.
++#include "engine/CReverbFnsSSE.h"
++
++CReverbFns::eReverbType CReverbFnsSSE::Type()
++{
++    return eReverb_SSE;
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012167d0_012167d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012167d0_012167d0.cpp
+index 020d245286..812cdff6fa 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012167d0_012167d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012167d0_012167d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012167D0 of _global::global_CreateHeroStatsListener00c74360_00c74360 (parent @ 0x00C74360): VC7.1 emits the
++// EH unwind funclet @ 0x012167D0 of CreateSharedOps() (parent @ 0x00C74360); it frees the new kernel object with CReverbFns::operator delete 0x00C763D0: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
