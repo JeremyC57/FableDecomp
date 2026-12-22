@@ -1,0 +1,92 @@
+[gate_slot] slot 1 09:27:09 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_b6/rebuild/candidates/manual/pending/2026-12-22_b6/B_SCOREBOARD_1 $S/p9_b6/gate/B_SCOREBOARD_1
+[step 0] 09:27:11 +2s
+[step 0b] 09:27:41 +32s
+[step 0e] 09:27:46 +37s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 09:27:46 +37s
+include_gate: 9 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 9 src/compiled include(s) checked in 16 file(s)
+placeholder_gate: 9 staged files, 0 new placeholder identifiers
+[step 1e] 09:27:52 +43s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 09:27:53 +44s
+catalog edits 3
+oracle edits 0
+rows: 0; owners: 8
+[step 2] 09:27:54 +45s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 09:27:57 +48s
+table lines 6 to apply; 0 adds already in the table
+{'delete': 6} misses 0
+multi-target before 38 after 38 new []
+self_symbols lines added 0 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 854, now 854; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+[step 3d] 09:27:59 +50s
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14713 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 67 landed candidate objects
+orphan check: preprocessor cache 67 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 67 hits, 0 compiled ($S/orphan_cache)
+  ??0CHttpResponse@LHNetworkLib@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHttpResponse@LHNetworkLib@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:28:09 +60s
+# residual binders: 0
+[step 4] 09:28:15 +66s
+regrade 8 / 8 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 09:28:40 +91s
+[step 4w] 09:28:40 +91s
+datum witnesses: none
+[step 4p] 09:28:40 +91s
+einit proc anchors: none; einit thunks: none
+[step 5] 09:28:40 +91s
+0055e040 no-home pick-any copies gained 98: booked and graded EQ 0, listed (unbooked, unreached) 98, stopping 0 (static / strong copies with no address, not graded: 2)
+0055e180 no-home pick-any copies gained 98: booked and graded EQ 0, listed (unbooked, unreached) 98, stopping 0 (static / strong copies with no address, not graded: 2)
+0055e2c0 no-home pick-any copies gained 98: booked and graded EQ 0, listed (unbooked, unreached) 98, stopping 0 (static / strong copies with no address, not graded: 2)
+0055f090 no-home pick-any copies gained 87: booked and graded EQ 0, listed (unbooked, unreached) 87, stopping 0 (static / strong copies with no address, not graded: 2)
+0055f140 no-home pick-any copies gained 87: booked and graded EQ 0, listed (unbooked, unreached) 87, stopping 0 (static / strong copies with no address, not graded: 2)
+0055fb80 no-home pick-any copies gained 98: booked and graded EQ 0, listed (unbooked, unreached) 98, stopping 0 (static / strong copies with no address, not graded: 2)
+00560920 no-home pick-any copies gained 56: booked and graded EQ 0, listed (unbooked, unreached) 56, stopping 0 (static / strong copies with no address, not graded: 2)
+00560bb0 no-home pick-any copies gained 34: booked and graded EQ 0, listed (unbooked, unreached) 34, stopping 0 (static / strong copies with no address, not graded: 2)
+pk_all EQ 264 NOADDR 800 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 656 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 09:29:15 +126s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 09:29:15 +126s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+strong-definition pre-check: 8 row objects, 160 self hits compiled, 0 clashes, 8 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 6 candidate objects read (6 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 09:29:50 +161s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 09:29:50 +161s
+[step 7d] 09:29:51 +162s
+leaf equality 0055e040: LEAFEQ PASS (312 bytes, 0 relocations, map 1 lines)
+leaf equality 0055e180: LEAFEQ PASS (312 bytes, 0 relocations, map 1 lines)
+leaf equality 0055e2c0: LEAFEQ PASS (549 bytes, 6 relocations, map 1 lines)
+leaf equality 0055f090: LEAFEQ PASS (170 bytes, 6 relocations, map 2 lines)
+leaf equality 0055f140: LEAFEQ PASS (170 bytes, 6 relocations, map 2 lines)
+leaf equality 0055fb80: LEAFEQ PASS (260 bytes, 16 relocations, map 12 lines)
+leaf equality 00560920: LEAFEQ PASS (653 bytes, 16 relocations, map 7 lines)
+leaf equality 00560bb0: LEAFEQ PASS (321 bytes, 15 relocations, map 8 lines)
+[step 7b] 09:30:01 +172s
+owner link: 8 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 09:30:03 +174s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 09:30:26 +197s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 09:30:26 +197s
+[step end] 09:30:26 +197s
+steps (s): 0=30 0b=5 0e=0 1=6 1e=1 1b=1 2=3 3=2 3d=10 3b=6 4=25 4b=0 4w=0 4p=0 5=35 6=0 6b=35 7=0 7c=1 7d=10 7b=2 8=23 9=0 10=0 total=197
+KIT_B_SCOREBOARD_1_GATES_PASS

@@ -1,0 +1,4 @@
+symbol	reason
+?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	respell_batch: the text census greps `LHHttp2::ParseResponseLine`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00840B60
+?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	respell_batch: the text census greps `LHHttp2::ReceiveDocumentAsync`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0083EFE0
+?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	respell_batch: the text census greps `CTCHeroOnlineScoreboard::UpdateTransaction`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0055FB80
