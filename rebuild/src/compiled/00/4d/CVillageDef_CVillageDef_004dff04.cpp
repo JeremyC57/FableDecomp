@@ -1,6 +1,6 @@
 // CVillageDef::CVillageDef() -- default def constructor: the parent def base, own vtable, eight empty vectors (tasks and the seven activity start-time lists), PatrolTrackName = -1 and the four sound-name strings
 // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CVillageDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
-// Leaf: ??0CVillageDef
+// Leaf: ??0CVillageDef@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DFF04, length 155 bytes.
 // Callees: the def base constructor @ 0x0044C0C0 (manifest "CShoveHaPennyRegionDef", shared by 265 def ctors),
 // CCharString::CCharString() @ 0x0099E4B0 (x4).
@@ -12,14 +12,16 @@
 // CurfewEndSound +0xec, WorkStartSound +0xf0, WorkEndSound +0xf4, the bribe/snoop longs +0xf8..+0x108.
 // Shape: a size-optimised TU (`#pragma optimize("s", on)`: `or dword ptr [m],-1` for the -1 store and `lea ecx` bases for the
 // vectors past +0x80).
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;
+    CDefString() : TablePos(-1) {}
+};
 #pragma optimize("s", on)
 class CCharString { public:
     void* PStringData;
     CCharString();                                 // 0x0099E4B0
-};
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) {}
 };
 template <class T> struct CRetailVector {          // STLport vector (12 bytes)
     T* _M_start;

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0042d9d0   WARN STANDIN_LEAF ??0CDefString@@QAE@XZ (catalog Field_SetToMinusOne; names another function)
+0042d9d0   MATCH            PASS   Field_SetToMinusOne
+0045725b   RELOCATION_MATCH PASS   CSpecialAbilitiesMultiArrowDef
+0047042a   WARN RELOC_NAME: ?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z -> 00470a28 labelled 'CArray<std::pair<long,long>_>::push_back'
+0047042a   RELOCATION_MATCH PASS   TransferBinaryIn
+004e5a76   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn<long, CDefString, CCompareDefString<long> >
+004ec66c   RELOCATION_MATCH PASS   less<EObjectAugmentationType> >
+
+WINS: 5
+  0042d9d0 MATCH _global::??0CDefString@@QAE@XZ
+  0045725b RELOCATION_MATCH CSpecialAbilitiesMultiArrowDef::??0CSpecialAbilitiesMultiArrowDef@@QAE@XZ
+  0047042a RELOCATION_MATCH CSoundMap::?TransferBinaryIn@CSoundMap@@QAEXAAVCMemoryDataInputStream@@@Z
+  004e5a76 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z
+  004ec66c RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCDefString@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@@Z

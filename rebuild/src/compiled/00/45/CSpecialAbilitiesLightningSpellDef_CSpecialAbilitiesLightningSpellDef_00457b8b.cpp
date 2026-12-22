@@ -1,3 +1,4 @@
+// Leaf: ??0CSpecialAbilitiesLightningSpellDef@@QAE@XZ
 // CSpecialAbilitiesLightningSpellDef::CSpecialAbilitiesLightningSpellDef() -- base CParentDefClassBase(), own vtable, the sixteen retail vectors built empty and the four sound CDefStrings set to -1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00457B8B, length 243 bytes.
 // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370. Vtable 0x0123460C = CSpecialAbilitiesLightningSpellDef.
@@ -7,6 +8,12 @@
 // Shape: size-optimised def module (`#pragma optimize("s", on)`): the code generator forms `lea ecx,[esi+N]` only where it is
 // shorter than three direct stores, so the five vectors that fit disp8 (+0x3c..+0x74) are stored directly and the rest go
 // through ecx; the four -1 CDefStrings share `or eax,-1`. Local model: engine/CParentDefClassBase.h is a flat generated layout.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:                             // def-table string index, -1 = none
+    long TablePos;
+    CDefString() : TablePos(-1) { }
+};
 #pragma optimize("s", on)
 class CParentDefClassBase { public:
     virtual void v00();
@@ -14,10 +21,6 @@ class CParentDefClassBase { public:
     CParentDefClassBase();                      // 0x00430370
 };
 
-class CDefString { public:                             // def-table string index, -1 = none
-    long TablePos;
-    CDefString() : TablePos(-1) { }
-};
 
 template <class T>
 struct CAllocProxy {                            // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor

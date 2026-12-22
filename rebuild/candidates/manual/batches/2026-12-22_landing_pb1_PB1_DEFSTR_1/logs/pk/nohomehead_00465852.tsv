@@ -1,0 +1,7 @@
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??A?$vector@VCDefString@@@std@@QAEAAVCDefString@@I@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCDefString@@@Z
+?begin@?$vector@VCDefString@@@std@@QAEPAVCDefString@@XZ
+?resize@?$vector@VCDefString@@@std@@QAEXI@Z

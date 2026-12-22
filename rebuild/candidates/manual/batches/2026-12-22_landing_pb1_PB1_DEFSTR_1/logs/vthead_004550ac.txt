@@ -1,0 +1,6 @@
+004550ac.obj ??_7CInventoryDef@@6B@ retail 01233404 slots 25 BAD notes 1
+  0 BAD 004554aa ??_ECInventoryDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004678e2 __purecall want ?Transfer@CInventoryDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045a154 __purecall want ?Copy@CInventoryDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004554a4 __purecall want ?GetSizeofClass@CInventoryDef@@UAEKXZ
+GATE2 BAD

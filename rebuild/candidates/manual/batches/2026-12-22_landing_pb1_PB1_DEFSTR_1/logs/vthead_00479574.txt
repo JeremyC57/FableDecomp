@@ -1,0 +1,6 @@
+00479574.obj ??_7COpinionDeedReactionDef@@6B@ retail 012361dc slots 25 BAD notes 1
+  0 BAD 0047200d ??_ECOpinionDeedReactionDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00472095 __purecall want ?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 00472046 __purecall want ?Copy@COpinionDeedReactionDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00471f93 __purecall want ?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ
+GATE2 BAD

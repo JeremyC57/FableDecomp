@@ -1,0 +1,5 @@
+# leaf ??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	0042d9d0	a,b,c	pickany	6	9	y	y	??0CDefString@@QAE@XZ
+NEQ	NEQ	004038c0	a,b,c	pickany	34	48	y	y	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z

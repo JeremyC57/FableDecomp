@@ -1,0 +1,8 @@
+00458c19.obj ??_7CMeleeCombatAbilityDef@@6B@ retail 01234d5c slots 26 BAD notes 0
+  0 OK 00458c4a ??_ECMeleeCombatAbilityDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 00463bff __purecall want ?Transfer@CMeleeCombatAbilityDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046244c __purecall want ?CMeleeCombatAbilityDef_Copy@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z
+  20 BAD 00458c46 __purecall want ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ
+  25 BAD retail slot 01330e60 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00458d23 is a manifest function start
+GATE2 BAD

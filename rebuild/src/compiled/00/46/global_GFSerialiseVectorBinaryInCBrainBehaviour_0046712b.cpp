@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn<CBrainBehaviour>(CMemoryDataInputStream& stream, vector<CBrainBehaviour>& out) -- read the element count, resize the vector to it (new elements default behaviours), then read every behaviour in place through CPersistTraits<CBrainBehaviour>
-// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainBehaviour@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046712B, 159 bytes, __fastcall (stream in ecx, out in edx), plain `ret`; y-off + size TU
 //         (EBP frame, `leave`), like the landed GFSerialiseVectorBinaryIn<NInventory::CItem> 0x005C2AD8.
 // Callees: CPersistTraits<CBrainBehaviour>::CPersistTraits() @ 0x004670F5 (landed), CDataInputStream::ReadWithSrcChunkOverflow
@@ -16,6 +16,13 @@
 //   down-counter. The size TU keeps the one-argument resize out of line unless __forceinline.
 #include "fable_compiler.h"
 #pragma optimize("y", off)
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString {
+public:
+    long TablePos;                                          // +0x00
+    CDefString() : TablePos(-1) {}
+};
 #pragma optimize("s", on)
 #include "engine/CMemoryDataInputStream.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
@@ -55,11 +62,6 @@ public:
 };
 }
 
-class CDefString {
-public:
-    long TablePos;                                          // +0x00
-    CDefString() : TablePos(-1) {}
-};
 
 class CBrainBehaviour {                                    // 12 bytes
 public:

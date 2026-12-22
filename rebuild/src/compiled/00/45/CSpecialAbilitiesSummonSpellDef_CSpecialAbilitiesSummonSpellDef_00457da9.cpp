@@ -1,3 +1,4 @@
+// Leaf: ??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ
 // Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base (plain _M_start/_M_finish, _M_end_of_storage an _STLP_alloc_proxy with its own ctor); three plain pointers schedule the member-ctor `lea` one store too early.
 // CSpecialAbilitiesSummonSpellDef::CSpecialAbilitiesSummonSpellDef() -- base CParentDefClassBase() (0x00430370), this class's vtable, the TimeOfSummon / SummonTintColour vectors empty, the creature-name def string -1, the two eye dummy names constructed (0x0099E4B0)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00457DA9, length 58 bytes.
@@ -10,6 +11,12 @@
 // Shape: vtable store, the first vector's three zero stores, the CDefString's inline constructor as
 // `or dword ptr [esi+48h],-1` (the size-optimised def module, `#pragma optimize("s", on)`), the second
 // vector, then the two out-of-line CCharString default constructors in declaration order.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:                             // a def-name table index, -1 = none
+    long m_index;
+    CDefString() : m_index(-1) { }
+};
 #pragma optimize("s", on)
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
@@ -30,10 +37,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
     CRetailVector() : first(0), last(0), end(0) { }
 };
 
-class CDefString { public:                             // a def-name table index, -1 = none
-    long m_index;
-    CDefString() : m_index(-1) { }
-};
 
 class CCharString {
 public:

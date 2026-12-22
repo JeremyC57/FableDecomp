@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn<CDefString>(CMemoryDataInputStream& stream, vector<CDefString>& out) -- read the element count, resize the vector to it (new elements empty def strings), then read every def string's table position in place
-// Leaf: ??$GFSerialiseVectorBinaryIn@VCDefString@@@@
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCDefString@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00465852, 141 bytes, __fastcall (stream in ecx, out in edx), plain `ret`; y-off + size TU
 //         (EBP frame, `leave`), like the landed GFSerialiseVectorBinaryIn<NInventory::CItem> 0x005C2AD8.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the count read's slow path),
@@ -54,12 +54,15 @@ public:
 };
 }
 
+#pragma optimize("", on)    // the CDefString model is compiled under the command-line setting: its out-of-line default constructor is retail's 9-byte copy (0x0042D9D0)
 class CDefString {
 public:
     long TablePos;                                          // +0x00
     CDefString() : TablePos(-1) {}
     void TransferBinaryIn(CMemoryDataInputStreamReader& stream);   // 0x0044FC00
 };
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CDefString> {

@@ -1,6 +1,5 @@
 // CSpecialAbilitiesThunderLightningStormDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CSpecialAbilitiesThunderLightningStormDef expanded (the members' destructors, then the out-of-line ~CParentDefClassBase 0x00430300), then operator delete when bit 0 of the flags is set
 // Leaf: ??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
-#pragma optimize("s",on)
 // Retail: Fable.exe @ 0x00458017. Identity: slot 0 of vtable 0x01234814, RTTI .?AVCSpecialAbilitiesThunderLightningStormDef@@ : CParentDefClassBase
 //   (ghidra_out/rtti_bases.tsv; the catalog name agrees).
 // Callees: CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), operator delete 0x00BFE9BC; the shared
@@ -13,6 +12,9 @@
 #include "engine/CParentDefClassBase.h"
 #include "fable_string.h"
 #include "engine/CDefString.h"
+// The size pragma follows the #include block: engine/CDefString.h is compiled under the command-line setting, so the default
+//   constructor's out-of-line copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+#pragma optimize("s",on)
 class CPersistContext;
 
 class CSpecialAbilitiesThunderLightningStormDef : public CParentDefClassBase {

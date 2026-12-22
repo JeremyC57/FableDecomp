@@ -1,5 +1,5 @@
 // CSpecialAbilitiesPhysicalShieldDef::CSpecialAbilitiesPhysicalShieldDef() -- default ctor: def base, own vtable, the five sound CDefStrings (two of them arrays) unset, and eight empty float vectors
-// Leaf: ??0CSpecialAbilitiesPhysicalShieldDef
+// Leaf: ??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00457776, 179 bytes (reached by a `jmp` from 0x004600BE). Vtable 0x0123439C.
 // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, `vector constructor iterator' @ 0x004038C0 (PowerUpSound
 //   3 x 4 bytes, LoopingSound 4 x 4 bytes) with CDefString::CDefString @ 0x0042D9D0.
@@ -11,16 +11,18 @@
 // Shape: size-optimised def module (`or [m],-1`, `lea ecx` vector zeroing through one shared zero register): the lone
 //   CDefStrings use the inline `TablePos(-1)` ctor, the arrays go through the iterator with the out-of-line copy (held
 //   in edi for both calls); an empty ctor body, as the landed CSpecialAbilitiesMultiStrikeDef ctor 0x00457178.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;
+    CDefString() : TablePos(-1) {}                 // out-of-line copy 0x0042D9D0 for the arrays
+};
 #pragma optimize("s", on)
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
 //   operator= 0x00431ED0).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) {}                 // out-of-line copy 0x0042D9D0 for the arrays
-};
 template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
     T* m_first; T* m_last; T* m_end;
     CRetailVector() : m_first(0), m_last(0), m_end(0) {}

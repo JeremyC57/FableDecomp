@@ -1,0 +1,6 @@
+00456f09.obj ??_7CVillagerInteractionsDef@@6B@ retail 01233f24 slots 25 BAD notes 0
+  0 OK 00456f55 ??_ECVillagerInteractionsDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 00456f27 __purecall want ?Transfer@CVillagerInteractionsDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045e620 __purecall want ?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00456f23 __purecall want ?CVillagerInteractionsDef_GetSizeofClass@@YIKPBVCVillagerInteractionsDef@@@Z;?GetSizeofClass@CVillagerInteractionsDef@@UAEKXZ
+GATE2 BAD

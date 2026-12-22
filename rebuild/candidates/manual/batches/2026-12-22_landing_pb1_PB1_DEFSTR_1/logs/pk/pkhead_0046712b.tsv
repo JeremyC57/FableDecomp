@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainBehaviour@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NEQ	NEQ	0042d9d0	b,c	pickany	6	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CBrainBehaviour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?resize@?$vector@VCBrainBehaviour@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBrainBehaviour@@@std@@QAEPAVCBrainBehaviour@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCBrainBehaviour@@@std@@QAEAAVCBrainBehaviour@@I@Z

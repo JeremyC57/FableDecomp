@@ -9,12 +9,14 @@
 // Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`; CMusicEntry() : ID(0), Gain(0.0f), CacheToHD(false) with the
 //   CDefString's -1: `and [ebp-10h],0 ; fldz ; or [ebp-0Ch],-1 ; fstp [ebp-8] ; ... mov byte [ebp-4],0`.
 #pragma optimize("y", off)
-#pragma optimize("s", on)
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
 class CDefString {
 public:
     long Index;
     CDefString() : Index(-1) { }
 };
+#pragma optimize("s", on)
 
 class CMusicEntry {
 public:

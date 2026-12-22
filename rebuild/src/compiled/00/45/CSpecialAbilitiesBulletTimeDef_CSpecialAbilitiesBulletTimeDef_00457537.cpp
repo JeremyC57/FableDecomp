@@ -1,3 +1,4 @@
+// Leaf: ??0CSpecialAbilitiesBulletTimeDef@@QAE@XZ
 // Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // CSpecialAbilitiesBulletTimeDef::CSpecialAbilitiesBulletTimeDef() -- construct the parent def base, install the vtable,
@@ -7,13 +8,15 @@
 // Layout: PDB (Ego_r) names; the TLC def base is 0x3c bytes (PDB 0x40), so every retail offset is the PDB offset - 4.
 //   Retail vectors are 12-byte STLport vectors. Local model: engine/CParentDefClassBase.h is a flat generated layout
 //   without the virtual table or constructor needed here.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public: long TablePos; CDefString() : TablePos(-1) {} };
 #pragma optimize("s", on)
 class CParentDefClassBase { public:
     virtual void VFunc00();                             // polymorphic root; slot contents irrelevant here
     unsigned char _base[0x38];                          // +0x04..+0x3b
     CParentDefClassBase();                              // 0x00430370
 };
-class CDefString { public: long TablePos; CDefString() : TablePos(-1) {} };
 template<class T> struct CRetailVector {                // STLport vector: begin/end/capacity
     T* m_first; T* m_last; T* m_end;
     CRetailVector() : m_first(0), m_last(0), m_end(0) {}

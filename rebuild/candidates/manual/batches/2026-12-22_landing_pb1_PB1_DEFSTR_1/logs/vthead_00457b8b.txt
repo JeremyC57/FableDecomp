@@ -1,0 +1,5 @@
+00457b8b.obj ??_7CSpecialAbilitiesLightningSpellDef@@6B@ retail 0123460c slots 1 BAD notes 0
+  0 BAD 00457c84 ?v00@CSpecialAbilitiesLightningSpellDef@@UAEXXZ want ?CSpecialAbilitiesLightningSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesLightningSpellDef@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

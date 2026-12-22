@@ -2,6 +2,19 @@
 // Grade: RELOCATION_MATCH -- w24A: the one SIB operand order (`lea ecx,[eax+ecx+4]`, 0x004706C9: index * 8 first) comes from the release ASSERT of CArray<T>::operator[]: with its dead arm (fable_assert.h; FABLE_RETAIL_CARRAY_INDEX_ASSERT, engine/CArray.h) in the indexer the second `CriteriaMap[j]` access comes out index-first as retail, without it begin-first (graded both ways; cause not measured). No spelling of the element access itself moves it (Q9 and earlier: 11 inert probes).
 // Leaf: ?TransferBinaryIn@CSoundMap@@QAEXAAVCMemoryDataInputStream@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0047042A, 716 bytes, thiscall `ret 4`, size-optimised def TU (`mov ebp,esp` frame).
+// engine/CDefString.h is included above the size pragma (with this unit's own opt-ins) so that its inline default constructor's out-of-line
+//   copy is compiled under the command-line setting: retail's 9-byte ??0CDefString (0x0042D9D0). The later includes of it are no-ops.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CSOUNDMAP
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CARRAY_INDEX_ASSERT
+#include "engine/CDefString.h"
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

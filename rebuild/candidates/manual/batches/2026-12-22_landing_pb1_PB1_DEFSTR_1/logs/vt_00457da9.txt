@@ -1,0 +1,8 @@
+00457da9.obj ??_7CSpecialAbilitiesSummonSpellDef@@6B@ retail 01234674 slots 26 BAD notes 0
+  0 OK 00457de7 ??_ECSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 0046a6dd __purecall want ?Transfer@CSpecialAbilitiesSummonSpellDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 00460452 __purecall want ?Copy@CSpecialAbilitiesSummonSpellDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00457de3 __purecall want ?CSpecialAbilitiesSummonSpellDef_GetSizeofClass@@YIKPAX@Z;?GetSizeofClass@CSpecialAbilitiesSummonSpellDef@@UAEKXZ
+  25 BAD retail slot 01330888 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00457e5b is a manifest function start
+GATE2 BAD

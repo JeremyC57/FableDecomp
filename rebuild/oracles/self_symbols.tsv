@@ -393,7 +393,7 @@ address	symbol	status	leaf_given
 0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	MATCH	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
 0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	MATCH	?OnResourceLoadAborted@CResource@@UAEXXZ
 0042d9a0	??_GCDefPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDefPointeeBase@@UAEPAXI@Z
-0042d9d0	?SetToMinusOne@C@@QAEPAU1@XZ	MATCH	Field_SetToMinusOne
+0042d9d0	??0CDefString@@QAE@XZ	MATCH	??0CDefString@@QAE@XZ
 0042d9e0	??0CDefClassBase@@AAE@XZ	RELOCATION_MATCH	??0CDefClassBase@@AAE@XZ
 0042da20	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z	MATCH	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
 0042da30	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z	MATCH	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z

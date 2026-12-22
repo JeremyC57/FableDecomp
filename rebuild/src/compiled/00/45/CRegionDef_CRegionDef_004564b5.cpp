@@ -10,7 +10,13 @@
 // 20-byte layout carries a 16-byte Dinkumware vector).
 // Shape: the body is empty -- only member objects with inline constructors run (each vector map zeroes its pointers and
 // its flag through eax, the def string stores -1 as `or dword ptr [esi+74h],-1`); that `or` marks a size-optimised TU.
-// Leaf: ??0CRegionDef
+// Leaf: ??0CRegionDef@@QAE@XZ
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;                                      // +0x00
+    CDefString() : TablePos(-1) {}
+};
 #pragma optimize("s", on)
 
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
@@ -30,10 +36,6 @@ template <class K, class V, class C> class CVectorMap { public:   // retail: vec
 };
 
 class CSoundPair;
-class CDefString { public:
-    long TablePos;                                      // +0x00
-    CDefString() : TablePos(-1) {}
-};
 
 class CSoundMap { public:
     CVectorMap<unsigned long, CSoundPair, CKeyPairCompareLess<unsigned long, CSoundPair> > SoundMap;      // +0x00

@@ -1,0 +1,140 @@
+addr       parity           behav  name
+0044c1dc   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0044c1dc   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c1dc   WARN SHARED_HEADER_AVAILABLE CCarrySlotDef (engine/CCarrySlotDef.h)
+0044c1dc   RELOCATION_MATCH PASS   CCarrySlotDef
+0044c253   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0044c253   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+0044c253   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c253   WARN SHARED_HEADER_AVAILABLE CActionUseDef (engine/CActionUseDef.h)
+0044c253   RELOCATION_MATCH PASS   CActionUseDef
+0044c3ee   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0044c3ee   RELOCATION_MATCH PASS   CCombatAbilityData
+004550ac   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004550ac   RELOCATION_MATCH PASS   CInventoryDef
+004564b5   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004564b5   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004564b5   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+004564b5   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+004564b5   RELOCATION_MATCH PASS   CRegionDef
+00456f09   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00456f09   WARN SHARED_HEADER_AVAILABLE CVillagerInteractionsDef (engine/CVillagerInteractionsDef.h)
+00456f09   RELOCATION_MATCH PASS   CVillagerInteractionsDef
+00457537   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00457537   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+00457537   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBulletTimeDef (engine/CSpecialAbilitiesBulletTimeDef.h)
+00457537   RELOCATION_MATCH PASS   CSpecialAbilitiesBulletTimeDef
+00457776   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00457776   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesPhysicalShieldDef (engine/CSpecialAbilitiesPhysicalShieldDef.h)
+00457776   WARN RELOC_NAME: ??0CDefString@@QAE@XZ -> 0042d9d0 labelled 'Field_SetToMinusOne'
+00457776   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00457776   RELOCATION_MATCH PASS   CSpecialAbilitiesPhysicalShieldDef
+00457b8b   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00457b8b   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+00457b8b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesLightningSpellDef (engine/CSpecialAbilitiesLightningSpellDef.h)
+00457b8b   RELOCATION_MATCH PASS   CSpecialAbilitiesLightningSpellDef
+00457da9   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00457da9   RELOCATION_MATCH PASS   CSpecialAbilitiesSummonSpellDef
+00457f73   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00457f73   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesThunderLightningStormDef (engine/CSpecialAbilitiesThunderLightningStormDef.h)
+00457f73   RELOCATION_MATCH PASS   CSpecialAbilitiesThunderLightningStormDef
+00458017   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesThunderLightningStormDef (engine/CSpecialAbilitiesThunderLightningStormDef.h)
+00458017   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458c19   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00458c19   WARN SHARED_HEADER_AVAILABLE CHeroAbilityStatPackage (engine/CHeroAbilityStatPackage.h)
+00458c19   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+00458c19   WARN RELOC_NAME: ??0CHeroAbilityStatPackage@@QAE@XZ -> 0045324f labelled 'std::map<T_0045324f>::map'
+00458c19   RELOCATION_MATCH PASS   CMeleeCombatAbilityDef
+00458d3f   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00458d3f   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+00458d3f   WARN SHARED_HEADER_AVAILABLE CThingShotDef (engine/CThingShotDef.h)
+00458d3f   RELOCATION_MATCH PASS   CThingShotDef
+00465852   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00465852   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00465852   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CDefString>
+0046712b   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0046712b   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0046712b   WARN SHARED_HEADER_AVAILABLE CBrainBehaviour (engine/CBrainBehaviour.h)
+0046712b   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CBrainBehaviour>
+0046aca8   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0046aca8   RELOCATION_MATCH PASS   resize
+0046b65a   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0046b65a   WARN RELOC_NAME: ?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXIABVCMusicEntry@@@Z -> 0046b681 labelled 'CArray<std::pair<long::push_back'
+0046b65a   RELOCATION_MATCH PASS   resize
+00479574   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00479574   WARN SHARED_HEADER_AVAILABLE COpinionDeedReactionDef (engine/COpinionDeedReactionDef.h)
+00479574   RELOCATION_MATCH PASS   COpinionDeedReactionDef
+004d36fe   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004d36fe   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d36fe   WARN SHARED_HEADER_AVAILABLE CTrophyDef (engine/CTrophyDef.h)
+004d36fe   RELOCATION_MATCH PASS   CTrophyDef
+004d4c3e   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004d4c3e   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004d4c3e   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d4c3e   RELOCATION_MATCH PASS   CSummonableCreatureDef
+004d5056   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004d5056   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004d5056   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d5056   WARN SHARED_HEADER_AVAILABLE CActivateQuestDef (engine/CActivateQuestDef.h)
+004d5056   RELOCATION_MATCH PASS   CActivateQuestDef
+004d5eca   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004d5eca   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d5eca   WARN SHARED_HEADER_AVAILABLE CCarriedReadableDef (engine/CCarriedReadableDef.h)
+004d5eca   RELOCATION_MATCH PASS   CCarriedReadableDef
+004d7a25   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004d7a25   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d7a25   WARN SHARED_HEADER_AVAILABLE CBedDef (engine/CBedDef.h)
+004d7a25   RELOCATION_MATCH PASS   CBedDef
+004dff04   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004dff04   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004dff04   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+004dff04   RELOCATION_MATCH PASS   CVillageDef
+004e00bc   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e00bc   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e00bc   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004e00bc   WARN RELOC_NAME: ??0CPrerequisiteMap@@QAE@XZ -> 004df7d3 labelled 'std::map<T_004df7d3>::map'
+004e00bc   RELOCATION_MATCH PASS   CQuestCardDef
+004e1049   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e1049   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e1049   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004e1049   RELOCATION_MATCH PASS   CTavernGameDef
+009accc0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009accc0   MATCH            PASS   GetDefNameFromGlobalIndex
+00456f55   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004590e6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 30
+  0044c1dc RELOCATION_MATCH CCarrySlotDef::??0CCarrySlotDef@@QAE@XZ
+  0044c253 RELOCATION_MATCH CActionUseDef::??0CActionUseDef@@QAE@XZ
+  0044c3ee RELOCATION_MATCH CCombatAbilityData::??0CCombatAbilityData_Retail@@QAE@J@Z
+  004550ac RELOCATION_MATCH CInventoryDef::??0CInventoryDef@@QAE@XZ
+  004564b5 RELOCATION_MATCH CRegionDef::??0CRegionDef@@QAE@XZ
+  00456f09 RELOCATION_MATCH CVillagerInteractionsDef::??0CVillagerInteractionsDef@@QAE@XZ
+  00457537 RELOCATION_MATCH CSpecialAbilitiesBulletTimeDef::??0CSpecialAbilitiesBulletTimeDef@@QAE@XZ
+  00457776 RELOCATION_MATCH CSpecialAbilitiesPhysicalShieldDef::??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ
+  00457b8b RELOCATION_MATCH CSpecialAbilitiesLightningSpellDef::??0CSpecialAbilitiesLightningSpellDef@@QAE@XZ
+  00457da9 RELOCATION_MATCH CSpecialAbilitiesSummonSpellDef::??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ
+  00457f73 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+  00458017 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+  00458c19 RELOCATION_MATCH CMeleeCombatAbilityDef::??0CMeleeCombatAbilityDef@@QAE@XZ
+  00458d3f RELOCATION_MATCH CThingShotDef::??0CThingShotDef@@QAE@XZ
+  00465852 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCDefString@@@std@@@Z
+  0046712b RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainBehaviour@@@std@@@Z
+  0046aca8 RELOCATION_MATCH std::vector::?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXI@Z
+  0046b65a RELOCATION_MATCH std::vector::?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXI@Z
+  00479574 RELOCATION_MATCH COpinionDeedReactionDef::??0COpinionDeedReactionDef@@QAE@XZ
+  004d36fe RELOCATION_MATCH CTrophyDef::??0CTrophyDef@@QAE@XZ
+  004d4c3e RELOCATION_MATCH CSummonableCreatureDef::??0CSummonableCreatureDef@@QAE@XZ
+  004d5056 RELOCATION_MATCH CActivateQuestDef::??0CActivateQuestDef@@QAE@XZ
+  004d5eca RELOCATION_MATCH CCarriedReadableDef::??0CCarriedReadableDef@@QAE@XZ
+  004d7a25 RELOCATION_MATCH CBedDef::??0CBedDef@@QAE@XZ
+  004dff04 RELOCATION_MATCH CVillageDef::??0CVillageDef@@QAE@XZ
+  004e00bc RELOCATION_MATCH CQuestCardDef::??0CQuestCardDef@@QAE@XZ
+  004e1049 RELOCATION_MATCH CTavernGameDef::??0CTavernGameDef@@QAE@XZ
+  009accc0 MATCH CDefinitionManager::?GetDefNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z
+  00456f55 RELOCATION_MATCH CVillagerInteractionsDef::??_GCVillagerInteractionsDef@@UAEPAXI@Z
+  004590e6 RELOCATION_MATCH CThingShotDef::??_GCThingShotDef@@UAEPAXI@Z

@@ -1,3 +1,4 @@
+// Leaf: ??0CTavernGameDef@@QAE@XZ
 // CTavernGameDef::CTavernGameDef() -- base CSubDefClassBase(), own vtable, the four CDefString members = -1, the PrizeScores vector empty
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1049, length 61 bytes.
 // Callees: CSubDefClassBase::CSubDefClassBase @ 0x0044C0C0 (vtable 0x01231D54; the manifest's
@@ -8,6 +9,12 @@
 // (vector<CPrizeScoreDef>, 12 bytes in retail) +0x174. The four def strings share one `or eax,-1`
 // and the vector's inline constructor zeroes its three pointers through `lea eax,[esi+174h]` -- the
 // size optimiser hoists the far base address into a register (`#pragma optimize("s", on)`).
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;
+    CDefString() : TablePos(-1) { }
+};
 #pragma optimize("s", on)
 class CSubDefClassBase { public:
     virtual void v00();
@@ -15,10 +22,6 @@ class CSubDefClassBase { public:
     CSubDefClassBase();                                     // 0x0044C0C0
 };
 
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) { }
-};
 
 class CPrizeScoreDef;
 

@@ -10,6 +10,12 @@
 //   long, and C2DVector / CEngineGraphic (long, two floats, two bools: 14 bytes) are 2-byte aligned (the PDB offsets
 //   0x264, 0x272, 0xa4a, the retail inline stride 0xe). No engine header.
 #pragma optimize("y", off)
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;
+    CDefString() : TablePos(-1) {}
+};
 #pragma optimize("s", on)
 #pragma pack(push, 2)
 class C2DVector { public: float X, Y; };
@@ -25,10 +31,6 @@ class CEngineGraphic { public:
 #include "engine/C3DVector.h"
 class CRGBColour { public: unsigned char B, G, R, A; };
 enum EInventoryIdentifier { INVENTORY_IDENTIFIER_0 };
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) {}
-};
 struct CRetailVector {                                 // STLport vector (12 bytes)
     void* _M_start;
     void* _M_finish;

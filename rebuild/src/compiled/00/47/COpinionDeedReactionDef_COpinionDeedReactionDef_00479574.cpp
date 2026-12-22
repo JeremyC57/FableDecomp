@@ -8,6 +8,9 @@
 //   store, then each STLport vector's inline default constructor (three zero stores; CDefString's inline constructor is the `or -1`).
 // Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
 //   (Ego_r.pdb: none).
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
 #pragma optimize("s", on)
 namespace std {
 template <class _Tp> class allocator { public: allocator() { } };
@@ -28,7 +31,6 @@ public:
     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
 };
 }
-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
 enum EOpinionAttitudeType { EOPINIONATTITUDETYPE_NONE = 0 };
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,

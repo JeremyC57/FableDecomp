@@ -1,0 +1,3 @@
+includer	004590e6	rebuild/src/compiled/00/45/CThingShotDef_scalardeletingdestructor_004590e6.cpp	../src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp	rebuild/src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp	carried
+includer	00456f55	rebuild/src/compiled/00/45/CVillagerInteractionsDef_scalardeletingdestructor_00456f55.cpp	../src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp	rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp	carried
+include_gate: 33 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 66 file(s)

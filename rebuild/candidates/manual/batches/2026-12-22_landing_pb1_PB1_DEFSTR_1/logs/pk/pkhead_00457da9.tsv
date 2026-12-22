@@ -1,0 +1,7 @@
+# leaf ??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	0042d9d0	b,c	pickany	6	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@M@@QAE@PAM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@J@@QAE@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z

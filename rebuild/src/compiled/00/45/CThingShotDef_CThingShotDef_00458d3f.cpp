@@ -1,4 +1,10 @@
 // Leaf: ??0CThingShotDef@@QAE@XZ
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:                        // a def-name table position, -1 = none (inline ctor)
+    long TablePos;
+    CDefString() : TablePos(-1) { }
+};
 #pragma optimize("s", on)
 // CThingShotDef::CThingShotDef() -- CParentDefClassBase(), vtable, ShotDefinitionClassName (-1) and two zeroed CFloatRange members
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458D3F, oracle length 42 bytes. Size-optimised TU
@@ -22,10 +28,6 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 
-class CDefString { public:                        // a def-name table position, -1 = none (inline ctor)
-    long TablePos;
-    CDefString() : TablePos(-1) { }
-};
 
 class CFloatRange { public:                       // Ego_r.pdb CFloatRange (8 bytes), zeroed by its inline ctor
     float HighValue;

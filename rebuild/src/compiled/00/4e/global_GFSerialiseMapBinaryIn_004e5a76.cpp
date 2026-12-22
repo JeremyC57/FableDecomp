@@ -19,6 +19,22 @@
 //   / NF61 0x0045DF5E pattern: retail stream models, CPersistTraits, stlport/fable_map.h map with STLP_TREE_CLEAR_OUTOFLINE); the
 //   local std::map / CPersistTraits / stream-reader models are gone. The insert now binds NF58's _Rb_tree::insert_unique and the
 //   self leaf is the PDB-form spelling (CMemoryDataInputStream&, 4-argument STLport map).
+// engine/CDefString.h is included above the size pragma (with this unit's own opt-ins) so that its inline default constructor's out-of-line
+//   copy is compiled under the command-line setting: retail's 9-byte ??0CDefString (0x0042D9D0). The later includes of it are no-ops.
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY   // retail: no DefaultVal store for the value traits, which shares the map-pointer word (the generic traits body is visible)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#include "engine/CDefString.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CDATAINPUTSTREAM

@@ -2,7 +2,7 @@
 // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CQuestCardDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
 // CQuestCardDef::CQuestCardDef() -- base def constructor 0x0044C0C0, this class's vtable, the two region-name def strings -1, the RewardObjects vector empty, the Prerequisites map constructed (0x004DF7D3)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E00BC, length 45 bytes.
-// Leaf: ??0CQuestCardDef
+// Leaf: ??0CQuestCardDef@@QAE@XZ
 // The chunk label (CSpecialAbilitiesSummonSpellDef) is propagated: the vtable stored here, 0x01241E44, is
 // CQuestCardDef (rtti-vtables.tsv; its slot 20, GetSizeofClass, is 0x004E00E9, right behind this body).
 // Callees: 0x0044C0C0 (the base def constructor; manifest label CShoveHaPennyRegionDef is a hint only),
@@ -12,6 +12,12 @@
 // RenownReward / GoldReward +0x40..+0x48, RewardObjects +0x4c, four flags +0x58..+0x5b, Prerequisites +0x5c.
 // Shape: vtable store, the two CDefString inline constructors as `or dword ptr [..],-1` (size-optimised
 // module, `#pragma optimize("s", on)`), the vector's three zero stores, the map's out-of-line constructor.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:                             // a def-name table index, -1 = none
+    long m_index;
+    CDefString() : m_index(-1) { }
+};
 #pragma optimize("s", on)
 class CSubDefClassBase { public:
     virtual void v00();
@@ -32,10 +38,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
     CRetailVector() : first(0), last(0), end(0) { }
 };
 
-class CDefString { public:                             // a def-name table index, -1 = none
-    long m_index;
-    CDefString() : m_index(-1) { }
-};
 
 struct CPrerequisiteMap {                       // map<EQuestCardPrerequisite, long>
     long m_words[4];

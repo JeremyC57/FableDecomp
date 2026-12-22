@@ -1,0 +1,6 @@
+# leaf ??0CRegionDef@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QAE@XZ
+EQ	EQ	0047040e	b	pickany	28	28	n	n	??0CSoundMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCRegionDef@@UAEPAXI@Z

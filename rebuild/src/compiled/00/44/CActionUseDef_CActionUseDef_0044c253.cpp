@@ -5,6 +5,9 @@
 // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
 // Shape (family M032, representative 0x0044C253): `optimize("s", on)` -- the base constructor out of line, the vtable store,
 //   then the member's inline default constructor as a size-form store (`or dword ptr [esi + 0x28], 0xffffffff`).
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
 #pragma optimize("s", on)
 class CDefinitionManager;
 class CResource {                                         // vptr + CResource members (Ego_r.pdb, 0x1c bytes)
@@ -26,7 +29,6 @@ class CSubDefClassBase : public CDefClassBase {
 public:
     CSubDefClassBase();                                   // 0x0044C0C0
 };
-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
 enum ETutorialCategory { TUTORIAL_CATEGORY_NONE = 0 };
 class CActionUseDef : public CSubDefClassBase {
 public:

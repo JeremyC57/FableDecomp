@@ -1,5 +1,5 @@
 // CTrophyDef::CTrophyDef() -- base CSubDefClassBase(), own vtable, the ShowTrophyAnimName def string = -1 and the seven sound-name CCharStrings default-constructed
-// Leaf: ??0CTrophyDef
+// Leaf: ??0CTrophyDef@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D36FE, length 78 bytes.
 // Callees: CSubDefClassBase::CSubDefClassBase @ 0x0044C0C0 (the manifest's "CShoveHaPennyRegionDef" label is
 // propagated), CCharString::CCharString() @ 0x0099E4B0 (seven times). Vtable 0x0123AC1C = CTrophyDef.
@@ -10,6 +10,12 @@
 // Shape: as the landed CTavernGameDef constructor 0x004E1049: the def string's inline constructor stores
 // -1 after the vtable (`or dword ptr [esi+3Ch],-1` = a size-optimised TU, `#pragma optimize("s", on)`),
 // then the string members in declaration order; the scalar members are left uninitialised.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:
+    long TablePos;
+    CDefString() : TablePos(-1) { }
+};
 #pragma optimize("s", on)
 class CSubDefClassBase { public:
     virtual void v00();
@@ -17,10 +23,6 @@ class CSubDefClassBase { public:
     CSubDefClassBase();                            // 0x0044C0C0
 };
 
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) { }
-};
 
 class CCharString { public:
     void* m_pStringData;

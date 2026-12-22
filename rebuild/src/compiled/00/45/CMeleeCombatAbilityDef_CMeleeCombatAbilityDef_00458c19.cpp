@@ -1,7 +1,7 @@
 // Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base: _M_start/_M_finish plain pointers and _M_end_of_storage an _STLP_alloc_proxy with its own constructor; with three plain pointer members the `lea ecx,[esi+68h]` for StatsNeeded is scheduled one store too early.
 // CMeleeCombatAbilityDef::CMeleeCombatAbilityDef() -- base CParentDefClassBase() (0x00430370), this class's vtable, the two flourish def strings -1, the ValidWeaponClasses vector empty, the StatsNeeded package constructed (0x0045324F)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458C19, length 45 bytes.
-// Leaf: ??0CMeleeCombatAbilityDef
+// Leaf: ??0CMeleeCombatAbilityDef@@QAE@XZ
 // The chunk label (CSpecialAbilitiesSummonSpellDef) is propagated: the vtable stored here, 0x01234D5C, is
 // CMeleeCombatAbilityDef (rtti-vtables.tsv; its slot 20, GetSizeofClass, is 0x00458C46, right behind this
 // body). Callees: 0x00430370 (the shared def root constructor), 0x0045324F (the CHeroAbilityStatPackage
@@ -13,6 +13,12 @@
 // the combo bounds +0x78/+0x7c.
 // Shape: vtable store, the two CDefString inline constructors as `or dword ptr [..],-1` (size-optimised def
 // module, `#pragma optimize("s", on)`), the vector's three zero stores, the package's out-of-line constructor.
+// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefString { public:                             // a def-name table index, -1 = none
+    long m_index;
+    CDefString() : m_index(-1) { }
+};
 #pragma optimize("s", on)
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
@@ -33,10 +39,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
     CRetailVector() : first(0), last(0), end(0) { }
 };
 
-class CDefString { public:                             // a def-name table index, -1 = none
-    long m_index;
-    CDefString() : m_index(-1) { }
-};
 
 class CHeroAbilityStatPackage { public:
     long m_stats[4];                            // 16 bytes (PDB)
