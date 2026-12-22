@@ -1,4 +1,0 @@
-address	head_leaf	new_leaf	map_old	map_new
-00c34050	?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z	_CODA_3DSourceSetMaxDistance@8	?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
-00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	_CODA_3DSourceSetConeAngles@12	?SetHeadTurnState@CLookTarget@@QAEXJ@Z	?SetConeInner@CCoda3DSource@@QAEXI@Z
-00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	_CODA_3DSourceSetConeAngles@12	?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	?SetConeOuter@CCoda3DSource@@QAEXI@Z
