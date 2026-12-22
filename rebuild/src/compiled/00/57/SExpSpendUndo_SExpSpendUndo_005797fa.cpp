@@ -1,35 +1,21 @@
 // SExpSpendUndo::~SExpSpendUndo() -- the experience-spend undo record's destructor: its four list<long> histories (Wills, Skills, Strengths, Generals) destroyed in reverse order, the first by tail call
 // Leaf: ??1SExpSpendUndo@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005797FA, 35 bytes.
-// Identity: Ego_r.pdb ??1SExpSpendUndo@@QAE@XZ; struct_layouts_egor SExpSpendUndo = list<long> Generals / Strengths / Skills /
-//   Wills (+0/+12/+24/+36 with Dinkumware's 12-byte list; STLport's list is one sentinel pointer, so +0/+4/+8/+0xc here)
-//   followed by nine longs (Levels, General .. aWill). Callers: CTCInventoryExperience::BuyAbility 0x005785B3 / BuyStat
-//   0x005786B5 (their SExpSpendUndo locals), the pair<const EHeroTrainableStatType / EHeroAbility, SExpSpendUndo>
-//   scalar deleting destructors 0x005799DE / 0x005799FD and the four `add ecx,4 ; jmp` pair destructors after this body.
-//   Each list member's destructor is the inline ~list, which calls _List_base<long, allocator<long> >::~_List_base 0x0042AB73
-//   out of line (Codex name fix 2026-11-10; it was bound as ~list). The earlier generated CAggregate_005797fa name
-//   (one of 13 bodies of this shape) and the manifest's "_Dest_val<...CMacro>" were propagated.
+// Identity: Ego_r.pdb ??1SExpSpendUndo@@QAE@XZ. Callers: CTCInventoryExperience::BuyAbility 0x005785B3 / BuyStat 0x005786B5 (their SExpSpendUndo
+//   locals), the pair<const EHeroTrainableStatType / EHeroAbility, SExpSpendUndo> scalar deleting destructors 0x005799DE / 0x005799FD and the four
+//   `add ecx,4 ; jmp` pair destructors after this body. Each list member's destructor is the inline ~list, which calls
+//   _List_base<long, allocator<long> >::~_List_base 0x0042AB73 out of line.
+// Model: the shared record of engine/CTCInventoryExperience.h, whose destructor is the compiler's own; the units that hold the two undo maps emit it as a
+//   pick-any copy, and so does this file (it was a strong definition over a local copy of the record).
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
-#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+#include "engine/EHeroAbility.h"
+#include "engine/CTCInventoryExperience.h"
 
-struct SExpSpendUndo {
-    std::list<long> Generals;                   // +0x00
-    std::list<long> Strengths;                  // +0x04
-    std::list<long> Skills;                     // +0x08
-    std::list<long> Wills;                      // +0x0c
-    long Levels;                                // +0x10
-    long General;                               // +0x14
-    long Strength;                              // +0x18
-    long Skill;                                 // +0x1c
-    long Will;                                  // +0x20
-    long aGeneral;                              // +0x24
-    long aStrength;                             // +0x28
-    long aSkill;                                // +0x2c
-    long aWill;                                 // +0x30
-    ~SExpSpendUndo();
-};
-
-SExpSpendUndo::~SExpSpendUndo()
-{
+// A file-local use keeps the compiler-generated destructor in this object.
+namespace {
+void DestroyRecord(SExpSpendUndo* record) { record->~SExpSpendUndo(); }
+typedef void (*DestroyRecordPtr)(SExpSpendUndo*);
+DestroyRecordPtr AddressOfDestroyRecord() { return &DestroyRecord; }
 }

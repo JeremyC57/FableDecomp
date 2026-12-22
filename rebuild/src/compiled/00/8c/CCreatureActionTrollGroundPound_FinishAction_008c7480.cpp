@@ -21,8 +21,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCHASTE
 #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
-#define FABLE_RETAIL_STLP_TREE_ERASE
-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
 #include "fable_compiler.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"

@@ -1,0 +1,5 @@
+# leaf ??1SExpSpendUndo@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_GSExpSpendUndo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyRecord@?A0xecbd8a01@@YAXPAUSExpSpendUndo@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfDestroyRecord@?A0xecbd8a01@@YAP6AXPAUSExpSpendUndo@@@ZXZ

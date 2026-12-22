@@ -1,0 +1,8 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	6bc5fbe8e635ef093fea7e4be9845e42a1602fb2	6bc5fbe8e635ef093fea7e4be9845e42a1602fb2	same
+relocs	2	2	same
+  reloc	+4	type 20	?clear@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAEXXZ
+  reloc	+10	type 20	_free
+IDENTICAL

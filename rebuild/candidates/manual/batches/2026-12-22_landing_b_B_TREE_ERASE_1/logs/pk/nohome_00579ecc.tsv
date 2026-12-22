@@ -1,0 +1,7 @@
+??$_Destroy@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@std@@YAXPAU?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@0@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ
+??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@I@Z
