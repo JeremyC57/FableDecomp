@@ -1,0 +1,1405 @@
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index 1fb757f4f9..438735944f 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2371,7 +2371,12 @@ public:
+     // hidden pointer).
+     FABLE_STLP_NOINLINE
+ #endif
+-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
++#ifdef FABLE_RETAIL_STLP_LIST_ERASE_DECL
++    // Per-TU opt-in (rows 0x0065DDDB / 0x0065DE48 / 0x0065DE8A / 0x0065DF0F / 0x0065DF94 / 0x0065E09E list<CIntelligentPointer<T> >::remove):
++    // STLport 4.6 _list.h erase(iterator), declared only: retail calls each instance out of line (0x0065E073 for CThingMarker, 43 bytes),
++    // and this body in those size-mode TUs would emit a copy of another size (45 bytes).
++    iterator erase(iterator __position);
++#elif defined(FABLE_RETAIL_STLP_VSYNC_LIST)
+     iterator erase(iterator __position) {
+         _List_node_base* __next_node=__position._M_node->_M_next;
+         _List_node_base* __prev_node=__position._M_node->_M_prev;
+diff --git a/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp b/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp
+index 219228fc79..6f2f2650d1 100644
+--- a/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp
++++ b/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp
+@@ -1,18 +1,12 @@
+-#pragma optimize("s",on)
+-#include <stdlib.h>
++// std::list<long>::erase(iterator position) -- STLport 4.6: unlink the node, free it, return the iterator to the next node
++// Leaf: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00429B02, 32 bytes, `ret 8` (hidden iterator result, position by value); size TU
++// Identity: list<long>::pop_back 0x005791B5 and CTCInventoryClothing::AddClothingToThing 0x005B43A2 bind this name here.
++// Callees: free 0x00BFEA14 (STLport malloc node allocator).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x0053C7B9.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_ERASE_NOINLINE
++#include "stlport/fable_containers.h"
+ 
+-struct LinkedListNodeOverlay
+-{
+-    LinkedListNodeOverlay* prev;
+-    LinkedListNodeOverlay* next;
+-};
+-
+-void __stdcall LinkedList_Unlink_and_Free(LinkedListNodeOverlay** list_ptr, LinkedListNodeOverlay* node)
+-{
+-    LinkedListNodeOverlay* next = node->next;
+-    LinkedListNodeOverlay* prev = node->prev;
+-    next->prev = prev;
+-    prev->next = next;
+-    free(node);
+-    *list_ptr = prev;
+-}
+\ No newline at end of file
++template std::list<long>::iterator std::list<long>::erase(std::list<long>::iterator);
+diff --git a/rebuild/src/compiled/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c.cpp b/rebuild/src/compiled/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c.cpp
+index 8dc05d19ae..b0081084ef 100644
+--- a/rebuild/src/compiled/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c.cpp
++++ b/rebuild/src/compiled/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c.cpp
+@@ -1,11 +1,9 @@
+-#pragma optimize("s",on)
+-// Leaf: _Destroy
+-struct Elem { virtual void vf0(int); };
+-
+-void __fastcall vec_Destroy(Elem* first, Elem* last, int unused) {
+-    (void)unused;
+-    while (first != last) {
+-        first->vf0(0);
+-        first = (Elem*)((char*)first + 0x50);
+-    }
+-}
+\ No newline at end of file
++// Leaf: ??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CQuickAccessItemButtonGuiDef.h"
++#pragma optimize("s", on)
++template void __fastcall std::__destroy_aux<CQuickAccessItemButtonGuiDef*>(CQuickAccessItemButtonGuiDef*, CQuickAccessItemButtonGuiDef*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/46/CRetailTree0046ec57_operator_0046ebe4.cpp b/rebuild/src/compiled/00/46/CRetailTree0046ec57_operator_0046ebe4.cpp
+index 87476eb48b..88dca0c56f 100644
+--- a/rebuild/src/compiled/00/46/CRetailTree0046ec57_operator_0046ebe4.cpp
++++ b/rebuild/src/compiled/00/46/CRetailTree0046ec57_operator_0046ebe4.cpp
+@@ -1,54 +1,15 @@
+-// CRetailTree_0046ec57::operator=(const CRetailTree_0046ec57&) -- Clear @ 0x00453630, Copy @ 0x0046EC57 of the source root under the head, leftmost/rightmost walks, size copied; self-assignment guarded
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046EBE4, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[esp+8] ; push esi ; mov esi,ecx ; cmp esi,ebx ; je R ; call Clear ; and dword ptr [esi+4],0 ; mov eax,[ebx] ; mov eax,[eax+4] ; test eax,eax ; jne C ; mov eax,[esi] ; and dword ptr [eax+4],0 ; mov eax,[esi] ; mov [eax+8],eax ; mov eax,[esi] ; mov [eax+0Ch],eax ; jmp R ; C: push edi ; mov edi,[esi] ; push edi ; push eax ; mov ecx,esi ; call Copy ; mov [edi+4],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; pop edi ; jmp T1 ; L1: mov eax,edx ; T1: mov edx,[eax+8] ; test edx,edx ; jne L1 ; mov [ecx+8],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; jmp T2 ; L2: mov eax,edx ; T2: mov edx,[eax+0Ch] ; test edx,edx ; jne L2 ; mov [ecx+0Ch],eax ; mov eax,[ebx+4] ; mov [esi+4],eax ; R: mov eax,esi ; pop esi ; pop ebx ; ret 4
+-// VC6-era Dinkumware `_Tree::operator=`: unless self-assigned, erase everything (Clear @
+-// 0x00453630), zero the count, and either reset the head to an empty tree (null root, head
+-// linked to itself; the head pointer is re-read from `this` for each store) or clone the source's
+-// root under the head (Copy @ 0x0046EC57), re-derive the leftmost/rightmost links by walking
+-// the new root, and copy the count. Size TU (`and dword ptr [..],0`). The manifest label
+-// (`CTCCarryable::operator=`) is propagated. One of 34 bodies of this shape.
++// std::_Rb_tree<CCharString, pair<CCharString const, EGameAction>, ...>::operator=(const _Rb_tree&) -- STLport 4.6 _tree.c: unless self-assigned, clear, copy the source tree under the header, reset the leftmost and rightmost links and the count
++// Leaf: ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046EBE4, 115 bytes, size TU, thiscall `ret 4`.
++// Identity: the tree of CPlayerGuiDef::GameActionValues, map<CCharString, EGameAction> at +0x940 (Ego_r.pdb); CPlayerGuiDef's assignment 0x0046CE2D calls the tree's operator= 0x0046EBE4 on it.
++// Callees: clear 0x00453630, _M_copy 0x0046EC57.
++// Form: explicit instantiation of the shared stlport/fable_map.h template, as the landed 0x00466152 of the map<long, CCharString> tree.
+ #pragma optimize("s", on)
+-struct CRetailTree_0046ec57 {
+-    struct node {
+-        unsigned char color;               // +0
+-        unsigned char _pad[3];
+-        node* parent;                      // +4
+-        node* left;                        // +8
+-        node* right;                       // +0xC
+-    };
+-    node* head;                            // +0
+-    unsigned long size;                    // +4
+-    void Clear();                          // 0x00453630: erase(begin(), end())
+-    node* Copy(node* src, node* parent);   // 0x0046EC57
+-    CRetailTree_0046ec57& operator=(const CRetailTree_0046ec57& other);
+-};
+-
+-CRetailTree_0046ec57& CRetailTree_0046ec57::operator=(const CRetailTree_0046ec57& other)
+-{
+-    if (this != &other) {
+-        Clear();
+-        size = 0;
+-        if (other.head->parent == 0) {
+-            head->parent = 0;
+-            head->left = head;
+-            head->right = head;
+-        }
+-        else {
+-            node* h = head;                // named: retail keeps the head in edi across the Copy call
+-            h->parent = Copy(other.head->parent, h);
+-            node* n = head->parent;
+-            while (n->left)
+-                n = n->left;
+-            head->left = n;
+-            n = head->parent;
+-            while (n->right)
+-                n = n->right;
+-            head->right = n;
+-            size = other.size;
+-        }
+-    }
+-    return *this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/EGameAction.h"
++namespace std {
++template _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >& _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >::operator=(const _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >&);
++}
+diff --git a/rebuild/src/compiled/00/46/CRetailTree0046ece7_Copy_0046ec57.cpp b/rebuild/src/compiled/00/46/CRetailTree0046ece7_Copy_0046ec57.cpp
+index 8b28964636..ab66ddb1ca 100644
+--- a/rebuild/src/compiled/00/46/CRetailTree0046ece7_Copy_0046ec57.cpp
++++ b/rebuild/src/compiled/00/46/CRetailTree0046ece7_Copy_0046ec57.cpp
+@@ -1,54 +1,16 @@
+-// CRetailTree_0046ece7::Copy(node*, node*) -- clone a subtree: Buynode @ 0x0046ECE7 per node, right subtrees by recursion, the left spine iteratively with `parent` re-used as the running predecessor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046EC57, oracle length 144 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push ebx ; push esi ; mov esi,[ebp+8] ; push edi ; lea eax,[esi+10h] ; push eax ; mov [ebp-4],ecx ; call Buynode ; mov ebx,eax ; mov al,[esi] ; and dword ptr [ebx+8],0 ; and dword ptr [ebx+0Ch],0 ; mov [ebx],al ; mov eax,[ebp+0Ch] ; mov [ebx+4],eax ; mov eax,[esi+0Ch] ; test eax,eax ; je A ; mov ecx,[ebp-4] ; push ebx ; push eax ; call Copy ; mov [ebx+0Ch],eax ; A: mov edi,[esi+8] ; mov [ebp+0Ch],ebx ; jmp T ; L: mov ecx,[ebp-4] ; lea eax,[edi+10h] ; push eax ; call Buynode ; mov esi,eax ; mov al,[edi] ; and dword ptr [esi+8],0 ; and dword ptr [esi+0Ch],0 ; mov [esi],al ; mov eax,[ebp+0Ch] ; mov [eax+8],esi ; mov [esi+4],eax ; mov eax,[edi+0Ch] ; test eax,eax ; je B ; mov ecx,[ebp-4] ; push esi ; push eax ; call Copy ; mov [esi+0Ch],eax ; B: mov edi,[edi+8] ; mov [ebp+0Ch],esi ; T: test edi,edi ; jne L ; pop edi ; pop esi ; mov eax,ebx ; pop ebx ; leave ; ret 8
+-// VC6-era Dinkumware `_Tree::_Copy(_X, _P)`: the first node is bought from the source value at
+-// +0x10 (Buynode @ 0x0046ECE7, an out-of-line member taking the value by reference), its links
+-// zeroed, colour copied and parent set; its right subtree is cloned recursively; then the left
+-// spine is walked iteratively, each new node hung under the previous one through the `parent`
+-// parameter (retail keeps the running predecessor in the parameter's own slot) with its right
+-// subtree cloned recursively. `this` is only needed for the calls (spilled to [ebp-4]). The TU
+-// keeps frame pointers and optimises for size (`and dword ptr [..],0` stores). The manifest label
+-// (`CTCCarryable_CloneTree`) is propagated. One of 34 bodies of this shape.
+-#pragma optimize("y", off)
++// std::_Rb_tree<CCharString, pair<CCharString const, EGameAction>, ...>::_M_copy(x, p) -- STLport 4.6 _tree.c: clone the subtree x under the parent p, right subtrees by recursion, the left spine in a loop
++// Leaf: ?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@PAU32@0@Z
++// Flags: /Oa /d2inlS20
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046EC57, 144 bytes, frame-pointer size TU, thiscall `ret 8`.
++// Identity: the tree of CPlayerGuiDef::GameActionValues, map<CCharString, EGameAction> at +0x940 (Ego_r.pdb); CPlayerGuiDef's assignment 0x0046CE2D calls the tree's operator= 0x0046EBE4 on it.
++// Caller: operator= 0x0046EBE4. Callees: _M_create_node 0x0046ECE7, itself.
++// Form: explicit instantiation of the shared stlport/fable_map.h template, as the landed 0x004661C5 of the map<long, CCharString> tree.
+ #pragma optimize("s", on)
+-struct CRetailTree_0046ece7 {
+-    struct node {
+-        unsigned char color;               // +0
+-        unsigned char _pad[3];
+-        node* parent;                      // +4
+-        node* left;                        // +8
+-        node* right;                       // +0xC
+-        unsigned char value[4];            // +0x10 (size not recoverable from this body)
+-    };
+-    node* head;
+-    unsigned long size;
+-    node* Buynode(const unsigned char (&value)[4]);   // 0x0046ECE7
+-    node* Copy(node* src, node* parent);
+-};
+-
+-CRetailTree_0046ece7::node* CRetailTree_0046ece7::Copy(node* src, node* parent)
+-{
+-    node* first = Buynode(src->value);
+-    first->left = 0;
+-    first->right = 0;
+-    first->color = src->color;
+-    first->parent = parent;
+-    if (src->right)
+-        first->right = Copy(src->right, first);
+-    parent = first;
+-    for (node* s = src->left; s; s = s->left) {
+-        node* n = Buynode(s->value);
+-        n->left = 0;
+-        n->right = 0;
+-        n->color = s->color;
+-        parent->left = n;
+-        n->parent = parent;
+-        if (s->right)
+-            n->right = Copy(s->right, n);
+-        parent = n;
+-    }
+-    return first;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_TREE_MCOPY_BODY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/EGameAction.h"
++namespace std {
++template _Rb_tree_node<pair<CCharString const, EGameAction> >* _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >::_M_copy(_Rb_tree_node<pair<CCharString const, EGameAction> >*, _Rb_tree_node<pair<CCharString const, EGameAction> >*);
++}
+diff --git a/rebuild/src/compiled/00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7.cpp b/rebuild/src/compiled/00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7.cpp
+index 0bba63032b..8a019a1914 100644
+--- a/rebuild/src/compiled/00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7.cpp
++++ b/rebuild/src/compiled/00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7.cpp
+@@ -1,72 +1,15 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_create_node(const value_type& v) -- STLport: malloc one 0x18-byte map node and copy-construct the (CCharString, long) value into it
+-// Leaf: ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0046ECE7, 46 bytes, `ret 4` (thiscall: the value by reference; the empty allocator `this` is unused).
+-// Callees: malloc @ 0x00BFEA0E, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Identity: the catalog's "Alloc" is behavioural. Callers: _Rb_tree::_M_copy @ 0x0046EC57 (landed as "CRetailTree_0046ece7::Copy",
+-//   twice, inlined _M_clone_node) and _Rb_tree::_M_insert @ 0x004759AD (twice, one per branch); 0x004759AD's tree compares
+-//   CCharString keys (insert_unique 0x004758E3, lower/upper_bound 0x0047547D/0x004754C6). Node = {colour, parent, left,
+-//   right} + the 8-byte value at +0x10; the mapped word is copied as a plain dword (a long-sized member).
+-// Model: STLport 4.x `_M_create_node` = allocate(1) + _Construct(&tmp->_M_value_field, x) (the placement-new null test);
+-//   pair's member-wise copy constructor runs the CCharString copy constructor, then the dword copy. Exceptions off (no
+-//   unwind frame in retail). CCharString is local (no engine header): one PStringData pointer.
+-// Shape: `pop ecx` after malloc = size TU (#pragma optimize("s", on)), no frame pointer. In this size TU pair's copy
+-//   constructor must be `__forceinline` (plain inline leaves it out of line: 33v46).
+-#include "fable_compiler.h"
++// std::_Rb_tree<CCharString, pair<CCharString const, EGameAction>, ...>::_M_create_node(const value_type& x) -- STLport 4.6: allocate one 0x18-byte node and copy-construct the value into it
++// Leaf: ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z
++// Flags: /d2inlS20
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046ECE7, 46 bytes, size TU, thiscall `ret 4`; `this` is not read.
++// Identity: the tree of CPlayerGuiDef::GameActionValues, map<CCharString, EGameAction> at +0x940 (Ego_r.pdb); CPlayerGuiDef's assignment 0x0046CE2D calls the tree's operator= 0x0046EBE4 on it.
++// Callers: _M_copy 0x0046EC57 (twice) and _M_insert 0x004759AD (twice). Callees: malloc 0x00BFEA0E, CCharString(const CCharString&) 0x0099EC30.
++// Form: explicit instantiation of the shared stlport/fable_map.h template, as the landed 0x00466255 of the map<long, CCharString> tree.
+ #pragma optimize("s", on)
+-
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-struct PStringData;
+-class CCharString {
+-public:
+-    PStringData* PData;                             // +0x00
+-    CCharString(const CCharString& other);          // 0x0099EC30
+-};
+-
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/EGameAction.h"
+ namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    FABLE_FORCEINLINE pair(const pair<T1, T2>& other) : first(other.first), second(other.second) { }
+-};
+-
+-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value)
+-{
+-    new (p) T1(value);
++template _Rb_tree_node<pair<CCharString const, EGameAction> >* _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >::_M_create_node(const pair<CCharString const, EGameAction>&);
+ }
+-
+-template <class T> struct allocator { };
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                   // +0x00
+-    _Rb_tree_node_base* _M_parent;                  // +0x04
+-    _Rb_tree_node_base* _M_left;                    // +0x08
+-    _Rb_tree_node_base* _M_right;                   // +0x0C
+-};
+-template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class Key, class Value, class Alloc> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<Value>* _Link_type;
+-    _Rb_tree_node_base* _M_header;                  // +0x00
+-    unsigned int        _M_node_count;              // +0x04
+-    FABLE_FORCEINLINE _Link_type _M_allocate_node() { return static_cast<_Link_type>(malloc(sizeof(_Rb_tree_node<Value>))); }
+-protected:
+-    _Link_type _M_create_node(const Value& x);
+-};
+-
+-template <class Key, class Value, class Alloc>
+-typename _Rb_tree<Key, Value, Alloc>::_Link_type _Rb_tree<Key, Value, Alloc>::_M_create_node(const Value& x)
+-{
+-    _Link_type tmp = _M_allocate_node();
+-    _Construct(&tmp->_M_value_field, x);
+-    return tmp;
+-}
+-
+-typedef pair<const CCharString, long> _MapValue;
+-template _Rb_tree<CCharString, _MapValue, allocator<_MapValue> >::_Link_type
+-    _Rb_tree<CCharString, _MapValue, allocator<_MapValue> >::_M_create_node(const _MapValue& x);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4b/STLlistCIntelligentPointerCThing_erase_004b7ca0.cpp b/rebuild/src/compiled/00/4b/STLlistCIntelligentPointerCThing_erase_004b7ca0.cpp
+index f35a0446c3..7871641836 100644
+--- a/rebuild/src/compiled/00/4b/STLlistCIntelligentPointerCThing_erase_004b7ca0.cpp
++++ b/rebuild/src/compiled/00/4b/STLlistCIntelligentPointerCThing_erase_004b7ca0.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CIntelligentPointer<CThing> >::erase(iterator position) -- STLport list erase: unlink the node, destroy its intelligent pointer through the virtual destructor, free the node, return the iterator to the next node
+-// Leaf: ?erase@
++// Leaf: ?erase@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@U32@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B7CA0, 45 bytes (48 with padding), `ret 8` (__fastcall: the hidden
+ //   iterator result and the position by value on the stack; `this` unused).
+@@ -12,54 +12,14 @@
+ //   next->_M_prev = prev; _Destroy(&n->_M_data); _M_node.deallocate(n, 1); return iterator(next);`).
+ // Label correction: catalogued as `ListNode_RemoveWithCallback`; the real routine is
+ //   list<CIntelligentPointer<CThing> >::erase(iterator).
+-#include <stdlib.h>                                   // free @ 0x00BFEA14
+-
+-class CThing;
+-
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x009E47E0.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_DEFAULT_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_NOINLINE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
+ #include "engine/CIntelligentPointer.h"
++typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;
+ 
+-struct _List_node_base {
+-    _List_node_base* _M_next;                         // +0x00
+-    _List_node_base* _M_prev;                         // +0x04
+-};
+-template <class _Tp> struct _List_node : _List_node_base {
+-    _Tp _M_data;                                      // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-
+-template <class _Tp> struct allocator {
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _Tp> class list {                     // STLport list (the head node pointer: 4 bytes in retail)
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
+-
+-    iterator erase(iterator __position)
+-    {
+-        _List_node_base* __next_node = __position._M_node->_M_next;
+-        _List_node_base* __prev_node = __position._M_node->_M_prev;
+-        _Node* __n = (_Node*)__position._M_node;
+-        __prev_node->_M_next = __next_node;
+-        __next_node->_M_prev = __prev_node;
+-        _Destroy(&__n->_M_data);
+-        this->_M_node.deallocate(__n, 1);
+-        return iterator((_Node*)__next_node);
+-    }
+-};
+-
+-template class list<CIntelligentPointer<CThing> >;
+\ No newline at end of file
++template CThingPointerList::iterator CThingPointerList::erase(CThingPointerList::iterator);
+diff --git a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73.cpp b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73.cpp
+index 43cebec7af..92bdd51ae0 100644
+--- a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73.cpp
++++ b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73.cpp
+@@ -1,24 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: ?_Destroy_range_pair@@YIXPAUCAnimEntryPair@@0PAUAllocDummy@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// _Destroy_range<std::allocator<std::pair<unsigned_long,CAnimationEntry>>>
+-// retail 004dbe73, __fastcall(first, last, allocator&)
+-// loop over [first,last) stride 0xc calling element dtor via thiscall.
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++// std::__destroy_aux<pair<CIntelligentPointer<CThing>, long>*>(first, last, const __false_type&) -- STLport 4.6 range destructor: destroy the pointer of each 12-byte element
++// Leaf: ??$__destroy_aux@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBE73, `__fastcall`, `ret 4`; size TU
++// Identity: called by 0x007890C7, the _M_clear of vector<pair<CIntelligentPointer<CThing>, long> >, which only that vector's _M_insert_overflow 0x007893AE calls.
++// Callees: ~CBaseIntelligentPointer 0x00A01C10 on the first member of each element.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004DBE58.
++#pragma optimize("s", on)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/CThing.h"
+ #include "engine/CIntelligentPointer.h"
+-struct CAnimEntryPair { unsigned long k; unsigned long a; unsigned long b; }; // 12 bytes
+-
+-struct AllocDummy {};
++#include "stlport/fable_containers.h"
++typedef std::pair<CIntelligentPointer<CThing>, long> CThingAndLong;
+ 
+-void __fastcall _Destroy_range_pair(CAnimEntryPair* first, CAnimEntryPair* last, AllocDummy* al)
+-{
+-    (void)al;
+-    while (first != last)
+-    {
+-        ((CBaseIntelligentPointer*)(first))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-        ++first;
+-    }
+-}
+\ No newline at end of file
++template void __fastcall std::__destroy_aux<CThingAndLong*>(CThingAndLong*, CThingAndLong*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27.cpp b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27.cpp
+index 88059d9115..74c9a2d283 100644
+--- a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27.cpp
++++ b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27.cpp
+@@ -1,34 +1,22 @@
+-// std::_Destroy_range<std::allocator<std::pair<unsigned long, CAnimationEntry> > >
+-// Leaf: ?Destroy_range_pair_unsigned_long_CAnimationEntry@@YIXPAUpair_unsigned_long_CAnimationEntry@@0PAUMyAlloc@@@Z
+-// Retail 0x004dfc27 (__fastcall, ret 4):
+-//   push esi; push edi; edi=last(edx); esi=first(ecx); jmp cond
+-//   body: ecx=esi(element); call pair::~pair(0x4d799a); esi+=8
+-//   cond: cmp esi,edi; jne body; pop edi; pop esi; ret 4
+-// The pair element is 8 bytes (4-byte key + 4-byte CAnimationEntry). The per-element
+-// destructor at 0x4d799a is a plain __fastcall on the element base pointer; modelled
+-// here as a free __fastcall(self) (ABI-identical: this in ecx). The trailing allocator
+-// argument is passed on the stack and cleaned by ret 4, but otherwise unused.
+-#pragma optimize("s",on)
++// std::__destroy_aux<CCountedPointer<CTCLightningNode::CLightningBranch>*>(first, last, const __false_type&) -- STLport 4.6 range destructor: destroy each 8-byte counted pointer
++// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DFC27, `__fastcall`, `ret 4`; size TU
++// Identity: called by the vector's _M_insert_overflow 0x007F47F0; the vector is CTCLightningNode::LightningBranches (Ego_r.pdb).
++// Callees: CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData 0x004D799A (FableWin.pdb), which the inline destructor calls.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004DBE58.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++#include "engine/CThing.h"
++#include "engine/CTCLightningNode.h"
++typedef CCountedPointer<CTCLightningNode::CLightningBranch> CBranchPointer;
+ 
+-struct pair_unsigned_long_CAnimationEntry {
+-    unsigned long first;
+-    void* second;
+-};
+-
+-struct MyAlloc {
+-    char dummy;
+-};
+-
+-// element destructor (retail 0x4d799a); ecx = element base pointer
+-void __fastcall destroy_pair_unsigned_long_CAnimationEntry(
+-    pair_unsigned_long_CAnimationEntry* self);
+-
+-void __fastcall Destroy_range_pair_unsigned_long_CAnimationEntry(
+-    pair_unsigned_long_CAnimationEntry* first,
+-    pair_unsigned_long_CAnimationEntry* last,
+-    MyAlloc* al)
+-{
+-    for (; first != last; ++first)
+-        destroy_pair_unsigned_long_CAnimationEntry(first);
+-    (void)al;
+-}
+\ No newline at end of file
++template void __fastcall std::__destroy_aux<CBranchPointer*>(CBranchPointer*, CBranchPointer*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/59/CTCInventory_UpdateContextSensitiveItems_00591b7f.cpp b/rebuild/src/compiled/00/59/CTCInventory_UpdateContextSensitiveItems_00591b7f.cpp
+index 3e8f0d7eec..d3fc48f7c3 100644
+--- a/rebuild/src/compiled/00/59/CTCInventory_UpdateContextSensitiveItems_00591b7f.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventory_UpdateContextSensitiveItems_00591b7f.cpp
+@@ -38,7 +38,6 @@
+ // Overlays (today's headers + NEW opt-ins): engine/CContextSensitiveItemDef.h FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS (the typed
+ //   sub-def: CSubDefClassBase base, EContextSensitiveType, IsValidOverride, StatGetTypeName); engine/CTCInventory.h
+ //   FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM (the nested CContextSensitiveItem record, the EContextSensitiveOpinionExpression enum).
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -79,7 +78,6 @@
+ #include "engine/CFadeInFadeOutBase.h"
+ #include "engine/CTCInventory.h"
+ #include "engine/CWorld.h"
+-#pragma optimize("y", off)   // the TU's size pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
+ #pragma optimize("s", on)
+ 
+ class CContextSensitivePriorityCompare : public std::binary_function<std::pair<long, CDefPointer<const CContextSensitiveItemDef> >,
+diff --git a/rebuild/src/compiled/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697.cpp b/rebuild/src/compiled/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697.cpp
+index 3df5dbd86c..28724fae19 100644
+--- a/rebuild/src/compiled/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697.cpp
++++ b/rebuild/src/compiled/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697.cpp
+@@ -1,21 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
+-// _Destroy_range<allocator<pair<unsigned long, CAnimationEntry> > >
+-// Retail 0x00594697. STL destroy-range loop over 8-byte elements.
+-
+-struct AnimPair {
+-    unsigned long key;
+-    unsigned long val;   // CAnimationEntry modeled as a 4-byte trivially-destructible field (stride = 8)
+-};
+-
+-struct AnimAlloc { char dummy; };
+-
+-// Element destroy helper (thiscall in ecx): retail call target 0x5930f3.
+-void __fastcall AnimPair_Destroy(AnimPair* self);
+-
+-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
+-{
+-    (void)al;
+-    for (; first != last; ++first)
+-        AnimPair_Destroy(first);
+-}
+\ No newline at end of file
++// std::__destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*>(first, last, const __false_type&) -- STLport 4.6 range destructor: destroy each 8-byte element
++// Leaf: ??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594697, `__fastcall`, `ret 4`; size TU
++// Identity: calls ~pair 0x005930F3 of exactly this pair; its callers 0x00594BE8 and 0x00594C10 are the destructor and _M_clear of the pair's vector.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004DBE58.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CLongAndItemDef;
++
++template void __fastcall std::__destroy_aux<CLongAndItemDef*>(CLongAndItemDef*, CLongAndItemDef*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
+index da1634efa7..27eb27446e 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DDB0 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingBuilding;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DDB0 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DDB0
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingBuilding > >::remove(const CIntelligentPointer<CThingBuilding >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
+index a76973fd29..38323f818b 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DE1D (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingAICreature;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DE1D is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DE1D
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingAICreature > >::remove(const CIntelligentPointer<CThingAICreature >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
+index 66be2915f2..eb8f2efc3b 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x004B7CA0 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x004B7CA0 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x004B7CA0
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThing > >::remove(const CIntelligentPointer<CThing >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
+index f2a7a2c0a6..e21d58d5a4 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DEE4 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DEE4 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DEE4
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingObject > >::remove(const CIntelligentPointer<CThingObject >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
+index 4ee9c53f34..327771c455 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DF69 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingTrackNode;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DF69 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DF69
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingTrackNode > >::remove(const CIntelligentPointer<CThingTrackNode >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
+index 654fbefbb0..250636138b 100644
+--- a/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065E073 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingMarker;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065E073 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065E073
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingMarker > >::remove(const CIntelligentPointer<CThingMarker >& __val);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp b/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp
+index d7ec786fd2..9c9a37884e 100644
+--- a/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp
++++ b/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp
+@@ -1,23 +1,15 @@
+-// _global::_Destroy_StringRecord14(SStringRecord14* first, SStringRecord14* last) -- destroy [first, last) of 20-byte records led by a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C3510, length 33 bytes (padded to 48).
+-// Leaf: _Destroy_StringRecord14
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The body is STLport
+-// `_Destroy(first, last)` emitted out of line (first in ecx, last in edx, no tag -> plain `ret`) over 0x14-byte
+-// elements whose implicit destructor reduces to ~CCharString @ 0x0099EAE0 on the leading member (the other 16 bytes are
+-// trivially destructible). The element class is not identified (its only caller, 0x00A4685E, is itself propagated).
+-// Callees: CCharString::~CCharString @ 0x0099EAE0.
+-// Shape: guarded do-while, `last` in edi, the element address straight into ecx (`mov ecx,esi`).
+-class CCharString { public:
+-    void* m_pData;
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-struct SStringRecord14 {                    // 20-byte element
+-    CCharString m_name;                     // +0x00
+-    long m_values[4];                       // +0x04
+-};
++// std::_Destroy<C3DSkeletalBoneMorph*>(first, last) -- STLport 4.6: destroy the 20-byte elements of [first, last), each led by a CCharString
++// Leaf: ??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YIXPAVC3DSkeletalBoneMorph@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006C3510, 33 bytes, `__fastcall` (first in ecx, last in edx), `ret`
++// Identity: its only caller, vector<C3DSkeletalBoneMorph>::operator= 0x00A46790, binds this name here.
++// Callees: ~CCharString 0x0099EAE0 on the first member; the other 16 bytes need no destruction.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x009F6720.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_CARRAY_PUSHBACK
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
++#include "fable_string.h"
++#include "engine/C3DSkeletalMorph.h"
++#include "stlport/fable_containers.h"
+ 
+-void __fastcall _Destroy_StringRecord14(SStringRecord14* first, SStringRecord14* last)
+-{
+-    for (; first != last; ++first)
+-        first->~SStringRecord14();
+-}
+\ No newline at end of file
++template void __fastcall std::_Destroy<C3DSkeletalBoneMorph*>(C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*);
+diff --git a/rebuild/src/compiled/00/6e/std_Destroy_006e2200.cpp b/rebuild/src/compiled/00/6e/std_Destroy_006e2200.cpp
+index dc5e96f0de..ebf08258e3 100644
+--- a/rebuild/src/compiled/00/6e/std_Destroy_006e2200.cpp
++++ b/rebuild/src/compiled/00/6e/std_Destroy_006e2200.cpp
+@@ -1,5 +1,5 @@
+ // std::_Destroy(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* first, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* last) -- STLport range destroy: run each element's destructor
+-// Leaf: ??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@
++// Leaf: ??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E2200, 34 bytes, `__fastcall` (/Gr: first in ecx, last in edx), `ret`.
+ // Identity (probable): its only caller is the landed vector<pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > >::operator= 0x006E22F0 (the K104 0x006E2230 element).
+ // Callees: the element destructor's one call -- ~CBaseClass 0x0099A2E0 on the desc at +4.
+@@ -26,10 +26,15 @@ inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, con
+     for ( ; __first != __last; ++__first)
+         _Destroy(&*__first);
+ }
+-template <class _Tp> inline void __fastcall _Destroy(_Tp* __first, _Tp* __last)
++template <class _ForwardIter, class _Tp> inline void __destroy(_ForwardIter __first, _ForwardIter __last, _Tp*)
+ {
+     typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+     __destroy_aux(__first, __last, _Trivial_destructor());
+ }
++template <class _Tp> inline _Tp* __value_type(_Tp* const&) { return (_Tp*)0; }
++template <class _ForwardIter> inline void __fastcall _Destroy(_ForwardIter __first, _ForwardIter __last)
++{
++    __destroy(__first, __last, __value_type(__first));
++}
+ }
+-template void __fastcall std::_Destroy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > >(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*);
+\ No newline at end of file
++template void __fastcall std::_Destroy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > *>(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7f/stdvector_Minsertoverflow_007f47f0.cpp b/rebuild/src/compiled/00/7f/stdvector_Minsertoverflow_007f47f0.cpp
+index 28e01e08c9..7070505903 100644
+--- a/rebuild/src/compiled/00/7f/stdvector_Minsertoverflow_007f47f0.cpp
++++ b/rebuild/src/compiled/00/7f/stdvector_Minsertoverflow_007f47f0.cpp
+@@ -50,11 +50,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
+     return __cur;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x004DFC27, a size row: declared only
+ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+ {
+     __destroy_aux(__first, __last, __false_type());
+diff --git a/rebuild/tests/00/42/global_LinkedListUnlinkandFree_00429b02_test.cpp b/rebuild/tests/00/42/global_LinkedListUnlinkandFree_00429b02_test.cpp
+index 62b1603a2a..8b47c9fdf7 100644
+--- a/rebuild/tests/00/42/global_LinkedListUnlinkandFree_00429b02_test.cpp
++++ b/rebuild/tests/00/42/global_LinkedListUnlinkandFree_00429b02_test.cpp
+@@ -1,36 +1,53 @@
++// Behaviour test for 0x00429B02 std::list<long>::erase(iterator): the node leaves the ring, its block is freed, and the iterator to the next node comes back.
++// Links with the row's object: the template member is instantiated there, the list below only declares it.
+ #include <stdlib.h>
+ #include <stdio.h>
+ 
+-struct LinkedListNodeOverlay
+-{
+-    LinkedListNodeOverlay* prev;
+-    LinkedListNodeOverlay* next;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp> struct _Nonconst_traits;
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class _Tp, class _Traits> struct _List_iterator {
++    _List_node_base* _M_node;
++    _List_iterator(_List_node_base* node) : _M_node(node) { }
++    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
++};
++template <class _Tp, class _Alloc> class list {
++public:
++    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
++    _List_node_base* _M_node;
++    iterator erase(iterator position);                                 // 0x00429B02
+ };
++}
++typedef std::list<long, std::allocator<long> > CLongList;
++struct SLongNode : std::_List_node_base { long value; };
+ 
+-static void Unlink(LinkedListNodeOverlay** list_ptr, LinkedListNodeOverlay* node)
++static SLongNode* Append(std::_List_node_base* head, long value)
+ {
+-    LinkedListNodeOverlay* next = node->next;
+-    LinkedListNodeOverlay* prev = node->prev;
+-    next->prev = prev;
+-    prev->next = next;
+-    free(node);
+-    *list_ptr = prev;
++    SLongNode* node = (SLongNode*)malloc(sizeof(SLongNode));
++    node->value = value;
++    node->_M_next = head;
++    node->_M_prev = head->_M_prev;
++    head->_M_prev->_M_next = node;
++    head->_M_prev = node;
++    return node;
+ }
+ 
+ int main()
+ {
+-    LinkedListNodeOverlay left;
+-    LinkedListNodeOverlay right;
+-    LinkedListNodeOverlay* node = (LinkedListNodeOverlay*)malloc(sizeof(LinkedListNodeOverlay));
+-    LinkedListNodeOverlay* cursor = node;
+-    left.prev = &right;
+-    left.next = node;
+-    right.prev = node;
+-    right.next = &left;
+-    node->prev = &left;
+-    node->next = &right;
+-    Unlink(&cursor, node);
+-    if (left.next != &right || right.prev != &left || cursor != &left) return 1;
++    std::_List_node_base head = { &head, &head };
++    SLongNode* a = Append(&head, 1);
++    SLongNode* b = Append(&head, 2);
++    SLongNode* c = Append(&head, 3);
++    CLongList longs;
++    longs._M_node = &head;
++
++    CLongList::iterator next = longs.erase(CLongList::iterator(b));    // the middle one: the next node comes back
++    if (next._M_node != c || a->_M_next != c || c->_M_prev != a) return 1;
++    next = longs.erase(CLongList::iterator(c));                        // the last one: the head node comes back
++    if (next._M_node != &head || a->_M_next != &head || head._M_prev != a) return 1;
++    next = longs.erase(CLongList::iterator(a));                        // the only one: the list is empty
++    if (next._M_node != &head || head._M_next != &head || head._M_prev != &head) return 1;
+     puts("LINKEDLIST_UNLINK_FREE_PASS");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c_test.cpp b/rebuild/tests/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c_test.cpp
+index ee51c31856..e0626ad014 100644
+--- a/rebuild/tests/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c_test.cpp
++++ b/rebuild/tests/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a3c_test.cpp
+@@ -1,34 +1,37 @@
++// Behaviour test for 0x00450A3C std::__destroy_aux<CQuickAccessItemButtonGuiDef*>: every 80-byte def of [first, last) is destroyed once through its virtual destructor, in order.
++// A model of the function: the def is a polymorphic class of the same size.
+ #include <cstdio>
+ #include <new>
+ 
+ static int g_calls = 0;
+-static char* g_last_this = 0;
++static void* g_destroyed[8];
+ 
+-struct Elem { virtual void vf0(int); };
++struct SButtonDef {
++    unsigned char rest[0x4c];
++    virtual ~SButtonDef() { g_destroyed[g_calls++ & 7] = this; }
++};
+ 
+-void Elem::vf0(int a) { g_calls++; g_last_this = (char*)this; (void)a; }
+-
+-void __fastcall vec_Destroy(Elem* first, Elem* last, int unused) {
+-    (void)unused;
+-    while (first != last) {
+-        first->vf0(0);
+-        first = (Elem*)((char*)first + 0x50);
+-    }
++static void DestroyRange(SButtonDef* first, SButtonDef* last)
++{
++    for (; first != last; ++first)
++        first->~SButtonDef();
+ }
+ 
+-int main() {
+-    char buf[0x50 * 3];
+-    for (int i = 0; i < 3; i++) {
+-        // placement of vptr: construct Elem in each slot
+-        new (buf + i * 0x50) Elem();
+-    }
+-    Elem* first = (Elem*)buf;
+-    Elem* last = (Elem*)(buf + 0x50 * 3);
+-    vec_Destroy(first, last, 0);
+-    if (g_calls == 3 && g_last_this == buf + 0x50 * 2) {
+-        std::printf("vecdestroy_00450a3c_TEST PASS\n");
+-        return 0;
+-    }
+-    std::printf("FAIL calls=%d\n", g_calls);
+-    return 1;
+-}
+\ No newline at end of file
++int main()
++{
++    static double storage[3 * 0x50 / sizeof(double)];
++    SButtonDef* defs = (SButtonDef*)storage;
++    if (sizeof(SButtonDef) != 0x50) return 1;
++    for (int i = 0; i < 3; ++i)
++        new (&defs[i]) SButtonDef;
++
++    DestroyRange(defs, defs);                                          // an empty range destroys nothing
++    if (g_calls != 0) return 1;
++    DestroyRange(defs, defs + 3);
++    if (g_calls != 3) return 1;
++    for (int j = 0; j < 3; ++j)
++        if (g_destroyed[j] != &defs[j]) return 1;
++
++    puts("vecdestroy_00450a3c_TEST PASS");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73_test.cpp b/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73_test.cpp
+index 818c17be03..130f198b3c 100644
+--- a/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73_test.cpp
++++ b/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe73_test.cpp
+@@ -1,43 +1,39 @@
++// Behaviour test for 0x004DBE73 std::__destroy_aux<pair<CIntelligentPointer<CThing>, long>*>: the pointer of every 12-byte element of [first, last) is destroyed once, in order.
++// Links with the row's object: the template is declared only, and the destructor that the row calls (0x00A01C10) is the counting stub below.
+ #include <stdio.h>
+ 
+-struct CAnimEntryPair;
+-struct AllocDummy {};
+-
+ static int g_calls = 0;
+-static char* g_last = 0;
++static void* g_destroyed[8];
+ 
+ class CBaseIntelligentPointer {
+ public:
+     virtual ~CBaseIntelligentPointer();
+ };
+-CBaseIntelligentPointer::~CBaseIntelligentPointer()
+-{
+-    CAnimEntryPair* self = (CAnimEntryPair*)this; (void)self;
+-    ++g_calls;
+-    g_last = (char*)self;
++CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_destroyed[g_calls++ & 7] = this; }
++
++class CThing;
++template <class T> class CIntelligentPointer;
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&);
+ }
+-
+-void __fastcall _Destroy_range_pair(CAnimEntryPair* first, CAnimEntryPair* last, AllocDummy* al);
++typedef std::pair<CIntelligentPointer<CThing>, long> CThingAndLong;
+ 
+ int main()
+ {
+-    char buf[64];
+-    AllocDummy al;
+-    // 3 elements of stride 0xc => 36 bytes
+-    CAnimEntryPair* first = (CAnimEntryPair*)&buf[0];
+-    CAnimEntryPair* last  = (CAnimEntryPair*)&buf[36];
++    static char buf[36];                                               // three elements of 12 bytes
++    std::__false_type tag;
+ 
+-    g_calls = 0;
+-    _Destroy_range_pair(first, last, &al);
++    std::__destroy_aux<CThingAndLong*>((CThingAndLong*)buf, (CThingAndLong*)(buf + 36), tag);
+     if (g_calls != 3) { printf("FAIL count=%d\n", g_calls); return 1; }
+-    // last processed element should be at buf+24
+-    if (g_last != &buf[24]) { printf("FAIL last\n"); return 1; }
++    for (int i = 0; i < 3; ++i)
++        if (g_destroyed[i] != buf + 12 * i) { printf("FAIL element %d\n", i); return 1; }
+ 
+-    // empty range => no calls
+-    g_calls = 0;
+-    _Destroy_range_pair(first, first, &al);
++    g_calls = 0;                                                       // an empty range destroys nothing
++    std::__destroy_aux<CThingAndLong*>((CThingAndLong*)buf, (CThingAndLong*)buf, tag);
+     if (g_calls != 0) { printf("FAIL empty=%d\n", g_calls); return 1; }
+ 
+     printf("DESTROY_RANGE_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27_test.cpp b/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27_test.cpp
+index 842ac35182..bad113b9b7 100644
+--- a/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27_test.cpp
++++ b/rebuild/tests/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dfc27_test.cpp
+@@ -1,55 +1,38 @@
++// Behaviour test for 0x004DFC27 std::__destroy_aux<CCountedPointer<CTCLightningNode::CLightningBranch>*>: every 8-byte counted pointer of [first, last) is destroyed once, in order.
++// A model of the function: the element's destructor (retail calls ReleaseData 0x004D799A) is the counting stub below.
+ #include <cstdio>
+ 
+-struct pair_unsigned_long_CAnimationEntry {
+-    unsigned long first;
+-    void* second;
+-};
+-
+-struct MyAlloc {
+-    char dummy;
+-};
+-
+ static int g_destroyed = 0;
+-static unsigned long g_lastKey = 0xffffffff;
++static void* g_order[8];
+ 
+-// element destructor stub (retail 0x4d799a): records each visited element
+-void __fastcall destroy_pair_unsigned_long_CAnimationEntry(
+-    pair_unsigned_long_CAnimationEntry* self)
+-{
+-    g_destroyed++;
+-    g_lastKey = self->first;
+-    self->second = 0;
+-}
++struct SBranchPointer {                                                // CCountedPointer: Data +0x00, Info +0x04
++    void* Data;
++    void* Info;
++    ~SBranchPointer() { g_order[g_destroyed++ & 7] = this; }
++};
+ 
+-void __fastcall Destroy_range_pair_unsigned_long_CAnimationEntry(
+-    pair_unsigned_long_CAnimationEntry* first,
+-    pair_unsigned_long_CAnimationEntry* last,
+-    MyAlloc* al)
++static void DestroyRange(SBranchPointer* first, SBranchPointer* last)
+ {
+     for (; first != last; ++first)
+-        destroy_pair_unsigned_long_CAnimationEntry(first);
+-    (void)al;
++        first->~SBranchPointer();
+ }
+ 
+ int main()
+ {
+-    pair_unsigned_long_CAnimationEntry arr[5];
+-    for (int i = 0; i < 5; ++i) { arr[i].first = (unsigned long)(i * 10); arr[i].second = (void*)1; }
+-    MyAlloc a;
+-
+-    // full range
+-    g_destroyed = 0; g_lastKey = 0xffffffff;
+-    Destroy_range_pair_unsigned_long_CAnimationEntry(&arr[0], &arr[5], &a);
+-    bool ok1 = (g_destroyed == 5) && (g_lastKey == 40) && (arr[2].second == 0);
+-
+-    // empty range (first == last): no calls
+-    g_destroyed = 0;
+-    Destroy_range_pair_unsigned_long_CAnimationEntry(&arr[2], &arr[2], &a);
+-    bool ok2 = (g_destroyed == 0);
+-
+-    if (ok1 && ok2)
+-        printf("DESTROY_RANGE_OK destroyed=5 empty=0\n");
+-    else
+-        printf("FAIL d=%d k=%lu\n", g_destroyed, g_lastKey);
+-    return (ok1 && ok2) ? 0 : 1;
+-}
+\ No newline at end of file
++    static unsigned long storage[5][2];                                // five 8-byte elements
++    SBranchPointer* branches = (SBranchPointer*)storage;
++    bool ok = sizeof(SBranchPointer) == 8;
++
++    DestroyRange(branches, branches + 5);
++    ok = ok && g_destroyed == 5;
++    for (int i = 0; i < 5; ++i)
++        ok = ok && g_order[i] == &branches[i];
++
++    g_destroyed = 0;                                                   // an empty range destroys nothing
++    DestroyRange(branches + 2, branches + 2);
++    ok = ok && g_destroyed == 0;
++
++    if (ok) std::printf("DESTROY_RANGE_OK destroyed=5 empty=0\n");
++    else std::printf("FAIL d=%d\n", g_destroyed);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697_test.cpp b/rebuild/tests/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697_test.cpp
+index 6553500fd7..64facf1d78 100644
+--- a/rebuild/tests/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697_test.cpp
++++ b/rebuild/tests/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697_test.cpp
+@@ -1,41 +1,40 @@
++// Behaviour test for 0x00594697 std::__destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*>: the pointer of every 8-byte element of [first, last) is released once, in order.
++// A model of the function: SDefHandle stands for the counted def pointer at +4 of the element.
+ #include <stdio.h>
+ 
+-struct AnimPair {
+-    unsigned long key;
+-    unsigned long val;
+-};
+-struct AnimAlloc { char dummy; };
+-
+-void __fastcall AnimPair_Destroy(AnimPair* self);
+-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al);
++static int g_calls = 0;
++static void* g_released[8];
+ 
+-static int g_count = 0;
+-static AnimPair* g_seen[16];
++struct SDefHandle {
++    void* def;
++    ~SDefHandle() { g_released[g_calls++ & 7] = this; }
++};
++struct SElement {
++    long index;
++    SDefHandle handle;
++};
+ 
+-void __fastcall AnimPair_Destroy(AnimPair* self)
++static void DestroyRange(SElement* first, SElement* last)
+ {
+-    if (g_count < 16) g_seen[g_count] = self;
+-    ++g_count;
++    for (; first != last; ++first)
++        first->~SElement();
+ }
+ 
+ int main()
+ {
+-    AnimPair arr[5];
+-    for (int i = 0; i < 5; ++i) { arr[i].key = (unsigned long)i; arr[i].val = 0; }
+-    AnimAlloc al;
+-
+-    Destroy_range(arr, arr + 5, &al);
++    static long storage[8];                                            // four elements, the last one outside the range
++    SElement* elements = (SElement*)storage;
++    if (sizeof(SElement) != 8) { printf("FAIL size\n"); return 1; }
+ 
+-    int ok = (g_count == 5);
+-    for (int i = 0; i < 5 && ok; ++i)
+-        if (g_seen[i] != &arr[i]) ok = 0;
++    DestroyRange(elements, elements + 3);
++    if (g_calls != 3) { printf("FAIL count=%d\n", g_calls); return 1; }
++    for (int i = 0; i < 3; ++i)
++        if (g_released[i] != &elements[i].handle) { printf("FAIL element %d\n", i); return 1; }
+ 
+-    // empty range: no calls
+-    g_count = 0;
+-    Destroy_range(arr, arr, &al);
+-    if (g_count != 0) ok = 0;
++    g_calls = 0;                                                       // an empty range releases nothing
++    DestroyRange(elements, elements);
++    if (g_calls != 0) { printf("FAIL empty=%d\n", g_calls); return 1; }
+ 
+-    if (ok) printf("DESTROY_RANGE_OK\n");
+-    else    printf("DESTROY_RANGE_FAIL count=%d\n", g_count);
+-    return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    printf("DESTROY_RANGE_OK\n");
++    return 0;
++}

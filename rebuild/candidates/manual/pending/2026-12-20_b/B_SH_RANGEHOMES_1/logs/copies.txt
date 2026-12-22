@@ -1,0 +1,4 @@
+home copy_in verdict symbol
+00594697 00591b7f IDENTICAL ??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z
+0046ece7 0046ec57 IDENTICAL ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z
+COPIES 2, 0 not IDENTICAL

@@ -1,0 +1,12 @@
+old_symbol	target
+?LinkedList_Unlink_and_Free@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z	00429b02
+?vec_Destroy@@YIXPAUElem@@0H@Z	00450a3c
+??4CRetailTree_0046ec57@@QAEAAU0@ABU0@@Z	0046ebe4
+?Copy@CRetailTree_0046ece7@@QAEPAUnode@1@PAU21@0@Z	0046ec57
+?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	0046ece7
+?erase@?$list@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z	004b7ca0
+?_Destroy_range_pair@@YIXPAUCAnimEntryPair@@0PAUAllocDummy@@@Z	004dbe73
+?Destroy_range_pair_unsigned_long_CAnimationEntry@@YIXPAUpair_unsigned_long_CAnimationEntry@@0PAUMyAlloc@@@Z	004dfc27
+?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z	00594697
+?_Destroy_StringRecord14@@YIXPAUSStringRecord14@@0@Z	006c3510
+??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z	006e2200

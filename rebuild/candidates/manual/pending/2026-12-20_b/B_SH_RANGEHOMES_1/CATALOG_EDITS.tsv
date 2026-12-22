@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+0046ece7	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	the flag of its landed sibling 0x00466255, the same STLport member of the map<long, CCharString> tree: plain size mode keeps the pair copy out of line, retail expands it
+0046ec57	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /Oa /d2inlS20	the function matches with and without it; with it the copy of _M_create_node in this object is identical to the home 0x0046ECE7

@@ -1,0 +1,6 @@
+The differing copies that step 6b counts (20 landed copies of the homes outside the kit, each compiled from FullDecomp and compared with comdat_cmp.py; logs/definers.txt):
+- 0x00429B02 list<long>::erase(iterator), which turns from strong (under a made-up name) to pick-any: seven landed rows hold a 34-byte copy (retail and the home 32), speed code: 0x006823D0 0x00682810 0x00683B00 0x00846100 0x00846410 0x00AC8170 0x00BBDA70.
+  Each has it at HEAD already, the kit does not change these rows, and no code or data refers to the copy in any of them (the only references are the copies' own .debug$F records). 0x00683770, the eighth definer, is identical, and its code calls the copy.
+  The home comes first in catalog order (position 17627; the first of the eight is at 37992), so the link keeps the home's body, which is retail's.
+- 0x0065DE8A list<CIntelligentPointer<CThing> >::remove: 0x0076D7B0 holds an 87-byte copy (retail and the home 66) that nothing refers to. This name is not new: the row has it at HEAD, and both objects define it there too. The kit changes only the name of the callee.
+  0x0076D7B0 comes first in catalog order (44112 before 46370), so a link that has both keeps its body, at HEAD as with the kit.
