@@ -1,0 +1,15 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041a7c0	HAND	self	self	respell_existing_model	??0C2DBoxF@@QAE@ABV0@@Z	0041a7c0,00643bef	
+00643bef	HAND	self	self	respell_existing_model	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	00643bef,0082be60	
+008201d0	HAND	self	self	respell_existing_model	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z	0063a910,008201d0	
+00825440	HAND	self	self	respell_existing_model	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	008201d0,00825440,008f60c0,008203a0	
+0082be60	HAND	self	self	respell_existing_model	?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	0082be60,0082c060	
+0082c060	HAND	self	self	respell_existing_model	?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	0082c060	
+008f60c0	HAND	self	self	respell_existing_model	?AlterHeightBy@CHeightMap@@AAEXJJM@Z	008f60c0	
+00a01da0	HAND	self	self	respell_existing_model	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	00a01da0,00a01e40,00a02370,00a02410,00a02570,00a02610,00a02730,00a028f0,00a02b30	
+00a01e40	HAND	self	self	respell_existing_model	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a01e40,00a02470,00a02b30	
+00a01ed0	HAND	self	self	respell_existing_model	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a01ed0,00a030d0	
+00a02410	HAND	self	self	respell_existing_model	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z	00a02410,00a028f0,00a030d0	
+00a02470	HAND	self	self	respell_existing_model	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470	
+00a02570	HAND	self	self	respell_existing_model	?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z	00a02570	
+00a028f0	HAND	self	self	respell_existing_model	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0	

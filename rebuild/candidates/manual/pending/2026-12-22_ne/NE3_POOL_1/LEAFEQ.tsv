@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041a7c0	?GFToScreen@GFScreen@@QAEPAU1@PBUV4@@@Z	??0C2DBoxF@@QAE@ABV0@@Z
+00643bef	?operator_And@@YIPAUCPredicate_And@@PAU1@PAUCIsThingAlive@@@Z	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z	??0C2DBoxF@@QAE@ABV0@@Z
+0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+0064ccb3	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00650c1d	?DrawAt@CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	?DrawAt@CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+008201d0	?Run@T@@QAEXXZ	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z	?Run_00825440@Sub@@QAEXXZ	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+00825440	?SetSizeZAt@CHeightMap@@QAEXPBUSCellIndex_00825440@@M@Z	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+008f60c0	?AlterHeightBy@CHeightMap@@QAEXHHM@Z	?AlterHeightBy@CHeightMap@@AAEXJJM@Z	?SetSizeZAt@CHeightMap@@QAEXABVC2DCoordI@@M@Z	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+00a01e40	?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a02370	?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ	?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a02570	?Initialise@CHandleBasedMemoryPool@@QAEXJ_NK@Z	?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a02610	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a02730	?Defragment@CHandleBasedMemoryPool@@QAEXXZ	?Defragment@CHandleBasedMemoryPool@@QAEXXZ	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a028f0	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a028f0	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?ResizeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00a02b30	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a02b30	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+00a030d0	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+00a030d0	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	?ResizeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00c46e90	?GetLength@C2DVector@@QBEMXZ	?GetLength@C2DVector@@QBEMXZ

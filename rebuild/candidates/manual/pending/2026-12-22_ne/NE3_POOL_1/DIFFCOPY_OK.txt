@@ -1,0 +1,3 @@
+Reviewed 2026-12-22 (coordinator): five copies differ from their homes 0x0041A7C0 (C2DBoxF copy constructor) and 0x00643BEF (GFToScreen(const C2DBoxF&)); they are in landed 0x00644677,
+0x00646F67 (2), 0x0064E978 and 0x0064FDB4. Each is IDENTICAL to that row's own copy at HEAD, none is referenced in its object, and both homes come first in catalog order,
+so the link keeps the homes' bodies, which are retail's.
