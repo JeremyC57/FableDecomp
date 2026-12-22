@@ -184,6 +184,8 @@ emits the root's vtable references it.
 | 0x01213BDE | `??1?$PKCTRList@UCSegment@@@@UAE@XZ` | pick-any | 0x00C2DCC0 | pick-any | yes | HEAD had it |
 | 0x01213BDE | `??_GCTypedListBase@@UAEPAXI@Z` | pick-any | 0x00C09890 | pick-any | yes | HEAD had it |
 
+**Header policy (coordinator, 2026-12-22).** 0x00C2E7A0 is not edited by the kit. Its local PKCAutoDeleteArray became avoidable when NE3_NR6_C landed libpk/PKCAutoDeleteArray.h, so it is graded with HEAD's policy (HDR_AS_HEAD.txt). It should move to that header in a later kit.
+
 ## Landing
 - Queue subject: `land: the libpk list tables of seven item types take the PKCTRList names, and CSegment gets its keyed list (GEN kit GEN_LIST_1)`
 - Body: `Deleting destructors, destructors and forwarders of seven PKCTRList tables under one template name per slot; table 012b4788 is the keyed list between PKCTRList<CSegment> and CSegmentList. All names descriptive (no PDB or RTTI in libpk).`
