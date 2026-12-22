@@ -1,0 +1,4 @@
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z
+?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ
+?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z

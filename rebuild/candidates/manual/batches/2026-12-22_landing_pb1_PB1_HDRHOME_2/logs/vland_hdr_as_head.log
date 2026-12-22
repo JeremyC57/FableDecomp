@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00941be0   WARN STANDIN_LEAF ??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z (catalog CIsFreeHopscotchBoard::operator; names another function)
+00941be0   RELOCATION_MATCH PASS   operator
+
+WINS: 1
+  00941be0 RELOCATION_MATCH CIsFreeHopscotchBoard::??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z

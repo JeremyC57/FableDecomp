@@ -1,0 +1,4 @@
+??RCIsFreeHopscotchBoard@@QAE_NPAUCThing_Retail@@@Z	00941be0
+?CComponent_SetParentColour@@YIXPAUCComponent@@@Z	00411980
+?InsertBefore@ListWrapper_00656197@@QAEXPAKUListIterator_00656197@@K@Z	00655fb0
+?ListPushFrontWrapper_00656197@ListWrapper_00656197@@QAEXK@Z	00656197

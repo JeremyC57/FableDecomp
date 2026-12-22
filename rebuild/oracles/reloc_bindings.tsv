@@ -1484,7 +1484,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?AllocateInsertNode_0065600a@@YGPAUInsertNode_0065600a@@K@Z	00655c86	0065600a
 ??0value_type@CRetailList_node0x2c@@QAE@ABU01@@Z	0065564b	0065602f
 ?InsertBefore@ListWrapper_0065617d@@QAEXPAKUListIterator_0065617d@@K@Z	00655f8b	0065617d
-?InsertBefore@ListWrapper_00656197@@QAEXPAKUListIterator_00656197@@K@Z	00655fb0	00656197
 ?InsertBefore@ListWrapper_006561c8@@QAEXPAKUListIterator_006561c8@@K@Z	0065600a	006561c8
 ?AllocateInsertNode_00656239@@YGPAUInsertNode_00656239@@K@Z	0065602f	00656239
 ?InsertBefore@ListWrapper_006567ec@@QAEXPAKUListIterator_006567ec@@K@Z	00656239	006567ec
@@ -47603,3 +47602,4 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAEAAU01@XZ	006f51f0	006f51f0
 ?_M_insert@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@2@0@Z	006f5320	006f5400
 ?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z	004adf40	004adf40
+?insert@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@ABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	00655fb0	00656197

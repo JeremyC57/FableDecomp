@@ -1,0 +1,9 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: operator ??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z: 10 class-token rows, 10 define or spell it (preprocessed text)
+orphan check: 30548 landed candidate objects
+orphan check: preprocessor cache 30549 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30547 hits, 1 compiled ($S/orphan_cache)
+  ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z: 1 landed objects define or reference it, 1 not cleared

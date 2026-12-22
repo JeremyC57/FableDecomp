@@ -1,0 +1,8 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	682536fc3327bf910ea2f7ca04ed000242f1f6fa	682536fc3327bf910ea2f7ca04ed000242f1f6fa	same
+relocs	2	2	same
+  reloc	+31	type 20	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  reloc	+47	type 20	?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
+IDENTICAL

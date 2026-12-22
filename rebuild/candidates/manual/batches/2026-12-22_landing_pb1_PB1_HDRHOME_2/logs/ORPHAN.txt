@@ -1,0 +1,10 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14819 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: operator ??RCIsFreeHopscotchBoard@@QAE_NPAUCThing_Retail@@@Z: 10 class-token rows, 10 define or spell it (preprocessed text)
+orphan check: 11 landed candidate objects
+orphan check: preprocessor cache 9 hits, 4 preprocessed, 9 hits repeated in full, 0 differ
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ??RCIsFreeHopscotchBoard@@QAE_NPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CComponent_SetParentColour@@YIXPAUCComponent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_00656197@@QAEXPAKUListIterator_00656197@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_00656197@ListWrapper_00656197@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

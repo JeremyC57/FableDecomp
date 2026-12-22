@@ -1,0 +1,13 @@
+??$_Destroy@PAW4ETutorialCategory@@@std@@YAXPAW4ETutorialCategory@@0@Z
+??$_Destroy@W4ETutorialCategory@@@std@@YAXPAW4ETutorialCategory@@@Z
+??$__copy@PAW4ETutorialCategory@@PAW41@H@std@@YIPAW4ETutorialCategory@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAW4ETutorialCategory@@PAW41@@std@@YAPAW4ETutorialCategory@@PAW41@00ABU__false_type@0@@Z
+??$__destroy@PAW4ETutorialCategory@@W41@@std@@YAXPAW4ETutorialCategory@@00@Z
+??$__destroy_aux@PAW4ETutorialCategory@@@std@@YAXPAW4ETutorialCategory@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ
+?end@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ
+?erase@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@PAW43@0@Z

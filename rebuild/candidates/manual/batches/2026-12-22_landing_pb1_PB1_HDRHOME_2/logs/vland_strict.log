@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00411980   MATCH            PASS   clear
+0048c740   RELOCATION_MATCH PASS   IsThingAlive_0048c740
+00656197   WARN STANDIN_LEAF ?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CLuaTable_AddElement_Thunk; names another function)
+00656197   RELOCATION_MATCH PASS   CLuaTable_AddElement_Thunk
+
+WINS: 3
+  00411980 MATCH std::vector<ETutorialCategory>::?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ
+  0048c740 RELOCATION_MATCH _global::??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+  00656197 RELOCATION_MATCH _global::?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z

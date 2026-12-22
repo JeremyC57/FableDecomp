@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00411980	split_fixable	->	agree_pdb	1	?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ
+MOVE	00656197	split_fixable	->	agree_pdb	1	?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z
+MOVE	00941be0	split_fixable	->	agree_pdb	1	??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
