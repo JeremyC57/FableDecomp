@@ -3308,3 +3308,7 @@ B's own review: 21 of 21 rows recompiled and match, 258 references with 0 BAD an
 28 rows: deleting destructors and virtual slots of CLandscapeBackgroundPatch, CBankFileAsyncData, CThreadedFileCallback, CLHFileCompletionCallback and CCombatAbilityBlockingData, and three script functions whose class tables were wrong. Gate `KIT_B_DELDTOR_3_GATES_PASS` at 9752b487c7, 29 expected moves, none worse; five add-only opt-ins in four headers; seven homes change from strong to pick-any. Cured clashes of HEAD: 0x009D5D30, 0x009D5DF0, 0x00ADD1C0 and 0x00ADD240 against 0x009BDBE0.
 One wrong binding goes: ~set<EWeaponClass> stood at 0x00451B07, which is ~_Rb_tree; the exe has it as the 5-byte jump at 0x0045358B. A comparison against HEAD's table still shows that copy as differing in six rows; with the kit's table it equals 0x0045358B.
 B's own review: 28 of 28 rows recompiled and match, 282 references with 0 BAD and 0 BAD VALUE; apart from the case above no differing copy gained, the script rows and 0x00465C54 lose five. After the gate the README got one sentence on 0x00D9F6C0 (state of HEAD), nothing else.
+
+## 2026-12-22, B: tool patch for EH funclet rows whose parent a kit respells
+
+`agents/B/tools/funclet_head_object/` (patch, README, tests). B_REVERB_1 cannot be built without it: respell_batch.py compared the funclet 0x012167D0 with an object made from the already edited parent source. objeq_rename.py, which land_check step 7c also runs, now reads `.sxdata` by the symbols it names. No gate has run with the patch yet.

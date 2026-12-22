@@ -1,0 +1,154 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py
+index 11098dbc54..3537540cb5 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py
+@@ -6,7 +6,9 @@ SIMULTANEOUSLY (a swap A<->B is one map), and only to whole symbol names, never
+ PASS (exit 0) only when, with the map applied to the HEAD object's names:
+   1. the two symbol tables hold the same multiset of (name, storage class, defined-or-undefined, section name and place, value) for every
+      symbol but the `.file` / debug / section-name entries;
+-  2. every section that is not debug (.debug$*, .drectve kept) has the same name, characteristics, raw bytes and size;
++  2. every section that is not debug (.debug$*, .drectve kept) has the same name, characteristics, raw bytes and size; a .sxdata section
++     (the safe SEH handlers: 4-byte symbol table indices, no relocations) is compared by the symbols it names, since an index moves when
++     the compiler numbers its symbols differently (0x012167D0) and says nothing by itself;
+   3. every relocation of those sections is equal: (offset, type, target symbol name after the map);
+   4. every map line is used: `old` is a symbol of the HEAD object and `new` one of the new object (an unused line is a stale map).
+ Anonymous-namespace hashes (?A0x<8 hex>) are normalised on both sides (they hash the build path; compile both objects at one path
+@@ -75,6 +77,14 @@ def main(h, n, mp):
+     for o, w in m.items():
+         if o not in hnames: bad.append(f'MAP unused: {o[:100]} is no symbol of the HEAD object')
+         if w not in nnames: bad.append(f'MAP unused: {w[:100]} is no symbol of the new object')
++    def handlers(s, secs, syms, mapped):
++        # .sxdata as the symbols it names: (name after the map, storage class, section place, value); an index that is no symbol stays its number
++        out, pl = [], places(secs)
++        for (k,) in struct.iter_unpack('<I', s['raw']):
++            y = syms.get(k)
++            if y is None: out.append(f'#{k}'); continue
++            nm = N(y['name']); out.append((m.get(nm, nm) if mapped else nm, y['cls'], secname(pl, y['sec']), y['value']))
++        return tuple(out)
+     def body(secs, syms, mapped):
+         out = []
+         for s in secs:
+@@ -83,7 +93,8 @@ def main(h, n, mp):
+             for off, si, ty in s['rel']:
+                 nm = N(syms[si]['name']) if si in syms else f'#{si}'
+                 rel.append((off, ty, m.get(nm, nm) if mapped else nm))
+-            out.append((s['name'], s['ch'], s['size'], s['raw'], tuple(rel)))
++            raw = handlers(s, secs, syms, mapped) if s['name'] == '.sxdata' and s['size'] % 4 == 0 and not s['rel'] else s['raw']
++            out.append((s['name'], s['ch'], s['size'], raw, tuple(rel)))
+         return out
+     bh, bn = body(hs, hy, True), body(ns, ny, False)
+     if len(bh) != len(bn): bad.append(f'SECTIONS count {len(bh)} v {len(bn)}')
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename_negtest.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename_negtest.py
+index a45cf4b609..6b268620fe 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename_negtest.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename_negtest.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+ """objeq_rename_negtest.py OBJ... : checks objeq_rename.py on real objects with two or more $T (EH) tables or `.text` functions. Per object: the untouched copy must
+-PASS; a copy in which two symbols of equally named sections change places everywhere (the symbol records are exchanged, so every use follows) must FAIL. The inputs are
+-only read. Last line: NEGTEST PASS / FAIL."""
++PASS; a copy in which two symbols of equally named sections change places everywhere (the symbol records are exchanged, so every use follows) must FAIL. An object with a
++.sxdata section (safe SEH handlers, symbol table indices) also gives: the handler's record moved to another index with .sxdata following it, PASS; .sxdata naming another
++symbol, or an index that is no symbol, FAIL. The inputs are only read. Last line: NEGTEST PASS / FAIL."""
+ import sys, os, struct, subprocess, tempfile
+ T = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'objeq_rename.py')
+ def names(d):
+@@ -26,6 +27,20 @@ with tempfile.TemporaryDirectory() as t:
+                 if x[2] == y[2]: continue
+                 e = bytearray(d); e[x[0]:x[0] + 8], e[y[0]:y[0] + 8] = d[y[0]:y[0] + 8], d[x[0]:x[0] + 8]
+                 cases.append((f'swap {s} {x[1][:30]} {y[1][:30]}', bytes(e), False)); break
++        for k in range(nsec):
++            if sn[k + 1] != '.sxdata': continue
++            raw = struct.unpack_from('<I', d, 40 + 40 * k)[0]; idx = struct.unpack_from('<I', d, raw)[0]; ps = struct.unpack_from('<I', d, 8)[0]
++            free = [(o - ps) // 18 for o, nm, sec, cls in names(d) if d[o + 17] == 0 and not nm.startswith('.') and (o - ps) // 18 != idx]
++            if free:   # the two records change places and every relocation follows; .sxdata follows too (PASS) or does not (FAIL)
++                w = free[0]; e = bytearray(d); a, b = ps + 18 * idx, ps + 18 * w; e[a:a + 18], e[b:b + 18] = d[b:b + 18], d[a:a + 18]
++                for j in range(nsec):
++                    rp = struct.unpack_from('<I', d, 44 + 40 * j)[0]
++                    for r in range(struct.unpack_from('<H', d, 52 + 40 * j)[0]):
++                        v = struct.unpack_from('<I', d, rp + 10 * r + 4)[0]
++                        if v in (idx, w): struct.pack_into('<I', e, rp + 10 * r + 4, w if v == idx else idx)
++                f = bytes(e); struct.pack_into('<I', e, raw, w); cases += [('sxdata index moved', bytes(e), True), ('sxdata index not followed', f, False)]
++            for tag, w in [('sxdata other symbol', free[0])] + [('sxdata no symbol', ns + 7)]:
++                e = bytearray(d); struct.pack_into('<I', e, raw, w); cases.append((tag, bytes(e), False))
+         for tag, data, want in cases:
+             q = os.path.join(t, 'x.obj'); open(q, 'wb').write(data); ok = run(p, q) == want; n += 1; bad += not ok
+             if not ok: print('NOT EXPECTED', os.path.basename(p), tag)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index c633adbb56..16b42f87b7 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -236,6 +236,18 @@ def objsyms(path):
+     from objeq_rename import coff
+     secs, syms = coff(path); return {s['name'] for s in syms.values()}, syms
+ 
++def kit_sources(texts, changed, read=None):
++    """the changed landed row sources a row's text includes (`#include "../src/compiled/..."`, through any number of them): an EH funclet or
++    Option S row is another row's file, so its HEAD object needs HEAD's text of that file too (first case 0x012167D0 under 0x00C74360)"""
++    read = read or (lambda p: open(p, 'rb').read() if os.path.exists(p) else b'')
++    seen, todo, ch = set(), list(texts), set(changed)
++    while todo:
++        for q in re.findall(rb'^[ \t]*#[ \t]*include[ \t]*"[^"\n]*?(src/compiled/[^"\n]+)"', todo.pop() or b'', re.M):
++            p = 'rebuild/' + q.decode('utf-8', 'replace')
++            if p in seen: continue
++            seen.add(p); todo += [read(p), head_bytes(p) or b'']
++    return sorted(seen & ch)
++
+ def header_includers(W, hdrs):
+     """tools02d: the landed rows whose source or test reaches a changed header (directly or through up to 3 including headers) and whose
+     preprocessed text differs between HEAD's include tree and the worktree's (lane_merge/equiv_check.py, as land_check step 4b reads it)"""
+@@ -397,13 +409,14 @@ def build(a):
+         if gained: revert('header policy: gains ' + '; '.join(gained)); continue
+         # 2. compile HEAD and new at the row's path
+         new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o
+-        hnew = {h: open(h, 'rb').read() for h in hdrs}
++        hinc_ = [p for p in kit_sources((h_txt, new_txt), changed) if p != sp]   # (B, 2026-12-22) and HEAD's text of the kit's own sources it includes
++        hnew = {h: open(h, 'rb').read() for h in list(hdrs) + hinc_}
+         open(sp, 'wb').write(h_txt)
+         try:
+-            for h in hdrs: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
++            for h in hnew: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
+             okh = cc(sp, ho, kv)
+         finally:
+-            for h in hdrs: open(h, 'wb').write(hnew[h])
++            for h in hnew: open(h, 'wb').write(hnew[h])
+         open(sp, 'wb').write(new_txt)
+         if not okh: revert('HEAD text does not compile'); continue
+         if not cc(sp, no, kv): revert('new text does not compile'); continue
+@@ -669,7 +682,8 @@ def build(a):
+         mf = O + '/%s.map' % o
+         open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
+         lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
+-        open(mf, 'a').write(lm)
++        # (B, 2026-12-22) with --tables, as land_check step 7c: a changed header renumbers the `$T` labels (EH tables) with the `$L` ones
++        open(mf, 'a').write(sh(['python3', os.path.join(KT, 'lmap.py'), '--tables', ho, no, mf]).stdout)
+         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
+         if r.returncode != 0:
+             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_kit_sources.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_kit_sources.py
+new file mode 100644
+index 0000000000..2412324a37
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_kit_sources.py
+@@ -0,0 +1,21 @@
++#!/usr/bin/env python3
++"""respell_batch.kit_sources: the kit's own changed sources that a row's text includes. The HEAD object of an EH funclet or Option S row needs HEAD's
++text of them, else the respelt text is compared with itself (first case 0x012167D0 under 0x00C74360). No compiler. Run: python3 test_kit_sources.py [-v]"""
++import os, sys, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++import respell_batch as RB   # noqa: E402
++P = 'rebuild/src/compiled/00/c7/'; A, B, C = P + 'parent.cpp', P + 'middle.cpp', P + 'other.cpp'
++inc = lambda p: b'#include "../src/compiled/' + p[len('rebuild/src/compiled/'):].encode() + b'"\n'
++class T(unittest.TestCase):
++    def setUp(self): self.old, RB.head_bytes = RB.head_bytes, lambda p: self.head.get(p); self.head, self.work = {}, {}
++    def tearDown(self): RB.head_bytes = self.old
++    def ks(self, texts, changed): return RB.kit_sources(texts, changed, lambda p: self.work.get(p, b''))
++    def test_direct(self): self.assertEqual(self.ks([b'// EH unwind funclet\n' + inc(A)], [A, C]), [A])
++    def test_unchanged_parent(self): self.assertEqual(self.ks([inc(A)], [C]), [])
++    def test_through_another(self): self.work[B] = inc(A); self.assertEqual(self.ks([inc(B)], [A]), [A])
++    def test_through_head_only(self): self.head[B] = inc(A); self.assertEqual(self.ks([inc(B)], [A]), [A])
++    def test_head_text_only(self): self.assertEqual(self.ks([inc(A), b'int x;\n'], [A]), [A])
++    def test_header_is_no_source(self): self.assertEqual(self.ks([b'#include "engine/CMovie.h"\n'], ['rebuild/include/engine/CMovie.h']), [])
++    def test_comment_is_no_include(self): self.assertEqual(self.ks([b'// ' + inc(A)], [A]), [])
++    def test_ring(self): self.work[A], self.work[B] = inc(B), inc(A); self.assertEqual(self.ks([inc(A)], [A, B]), sorted([A, B]))
++if __name__ == '__main__': unittest.main()
