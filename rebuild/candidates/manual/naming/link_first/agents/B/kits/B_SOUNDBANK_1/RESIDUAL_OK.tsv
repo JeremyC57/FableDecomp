@@ -1,0 +1,7 @@
+symbol	reason
+?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	respell_batch: the text census greps `CSoundBankLH::Load`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A0B630
+?GetSampleLength@CSoundBankLH@@UAEMJ@Z	respell_batch: the text census greps `CSoundBankLH::GetSampleLength`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A0B900
+?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z	respell_batch: the text census greps `CSoundBankLH::IsSoundEventValid`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A0BA40
+?CreateSoundBank@CSoundManagerLH@@UAEPAUCSoundBankLH@@ABVCWideString@@@Z	respell_batch: the text census greps `CSoundManagerLH::CreateSoundBank`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A3E430
+?Get@T@@QAE_NHH@Z	the text census greps the short name and hits 0x0041C6B0, a row without a census entry. In the symbol index of all landed objects only 0x00A0B8D0, of this kit, defines or refers to this spelling
+?Hook@T@@QAEXH@Z	the text census greps the short name and hits 0x009936B0, a row without a census entry. In the symbol index of all landed objects only 0x00A0B980, of this kit, defines or refers to this spelling

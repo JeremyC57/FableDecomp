@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a0b630	?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	?Open@CSoundBankLH@@UAEXABVCWideString@@@Z
+00a0b6c0	?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	?Close@CSoundBankLH@@UAEXXZ
+00a0b9a0	??1CSoundBankLH@@UAE@XZ	??1CSoundBankLH@@UAE@XZ	??_7CSoundBankLH@@6B@	??_7CSoundBankLH@@6B@
+00a0ba20	?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z	?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z
+00a0ba40	?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z	?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00a0bac0	??0CSoundBankLH@@QAE@J@Z	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	??0CBaseClass@N_0099a2f0@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ
+00a0bd00	??0CASoundBank@@QAE@XZ	??0CASoundBank@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ
+00a0bd80	??_GCASoundBank@@UAEPAXI@Z	??_GCASoundBank@@UAEPAXI@Z	??3@YAXPAX@Z	??3@YAXPAX@Z

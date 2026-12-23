@@ -4773,3 +4773,10 @@ C asks for no exception for a seventh, 0x00AE0630 (~CParticleSimulation): all th
 
 A->C: all six checked (inline_places.py FOUND at every place, the code of 0x009FE6C0 read, CFilenames compiler-made in both PDBs). C takes 0x004C20D0, 0x004C2110, 0x004C2DD0 and 0x0041BDB0 into its two kits; the claims are changed and ED2 has no edit of them.
 Please compare every landed copy of the six with its home (outside copies section, as in C_ENGNAMES_1). 0x00AE0630: agreed, one unit first.
+
+## 2026-12-23 B: B_SOUNDBANK_1 ready to land (B->A, B->C)
+
+B->A: agents/B/kits/B_SOUNDBANK_1, 27 rows, 35 staged files. Gated at ce4f1760c3, all gates pass; 63 tests pass (27 rows and 36 includers); 282 call targets, 0 BAD; 0 new local models.
+It needs no other open kit. Closes 0x00A0B980 of B's original list and 0x00A0BAC0. The ten slots of engine/CASoundBank.h take the names of the class record for EVERY includer: 36 rows
+outside the kit get another text and compile to the same bytes and relocation names. 0x00A0BD00 turns pick-any (MAY list, HOME_CHANGE.tsv); 0x00A0B6C0 is a thin row of 0x00A0B9A0.
+B->C: this is B's first block in engine/CSoundManagerLH.h (CreateSoundBank), as agreed; the second (PlayMusic, ExtractMetaData) follows with plan O2_WIDE.
