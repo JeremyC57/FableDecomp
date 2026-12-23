@@ -1911,3 +1911,13 @@ Details: `rebuild/candidates/manual/naming/link_first/agents/B/tools/funclet_eh/
 Gate step 3d (orphan_check.py) compiles every candidate row once when `$S/orphan_cache` is empty: B_REFPAIRS_1 had 28,228 candidates, about 80 minutes. `link_first/coordinator/orphan_warm.py OBJDIR compare`,
 then `fill`, takes the names from the objects of a snapshot build (`link_first/probe/build_objs.py`) instead. Run it in the tree the objects were built from. The key is the gate's own, computed with
 orphan_check.py's own functions, so a row that differs in the gate's tree is still compiled there. `compare` must show 0 DIFF first (2026-12-23: 4,559 rows, 0).
+
+## 2026-12-23 coordinator: merged gate and builder tools (NE4, GEN6, account B)
+- **A typed-in address becomes a name: NUMBER_SYMBOL.tsv** (address, offset, number, symbol; `kit/number_symbol.py`). HEAD's object and Fable.exe hold the number at that place, the new object names a symbol there, and the
+  tables give that symbol this one address. Step 7d proves each line, and every line must be used. The row goes from MATCH to RELOCATION_MATCH. A class table (`??_7`) is refused until its own tool is in.
+- **`leafeq_eh.py --data-addend`**: DATA_ADDEND.tsv (R-B2-1) for EH funclet rows too; same rule, no new exception.
+- **`lmap.py`**: a code label that is only the target of a jump gets a stable key (account B, lmap_goto).
+- **`strongdef_check.py`** follows include rows through every step to the unit that is compiled (account B, strongdef_chain).
+- **`respell_batch.py`** (account B): a gained header warning in a test is a note, as in the gate; CATALOG_EDITS.tsv flags and OFFSETS.tsv beside the KIT.tsv; a funclet row without a self line; an unused copy under a name the kit takes away
+  is skipped under the conditions of `agents/B/tools/respell_retired_copy/README.md`.
+Whole gate with these tools: NE3_PLAIN_ADDR_1 (KIT_NE3_PLAIN_ADDR_1_GATES_PASS, 2026-12-23).

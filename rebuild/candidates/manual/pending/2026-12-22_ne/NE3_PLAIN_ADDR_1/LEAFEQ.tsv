@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+00581995	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+0058199b	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+005819a1	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
+0059b6bc	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6c2	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6c8	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6ce	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6d4	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6da	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+005b34bb	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c7	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005c2de1	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+005c2de7	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+0088fc40	?CGameScriptInterface_GetActiveGossipCategories@@YIHXZ	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
+0088fc50	?CGameScriptInterface_GetIsGossipForPlayer@@YIHXZ	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
+012240a0	_$E1	_$E1	??0CDefStringTable@@QAE@XZ	??0CDefStringTable@@QAE@XZ

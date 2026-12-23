@@ -1,0 +1,975 @@
+diff --git a/rebuild/include/engine/CDefStringTable.h b/rebuild/include/engine/CDefStringTable.h
+index f0f7aa6563..f2a74986d8 100644
+--- a/rebuild/include/engine/CDefStringTable.h
++++ b/rebuild/include/engine/CDefStringTable.h
+@@ -10,6 +10,11 @@
+ #include "fable_string.h"
+ class CDefStringTable {
+ public:
++#ifdef FABLE_RETAIL_CDEFSTRINGTABLE_CTOR_DTOR
++    // opt-in (row 0x012240A0, the initializer of GDefStringTable): Ego_r.pdb ??0CDefStringTable@@QAE@XZ and ??1CDefStringTable@@QAE@XZ. Declarations only.
++    CDefStringTable();                                     // 0x009D4DB0
++    ~CDefStringTable();                                    // 0x009D4E90
++#endif
+     void SetTableFilename(const CWideString& filename);   // 0x009D4A40
+ #ifdef FABLE_RETAIL_CDEFSTRINGTABLE_LOADTABLE
+     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb ?LoadTable@CDefStringTable@@QAEX_N@Z, out of line at 0x009D4C30.
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
+index d51b89746f..596d45382a 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005819A1
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: ITEM_DESCRIPTION_STRING 0x013B8B50, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121A8DE.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -16,7 +16,11 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventory.h"
++namespace {
++extern CCharString ITEM_DESCRIPTION_STRING;    // 0x013B8B50
++}
++
+ const CCharString& __fastcall CTCInventory::GetItemDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B50);
++    return ITEM_DESCRIPTION_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
+index 5a0ef9b0a0..9fefafa73e 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0058199B
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: ITEM_ICON_STRING 0x013B8B58, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121A918.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -16,7 +16,11 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventory.h"
++namespace {
++extern CCharString ITEM_ICON_STRING;    // 0x013B8B58
++}
++
+ const CCharString& __fastcall CTCInventory::GetItemIconString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B58);
++    return ITEM_ICON_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
+index d597639a47..4e31726258 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581995
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: ITEM_NAME_TABLE_STRING 0x013B8B54, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121A8FB.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -16,7 +16,11 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventory.h"
++namespace {
++extern CCharString ITEM_NAME_TABLE_STRING;    // 0x013B8B54
++}
++
+ const CCharString& __fastcall CTCInventory::GetItemNameTableString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B54);
++    return ITEM_NAME_TABLE_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
+index d4c3738a8f..322cebbe13 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of BUY_ITEM_DESC_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: BUY_ITEM_DESC_STRING 0x013B8B80, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA1D.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString BUY_ITEM_DESC_STRING;    // 0x013B8B80
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetBuyItemDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B80);
++    return BUY_ITEM_DESC_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
+index 7d6101cb45..5c3c5a4ef9 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of BUY_ITEM_ICON_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: BUY_ITEM_ICON_STRING 0x013B8B8C, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA74.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString BUY_ITEM_ICON_STRING;    // 0x013B8B8C
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetBuyItemIconString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B8C);
++    return BUY_ITEM_ICON_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
+index fc5367d64a..95b132fe1a 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_DESC_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: SELL_ITEM_DESC_STRING 0x013B8B7C, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA00.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString SELL_ITEM_DESC_STRING;    // 0x013B8B7C
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetSellItemDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B7C);
++    return SELL_ITEM_DESC_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
+index 3dba1f3739..6f8efb475a 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_ICON_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: SELL_ITEM_ICON_STRING 0x013B8B88, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA57.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString SELL_ITEM_ICON_STRING;    // 0x013B8B88
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetSellItemIconString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B88);
++    return SELL_ITEM_ICON_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
+index 9de48d74f7..2277f1b244 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of WANTED_ITEM_DESC_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: WANTED_ITEM_DESC_STRING 0x013B8B84, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA3A.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString WANTED_ITEM_DESC_STRING;    // 0x013B8B84
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetWantedItemDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B84);
++    return WANTED_ITEM_DESC_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
+index a53550fb18..95ef0219f4 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
+@@ -4,8 +4,7 @@
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
+ //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
+ //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
+-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of WANTED_ITEM_ICON_STRING), which this row cannot name,
+-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: WANTED_ITEM_ICON_STRING 0x013B8B90, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA91.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
+@@ -23,7 +22,11 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCInventoryTrade.h"
+ 
++namespace {
++extern CCharString WANTED_ITEM_ICON_STRING;    // 0x013B8B90
++}
++
+ const CCharString& __fastcall CTCInventoryTrade::GetWantedItemIconString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B90);
++    return WANTED_ITEM_ICON_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
+index 9df6d8ac65..ed7d043d08 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
+@@ -3,10 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34C1
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: CLOTHING_DESC_STRING 0x013B8B9C, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AAE8.
+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
+ #include "engine/CTCInventoryClothing.h"
++namespace {
++extern CCharString CLOTHING_DESC_STRING;    // 0x013B8B9C
++}
++
+ const CCharString& __fastcall CTCInventoryClothing::GetClothingDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B9C);
++    return CLOTHING_DESC_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
+index ce004d6d6f..bc34e8748b 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
+@@ -3,10 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34BB
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: CLOTHING_ICON_STRING 0x013B8BA0, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AB05.
+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
+ #include "engine/CTCInventoryClothing.h"
++namespace {
++extern CCharString CLOTHING_ICON_STRING;    // 0x013B8BA0
++}
++
+ const CCharString& __fastcall CTCInventoryClothing::GetClothingIconString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8BA0);
++    return CLOTHING_ICON_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
+index 01aaca5fb5..7bbe6acba1 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
+@@ -3,10 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34C7
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: CLOTHING_TITLE_STRING 0x013B8B98, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AACB.
+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
+ #include "engine/CTCInventoryClothing.h"
++namespace {
++extern CCharString CLOTHING_TITLE_STRING;    // 0x013B8B98
++}
++
+ const CCharString& __fastcall CTCInventoryClothing::GetClothingTitleString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8B98);
++    return CLOTHING_TITLE_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
+index 86ee1fe24c..af2ba4ea9f 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2DE1
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter (GetWeaponDescriptionString / GetWeaponTitleString); Ego_r places the two 6 bytes apart in retail order 0x005C2DE1..0x005C2DE7.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the weapons TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: WEAPON_DESCRIPTION_STRING 0x013B8BAC, an anonymous-namespace const CCharString of the same original file; its initializer is the landed row 0x0121AB5A.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+@@ -14,7 +14,11 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
+ #include "engine/CTCInventoryWeapons.h"
++namespace {
++extern const CCharString WEAPON_DESCRIPTION_STRING;    // 0x013B8BAC
++}
++
+ const CCharString& __fastcall CTCInventoryWeapons::GetWeaponDescriptionString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8BAC);
++    return WEAPON_DESCRIPTION_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
+index a2369108e7..860ff04949 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2DE7
+ // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter (GetWeaponDescriptionString / GetWeaponTitleString); Ego_r places the two 6 bytes apart in retail order 0x005C2DE1..0x005C2DE7.
+ //   Was the stand-in `AddChildPrimitive`.
+-// Fidelity: the string object is an anonymous-namespace global of the weapons TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++// Data: WEAPON_TITLE_STRING 0x013B8BB4, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AB94.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+@@ -14,7 +14,11 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
+ #include "engine/CTCInventoryWeapons.h"
++namespace {
++extern CCharString WEAPON_TITLE_STRING;    // 0x013B8BB4
++}
++
+ const CCharString& __fastcall CTCInventoryWeapons::GetWeaponTitleString()
+ {
+-    return *reinterpret_cast<const CCharString*>(0x013B8BB4);
++    return WEAPON_TITLE_STRING;
+ }
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40.cpp
+index e4473bea0c..59e50546f8 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40.cpp
+@@ -1,4 +1,22 @@
+-int __fastcall CGameScriptInterface_GetActiveGossipCategories()
++// CGameScriptInterface::GetActiveGossipCategories() -- the static map CTCAIScratchpad::ActiveGossipCategories
++// Leaf: ?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FC40, 6 bytes: mov eax, offset ActiveGossipCategories ; ret. No direct caller: slot 885 of the CGameScriptInterface vtable 0x01260F0C.
++// Name: Ego_r.pdb + FableWin.pdb ?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@...XZ (engine/CGameScriptInterface.h slot 885); the slot behind it holds the overload that takes a name.
++//   Was the free stand-in CGameScriptInterface_GetActiveGossipCategories, which returned the address as a number.
++// Data: CTCAIScratchpad::ActiveGossipCategories 0x013BAE2C (Ego_d.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_BOOL_MAPS
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CGameScriptInterface.h"
++
++const std::map<CCharString, bool>& CGameScriptInterface::GetActiveGossipCategories()
+ {
+-    return 20688428;
+-}
+\ No newline at end of file
++    return CTCAIScratchpad::ActiveGossipCategories;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50.cpp
+index 676f69c2d2..4f4f4d26d6 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50.cpp
+@@ -1,4 +1,22 @@
+-int __fastcall CGameScriptInterface_GetIsGossipForPlayer()
++// CGameScriptInterface::GetIsGossipForPlayer() -- the static map CTCAIScratchpad::IsGossipForPlayer
++// Leaf: ?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FC50, 6 bytes: mov eax, offset IsGossipForPlayer ; ret. No direct caller: slot 889 of the CGameScriptInterface vtable 0x01260F0C.
++// Name: Ego_r.pdb + FableWin.pdb ?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@...XZ (engine/CGameScriptInterface.h slot 889); the slot behind it holds the overload that takes a name.
++//   Was the free stand-in CGameScriptInterface_GetIsGossipForPlayer, which returned the address as a number.
++// Data: CTCAIScratchpad::IsGossipForPlayer 0x013BAE38 (Ego_d.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_BOOL_MAPS
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CGameScriptInterface.h"
++
++const std::map<CCharString, bool>& CGameScriptInterface::GetIsGossipForPlayer()
+ {
+-    return 20688440;
+-}
+\ No newline at end of file
++    return CTCAIScratchpad::IsGossipForPlayer;
++}
+diff --git a/rebuild/src/compiled/01/22/staticinit_GDefStringTable_012240a0.cpp b/rebuild/src/compiled/01/22/staticinit_GDefStringTable_012240a0.cpp
+index 871e0f35ee..a6fb0eb69e 100644
+--- a/rebuild/src/compiled/01/22/staticinit_GDefStringTable_012240a0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_GDefStringTable_012240a0.cpp
+@@ -8,11 +8,9 @@
+ // living at 0x013CA828: it default-constructs it out of line and registers the
+ // destructor thunk @ 0x0122A780 (`mov ecx,offset object ; jmp CDefStringTable::~CDefStringTable`, already landed)
+ // with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 36 bodies of this shape.
+-class CDefStringTable { public:
+-    CDefStringTable();                 // 0x009D4DB0
+-    ~CDefStringTable();                // 0x009D4E90, reached through the atexit thunk
+-};
++// exact function (and the thunk) from the .CRT$XCU table; the object is the PDB's
++// GDefStringTable, 0x38 bytes (engine/CDefStringTable.h). One of 36 bodies of this shape.
++#define FABLE_RETAIL_CDEFSTRINGTABLE_CTOR_DTOR
++#include "engine/CDefStringTable.h"
+ 
+-CDefStringTable GDefStringTable;
+\ No newline at end of file
++CDefStringTable GDefStringTable;    // 0x013CA828
+diff --git a/rebuild/tests/00/58/CTCInventory_GetItemDescriptionString_005819a1_test.cpp b/rebuild/tests/00/58/CTCInventory_GetItemDescriptionString_005819a1_test.cpp
+index 778f7d5901..b9bf3d1b86 100644
+--- a/rebuild/tests/00/58/CTCInventory_GetItemDescriptionString_005819a1_test.cpp
++++ b/rebuild/tests/00/58/CTCInventory_GetItemDescriptionString_005819a1_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventory::GetItemDescriptionString returns the file's own ITEM_DESCRIPTION_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679504;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString ITEM_DESCRIPTION_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679504) { std::printf("AUTO_TINY_005819a1_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005819a1_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventory::GetItemDescriptionString();
++    if (found != &ITEM_DESCRIPTION_STRING || found == &other || &CTCInventory::GetItemDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005819a1_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/58/CTCInventory_GetItemIconString_0058199b_test.cpp b/rebuild/tests/00/58/CTCInventory_GetItemIconString_0058199b_test.cpp
+index da7eb68cf9..e7635e342a 100644
+--- a/rebuild/tests/00/58/CTCInventory_GetItemIconString_0058199b_test.cpp
++++ b/rebuild/tests/00/58/CTCInventory_GetItemIconString_0058199b_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventory::GetItemIconString returns the file's own ITEM_ICON_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679512;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString ITEM_ICON_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679512) { std::printf("AUTO_TINY_0058199b_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0058199b_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventory::GetItemIconString();
++    if (found != &ITEM_ICON_STRING || found == &other || &CTCInventory::GetItemIconString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0058199b_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/58/CTCInventory_GetItemNameTableString_00581995_test.cpp b/rebuild/tests/00/58/CTCInventory_GetItemNameTableString_00581995_test.cpp
+index c77c6aca32..d9ce5e4215 100644
+--- a/rebuild/tests/00/58/CTCInventory_GetItemNameTableString_00581995_test.cpp
++++ b/rebuild/tests/00/58/CTCInventory_GetItemNameTableString_00581995_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventory::GetItemNameTableString returns the file's own ITEM_NAME_TABLE_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679508;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString ITEM_NAME_TABLE_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679508) { std::printf("AUTO_TINY_00581995_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_00581995_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventory::GetItemNameTableString();
++    if (found != &ITEM_NAME_TABLE_STRING || found == &other || &CTCInventory::GetItemNameTableString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_00581995_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce_test.cpp
+index b1acc32b50..df54d45252 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetBuyItemDescriptionString returns the file's own BUY_ITEM_DESC_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679552;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString BUY_ITEM_DESC_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679552) { std::printf("AUTO_TINY_0059b6ce_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6ce_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetBuyItemDescriptionString();
++    if (found != &BUY_ITEM_DESC_STRING || found == &other || &CTCInventoryTrade::GetBuyItemDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6ce_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8_test.cpp
+index 0cc851c1fa..db591a9b63 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetBuyItemIconString returns the file's own BUY_ITEM_ICON_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679564;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString BUY_ITEM_ICON_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679564) { std::printf("AUTO_TINY_0059b6c8_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6c8_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetBuyItemIconString();
++    if (found != &BUY_ITEM_ICON_STRING || found == &other || &CTCInventoryTrade::GetBuyItemIconString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6c8_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2_test.cpp
+index b108ed03c5..31154c1cd8 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetSellItemDescriptionString returns the file's own SELL_ITEM_DESC_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679548;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString SELL_ITEM_DESC_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679548) { std::printf("AUTO_TINY_0059b6c2_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6c2_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetSellItemDescriptionString();
++    if (found != &SELL_ITEM_DESC_STRING || found == &other || &CTCInventoryTrade::GetSellItemDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6c2_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc_test.cpp
+index ba5785f5cb..5c0d3f773b 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetSellItemIconString returns the file's own SELL_ITEM_ICON_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679560;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString SELL_ITEM_ICON_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679560) { std::printf("AUTO_TINY_0059b6bc_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6bc_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetSellItemIconString();
++    if (found != &SELL_ITEM_ICON_STRING || found == &other || &CTCInventoryTrade::GetSellItemIconString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6bc_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da_test.cpp
+index c8b43fd566..bbb5ff0d56 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetWantedItemDescriptionString returns the file's own WANTED_ITEM_DESC_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679556;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString WANTED_ITEM_DESC_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679556) { std::printf("AUTO_TINY_0059b6da_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6da_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetWantedItemDescriptionString();
++    if (found != &WANTED_ITEM_DESC_STRING || found == &other || &CTCInventoryTrade::GetWantedItemDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6da_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4_test.cpp b/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4_test.cpp
+index fae32d1d44..f57d43111b 100644
+--- a/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4_test.cpp
++++ b/rebuild/tests/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryTrade::GetWantedItemIconString returns the file's own WANTED_ITEM_ICON_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679568;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString WANTED_ITEM_ICON_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679568) { std::printf("AUTO_TINY_0059b6d4_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0059b6d4_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryTrade::GetWantedItemIconString();
++    if (found != &WANTED_ITEM_ICON_STRING || found == &other || &CTCInventoryTrade::GetWantedItemIconString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_0059b6d4_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1_test.cpp b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1_test.cpp
+index 23be7c2180..c2f9114b5e 100644
+--- a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1_test.cpp
++++ b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1_test.cpp
+@@ -1,11 +1,19 @@
++// CTCInventoryClothing::GetClothingDescriptionString returns the file's own CLOTHING_DESC_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679580;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString CLOTHING_DESC_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679580) { std::printf("AUTO_TINY_005b34c1_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005b34c1_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryClothing::GetClothingDescriptionString();
++    if (found != &CLOTHING_DESC_STRING || found == &other || &CTCInventoryClothing::GetClothingDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005b34c1_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb_test.cpp b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb_test.cpp
+index ee88ea9cf3..2f4a846a04 100644
+--- a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb_test.cpp
++++ b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb_test.cpp
+@@ -1,11 +1,19 @@
++// CTCInventoryClothing::GetClothingIconString returns the file's own CLOTHING_ICON_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679584;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString CLOTHING_ICON_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679584) { std::printf("AUTO_TINY_005b34bb_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005b34bb_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryClothing::GetClothingIconString();
++    if (found != &CLOTHING_ICON_STRING || found == &other || &CTCInventoryClothing::GetClothingIconString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005b34bb_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7_test.cpp b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7_test.cpp
+index fa76b6b79c..c4cde7b4d8 100644
+--- a/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7_test.cpp
++++ b/rebuild/tests/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7_test.cpp
+@@ -1,11 +1,19 @@
++// CTCInventoryClothing::GetClothingTitleString returns the file's own CLOTHING_TITLE_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679576;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString CLOTHING_TITLE_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679576) { std::printf("AUTO_TINY_005b34c7_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005b34c7_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryClothing::GetClothingTitleString();
++    if (found != &CLOTHING_TITLE_STRING || found == &other || &CTCInventoryClothing::GetClothingTitleString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005b34c7_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1_test.cpp b/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1_test.cpp
+index f325ac97d7..9f9a348812 100644
+--- a/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1_test.cpp
++++ b/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryWeapons::GetWeaponDescriptionString returns the file's own WEAPON_DESCRIPTION_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679596;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++const CCharString WEAPON_DESCRIPTION_STRING("x", -1);
++const CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679596) { std::printf("AUTO_TINY_005c2de1_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005c2de1_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryWeapons::GetWeaponDescriptionString();
++    if (found != &WEAPON_DESCRIPTION_STRING || found == &other || &CTCInventoryWeapons::GetWeaponDescriptionString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005c2de1_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7_test.cpp b/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7_test.cpp
+index 88728b9484..9deb0e0140 100644
+--- a/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7_test.cpp
++++ b/rebuild/tests/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7_test.cpp
+@@ -1,11 +1,17 @@
++// CTCInventoryWeapons::GetWeaponTitleString returns the file's own WEAPON_TITLE_STRING, and the call leaves the object alone.
++#include "../src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp"
+ #include <cstdio>
+-int __fastcall AddChildPrimitive()
+-{
+-    return 20679604;
++#include <cstring>
++CCharString::CCharString(const char* text, long length) { std::memset(this, 0, sizeof(*this)); }
++CCharString::~CCharString() { }
++namespace {
++CCharString WEAPON_TITLE_STRING("x", -1);
++CCharString other("y", -1);
+ }
+ int main()
+ {
+-    if (AddChildPrimitive() == 20679604) { std::printf("AUTO_TINY_005c2de7_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_005c2de7_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    const CCharString* found = &CTCInventoryWeapons::GetWeaponTitleString();
++    if (found != &WEAPON_TITLE_STRING || found == &other || &CTCInventoryWeapons::GetWeaponTitleString() != found) { std::printf("FAIL: another object\n"); return 1; }
++    std::printf("AUTO_TINY_005c2de7_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40_test.cpp b/rebuild/tests/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40_test.cpp
+index d58866624e..ed893e1073 100644
+--- a/rebuild/tests/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40_test.cpp
++++ b/rebuild/tests/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40_test.cpp
+@@ -1,11 +1,19 @@
++// GetActiveGossipCategories returns the static map CTCAIScratchpad::ActiveGossipCategories, not the other gossip map, whatever object it is called on.
++#include "../src/compiled/00/88/CGameScriptInterface_GetActiveGossipCategories_0088fc40.cpp"
+ #include <cstdio>
+-int __fastcall CGameScriptInterface_GetActiveGossipCategories()
+-{
+-    return 20688428;
+-}
++#include <cstdlib>
++extern "C" void* __cdecl malloc(unsigned int);
++CCharString::~CCharString() { }
++std::map<CCharString, bool> CTCAIScratchpad::ActiveGossipCategories;
++std::map<CCharString, bool> CTCAIScratchpad::IsGossipForPlayer;
+ int main()
+ {
+-    if (CGameScriptInterface_GetActiveGossipCategories() == 20688428) { std::printf("AUTO_TINY_0088fc40_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0088fc40_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    static double first[16], second[16];
++    CGameScriptInterface* a = reinterpret_cast<CGameScriptInterface*>(first);
++    CGameScriptInterface* b = reinterpret_cast<CGameScriptInterface*>(second);
++    const std::map<CCharString, bool>* found = &a->CGameScriptInterface::GetActiveGossipCategories();
++    if (found != &CTCAIScratchpad::ActiveGossipCategories || found == &CTCAIScratchpad::IsGossipForPlayer) { std::printf("FAIL: another map\n"); return 1; }
++    if (&b->CGameScriptInterface::GetActiveGossipCategories() != found) { std::printf("FAIL: depends on the object\n"); return 1; }
++    std::printf("AUTO_TINY_0088fc40_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50_test.cpp b/rebuild/tests/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50_test.cpp
+index 0e2fe75d1b..84ce46fcf5 100644
+--- a/rebuild/tests/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50_test.cpp
++++ b/rebuild/tests/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50_test.cpp
+@@ -1,11 +1,19 @@
++// GetIsGossipForPlayer returns the static map CTCAIScratchpad::IsGossipForPlayer, not the other gossip map, whatever object it is called on.
++#include "../src/compiled/00/88/CGameScriptInterface_GetIsGossipForPlayer_0088fc50.cpp"
+ #include <cstdio>
+-int __fastcall CGameScriptInterface_GetIsGossipForPlayer()
+-{
+-    return 20688440;
+-}
++#include <cstdlib>
++extern "C" void* __cdecl malloc(unsigned int);
++CCharString::~CCharString() { }
++std::map<CCharString, bool> CTCAIScratchpad::ActiveGossipCategories;
++std::map<CCharString, bool> CTCAIScratchpad::IsGossipForPlayer;
+ int main()
+ {
+-    if (CGameScriptInterface_GetIsGossipForPlayer() == 20688440) { std::printf("AUTO_TINY_0088fc50_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0088fc50_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    static double first[16], second[16];
++    CGameScriptInterface* a = reinterpret_cast<CGameScriptInterface*>(first);
++    CGameScriptInterface* b = reinterpret_cast<CGameScriptInterface*>(second);
++    const std::map<CCharString, bool>* found = &a->CGameScriptInterface::GetIsGossipForPlayer();
++    if (found != &CTCAIScratchpad::IsGossipForPlayer || found == &CTCAIScratchpad::ActiveGossipCategories) { std::printf("FAIL: another map\n"); return 1; }
++    if (&b->CGameScriptInterface::GetIsGossipForPlayer() != found) { std::printf("FAIL: depends on the object\n"); return 1; }
++    std::printf("AUTO_TINY_0088fc50_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/01/22/staticinit_GDefStringTable_012240a0_test.cpp b/rebuild/tests/01/22/staticinit_GDefStringTable_012240a0_test.cpp
+index ef623894ed..63dca195e4 100644
+--- a/rebuild/tests/01/22/staticinit_GDefStringTable_012240a0_test.cpp
++++ b/rebuild/tests/01/22/staticinit_GDefStringTable_012240a0_test.cpp
+@@ -1,10 +1,17 @@
++// The initializer constructs the whole GDefStringTable, once, before main, and registers its destructor for the exit.
++#include "../src/compiled/01/22/staticinit_GDefStringTable_012240a0.cpp"
+ #include <cstdio>
+-static int g_c = 0, g_d = 0; struct S { S(const char*, long) { ++g_c; } S() { ++g_c; } ~S() { ++g_d; } };
+-S g_one("x", -1); S g_two;
++#include <cstdlib>
++static int made, gone; static void* object; static bool ready;
++CWideString::CWideString() { }
++CWideString::~CWideString() { }
++CDefStringTable::CDefStringTable() { ++made; object = this; Locked = true; ReadOnly = true; }
++CDefStringTable::~CDefStringTable() { ++gone; if (!ready || gone != 1 || this != object) { std::printf("FAIL: destructor\n"); std::fflush(stdout); std::abort(); } }
+ int main()
+ {
+-    if (g_c != 2 || g_d != 0) { std::printf("012240a0_TEST FAIL\n"); return 1; }
+-
++    if (made != 1 || gone != 0 || object != &GDefStringTable) { std::printf("FAIL: constructor\n"); return 1; }
++    if (sizeof(GDefStringTable) != 0x38) { std::printf("FAIL: size\n"); return 1; }
++    ready = true;
+     std::printf("012240a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

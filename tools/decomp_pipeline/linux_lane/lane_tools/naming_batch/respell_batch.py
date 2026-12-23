@@ -65,12 +65,18 @@ Per edited row (build):
   3. proof: objeq_rename (whole object, 7c). For a self respell whose class model changes, the leaf COMDAT compare (leafeq, 7d) instead,
      with any number of callee pairs (one LEAFEQ.tsv line each; gate step 7d reads every line; N1_TOOLS5's two-pair cap lifted by the
      coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
-     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
+     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels. A row that NUMBER_SYMBOL.tsv names (kit/number_symbol.py: a
+     typed-in retail address becomes a named symbol; the file stands beside KIT.tsv) needs no pair and is always proven by leafeq, with --number-symbol; its
+     missing table lines are added, its self line gets RELOCATION_MATCH, and a line whose row does not prove stops the build;
   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
      an X the row binds at two targets reverts it (the rename would move both). (account B, 2026-12-22) The row's own self is not external when
      its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
      decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
      pair keeps the refusal: there P is an external reference;
+  5. pk_all --leaf: a pick-any copy that differs from its home and is new in the row reverts it. One case is no debt (account B, 2026-12-23): pk_all
+     reads the copy at an address that its name has only from lines this kit takes away. The copy is skipped when the row respells the name there,
+     every row that gives the name that address respells it in this kit, and nothing refers to the copy but its own .debug$F (retired_copy). The
+     build stops when one of those rows does not prove or the table keeps the line (retired_open), and lists the copies in README.md;
 A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
 
 Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
@@ -90,6 +96,7 @@ LT = os.path.join(ROOT, 'tools/decomp_pipeline/linux_lane/lane_tools'); CO = os.
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'coordinator', 'kit'))
 import funclet_row as FR   # noqa: E402
 import leafeq_site as LS   # noqa: E402
+import number_symbol as NUM   # noqa: E402
 ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
 LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True), 'D': ('private', True), 'I': ('protected', False),
        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
@@ -251,10 +258,10 @@ def kit_sources(texts, changed, read=None):
             seen.add(p); todo += [read(p), head_bytes(p) or b'']
     return sorted(seen & ch)
 
-AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row
+AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol
 def funclet_kit(d, a, rows, leafeq):
     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
-    far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's HOME_CHANGE.tsv and LEAFEQ_SITE.tsv"""
+    far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's files (AUTHOR_FILES)"""
     os.makedirs(d, exist_ok=True); w = lambda f, h, ls: open(os.path.join(d, f), 'w').write(h + ''.join('\t'.join(l) + '\n' for l in ls))
     w('rows.txt', '', [(r,) for r in rows]); w('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', leafeq)
     w('OPTION_S.tsv', 'thin\tparent\n', [(r, p) for r, p in ((r, FR.address(FR.included(FR.row_text(r)))) for r in rows) if p] + FR.option_s(os.path.join(a.out, 'OPTION_S.tsv')))
@@ -263,12 +270,23 @@ def funclet_kit(d, a, rows, leafeq):
         if src: shutil.copy(src, d)
         elif os.path.exists(os.path.join(d, f)): os.remove(os.path.join(d, f))
     return d
+def tables(d, pairs):
+    """(HEAD's reloc_bindings.tsv, the same with pairs (name, address) of this build so far), written into d: the table after the kit as the gate reads the real one"""
+    h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
+    open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return h, n
+def number_adds(num, ok, tabset, tch):
+    """the TABLE_CHANGES.tsv add lines for the symbols of NUMBER_SYMBOL.tsv (kit/number_symbol.py) that no table line and no change of this kit binds there yet,
+    anonymous-namespace hashes aside. num: {row: its lines}; ok: the proven rows; tabset: (symbol, address) at HEAD"""
+    have = {(NUM.N(x), t) for x, t in tabset} | {(NUM.N(c[1]), c[2]) for c in tch if c[0] == 'add'}; out = []
+    for o in sorted(set(num) & set(ok)):
+        for _, off, v, x in num[o]:
+            if (x, v) not in have: have.add((x, v)); out.append(('add', x, v, o, 'respell_batch: the address row %s held as a number at +0x%x' % (o, off)))
+    return out
 def site_options(d, o, pairs):
     """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
     the table after the kit is HEAD's with these, as the gate reads the real one"""
     if not any(x[0] == o for x in LS.read(d)[0]): return []
-    h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
-    open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), h, n]
+    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, pairs)]
 def funclet_plan(o, head, new, units, proven, sself, hsy, mp, parent_text, leafeq=()):
     """step 3 for an EH funclet row whose whole object differs: ((head leaf, new leaf), callee pairs, offset, '') for leafeq --eh, or (None, [], None, why).
     units, proven: funclet_row.unit_rows and leafeq_rows; hsy: the symbols of the row's HEAD object; mp: (X, P, line) of its respelt names; leafeq: the
@@ -310,7 +328,19 @@ def header_includers(W, hdrs):
     shutil.rmtree(old, ignore_errors=True)
     return {x.lower() for x in d}
 
+def kit_flags(kit):   # {address: HEAD's flags} for the CompilerFlags lines of CATALOG_EDITS.tsv beside the KIT.tsv; the catalog in the tree has the new flags already
+    f = os.path.join(os.path.dirname(os.path.abspath(kit)), 'CATALOG_EDITS.tsv')
+    return {q[0]: '' if q[2] == '-' else q[2] for q in (l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8')) if len(q) > 3 and q[1] == 'CompilerFlags'} if os.path.exists(f) else {}
+def kit_offsets(kit):   # {(address, old, new): (hex offset,)} of OFFSETS.tsv beside the KIT.tsv: the sixth LEAFEQ column (one old constant that becomes two)
+    f = os.path.join(os.path.dirname(os.path.abspath(kit)), 'OFFSETS.tsv')
+    return {tuple(q[:3]): (q[3],) for q in (l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8')) if len(q) > 3} if os.path.exists(f) else {}
+def leaf_line(text):   # the name of the source's `// Leaf:` line, or ''
+    m = re.search(r'^// Leaf:[ \t]*(\S+)', text, re.M); return m[1] if m else ''
+def head_leaf(o, P_, text, mp):   # HEAD's leaf of the row: its self; a funclet row may have no self line, then the Leaf line of the new source, taken back to the old name
+    n = P_.get(o + '#self'); lf = leaf_line(text)
+    return n or {p: x for x, p, _ in mp}.get(lf, lf)
 def build(a):
+    HEADFL, OFFS = kit_flags(a.kit), kit_offsets(a.kit)
     W = os.path.join(a.out, '_work'); ent = CP.catalog(ROOT)
     hp = json.load(open(W + '/head_pairs.json')); P_ = hp['pairs']; P_ = {k: ([tuple(x) for x in v] if isinstance(v, list) else v) for k, v in P_.items()}
     B = CP.binders(P_); base = json.load(open(W + '/base.json'))
@@ -322,7 +352,7 @@ def build(a):
     decl = collections.defaultdict(set); a._decl = []; decl_skip = []; a._dapplied = set(); a._dnote = {}; a._dkind = {}; a._gthin = []; a._gcmp = {}; a._gleaf = {}
     decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
     gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
-    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []
+    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []; a._retc = []
     if a.pk_debt:
         rows_, err = read_pkd(a.pk_debt)
         if err: sys.exit('--pk-debt: ' + err)
@@ -394,6 +424,9 @@ def build(a):
     rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_, x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies; EH funclet rows last, after their parents
     nol = leafless(rows, P_, self_lines(), ent)
     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
+    nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
+    num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
+    if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
     tgt_of = collections.defaultdict(set); wit = {}
     for q in tab:
@@ -437,7 +470,11 @@ def build(a):
         for p in (sp, tp):
             if p not in changed: continue
             hb = head_bytes(p).decode('utf-8', 'replace'); nt = open(p, encoding='utf-8', errors='replace').read()
-            gained += sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
+            new_ = sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
+            if p == tp:   # a note for a test, as in the gate (kit/hdr_gate.py: the verifier's policy covers row sources, tests model fixtures)
+                for g_ in new_: print('test note: %s: %s' % (o, g_))
+                continue
+            gained += new_
         # owner cleanup exception (EXTRA_RULES 2026-12-21, generator rows; hdr_gate.cleanup_exception, one implementation with the gate): a
         # gained SHARED_HEADER_AVAILABLE for a class the kit's LOCAL_MODEL_CLEANUP.tsv lists for this address is allowed and printed
         _hm = HG.cleanup_pairs(os.path.dirname(os.path.abspath(a.kit)), a.out)
@@ -451,7 +488,7 @@ def build(a):
         open(sp, 'wb').write(h_txt)
         try:
             for h in hnew: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
-            okh = cc(sp, ho, kv)
+            okh = cc(sp, ho, dict(kv, CompilerFlags=HEADFL[o]) if o in HEADFL else kv)   # the HEAD object keeps the flags HEAD's catalog has
         finally:
             for h in hnew: open(h, 'wb').write(hnew[h])
         open(sp, 'wb').write(new_txt)
@@ -693,6 +730,7 @@ def build(a):
         mp = []; seen = set()
         for ln in lns:
             if ln['X'] in hs and ln['P'] in ns and (ln['X'] not in ns or moved(ln['X'])) and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
+        _lf = leaf_line(open(sp, encoding='utf-8', errors='replace').read())   # a funclet row's own name
         for old, new, t in hand.get(o, []):
             if (old, new) in seen: continue
             # tools02b (S2_04-1): a HAND line whose old symbol is the owner's own self (census, at HEAD) is the self respell, whatever its target
@@ -700,8 +738,9 @@ def build(a):
             if old == (P_.get(o + '#self') or ''): ln = dict(owner=o, target=o, X=old, P=new, self='y')
             elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+            if not P_.get(o + '#self') and new == _lf: ln['fs'] = 'y'   # the parent's own name in a funclet row: the self of the leafeq proof only, no self line
             mp.append((old, new, ln)); seen.add((old, new))
-        if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+        if not mp and o not in eqd and o not in num: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
         # 4. second-target refusal and one-target X
         bad = ''
         for x, p, ln in mp:
@@ -716,13 +755,18 @@ def build(a):
             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
         if bad: revert(bad); continue
         # 3. proof
+        _hs = head_leaf(o, P_, open(sp, encoding='utf-8', errors='replace').read(), mp)
         mf = O + '/%s.map' % o
         open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
         lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
         # (B, 2026-12-22) with --tables, as land_check step 7c: a changed header renumbers the `$T` labels (EH tables) with the `$L` ones
         open(mf, 'a').write(sh(['python3', os.path.join(KT, 'lmap.py'), '--tables', ho, no, mf]).stdout)
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
-        head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace')
+        head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace'); nopt = []
+        if o in num:
+            os.makedirs(O + '/num', exist_ok=True); nt = tables(O + '/num', [(p, t) for _, p, _, t, _ in renames if t] + [(p, ln['target']) for _, p, ln in mp if ln['target']] + [(x[3], x[2]) for x in nlines])[1]
+            nopt, why = NUM.options(nd, o, os.environ.get('FABLE_EXE', 'Fable.exe'), nt, 'eh' if FR.is_funclet(head_) else '')
+            if why or r.returncode == 0: revert(why or '%s names the row, but its object is HEAD\'s: the number is still there' % NUM.FILE); continue
         if r.returncode != 0 and FR.is_funclet(head_):   # (B and A, 2026-12-22) never the plain leafeq: it does not read .text$x, where the funclet stands
             why = 'objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]
             fk = funclet_kit(O + '/funclet_kit', a, rows, leafeq); ptx = lambda s: (head_bytes('rebuild/src/compiled/' + s) or b'').decode('utf-8', 'replace')
@@ -735,15 +779,18 @@ def build(a):
             proof = 'leafeq --eh'
         elif r.returncode != 0:
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+            if selfm is None: selfm, calls = leafeq_plan(mp, _hs)   # a funclet row without a self line
+            if o in num: selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '', True)   # the unchanged self needs no pair
             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
-                lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, selfm[0], selfm[1], lf])
+                lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
                 if r2.returncode == 0: proof = 'leafeq'
+                elif o in num: revert('leafeq --number-symbol fails: ' + '; '.join([l for l in (r2.stdout or r2.stderr).splitlines() if not l.startswith('LEAFEQ')][:3])[:400]); continue
                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
         # 5. pk_all --leaf (land_check step 5 for an owner): a NEQ pick-any copy the new object has and HEAD's lacks under the map is gained
         #    (n06 dropped 0x00599D5C / 0x0066BDF0 for this: a same-TU callee copy NEQ at HEAD under the old name reads as gained under the new)
-        sm = dict((x, p) for x, p, _ in mp); hl = P_.get(o + '#self') or ''; nl = sm.get(hl, hl)
+        sm = dict((x, p) for x, p, _ in mp); hl = _hs; nl = sm.get(hl, hl)
         pk = os.path.join(LT, 'pk_all/pk_all.py')
         hk = sh(['python3', '-I', '-B', pk, ho, o, '--leaf=' + hl, '--tsv']).stdout; nk = sh(['python3', '-I', '-B', pk, no, o, '--leaf=' + nl, '--tsv']).stdout
         lost = [w for w, x, lf_ in (('HEAD', hk, hl), ('new', nk, nl)) if not leaf_named(x, lf_)]
@@ -754,6 +801,12 @@ def build(a):
         # own retail address is a new row of the kit, which the shared gate's step 5 grades with the kit's SELF_SYMBOLS applied
         mvd = {x for x, p, ln in mp if moved(x)}
         gained = [g for g in gained if g[1] not in mvd]
+        rwhy = {}; keepr = []   # (account B, 2026-12-23) a copy read at an address its name has only until this kit lands
+        for g in gained:
+            need, why = retired_copy(o, g[1], g[0], mp, no, B, wit, P_, rows, L, hand)
+            if why: keepr.append(g); rwhy[g] = why
+            else: a._retc.append((o, g[1], g[0], need))
+        gained = keepr
         if gained and PKD:   # --pk-debt (coordinator ruling 2026-12-18): an unreferenced copy identical to a landed emitter's is booked debt
             keepg = []
             for g in gained:
@@ -764,8 +817,9 @@ def build(a):
                 else: a._pkdebt.append((o, g[1], e, g[0]))
             gained = keepg
         if gained:
-            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]
+            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
             pw = a._pkwhy.get((o, gained[0][1]))
+            print('%s: the copy of %s counts, compared at %s: %s' % (o, gained[0][1][:90], gained[0][0], rwhy.get(gained[0], '-')))
             revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
         ok.append(o)
         for x, p, ln in mp:
@@ -773,9 +827,9 @@ def build(a):
         if proof == 'leafeq --eh':
             for c in (flc or [()]): leafeq.append((o, flp[0], flp[1]) + tuple(c))
         if proof == 'leafeq':
-            selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+            selfm = [(x, p) for x, p, ln in mp if 'y' in (ln.get('self'), ln.get('fs'))]; calls = [(x, p) for x, p, ln in mp if 'y' not in (ln.get('self'), ln.get('fs'))]
             if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
-            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c))   # one LEAFEQ line per callee pair
+            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c) + (OFFS.get((o,) + tuple(c), ()) if c else ()))   # one LEAFEQ line per callee pair
         for x, p, ln in mp:
             if ln.get('self') == 'y': selfs[o] = (x, p)
     for hm, gs in sorted(gth_home.items()):   # --gthin: a home whose thin row did not prove goes back too (the pair is one edit)
@@ -814,12 +868,16 @@ def build(a):
             left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
     lost = handover_open(a._vac, ok)
     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+    lost = retired_open(a._retc, ok)
+    if lost: sys.exit('a skipped copy keeps its old address: ' + '; '.join(lost[:5]))
     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
                       % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
     # lines of rows the agent never edited
     for ln in L:
         if ln['X'] != '-' and ln['owner'] not in rows and ln['owner'] not in {l[0]['owner'] for l in left}: left.append((ln, 'not edited'))
     left += decl_skip
+    lost = sorted(set(num) - set(ok))
+    if lost: write_left(a.out, left); sys.exit('%s names rows that did not prove: ' % NUM.FILE + '; '.join('%s: %s' % (o, next((w for ln, w in left if ln['owner'] == o), '?')[:300]) for o in lost))
     assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left)
 
 NO_LEAF = 'OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for %d owner rows (add the // Leaf: line to each source): %s'
@@ -870,7 +928,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
     hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
-    W('SELF_SYMBOLS.tsv', '', [(o, p, hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
+    W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
     W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
     # table: per (X, T) respelt
     done = collections.defaultdict(set)
@@ -888,10 +946,13 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+    tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
     tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
     lost = handover_open(a._vac, ok, tabset, tch)
     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+    lost = retired_open(getattr(a, '_retc', []), ok, tabset, tch)
+    if lost: sys.exit('a skipped copy keeps its old address: ' + '; '.join(lost[:5]))
     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
     W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
     pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]   # --pk-debt: the booked copies of rows that proved
@@ -957,7 +1018,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)
@@ -967,6 +1028,10 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     if not os.path.exists(rd):
         open(rd, 'w').write('# Kit %s (respell_batch.py)\n\nRows proven: %d; lines left: %d (LEFT.tsv); predicted moves: %d; tracker check: %s.\n'
                             % (kid, len(ok), n_l, len(moves_pred), chk))
+    retc = [d for d in getattr(a, '_retc', []) if d[0] in ok]
+    for d in retc: print('skipped copy: ' + retired_text(d))
+    if retc and '**Copies.**' not in open(rd, encoding='utf-8').read():
+        with open(rd, 'a') as f: f.write('\n**Copies.**\n' + ''.join('- ' + retired_text(d) + '\n' for d in retc))
     if getattr(a, '_decl', None):   # --decl: the proven copies (by copy row AND symbol: a skipped symbol of a proven row is not one) with their checks
         import decl_check as DC
         oks = set(ok); dk = [r for r in a._decl if r['copy'].lower() in oks and (r['copy'].lower(), r['symbol']) in a._dapplied]
@@ -1094,13 +1159,14 @@ def definer_check(tch, ok, out, B=None, tabset=()):
     print('definer_check: %d deletes, %d kept because a landed row outside the kit still defines or references the spelling' % (len(dels), len(kept)))
     return new
 
-def leafeq_plan(mp, hs):
+def leafeq_plan(mp, hs, alone=False):
     """(self pair, callee pairs) for the leafeq proof of one row, or (None, calls) when it does not apply. mp: (X, P, line) of the row's
     respelt names; hs: the row's census self at HEAD. A self respell: exactly one self pair. A binder whose class model changes (N1_IDB;
     PLAN4 tools, P4B_STL2 / P4B_R7FIX2): the unchanged self's COMDAT under its call pairs. Callee pairs are not capped (coordinator ruling
-    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair)."""
-    selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
-    if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair). alone: a row of NUMBER_SYMBOL.tsv, whose
+    unchanged self is compared without any pair too."""
+    selfm = [(x, p) for x, p, ln in mp if 'y' in (ln.get('self'), ln.get('fs'))]; calls = [(x, p) for x, p, ln in mp if 'y' not in (ln.get('self'), ln.get('fs'))]
+    if not selfm and (calls or alone) and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
     return (selfm[0] if len(selfm) == 1 else None), calls
 
 def read_pkd(p):
@@ -1175,6 +1241,62 @@ def handed_over(p, far, B, wit, P_, rows, L, hand):
         if P_.get(t + '#self') == p: need.add(t)
         if need and all(gives(w, t) for w in need): out[t] = need
     return out
+
+def self_contained(obj, sym):
+    """'' when SYM is one pick-any COMDAT of the object and nothing outside its section and the sections associated with it (.debug$F, .debug$S) leads
+    into that section, else the reason. Counted: a relocation to any symbol of the section (SYM, a label, the section symbol), a weak external whose
+    default lies there, a second external name in it, and a linker directive that names SYM."""
+    sys.path.insert(0, CO); sys.path.insert(0, KT)
+    from objeq_rename import coff
+    from lmap import assoc
+    secs, syms = coff(obj); asc = assoc(obj); d = open(obj, 'rb').read(); psym = int.from_bytes(d[8:12], 'little')
+    home = [s['sec'] for s in syms.values() if s['name'] == sym and s['sec'] > 0 and s['cls'] == 2]
+    if len(home) != 1: return 'the object does not define the copy once'
+    home = home[0]; sel = 0; into = {i for i, s in syms.items() if s['sec'] == home}
+    for i in into:
+        s = syms[i]
+        if s['cls'] == 3 and s['naux'] == 1 and s['value'] == 0 and s['typ'] == 0: sel = d[psym + 18 * (i + 1) + 14] or sel
+        if s['cls'] == 2 and s['name'] != sym: return 'its section holds a second name, ' + s['name'][:80]
+    if sel != 2: return 'the copy is not a pick-any COMDAT (selection %d)' % sel
+    into |= {i for i, s in syms.items() if s['name'] == sym}
+    def tied(k):
+        seen = set()
+        while k in asc and k not in seen:
+            seen.add(k); k = asc[k]
+            if k == home: return True
+        return False
+    for k, sec in enumerate(secs, 1):
+        if k != home and not tied(k) and any(si in into for _, si, _ in sec['rel']): return 'section %d (%s) refers to the copy' % (k, sec['name'])
+        if sec['name'] == '.drectve' and sym.encode('latin1') in sec['raw']: return 'a linker directive names the copy'
+    for i, s in syms.items():
+        if s['cls'] == 105 and s['naux'] and int.from_bytes(d[psym + 18 * (i + 1):psym + 18 * (i + 1) + 4], 'little') in into: return 'the weak external %s stands for the copy' % s['name'][:80]
+    return ''
+
+def retired_copy(o, sym, t, mp, obj, B, wit, P_, rows, L, hand):
+    """(account B, 2026-12-23; first case ~list<CThingMarker *> in 0x005FBD90) The pick-any copy SYM of row o differs from the function at T, the address
+    pk_all reads for its name. (the rows that have to prove, '') when the name loses T in this kit and nothing uses the copy: (1) the row respells
+    SYM at T; (2) every row that gives (SYM, T) at HEAD, by census, by table witness or as T's own self, respells it in this kit (handed_over);
+    (3) nothing refers to the copy (self_contained). Else (None, the reason). retired_open checks the table lines after the proofs."""
+    if not any(x == sym and p != sym and ln.get('target') == t and not ln.get('maponly') for x, p, ln in mp): return None, 'this row does not respell the name at that address'
+    need = handed_over(sym, {t}, B, wit, P_, rows, L, hand).get(t)
+    if not need: return None, 'a row that this kit does not respell gives the name that address too'
+    why = self_contained(obj, sym)
+    return (None, why) if why else (need, '')
+
+def retired_open(retc, ok, tabset=None, tch=()):
+    """The skipped copies (row, name, T, rows) of the proven rows whose name keeps T after all: a row that gives it did not prove, or (TABSET given)
+    the table keeps the line (name, T) because the kit has no delete for it. Any reason stops the build."""
+    ok = set(ok); out = []
+    for o, s, t, need in retc:
+        if o not in ok: continue
+        miss = sorted(set(need) - ok)
+        if miss: out.append('%s of row %s at %s: %s did not prove' % (s[:60], o, t, ','.join(miss)))
+        elif tabset is not None and (s, t) in tabset and not any(c[0] == 'delete' and c[1] == s and c[2] == t for c in tch):
+            out.append('%s of row %s at %s: the table line stays' % (s[:60], o, t))
+    return out
+
+def retired_text(d):
+    return '0x%s keeps an unused pick-any copy of `%s`. It differs from 0x%s, the address the name had until this kit; nothing refers to the copy, and this kit takes the name from that address.' % (d[0].upper(), d[1], d[2].upper())
 
 def static_self(o, x, p, ln, hself, syms):
     """(account B, 2026-12-22; first case 0x00C5C130, sal_levelToGain, which 0x00C54AE0 has too) True when the pair (x, p) is row o's own self at HEAD

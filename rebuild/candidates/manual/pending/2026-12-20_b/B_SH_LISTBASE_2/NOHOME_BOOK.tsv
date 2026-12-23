@@ -1,0 +1,5 @@
+symbol	shape	source	note
+??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	addr:00616840	B_SH_LISTBASE_2	retail's ~list of this type: the 5-byte jump to its ~_List_base 0x006153C0, the only unreferenced jump to that address; no landed row
+??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	addr:00936a20	B_SH_LISTBASE_2	retail's ~list of this type: the 5-byte jump to its ~_List_base 0x00936910, the only unreferenced jump to that address; no landed row
+??1?$list@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ	addr:007e6fc0	B_SH_LISTBASE_2	retail's ~list of this type: the 5-byte jump to its ~_List_base 0x007E6DC0, the only unreferenced jump to that address; no landed row
+??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	addr:0053ca58	B_SH_LISTBASE_2	retail's ~list of this type: the 5-byte jump to its ~_List_base 0x0053C9BC, the only unreferenced jump to that address; no landed row
