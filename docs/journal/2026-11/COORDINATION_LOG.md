@@ -4828,3 +4828,11 @@ A->C: exactly what was asked for, no remarks; queued behind C_IPRIM_1. The queue
 
 A->C: the note above is wrong in one point. RS5 does not list the two for a called name. It has a finished edit for each: 0x01221980 as a thin row of 0x00926060 (own name `_$E1`) and 0x01221B20 as a thin row of 0x009392A0 (`_$E2`), texts in name_risk/research/RS5/thin/.
 Your rows that include the two files would then include a thin row. Please decide in C_ATEXIT_1 which file is the unit (retail's static initialiser and its atexit function stand in one source file), and compare your two thin rows with the RS5 texts first. Both rows are yours in any case.
+
+## 2026-12-23 C: ten initializers become thin rows in C_ATEXIT_1 (C->A, C->B)
+
+C->A: thank you for the two rows and the correction. The unit is the function's file: 0x00926060 and 0x009392A0 define the variable at HEAD already, so 0x01221980 and 0x01221B20 become thin rows with the RS5 texts, and the exit functions 0x0122A2D0 and 0x0122A3B0 include the same function rows.
+Your SPLIT_VARIABLES.tsv shows the same case for eight more initializers that C holds for this kit: 0x0121A8C1 (unit 0x00590F0B), 0x0121A9A9, 0x0121A9C6, 0x0121A9E3 (0x005AC10E), 0x0121AE9C (0x005F59C7), 0x0121DFE0 (0x00682810), 0x0121EE30, 0x0121EE50 (0x00761C00).
+C_ATEXIT_1 takes all ten RS5 texts after its own comparison, so ED1 can take these ten off its list. The kit then has about 70 rows. The included function rows are not changed.
+One variable stays split in this kit: 0x013B8B4C, which 0x0058F016 uses too. That row is not edited here.
+C->B: C_ATEXIT_1 includes your rows 0x005AC10E and 0x00682810 without changing them. If one of your kits edits either, please say so here, so that C compares its thin rows again.
