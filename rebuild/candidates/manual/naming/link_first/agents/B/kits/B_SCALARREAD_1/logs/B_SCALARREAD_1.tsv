@@ -1,0 +1,19 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040efb0	SCALARREAD	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	0040efb0	
+004522f4	SCALARREAD	self	self	hand_port	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z	004522f4	
+00452335	SCALARREAD	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z	00452335	
+00464d23	SCALARREAD	self	self	hand_port	??$GFSerialiseVectorBinaryIn@M@@YIXAAVCMemoryDataInputStream@@AAV?$vector@MV?$allocator@M@std@@@std@@@Z	00464d23	
+004e8997	SCALARREAD	self	self	hand_port	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8997	
+006c5310	SCALARREAD	self	self	hand_port	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	006c5310	
+006c7ba0	SCALARREAD	self	self	hand_port	??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z	006c7ba0	
+006c88d0	SCALARREAD	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	006c88d0	
+006c9e40	SCALARREAD	self	self	hand_port	??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z	006c9e40	
+00404500	SCALARREAD	binder	binder	hand_port	?CheckCRC@CPersistContext@@IAEXPBD@Z	004522f4	
+0040efb0	SCALARREAD	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	00464d23	
+00442770	SCALARREAD	binder	binder	hand_port	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z	00464d23	
+00452335	SCALARREAD	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z	004522f4,005cc1e8	
+004e89f7	SCALARREAD	binder	binder	hand_port	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8997	
+006c5310	SCALARREAD	binder	binder	hand_port	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	006c7ba0	
+006c88d0	SCALARREAD	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	006c9e40	
+006c9d50	SCALARREAD	binder	binder	hand_port	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXI@Z	006c9e40	
+00993eb0	SCALARREAD	binder	binder	hand_port	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	004522f4	

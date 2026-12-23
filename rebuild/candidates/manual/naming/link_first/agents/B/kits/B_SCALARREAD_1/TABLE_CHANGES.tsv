@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z	00993eb0	004522f4	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (004522f4)
+delete	?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004e89f7	004e8997	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (004e8997)
+delete	?Handle@CLocalHolder@@QAEXPAX0@Z	00452335	004522f4	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (004522f4)
+delete	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0	00464d23	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (00464d23)
+delete	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z	006c88d0	006c9e40	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (006c9e40)
+delete	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	00452335	005cc1e8	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (005cc1e8)
+delete	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z	006c5310	006c7ba0	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (006c7ba0)
+delete	?resize@?$vector@M@std@@QAEXIABM@Z	00442770	00464d23	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (00464d23)
+delete	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z	006c9d50	006c9e40	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (006c9e40)
+delete	_EnterShadowScope@4	00404500	004522f4	respell_batch B_SCALARREAD_1: every binder of this spelling is respelt (004522f4)
+add	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8997	004e8997	respell_batch B_SCALARREAD_1: the PDB spelling, bound by 004e8997
+add	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	006c5310	006c5310	respell_batch B_SCALARREAD_1: the PDB spelling, bound by 006c5310
+add	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	006c88d0	006c88d0	respell_batch B_SCALARREAD_1: the PDB spelling, bound by 006c88d0
+add	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXI@Z	006c9d50	006c9e40	respell_batch B_SCALARREAD_1: the PDB spelling, bound by 006c9e40

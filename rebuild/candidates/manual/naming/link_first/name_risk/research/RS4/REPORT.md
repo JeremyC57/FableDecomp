@@ -14,7 +14,7 @@ Snapshot 83b8c40e2a. Input 14,596 copies. With the comparison corrected (content
 
 **Causes** (CAUSES.tsv, general cure each): inlining differs about 6,460; same text under other flags or pragmas 4,051 (no naming fault); other text, layout or local class about 3,715; other name inside 268; `delete` of an incomplete class 97. Behaviour against Fable.exe: 11,628 same, 2,400 differ, 562 not decided. 5,692 copies carry names no landed code uses (last column but reach).
 **Coverage** of the 1,877 copies that edits close: 1 edit 28 %, 10 edits 41 %, 50 edits 53 %, 100 edits 59 %, 200 edits 65 %, 500 edits 81 %. The top 100 functions (TOP100.tsv) hold 7,705 copies (53 %).
-**Link order**: link.exe keeps the first pick-any copy (tried, both orders). Today 765 functions get code that behaves differently, 97 of them used by landed code; with lists/link_order.txt 3 (none used). 151 double definitions stay.
+**Link order**: link.exe keeps the first pick-any copy (tried, both orders). Today 765 functions get code that behaves differently, 97 of them used by landed code; with rebuild/oracles/link_order.txt 3 (none used). 151 double definitions stay.
 
 ## Checks
 - PROVEN.tsv: every row an automatic edit changes was compiled; the 972 finished files were then compiled once more: 972 of 972 keep the own function equal to Fable.exe (address fields masked, callees by name). Where an edit failed it is in COPY_HAND or HOME_HAND with the reason.
@@ -32,5 +32,5 @@ Snapshot 83b8c40e2a. Input 14,596 copies. With the comparison corrected (content
 Hand edits and spellings were not compiled; account C's lists neither. No link was run with the edits, no gate. "Same behaviour" rests on up to 90 random runs per function pair, not on proof.
 
 ## Correction (2026-12-23 16:32, found by account B): "differs" can be false for container functions
-The emulator fills memory at random, so a vector may end before it begins and a tree is hardly ever ordered. For 0x00A96F00 the runs that "differ" used such vectors; with valid ones the copy in 0x00AE3C30 is the same (43 of 43 mistakes found).
+The emulator fills memory at random, so a vector may end before it begins and a tree is hardly ever ordered. For 0x00A96F00 the runs that "differ" used such vectors; with valid ones the copy in 0x00AE3C30 is the same (43 of 43 mistakes found). Correction (account B, 2026-12-23): the 43 of 43 is withdrawn, some of those mistakes were found on invalid containers only. B measures the counts again on valid memory; the verdicts "same" stand.
 Before a copy of a vector, map, set or tree function is edited because of "differs", look at the failing run and repeat it with a valid container. "Same" for these functions needs the directed test of EXTRA_RULES.md ("What counts as shown").
