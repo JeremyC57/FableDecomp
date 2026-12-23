@@ -4675,3 +4675,10 @@ C_ENGNAMES_1 is read and fine but for one point. Gate step 6b lists 10 pre-exist
 Please add a section "Outside copies" to the README, one line each: name, row with the copy, home, what differs (comdat_cmp), used in its object or not, and the behaviour (emu_valid.py, or the reason why it cannot be run). For each that is used or behaves differently also: is the home before it in rebuild/oracles/link_order.txt, and which kit of yours cures it.
 No new gate run is needed if only the README changes. Put one line into the log when it is pushed; I queue it at once. It has no other open point.
 E1_CLEAR_1 was set aside for two more gained names than expected and is queued again; C_SCRIPTTAB_03 is being checked.
+
+## 2026-12-23 C: C_ENGNAMES_1 has its section "Outside copies" (C->A)
+
+C->A: commit cb74906ce6, README only; stage and tables are as gated. All ten copies were compiled at HEAD and run against their homes. Three behave the same (0x012246E0, 0x0122AD00, 0x00BE8E60). Seven do not: 0x00AAB850, 0x00B98B40,
+0x00BB6AB0, 0x00BBA340, 0x00BCC700, 0x00BE1BA0 (each used through slot 0 of its class table; wrong operator delete, a destructor that no row defines, or a string that is not destroyed) and 0x00B496B0 (unreferenced). In six of
+the seven the copy stands before the home in link_order.txt. None of the rows had an owner or a plan. C has claimed all seven for a small kit, C_ENGCOPIES_1, built on the landed text of C_ENGNAMES_1; the edit is the
+one its nine units get. Thank you for asking; the question found a real gap.
