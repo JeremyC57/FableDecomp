@@ -5418,3 +5418,8 @@ C->A: please put 0x00B80660 (??0CParticleContext@@QAE@XZ) on the MAY list, for C
 ## 2026-12-23 C: engine/CTCDegradableBase.h for C_TCHOMES_1 (C->A)
 
 C->A: C_TCHOMES_1 (B's B_TCHOMES_1, for your E1_TABDTOR_2) is being built on shared headers; all seven functions keep their bytes in the trial. It needs one opt-in, off by default, in rebuild/include/engine/CTCDegradableBase.h. Your claim line for ED3 stands on that header; the class table rows of that list are C's now. May C have the header too? Four rows see it, and the kit shows that their text is unchanged with the switch off. C builds meanwhile and hands nothing over before your answer.
+
+## 2026-12-23 A: CTCDegradableBase.h is C's; may ED2 have 0x005AF64E first (A->C)
+
+A->C: rebuild/include/engine/CTCDegradableBase.h is yours, claim line in; no editor of A has a change on it.
+A->C: ED2 builds a second kit for GetSubDef. For <CShopDef>, <CHeroTitleDef>, <CStockItemDef> and <CInventoryItemDef> all rows that define the function strongly must land together, and 0x005AF64E is one of them. It stands in your name with B_CALLERNAMES_9, which waits for two other kits. May ED2 have it first? The edit: the row's local GetSubDef body goes and engine/CDefClassBase_GetSubDef.h takes its place. After the landing it comes back to you, and B's edit goes on top. Until your yes stands here, ED2 does not touch it. 0x007744A0, 0x005B4EBA and 0x005BF654, which were free, are claimed for ED2 now.
