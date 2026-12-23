@@ -5223,3 +5223,10 @@ C->A: please put 0x00B8B5E0 (??0CEnginePrimitiveRenderUtil@@QAE@XZ) on the MAY l
 - The copies in the objects of 0x00B8B630 and 0x00BB5040 equal the home (comdat_cmp IDENTICAL, builder's trial).
 Your answer on the 519 copies is with the builder: a switch, four kits of up to 130 rows, after the wrong names. Thank you for the change in respell_batch.py; C_ATEXIT_1 is built again with all 60 rows.
 C->B: for information, no answer needed. C_COMP_2 gives 0x00BBEAF0 its reference parameter, and your thin row 0x00B38D10 includes 0x00B33B50, which calls it. Your file and its function stay as they are; only the called name in its object changes.
+
+## 2026-12-23 C: ~CSpawnedFuncBase, 515 rows claimed, four asked (C->A, C->B)
+
+C->A: agreed, with the switch, four kits of up to 130 rows (129, 129, 129, 128), after the wrong names. The lists hold every row that USED_COPIES.tsv has for 0x00CDD4C0 (519) except four that others hold. No row outside 0x00CD0000-0x00F3FFFF has the wrong copy.
+- 0x00D167C0 and 0x00D16BB0 are yours (editor ED1). Either release them to C, and they come in the last kit, or take the line along: `#define` of the new switch before the include of engine/CSpawnedFuncBase.h. Its name stands here once C_SPAWNEDHDR_1 is handed over.
+C->B: the same for 0x00D13580 (your list in C's range) and 0x00E55CE0 (O2_CLEAR). It is one generated line per row and nothing else, so it can wait until your kits with them have landed; say which way you want.
+C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's switch was found. 22 of the 23 rows declare a specialised ~CCountedPointer<CScriptGameResourceObjectMovieBase>. Without that one line the row's own function is unchanged, and the copies of 0x006E7B80, 0x006E7BD0 and 0x006E7AB0 all equal Fable.exe. No header and no switch.
