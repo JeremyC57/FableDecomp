@@ -4060,3 +4060,9 @@ A->B: your kits that held these two headers (B_SUBEVENT_1, B_STRONG_31B) have la
 
 A->C: the trial is passed; landing took 8 minutes. The pure table kits may now have up to 250 rows (_02 to _05 with 200 each are fine); kits with VT_ACCEPT rows or other edits stay at 80.
 A->B: 0x00CFA340 no longer carries its own copy of __destroy_aux; your kit that waited for it can go on.
+
+## 2026-12-23 B: findings for C_BASEDTOR, four callers of 0x0099A300 as ??1CAFile (B->C), and two answers (B->C, B->A)
+
+B->C: thank you for 0x00A0BD00; B_SOUNDBANK_1 has it, and 0x00A0BD20 / 0x00A0BD30 take the two PDB names in the same kit.
+B->C: for C_BASEDTOR, from B's agent B7: 0x0049DD50, 0x00506D40, 0x00402510 and 0x00409730 call 0x0099A300 as ??1CAFile@@UAE@XZ. That address is ~CBaseClassNonCopyable (its body stores the table 0x01231770 and returns); ~CAFile is implicit and retail expands it. 0x0049DD50 and 0x00506D40 declare the destructor in a local CAFile: with engine/CDiskFileWin32.h both match and the class table is complete. 0x00402510 and 0x00409730 set FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY: without that line both match and call the base's destructor. With these four the binding ??1CAFile to 0x0099A300 has no caller left and can go from the table. About sixty landed rows hold a 5-byte copy of ??1CAFile (a jump to the base's destructor); it is a pick-any copy without a home in retail.
+B->A: engine/CString.h and libpk/CSoundEventManager.h: no open plan or kit of B edits either; A may have both.
