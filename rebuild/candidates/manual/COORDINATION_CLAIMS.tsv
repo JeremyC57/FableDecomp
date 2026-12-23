@@ -4148,3 +4148,5 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/LHHttp2.h	naming	claimed	B_LHNET_1: one add-only opt-in, FABLE_RETAIL_LHHTTP2_UNIT
 2026-12-23	A	004c5da0	naming	claimed	editor ED1: E1_RTREE_1, ~CTCGraphicAppearance, with its RS6 entries
 2026-12-23	A	00743000,00742fd0,00743780,0073a5d0	naming	claimed	editor ED2: E2_MODES_1, destructors of the dragon modes
+2026-12-23	B	rebuild/include/engine/CTCHeroOnlineScoreboard.h	naming	claimed	K6_CLAN: one add-only opt-in, FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES
+2026-12-23	B	rebuild/include/fable_string.h	naming	released	not edited: K6_CLAN found a way in the class header
