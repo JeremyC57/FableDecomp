@@ -1,0 +1,4 @@
+fable_string.h without the macros: the same tokens as HEAD (line breaks, comments and an empty linkage macro apart) | __LINE__/assert/#line uses: 0
+fable_string_bodies.h without the macros: equal to HEAD | __LINE__/assert/#line uses: 0
+LHHttp2.h without the macros: equal to HEAD | FABLE_STATIC_ASSERT_AT uses, each with a fixed line number: 28
+landed rows whose include closure has the header: fable_string.h 26348, fable_string_bodies.h 40
