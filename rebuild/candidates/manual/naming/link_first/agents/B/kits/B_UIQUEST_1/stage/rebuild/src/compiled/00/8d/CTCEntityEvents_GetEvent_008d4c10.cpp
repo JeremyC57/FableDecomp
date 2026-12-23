@@ -1,0 +1,4 @@
+// CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const [TEvent = NEntityEvents::CEventHitBySpecialAbility, filter CEventFilter_HitWithDecapitate] (Ego_r.pdb 0x0090B910, FableWin.pdb 0x02B078A0)
+// Leaf: ??$GetEvent@VCEventHitBySpecialAbility@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBySpecialAbility@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+// TU: Option S thin row: the text is in 0x008D4B50; one retail compiland, game_script_thing.obj (Ego_r.pdb, FableWin.pdb).
+#include "../src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4b50.cpp"

@@ -1,0 +1,23 @@
+address	module	name	manifest_name_now	manifest_module_now
+008893d0	std	__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry*>	CopyBackward_Record30_008893d0	_global
+00889da0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>	_M_fill_insert	_Grow_and_insert	std::vector::std::vector
+00885ca0	std	__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	__uninitialized_copy<CBrainBehaviour *, CBrainBehaviour *>	std
+00885e60	std	__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	CopyBackward_SElement12_00885e60	_global
+00885d90	std	fill<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	Fill_00885d90	_global
+008890f0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>	_M_fill_insert	vector_insert_n	std::std
+00889440	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>	resize	resize	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight, std::allocator<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>>
+00888ee0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>	operator=	operator=	std::vector
+008e60d0	_global	GetAllThingsInRoughArea<CThing, std::vector<CThing*>, CFilter_Bind3<..> >	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>	_global
+0042983f	NUISystem::CYesNo	`vector deleting destructor'`adjustor{4}'	Override_004298f3	_unattributed
+0042984f	NUISystem::COk	`vector deleting destructor'`adjustor{4}'	Override_0042990f	_unattributed
+0042982f	NUISystem::CControllerDisconnect	`vector deleting destructor'`adjustor{4}'	Override_0042992b	_unattributed
+00624760	std	__linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>	__linear_insert	_global
+005d8c6a	CPersistContext	TransferMap<long, unsigned long>	Transfer<long>	CPersistContext
+00429837	NUISystem::CControllerDisconnect	`vector deleting destructor'`adjustor{24}'	Override_0042992b	_unattributed
+00429847	NUISystem::CYesNo	`vector deleting destructor'`adjustor{24}'	Override_004298f3	_unattributed
+00429857	NUISystem::COk	`vector deleting destructor'`adjustor{24}'	Override_0042990f	_unattributed
+00623e90	std	__unguarded_linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>	__unguarded_linear_insert	_global
+00624c90	std	__insertion_sort<CTestQuest*, CTestQuestNameCompare>	__insertion_sort	_global
+005f8220	std	uninitialized_fill_n<EHeroAbility*, unsigned int, EHeroAbility>	FillN_dword_005f8220	_global
+005f82fb	std	__copy_backward_ptrs<EHeroAbility*, EHeroAbility*>	Forward_CForwarder_005f82fb	_unattributed
+005c024a	NInventory::CTCInventoryBase	AddCategory	AddCategory	CTCInventoryBase
