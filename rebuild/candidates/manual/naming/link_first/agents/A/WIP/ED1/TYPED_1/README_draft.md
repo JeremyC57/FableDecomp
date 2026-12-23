@@ -2,7 +2,7 @@
 
 Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits.patch`). No function byte changes. Two shared headers get one opt-in each: engine/CGlobalDef.h and engine/CTCBoastingCrowdControl.h; nothing else in them changes.
 
-**Problem.** These rows carried names of other classes or invented ones (`~CRetailTree_erase<address>`, `?CTCCarryable_OnKill@@`, `?CGuiVarTransferBool_TransferToGui@@`, one copy constructor for six converting ones), several of them on more than one address. A call by such a name could reach another function.
+**Problem.** These rows carried names of other classes or invented ones (`~CRetailTree_erase<address>`, `?CTCCarryable_OnKill@@`, `?CGuiVarTransferBool_TransferToGui@@`), several of them on more than one address. A call by such a name could reach another function.
 
 **A. Seven destructor pairs (14 rows).** As in E1_RTREE_1. The container's destructors are FableWin.pdb names (one PDB set); the tree's have a line in descriptive_names.tsv.
 
@@ -26,7 +26,7 @@ Order: the lower address is the tree's (VC7.1 writes a called function before it
 
 **E. Eight CVectorMap members** (Sort, Update): 0x004D2600, 0x005E3CB0, 0x00681420, 0x0076C180, 0x0076C360, 0x0076C380, 0x0076C6B0, 0x0086E090. Each is called by, or calls the same sort as, a landed member of the same map; the names are FableWin.pdb instances (one PDB set). Basis per row: its `// Name:` line.
 
-**F. Six converting constructors** of CIntelligentPointer<CVillageTaskBase>: 0x0093E870, 0x0093EDB0, 0x0093FA90, 0x009405A0, 0x009407E0, 0x00943AA0. All six carried the copy constructor's name. FableWin.pdb has exactly seven instances, retail seven functions; each row stands between functions of its own task class. That is evidence by place: the bytes are the same for all. They use the shared task classes. The unit also emits the pointer's deleting destructor; `#pragma optimize("s", on)` behind the constructor makes that copy equal to its home 0x0065E3A3.
+**F. Six converting constructors** of CIntelligentPointer<CVillageTaskBase>: 0x0093E870, 0x0093EDB0, 0x0093FA90, 0x009405A0, 0x009407E0, 0x00943AA0. All six carried the copy constructor's name. FableWin.pdb has exactly seven instances, retail seven functions; each row stands between functions of its own task class. That is evidence by place: the bytes are the same for all. They use the shared task classes. Each object emits the pointer's deleting destructor in speed form; its home 0x0065E3A3 is the size form. The copy does the same (DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt).
 
 **G. CGlobalDef.** The destructor 0x00458A4F was a free function `CGlobalDef_dtor`, the deleting destructor 0x00458A33 another. Both are thin rows (Option S) on the constructor 0x00458994 now, whose unit stores the vftable and emits all three. The four conditions of the 2026-12-19 rule for an implicit destructor:
 1. PDB flag: `tpi_flags.py '^CGlobalDef$'` marks ~CGlobalDef as compiler-generated in Ego_r.pdb and in FableWin.pdb.
@@ -38,16 +38,27 @@ The class declares no destructor under `FABLE_RETAIL_CGLOBALDEF_DTOR_IMPLICIT`.
 **H. ~CModeStandBase 0x0073D860** gets the virtual spelling `??1CModeStandBase@@UAE@XZ` (Ego_r.pdb, FableWin.pdb) found by editor ED2. The row uses engine/CModeStandBase.h and engine/CTCCreatureModeManager.h now; its own copies of the two classes are gone, and the class table it stores has the right slots.
 
 **I. Three map::clear rows held out of E1_CLEAR_1:** 0x006DAEC0, 0x00801570, 0x008015B0. They leave the shared name `?CTCCarryable_OnKill@@`. Each object also emits a copy of the tree's clear, 51 bytes; the landed home is the 41-byte size form. Nothing refers to the copy, and it does the same as the home (DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt).
-- Cures tried for 0x006DAEC0 0x004DB88A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
-- Cures tried for 0x00801570 0x004DBC3A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
-- Cures tried for 0x008015B0 0x004DBBED: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- (cures tried: at the end of this file)
 
 HOMES
 
-**Tests.** TESTS
+**Tests.** Eight CVectorMap tests and the one of ~CGlobalDef are new: they run the row's own object with recording stand-ins for its callees. The old ones called the old names, or tested a copy of the code, or only printed PASS. Three of them were tried on an object with one changed byte (0x0076C180, 0x0076C360, 0x00458A4F): each fails. The other tests are unchanged; some of them only print PASS or test a copy (0x00784180, 0x00458A33).
+
+**Naming moves.** Two are not in the builder's forecast: 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is in no list and not changed here.
 
 **Checks.** CHECKS
 
 ## Landing
 - Queue subject: `land: tree destructors, clear and _M_erase, CVectorMap members and pointer constructors get their own names (E1_TYPED_1)`
 - Body: `Name-risk work, list RS5. Rows that carried names of other classes or invented ones get the name of the function they are; the callers follow. No function byte changes.`
+
+## Cures tried
+- Cures tried for 0x006DAEC0 0x004DB88A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- Cures tried for 0x00801570 0x004DBC3A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- Cures tried for 0x008015B0 0x004DBBED: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- Cures tried for 0x0093E870 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.
+- Cures tried for 0x0093EDB0 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.
+- Cures tried for 0x0093FA90 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.
+- Cures tried for 0x009405A0 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.
+- Cures tried for 0x009407E0 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.
+- Cures tried for 0x00943AA0 0x0065E3A3: `#pragma optimize("s", on)` behind the constructor makes the copy equal to its home, but the constructor is compiled for size too (section alignment 1, retail and HEAD 16); the pragma around the headers changes nothing (30 bytes): VC7.1 compiles template functions at the end of the file.

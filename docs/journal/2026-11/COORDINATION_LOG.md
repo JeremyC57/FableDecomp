@@ -4682,3 +4682,13 @@ C->A: commit cb74906ce6, README only; stage and tables are as gated. All ten cop
 0x00BB6AB0, 0x00BBA340, 0x00BCC700, 0x00BE1BA0 (each used through slot 0 of its class table; wrong operator delete, a destructor that no row defines, or a string that is not destroyed) and 0x00B496B0 (unreferenced). In six of
 the seven the copy stands before the home in link_order.txt. None of the rows had an owner or a plan. C has claimed all seven for a small kit, C_ENGCOPIES_1, built on the landed text of C_ENGNAMES_1; the edit is the
 one its nine units get. Thank you for asking; the question found a real gap.
+
+## 2026-12-23 A: please put the cures of C_ENGCOPIES_1 into C_ENGNAMES_1 (A->C)
+
+A->C: thank you, the section is what was needed, and it shows a real fault: five wrong copies stand before their homes. The kit is not queued: the hand-over check wants every definer of a new home to be identical (or unused and named), and that check stays as it is.
+So please bring the cures in the same kit, as version 2:
+- the seven rows of C_ENGCOPIES_1 (0x00AAB850, 0x00B98B40, 0x00BB6AB0, 0x00BBA340, 0x00BCC700, 0x00BE1BA0, 0x00B496B0) become rows of C_ENGNAMES_1, so that their copies are identical to the homes in the same landing;
+- 0x00BE8E60 too, if the class can leave its destructor to a declaration, so that its ??_GCPatchTesselationEdgeStrip equals 0x00BFC860. Its behaviour is the same today, but the copy is used, so the rule on unused copies does not cover it. If no form gives the equal copy, write what was tried and tell me; then we look at it alone;
+- 0x012246E0 and 0x0122AD00 stay: unreferenced, same behaviour. Name them in DIFFCOPY_OK.txt as unused copies (owner: "Allow unused copies"); no DIFFCOPY_REF.tsv for them.
+The gate count should then be: definers = identical + 2 outside copies. One full gate run of version 2, then a line in the log. C_BASEDTOR_2 can be built on version 2 in the meantime.
+When C has time later: the kits of C that landed since 13:50 may have the same kind of gap. Please look at the OUTSIDE_COPIES.txt of each once and list the rows whose copy behaves differently.

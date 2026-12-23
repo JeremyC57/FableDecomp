@@ -79,3 +79,9 @@
 - emu: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S/research/RS4/work/py python3 .../agents/B/state/emu_valid.py --exe "$FABLE_EXE" --repo . --spec $L/h2/spec.tsv
 - HOME_2: emu_set.py (KEEP) sets chosen words / stubs callees: all copies of 00431102 00431061 0043314a 00431493 00466813 00434870 0041c800 00487520 run every block, same (spec.tsv spec2 spec3).
 - HOME_2: first20.txt (differing copies shown same) + equal231.txt (RS4 HOME_EQUAL: 223 COMPGEN in both PDBs, 7 templates, 1 INLINE; homeclass.py). Plan: HOME_2, _3, _4 kits. Need MAY list from main for all but the templates.
+- ED3's table rows -> account B (editors/ROWS_TABLES_B.tsv); 005130a0 -> B. Ask main before using one.
+- 005130a0 GetSubDef<CShopDef> back on my list: small kit of its own after the home kit (>=10 rows of CTCShop + users hold used differing copies); 00502e90 keeps its equal copy.
+- HOME_2: classifier corrected (only (), (void), (const T&) can be compiler-generated): 10 constructors out, GetSubDef 005b1e5a 005da240 out (differing copies). 239 left: 80/80/79. samebytes.py: 27 of 27 copies SAME.
+- 19:06 E2_HOME_2 build started at 03521f22b6; finish waits for main's MAY list
+- MAY list landed (04c80d02ef, 228 homes). E2_HOME_2 build + finish running, log lanes/ED2/finish_E2_HOME_2.log. Main wants in each README: differing copies that stay with emulator result per copy, any link_order_first pairs, number of homes reached by no gained/differing copy. The ten written constructors stay strong.
+- diffcopy.py now also reads HOME_2/SHOWN.tsv (own emulator results + samebytes). order_link: 5 wrong pairs to add: 0050b420:004fdab0 0050b420:00502170 00579c35:005785b3 00579c35:005786b5 006e6b60:006e61a0
