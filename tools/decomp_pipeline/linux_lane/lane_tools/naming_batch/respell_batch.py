@@ -819,6 +819,7 @@ def build(a):
         gained = [g for g in gained if g[1] not in mvd]
         rwhy = {}; keepr = []   # (account B, 2026-12-23) a copy read at an address its name has only until this kit lands
         for g in gained:
+            if (o, g[1]) in PKD: keepr.append(g); rwhy[g] = 'it has a --pk-debt line'; continue   # booked debt is read below, not excused here
             need, why = retired_copy(o, g[1], g[0], mp, no, B, wit, P_, rows, L, hand)
             if why: keepr.append(g); rwhy[g] = why
             else: a._retc.append((o, g[1], g[0], need))
