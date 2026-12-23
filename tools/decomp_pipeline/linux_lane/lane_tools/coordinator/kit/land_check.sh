@@ -26,6 +26,7 @@
 #   4. regrade: recheck.py --with-includers ROWS.txt, LANDVERIFY_STRICT_HEADERS=1 + LANDVERIFY_STRICT_LEAF=1 (HDR_AS_HEAD.txt rows with
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
 #   4c. (2026-12-22) call targets of each row's own function against retail and the homes of the names and the value of each __real@ constant (kit/calltargets.py); CALLTARGET_OK.tsv
+#   4d. (2026-12-23) texts, constants, exception records and tables behind a row's relocated fields against retail (kit/rowdata.py)
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
 #   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines; an owner: HEAD's
 #      verdict, or one that only got better (coordinator/vtbetter.py; a table the object no longer emits needs a line in VT_GONE.tsv)
@@ -72,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -339,6 +340,11 @@ step 4c
 #     binding). RELOCATION_MATCH does not judge a name without a binding. CALLTARGET_OK.tsv (address symbol reason): a wrong target HEAD has too.
 python3 -I $LC/kit/calltargets.py $NR $L --exe "$FABLE_EXE" > $L/CALLTARGETS.txt 2>&1; rc=$?; grep '^BAD' $L/CALLTARGETS.txt | cut -c1-300 | head -20; tail -1 $L/CALLTARGETS.txt
 [ $rc = 0 ] || stop "a row's own function names another target than retail has"
+step 4d
+# 4d. (LK2, 2026-12-23) what a row's code points at: texts, constants, exception records, jump tables and read-only data equal Fable.exe's at the
+#     address retail holds there (kit/rowdata.py). The regrade masks these fields. No exemption file: a wrong one is repaired in the kit.
+python3 -I $KT/rowdata.py $NR $L --exe "$FABLE_EXE" > $L/ROWDATA.txt 2>&1; rc=$?; grep -E '^(DIFFERS|NOT READ|NO OBJECT)' $L/ROWDATA.txt | cut -c1-300 | head -20; tail -1 $L/ROWDATA.txt
+[ $rc = 0 ] || stop "a row's code points at other data than retail's (ROWDATA.txt)"
 step 4b
 # 4b. header equivalence (lane_merge/equiv_check.py, exact text): every landed row whose source or test names a replaced header, or a
 #     header that includes it, preprocesses to the same text against HEAD's and the kit's include trees, except the kit's own rows
