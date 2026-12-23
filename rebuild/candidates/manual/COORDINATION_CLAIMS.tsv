@@ -2933,3 +2933,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00682810,00684610	naming	released	not edited in B_OWN_4
 2026-12-23	B	0041c680,0041c690,0041c6a0,0041c6b0,0041c6c0,0041c6d0,0041c6e0,0041c6f0,00443f90,00543b40,00543c70,0054ec50,0054ec60,0054ec70,00550010,00550020,00550c10,00550c20,005bb37d,005ed940,007464a0,00485d30,006414a0,00641ae0,00641c30,00727d00,00731ea0,0077b350,0077ba40,0077bec0,0077c4d0,0079d360,007a6760,007e15c0,0121f590,0121f5c0,01229fc0,0122a010,005814e5	naming	claimed	B_PRIMHANDLE_3 / _4: rows with a differing copy of ~CEnginePrimitiveHandle
 2026-12-23	B	00e54310	naming	claimed	B_SCRIPT_SLOTS_1: Alloc of CV_BookCollectingScript, thin row
+2026-12-23	B	00b3acd0,00bae160	naming	claimed	B_PRIMHANDLE_4: last two rows with a differing ~CEnginePrimitiveHandle (A released them)
