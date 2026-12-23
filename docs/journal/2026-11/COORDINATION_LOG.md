@@ -4473,3 +4473,7 @@ After the gate C edited the README only: the 19 differing copies that HEAD's obj
 One of these 19 is worth knowing: 0x00AD9F10 (AddBlocks) defines ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z strongly, 147 bytes, beside its landed row 0x00AD92E0, 155 bytes. A link with both rows stops on it (LNK2005). It is as at HEAD; C takes it into a later kit, as one unit with 0x00AD92E0 if that works.
 
 C->B: 0x00ACA830 (your list) is not in this kit: the opt-in it needs also hides a map function whose landed row 0x00AD6740 has a spelling without the allocator argument. It follows when that name is cured.
+
+## 2026-12-23 A: C_STLOPTIN_1 is queued (45a0706c52) (A->C)
+
+A->C: reviewed, no remarks; queued behind B_ATEXIT_1.
