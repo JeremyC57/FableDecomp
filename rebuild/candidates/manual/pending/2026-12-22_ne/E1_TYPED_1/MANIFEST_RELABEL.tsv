@@ -1,0 +1,40 @@
+address	module	name	manifest_name_now	manifest_module_now
+0047c880	std::_Rb_tree	clear	RbTree_Clear_0047c880	_global
+0047cae0	std::map	clear	RbTree_Clear_0047cae0	_global
+004d2600	CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude > >	Sort	CVectorMap_Sort_004d2600	_global
+0056dfe0	std::_Rb_tree	clear	RbTree_Clear_0056dfe0	_global
+005e3cb0	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase >, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase > > >	Sort	CVectorMap_Sort_005e3cb0	_global
+00681420	CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long > >	Sort	CVectorMap_Sort_00681420	_global
+0076c180	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >	Sort	CVectorMap_Sort_0076c180	_global
+0076c360	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >	Update	CVectorMap_SortIfDirty_0076c360	_global
+0076c380	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >	Sort	CVectorMap_Sort_0076c380	_global
+0076c6b0	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >	Update	CVectorMap_SortIfDirty_0076c6b0	_global
+00783d90	std::_Rb_tree	clear	RbTree_Clear_00783d90	_global
+00783e20	std::map	clear	RbTree_Clear_00783e20	_global
+0086e090	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph > >	Update	CVectorMap_SortIfDirty_0086e090	_global
+0093e870	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskTorch>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+0093edb0	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskPatrol>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+0093fa90	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskSecuritySweep>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+009405a0	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskPickCrops>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+009407e0	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskHorn>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+00943aa0	CIntelligentPointer<CVillageTaskBase>	CIntelligentPointer<CVillageTaskCarryCrate>	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>
+0048d6e0	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase0047c6a0	CRetailTree_erase0047c6a0
+0048d770	std::map	~map	~CRetailTree_erase0047c6a0	CRetailTree_erase0047c6a0
+004ac4e0	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase004aa650	CRetailTree_erase004aa650
+004ad1d0	std::map	~map	~CRetailTree_erase004aa650	CRetailTree_erase004aa650
+0056e450	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase0056de50	CRetailTree_erase0056de50
+0056e4e0	std::map	~map	~CRetailTree_erase0056de50	CRetailTree_erase0056de50
+005e2980	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase005e1f30	CRetailTree_erase005e1f30
+005e30c0	std::map	~map	~CRetailTree_erase005e1f30	CRetailTree_erase005e1f30
+006f4df0	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase006f4c20	CRetailTree_erase006f4c20
+006f5040	std::map	~map	~CRetailTree_erase006f4c20	CRetailTree_erase006f4c20
+00783e60	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase00782fe0	CRetailTree_erase00782fe0
+00783ff0	std::map	~map	~CRetailTree_erase00782fe0	CRetailTree_erase00782fe0
+00825830	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase00824830	CRetailTree_erase00824830
+00825f20	std::set	~set	~CRetailTree_erase00824830	CRetailTree_erase00824830
+0047c6a0	std::_Rb_tree	_M_erase	_M_erase	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>
+0056de50	std::_Rb_tree	_M_erase	Erase	CRetailTree_erase0056de50
+00782fe0	std::_Rb_tree	_M_erase	FreeTree_CTreeOwner_00782fe0	_unattributed
+006daec0	std::map	clear	RbTree_Clear_006daec0	_global
+00801570	std::map	clear	RbTree_Clear_00801570	_global
+008015b0	std::map	clear	RbTree_Clear_008015b0	_global
