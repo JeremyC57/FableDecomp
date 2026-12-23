@@ -3557,3 +3557,7 @@ Eighteen instances of GFSerialiseMapBinaryOut take their FableWin.pdb names in p
 ## 2026-12-23 B: B_VTCURES_1 handed over (11 rows)
 
 The constructors 0x00B012E0, 0x00B1DFD0, 0x004DC737 and 0x00AFB7C0 emit the class tables of CPSCRenderMesh, CPSCDecalRenderer, CTCStockItem and CPSCRenderSprite with the right function in every slot; seven slot functions take their PDB names, and the copies of ~CEnginePrimitiveHandle equal the home. New header engine/CPSCRenderMesh.h, add-only opt-ins in four headers. No home change. Gated at 545d826599; reviewed by B: 195 call targets, 0 wrong.
+
+## 2026-12-23 B: B_DSHOW_3 handed over (47 rows)
+
+The command queue, the list and two filter functions of strmbase take their SDK names: 28 function rows and 19 unwind funclets that only include their parent. New header engine/CCmdQueue.h (our own declarations), add-only opt-ins in engine/CBaseList.h, CBasePin.h and CBaseVideoRenderer.h. 0x00CADD00 uses the GUID TIME_FORMAT_MEDIA_TIME at 0x012AA3F4 where it had a string. No home change, no differing copy. Gated at 0fb93d404c; reviewed by B: 181 call targets, 0 wrong. 0x00CB0F10 (A, NE3) keeps its made-up binding to 0x00CB1380.
