@@ -1,0 +1,39 @@
+action	symbol	target	witness	note
+delete	??0CElement4_0099ec30@@QAE@ABU0@@Z	0099ec30	007ac8f0	respell_batch C_STRINGS_4: every binder of this spelling is respelt (007ac8f0)
+delete	??0CRetailString@@QAE@ABVCCharString@@@Z	0099ec30	00aa7c70	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00aa7c70)
+delete	??0CSecond_0099ec30@@QAE@ABU0@@Z	0099ec30	006951a0	respell_batch C_STRINGS_4: every binder of this spelling is respelt (006951a0)
+delete	??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099ac90	respell_batch C_STRINGS_4: every binder of this spelling is respelt (0099ac90)
+delete	??4Str@@QAEAAU0@ABU0@@Z	0099ec30	0047b630	respell_batch C_STRINGS_4: every binder of this spelling is respelt (0047b630)
+delete	?AddAlpha@SubMember@@QAEXPAVC3DAnimationStateAlpha@@@Z	0099ec30	009cb910	respell_batch C_STRINGS_4: every binder of this spelling is respelt (009cb910)
+delete	?Cons@WStr@@QAEXPAX@Z	0099ec30	006fb1a0	respell_batch C_STRINGS_4: every binder of this spelling is respelt (006fb1a0)
+delete	?ConsFirst@Pair@@QAEXPAU1@@Z	0099ec30	00511f10	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00511f10)
+delete	?Consume@Arg@@QAEXPAX@Z	0099ec30	008cfe00	respell_batch C_STRINGS_4: every binder of this spelling is respelt (008cfe00)
+delete	?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	respell_batch C_STRINGS_4: every binder of this spelling is respelt (005e0f40)
+delete	?CopyCtor@CWideString@@QAEXPAV1@@Z	0099ec30	00a537d0	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00a537d0)
+delete	?CopyFrom@CCharString@@QAEXPBV1@@Z	0099ec30	00a2a330	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00a2a330)
+delete	?HelperReset@C3DAnimationBlendState@@QAEXXZ	0099e4b0	009cb910	respell_batch C_STRINGS_4: every binder of this spelling is respelt (009cb910)
+delete	?_Destroy@Row00cbc940@@YIXPAUElement@1@0AB_N@Z	00cbb200	00cbc940	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00cbc940)
+delete	?__uninitialized_copy@Row00cbc940@@YIPAUElement@1@PAU21@00AB_N@Z	00cba4a0	00cbc940	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00cbc940)
+delete	?__uninitialized_fill_n@Row00cbc940@@YIPAUElement@1@PAU21@IABU21@AB_N@Z	00cba4e0	00cbc940	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00cbc940)
+delete	?copy@CArrayUL@@QAEXPBU1@@Z	00514160	00518b60	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00518b60)
+delete	?copy@CCharString@@QAEXPBV1@@Z	0099ec30	00518b60	respell_batch C_STRINGS_4: every binder of this spelling is respelt (00518b60)
+add	??$_Construct@U?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@ABU10@@Z	004b82d0	004b82d0	respell_batch C_STRINGS_4: the PDB spelling, bound by 004b82d0
+add	??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z	00511f10	00511f10	respell_batch C_STRINGS_4: the PDB spelling, bound by 00511f10
+add	??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z	00511f30	00511f30	respell_batch C_STRINGS_4: the PDB spelling, bound by 00511f30
+add	??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z	00518b60	00518b60	respell_batch C_STRINGS_4: the PDB spelling, bound by 00518b60
+add	??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z	005e0f40	005e0f40	respell_batch C_STRINGS_4: the PDB spelling, bound by 005e0f40
+add	??$_Construct@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@0@ABU10@@Z	006f0560	006f0560	respell_batch C_STRINGS_4: the PDB spelling, bound by 006f0560
+add	??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YIXPAU?$pair@VCCharString@@M@0@ABU10@@Z	006fb1a0	006fb1a0	respell_batch C_STRINGS_4: the PDB spelling, bound by 006fb1a0
+add	??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z	007ac8f0	007ac8f0	respell_batch C_STRINGS_4: the PDB spelling, bound by 007ac8f0
+add	??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z	0086aaf0	0086aaf0	respell_batch C_STRINGS_4: the PDB spelling, bound by 0086aaf0
+add	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ	008cfe00	008cfe00	respell_batch C_STRINGS_4: the PDB spelling, bound by 008cfe00
+add	??0CBankCreatorException@@QAE@ABVCCharString@@@Z	009cb910	009cb910	respell_batch C_STRINGS_4: the PDB spelling, bound by 009cb910
+add	??$_Construct@VCLipSyncEntry@CMeshDataBank@@V12@@std@@YIXPAVCLipSyncEntry@CMeshDataBank@@ABV12@@Z	00a2a330	00a2a330	respell_batch C_STRINGS_4: the PDB spelling, bound by 00a2a330
+add	??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z	00a537d0	00a537d0	respell_batch C_STRINGS_4: the PDB spelling, bound by 00a537d0
+add	??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z	00a6ed60	00a6ed60	respell_batch C_STRINGS_4: the PDB spelling, bound by 00a6ed60
+add	??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z	00cba4a0	00cba4a0	respell_batch C_STRINGS_4: the PDB spelling, bound by 00cba4a0
+add	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	00cba4e0	00cba4e0	respell_batch C_STRINGS_4: the PDB spelling, bound by 00cba4e0
+add	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	00cbc940	00cbc940	respell_batch C_STRINGS_4: the PDB spelling, bound by 00cbc940
+delete	??0CCharString@FableCopy_006e68a0@@QAE@ABU01@@Z	0099ec30	006e68a0	by hand: every binder of this spelling is respelt (006e68a0)
+delete	??0CCharString@Row00cbc940@@QAE@ABU01@@Z	0099ec30	00cbc940	by hand: every binder of this spelling is respelt (00cbc940)
+delete	??0CWideString@N_0099ec30@@QAE@ABU01@@Z	0099ec30	004b82d0	by hand: every binder of this spelling is respelt (004b82d0)
