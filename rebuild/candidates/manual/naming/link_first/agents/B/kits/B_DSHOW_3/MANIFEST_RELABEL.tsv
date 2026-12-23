@@ -1,0 +1,12 @@
+address	module	name	manifest_name_now	manifest_module_now
+00caab30	CBaseFilter	Stop	CAudioBank_PauseAllSounds	_global
+00caabe0	CBaseFilter	Pause	CAudioBank_ResumeAllSounds	_global
+00cadc10	CRendererPosPassThru	RegisterMediaTime	COM_InitializeFromDispatch	_global
+00cadd00	CRendererPosPassThru	GetMediaTime	ExecuteTask	CThreadedManager::CThreadedManager
+00caf680	CCmdQueue	New	AllocateTask	CEngineLandscapePatch::CEngineLandscapePatch
+00caf820	CCmdQueue	Run	Set	CLockedUpdater_00caf820
+00caf890	CCmdQueue	EndRun	Open	CEngineProfileLog
+00cafe90	CCmdQueue	Insert	InsertTrackNodeSorted	CEditControlCentre
+00caff70	CCmdQueue	Remove	RemoveTrackNode	CEditControlCentre::CEditControlCentre
+00cb0040	CCmdQueue	SetSyncSource	SetRenderEffect	CEditControlCentre::CEditControlCentre
+00cb1030	CMsgThread	GetThreadMsg	PopReactionQueue	CReactionManager::CReactionManager
