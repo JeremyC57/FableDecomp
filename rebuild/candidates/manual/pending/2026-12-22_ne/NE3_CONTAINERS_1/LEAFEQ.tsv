@@ -1,0 +1,34 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c17be0	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c17be0	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	??0PKCTRRedblackTree@@QAE@PAVPKCTRAllocator@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+00c18a80	?RotateLeft_00c18a80@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c18ad0	?RotateRight_00c18ad0@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c18b20	?InsertFixup@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateLeft@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c18b20	?InsertFixup@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateRight@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c18c00	?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c18c00	?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	__ehhandler$??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	__ehhandler$??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRRedblackTree_00c18b20@@6B@	??_7PKCTRRedblackTree@@6B@
+00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRAllocator_00c18b20@@6B@	??_7PKCTRAllocator@@6B@
+00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??1PKCTRRedblackTreeBase_00c18b20@@QAE@XZ	??1PKCContainer_00c17b70@@UAE@XZ
+00c32ba0	??0CActionParamString@@QAE@PBD@Z	??0PKCTRArray@@QAE@I@Z	__ehhandler$??0CActionParamString@@QAE@PBD@Z	__ehhandler$??0PKCTRArray@@QAE@I@Z
+00c32ba0	??0CActionParamString@@QAE@PBD@Z	??0PKCTRArray@@QAE@I@Z	??_7CActionParamString@@6B@	??_7PKCTRArray@@6B@
+00c32ba0	??0CActionParamString@@QAE@PBD@Z	??0PKCTRArray@@QAE@I@Z	?Set@CActionParamString@@QAEXPBD@Z	?Reserve@PKCTRArray@@UAEXJ@Z
+00c32ba0	??0CActionParamString@@QAE@PBD@Z	??0PKCTRArray@@QAE@I@Z	??1CActionParam_00c32ba0@@QAE@XZ	??1PKCContainer_00c17b70@@UAE@XZ
+00c32bf0	??1CResourceArray_00c32bf0@@QAE@XZ	??1PKCTRArray@@UAE@XZ	__ehhandler$??1CResourceArray_00c32bf0@@QAE@XZ	__ehhandler$??1PKCTRArray@@UAE@XZ
+00c32bf0	??1CResourceArray_00c32bf0@@QAE@XZ	??1PKCTRArray@@UAE@XZ	??_7CResourceArray_00c32bf0@@6B@	??_7PKCTRArray@@6B@
+00c32bf0	??1CResourceArray_00c32bf0@@QAE@XZ	??1PKCTRArray@@UAE@XZ	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c32bf0	??1CResourceArray_00c32bf0@@QAE@XZ	??1PKCTRArray@@UAE@XZ	??_7CResourceBase_00c32bf0@@6B@	??_7PKCContainer_00c17b70@@6B@
+00c32bf0	??1CResourceArray_00c32bf0@@QAE@XZ	??1PKCTRArray@@UAE@XZ	??1CResourceBase_00c32bf0@@QAE@XZ	??1PKCContainer_00c17b70@@UAE@XZ
+00c32f10	?VecDel@T@@QAEPAXI@Z	??_GPKCTRArray@@UAEPAXI@Z	?Dtor_00c32bf0@T@@QAEXXZ	??1PKCTRArray@@UAE@XZ
+012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	__ehhandler$??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	__ehhandler$??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRRedblackTree_00c18b20@@6B@	??_7PKCTRRedblackTree@@6B@
+012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRAllocator_00c18b20@@6B@	??_7PKCTRAllocator@@6B@
+012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??1PKCTRRedblackTreeBase_00c18b20@@QAE@XZ	??1PKCContainer_00c17b70@@UAE@XZ
+012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	__ehhandler$??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	__ehhandler$??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRRedblackTree_00c18b20@@6B@	??_7PKCTRRedblackTree@@6B@
+012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??_7PKCTRAllocator_00c18b20@@6B@	??_7PKCTRAllocator@@6B@
+012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	??1PKCTRRedblackTreeBase_00c18b20@@QAE@XZ	??1PKCContainer_00c17b70@@UAE@XZ

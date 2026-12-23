@@ -1,0 +1,49 @@
+00c18a40   MATCH            PASS   sub_00c18a40
+00c18a70   MATCH            PASS   sub_00c18a70
+00c18b20   RELOCATION_MATCH PASS   InsertFixup
+00c18df0   RELOCATION_MATCH PASS   CountNodes
+00c190f0   WARN STANDIN_LEAF ?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z (catalog CVtable_012b2f0c::GetItemByIndex; names another function)
+00c190f0   RELOCATION_MATCH PASS   GetItemByIndex
+00c19150   MATCH            PASS   GetFirst
+00c32140   MATCH            PASS   sub_00c32140
+00c32ba0   WARN RELOC_NAME: ?Reserve@PKCTRArray@@UAEXJ@Z -> 00c32b80 labelled 'CVtable_012b4e80::vfunc_4'
+00c32ba0   WARN STANDIN_LEAF ??0PKCTRArray@@QAE@I@Z (catalog CVtable_012b4e80::CVtable_012b4e80; names another function)
+00c32ba0   RELOCATION_MATCH PASS   CVtable_012b4e80
+012120e0   RELOCATION_MATCH PASS   Unwind@012120e0
+00c18a50   MATCH            PASS   sub_00c18a50
+00c18a80   MATCH            PASS   RotateLeft
+00c18d50   RELOCATION_MATCH PASS   VisitInOrder
+00c19010   MATCH            PASS   FindByKey
+00c19110   RELOCATION_MATCH PASS   ForEach
+00c19180   MATCH            PASS   GetLast
+00c32150   MATCH            PASS   sub_00c32150
+00c32f10   WARN RELOC_NAME: ??1PKCTRArray@@UAE@XZ -> 00c32bf0 labelled '_global::CResourceArray_VectorDeletingDestructor'
+00c32f10   WARN STANDIN_LEAF ??_GPKCTRArray@@UAEPAXI@Z (catalog CVtable_012b4e80::`scalar deleting destructor'; names another function)
+00c32f10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c18c00   RELOCATION_MATCH PASS   DeleteFixup
+00c18a60   MATCH            PASS   sub_00c18a60
+00c18ad0   MATCH            PASS   RotateRight
+00c18d90   RELOCATION_MATCH PASS   FindNth
+00c19080   MATCH            PASS   Find
+00c19130   RELOCATION_MATCH PASS   GetCount
+00c32130   MATCH            PASS   sub_00c32130
+00c325e0   MATCH            PASS   sub_00c325e0
+012120d8   RELOCATION_MATCH PASS   Unwind@012120d8
+01214276   RELOCATION_MATCH PASS   Unwind@01214276
+00c17be0   RELOCATION_MATCH PASS   MorphToTree
+00c32b80   RELOCATION_MATCH PASS   vfunc_4
+01211f22   RELOCATION_MATCH PASS   Unwind@01211f22
+012120d8   RELOCATION_MATCH PASS   Unwind@012120d8
+01214290   RELOCATION_MATCH PASS   Unwind@01214290
+00c18c00   RELOCATION_MATCH PASS   DeleteFixup
+00c32bf0   WARN STANDIN_LEAF ??1PKCTRArray@@UAE@XZ (catalog _global::CResourceArray_VectorDeletingDestructor; names another function)
+00c32bf0   RELOCATION_MATCH PASS   CResourceArray_VectorDeletingDestructor
+01211f2a   RELOCATION_MATCH PASS   Unwind@01211f2a
+012120e0   RELOCATION_MATCH PASS   Unwind@012120e0
+00c194f0   RELOCATION_MATCH PASS   PKCTRRedblackTree_00c18b20
+00c32f10   WARN RELOC_NAME: ??1PKCTRArray@@UAE@XZ -> 00c32bf0 labelled '_global::CResourceArray_VectorDeletingDestructor'
+00c32f10   WARN STANDIN_LEAF ??_GPKCTRArray@@UAEPAXI@Z (catalog CVtable_012b4e80::`scalar deleting destructor'; names another function)
+00c32f10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211f35   RELOCATION_MATCH PASS   Unwind@01211f35
+01214288   RELOCATION_MATCH PASS   Unwind@01214288
+strict leaf + headers: 40 / 40 MATCH or RELOCATION_MATCH with PASS

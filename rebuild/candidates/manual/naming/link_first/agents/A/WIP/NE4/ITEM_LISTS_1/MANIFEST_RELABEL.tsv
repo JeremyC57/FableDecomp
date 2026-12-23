@@ -1,0 +1,55 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c098b0	PKCTRList<CItem>	~PKCTRList	SetMemberConst_00c098b0	_global
+00c098c0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	~PKCTRKeyedList	SetMemberConst_00c098c0	_global
+00c09b60	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	~PKCTRKeyedList	SetMemberConst_00c09b60	_global
+00c09bc0	PKCTRList<CItem>	MorphToArray	sub_00c09bc0	_global
+00c09bd0	PKCTRList<CItem>	MorphToTree	sub_00c09bd0	_global
+00c09be0	PKCTRList<CItem>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c09c00	PKCTRList<CItem>	Remove	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c09c20	PKCTRList<CItem>	Add	vfunc_9	CVtable_012b1b78
+00c09c40	PKCTRList<CItem>	GetFirst	sub_00c09c40	_gapscan
+00c09c50	PKCTRList<CItem>	GetLast	GetLast	PKCTRList<CListItem>
+00c09c60	PKCTRList<CItem>	GetItemByIndex	GetItemByIndex	PKCTRList<CListItem>
+00c09c70	PKCTRList<CItem>	Reserve	Reserve	PKCTRList<CListItem>
+00c09c80	PKCTRList<CItem>	GetCount	GetCount	PKCTRList<CListItem>
+00c09c90	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c09c90	_unattributed
+00c09d00	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	FindByKey	vfunc_17	CVtable_012b1b78
+00c09d20	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	IsEqual	Equal	CUnprovenCompare_00c09d20
+00c09d50	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	IsLess	Less	CUnprovenCompare_00c09d20
+00c09d70	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	IsKeyEqual	EqualToValue	CUnprovenCompare_00c09d20
+00c09d90	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	IsKeyLess	IsKeyLess	CUnprovenKeyedList_00c09d90
+00c09dc0	CItemList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1b78
+00c09de0	PKCTRList<CItem>	PKCTRList	PKCTRList<CListItem>::PKCTRList	PKCTRList<CListItem>
+00c09e00	PKCTRList<CItem>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1bc0
+00c09f30	CItemKeyList	~CItemKeyList	~CVtable_012b1c40	CVtable_012b1c40
+00c09f80	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c09f80	_unattributed
+00c09ff0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	FindByKey	vfunc_17	CVtable_012b1c40
+00c0a010	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	IsEqual	Equal	CUnprovenCompare_00c0a010
+00c0a040	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	IsLess	Less	CUnprovenCompare_00c0a010
+00c0a060	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	IsKeyEqual	EqualToValue	CUnprovenCompare_00c0a010
+00c0a080	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	IsKeyLess	IsKeyLess	CUnprovenKeyedList_00c0a080
+00c0a0a0	PKCTRList<CItem>	ForEach	Call_00c0a0a0	_unattributed
+00c0a0f0	PKCTRItemAdapter<CItem>	~PKCTRItemAdapter	SetMemberConst_00c0a0f0	_global
+00c0a120	PKCTRItemAdapter<CItem>	Visit	sub_00c0a120	_global
+00c0a140	PKCTRItemAdapter<CItem>	`scalar deleting destructor'	Slot19_ScalarDeletingDestructor	CVtable_012b1c40
+00c0a450	CItemKeyList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1c40
+00c0a4b0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1d50
+00c0a4f0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1d98
+00c0a5c0	CItemKeyList	CItemKeyList	CVtable_012b1c40	CVtable_012b1c40
+00c0a6d0	CItemDispatcher	CItemDispatcher	CVtable_012b1b78	CVtable_012b1b78
+00c10320	CItemDispatcher	~CItemDispatcher	IsAcceptButton	CNavButton
+00c104f0	CItemDispatcher	ReleaseBank	Handle	CMemberHandler_00c08940
+00c10720	CCollectAllItems	Visit	sub_00c10720	_gapscan
+00c1ec70	CItem	ReleaseBank	MatchesKey	CVisitedItem
+00c1ecf0	CItem	Contains	ContainsValue	CVisitedItem
+00c1ee00	CItemAction	CItemAction	CDateAndTime	CDateAndTime
+00c1f690	CHashedItem	GetKey	sub_00c1f690	_global
+00c1f6a0	CHashedItem	GetHash	sub_00c1f6a0	_global
+00c1f770	CKeyedItem	GetKey	sub_00c1f770	_global
+00c1f780	CKeyedItem	GetHash	sub_00c1f780	_global
+00c1f840	CKeyedRowItem	GetHash	GetKey	CKeyedRowItem
+00c1f900	CKeyedListItem	GetHash	GetKey	CKeyedListItem
+00c1f9c0	CKeyedTableItem	GetHash	GetKey	CKeyedTableItem
+00c1fa80	CHashedRowItem	GetHash	GetKey	CHashedRowItem
+00c1fb60	CHashedListItem	GetHash	GetKey	CHashedListItem
+00c1fc40	CHashedTableItem	GetHash	GetKey	CHashedTableItem

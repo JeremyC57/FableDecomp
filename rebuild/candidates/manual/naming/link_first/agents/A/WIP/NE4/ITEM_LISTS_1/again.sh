@@ -1,0 +1,2 @@
+# again.sh : (trial tree) puts the tree back to MORPHABLE_1 + CONTAINERS_1 and applies the edits of ITEM_LISTS_1
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; A=$(cat $L/treeA.path); cd $A; cp -r $L/keepA/src/. rebuild/src/; cp $L/incA.before_lists/libpk/{CItem.h,CItemList.h,PKCTRList.h,PKCTRKeyedList.h} rebuild/include/libpk/; cp $L/incA.before_lists/engine/CItemVisitor.h rebuild/include/engine/; cp -r $L/keepA/tests/. rebuild/tests/; python3 $KEEP/ITEM_LISTS_1/edit.py

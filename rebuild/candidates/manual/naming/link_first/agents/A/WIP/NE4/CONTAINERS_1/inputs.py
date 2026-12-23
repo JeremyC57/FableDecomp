@@ -10,6 +10,7 @@ for l in open(I+'/pairs.txt'):
     if len(q)==4 and (q[2],q[3]) not in P.setdefault(q[0],[]): P[q[0]].append((q[2],q[3]))
 out=[(a,lf[a][0],lf[a][1],a) for a in own if lf[a][0]!=lf[a][1]]
 for a in own: out+=[(a,o,n,T.get(n,'-')) for o,n in P.get(a,[])]
+out+=[('00c18c00',n,n,T[n]) for n in('?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z','?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z')]   # its unit gains InsertFixup: marker lines, so the builder compares the function and not the whole object
 for f,p in sorted(FUN.items()): out+=[(f,o,n,'-') for o,n in ([tuple(lf[p])] if lf[p][0]!=lf[p][1] else [])+P[p]]
 def w(n,h,L): open(I+'/'+n,'w').write('\t'.join(h.split())+'\n'+''.join('\t'.join(x)+'\n' for x in L))
 w(K+'.tsv','address family kind side route target_spelling owner_rows flags',[(a,'NE4','self','self','hand_port',lf[a][1],a,'') for a in own])
@@ -30,8 +31,9 @@ w('LABELS.tsv','address name evidence',[(a,'%s::%s'%cm(a),'descriptive (libpk, n
 man={l.split('\t')[0]:l.split('\t')[1:3] for l in open('rebuild/manifest/functions.tsv',errors='replace') if l[:8] in A}; ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read()
 mod={a:re.search(r"Address = '%s'\s+Module = '([^']*)'"%a,ps)[1] for a in A}
 w('MANIFEST_RELABEL.tsv','address module name manifest_name_now manifest_module_now',[(a,)+cm(a)+(man[a][0],man[a][1]) for a in sorted(A) if cm(a)!=(man[a][1],man[a][0])])
-w('CATALOG_EDITS.tsv','address field old new',[(a,'Module',mod[a],cm(a)[0]) for a in sorted(A) if mod[a]!=cm(a)[0]]+[('00c32f10','CompilerFlags','-','/O2 /Oy /W3 /EHsc')])
+w('CATALOG_EDITS.tsv','address field old new',[(a,'Module',mod[a],cm(a)[0]) for a in sorted(A) if mod[a]!=cm(a)[0]]+[('00c32f10','CompilerFlags','-','/O2 /Oy /W3 /EHsc'),('00c32b80','PassPattern','PROFILE_CAPTURE_OK','PASS_00c32b80')])
 st={l.split('\t')[0]:l.split('\t')[3] for l in open('rebuild/candidates/manual/naming/status/NAMES.tsv',errors='replace') if l.count('\t')>3}
 mv=[(a,'generated_linkonly' if desc.get(a) and re.search('_'+a,desc[a]) else st[a],'agree_descriptive') for a in A]+[(t,st[t],'agree_descriptive') for t in('012b2f0c','012b4e80','012b2db0')]
+mv+=[(f,st[f],'agree_std') for f in FUN]
 w('EXPECTED_MOVES.tsv','address from to',sorted(mv))
 print(len(own),'rows',len(out),'hand lines',len(mv),'moves')

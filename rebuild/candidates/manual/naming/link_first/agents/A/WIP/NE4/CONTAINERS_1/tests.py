@@ -140,6 +140,8 @@ O['00c32f10']=T('00c32f10','slot 14 of PKCTRArray: the destructor always runs, t
     return 0;
 }
 ''',pre=PRE,src='00c32bf0')
+PAT={a:'PASS_'+a for a in '00c18a40 00c18a50 00c18a60 00c18a70 00c32130 00c32140 00c32150 00c325e0 00c32f10'.split()}; PAT['00c32b80']='PASS_00c32b80'      # the PassPattern of their catalogue lines
+for a,p in PAT.items(): assert O[a].count('"%s_TEST PASS'%a)==1; O[a]=O[a].replace('%s_TEST PASS'%a,p)
 def main():
     for a,t in O.items(): open(t_(a),'w',newline='').write(t)
 if __name__=='__main__': main()

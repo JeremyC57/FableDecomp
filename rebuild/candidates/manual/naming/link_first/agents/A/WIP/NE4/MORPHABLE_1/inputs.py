@@ -35,6 +35,6 @@ man={l.split('\t')[0]:l.split('\t')[1:3] for l in open('rebuild/manifest/functio
 w('MANIFEST_RELABEL.tsv','address module name manifest_name_now manifest_module_now',[(a,H[a][0],H[a][1],man[a][0],man[a][1]) for a in sorted(H)])
 w('CATALOG_EDITS.tsv','address field old new',[(a,'Module',re.search(r"Address = '%s'\s+Module = '([^']*)'"%a,ps)[1],H[a][0]) for a in sorted(H)]+[(a,'CompilerFlags','-','/O2 /Oy /W3 /EHsc') for a in('00c17ad0','00c17af0','00c18a20')])
 w('HOME_CHANGE.tsv','address from to rule',[('00c17ad0','NODUPLICATES','ANY','inline-dtor header opt-in (EXTRA_RULES, confirmed form); coordinator 2026-12-23, dcca8461b7')])
-st={'00c17b10':'split_unknown','00c185b0':'split_unknown','00c18a20':'agree_unverified','00c17ad0':'standin','00c17af0':'standin','012b2dec':'split_fixable'}
-w('EXPECTED_MOVES.tsv','address from to',[(a,s,'agree_descriptive') for a,s in sorted(st.items())])
+st={'00c17b10':'split_unknown','00c185b0':'split_unknown','00c18a20':'agree_unverified','012b2dec':'split_fixable'}
+w('EXPECTED_MOVES.tsv','address from to',[(a,s,'agree_descriptive') for a,s in sorted(st.items())]+[('01211f10','agree_unverified','agree_std')]+[(a,'standin','agree_std') for a in('01211ffb','01212003','0121200e','01212019')])
 print(len(own),'rows',len(out),'hand lines')
