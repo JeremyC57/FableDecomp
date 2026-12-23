@@ -3070,3 +3070,4 @@ date	account	item	kind	status	note
 2026-12-23	B	007a16f0,008023a0,007a0d90	naming	claimed	B_STLHOMES_1: lightning beams and their callers
 2026-12-23	B	rebuild/include/engine/CIntelligentPointer.h	naming	claimed	B_STLHOMES_1: add-only opt-in, off by default
 2026-12-23	B	rebuild/include/engine/CTCTargetingPlayer.h	naming	claimed	B_STLHOMES_1: add-only opt-in, off by default
+2026-12-23	B	00655c13,00655f8b,0065617d,00693250,006f9f90,006fd170,0071f5e0,00720cb0,007366c0,00738720,00738810,00738c20,00744d00,00746260,0076cc00,0076d1b0,0076d6f0,0086d530,0086d5a0,0086e4b0,0086ea80,008f4aa0,008f4b00,0090f110	naming	claimed	B_MELEEVEC_1 (plan O2_2 of the original lists)
