@@ -1,0 +1,5 @@
+old	new	address	note
+?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7400	the self (respell_batch)
+?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7430	the self (respell_batch)
+?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7440	the self (respell_batch)
+?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7460	the self (respell_batch)
