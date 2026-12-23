@@ -1,0 +1,36 @@
+address	field	old	new
+0040e9a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0040e9a0	Module	_global	std
+0040eac0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004117c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004117c0	Module	std::vector	std::vector<CActionInputControl>
+00411db0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00411db0	Module	std::vector	std::vector<CActionInputControl>
+00470bf0	Module	std::vector<pair<unsigned long, CDefString>>	std::vector<std::pair<unsigned long, CDefString> >
+0047c140	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0047c140	Module	std::vector	std::vector<CHeroLogBook::CHeroLogBookEntry>
+004edd13	Module	std::vector<CPrizeScoreDef,std::allocator<CPrizeScoreDef> >	std::vector<CPrizeScoreDef>
+00526e40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00526fe0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00526fe0	Module	_global	std
+00527bb0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00527c10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0052a960	Module	std	std::vector<ThingLList>
+0052b9d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0052b9d0	Module	std	std::vector<CThingTypeInfo>
+00674030	Module	std::vector<pair<EExpressionType, CEntry> >	std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >
+00720f40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00720f40	Module	std::vector	std::vector<std::pair<CSkeletalMorphs::CEntry, float> >
+00755350	Module	std::vector	std::vector<std::pair<float, CAnimationEntry const *> >
+00758220	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00759290	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00759290	Module	std::vector	std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >
+0081c160	Module	std::vector	std::vector<CSkeletalMorphs::CEntry>
+008f6bb0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+008f6bb0	Module	std::vector	std::vector<CHeightMapCell>
+0098d240	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0098d240	Module	std::vector	std::vector<C4DVector>
+009e3330	Module	std::vector	std::vector<CVertexBufferWin32 *>
+00ae5a30	Module	std::vector	std::vector<C3DVertexBlend2>
+00ae6a70	Module	std::vector	std::vector<C3DQuad2>
+00b43e10	Module	std::vector	std::vector<CEngineMap *>

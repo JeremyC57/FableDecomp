@@ -1,0 +1,2 @@
+start	length	name	evidence
+0042a990	39	CCharString::operator<	B_CHARLESS_1: FableWin.pdb; 16-byte boundary after padding that follows the ret of 0x0042A961; extent = the tail jump before the next start 0x0042A9B7; gap line of rebuild/manifest/manifest-gaps.tsv

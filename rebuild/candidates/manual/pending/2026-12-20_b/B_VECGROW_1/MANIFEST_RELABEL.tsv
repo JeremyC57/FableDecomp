@@ -1,0 +1,22 @@
+address	module	name	manifest_name_now	manifest_module_now
+0040e9a0	std	fill	_Fill<CHeroMarriageInfo*,CHeroMarriageInfo>	std
+0040ff80	std	__uninitialized_copy	__uninitialized_copy<SCameraTagEntry*,SCameraTagEntry*>	std
+004117c0	std::vector<CActionInputControl>	_M_insert_overflow	_M_insert_overflow	std::vector
+00411db0	std::vector<CActionInputControl>	_M_fill_insert	_M_fill_insert	std::vector
+00470bf0	std::vector<std::pair<unsigned long, CDefString> >	_M_insert_overflow	vector_insert_reallocate_8byte_pair	std::std
+0047c140	std::vector<CHeroLogBook::CHeroLogBookEntry>	_M_insert_overflow	_M_insert_overflow	std::vector
+004edd13	std::vector<CPrizeScoreDef>	_M_insert_overflow	_M_insert_overflow	std::vector<CPrizeScoreDef,std::allocator<CPrizeScoreDef> >
+00526fe0	std	__copy_backward	CopyBackward_SNamedPair0C_00526fe0	_global
+0052a960	std::vector<ThingLList>	_M_insert_overflow	_M_insert_overflow	FableVector_0052a960::vector<FableVector_0052a960::pair<unsigned int, unsigned int>>
+0052b9d0	std::vector<CThingTypeInfo>	_M_fill_insert	vector_InsertN_ComplexElements_Dup	std::std
+00674030	std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<pair<EExpressionType, CEntry> >
+00720f40	std::vector<std::pair<CSkeletalMorphs::CEntry, float> >	_M_insert_overflow	_M_insert_overflow	std::vector
+00755350	std::vector<std::pair<float, CAnimationEntry const *> >	_M_insert_overflow	_M_insert_overflow	std::vector
+00759290	std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >	_M_fill_insert	_M_fill_insert	std::vector
+0081c160	std::vector<CSkeletalMorphs::CEntry>	_M_insert_overflow	_M_insert_overflow	std::vector
+008f6bb0	std::vector<CHeightMapCell>	_M_insert_overflow	_M_insert_overflow	std::vector<CHeightMapCell, std::allocator<CHeightMapCell>>
+0098d240	std::vector<C4DVector>	_M_insert_overflow	_M_insert_overflow	std::vector<C4DVector, std::allocator<C4DVector>>
+009e3330	std::vector<CVertexBufferWin32 *>	_M_insert_overflow	_M_insert_overflow	std::vector
+00ae5a30	std::vector<C3DVertexBlend2>	_M_allocate_and_copy	_M_allocate_and_copy<C3DVertexBlend2 const *>	std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2>>
+00ae6a70	std::vector<C3DQuad2>	_M_insert_overflow	_M_insert_overflow	std::vector
+00b43e10	std::vector<CEngineMap *>	_M_insert_overflow	_M_insert_overflow	std::vector
