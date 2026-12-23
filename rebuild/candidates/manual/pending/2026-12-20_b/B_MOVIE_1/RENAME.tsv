@@ -1,0 +1,5 @@
+old	new	address	note
+??_7CMovie@NUISystem@@6BCComponentInterface@1@@	??_7CMovie@NUISystem@@6BCUIInterface@1@@	005482d0	the call / reference to 0x0124881C (respell_batch)
+??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	??_7CMovie@NUISystem@@6BCObserver@1@@	005482d0	the call / reference to 0x012487F4 (respell_batch)
+??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	??_7CMovie@NUISystem@@6BCActionParam@1@@	005482d0	the call / reference to 0x012487EC (respell_batch)
+?IsPlaying@CMovieRecoveredTail@@QBE_NXZ	?IsPlaying@CMovie@NUISystem@@UAE_NXZ	00548520	the self (respell_batch)

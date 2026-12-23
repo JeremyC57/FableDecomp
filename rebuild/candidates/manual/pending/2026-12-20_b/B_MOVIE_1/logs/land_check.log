@@ -1,0 +1,96 @@
+[gate_slot] slot 1 06:46:16 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_b7/rebuild/candidates/manual/pending/2026-12-22_b7/B_MOVIE_1 $S/p9_b7/gate/B_MOVIE_1
+[step 0] 06:46:18 +1s
+[step 0b] 06:46:37 +20s
+[step 0e] 06:46:41 +24s
+header snapshot: 5 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 06:46:41 +24s
+include_gate: 5 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 9 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 06:46:45 +28s
+header policy: 5 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 06:46:46 +29s
+catalog edits 1
+oracle edits 0
+rows: 0; owners: 4
+[step 2] 06:46:46 +29s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 1 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 06:46:48 +31s
+strict headers: 4 rows, 1 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 4 owners, 0 the regrade refuses
+[step 3] 06:46:51 +34s
+table lines 4 to apply; 0 adds already in the table
+{'rewitness': 3, 'add': 1} misses 0
+multi-target before 29 after 29 new []
+self_symbols lines added 2 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 788, now 788; widened or new 0
+respelt selves 3; descriptive lines left on an old spelling 0
+no-home bookings added 1 (already present 0 )
+names with several addresses: 29 (HEAD 29)
+[step 3d] 06:46:52 +35s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14256 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?IsPlaying@CMovieRecoveredTail@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 06:46:58 +41s
+# residual binders: 0
+[step 4] 06:46:58 +41s
+regrade 6 / 6 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 06:47:13 +56s
+CALLTARGETS B_MOVIE_1: 12 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4b] 06:47:14 +57s
+header includers to check 13 via 1 headers
+header equivalence: 13 includers, 1 differ (kit rows only: yes)
+[step 4w] 06:47:18 +61s
+datum witnesses: none
+[step 4p] 06:47:18 +61s
+einit proc anchors: none; einit thunks: none
+[step 5] 06:47:18 +61s
+005482d0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+005482d0 no-home pick-any copies gained 11: booked and graded EQ 1, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+00548520 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00548530 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+00548530 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00548530 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+00548530 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00548540 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+00548540 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00548540 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+00548540 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 15 NOADDR 33 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 22 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 06:47:30 +73s
+vtgate2: 3 objects with a vftable, 3 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 06:47:41 +84s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 2 of the 3 new selves (orphan cache census)
+strong-definition pre-check: 4 row objects, 15 self hits compiled, 0 clashes, 9 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 3 new selves (0 homes define no copy, 0 anonymous-namespace), 7 candidate objects read (2 landed compiled, 0 not compilable), 2 define the self: 2 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:47:59 +102s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 06:47:59 +102s
+rename equality 00548520: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 06:48:01 +104s
+leaf equality 005482d0: LEAFEQ PASS (120 bytes, 10 relocations, map 4 lines)
+leaf equality 00548530: LEAFEQ PASS (8 bytes, 1 relocations, map 1 lines)
+leaf equality 00548540: LEAFEQ PASS (8 bytes, 1 relocations, map 1 lines)
+[step 7b] 06:48:04 +107s
+owner link: 4 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+[step 8] 06:48:06 +109s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 06:48:24 +127s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 06:48:24 +127s
+[step end] 06:48:24 +127s
+steps (s): 0=19 0b=4 0e=0 1=4 1e=1 1b=0 2=2 2b=3 3=1 3d=6 3b=0 4=15 4c=1 4b=4 4w=0 4p=0 5=12 6=11 6b=18 7=0 7c=2 7d=3 7b=2 8=18 9=0 10=0 total=127
+KIT_B_MOVIE_1_GATES_PASS
