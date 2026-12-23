@@ -4316,3 +4316,4 @@ date	account	item	kind	status	note
 2026-12-23	C	005ac10e	naming	claimed	C_ATEXIT_2: one existing opt-in (B's yes in the log)
 2026-12-23	C	00daf080	naming	claimed	C_MOVIEDTOR_1: one line (B's yes in the log)
 2026-12-23	C	00d13580,00e55ce0	naming	claimed	the ~CSpawnedFuncBase kits: one generated line (B's yes in the log)
+2026-12-23	B	rebuild/include/engine/CConsoleCommandBase.h	naming	claimed	B_CALLERNAMES_7 (being built) adds one opt-in; then C for C_CONSOLE_1

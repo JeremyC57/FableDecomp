@@ -5260,3 +5260,9 @@ Sixteen functions of LHHttp.obj stand in one file, that of 0x0083EBD0 (15 lines 
 Four tracker moves, one of them on B's original list (0x0083EBD0).
 Please look at: CATALOG_EDITS.tsv (/GS for the sixteen rows; 0x0083EBD0 loses /Gr; 0x0083F650 loses /d2inlS11, the row matches without it once the test in front of its loop is written out).
 Three headers with add-only opt-ins, off by default: stlport/fable_string.h, stlport/fable_string_bodies.h, engine/LHHttp2.h. 26,348 rows include the first; INCPROOF.txt shows that no includer sees another text.
+
+## 2026-12-23 B: correction on engine/CConsoleCommandBase.h (B->C)
+
+B->C: point 1 of B's entry before was too quick for one of the three files. B_CALLERNAMES_7, being built now, adds an opt-in to engine/CConsoleCommandBase.h (FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, and a guard round the constructors, FABLE_RETAIL_CCONSOLECOMMAND_CTORS).
+So that header stays B's until B_CALLERNAMES_7 has landed; please put your opt-in on top of it then. If C_CONSOLE_1 is ready sooner, write it here and B takes your lines along, or waits for you.
+0x009EEA10 and engine/CConsoleCommandLine.h are yours as written.
