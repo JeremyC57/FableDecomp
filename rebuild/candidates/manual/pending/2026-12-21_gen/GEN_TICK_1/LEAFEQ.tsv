@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	?Tick@CAudioResources@@UAEXXZ	?Release@COwner_00c1c110@@QAEXXZ	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ
+00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	?Tick@CAudioResources@@UAEXXZ	?Close@CDevice_00c1c110@@QAEXXZ	?TimerUpdate@CSoundSystem@@QAEXXZ
+00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	?Tick@CAudioResources@@UAEXXZ	__ehhandler$?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	__ehhandler$?Tick@CAudioResources@@UAEXXZ
+01212460	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	?Tick@CAudioResources@@UAEXXZ
+00c092d0	?Close@CPixelShader_00c092d0@@QAEXXZ	?TimerUpdate@CSoundSystem@@QAEXXZ	?Finish@CTarget_00c092d0@@QAEXXZ	?Update@CSoundPlayer@@QAEXXZ
+00c092d0	?Close@CPixelShader_00c092d0@@QAEXXZ	?TimerUpdate@CSoundSystem@@QAEXXZ	?Shutdown@CPixelShader_00c092d0@@QAEXXZ	?Update@CSoundSystem@@QAEXXZ
+00c092d0	?Close@CPixelShader_00c092d0@@QAEXXZ	?TimerUpdate@CSoundSystem@@QAEXXZ	__ehhandler$?Close@CPixelShader_00c092d0@@QAEXXZ	__ehhandler$?TimerUpdate@CSoundSystem@@QAEXXZ
+01210b6c	?Close@CPixelShader_00c092d0@@QAEXXZ	?TimerUpdate@CSoundSystem@@QAEXXZ
+00c15c70	?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	?Update@CSoundPlayer@@QAEXXZ	__ehhandler$?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	__ehhandler$?Update@CSoundPlayer@@QAEXXZ
+01211c18	?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	?Update@CSoundPlayer@@QAEXXZ

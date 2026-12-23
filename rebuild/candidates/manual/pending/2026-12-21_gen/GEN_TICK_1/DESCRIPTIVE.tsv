@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+add	00c1c110	?Tick@CAudioResources@@UAEXXZ	style	libpk has no PDB and no RTTI. The only slot of the class table 0x012B3290 of CAudioResources, which the landed rows 0x00C1C230 and 0x00C1C700 emit with the slot name Tick (libpk/CAudioResources.h): the target of the 50 Hz timer.
+add	00c092d0	?TimerUpdate@CSoundSystem@@QAEXXZ	style	libpk has no PDB and no RTTI. Called by CAudioResources::Tick with the owner of the event manager, a CSoundSystem; runs CSoundSystem::Update when the next update is due.
+add	00c15c70	?Update@CSoundPlayer@@QAEXXZ	style	libpk has no PDB and no RTTI. Called with the player of the sound system (+0x60); updates its instance manager (+0x08, as in the landed members of the class).

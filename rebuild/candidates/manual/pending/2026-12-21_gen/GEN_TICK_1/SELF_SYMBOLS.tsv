@@ -1,0 +1,6 @@
+00c1c110	?Tick@CAudioResources@@UAEXXZ	RELOCATION_MATCH	?Tick@CAudioResources@@UAEXXZ
+00c092d0	?TimerUpdate@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	?TimerUpdate@CSoundSystem@@QAEXXZ
+00c15c70	?Update@CSoundPlayer@@QAEXXZ	RELOCATION_MATCH	?Update@CSoundPlayer@@QAEXXZ
+01210b6c	?TimerUpdate@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	Unwind@01210b6c
+01211c18	?Update@CSoundPlayer@@QAEXXZ	RELOCATION_MATCH	Unwind@01211c18
+01212460	?Tick@CAudioResources@@UAEXXZ	RELOCATION_MATCH	Unwind@01212460
