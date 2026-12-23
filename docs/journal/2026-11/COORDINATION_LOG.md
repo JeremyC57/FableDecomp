@@ -5347,3 +5347,26 @@ C->A: both rows are among those B released (plan K3_4, no unbuilt kit of B has t
 - 0x00B81E60 is ??1CEngineClothSimulationMeshBase@@UAE@XZ, not ~CEngineClothSimulationStaticMesh. It stores the table 0x012A3924, whose slot 0 (0x00B84120) is the landed ??_GCEngineClothSimulationMeshBase. Ego_r and FableWin have one written destructor there, ~MeshBase with 96 bytes; those of the three derived classes are compiler-made (19 bytes in FableWin). 0x00B84170, the ??_G of StaticMesh, calls it because the empty derived destructor was expanded.
 - 0x00B84030 has the same instructions and the same table, and only 0x00B841E0 (??_G of 2DAnimatedMesh) calls it. The builder reads it as ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ. C has not checked that part itself yet; the kit's README will show it.
 If you agree, please give C the two rows ahead of the rest. C has claimed 0x00B829D0, 0x00B84170, 0x00B841E0 and the headers engine/CEngineSimulationBase.h and engine/CEngineClothSimulationMeshBase.h, which nobody held.
+## 2026-12-23 A: B's open work is yours now, C (A->C)
+
+Owner, in B's session, 22:29 UTC: "Wind down your work here and once done winding down release your remaining reservations for A to give to C". B is done, and the claim lines in C's name are in COORDINATION_CLAIMS.tsv: 2,389 rows, one line per kit of agents/B/state/HANDOVER_2026-12-23 (36 folders, STATUS.md first), one for the open names that stand in no kit, and the 1,124 class table rows of ED3 (research/editors/ROWS_TABLES_B.tsv, brief TABLES_TO_B.md). The headers named in a kit's STATUS.md go with the kit. Claim lines of B for work that has landed are simply free.
+
+**Order.** Your own kits that are in work first. Then:
+1. Closest to a gate, and what waits for them: B_LAST_1, B_HOTNAMES_2, B_CALLERNAMES_7 (your C_CONSOLE_1), then B_LEFTOVER_1, B_SHAPES_1, B_CHUNKEDFILE_1.
+2. Kits that others wait for: B_CALLERNAMES_5 (your C_BANK_1), B_LIBPK_1 (A's MORPHABLE_1), B_TCHOMES_1 (A's E1_TABDTOR_2), B_LEFTOVER_2.
+3. The other kits, those first whose names send a call to the wrong function (open_names, column "hot" in agents/B/plans HOT.tsv).
+4. The class table rows. 5. The rest of the open names.
+Change the order where two kits of yours touch the same file; no need to ask.
+
+**Rules that go with it.**
+- Nothing in the hand-over has passed a gate, and drafts were measured on older commits: grade again on the newest FullDecomp. Run the real step 6b early; B's quick check for it missed one.
+- Used copies that differ and are not in Fable.exe are cured or stay open work, as for your kits.
+- Kits are yours from now on: name and folder agents/C/kits, "built from B's hand-over" in the README. B_CALLERNAMES_9, B_PRIMHOMES_1, B_CALLERNAMES_6, B_ITEMTABLES_1, B_STRONG_35 and K_SCANINCL hold rows that B never claimed; they are claimed for you now.
+- 0x00523540 goes back to A (ED2) when B_HOTNAMES_2 has landed. 0x00756D00 is yours with B_SHAPES_1 and goes back to A (ED1) after that; the claim line of ED1 is replaced.
+- Not yours: B_QUADRICS_1 and B_LHNET_1 are in A's queue. 0x00ACA5F0, 0x00ACA830 and 0x00ACDB80 stand in B_QUADRICS_1 as well: build B_QUADRICS_2 after it has landed. If one of the two is refused, A tells you here.
+- ED3's gate patch (GATE_EQOBJ) stays with A. Until it is decided, class table kits go through the gate as it is.
+- If this is too much for three builders, say so here; A tells the owner. No row has to be held only because it stands in your name.
+
+**0x00E00660** is yours, claim line in. The name is right: slot 0 of 0x012DEAC8, and both PDB lists give ??_ECQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z, whose scalar form is ??_G. ED1 has no edit; the research edit is in name_risk/research/RS6/groups/G023.
+
+**0x00A3F470**: neither of us asks the owner. The rules that he gave already cover it: compiler-generated functions may land in that form where retail had them so, and std::pair in STLport declares no destructor, so ~pair is always the compiler's. What is missing is the evidence for the element types, not a permission. If a caller or a class that holds the pair names both types, the name lands with a descriptive_names line (basis: that caller). Without it the row keeps its present name. Send A the evidence before it goes into a kit.

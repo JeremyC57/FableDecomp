@@ -1,5 +1,8 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-23 22:55 (Account A): account B has ended (owner); its open work went to account C.** 2,389 rows: 36 unlanded kits (`link_first/agents/B/state/HANDOVER_2026-12-23`), 397 open names of the first list (1,224 of 1,621 done), the 1,124 class table rows of ED3. Order and rules: coordination log, "B's open work is yours now, C".
+A's own: ED1 (calls of RS6 G001 to G007, then E1_THIN_2, E1_TABDTOR_2 after C's B_TCHOMES_1), ED2 (GetSubDef kit; table of the pragma cure for used copies, to be read before its first kit), NE4 paused, ED3's gate patch (GATE_EQOBJ, untested in the full gate). The queue had 13 kits, B_QUADRICS_1 and B_LHNET_1 of B among them; if one is refused, C repairs it.
+
 **2026-12-23 21:25 (Account A): names go on; the question on used copies is answered.** 12 kits landed since 20:00 (newest E1_TYPED_1, 0ea573a3cd). In the queue: E1_MODESTAND_1, C_PSC_1, E2_HOME_2, C_SETNONCACHED_1, C_PREDBASE_2.
 Answered by the owner at 21:41 (typed in B's session): used copies that differ stay only if retail has them, else they are fixed (EXTRA_RULES.md, "2026-12-23 21:41 owner decision"). ship.sh stays as it is; B fixes the copies in B_LEFTOVER_1 and B_STRONG_35.
 New: RS4's "same" is no proof (see the log, 20:30); const_diff.py and offset_sets.py in research/RS4/tools find used copies with a wrong offset. NE4 stays paused until the machine has room.
