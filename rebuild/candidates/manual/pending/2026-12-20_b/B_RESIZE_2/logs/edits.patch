@@ -1,0 +1,1307 @@
+diff --git a/rebuild/include/engine/C3DTriangle2.h b/rebuild/include/engine/C3DTriangle2.h
+index c4752a97f4..b78eb77e79 100644
+--- a/rebuild/include/engine/C3DTriangle2.h
++++ b/rebuild/include/engine/C3DTriangle2.h
+@@ -26,6 +26,11 @@ public:
+     // in retail: the row writes the ten triangles' indices as in-order immediate word stores.
+     void SetVertexIndex(unsigned long index, unsigned short value) { VertexIndex[index] = value; }
+ #endif
++#ifdef FABLE_RETAIL_C3DTRIANGLE2_DEFAULT_CTOR
++    // Opt-in (row 0x00ABD280 C3DMeshFileTrianglesChunk::ReadFromFile): FableWin.pdb 0x02E67070 ??0C3DTriangle2@@QAE@XZ, an empty body: T() leaves
++    // the element unwritten.
++    C3DTriangle2() {}
++#endif
+ private:
+     unsigned short VertexIndex[3];
+ };
+diff --git a/rebuild/include/engine/CMapInfo.h b/rebuild/include/engine/CMapInfo.h
+index 1c0c27d070..28f7e19d99 100644
+--- a/rebuild/include/engine/CMapInfo.h
++++ b/rebuild/include/engine/CMapInfo.h
+@@ -26,10 +26,17 @@ public:
+ #ifdef FABLE_RETAIL_CMAPINFO_LOADBINARY
+  // Retail opt-in (chunk 1013b, row 0x00507650): Ego_r.pdb ??0CMapInfo@@QAE@XZ, ??0CMapInfo@@QAE@ABV0@@Z and
+  // ?LoadBinary@CMapInfo@@QAEXAAVCDataInputStream@@@Z (retail 0x004FB4F0), out of line.
++#ifndef FABLE_RETAIL_CMAPINFO_CLEAR_CTOR
+  CMapInfo();
++#endif
+  CMapInfo(const CMapInfo& other);
+  void LoadBinary(CDataInputStream& stream);
+ #endif
++#ifdef FABLE_RETAIL_CMAPINFO_CLEAR_CTOR
++ // Opt-in (row 0x0051BE20 vector<CMapInfo>::resize): Ego_r.pdb ??0CMapInfo@@QAE@XZ with its body visible (home 0x004FDE50) and ?Clear@CMapInfo@@QAEXXZ.
++ CMapInfo() { Clear(); }
++ void Clear();                                               // 0x004FDDE0
++#endif
+ #ifdef FABLE_RETAIL_CMAPINFO_SAVEBINARY
+  // Opt-in (agent BEH54, 2026-12-07, row 0x004FBDE0 CWorldMap::SaveWorldToBinaryFile): Ego_r.pdb 0x004CEA50 / FableWin.pdb 0x01C9FCF0
+  // ?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z, out of line in retail (0x004FB3E0). Declaration only.
+@@ -37,4 +44,10 @@ public:
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(34, sizeof(CMapInfo)==72);
++#ifdef FABLE_RETAIL_CMAPINFO_VECTOR_RESIZE_VALUE_DECL
++// Opt-in (row 0x00507650 CWorldMap::LoadWorldFromBinaryFile): vector<CMapInfo>::resize(n, x) declared only, for a caller that needs the shared
++// template bodies of its other vectors in view. Out of line in retail at 0x0051B770 (landed; 105 bytes).
++#include "stlport/fable_containers.h"
++namespace std { template<> void vector<CMapInfo>::resize(size_type n, const CMapInfo& x); }
++#endif
+ #endif
+diff --git a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476123.cpp b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476123.cpp
+index 59a480d45b..2faf3b31f4 100644
+--- a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476123.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476123.cpp
+@@ -1,68 +1,15 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of retail 0x00476123
+-// CArray<std::pair<unsigned_long,...> >::push_back  (manifest label);
+-// the body is the classic resize(_Newsize, const T&) dispatch, identical in
+-// shape to the stride-8 sibling 0x00475e92 but with a 0x50-byte (80-byte)
+-// element, so pointer subtraction lowers to a signed `idiv 0x50` instead of a
+-// `sar` and the begin()+index address math lowers to `lea [esi+esi*4]; shl 4`
+-// (index*5*16 == index*0x50).
+-//
+-// Retail disasm (annotated):
+-//   mov ebx,[ecx+4]       ; _Last   (this+0x04)
+-//   mov edi,[ecx]         ; _First  (this+0x00)
+-//   mov eax,ebx; sub eax,edi ; byte span (_Last-_First)
+-//   push 0x50; cdq; pop esi; idiv esi ; size() = span/0x50  (signed idiv)
+-//   mov esi,[esp+0x10]    ; _Newsize (stack arg 1)
+-//   cmp esi,eax; jae INSERT   ; _Newsize < size() -> ERASE else INSERT
+-// ERASE:
+-//   lea eax,[esi+esi*4]; shl eax,4 ; _Newsize*0x50
+-//   push ebx              ; end()
+-//   add eax,edi           ; begin()+_Newsize
+-//   push eax
+-//   call erase(begin()+_Newsize, end())   ; this in ecx (kept)
+-//   jmp END
+-// INSERT:
+-//   mov ebx,[ecx+4]       ; _Last reloaded (end())
+-//   push [esp+0x14]       ; &_Val (const T& reference, one dword)
+-//   mov eax,ebx; sub eax,edi
+-//   push 0x50; pop edi; cdq; idiv edi ; size() recomputed
+-//   sub esi,eax           ; _Newsize - size()
+-//   push esi
+-//   push ebx              ; end()
+-//   call _Insert_n(end(), _Newsize-size(), _Val)  ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; pop ebx; ret 8
+-//
+-// Element stride is 0x50 bytes.  _Val is passed by const reference (single dword
+-// pushed; ret 8).  erase / _Insert_n are members of the same container (this in
+-// ecx), declared but not defined here so cl emits the direct relocation-masked
+-// calls with ecx preserved as `this`.
+-
+-// 0x50-byte POD element (std::pair<unsigned long, big-payload>).  sizeof == 0x50
+-// forces the signed idiv for pointer subtraction and the lea/shl for scaling.
+-struct Elem {
+-    unsigned long m[20];   // 20 * 4 == 0x50 bytes
+-};                         // sizeof == 0x50
+-
+-struct CArrayElem {
+-    Elem* _First;  // +0x00
+-    Elem* _Last;   // +0x04
+-
+-    Elem* begin() const { return _First; }
+-    Elem* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_0047616e(Elem* _F, Elem* _L);
+-    void _Insert_n_00476212(Elem* _Where, unsigned int _Count, const Elem& _Val);
+-
+-    void resize(unsigned int _Newsize, const Elem& _Val);
+-};
+-
+-void CArrayElem::resize(unsigned int _Newsize, const Elem& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_0047616e(begin() + _Newsize, end());
+-    else
+-        _Insert_n_00476212(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CQuickAccessItemButtonGuiDef>::resize(unsigned int new_size, const CQuickAccessItemButtonGuiDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00476123, 75 bytes, `ret 8`. Caller: 0x00476024. Callees: erase(first, last) 0x0047616E, _M_fill_insert(pos, n, x) 0x00476212.
++// Name: STLport 4.6 _vector.h with the element type of its caller (80-byte elements: size() is a real signed idiv by 50h, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CQUICKACCESSITEMBUTTONGUIDEF
++#include "fable_string.h"
++#include "engine/CQuickAccessItemButtonGuiDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CQuickAccessItemButtonGuiDef>::resize(unsigned int, const CQuickAccessItemButtonGuiDef&);
+diff --git a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00477dea.cpp b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00477dea.cpp
+index 4e5e776049..e53ba9ae2b 100644
+--- a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00477dea.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00477dea.cpp
+@@ -1,74 +1,15 @@
+-#pragma optimize("s",on)
+-// Genuine C++ decompilation of retail 0x00477dea
+-// CArray<std::pair<unsigned_long, ...> >::push_back  (manifest label); the body
+-// is the classic MSVC vector resize(_Newsize, const T&) dispatch, identical in
+-// shape to the byte-matched sibling 0x00475e92 -- only the element STRIDE differs
+-// (0x88 = 136 bytes here vs 8 there), which forces a real signed idiv instead of
+-// a sar for size().
+-//
+-// Retail disasm mapped to source:
+-//   mov eax,[ecx+4]        ; _Last   (this+0x04)
+-//   push ebx
+-//   mov ebx,[ecx]          ; _First  (this+0x00)  -> held in ebx across branch
+-//   push esi; push edi
+-//   sub eax,ebx            ; _Last - _First  (byte span)
+-//   mov edi,0x88           ; stride constant
+-//   cdq                    ; sign-extend for idiv
+-//   mov esi,edi            ; scratch divisor = stride
+-//   idiv esi               ; eax = size() = (_Last-_First)/0x88
+-//   mov esi,[esp+0x10]     ; _Newsize (stack arg 1)
+-//   cmp esi,eax; jae INSERT_N ; _Newsize < size() -> ERASE, else INSERT_N
+-// ERASE (index < size):
+-//   push [ecx+4]           ; end()
+-//   imul esi,esi,0x88      ; _Newsize*0x88
+-//   add esi,ebx            ; begin() + _Newsize
+-//   push esi
+-//   call erase(begin()+_Newsize, end())     ; this in ecx (kept)
+-//   jmp END
+-// INSERT_N (index >= size):
+-//   mov eax,[ecx+4]; sub eax,ebx; cdq; idiv edi ; size() recomputed (edi still 0x88)
+-//   push [esp+0x14]        ; &_Val (const T& reference, one dword)
+-//   sub esi,eax            ; _Newsize - size()
+-//   push esi
+-//   push [ecx+4]           ; end()
+-//   call _Insert_n(end(), _Newsize-size(), _Val)  ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; pop ebx; ret 8
+-//
+-// The stride 0x88 is materialized as `mov edi,0x88` then copied to esi for the
+-// first divisor because cl keeps the constant live in edi to reuse as the second
+-// idiv divisor on the insert path (no reload of `first`).  `_First` stays in the
+-// callee-saved ebx because it is read in BOTH branches; `_Newsize` stays in esi
+-// (also callee-saved) for the same reason.  erase / _Insert_n are out-of-line
+-// members of the same container (this in ecx) so cl emits direct,
+-// relocation-masked calls with ecx preserved as `this`; declared but not defined
+-// here.  _Val is passed by const reference (single dword pushed; ret 8).
+-
+-struct Pair {
+-    // std::pair<unsigned long, ...>; whole element is 0x88 bytes wide.
+-    unsigned long first;   // +0x00
+-    unsigned char rest[0x84]; // +0x04 .. +0x87  (payload, opaque here)
+-};                          // sizeof == 0x88
+-
+-struct CArrayPair {
+-    Pair* _First;  // +0x00
+-    Pair* _Last;   // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this (masked).
+-    void erase_00477e36(Pair* _F, Pair* _L);
+-    void _Insert_n_00477e8e(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void push_back(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::push_back(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_00477e36(begin() + _Newsize, end());
+-    else
+-        _Insert_n_00477e8e(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CEngineLocalDetailObjectDef>::resize(unsigned int new_size, const CEngineLocalDetailObjectDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00477DEA, 76 bytes, `ret 8`. Caller: 0x00477CD2. Callees: erase(first, last) 0x00477E36, _M_fill_insert(pos, n, x) 0x00477E8E.
++// Name: STLport 4.6 _vector.h with the element type of its caller (136-byte elements: size() is a real signed idiv by 88h, held in edi for both divisions, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINELOCALDETAILOBJECTDEF
++#include "fable_string.h"
++#include "engine/CEngineLocalDetailObjectDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CEngineLocalDetailObjectDef>::resize(unsigned int, const CEngineLocalDetailObjectDef&);
+diff --git a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00478be4.cpp b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00478be4.cpp
+index 41538d8d86..3a4b271df7 100644
+--- a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00478be4.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00478be4.cpp
+@@ -1,53 +1,15 @@
+-#pragma optimize("s",on)
+-// Genuine-C++ reconstruction of retail 0x00478be4:
+-// CArray<std::pair<unsigned_long,...> >::push_back -- the manifest labels it
+-// "push_back" but the body is the classic std vector-style
+-// resize(_Newsize, const T&) dispatch, element stride 0x48 == 72 bytes.
+-//
+-// this (ecx) is a {first,last} range header:
+-//   [ecx+0x00] = _First  (begin pointer)
+-//   [ecx+0x04] = _Last   (end pointer)
+-// stack args after the 3 register saves: _Newsize @ [esp+0x10], &_Val @ [esp+0x14].
+-//
+-// count() = (_Last - _First) / 0x48  is a signed pointer-difference division.
+-// Because 72 is not a power of two, VC7.1 under /O2 would strength-reduce the
+-// divide to a reciprocal magic-multiply (imul 0x38e38e39 + shifts).  Retail
+-// instead emits a real `push 0x48; cdq; pop reg; idiv reg`, which VC7.1 produces
+-// only when size-optimising the divide -- hence the file-scope
+-// #pragma optimize("s",on) (the same technique the landed genuine sibling
+-// 0x00475e92 uses).  That makes the compiler materialise the 0x48 divisor into a
+-// register via push-imm8/pop and do a true signed idiv, matching the retail bytes.
+-//
+-// Dispatch:
+-//   _Newsize <  size() : erase(begin() + _Newsize, end())           [callee A]
+-//   _Newsize >= size() : _Insert_n(end(), _Newsize - size(), _Val)  [callee B]
+-// erase / _Insert_n are members of the same container (this in ecx), declared
+-// but not defined here, so cl emits the direct relocation-masked calls with ecx
+-// preserved as `this`.  The slot address begin()+_Newsize on a 72==9*8 stride is
+-// built with the two-LEA chain (lea [esi+esi*8] = *9 ; lea [edi+eax*8] = first +
+-// idx*72), exactly as retail.
+-
+-struct Elem { char _pad[0x48]; };   // sizeof == 72
+-
+-struct CArrayElem {
+-    Elem* _First;   // +0x00
+-    Elem* _Last;    // +0x04
+-
+-    Elem* begin() const { return _First; }
+-    Elem* end()   const { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this (kept).
+-    void erase_00478c2d(Elem* _F, Elem* _L);
+-    void _Insert_n_00478c79(Elem* _Where, unsigned int _Count, const Elem& _Val);
+-
+-    void resize(unsigned int _Newsize, const Elem& _Val);
+-};
+-
+-void CArrayElem::resize(unsigned int _Newsize, const Elem& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_00478c2d(begin() + _Newsize, end());
+-    else
+-        _Insert_n_00478c79(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CAbilityTrackLevelDef>::resize(unsigned int new_size, const CAbilityTrackLevelDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00478BE4, 73 bytes, `ret 8`. Caller: 0x00478AE5. Callees: erase(first, last) 0x00478C2D, _M_fill_insert(pos, n, x) 0x00478C79.
++// Name: STLport 4.6 _vector.h with the element type of its caller (72-byte elements: size() is a real signed idiv by 48h, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF
++#include "fable_string.h"
++#include "engine/CAbilityTrackLevelDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CAbilityTrackLevelDef>::resize(unsigned int, const CAbilityTrackLevelDef&);
+diff --git a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCAbilityTrackLevelD_00478ae5.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCAbilityTrackLevelD_00478ae5.cpp
+index df0e6514a8..212337d105 100644
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCAbilityTrackLevelD_00478ae5.cpp
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCAbilityTrackLevelD_00478ae5.cpp
+@@ -16,6 +16,7 @@
+ //   CParentDefClassBase::CParentDefClassBase() 0x00430370, std::vector<CAbilityTrackLevelDef>::resize(unsigned int, const CAbilityTrackLevelDef&) 0x00478BE4, CParentDefClassBase::~CParentDefClassBase() 0x00430300, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CAbilityTrackLevelDef
+ //   (engine/CAbilityTrackLevelDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailO_00477cd2.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailO_00477cd2.cpp
+index fe9257ceaa..ff62d3d477 100644
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailO_00477cd2.cpp
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCEngineLocalDetailO_00477cd2.cpp
+@@ -17,6 +17,7 @@
+ //   the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CEngineLocalDetailObjectDef
+ //   (engine/CEngineLocalDetailObjectDef.h retail model); the stride above 0x7F is what puts the constant in esi (no `push imm8 ; pop ecx`).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCQuickAccessItemBut_00476024.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCQuickAccessItemBut_00476024.cpp
+index 6fab828e9f..122e709739 100644
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCQuickAccessItemBut_00476024.cpp
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferVectorOfSubComponentsCQuickAccessItemBut_00476024.cpp
+@@ -16,6 +16,7 @@
+ //   CParentDefClassBase::CParentDefClassBase() 0x00430370, std::vector<CQuickAccessItemButtonGuiDef>::resize(unsigned int, const CQuickAccessItemButtonGuiDef&) 0x00476123, CParentDefClassBase::~CParentDefClassBase() 0x00430300, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CQuickAccessItemButtonGuiDef
+ //   (engine/CQuickAccessItemButtonGuiDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp b/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
+index 414d3476b6..b30d734e08 100644
+--- a/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorCQuickAccessItemButtonGuiDef_Mfillinsert_00476212.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CQuickAccessItemButtonGuiDef>::_M_fill_insert(CQuickAccessItemButtonGuiDef* position, unsigned int n, const CQuickAccessItemButtonGuiDef& x) -- STLport insert of n copies of a quick-access button def: slide the tail inside the spare capacity, or grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00476212, 411 bytes, thiscall `ret 0Ch`; size TU with a frame pointer.
+ // Identity: the only caller is vector<CQuickAccessItemButtonGuiDef>::insert(position, n, x) 0x00476163; stride 0x50
+ //   with the element copy constructor 0x0046EE2D and the __copy_backward_ptrs instance 0x00476497 (both landed). The
+@@ -78,20 +78,22 @@ template <class _Tp> FABLE_FORCEINLINE void fill(_Tp* __first, _Tp* __last, cons
+         *__first = __val;
+ }
+ 
+-template <class _Tp> class vector {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     typedef _Tp* pointer;
+     _Tp* _M_start;
+     _Tp* _M_finish;
+     _Tp* _M_end_of_storage;
+ 
++    void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
++protected:
+     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+                             bool __atend = false);                                                    // 0x004763AF
+-    void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
+ };
+ 
+-template <class _Tp>
+-void vector<_Tp>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
+ {
+     if (__n != 0) {
+         if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {
+diff --git a/rebuild/src/compiled/00/4e/CArraySElement48_resize_004eda6c.cpp b/rebuild/src/compiled/00/4e/CArraySElement48_resize_004eda6c.cpp
+index 0b6fd40636..9843540f38 100644
+--- a/rebuild/src/compiled/00/4e/CArraySElement48_resize_004eda6c.cpp
++++ b/rebuild/src/compiled/00/4e/CArraySElement48_resize_004eda6c.cpp
+@@ -1,31 +1,15 @@
++// std::vector<CPrizeScoreDef>::resize(unsigned int new_size, const CPrizeScoreDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004EDA6C, 75 bytes, `ret 8`. Caller: 0x004EDA32. Callees: erase(first, last) 0x004EDAB7, _M_fill_insert(pos, n, x) 0x004EDB3E.
++// Name: STLport 4.6 _vector.h with the element type of its caller (48-byte elements: size() is a real signed idiv by 30h, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPRIZESCOREDEF
++#include "fable_string.h"
++#include "engine/CPrizeScoreDef.h"
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+-// CArray<SElement48>::resize(unsigned long n, const SElement48& value) -- shrink by erasing [begin()+n, end()) or grow
+-// by inserting n - size() copies of `value` at the end.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004EDA6C, length 75 bytes.
+-// Callees: CArray<SElement48>::Erase(first, last) 0x004EDAB7, CArray<SElement48>::Insert(where, count, value)
+-//          0x004EDB3E (both __fastcall). The manifest label (push_back) is propagated: `ret 8` with an index compared
+-//          against size() (`jae`, unsigned) and two calls is the VC6-era vector resize.
+-// Retail CArray<T> is {first, last, end_of_storage} (12 bytes); size() is the signed pointer difference divided by
+-// the 0x30-byte stride (`cdq ; idiv`), compared unsigned with n. Size-optimised TU (`push 30h ; pop esi`); `last`
+-// and size() are re-read for the insert branch.
+-struct SElement48 {
+-    unsigned char _body[0x30];
+-};
+-
+-template<class T> class CArray { public:
+-    T* first; T* last; T* end_of_storage;
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    void Erase(T* f, T* l);                              // 0x004EDAB7
+-    void Insert(T* where, unsigned long count, const T& value);   // 0x004EDB3E
+-    void resize(unsigned long n, const T& value);
+-};
+-
+-template<class T> void CArray<T>::resize(unsigned long n, const T& value)
+-{
+-    if (n < size())
+-        Erase(first + n, last);
+-    else
+-        Insert(last, n - size(), value);
+-}
+-
+-template class CArray<SElement48>;
+\ No newline at end of file
++template void std::vector<CPrizeScoreDef>::resize(unsigned int, const CPrizeScoreDef&);
+diff --git a/rebuild/src/compiled/00/4e/CArraystdpairunsignedlong_pushback_004ed07d.cpp b/rebuild/src/compiled/00/4e/CArraystdpairunsignedlong_pushback_004ed07d.cpp
+index 672c10f8f7..5ac9f184bd 100644
+--- a/rebuild/src/compiled/00/4e/CArraystdpairunsignedlong_pushback_004ed07d.cpp
++++ b/rebuild/src/compiled/00/4e/CArraystdpairunsignedlong_pushback_004ed07d.cpp
+@@ -1,53 +1,15 @@
+-#pragma optimize("s",on)
+-// Genuine-C++ reconstruction of retail 0x00478be4:
+-// CArray<std::pair<unsigned_long,...> >::push_back -- the manifest labels it
+-// "push_back" but the body is the classic std vector-style
+-// resize(_Newsize, const T&) dispatch, element stride 0x48 == 72 bytes.
+-//
+-// this (ecx) is a {first,last} range header:
+-//   [ecx+0x00] = _First  (begin pointer)
+-//   [ecx+0x04] = _Last   (end pointer)
+-// stack args after the 3 register saves: _Newsize @ [esp+0x10], &_Val @ [esp+0x14].
+-//
+-// count() = (_Last - _First) / 0x48  is a signed pointer-difference division.
+-// Because 72 is not a power of two, VC7.1 under /O2 would strength-reduce the
+-// divide to a reciprocal magic-multiply (imul 0x38e38e39 + shifts).  Retail
+-// instead emits a real `push 0x48; cdq; pop reg; idiv reg`, which VC7.1 produces
+-// only when size-optimising the divide -- hence the file-scope
+-// #pragma optimize("s",on) (the same technique the landed genuine sibling
+-// 0x00475e92 uses).  That makes the compiler materialise the 0x48 divisor into a
+-// register via push-imm8/pop and do a true signed idiv, matching the retail bytes.
+-//
+-// Dispatch:
+-//   _Newsize <  size() : erase(begin() + _Newsize, end())           [callee A]
+-//   _Newsize >= size() : _Insert_n(end(), _Newsize - size(), _Val)  [callee B]
+-// erase / _Insert_n are members of the same container (this in ecx), declared
+-// but not defined here, so cl emits the direct relocation-masked calls with ecx
+-// preserved as `this`.  The slot address begin()+_Newsize on a 72==9*8 stride is
+-// built with the two-LEA chain (lea [esi+esi*8] = *9 ; lea [edi+eax*8] = first +
+-// idx*72), exactly as retail.
+-
+-struct Elem { char _pad[0x48]; };   // sizeof == 72
+-
+-struct CArrayElem {
+-    Elem* _First;   // +0x00
+-    Elem* _Last;    // +0x04
+-
+-    Elem* begin() const { return _First; }
+-    Elem* end()   const { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this (kept).
+-    void erase_004ed0c6(Elem* _F, Elem* _L);
+-    void _Insert_n_004ed161(Elem* _Where, unsigned int _Count, const Elem& _Val);
+-
+-    void resize(unsigned int _Newsize, const Elem& _Val);
+-};
+-
+-void CArrayElem::resize(unsigned int _Newsize, const Elem& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_004ed0c6(begin() + _Newsize, end());
+-    else
+-        _Insert_n_004ed161(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CShopItemDef>::resize(unsigned int new_size, const CShopItemDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004ED07D, 73 bytes, `ret 8`. Caller: 0x004ED04D. Callees: erase(first, last) 0x004ED0C6, _M_fill_insert(pos, n, x) 0x004ED161.
++// Name: STLport 4.6 _vector.h with the element type of its caller (72-byte elements: size() is a real signed idiv by 48h, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSHOPITEMDEF
++#include "fable_string.h"
++#include "engine/CShopItemDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CShopItemDef>::resize(unsigned int, const CShopItemDef&);
+diff --git a/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp b/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp
+index ecd56ed915..a991abb598 100644
+--- a/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp
+@@ -10,6 +10,7 @@
+ //   std::vector<CPrizeScoreDef>::resize(unsigned int) 0x004EDA32 (STLport's one-argument forwarder, called), the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CPrizeScoreDef
+ //   (engine/CPrizeScoreDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCShopItemDef_004ecf6e.cpp b/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCShopItemDef_004ecf6e.cpp
+index 3f13602736..1a0653cd0f 100644
+--- a/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCShopItemDef_004ecf6e.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCShopItemDef_004ecf6e.cpp
+@@ -10,6 +10,7 @@
+ //   std::vector<CShopItemDef>::resize(unsigned int) 0x004ED04D (STLport's one-argument forwarder, called), the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CShopItemDef
+ //   (engine/CShopItemDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/4e/stdvectorCPrizeScoreDef_resize_004eda32.cpp b/rebuild/src/compiled/00/4e/stdvectorCPrizeScoreDef_resize_004eda32.cpp
+index f5f5bb9e07..352619879e 100644
+--- a/rebuild/src/compiled/00/4e/stdvectorCPrizeScoreDef_resize_004eda32.cpp
++++ b/rebuild/src/compiled/00/4e/stdvectorCPrizeScoreDef_resize_004eda32.cpp
+@@ -9,6 +9,7 @@
+ //   FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), CResource::~CResource @ 0x009FC550.
+ // Shape: a frame-pointer size TU (ebp frame, `leave`): `#pragma optimize("y", off)` + `("s", on)`; the temporary's inline
+ //   destructor chain leaves the CDefPointeeBase store and the root destructor call; `ret 4`.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_resize_004ed04d.cpp b/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_resize_004ed04d.cpp
+index be61a2b295..2c31832180 100644
+--- a/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_resize_004ed04d.cpp
++++ b/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_resize_004ed04d.cpp
+@@ -9,6 +9,7 @@
+ //   (kept out of line in this TU: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), the def root destructor @ 0x009FC550.
+ // Shape: a frame-pointer size TU (`sub esp,48h`, `push dword ptr [ebp+8]`, `leave`): `#pragma optimize("y", off)` +
+ // `("s", on)`; the temporary's inline destructor chain leaves the CDefPointeeBase store and the root destructor call; `ret 4`.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/4f/CArraystdpairunsignedlong_pushback_004f9d32.cpp b/rebuild/src/compiled/00/4f/CArraystdpairunsignedlong_pushback_004f9d32.cpp
+index ed6ca77e42..ec6b25b8d2 100644
+--- a/rebuild/src/compiled/00/4f/CArraystdpairunsignedlong_pushback_004f9d32.cpp
++++ b/rebuild/src/compiled/00/4f/CArraystdpairunsignedlong_pushback_004f9d32.cpp
+@@ -1,53 +1,15 @@
+-#pragma optimize("s",on)
+-// Genuine-C++ reconstruction of retail 0x00478be4:
+-// CArray<std::pair<unsigned_long,...> >::push_back -- the manifest labels it
+-// "push_back" but the body is the classic std vector-style
+-// resize(_Newsize, const T&) dispatch, element stride 0x48 == 72 bytes.
+-//
+-// this (ecx) is a {first,last} range header:
+-//   [ecx+0x00] = _First  (begin pointer)
+-//   [ecx+0x04] = _Last   (end pointer)
+-// stack args after the 3 register saves: _Newsize @ [esp+0x10], &_Val @ [esp+0x14].
+-//
+-// count() = (_Last - _First) / 0x48  is a signed pointer-difference division.
+-// Because 72 is not a power of two, VC7.1 under /O2 would strength-reduce the
+-// divide to a reciprocal magic-multiply (imul 0x38e38e39 + shifts).  Retail
+-// instead emits a real `push 0x48; cdq; pop reg; idiv reg`, which VC7.1 produces
+-// only when size-optimising the divide -- hence the file-scope
+-// #pragma optimize("s",on) (the same technique the landed genuine sibling
+-// 0x00475e92 uses).  That makes the compiler materialise the 0x48 divisor into a
+-// register via push-imm8/pop and do a true signed idiv, matching the retail bytes.
+-//
+-// Dispatch:
+-//   _Newsize <  size() : erase(begin() + _Newsize, end())           [callee A]
+-//   _Newsize >= size() : _Insert_n(end(), _Newsize - size(), _Val)  [callee B]
+-// erase / _Insert_n are members of the same container (this in ecx), declared
+-// but not defined here, so cl emits the direct relocation-masked calls with ecx
+-// preserved as `this`.  The slot address begin()+_Newsize on a 72==9*8 stride is
+-// built with the two-LEA chain (lea [esi+esi*8] = *9 ; lea [edi+eax*8] = first +
+-// idx*72), exactly as retail.
+-
+-struct Elem { char _pad[0x48]; };   // sizeof == 72
+-
+-struct CArrayElem {
+-    Elem* _First;   // +0x00
+-    Elem* _Last;    // +0x04
+-
+-    Elem* begin() const { return _First; }
+-    Elem* end()   const { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this (kept).
+-    void erase_004f9d7b(Elem* _F, Elem* _L);
+-    void _Insert_n_004f9df8(Elem* _Where, unsigned int _Count, const Elem& _Val);
+-
+-    void resize(unsigned int _Newsize, const Elem& _Val);
+-};
+-
+-void CArrayElem::resize(unsigned int _Newsize, const Elem& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_004f9d7b(begin() + _Newsize, end());
+-    else
+-        _Insert_n_004f9df8(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CCardPositionsDef>::resize(unsigned int new_size, const CCardPositionsDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
++// Leaf: ?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004F9D32, 73 bytes, `ret 8`. Caller: 0x004F9C07. Callees: erase(first, last) 0x004F9D7B, _M_fill_insert(pos, n, x) 0x004F9DF8.
++// Name: STLport 4.6 _vector.h with the element type of its caller (72-byte elements: size() is a real signed idiv by 48h, size-optimised TU).
++// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCARDPOSITIONSDEF
++#include "fable_string.h"
++#include "engine/CCardPositionsDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CCardPositionsDef>::resize(unsigned int, const CCardPositionsDef&);
+diff --git a/rebuild/src/compiled/00/4f/CMapInfo_CMapInfo_004fde50.cpp b/rebuild/src/compiled/00/4f/CMapInfo_CMapInfo_004fde50.cpp
+index 34de84b43a..0d78c0e13c 100644
+--- a/rebuild/src/compiled/00/4f/CMapInfo_CMapInfo_004fde50.cpp
++++ b/rebuild/src/compiled/00/4f/CMapInfo_CMapInfo_004fde50.cpp
+@@ -1,25 +1,13 @@
+ // CMapInfo::CMapInfo() -- the two dwords at +0x10 / +0x14 cleared, the three CCharStrings at +0x18 / +0x1c / +0x2c default-constructed (0x0099E4B0), then Clear (0x004FDDE0)
++// Leaf: ??0CMapInfo@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004FDE50, length 48 bytes.
+ // Callees: CCharString::CCharString @ 0x0099E4B0, CMapInfo::Clear @ 0x004FDDE0. Shape: no vtable, `this` in esi, one zero register, `ret`.
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-
+-class CMapInfo { public:
+-    unsigned char _pad00[0x10];
+-    long          m_10;                            // +0x10
+-    long          m_14;                            // +0x14
+-    CCharString   m_name;                          // +0x18
+-    CCharString   m_file;                          // +0x1c
+-    unsigned char _pad20[0xc];
+-    CCharString   m_region;                        // +0x2c
+-    void Clear();                                  // 0x004FDDE0
+-    CMapInfo();
+-};
+-
+-CMapInfo::CMapInfo()
+-    : m_10(0), m_14(0), m_name(), m_file(), m_region()
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Name: Ego_r.pdb ??0CMapInfo@@QAE@XZ. PMap (+0x10) is a CCountedPointer<CMap>; the strings are LevelName, LevelScriptName and SerialiseScript.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CMAPINFO_CLEAR_CTOR                   // 0x004FDE50 expanded, 0x004FDDE0 called
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CMapInfo.h"
++#include <new>
++void Fable_Use_004fde50(void* p) { new (p) CMapInfo; }     // scaffolding: makes the compiler emit the inline constructor
+diff --git a/rebuild/src/compiled/00/4f/CPersistContext_TransferVectorOfSubComponentsCCardPositionsDef_004f9c07.cpp b/rebuild/src/compiled/00/4f/CPersistContext_TransferVectorOfSubComponentsCCardPositionsDef_004f9c07.cpp
+index 3e245b40bc..b5767e1b2f 100644
+--- a/rebuild/src/compiled/00/4f/CPersistContext_TransferVectorOfSubComponentsCCardPositionsDef_004f9c07.cpp
++++ b/rebuild/src/compiled/00/4f/CPersistContext_TransferVectorOfSubComponentsCCardPositionsDef_004f9c07.cpp
+@@ -16,6 +16,7 @@
+ //   CCardPositionsDef::CCardPositionsDef() 0x004F9D15, std::vector<CCardPositionsDef>::resize(unsigned int, const CCardPositionsDef&) 0x004F9D32, CCardPositionsDef::~CCardPositionsDef() 0x004F9CFC, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CCardPositionsDef
+ //   (engine/CCardPositionsDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_AddLevelFromFile_00506f30.cpp b/rebuild/src/compiled/00/50/CWorldMap_AddLevelFromFile_00506f30.cpp
+index 088df32442..622472e7d4 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_AddLevelFromFile_00506f30.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_AddLevelFromFile_00506f30.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?AddLevelFromFile@CWorldMap@@IAEJABVC2DCoordI@@ABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00506F30, 314 bytes (320 with padding), `ret 8`.
+ //   PDB ?AddLevelFromFile@CWorldMap@@QAEJABVC2DCoordI@@ABVCCharString@@@Z.
+-// Callees: CArray<CMapInfo>::resize 0x0051BE20 (label "GetAnimsWithNameStartingWith" is wrong, GOTCHAS chunk 173/179),
++// Callees: std::vector<CMapInfo>::resize(unsigned int) 0x0051BE20 (label "GetAnimsWithNameStartingWith" is wrong, GOTCHAS chunk 173/179),
+ //   CCharString::operator=(const CCharString&) 0x0099EFB0, CWorldMap::GetLevelDimensions(const CCharString&) 0x00506E30
+ //   (C2DBoxI by hidden pointer), AllocateMapUID 0x004FCE20, CTBaseSingleton<CEngineManager>::Get 0x00436FB0 (label
+ //   "CGameJoystickManager" is wrong), CEngineManager::AddMap 0x006403A0, LoadLoadableGlobalThingsForLevel 0x004FBF60.
+@@ -11,34 +11,16 @@
+ // Shape: a null-initialised slot pointer set inside the search loop (VC drops the test on the loop-exhausted path),
+ //   size() re-evaluated each iteration (`imul 38E38E39h ; sar 4` = /0x48); the box is a struct assignment, then
+ //   translated so its top-left sits at the position.
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
+-};
+-class C2DCoordI { public: long X, Y; };
+-class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
+-class CMap;
+-class CMapInfo { public:                                      // 0x48 bytes (Ego_r.pdb = retail)
+-    C2DBoxI       Area;                                // +0x00
+-    CMap*         PMap_Data;                           // +0x10 CCountedPointer<CMap>
+-    void*         PMap_Info;                           // +0x14
+-    CCharString   LevelName;                           // +0x18
+-    CCharString   LevelScriptName;                     // +0x1C
+-    unsigned long MapUID;                              // +0x20
+-    bool          Used;                                // +0x24
+-    bool          Placed;                              // +0x25
+-    bool          Activated;                           // +0x26
+-    bool          Loading;                             // +0x27
+-    unsigned char _body[0x20];
+-};
+-template <class T> class CArray { public:                     // retail 12-byte STLport-style vector
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned int i) { return *(_M_start + i); }
+-    void resize(unsigned int n);                       // 0x0051BE20
+-};
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "fable_string.h"
++#include "engine/C2DCoordI.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CMapInfo.h"
++#include "stlport/fable_containers.h"
+ class CEngineManager { public:
+     static CEngineManager& __fastcall Get();           // 0x00436FB0 CTBaseSingleton<CEngineManager>::Get
+     void AddMap(long map);                             // 0x006403A0
+@@ -46,7 +28,7 @@ class CEngineManager { public:
+ class CWorldMap {
+ public:
+     unsigned char  _pad00[0x20];
+-    CArray<CMapInfo> Maps;                             // +0x20
++    std::vector<CMapInfo> Maps;                        // +0x20
+ protected: unsigned long AllocateMapUID(long map); public:   // 0x004FCE20 (Ego_r + FableWin IAEKJ, protected)
+     protected:
+     void LoadLoadableGlobalThingsForLevel(long map);
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_AllocateNewMap_00502460.cpp b/rebuild/src/compiled/00/50/CWorldMap_AllocateNewMap_00502460.cpp
+index 059cb35ad5..9a6b33326c 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_AllocateNewMap_00502460.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_AllocateNewMap_00502460.cpp
+@@ -11,17 +11,16 @@
+ // sits 4/8/12.. bytes lower in retail: Maps +0x20 (PDB +0x24), Granularity +0x50 (PDB +0x60),
+ // MapPlacementPitch +0x58 (PDB +0x68), Area +0x5C..+0x68 (PDB +0x6C..+0x78), MapPlacement +0x6C
+ // (PDB +0x7C), PlayerPositionInfo +0x78 (PDB +0x8C), LoadedMaps +0x90 (PDB +0xAC)).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-
+-
+-class C2DBoxI
+-{ public:
+-    long TLX;
+-    long TLY;
+-    long BRX;
+-    long BRY;
+-    bool Overlapping(const C2DBoxI& other) const;                 // 0x004FAB40
+-};
++#include "engine/C2DBoxI.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CMapInfo.h"
++#include "stlport/fable_containers.h"
+ 
+ class CMap
+ {
+@@ -30,42 +29,6 @@ public:
+     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
+ };
+ 
+-// CMapInfo (PDB: 72 bytes): Area C2DBoxI +0x00, PMap +0x10, LevelName +0x18, LevelScriptName +0x1C,
+-// MapUID +0x20, Used +0x24, Placed +0x25, Activated +0x26, Loading +0x27, ... IsSea +0x40.
+-class CMapInfo
+-{ public:
+-    C2DBoxI        Area;                 // +0x00
+-    void*          PMap_Data;            // +0x10
+-    void*          PMap_Info;            // +0x14
+-    void*          LevelName;            // +0x18
+-    void*          LevelScriptName;      // +0x1C
+-    unsigned long  MapUID;               // +0x20
+-    bool           Used;                 // +0x24
+-    bool           Placed;               // +0x25
+-    bool           Activated;            // +0x26
+-    bool           Loading;              // +0x27
+-    bool           LoadedOnPlayerProximity; // +0x28
+-    unsigned char  _pad29[3];
+-    void*          SerialiseScript;      // +0x2C
+-    unsigned long  LevStamp[2];          // +0x30
+-    unsigned long  TngStamp[2];          // +0x38
+-    bool           IsSea;                // +0x40
+-    unsigned char  _pad41[7];
+-};
+-
+-// STLport vector<CMapInfo> (CArray<CMapInfo>), 12 bytes in retail.
+-struct CMapInfoArray
+-{
+-    CMapInfo* _M_start;
+-    CMapInfo* _M_finish;
+-    CMapInfo* _M_end_of_storage;
+-    CMapInfo* begin() const { return _M_start; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    const CMapInfo& operator[](unsigned int n) const { return *(begin() + n); }
+-    CMapInfo& operator[](unsigned int n) { return *(_M_start + n); }
+-    void resize(unsigned int n);                                     // 0x0051BE20
+-};
+-
+ class CWorldMap
+ {
+ public:
+@@ -96,7 +59,7 @@ public:
+     void*           Component;             // +0x0C
+     void*           PThingMapManager;      // +0x10
+     unsigned long   LoadedScriptedMapBrushes[3]; // +0x14 STLport map (12 bytes)
+-    CMapInfoArray   Maps;                  // +0x20 CArray<CMapInfo>
++    std::vector<CMapInfo> Maps;            // +0x20
+     unsigned long   Regions[3];            // +0x2C vector<CRegion>
+     unsigned long   RegionTime[3];         // +0x38 vector<long>
+     void*           PRegionGraph_Data;     // +0x44
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_DeleteAllLevels_005022f0.cpp b/rebuild/src/compiled/00/50/CWorldMap_DeleteAllLevels_005022f0.cpp
+index 4b1694e5d9..e097b5e445 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_DeleteAllLevels_005022f0.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_DeleteAllLevels_005022f0.cpp
+@@ -13,9 +13,13 @@
+ //   +0x6c, LoadedMaps (long) +0x90.
+ // Shape: STLport erase(begin(), end()) (copy-down, destroy of the tail, finish store) then resize(1); the loaded-map
+ //   list is emptied by its erase (byte-count memmove copy-down) and its storage freed when it has any capacity.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL        // 0x00515250
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
++#include "stlport/fable_containers.h"
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-namespace std { template <class T> inline void swap(T& a, T& b) { T tmp = a; a = b; b = tmp; } }
+ class CThingManager { public:
+     void DeleteAllThings();                             // 0x0051FBA0
+ };
+@@ -34,48 +38,11 @@ class CWorld { public:
+     unsigned char      _pad04[0x48 - 4];
+     CNavigatorManager* PNavigationManager;              // +0x48
+ };
+-struct __false_type { };
+ class CMapInfo { public:                                       // 0x48 bytes
+     unsigned char _body[0x48];
+     CMapInfo& operator=(const CMapInfo& other);         // 0x00513BF0
+     void Clear();                                       // 0x004FDDE0
+ };
+-void __fastcall DestroyRange(CMapInfo* first, CMapInfo* last, const __false_type& tag);   // 0x00515250
+-struct CMapInfoVector {
+-    CMapInfo* _M_start;
+-    CMapInfo* _M_finish;
+-    CMapInfo* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    CMapInfo& operator[](long n) { return _M_start[n]; }
+-    CMapInfo* begin() { return _M_start; }
+-    CMapInfo* end() { return _M_finish; }
+-    static CMapInfo* copy(CMapInfo* first, CMapInfo* last, CMapInfo* result)
+-    {
+-        for (long n = last - first; n > 0; --n) {
+-            *result = *first;
+-            ++first;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    CMapInfo* erase(CMapInfo* first, CMapInfo* last)
+-    {
+-        CMapInfo* i = copy(last, _M_finish, first);
+-        __false_type tag;
+-        DestroyRange(i, _M_finish, tag);
+-        _M_finish = i;
+-        return first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-    void resize(unsigned int n);                        // 0x0051BE20
+-};
+-struct CShortVector {
+-    unsigned short* _M_start;
+-    unsigned short* _M_finish;
+-    unsigned short* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    unsigned short& operator[](unsigned int n) { return _M_start[n]; }
+-};
+ struct CLongArray {
+     long* _M_start;
+     long* _M_finish;
+@@ -115,16 +82,16 @@ class CWorldMap { public:
+     long           f4;                                  // +0x04
+     CWorld*        World;                               // +0x08
+     unsigned char  _pad0c[0x20 - 0x0c];
+-    CMapInfoVector Maps;                                // +0x20
++    std::vector<CMapInfo> Maps;                         // +0x20
+     unsigned char  _pad2c[0x6c - 0x2c];
+-    CShortVector   MapPlacement;                        // +0x6c
++    std::vector<unsigned short> MapPlacement;           // +0x6c
+     unsigned char  _pad78[0x90 - 0x78];
+-    CLongArray     LoadedMaps;                          // +0x90
++    CLongArray     LoadedMaps;                     // +0x90
+ };
+ void CWorldMap::DeleteAllLevels()
+ {
+     World->GetThingManager()->DeleteAllThings();
+-    for (long i = 1; i < Maps.size(); ++i) {
++    for (long i = 1; i < (long)Maps.size(); ++i) {
+         World->PNavigationManager->RemoveNavigationMap(i);
+         CEngineManager::Get().RemoveMap(i);
+         Maps[i].Clear();
+@@ -134,4 +101,4 @@ void CWorldMap::DeleteAllLevels()
+     for (unsigned int j = 0; j < MapPlacement.size(); ++j)
+         MapPlacement[j] = 0;
+     LoadedMaps.Reset();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp b/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
+index d3c65c4c2b..994728eabc 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
+@@ -10,6 +10,7 @@
+ // EVIDENCED: the buffer is a std::vector<char> named `text` (Xbox Anniversary PDB S_REGREL32 `text`, std::vector<char>; retail calls the
+ //   out-of-line vector<char>(size_type) 0x00410F30, as the FableWin twin calls ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z at
+ //   0x01C79A1F (DEF60 bq409; was CArray<char>)); the unread CParsedItem (Xbox PDB `parsed_item`); ReadLineAsString 0x009BA390.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp b/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp
+index ee47143d99..20796de390 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadWorldFromBinaryFile_00507650.cpp
+@@ -30,6 +30,8 @@
+ #define FABLE_RETAIL_CREGION
+ #define FABLE_RETAIL_CREGION_LOADBINARY
+ #define FABLE_RETAIL_CMAPINFO_LOADBINARY
++#define FABLE_RETAIL_CMAPINFO_CLEAR_CTOR                   // 0x004FDE50
++#define FABLE_RETAIL_CMAPINFO_VECTOR_RESIZE_VALUE_DECL   // 0x0051B770
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_FILL_CHAR
+diff --git a/rebuild/src/compiled/00/51/stdvectorCMapInfo_resize_0051be20.cpp b/rebuild/src/compiled/00/51/stdvectorCMapInfo_resize_0051be20.cpp
+index d332f9adf8..1b55cd1f14 100644
+--- a/rebuild/src/compiled/00/51/stdvectorCMapInfo_resize_0051be20.cpp
++++ b/rebuild/src/compiled/00/51/stdvectorCMapInfo_resize_0051be20.cpp
+@@ -1,6 +1,5 @@
+ // std::vector<CMapInfo>::resize(unsigned int newSize) -- STLport one-argument resize: resize(newSize, CMapInfo()) with the default map info built and destroyed in the frame
+-// Leaf: resize
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
++// Leaf: ?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0051BE20, 147 bytes (`ret 4`).
+ // Identity: the manifest label "CThingCreatureBase::GetAnimsWithNameStartingWith" is propagated. The callee 0x0051B770
+ //   (manifest "vector<CUIMiniMapMarker>::resize", also propagated) is resize(n, const T&) striding 0x48 bytes
+@@ -14,44 +13,13 @@
+ //   LevStamp +0x30, TngStamp +0x38, IsSea +0x40.
+ // Shape: the landed 0x0056A230 resize(n) form; CMapInfo's ctor and dtor inline (members destroyed in reverse, the
+ //   counted pointer's release re-reading its block).
+-void __cdecl operator delete(void* block);              // 0x00BFE9BC
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                              // 0x0099E4B0
+-    ~CCharString();                             // 0x0099EAE0
+-};
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x0051B770
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CMAPINFO_CLEAR_CTOR                   // 0x004FDE50 expanded, 0x004FDDE0 called
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-class C2DBoxI { public: long Left, Top, Right, Bottom; };
+-class CMap;
+-class CMapInfo { public:                               // 0x48 bytes
+-    C2DBoxI Area;                               // +0x00
+-    CCountedPointer<CMap> PMap;                 // +0x10
+-    CCharString LevelName;                      // +0x18
+-    CCharString LevelScriptName;                // +0x1c
+-    unsigned long MapUID;                       // +0x20
+-    bool Used;                                  // +0x24
+-    bool Placed;                                // +0x25
+-    bool Activated;                             // +0x26
+-    bool Loading;                               // +0x27
+-    bool LoadedOnPlayerProximity;               // +0x28
+-    CCharString SerialiseScript;                // +0x2c
+-    unsigned __int64 LevStamp;                  // +0x30
+-    unsigned __int64 TngStamp;                  // +0x38
+-    bool IsSea;                                 // +0x40
+-    CMapInfo() { Clear(); }                     // out of line at 0x004FDE50
+-    void Clear();                               // 0x004FDDE0
+-};
+-
+-struct CMapInfoVector {                         // std::vector<CMapInfo>: first/last/end
+-    CMapInfo* first;
+-    CMapInfo* last;
+-    CMapInfo* end_of_storage;
+-    void resize(unsigned int newSize, const CMapInfo& value);   // 0x0051B770
+-    void resize(unsigned int newSize);
+-};
+-
+-void CMapInfoVector::resize(unsigned int newSize)
+-{
+-    resize(newSize, CMapInfo());
+-}
+\ No newline at end of file
++#include "engine/CMapInfo.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CMapInfo>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/a9/STLvectorC3DTriangle2_resize_00a97a50.cpp b/rebuild/src/compiled/00/a9/STLvectorC3DTriangle2_resize_00a97a50.cpp
+index 6e7b711535..a2dcde9d62 100644
+--- a/rebuild/src/compiled/00/a9/STLvectorC3DTriangle2_resize_00a97a50.cpp
++++ b/rebuild/src/compiled/00/a9/STLvectorC3DTriangle2_resize_00a97a50.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<C3DTriangle2>::resize(unsigned int new_size, const C3DTriangle2& x) -- STLport resize of a 6-byte index-triangle vector: erase the tail past new_size, or fill-insert copies of x at the end
+-// Leaf: ?resize@?$vector@
++// Leaf: ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A97A50, 85 bytes (+ int3 padding), `__fastcall` (this -> esi, start -> edi), `ret 8`.
+ // Identity: the landed C3DMeshFileTrianglesChunk::ReadFromFile 0x00ABD280 calls it (0x00ABD2F5) as TriangleList.resize(n,
+ //   T()) and names it vector<C3DTriangle2>::resize; its _M_fill_insert 0x00A96F00 uses the C3DTriangle2 uninitialized copy
+@@ -12,66 +12,12 @@
+ //   size(), __x);` -- erase is `__i = __copy_ptrs(__last, _M_finish, __first, __false_type()); _Destroy(__i, _M_finish);
+ //   _M_finish = __i;` (the destroy loop of the trivially destructible record compiles away); size() is the 0x2AAAAAAB
+ //   reciprocal divide by 6. Byte twin of 0x00A55670 (vector<C3DAnimationSequenceData::C3DVectorWord>, other callees).
+-class C3DTriangle2 {                                    // Ego_r.pdb, 6 bytes (only copied here)
+-public:
+-    unsigned short VertexIndex[3];                      // +0x00
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*);   // 0x00A744B0
+-
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _Tp> inline void __fastcall _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _ForwardIterator>
+-inline void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template <class _ForwardIterator>
+-inline void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp>
+-class vector {
+-public:
+-    _Tp* _M_start;                                      // +0x00
+-    _Tp* _M_finish;                                     // +0x04
+-    _Tp* _M_end_of_storage;                             // +0x08
+-    _Tp* begin() { return _M_start; }
+-    _Tp* end() { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    _Tp* erase(_Tp* __first, _Tp* __last)
+-    {
+-        _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-    void _M_fill_insert(_Tp* __pos, unsigned int __n, const _Tp& __x);   // 0x00A96F00
+-    void insert(_Tp* __pos, unsigned int __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+-    void resize(unsigned int __new_size, const _Tp& __x)
+-    {
+-        if (__new_size < size())
+-            erase(begin() + __new_size, end());
+-        else
+-            insert(end(), __new_size - size(), __x);
+-    }
+-};
+-
+-template void vector<C3DTriangle2>::resize(unsigned int, const C3DTriangle2&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DTRIANGLE2
++#include "fable_string.h"
++#include "engine/C3DTriangle2.h"
++#include "stlport/fable_containers.h"
++template void std::vector<C3DTriangle2>::resize(unsigned int, const C3DTriangle2&);
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280.cpp
+index 591a0214c8..a128883035 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280.cpp
+@@ -1,161 +1,42 @@
+ // C3DMeshFileTrianglesChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read the triangle count and the raw triangle array, then the super chunk's sub chunks
+-// Grade: RELOCATION_MATCH (retry helper C) -- the resize default T() temp shares the start position's frame word (sub esp,8;
+-// lea edx,[esp+10h]) once the TU holds the REAL resize chain: resize 0x00A97A50, _M_fill_insert 0x00A96F00 and
+-// _M_insert_overflow 0x00A71550 as noinline STLport bodies, so VC sees the never-written temp's address reach no extern
+-// (only x_copy goes to the out-of-line fill/copy helpers). With any extern callee taking x the temp got its own slot
+-// (was DIFFER: sub esp,0Ch; lea edx,[esp+16h]).
++// Leaf: ?ReadFromFile@C3DMeshFileTrianglesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ABD280, 308 bytes (virtual, `ret 0Ch`).
+-// Callees: CDataInputStream::GetPosition (vtable slot 2), ReadWithSrcChunkOverflow 0x00993CA0 (the inlined stream Read's
+-// slow path), vector<C3DTriangle2>::resize(n, const T&) 0x00A97A50 (manifest "vector<CBrainBehaviour>::resize" is a
+-// propagated byte twin), CChunkedFileSuperChunk::ReadFromFile 0x00AA8830.
+-// Shape: start position, a by-value ReadULong() count (homed in the dead `in` slot), TriangleList.resize(count) through
+-// the one-argument inline `resize(n) { resize(n, T()); }`, then one inlined stream Read of size() * 6 bytes into the
+-// array data (`size() ? _M_start : (T*)this`), the variable-length memcpy intrinsic (`rep movsd ; rep movsb`) on the
+-// fast path; the rest of the chunk goes to the base reader (`chunkSize - (GetPosition() - start)`).
+-// Layout: Ego_r.pdb TriangleList +0x34; retail +0x2C (the super chunk base 8 bytes smaller: 12-byte containers), so a
+-// local model; C3DTriangle2 is three unsigned shorts.
+-// Leaf: ReadFromFile@C3DMeshFileTrianglesChunk
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-class CChunkedFileLoader;
+-class CDataInputStream { public:
+-    virtual void v0(); virtual void v1();
+-    virtual unsigned long GetPosition();               // slot 2 (+0x08)
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        if (size <= 0)
+-            return;
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (size <= m_remaining) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
+-};
+-
+-class C3DTriangle2 { public:
+-    unsigned short Index[3];
+-    C3DTriangle2() {}
+-};
+-
+-struct random_access_iterator_tag {};
+-C3DTriangle2* __fastcall CopyTriangles(C3DTriangle2* first, C3DTriangle2* last, C3DTriangle2* result, const random_access_iterator_tag& tag, int* dist);   // 0x00A744B0 STLport __copy
+-struct __false_type {};
+-C3DTriangle2* __fastcall CopyTrianglesBackward(C3DTriangle2* first, C3DTriangle2* last, C3DTriangle2* result, const random_access_iterator_tag& tag, int* dist);   // 0x00A94A00 STLport __copy_backward
+-C3DTriangle2* __fastcall UninitializedCopyTriangles(C3DTriangle2* first, C3DTriangle2* last, C3DTriangle2* result, const __false_type& pod);   // 0x00A6E350
+-void __fastcall FillTriangles(C3DTriangle2* first, C3DTriangle2* last, const C3DTriangle2& x);   // 0x00A945D0 STLport fill
+-C3DTriangle2* __fastcall UninitializedFillTriangles(C3DTriangle2* first, unsigned long n, const C3DTriangle2& x);   // 0x00A95970 uninitialized_fill_n
+-
+-template <class T> class CArray { public:                 // retail STLport vector layout
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    // 0x00A71550 STLport _M_insert_overflow: grow to old + max(old, fill_len), copy the head, fill, copy the tail
+-    __declspec(noinline) void _M_insert_overflow(T* pos, const T& x, const __false_type&, unsigned long fill_len, bool atend)
+-    {
+-        unsigned long old_size = size();
+-        unsigned long len = old_size + (old_size < fill_len ? fill_len : old_size);
+-        T* new_start = len ? (T*)::operator new(len * sizeof(T)) : 0;
+-        T* new_finish = new_start;
+-        for (T* p = _M_start; p != pos; ++p, ++new_finish)
+-            if (new_finish) *new_finish = *p;
+-        if (fill_len == 1) {
+-            if (new_finish) *new_finish = x;
+-            ++new_finish;
+-        }
+-        else
+-            for (unsigned long i = fill_len; i > 0; --i, ++new_finish)
+-                if (new_finish) *new_finish = x;
+-        if (!atend)
+-            new_finish = UninitializedCopyTriangles(pos, _M_finish, new_finish, __false_type());
+-        if (_M_start)
+-            ::operator delete(_M_start);
+-        _M_start = new_start;
+-        _M_finish = new_finish;
+-        _M_end_of_storage = new_start + len;
+-    }
+-    // 0x00A96F00 STLport _M_fill_insert
+-    __declspec(noinline) void _M_fill_insert(T* pos, unsigned long n, const T& x)
+-    {
+-        if (n != 0) {
+-            if ((unsigned long)(_M_end_of_storage - _M_finish) >= n) {
+-                T x_copy = x;
+-                unsigned long elems_after = _M_finish - pos;
+-                T* old_finish = _M_finish;
+-                if (elems_after > n) {
+-                    UninitializedCopyTriangles(_M_finish - n, _M_finish, _M_finish, __false_type());
+-                    _M_finish += n;
+-                    CopyTrianglesBackward(pos, old_finish - n, old_finish, random_access_iterator_tag(), (int*)0);
+-                    FillTriangles(pos, pos + n, x_copy);
+-                }
+-                else {
+-                    UninitializedFillTriangles(_M_finish, n - elems_after, x_copy);
+-                    _M_finish += n - elems_after;
+-                    UninitializedCopyTriangles(pos, old_finish, _M_finish, __false_type());
+-                    _M_finish += elems_after;
+-                    FillTriangles(pos, old_finish, x_copy);
+-                }
+-            }
+-            else
+-                _M_insert_overflow(pos, x, __false_type(), n, false);
+-        }
+-    }
+-    T* erase(T* first, T* last)
+-    {
+-        T* i = CopyTriangles(last, _M_finish, first, random_access_iterator_tag(), (int*)0);
+-        _M_finish = i;
+-        return first;
+-    }
+-    __declspec(noinline) void resize(unsigned long n, const T& x)   // 0x00A97A50
+-    {
+-        if (n < size())
+-            erase(_M_start + n, _M_finish);
+-        else
+-            _M_fill_insert(_M_finish, n - size(), x);
+-    }
+-    void resize(unsigned long n) { resize(n, T()); }
+-    T* GetData() { return size() ? _M_start : (T*)this; }
+-};
+-
+-#pragma auto_inline(off)
+-template class CArray<C3DTriangle2>;
+-#pragma auto_inline(on)
+-
+-class CChunkedFileSuperChunk { public:
+-    virtual void v0();
+-    unsigned char _body[0x28];             // CChunkedFileChunk (0x10) + the sub chunk containers (retail 0x2C total)
+-    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+-};
+-
+-class C3DMeshFileTrianglesChunk : public CChunkedFileSuperChunk { public:
+-    CArray<C3DTriangle2> TriangleList;     // +0x2C
+-    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);
+-};
++// Callees: CDataInputStream::GetPosition (vtable slot 2), ReadWithSrcChunkOverflow 0x00993CA0 (the slow path of the inlined stream Read),
++//   vector<C3DTriangle2>::resize(n, x) 0x00A97A50, CChunkedFileSuperChunk::ReadFromFile 0x00AA8830.
++// Shape: start position, the count, TriangleList.resize(count) through the one-argument inline resize, then one inlined Read of size() * 6
++//   bytes into the array (`size() ? _M_start : this`); the rest of the chunk goes to the base reader.
++// Form: every class comes from the shared headers. The bodies of resize 0x00A97A50, _M_fill_insert 0x00A96F00 and _M_insert_overflow
++//   0x00A71550 have to be visible and out of line: only then does the compiler know that no callee keeps the address of the unwritten
++//   temporary, which shares the frame word of the start position (`sub esp,8`).
++// Flags: /GS
++// The unit of 0x00A96F00 has that flag (its saved element stands behind the security cookie), and this row holds a copy of that function.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DTRIANGLE2_DEFAULT_CTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
++#include "fable_string.h"
++#include "engine/CDataInputStream.h"
++#include "engine/C3DMeshFileTrianglesChunk.h"
+ 
+ void C3DMeshFileTrianglesChunk::ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader)
+ {
+     unsigned long start = in.GetPosition();
+-    unsigned long count = in.ReadULong();
++    unsigned long count = in.ReadULONG();
+     TriangleList.resize(count);
+-    in.Read(TriangleList.GetData(), TriangleList.size() * sizeof(C3DTriangle2));
++    in.Read(TriangleList.GetAsCArray(), TriangleList.size() * sizeof(C3DTriangle2));
+     unsigned long used = in.GetPosition() - start;
+     CChunkedFileSuperChunk::ReadFromFile(in, chunkSize - used, loader);
+-}
+\ No newline at end of file
++}
