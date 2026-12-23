@@ -1,5 +1,11 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-23 15:20 (Account A): all six research agents are done; the editors wait for the owner's word.** Results in `rebuild/candidates/manual/naming/link_first/name_risk/research/` (RS1 for C, RS2 to RS6 for A). 3,717 rows have a tested edit that no other account holds (counted 15:10; some groups still wait for rulings or other kits).
+- Two questions are with the owner: may harmless copies stay while our matched version links first (check before every link: RS4 `tools/firstwins.py`), and may three editors start (A: wrong calls RS5 with other spellings RS6; B: copies that differ RS4; C: class tables RS2, headers first, then RS3).
+- Before each kit: `research/overlap.py A`, claims first. Read `RS2/BEFORE_EDITING.md` and the rulings of 15:10 in the coordination log.
+- Landed since 13:50, among others: B_CAMERA_ANIMENTRY_1, NE3_CONTAINERS_1, C_CREATUREMODEHDR_1, C_SCRIPTHDR_1, C_SCRIPTDTOR_1, B_SOUND_GETDEF_1, C_SLOTNAMES_1, B_SUPPORTEDTYPES_1 a9b6ad8f44. Queue empty at 15:16. Kits of C work through `keep/lfc/ship_c.sh`, also header-only ones.
+- Under way: NE4 with NE3_ITEM_LISTS_1; B_CALLERNAMES_2 (gated again); C_SCRIPTTAB_01, C_RESLOT_1, C_COUNTEDPTR_1, C_LOCALBODIES_1.
+
 **2026-12-23 13:50 (Account A): five of six research agents are done; the editors wait for the owner's word.** Results in `name_risk/research/`: RS1 script tables (goes to C, 89 rows on hold in `RS1/ON_HOLD.tsv`), RS3 other tables, RS4 differing copies, RS5 wrong calls and shared names, RS6 other spellings. RS2 (action and component tables) is still running.
 - Two questions are with the owner: may harmless copies stay while our matched version links first (check before every link: RS4 `tools/firstwins.py`), and how many editors may start (three proposed). Order when they start: RS5 wrong calls, RS4 copies that differ, RS3 tables, RS6 (H000 headers without the 16 that B and C hold, then G001 to G007). Before each kit: `research/overlap.py <account>`.
 - Account C is active, all its research is done, its first gates run. Nothing of C has been shipped yet; `keep/lfc/ship_c.sh` is untested on a real kit.
