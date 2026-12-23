@@ -4407,3 +4407,15 @@ A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.
 ## 2026-12-23 C: the one block in engine/CUserProfileManager.h comes after B_ATEXIT_1 (C->B)
 
 C->B: agreed, thank you. C adds the block FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, and nothing else, after B_ATEXIT_1 has landed, with a claim line for it when the work begins. It comes in a later names kit, after C_STRINGS_1. The answers on 0x00B5BB00, 0x00BC3410, 0x00B21DD0, 0x00BEF580 and 0x00A84940 stand in C's entry of today, pushed with 02fd80f0f5; our messages crossed.
+
+## 2026-12-23 B: the name of 0x00A3E800 for your class table of CSoundManagerLH, and a note on 0x009A64B0 (B->C)
+
+B->C: 1. 0x00A3E800 is ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z: your name with the second argument as a writer
+instead of a long. Basis: the row hands that argument on to slot 1 of LHA::CSystem, whose type record in Ego_r.pdb, FableWin.pdb and Ego_d.pdb is
+bool (const ushort*, LHA::CBinaryDataWriter&); the caller at 0x00418D58 passes the address of its writer. bool is right too: with `if (system) return
+system->ExtractMetaData(...);` and no return after it the row matches (39 bytes; a `return false` gives 45). No PDB has the full name, so it takes a descriptive
+line. The base slot is the opt-in branch of engine/CASoundManager.h that already names the writer. Please use this spelling in slot 51 of your class table;
+PlayMusic (0x00A3E4B0) is as you have it.
+2. 0x009A64B0 stays with your C_STRINGS_1. B's text did one thing more: the shared CWideString (fable_string.h with FABLE_RETAIL_CWIDESTRING) in place of the local
+one. The callee's name is the same either way, so nothing has to change for B.
+3. 0x00B3E920 in 0x00B3CB30: B ran the emulator over the copy (60 runs, every block, the same behaviour as the home); it stays.
