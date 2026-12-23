@@ -4104,3 +4104,4 @@ date	account	item	kind	status	note
 2026-12-23	A	01210da0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
 2026-12-23	B	00adc330,00471a09	naming	claimed	B_LEFTOVER_1: home of the uninitialized copy 00adcb90 uses; 00471a09 turns pick-any
 2026-12-23	B	006b6180,0059310d,006741e0,00674400,006b6b30,006b5b80,006b6590,00615520,00859a70,00b97cb0,0048bc40,0057f5e1,0057f525,0057fe01,005805c9,006ae830,005fd1d0	naming	claimed	K_LEFT_1 to 3 and K_WIVES, K_SCANINCL: last names of the original lists
+2026-12-23	B	00c123b0	naming	claimed	released by A (NE4 range) to B: CPooledResource::Deactivate
