@@ -4262,4 +4262,5 @@ date	account	item	kind	status	note
 2026-12-23	C	00b15950	naming	claimed	with 0x006E1AD0 (??_G of CParticleUpdateParamDesc) after C_PSC_1: its copy of that name differs from the home
 2026-12-23	C	004c20d0,004c2110,004c2dd0,0041bdb0	naming	claimed	released by A (editor ED2): pick-any homes for C_IPRIM_3 and C_RES_1
 2026-12-23	B	007f2dc0,008db030,008db0e0,008db190	naming	released	to A (editor ED1, E1_TYPED_1 and 0073d860)
+2026-12-23	B	00705fe0	naming	claimed	B_CALLERNAMES_5: slot 27 of the class table of 00706e00
 2026-12-23	A	007f2dc0,008db030,008db0e0,008db190	naming	claimed	released by B: editor ED1 (E1_TYPED_1; the last three with 0073d860)
