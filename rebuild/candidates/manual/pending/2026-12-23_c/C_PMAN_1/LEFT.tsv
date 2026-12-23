@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+009e27e0	-	-	-	the constructor of CVertexBufferBase: retail has 61 bytes, the copies in the rows that use engine/CVertexBufferBase.h have 55; it needs the right body in the shared header and all rows with a copy in one kit

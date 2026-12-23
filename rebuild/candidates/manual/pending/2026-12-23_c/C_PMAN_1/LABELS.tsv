@@ -1,0 +1,2 @@
+address	name	evidence
+00b4a480	CEngineLightingManager::`vector deleting destructor'	Ego_d ??_ECEngineLightingManager@@WM@AEPAXI@Z; slot 0 of the class's CEngineComponent table 0x012A223C (RTTI), sub ecx,0Ch and a jump to the deleting destructor 0x00B4A4A0
