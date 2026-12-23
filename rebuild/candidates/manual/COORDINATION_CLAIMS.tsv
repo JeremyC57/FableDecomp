@@ -4115,3 +4115,4 @@ date	account	item	kind	status	note
 2026-12-23	A	00458994	naming	claimed	editor ED1: CGlobalDef, released by B
 2026-12-23	A	00458a33	naming	claimed	editor ED1: CGlobalDef, released by B
 2026-12-23	B	rebuild/include/engine/CGameDefinitionManager.h	naming	claimed	B_CALLERNAMES_10: opt-in FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DELETING_DTOR
+2026-12-23	B	00750e20	naming	claimed	released by A (ED3): CTCExplodingObject::OnDie, kit B_HOTNAMES_1
