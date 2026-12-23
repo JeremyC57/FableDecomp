@@ -4170,3 +4170,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00a3e4b0,00a3e800,0099cc80	naming	released	free for B (plan O2_WIDE); no kit of C edits them
 2026-12-23	B	00a662a0,00a663d0,00a66450	naming	claimed	plan K_FIXEDALLOC, freed by C
 2026-12-23	B	00a3e4b0,00a3e800,0099cc80	naming	claimed	plan O2_WIDE, released by C
+2026-12-23	B	00a661d0	naming	claimed	plan K_FIXEDALLOC: CMemoryAllocatorFixedSize::CreateChunk
