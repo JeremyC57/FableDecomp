@@ -2920,3 +2920,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CDynamicOutputPin.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
 2026-12-23	B	005ec8a0,008f1cd0,007d09c0,007d49e0	naming	claimed	B_IPTR_1: CTCTavernGame constructor and its callers
 2026-12-23	B	0041be50,005bb9e4,0041c4a0	naming	claimed	B_REPMESH_1: CEnginePrimitiveHandle homes
+2026-12-23	B	0121a6ac	naming	claimed	B_SH_LISTBASE_2: initializer of CList::GPreviousSelected
