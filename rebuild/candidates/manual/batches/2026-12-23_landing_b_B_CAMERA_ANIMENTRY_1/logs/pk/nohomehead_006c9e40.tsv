@@ -1,0 +1,8 @@
+??0?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAE@XZ
+??0?$pair@JPAVCOpinionDeed@@@std@@QAE@ABJABQAVCOpinionDeed@@@Z
+??A?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEAAU?$pair@JPAVCOpinionDeed@@@1@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QBEXAAUCMemoryDataInputStreamReader@@PAU?$pair@JPAVCOpinionDeed@@@std@@@Z
+?begin@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@XZ

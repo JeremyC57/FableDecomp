@@ -1,0 +1,7 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	7fa616d7901dc977a4c2aadb131a079cbe2f97c1	5f00f40f83a0fa7dfa769aac8b56c7367dd69a27	DIFF
+relocs	1	1	DIFF
+  reloc	+10	type 20	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+DIFFERENT

@@ -1,0 +1,16 @@
+# leaf ?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?max@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NEQ	NEQ	00450bba	b	pickany	29	26	n	n	??1CAnimationEntry@@QAE@XZ
+EQ	EQ	00471954	b	pickany	38	38	n	n	??0CAnimationEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0?$pair@KVCAnimationEntry@@@std@@QAE@ABKABVCAnimationEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+EQ	EQ	005e1740	a2,b,c	pickany	69	69	n	y	??$__uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+EQ	EQ	005e31f0	a2,b,c	pickany	254	254	n	y	?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
+EQ	EQ	005e36b0	a,b,c	pickany	83	83	y	y	?push_back@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXABU?$pair@KVCAnimationEntry@@@2@@Z

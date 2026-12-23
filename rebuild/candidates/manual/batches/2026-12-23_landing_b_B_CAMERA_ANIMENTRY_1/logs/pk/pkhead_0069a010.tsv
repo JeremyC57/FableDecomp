@@ -1,0 +1,21 @@
+# leaf ?InitManualCameraList@CGameCameraManager@@AAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEPBVCCameraManagerDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+NEQ	NEQ	0069dbb0	a,b	pickany	43	245	y	y	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@ABV3@ABU__false_type@2@I_N@Z
+NEQ	NEQ	0056d0c0	a	pickany	26	108	y	y	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@@std@@YAPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@V?$CDefPointer@$$CBVCCameraModeDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?push_back@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEXXZ

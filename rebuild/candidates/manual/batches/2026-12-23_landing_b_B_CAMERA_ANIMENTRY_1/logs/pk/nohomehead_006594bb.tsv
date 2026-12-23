@@ -1,0 +1,9 @@
+??$GetTC@VCTCCrowdEvents@@@CThing@@QBEPAVCTCCrowdEvents@@J@Z
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAEPAVCTCSoundPlayer@@J@Z
+??0?$CDefPointer@VCEntitySoundDef@@@@QAE@XZ
+??1?$CDefPointer@VCEntitySoundDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+??C?$CDefPointer@VCEntitySoundDef@@@@QBEPAVCEntitySoundDef@@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?HasTC@CThing@@QBE_NJ@Z

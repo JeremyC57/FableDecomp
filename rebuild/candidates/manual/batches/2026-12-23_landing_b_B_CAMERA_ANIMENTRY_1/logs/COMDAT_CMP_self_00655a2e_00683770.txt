@@ -1,0 +1,7 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	7fa616d7901dc977a4c2aadb131a079cbe2f97c1	7fa616d7901dc977a4c2aadb131a079cbe2f97c1	same
+relocs	1	1	same
+  reloc	+10	type 20	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+IDENTICAL

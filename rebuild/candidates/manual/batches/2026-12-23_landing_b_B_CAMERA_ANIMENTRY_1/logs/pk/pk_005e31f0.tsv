@@ -1,0 +1,21 @@
+# leaf ?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$pair@KVCAnimationEntry@@@std@@@std@@QAEPAU?$pair@KVCAnimationEntry@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KVCAnimationEntry@@@std@@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAU?$pair@KVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@KVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXXZ
+EQ	EQ	00471954	b	pickany	38	38	n	n	??0CAnimationEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$_Construct@U?$pair@KVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@ABU10@@Z
+EQ	EQ	005e1740	a,b,c	pickany	69	69	y	y	??$__uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+EQ	EQ	005e16f0	a,b,c	pickany	76	76	y	y	??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z

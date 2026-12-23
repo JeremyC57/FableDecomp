@@ -1,0 +1,5 @@
+# leaf ?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRGBFloatColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBFloatColour@@QAE@MMMM@Z

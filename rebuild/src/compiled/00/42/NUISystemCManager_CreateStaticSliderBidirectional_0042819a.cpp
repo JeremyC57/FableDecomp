@@ -1,8 +1,11 @@
 // NUISystem::CManager::CreateStaticSliderBidirectional(const CWideString& text, float value, const C2DCoordI& position)
 // Leaf: ?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z
 // Retail: Fable.exe @ 0x0042819A, 762 bytes, `ret 0Ch`; /Os + optimize("y", off) TU (as the landed CreateLevelSlider 0x00427DC9).
-// Layout: SComponentState / CStateMap / CComponent slots from the landed CreateLevelSlider model.
+// Layout: CUIState / CStateMap / CComponent slots from the landed CreateLevelSlider model.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#include "stlport/fable_map.h"                      // std::map: operator[] 0x0042D5B1 is declared only
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 
@@ -22,42 +25,15 @@ class CWideString { public:
     ~CWideString();                                     // 0x0099B510
 };
 CWideString __fastcall LongToWideString(long value);   // 0x00405F00 (hidden result in ecx, value in edx)
-class C2DCoordI { public:
-    long X, Y;
-};
-class CRGBFloatColour { public:
-    float R, G, B, A;
-    CRGBFloatColour() {}
-    CRGBFloatColour(float r, float g, float b, float a = 1.0f) : R(r), G(g), B(b), A(a) {}
-};
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour() {}
-    FABLE_FORCEINLINE CRGBColour(const CRGBFloatColour& c)
-    {
-        R = (unsigned char)(long)(c.R * 255.0f);
-        G = (unsigned char)(long)(c.G * 255.0f);
-        B = (unsigned char)(long)(c.B * 255.0f);
-        A = (unsigned char)(long)(c.A * 255.0f);
-    }
-};
+#define FABLE_RETAIL_CRGBFLOATCOLOUR
+#include "engine/CRGBFloatColour.h"
+#include "engine/C2DCoordI.h"
+#include "engine/C2DVector.h"
+#include "engine/NUISystem_CUIState.h"
 
 namespace NUISystem {
 
-struct C2DVector {
-    float X;
-    float Y;
-};
-struct SComponentState {
-    unsigned char _pad00[8];
-    C2DVector     Position;                 // +0x08
-    C2DVector     Size;                     // +0x10
-    CRGBColour    Colour;                   // +0x18
-};
-struct CStateMap {                          // map<unsigned long, SComponentState> (STLport, 12 bytes)
-    unsigned char _body[12];
-    SComponentState& operator[](const unsigned long& key);   // 0x0042D5B1
-};
+typedef std::map<unsigned long, CUIState> CStateMap;
 
 class CComponent {
 public:
@@ -122,7 +98,11 @@ CComponent* CManager::CreateStaticSliderBidirectional(const CWideString& text, f
     CComponent* button = slider->FindChild(CCharString("UI_STATIC_SLIDER_BIDIRECTIONAL_BUTTON"));
     CComponent* sprite = slider->FindChild(CCharString("UI_STATIC_SLIDER_BIDIRECTIONAL_BUTTON_SPRITE"));
     if (button) {
-        CRGBColour tint(colour);
+        CRGBColour tint;
+        tint.R = (unsigned char)(long)(colour.R * 255.0f);
+        tint.G = (unsigned char)(long)(colour.G * 255.0f);
+        tint.B = (unsigned char)(long)(colour.B * 255.0f);
+        tint.A = (unsigned char)(long)(colour.A * 255.0f);
         sprite->GetStateMap()[0].Colour = tint;
         CStateMap& buttonStates = button->GetStateMap();
         buttonStates[1].Position.X = scale * 100.0f;

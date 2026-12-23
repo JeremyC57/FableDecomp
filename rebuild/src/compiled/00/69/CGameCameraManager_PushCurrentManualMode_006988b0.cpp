@@ -11,64 +11,56 @@
 // Shape: the IS_THING_ALIVE idiom on PObservedThing (address kept in edi); `CDefPointer def = *CameraListIndex;` is a named local
 // (add-ref `inc [edi+4]`) copied again into the by-value argument (`push ecx ; mov eax,esp ; mov [eax],edi`); its destructor
 // releases with `dec [edi+4] ; jne` and tail-jumps the virtual Destroy.
-#include "engine/CThing.h"
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SCRIPTEDCONTROL
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHZTARGETMODE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+#define FABLE_RETAIL_CAIGAMECAMERABASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                 // slot 1
-};
-class CCameraModeDef : public CDefVirtual { public:
-    long m_count;                           // +4
-};
-struct CDefPointer_CCameraModeDef {
-    CCameraModeDef* m_p;
-    CDefPointer_CCameraModeDef(const CDefPointer_CCameraModeDef& other) : m_p(other.m_p)
-    {
-        if (m_p)
-            ++m_p->m_count;
-    }
-    ~CDefPointer_CCameraModeDef()
-    {
-        if (m_p) {
-            if (--m_p->m_count == 0)
-                m_p->Destroy();
-        }
-    }
-};
-
-namespace NCameraModes {
-class CScriptModuleBase { public:
-    virtual void v00();
-    virtual void v01();
-    virtual bool AllowsManualControl();     // slot 2 (+8)
-};
-}
-struct SCountBlock;
-#include "engine/CCountedPointer.h"
-
-class CGameCameraManager { public:
-    void*         __vftable;                                            // +0x00
-    unsigned char _pad04[0xd0];                                         // +0x04
-    CCountedPointer<NCameraModes::CScriptModuleBase> PCurrentScriptModule; // +0xd4
-    CCountedPointer<NCameraModes::CScriptModuleBase> PPendingScriptModule; // +0xdc
-    unsigned char _pade4[0x1c];                                         // +0xe4
-    CIntelligentPointer<CThing> PObservedThing;                             // +0x100
-    unsigned char _pad108[0x0c];                                        // +0x108 CameraList
-    CDefPointer_CCameraModeDef* CameraListIndex;                        // +0x114
-    unsigned char _pad118[4];                                           // +0x118 InitialModeCameraListIndex
-    CDefPointer_CCameraModeDef* SpecialCameraList_first;                // +0x11c SpecialCameraList (first / last / end)
-    unsigned char _pad120[8];
-    CDefPointer_CCameraModeDef* SpecialCameraListIndex;                 // +0x128
-    bool          UsingCameraManually;                                  // +0x12c
-    bool          BlockModeChange;                                      // +0x12d
-    void PreparePendingMode(CDefPointer_CCameraModeDef def);            // 0x00698840
-    void PushCurrentManualMode();
-};
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
+#define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAMANAGERDEF_MODES
+#define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#include "fable_string.h"
+#include "engine/CThingGameObject.h"
+#include "engine/CDefString.h"
+#include "engine/CWorld.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/CCameraManagerDef.h"
+#include "engine/NCameraModes_CScriptModuleBase.h"
+#include "engine/CCameraModeDef.h"
 
 void CGameCameraManager::PushCurrentManualMode()
 {
@@ -76,10 +68,10 @@ void CGameCameraManager::PushCurrentManualMode()
     UsingCameraManually = true;
     if (PObservedThing.Get() && !PObservedThing.Get()->IsDead()) {
         if (!PPendingScriptModule.Data) {
-            if (!PCurrentScriptModule.Data || PCurrentScriptModule.Data->AllowsManualControl()) {
-                CDefPointer_CCameraModeDef def = *CameraListIndex;
+            if (!PCurrentScriptModule.Data || PCurrentScriptModule.Data->IsFinished()) {
+                CDefPointer<const CCameraModeDef> def = *CameraListIndex;
                 PreparePendingMode(def);
-                SpecialCameraListIndex = SpecialCameraList_first;
+                SpecialCameraListIndex = SpecialCameraList.begin();
             }
         }
     }

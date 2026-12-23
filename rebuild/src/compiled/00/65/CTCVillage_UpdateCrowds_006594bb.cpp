@@ -3,7 +3,7 @@
 //       FindSubDef, then the refcount and out store). VC7.1 then knows &soundDef does not escape, so soundDef->SoundMap is
 //       loaded once, after the first name is built, and kept in edi for both lookups.
 //   (2) CThing::PBaseDef is a CDefPointer with operator->, so the def is loaded into ecx before &soundDef is pushed.
-//   (3) Each name is a block-scoped named CCharString (`{ CCharString name("CROWD_CHEER"); cheer = ...(name); }`), not a
+//   (3) Each name is a block-scoped named CCharString (`{ CCharString name("CROWD_CHEER", -1); cheer = ...(name); }`), not a
 //       temporary. This gives retail's frame order: name -8, crowd -0xc, key/player -0x10.
 //   (4) The interface Find returns `(it != last && !(interfaceType < it->first)) ? it : last;`, putting the result in edi
 //       (the map register).
@@ -24,16 +24,20 @@
 //   crowd interface comes through the const GetTC (end kept unless a match is found), the sound player through the
 //   non-const one; each name is a block-scoped named CCharString.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_FORCEINLINE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY   // the visible body, in the home's mode: this pick-any copy equals 0x0065F604
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CTCBase;
 class CSoundPair;
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
 struct CBitset {                                        // std::bitset<274>
     unsigned long m_bits[9];
     bool test(unsigned long position) const;            // 0x00410DE0
@@ -126,55 +130,14 @@ class CTCSoundPlayer {                                  // interface 0x10
 public:
     unsigned long PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool attach, bool a, bool b);   // 0x0066B280
 };
-class CTCCrowdEvents {                                  // interface 0x42 (descriptive)
-public:
-    bool CanStartEvent(long eventType, long lastEventFrame);   // 0x00811380
-};
 class CSoundMap {
 public:
     const CSoundPair* GetPSoundPair(const CCharString& name) const;   // 0x0065FBA4
 };
-class CEntitySoundDef {
+class CTCCrowdEvents {                                  // interface 0x42 (descriptive)
 public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long RefCount;                                      // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    CSoundMap SoundMap;                                 // +0x28
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
+    bool CanStartEvent(long eventType, long lastEventFrame);   // 0x00811380
 };
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-class CDefClassBase {
-public:
-    void* FindSubDef(long classID) const;              // stand-in: the sub-def lookup inside 0x0065F604
-    template <class T> bool GetSubDef(CDefPointer<T>* out) const;   // 0x0065F604 for T = const CEntitySoundDef
-};
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>* out) const
-{
-    T* def = (T*)FindSubDef(0x1b);
-    if (!def)
-        return false;
-    ++def->RefCount;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
-
 class CThing { public:
     unsigned char  _pad00[0x20];
     CBitset        m_present;                           // +0x20 (0x24 bytes)
@@ -203,7 +166,7 @@ class CTCVillage { public:
 
 void CTCVillage::UpdateCrowds()
 {
-    CDefPointer<CEntitySoundDef> soundDef;
+    CDefPointer<const CEntitySoundDef> soundDef;
     const CThing* parent = ParentThing;
     if (!parent->HasTC(0x42))
         return;
@@ -215,8 +178,8 @@ void CTCVillage::UpdateCrowds()
     if (ParentThing->PBaseDef->GetSubDef(&soundDef)) {
         const CSoundPair* cheer;
         {
-            CCharString name("CROWD_CHEER");
-            cheer = soundDef->SoundMap.GetPSoundPair(name);
+            CCharString name("CROWD_CHEER", -1);
+            cheer = ((const CSoundMap*)soundDef->SoundMap)->GetPSoundPair(name);
         }
         if (crowd->CanStartEvent(0xe, LastAweCrowdEventFrame) && cheer) {
             LastAweCrowdEventFrame = CWorld::GetFrame();
@@ -224,8 +187,8 @@ void CTCVillage::UpdateCrowds()
         }
         const CSoundPair* boo;
         {
-            CCharString name("CROWD_BOO");
-            boo = soundDef->SoundMap.GetPSoundPair(name);
+            CCharString name("CROWD_BOO", -1);
+            boo = ((const CSoundMap*)soundDef->SoundMap)->GetPSoundPair(name);
         }
         if (crowd->CanStartEvent(0xf, LastLynchCrowdEventFrame) && boo) {
             LastLynchCrowdEventFrame = CWorld::GetFrame();

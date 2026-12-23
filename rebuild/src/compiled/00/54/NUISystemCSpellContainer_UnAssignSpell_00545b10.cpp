@@ -31,7 +31,6 @@ void __cdecl operator delete(void* p);                                          
 void* __cdecl operator new(unsigned int size);                                        // 0x00BFEA1A
 
 void InsertListRange(void* list, void* position, void* first, void* last);             // stand-in helper
-void* LookupState(void* map, unsigned long key);                                       // stand-in helper
 
 namespace std {
 
@@ -178,7 +177,8 @@ template <class _Value> struct _Rb_tree_iterator {
     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
     bool operator!=(const _Rb_tree_iterator& __y) const { return _M_node != __y._M_node; }
 };
-template <class _Key, class _Tp> class map {
+template <class _Tp> struct less;
+template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map {
 public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Rb_tree_iterator<value_type> iterator;
@@ -187,10 +187,7 @@ public:
     unsigned char       _M_key_compare;                                                // +0x08
     iterator begin() { return iterator(_M_header->_M_left); }
     iterator end() { return iterator(_M_header); }
-    __declspec(noinline) _Tp& operator[](const _Key& __k)
-    {                                               // 0x0042D5B1 (same-TU stand-in: reads the key)
-        return *(_Tp*)LookupState(this, __k);
-    }
+    _Tp& operator[](const _Key& __k);                                                  // 0x0042D5B1
 };
 
 }

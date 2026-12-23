@@ -5,6 +5,9 @@
 // +0x98) and its CStateHolder base (+4) slots 3/4 (+0x0c/+0x10); STLport map<unsigned long, CUIState>::operator[] 0x0042D5B1.
 // Layout: CUIState Position +0x08, Colour +0x18 (alpha byte +0x1b); the list's flag word +0x14c.
 // Threshold: 0.0001f (0x0129BA3C).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#include "stlport/fable_map.h"                      // std::map: operator[] 0x0042D5B1 is declared only
 class C2DVector { public:
     float X, Y;
 }; namespace NUISystem {
@@ -19,10 +22,7 @@ class CUIState { public:
     unsigned char _pad10[0x8];       // +0x10
     CRGBColour    Colour;            // +0x18
 };
-struct CStateMap {                   // STLport map<unsigned long, CUIState> (12 bytes)
-    void* Header; unsigned long NodeCount; unsigned long Compare;
-    CUIState& operator[](const unsigned long& key);   // 0x0042D5B1
-};
+typedef std::map<unsigned long, CUIState> CStateMap;
 struct CComponentBase {
     virtual void c000(); virtual void c001(); virtual void c002(); virtual void c003(); virtual void c004();
     virtual void c005(); virtual void c006(); virtual void c007(); virtual void c008(); virtual void c009();

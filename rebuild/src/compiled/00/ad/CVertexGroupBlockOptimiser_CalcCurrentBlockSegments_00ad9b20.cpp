@@ -20,6 +20,8 @@
 //   at 0x00535470 (the landed self row's spelling). The local CVertexGroupBlock model is HEAD debt (port queued).
 #include <new>
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "rebuild_abi.h"   // at global scope: the DECL opt-in includes it inside namespace std
 #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
 #include "engine/CArray.h"
 extern "C" void* __cdecl malloc(unsigned int size);            // 0x00BFEA0E
@@ -35,6 +37,20 @@ struct CRbNode {
 };
 
 
+namespace std {
+template <class _Pair> struct _Select1st;
+template <class _Tp> struct less;
+template <class _Value> struct _Rb_tree_node;
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree {
+    friend struct CGroupToIndexMapAccess;
+    void _M_erase(_Rb_tree_node<_Value>* x);                   // 0x004507A1 (private, STLport 4.6 _tree.h)
+};
+struct CGroupToIndexMapAccess {
+    typedef pair<const unsigned long, long> value_type;
+    typedef _Rb_tree<unsigned long, value_type, _Select1st<value_type>, less<unsigned long>, allocator<value_type> > tree_type;
+    static FABLE_FORCEINLINE void Erase(void* tree, void* x) { ((tree_type*)tree)->_M_erase((_Rb_tree_node<value_type>*)x); }
+};
+}
 struct CGroupToIndexMap {                                      // map<unsigned long, long> (STLport _Rb_tree)
     CRbNode* _M_header;
     unsigned long _M_node_count;
@@ -55,11 +71,10 @@ struct CGroupToIndexMap {                                      // map<unsigned l
         if (_M_header)
             free(_M_header);
     }
-    void _M_erase(CRbNode* x);                                 // 0x004507A1
     void clear()
     {
         if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
+            std::CGroupToIndexMapAccess::Erase(this, _M_header->_M_parent);
             _M_header->_M_left = _M_header;
             _M_header->_M_parent = 0;
             _M_header->_M_right = _M_header;
@@ -76,7 +91,6 @@ public:
 
 CVertexGroupBlock* __fastcall CopyBlocks(CVertexGroupBlock* first, CVertexGroupBlock* last, CVertexGroupBlock* result,
                                          const __false_type& tag, int* distance);   // 0x00ADC0D0
-void __fastcall DestroyBlocks(CVertexGroupBlock* first, CVertexGroupBlock* last, const __false_type& tag);   // 0x00ADC190
 
 struct CBlockArray {                                           // CArray<CVertexGroupBlock>
     CVertexGroupBlock* _M_start;
@@ -91,7 +105,7 @@ struct CBlockArray {                                           // CArray<CVertex
     CVertexGroupBlock* erase(CVertexGroupBlock* first, CVertexGroupBlock* last)
     {
         CVertexGroupBlock* i = CopyBlocks(last, _M_finish, first, __false_type(), (int*)0);
-        DestroyBlocks(i, _M_finish, __false_type());
+        std::__destroy_aux(i, _M_finish, (const std::__false_type&)__false_type());   // 0x00ADC190
         _M_finish = i;
         return first;
     }

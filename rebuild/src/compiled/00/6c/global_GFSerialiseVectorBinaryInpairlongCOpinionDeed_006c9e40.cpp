@@ -61,7 +61,7 @@ public:
 template <class T> struct CPersistTraits;
 
 template <> struct CPersistTraits<long> {                  // scalar traits: empty, no stored default
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, long* out) const;               // 0x0040FE60
+    void TransferBinaryIn(CMemoryDataInputStream& stream, long& out);                           // 0x0040FE60
 };
 
 template <> struct CPersistTraits<COpinionDeed*> {
@@ -70,9 +70,12 @@ template <> struct CPersistTraits<COpinionDeed*> {
 
 // GOTCHAS 1046: the callees that receive the empty element traits get their real shape in the TU (noinline): VC7.1
 // then aliases the traits `this` onto the spilled vector-reference word as retail.
-__declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStreamReader& stream, long* out) const
+// The long traits' body is the home's (0x0040FE60), so this object emits an equal pick-any copy.
+inline __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& out)
 {
-    stream.Read(out, sizeof(long));
+    long tval;
+    static_cast<CMemoryDataInputStreamReader&>(stream).Read(&tval, sizeof(long));
+    out = tval;
 }
 __declspec(noinline) void CPersistTraits<COpinionDeed*>::TransferBinaryIn(CMemoryDataInputStreamReader& stream, COpinionDeed** out) const
 {
@@ -85,7 +88,7 @@ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {
     void TransferBinaryIn(CMemoryDataInputStreamReader& stream, std::pair<T1, T2>* out) const
     {
         CPersistTraits<T1> firstTraits;
-        firstTraits.TransferBinaryIn(stream, &out->first);
+        firstTraits.TransferBinaryIn(stream, out->first);
         CPersistTraits<T2> secondTraits;
         secondTraits.TransferBinaryIn(stream, &out->second);
     }

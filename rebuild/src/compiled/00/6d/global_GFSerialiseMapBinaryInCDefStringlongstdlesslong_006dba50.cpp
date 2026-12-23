@@ -1,5 +1,5 @@
 // GFSerialiseMapBinaryIn(CMemoryDataInputStream&, std::map<long,CDefString>&) -- [instantiation <CDefString,long,std::less<long> >] binary persist read of a long-to-def-string map: clear it, read the count, then per entry read the key and the def string and insert the pair
-// Leaf: GFSerialiseMapBinaryIn
+// Leaf: ??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006DBA50, 228 bytes, `__fastcall` (ecx = stream, edx = map), plain `ret`.
 // Callees: _Rb_tree::_M_erase @ 0x004DA27F, CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, CPersistTraits<long>::
 //   TransferBinaryIn @ 0x0040FE60, CDefString::TransferBinaryIn(CDataInputStream&) @ 0x0044FC00, map insert @ 0x006DB450.
@@ -91,7 +91,7 @@ public:
 template <class T> struct CPersistTraits {
     T DefaultVal;
     CPersistTraits() { }
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T* out) const;
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);   // T = long: 0x0040FE60
 };
 
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
@@ -100,18 +100,17 @@ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
     stream.Read(&value, sizeof(value));
     *out = value;
 }
-
-// Same-TU stand-in (auto_inline off, noinline) for the out-of-line long traits 0x0040FE60: it reads only the stream and
-// writes only through `out`, which lets VC7.1 home the empty traits temporary on the pair's first word.
-#pragma auto_inline(off)
-template <> __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long* out) const
+// The body of the home 0x0040FE60 (speed mode), kept visible and out of line: the empty traits object and the out slot do not escape.
+template <> inline __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& out)
 {
-    *out = (long)stream.position;
+    long tval;
+    stream.Read(&tval, sizeof(long));
+    out = tval;
 }
-#pragma auto_inline(on)
+
 
 template <> struct CPersistTraits<CDefString> {
-    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString* out) const { out->TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(&(stream))); }
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString& out) { out.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(&(stream))); }
 };
 
 template <class V, class K, class C>
@@ -122,8 +121,8 @@ void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream, std::map<
     ReadCount(stream, &count);
     for (; count > 0; --count) {
         std::pair<K, V> value;
-        CPersistTraits<K>().TransferBinaryIn(stream, &value.first);
-        CPersistTraits<V>().TransferBinaryIn(stream, &value.second);
+        CPersistTraits<K>().TransferBinaryIn(stream, value.first);
+        CPersistTraits<V>().TransferBinaryIn(stream, value.second);
         out.insert(typename std::map<K, V, C>::value_type(value.first, value.second));
     }
 }

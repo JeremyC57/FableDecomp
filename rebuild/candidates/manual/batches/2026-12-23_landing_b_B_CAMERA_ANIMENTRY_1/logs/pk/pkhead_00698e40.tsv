@@ -1,0 +1,8 @@
+# leaf ?PushZTargetMode@CGameCameraManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCameraDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CCameraDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CCameraDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??4CCameraDefPointer@@QAEAAU0@ABU0@@Z
+NEQ	NEQ	0056d0c0	a	strong	107	108	y	y	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetDeleted@CThing@@QBEEXZ

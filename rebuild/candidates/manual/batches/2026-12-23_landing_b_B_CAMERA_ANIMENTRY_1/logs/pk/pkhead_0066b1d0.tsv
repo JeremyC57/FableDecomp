@@ -1,0 +1,6 @@
+# leaf ?PlayAttachedSoundEvent@CTCSoundPlayer@@QAEKABVCCharString@@_N11@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefOut@VCEntitySoundDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCEntitySoundDef@@@@QAE@PAVCEntitySoundDef@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefHolder@VCEntitySoundDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCEntitySoundDef@@@@QBEPAVCEntitySoundDef@@XZ

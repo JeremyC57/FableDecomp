@@ -1,0 +1,16 @@
+??$PeekTC@VCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+??0?$CDefPointer@$$CBVCCrateStackDef@@@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCCrateStackDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThingMarker@@@@UAE@XZ
+??4?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+??C?$CDefPointer@$$CBVCCrateStackDef@@@@QBEPBVCCrateStackDef@@XZ
+??C?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ
+??D?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingMarker@@@@XZ
+??D?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAEAAV01@XZ
+??E?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEAAU01@XZ
+??E?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAE?AV01@H@Z
+??RIsCrateStackOfType@@QBE_NV?$CIntelligentPointer@VCThingMarker@@@@@Z
+?HasTC@CThing@@QBEKJ@Z
+?LowerBound@CTCMap@@QBEPBUSTCEntry@@ABK@Z
+?push_back@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingMarker@@@@@Z

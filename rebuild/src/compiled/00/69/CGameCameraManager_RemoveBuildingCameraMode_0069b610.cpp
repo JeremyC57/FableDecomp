@@ -5,7 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069B610, length 64 bytes.
 // Callees: CPlayerManager::GetMainPlayer @ 0x00449970 (`GetPlayer(MainPlayer)`; manifest label "Catch@0040d959" is wrong),
 // CPlayer::HasMode(EPlayerMode) @ 0x00634160, SetUpMainCameraManagerSetDef @ 0x0069ADC0, IsObservedThingInMelee
-// @ 0x006994F0, AddMeleeCameraMode @ 0x0069A8B0 (manifest "CTCCombat::AddMeleeFlourishAbility" is propagated).
+// @ 0x006994F0, PushCombatCameraMode @ 0x0069A8B0 (manifest "CTCCombat::AddMeleeFlourishAbility" is propagated).
 // Globals: the engine singleton @ 0x013B86A0 whose player manager sits at +0x1c (retail CEngine layout).
 // Shape: `push 2Fh` precedes the GetMainPlayer call because VC evaluates the HasMode argument before the object expression.
 #include "engine/EPlayerMode.h"
@@ -126,7 +126,7 @@ class CGameCameraManager { public:
     public:
             // 0x0069ADC0
     private: bool IsObservedThingInMelee() const; public:                  // 0x006994F0   // naming step 3: ?IsObservedThingInMelee@CGameCameraManager@@ABE_NXZ (PDB access/const)
-    void AddMeleeCameraMode();                      // 0x0069A8B0
+    void PushCombatCameraMode();                      // 0x0069A8B0
     void RemoveBuildingCameraMode();
 };
 
@@ -135,7 +135,7 @@ void CGameCameraManager::RemoveBuildingCameraMode()
     if (!CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().HasMode((EPlayerMode)0x2f)) {
         SetUpMainCameraManagerSetDef();
         if (IsObservedThingInMelee())
-            AddMeleeCameraMode();
+            PushCombatCameraMode();
         ObservedThingInBuilding = false;
     }
 }

@@ -1,0 +1,8 @@
+# leaf ?PushCombatCameraMode@CGameCameraManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+NEQ	NEQ	0069ce80	a	strong	25	108	y	y	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z
+NEQ	NEQ	0069a850	a	strong	8	85	y	y	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCameraManagerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@$$CBVCCameraManagerDef@@@@QAE@XZ

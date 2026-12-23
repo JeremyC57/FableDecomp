@@ -18,170 +18,64 @@
 //   and the pointer's destructor (null test, `dec [p+4] ; jne`, virtual slot 1). Both STLport tags share one frame word.
 //   GetDef and _M_insert_overflow are same-TU noinline stand-ins: with bare declarations VC7.1 assumes both may rewrite
 //   the def local and re-reads it from the frame after each call (254 bytes); retail keeps it in ebp.
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CDefBase {
-public:
-    virtual void v00();
-    virtual void Destroy() const;                           // slot 1
-    mutable long RefCount;                                  // +0x04
-    void AddRef() const { ++RefCount; }
-    void Release() const
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            Object->AddRef();
-    }
-    ~CDefPointer()
-    {
-        if (Object)
-            Object->Release();
-    }
-    CDefPointer& operator=(const CDefPointer& other);
-};
-
-class CCameraModeDef : public CDefBase { };
-
-class CGameDefinitionManager {
-public:
-    template <class T> bool GetDef(long globalIndex, CDefPointer<T>& out);   // 0x0056D0C0
-};
-
-class CWorld {
-public:
-    unsigned char _pad00[0x10];
-    CGameDefinitionManager* DefinitionManager;              // +0x10
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                              const random_access_iterator_tag&, _Distance*);              // 0x0069CB80
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x0069D2B0
-
-template <class _Tp> inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __false_type&)
-{
-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
-}
-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
-
-template <class _Tp> class allocator { };
-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* iterator;
-    typedef const _Tp* const_iterator;
-    typedef __false_type _TrivialAss;
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    const_iterator begin() const { return this->_M_start; }
-    const_iterator end() const { return this->_M_finish; }
-    protected:
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
-                            bool __atend = false);                                         // 0x0069DBB0 (stand-in below)
-    public:
-    void push_back(const _Tp& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
-            _Construct(this->_M_finish, __x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
-    }
-    iterator erase(iterator __first, iterator __last)
-    {
-        _Tp* __i = __copy_ptrs((const _Tp*)__last, (const _Tp*)this->_M_finish, __first, _TrivialAss());
-        _Destroy(__i, this->_M_finish);
-        this->_M_finish = __i;
-        return __first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-}
-
-template <class T> class CArray : public std::vector<T> { };
-
-class CCameraManagerDef : public CDefBase {
-public:
-    unsigned char _pad08[0x48 - 0x08];
-    CArray<long> SpecialityCameraList;                      // +0x48
-};
-
-// Same-TU stand-ins (auto_inline off, noinline) for the template bodies retail compiled into this TU: GetDef 0x0056D0C0
-// writes only the out pointer, _M_insert_overflow 0x0069DBB0 only reads the inserted value, so VC7.1 keeps the def in a
-// register across both.
-CDefBase* LookUpDef_69a1a0(long globalIndex);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CGameDefinitionManager::GetDef(long globalIndex, CDefPointer<T>& out)
-{
-    CDefBase* def = LookUpDef_69a1a0(globalIndex);
-    if (!def)
-        return false;
-    *(CDefBase**)&out = def;
-    return true;
-}
-namespace std {
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
-                                                                  unsigned int __fill_len, bool __atend)
-{
-    if (__atend && __fill_len == 1)
-        this->_M_finish = __position + (__x.Object != 0);
-}
-}
-#pragma auto_inline(on)
-
-class CGameCameraManager {
-public:
-    unsigned char _pad00[0x74];
-    CWorld* World;                                          // +0x74
-    unsigned char _pad78[0x11C - 0x78];
-    std::vector<CDefPointer<const CCameraModeDef> > SpecialCameraList;   // +0x11C
-    std::vector<CDefPointer<const CCameraModeDef> >::iterator SpecialCameraListIndex;   // +0x128
-    bool UsingCameraManually;                               // +0x12C
-    bool BlockModeChange;                                   // +0x12D
-    CDefPointer<const CDefBase> PCameraManagerSet;          // +0x130
-    CDefPointer<const CCameraManagerDef> PDef;              // +0x134
-    private:
-    void InitSpecialCameraList();
-    public:
-};
+// Ported onto the shared headers (opt-ins of 0x00698E40): GetDef and _M_insert_overflow are the real template bodies, no stand-ins.
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SCRIPTEDCONTROL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
+#define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAMANAGERDEF_MODES
+#define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#include "fable_string.h"
+#include "engine/CThingGameObject.h"
+#include "engine/CWorld.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/CCameraManagerDef.h"
+#include "engine/NCameraModes_CScriptModuleBase.h"
+#include "engine/CCameraModeDef.h"
 
 void CGameCameraManager::InitSpecialCameraList()
 {
     SpecialCameraList.clear();
-    CGameDefinitionManager* definitions = World->DefinitionManager;
-    for (CArray<long>::const_iterator it = PDef.Object->SpecialityCameraList.begin();
-         it != PDef.Object->SpecialityCameraList.end(); ++it) {
+    const CGameDefinitionManager& definitions = World.PeekDefinitionManager();
+    for (std::vector<long>::const_iterator it = PDef->SpecialityCameraList.begin(); it != PDef->SpecialityCameraList.end(); ++it) {
         long globalIndex = *it;
         CDefPointer<const CCameraModeDef> def;
-        if (definitions->GetDef(globalIndex, def))
+        if (definitions.GetDef(globalIndex, &def))
             SpecialCameraList.push_back(def);
     }
     SpecialCameraListIndex = SpecialCameraList.begin();

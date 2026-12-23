@@ -1,0 +1,6 @@
+# leaf ?DeallocateMemory@?$CArray@USAnimationPair@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SCopyTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$CArray@USAnimationPair@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?erase@?$CArray@USAnimationPair@@@@QAEXPAUSAnimationPair@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAUSAnimationPair@@@@YAPAUSAnimationPair@@AAPAU0@PAU0@@Z

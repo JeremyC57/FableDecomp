@@ -1,0 +1,7 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ

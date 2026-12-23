@@ -1,5 +1,7 @@
 // std::copy_if(list<CIntelligentPointer<CThingMarker> >::const_iterator first, list<CIntelligentPointer<CThingMarker> >::const_iterator last, back_insert_iterator<vector<CIntelligentPointer<CThingMarker> > > dest, IsCrateStackOfType pred) -- append to a vector every marker of a list whose crate-stack def has the wanted stack type
-// Leaf: ??$copy_if@
+// Leaf: ??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@2@VIsCrateStackOfType@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@0@0V10@VIsCrateStackOfType@@@Z
+// Pick-any: this TU also carries unused copies of ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (retail 0x00485033, size mode)
+// Pick-any: and of ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (retail 0x0048550C, size mode), byte for byte those of the landed row 0x0087F3A0.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B7140, 343 bytes (+ int3 padding), `ret 10h` (__fastcall: the hidden
 //   back_insert_iterator result pointer in ecx; first, last, dest and the 4-byte predicate on the stack).
 // Name: Lionhead's `copy_if` (FableWin.pdb `copy_if<_List_const_iterator<...CIntelligentPointer<CThingMarker>...>,
@@ -22,6 +24,15 @@
 //   holder's null test folds away after the StackType load), and _M_insert_overflow never touches its `const
 //   __false_type&` tag (homed in the live `first` slot, `lea ecx,[esp+28h]`). Neither stand-in is graded.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCRATESTACKDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29   // GetSubDef<CCrateStackDef>: the visible body, in the home's mode: this pick-any copy equals 0x0065F7B4
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 extern "C" void* __cdecl malloc(unsigned int size);                     // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) throw() { return where; }
 
@@ -43,49 +54,6 @@ class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable
     T* operator->() const { return (T*)GetPItem(); }
 };
 
-template <class T> class CDefPointer;
-
-class CDefClassBase {
-public:
-    virtual void v00();
-    virtual void Delete();                       // slot 1 (+0x04)
-    long RefCount;                               // +0x04
-    template <class T> bool GetSubDef(CDefPointer<T>* out) const;   // CCrateStackDef: 0x0065F7B4
-};
-
-template <class T> class CDefPointer {
-public:
-    T* Data;
-    CDefPointer() : Data(0) { }
-    ~CDefPointer()
-    {
-        if (Data) {
-            if (--((CDefClassBase*)Data)->RefCount == 0)
-                ((CDefClassBase*)Data)->Delete();
-        }
-    }
-    T* operator->() const { return Data; }
-};
-
-// Same-TU stand-in for CDefClassBase::GetSubDef<T> (0x0065F7B4, out of line in retail): it writes only the out slot,
-// so VC7.1 knows the def holder's address does not escape (the landed 0x00830F20 / 0x00848730 idiom).
-void* FindSubDef_CDefClassBase_GetSubDef(const CDefClassBase* def);   // stand-in callee of the stand-in body
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>* out) const
-{
-    void* def = FindSubDef_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->Data = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CCrateStackDef : public CDefClassBase {    // Ego_r.pdb, 0x30 bytes
-public:
-    unsigned char _pad08[0x28 - 0x08];
-    long          StackType;                     // +0x28
-};
 
 struct STCEntry {
     long     m_kind;

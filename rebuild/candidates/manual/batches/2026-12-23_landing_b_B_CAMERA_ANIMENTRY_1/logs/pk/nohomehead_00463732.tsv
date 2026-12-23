@@ -1,0 +1,11 @@
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??0?$pair@$$CBVCCharString@@J@std@@QAE@ABVCCharString@@ABJ@Z
+??0?$pair@VCCharString@@J@std@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??1?$pair@$$CBVCCharString@@J@std@@QAE@XZ
+??1?$pair@VCCharString@@J@std@@QAE@XZ
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCCharString@@@Z

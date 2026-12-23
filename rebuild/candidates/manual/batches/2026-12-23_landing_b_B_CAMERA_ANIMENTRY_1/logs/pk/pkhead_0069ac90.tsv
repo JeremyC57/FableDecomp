@@ -1,0 +1,10 @@
+# leaf ?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerSetDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NEQ	NEQ	0069ce80	a	strong	25	108	y	y	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z
+NEQ	NEQ	0069a850	a	strong	8	85	y	y	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCameraManagerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCCameraManagerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCCameraManagerSetDef@@@@QBEPAVCCameraManagerSetDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@VCCameraManagerSetDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@VCCameraManagerSetDef@@@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,6 @@
+# leaf ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetPRegionDef@?A0x1f9f1365@@YAP8CRegion@@BE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZXZ

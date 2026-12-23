@@ -28,6 +28,9 @@
 #define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #include "engine/CAnimationEntry.h"
 #include "engine/CAnimComponentFlags.h"
 #include "engine/CAnimComponentTransitionInTime.h"

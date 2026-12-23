@@ -1,4 +1,5 @@
 // CGameCameraManager::PushDownManualCameraList() -- select next manual camera and play success/error cue
+// Leaf: ?PushDownManualCameraList@CGameCameraManager@@QAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail00698c30 218bytes. Real manager/string headers retained; native manager after STL shrink: observed100,list108,index114,using12c,def134.
 // Callees GetPItem A01B50, script slot2 (5ED0E0 default false), PreparePendingMode698840, string99EBF0/99EAE0, sound fastcall698A30.
@@ -18,15 +19,9 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 struct CObservedThingPointer {void* VTable;void* PointerInfo;}; // A01B50 reads info+0 and may release stale info
-struct CCameraModeDefNative;
-struct CCameraModeVTable {void* Destructor;void (__fastcall* Destroy)(CCameraModeDefNative*);};
-struct CCameraModeDefNative {CCameraModeVTable* VTable;long References;};
-struct CCameraDefPointer {
- CCameraModeDefNative* Object;
- CCameraDefPointer():Object(0){}
- CCameraDefPointer(const CCameraDefPointer& p):Object(p.Object){if(Object)++Object->References;}
- ~CCameraDefPointer(){if(Object&&!--Object->References)Object->VTable->Destroy(Object);}
-};
+class CCameraModeDef;
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
 struct CManualScriptModule;
 struct CManualScriptVTable {void* ScalarDeletingDestructor;void* InheritedSlot1;bool (__fastcall* AllowsManualControl)(CManualScriptModule*);};
 struct CManualScriptModule {CManualScriptVTable* VTable;bool AllowsManualControl(){return VTable->AllowsManualControl(this);}};
@@ -37,10 +32,10 @@ class CGameCameraManager { public:
  void* VTable;unsigned char CameraAndControlState[0xd0];
  CManualScriptModule* PCurrentScriptModule;void* CurrentScriptInfo;CManualScriptModule* PPendingScriptModule;void* PendingScriptInfo;
  unsigned char ScriptAndQuakeState[0x1c];CObservedThingPointer PObservedThing;
- CCameraDefPointer *CameraListFirst,*CameraListLast,*CameraListEnd,*CameraListIndex;
- CCameraDefPointer *InitialModeCameraListIndex,*SpecialFirst,*SpecialLast,*SpecialEnd,*SpecialIndex;
+ CDefPointer<const CCameraModeDef> *CameraListFirst,*CameraListLast,*CameraListEnd,*CameraListIndex;
+ CDefPointer<const CCameraModeDef> *InitialModeCameraListIndex,*SpecialFirst,*SpecialLast,*SpecialEnd,*SpecialIndex;
  bool UsingCameraManually,BlockModeChange;unsigned char Alignment[2];void* CameraManagerSet;CCameraManagerDefPointer PDef;
- void PreparePendingMode(CCameraDefPointer); //00698840 consumes its byvalue arg
+ private: void PreparePendingMode(CDefPointer<const CCameraModeDef>); public: //00698840 consumes its byvalue arg
  void PushDownManualCameraList();
 };
 void CGameCameraManager::PushDownManualCameraList(){

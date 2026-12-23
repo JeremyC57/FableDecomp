@@ -1,0 +1,9 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCameraManagerDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCCameraManagerDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ

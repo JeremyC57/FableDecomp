@@ -2,7 +2,7 @@
 //   (`__declspec(noinline)`, no auto_inline pragma -- the pragma also pushes the in-class traits constructor out of line);
 //   VC7.1 then forms the empty traits `this` on the live value-argument slot ([ebp+0Ch]) exactly as retail. Previous grade:
 //   DIFFER(126v119) -- ours homed the traits at [ebp+8] / its own slot.
-// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXPAVCDataInputStream@@PAVCObjectFamilyEntry@@@Z
 // CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CDataInputStream*, CObjectFamilyEntry*) -- read the Object index through the long traits, then the Probability (stored as a float, truncated to long)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046C3B9, 119 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CPersistTraits<long>::TransferBinaryIn @ 0x0040FE60 (manifest "CPersistTraits<float>": it moves 4 raw bytes,
@@ -44,27 +44,29 @@ class CObjectFamilyEntry { public:
     long Probability;       // +0x04
 };
 
+class CMemoryDataInputStream;
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<long> {
     long DefaultVal;                                                    // never initialised here
     CPersistTraits() {}
-    void TransferBinaryIn(CDataInputStream* stream, long* value);      // 0x0040FE60, real body below
+    void TransferBinaryIn(CMemoryDataInputStream& stream, long& value);   // 0x0040FE60
 };
-// The long traits reader 0x0040FE60 with its REAL body in the TU (GOTCHAS 24l recipe: auto_inline(off) + noinline): a 4-byte
-// stream Read. With the body visible VC7.1 forms the empty traits `this` on the live value-argument slot as retail does.
-// Not landed at 0x0040FE60.
-
-__declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CDataInputStream* stream, long* value)
+// The body of the home 0x0040FE60 (speed mode), kept visible and out of line: the empty traits object and the out slot do not escape.
+#pragma optimize("ty", on)
+inline __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& value)
 {
-    ((CDataInputStreamReader*)stream)->Read(value, sizeof(long));
+    long tval;
+    ((CDataInputStreamReader*)(CDataInputStream*)&stream)->Read(&tval, sizeof(long));
+    value = tval;
 }
-
+#pragma optimize("", on)
+#pragma optimize("s", on)
 template<> struct CPersistTraits<CObjectFamilyEntry> {
     void TransferBinaryIn(CDataInputStream* stream, CObjectFamilyEntry* value);
 };
 
 void CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CDataInputStream* stream, CObjectFamilyEntry* value)
 {
-    CPersistTraits<long>().TransferBinaryIn(stream, &value->Object);
+    CPersistTraits<long>().TransferBinaryIn(*(CMemoryDataInputStream*)stream, value->Object);
     value->Probability = (long)((CDataInputStreamReader*)stream)->ReadFloat();
 }

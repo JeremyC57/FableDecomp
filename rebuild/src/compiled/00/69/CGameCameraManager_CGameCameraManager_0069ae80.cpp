@@ -1,25 +1,5 @@
-// CGameCameraManager::CGameCameraManager(const CWorld&) -- build the game camera manager: default camera, member defaults, add the six built-in camera modes to the mode map, look up the null camera-mode def and install the default camera-manager set
 // Leaf: ??0CGameCameraManager@@QAE@ABVCWorld@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0069AE80, 1923 bytes (to the last null-path jump 0x0069B5FE; `ret 4` at 0x0069B5BE), no EH frame.
-// Name: Ego_r.pdb ??0CGameCameraManager@@QAE@ABVCWorld@@@Z (0x006C1E60) + the CGameCameraManager vtable 0x0125C754 stored first.
-// Callees: CCamera::CCamera(const C3DVector&, const C3DVector&, const C3DVector&, float, float) 0x00A0C130, CCamera::CCamera(const
-//   CCamera&) 0x0049D380, NCameraModes::CTools::CTools(const CGameCameraManager&) 0x00877160, malloc 0x00BFEA0E (STLport list / tree
-//   head nodes), CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, operator new 0x00BFEA1A, the RegisteredModes
-//   insert_unique 0x0069D900, operator delete 0x00BFE9BC, NCameraModes::CProjectileWeapon::StatRegisterMode 0x00878A50,
-//   CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CDefinitionManager::GetDef<CCameraModeDef>(const
-//   CCharString&, CDefPointer<const CCameraModeDef>*) const 0x00637650, GetDef<CCameraManagerSetDef>(..) const 0x004AB990,
-//   CGameCameraManager::SetCameraManagerSetDef 0x0069AC90; CCountedPointer<NCameraModes::CBaseInit>::DeleteData 0x0069BBA0 (stored).
-// Globals: DEFAULT_CAMERA_MODE_DEF 0x013BA8D8 (anonymous namespace, both PDBs' dynamic initializer / atexit names), the two bytes
-//   0x013BA8D4 / 0x013BA8D5 (descriptive names), strings 0x0124DFC8 "CAMERA_MODE_MODE_NULL", 0x01238F9C "CAMERA_MANAGER_SET_DEFAULT".
-// Shape: member initialisers in declaration order (NewAutoMode, SingleCut, MinWorldHeight / MaxWorldHeight, the two list indices,
-//   ScriptedCameraModeFromGame and DebugPersistFrame are left alone); the camera-set floats and flags in the body; each mode registered
-//   with `RegisteredModes.insert(std::make_pair(T::StatGetModeType(), CCountedPointer<CBaseInit>(T::StatAlloc())))` (the counted
-//   pointer temporary, make_pair's copy and the value_type conversion: three releases, in retail order 3, 4, 0xD, 0xE, 0x11, 0xB).
-//   Visibility as in retail's TU: STLport's _tree.c insert_unique / _M_insert bodies (FABLE_RETAIL_STLP_MAP +
-//   _MAP_ORIGINAL_INSERT_BODY; without them the value_type temporary escapes: `dec [eax] ; mov eax,[slot] ; cmp [eax],ebx` and two
-//   dead zero stores per mode), the by-name GetDef<T> body and the same-TU SetCameraManagerSetDef (without them the set-def local gets
-//   its own frame word, the frame is 0x28, and its release takes the temporary shape). CamZoomMinHeightFactor is 1.0f / 3.0f
-//   (0x3EAAAAAB; 0.333333f gives 0x3EAAAA9F). Matched at grade 3 of pass 1.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_2: the by-name GetDef<T> copy this TU emits = its home (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_2: the GetDef<T> copies this TU emits = their homes (the re-reading SetDynamicCast)
 #define FABLE_RETAIL_CCHARSTRING
@@ -43,6 +23,29 @@
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_STRING_CAGE
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_TYPED_COMPOSITES
 #define FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGE_INIT
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_BUILDINGMODE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGBUILDING_DEFINITION
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGBUILDINGDEF
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_PLAYER_REMOVEMODE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_REMOVECOMBATCAMERAMODE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAMANAGERDEF_MODES
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETUPMAINCAMERAMANAGERSETDEF
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_PREGIONDEF
+#define FABLE_RETAIL_CWORLDMAP
 #include "fable_string.h"
 #include "engine/CGameCameraManager.h"
 #include "engine/CGameDefinitionManager.h"
@@ -51,7 +54,16 @@
 #include "engine/NCameraModes_CBaseInit.h"
 #include "engine/NCameraModes_CStringAndCage.h"
 #include "engine/CCameraManagerSetDef.h"
-
+#include "engine/EPlayerMode.h"
+#include "engine/CThing.h"
+#include "engine/CThingBuildingDef.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CRegionDef.h"
+#include "engine/CRegion.h"
+#include "engine/CWorldMap.h"
 class CCameraModeDef;
 class CCameraManagerSetDef;
 
@@ -117,21 +129,60 @@ extern bool g_PreloadScriptedCameras;                                    // 0x01
 // The out-of-line set-def installer that precedes the constructor in the retail TU (0x0069AC90, landed): its body is visible here, as
 // in retail's TU, so VC7.1 knows the call only reads the constructor's camera-manager-set local (no capture: the local shares the
 // dead parameter word and is released as `mov ecx,[esp+38h] ; dec [ecx+4] ; jne`, 0x0069B5A3).
-#ifdef _MSC_VER
 #pragma auto_inline(off)
-__declspec(noinline)
-#endif
+void CGameCameraManager::SetCameraManagerDef(const CDefPointer<const CCameraManagerDef>& def)
+{
+    PDef = def;
+    InitManualCameraList();
+    InitSpecialCameraList();
+    PushCurrentManualMode();
+}
+#pragma auto_inline(on)
+void CGameCameraManager::PushCombatCameraMode()
+{
+    CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().RemoveMode(PLAYER_MODE_VIEW_HERO);
+    long index = PCameraManagerSet->CameraManagerPCCombat;
+    CDefPointer<const CCameraManagerDef> def;
+    World.PeekDefinitionManager().GetDef(index, &def);
+    SetCameraManagerDef(def);
+    ObservedThingInMelee = true;
+}
+void CGameCameraManager::RemoveCombatCameraMode()
+{
+    if (!CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().HasMode(PLAYER_MODE_VIEW_HERO)) {
+        long index = PCameraManagerSet->CameraManagerPCMain;
+        CDefPointer<const CCameraManagerDef> def;
+        World.PeekDefinitionManager().GetDef(index, &def);
+        SetCameraManagerDef(def);
+        ObservedThingInMelee = false;
+    }
+}
+#pragma auto_inline(off)
 void CGameCameraManager::SetCameraManagerSetDef(const CDefPointer<const CCameraManagerSetDef>& def)
 {
     PCameraManagerSet = def;
+    long index = def->CameraManagerPCMain;
     CDefPointer<const CCameraManagerDef> manager_def;
-    World.PeekDefinitionManager().GetDef(def->CameraManagerPCMain, &manager_def);
+    World.PeekDefinitionManager().GetDef(index, &manager_def);
     SetCameraManagerDef(manager_def);
 }
-#ifdef _MSC_VER
 #pragma auto_inline(on)
-#endif
-
+void CGameCameraManager::SetUpMainCameraManagerSetDef()
+{
+    const CWorld& world = World;
+    CDefPointer<const CRegionDef> regionDef(world.PeekWorldMap().GetRegion(world.PeekWorldMap().GetLoadedRegion()).GetPRegionDef());
+    if (regionDef.Get()) {
+        CDefPointer<const CCameraManagerSetDef> setDef;
+        if (regionDef->CameraManagerSetIndex > 0) {
+            World.PeekDefinitionManager().GetDef(regionDef->CameraManagerSetIndex, &setDef);
+        } else {
+            CCharString name("CAMERA_MANAGER_SET_DEFAULT", -1);
+            World.PeekDefinitionManager().GetDef(name, &setDef);
+        }
+        SetCameraManagerSetDef(setDef);
+    }
+}
+#ifndef FABLE_CAMERA_MANAGER_UNIT_WITHOUT_CTOR   // set by the rows that include this unit for one member: only the constructor stores class tables, so they write none out
 CGameCameraManager::CGameCameraManager(const CWorld& world)
     : Camera(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f), C3DVector(0.0f, 0.0f, 1.0f), 0.19444f, 0.0f),
       OldCamera(Camera),
@@ -181,3 +232,4 @@ CGameCameraManager::CGameCameraManager(const CWorld& world)
     SpecialCameraListIndex = SpecialCameraList.end();
     SetCameraManagerSetDef(camera_manager_set);
 }
+#endif

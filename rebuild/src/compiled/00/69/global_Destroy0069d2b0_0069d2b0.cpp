@@ -6,20 +6,16 @@
 // Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov ecx,[esi] ; test ecx,ecx ; je N ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov dword ptr [esi],0 ; N: ; add esi,0x4 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret 4
 // Dinkumware `_Destroy_range` over 4-byte elements: each counted pointer releases its object through CObject::Release (the count at +4, virtual slot 1 at zero) and nulls its field. Fastcall: first in ecx, last in edx; a trailing stack argument (the allocator) is unused. The manifest label is
 // propagated; the element type is opaque. One of 8 bodies of this shape.
-struct CObject {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-    long m_references;                     // +4
-    void Release() { if (--m_references == 0) Destroy(); }
-};
+// Leaf: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0ABU__false_type@0@@Z
+// Names: STLport's __destroy_aux over CDefPointer<const CCameraModeDef>, as 0x00699BF0 0x0069A010 0x0069A1A0 0x0069DBB0 bind it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+class CCameraModeDef;
+typedef CDefPointer<const CCameraModeDef> CModeDefPointer;
 
-struct CCountedPointer {
-    CObject* m_p;
-    ~CCountedPointer() { if (m_p) { m_p->Release(); m_p = 0; } }
-};
-
-void __fastcall Destroy_0069d2b0(CCountedPointer* first, CCountedPointer* last, long unused)
-{
-    for (; first != last; ++first)
-        first->~CCountedPointer();
-}
+template void __fastcall std::__destroy_aux<CModeDefPointer*>(CModeDefPointer*, CModeDefPointer*, const std::__false_type&);

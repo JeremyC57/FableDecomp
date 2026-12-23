@@ -1,0 +1,17 @@
+??$_Construct@V?$CDefPointer@$$CBVCCameraModeDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@ABV1@@Z
+??$_Destroy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0@Z
+??$__copy_ptrs@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@@std@@YAPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABU__false_type@0@@Z
+??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEPBVCCameraManagerDef@@XZ
+??C?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?begin@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ
+?clear@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEXXZ
+?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?end@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ
+?erase@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV3@0@Z
+?push_back@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z

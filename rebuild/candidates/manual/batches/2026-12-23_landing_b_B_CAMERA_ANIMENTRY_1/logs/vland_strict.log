@@ -1,0 +1,68 @@
+addr       parity           behav  name
+00458a4f   RELOCATION_MATCH PASS   ~CGlobalDef
+005dd670   RELOCATION_MATCH PASS   StatRegisterClass
+005e3620   RELOCATION_MATCH PASS   Insert
+0069ae80   WARN RELOC_NAME: ??0CTools@NCameraModes@@QAE@ABVCGameCameraManager@@@Z -> 00877160 labelled 'CGameflowAssistanceScript::CGameflowAssistanceScript'
+0069ae80   RELOCATION_MATCH PASS   CGameCameraManager
+005dfed0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dfff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069a920   RELOCATION_MATCH PASS   RemoveCombatCameraMode
+
+WINS: 9
+  00458a4f RELOCATION_MATCH ::@CGlobalDef_dtor@4
+  005dd670 RELOCATION_MATCH CAnimationEntry::?StatRegisterClass@CAnimationEntry@@SIXXZ
+  005e3620 RELOCATION_MATCH CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >::?Insert@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABW4EAnimComponent@@ABV?$CIVCountedPointer@VCAnimComponentBase@@@@@Z
+  0069ae80 RELOCATION_MATCH CGameCameraManager::??0CGameCameraManager@@QAE@ABVCWorld@@@Z
+  005dfed0 RELOCATION_MATCH CAnimComponentTransitionInTime::??_GCAnimComponentTransitionInTime@@UAEPAXI@Z
+  005dff30 RELOCATION_MATCH CAnimComponentCombatComboChain::??_GCAnimComponentCombatComboChain@@UAEPAXI@Z
+  005dff90 RELOCATION_MATCH CAnimComponentCombatFlourishTargetOffset::??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z
+  005dfff0 RELOCATION_MATCH CAnimComponentFollowingOnAnimFilter::??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z
+  0069a920 RELOCATION_MATCH CGameCameraManager::?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ
+addr       parity           behav  name
+0046c3b9   RELOCATION_MATCH PASS   TransferBinaryIn
+005e31f0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z -> 005e1740 labelled '_global::UninitFillN_AnimationEntryPair_005e1740'
+005e31f0   RELOCATION_MATCH PASS   _M_insert_overflow
+005e3cd0   WARN RELOC_NAME: ??$__final_insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z -> 005e34b0 labelled 'std::__final_insertion_sort<std::pair<unsigned long, CAnimationEntry>*>'
+005e3cd0   RELOCATION_MATCH PASS   pair<unsigned long, CAnimationEntry>*>
+00ad90c0   RELOCATION_MATCH PASS   Clear
+005dfef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dffb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069a850   RELOCATION_MATCH PASS   SetCameraManagerDef
+0069ac90   RELOCATION_MATCH PASS   SetCameraManagerSetDef
+
+WINS: 9
+  0046c3b9 RELOCATION_MATCH CPersistTraits<CObjectFamilyEntry>::?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXPAVCDataInputStream@@PAVCObjectFamilyEntry@@@Z
+  005e31f0 RELOCATION_MATCH std::vector<std::pair<unsigned long, CAnimationEntry> >::?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
+  005e3cd0 RELOCATION_MATCH std::??$sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  00ad90c0 RELOCATION_MATCH CVertexGroupBlock::?Clear@CVertexGroupBlock@@QAEXXZ
+  005dfef0 RELOCATION_MATCH CAnimComponentDelayTime::??_GCAnimComponentDelayTime@@UAEPAXI@Z
+  005dff50 RELOCATION_MATCH CAnimComponentCombatRecoil::??_GCAnimComponentCombatRecoil@@UAEPAXI@Z
+  005dffb0 RELOCATION_MATCH CAnimComponentFollowingOnAnim::??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z
+  0069a850 RELOCATION_MATCH CGameCameraManager::?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z
+  0069ac90 RELOCATION_MATCH CGameCameraManager::?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+addr       parity           behav  name
+00471a4f   WARN STANDIN_LEAF ?DestroyElements_00471a4f@@YIXPAUAutoTinyActiveFile@@@Z (catalog std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_clear; address-only name)
+00471a4f   RELOCATION_MATCH PASS   _M_clear
+005e34b0   RELOCATION_MATCH PASS   pair<unsigned long, CAnimationEntry>*>
+00655a2e   WARN RELOC_NAME: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z -> 00429b02 labelled 'LinkedList_Unlink_and_Free'
+00655a2e   RELOCATION_MATCH PASS   pop_front
+005dfeb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dffd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069a8b0   RELOCATION_MATCH PASS   PushCombatCameraMode
+0069adc0   RELOCATION_MATCH PASS   SetUpMainCameraManagerSetDef
+
+WINS: 9
+  00471a4f RELOCATION_MATCH std::vector<std::pair<unsigned long, CAnimationEntry> >::?DestroyElements_00471a4f@@YIXPAUAutoTinyActiveFile@@@Z
+  005e34b0 RELOCATION_MATCH std::??$__final_insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  00655a2e RELOCATION_MATCH list<NUISystem::CList*::?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ
+  005dfeb0 RELOCATION_MATCH CAnimComponentFlags::??_GCAnimComponentFlags@@UAEPAXI@Z
+  005dff10 RELOCATION_MATCH CAnimComponentCombatHandedness::??_GCAnimComponentCombatHandedness@@UAEPAXI@Z
+  005dff70 RELOCATION_MATCH CAnimComponentCombatMisc::??_GCAnimComponentCombatMisc@@UAEPAXI@Z
+  005dffd0 RELOCATION_MATCH CAnimComponentSetCreatureMode::??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z
+  0069a8b0 RELOCATION_MATCH CGameCameraManager::?PushCombatCameraMode@CGameCameraManager@@QAEXXZ
+  0069adc0 RELOCATION_MATCH CGameCameraManager::?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ

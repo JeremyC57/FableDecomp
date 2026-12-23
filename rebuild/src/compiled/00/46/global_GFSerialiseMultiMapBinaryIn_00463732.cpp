@@ -1,5 +1,5 @@
 // GFSerialiseMultiMapBinaryIn(CMemoryDataInputStream& stream, multimap<CCharString, long>& out) -- clear the multimap, read the count, then read each string key and long value and insert the pair
-// Leaf: GFSerialiseMultiMapBinaryIn
+// Leaf: ??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00463732, length 233 bytes (__fastcall stream, out).
 // Identity: the catalog label GFSerialiseMapBinaryIn<pair<long,long>, CCharString> is propagated; this is the MULTIMAP reader.
 // Callees: multimap::clear 0x0043027A, multimap::insert 0x004636CF (returns a 4-byte iterator with user ctors).
@@ -89,22 +89,25 @@ template <> FABLE_FORCEINLINE void CPersistTraits<CCharString>::TransferBinaryIn
 }
 template <> struct CPersistTraits<long> {
     CPersistTraits() { }
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, long* out) const;   // 0x0040FE60
+    void TransferBinaryIn(CMemoryDataInputStream& stream, long& out);   // 0x0040FE60
 };
+// The body of the home 0x0040FE60 (speed mode), kept visible and out of line: the empty traits object and the out slot do not escape.
+#pragma optimize("ty", on)
+inline __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& out)
+{
+    long tval;
+    static_cast<CMemoryDataInputStreamReader&>(stream).Read(&tval, sizeof(long));
+    out = tval;
+}
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
     long value;
     stream.Read(&value, sizeof(value));
     *out = value;
 }
-// Same-TU stand-in (auto_inline off, noinline) for the out-of-line long traits 0x0040FE60: it reads only the stream and
-// writes only through `out`, which lets VC7.1 home the empty long-traits object on the string traits' word.
-#pragma auto_inline(off)
-__declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStreamReader& stream, long* out) const
-{
-    *out = stream.position;
-}
-#pragma auto_inline(on)
 template <class V, class K, class C>
 void __fastcall GFSerialiseMultiMapBinaryIn(CMemoryDataInputStreamReader& stream, std::multimap<K, V, C>& out)
 {
@@ -116,7 +119,7 @@ void __fastcall GFSerialiseMultiMapBinaryIn(CMemoryDataInputStreamReader& stream
     for (; count > 0; --count) {
         std::pair<K, V> value;
         keyTraits.TransferBinaryIn(stream, &value.first);
-        valueTraits.TransferBinaryIn(stream, &value.second);
+        valueTraits.TransferBinaryIn(stream, value.second);
         out.insert(typename std::multimap<K, V, C>::value_type(value.first, value.second));
     }
 }

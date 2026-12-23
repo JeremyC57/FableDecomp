@@ -1,0 +1,12 @@
+# leaf ?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer_CCameraModeDef@@QBEPAVCCameraModeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CDefPointer_CCameraModeDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCModeMapIterator@@QBEPAUSModeMapNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBaseInit@NCameraModes@@@@QBEPAVCBaseInit@NCameraModes@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ
+NEQ	NEQ	0056c0f0	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+EQ	EQ	0069c2f0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z
