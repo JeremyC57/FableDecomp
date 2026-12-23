@@ -1,23 +1,21 @@
-step4 regrade 49 / 49
-CALLTARGETS C_ENGNAMES_1: 142 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
-ROWDATA C_ENGNAMES_1: 44 rows read, 1 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+CALLTARGETS C_ENGNAMES_1: 179 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
 00a97830 debt ok ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z
 00a97830 debt ok ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z
 00a97830 debt ok ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
 00a97830 debt ok ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z
 00ae1030 HEAD debt, unchanged 00987670 ??0C4DVector@@QAE@XZ
 00af8b00 HEAD debt, unchanged 00af8c70 ?Alloc@?$CDynamicObjectHeap@$0HE@$0CBB@@@QAEPAXJ@Z
-00af86c0 STOP NEQ NEQ 00af8a10 c pickany 46 46 n n ?Alloc@?$CDynamicObjectHeap@$0JM@$0IDE@@@QAEPAXJ@Z
 00b48be0 HEAD debt, unchanged 00b496b0 ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
 00a90900 HEAD debt, unchanged 005149f0 ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z
 00a90900 HEAD debt, unchanged 00a71550 ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z
 00a90900 HEAD debt, unchanged 00a96f00 ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
 00a90900 HEAD debt, unchanged 00a97be0 ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z
-step5 C_ENGNAMES_1 44 rows done
-new-self definers (N4_TOOLS3): 24 landed objects outside the kit define 13 of the 29 new selves (orphan cache census)
-strong-definition pre-check: 44 row objects, 69 self hits compiled, 0 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+00be8e60 HEAD debt, unchanged 00bfc370 ??0CPatchTesselationEdgeStrip@@QAE@XZ
+step5 C_ENGNAMES_1 52 rows done
+new-self definers (N4_TOOLS3): 16 landed objects outside the kit define 8 of the 29 new selves (orphan cache census)
+strong-definition pre-check: 52 row objects, 76 self hits compiled, 0 clashes, 5 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
-new-self check (S2_CST-2): 29 new selves (0 homes define no copy, 0 anonymous-namespace), 1253 candidate objects read (24 landed compiled, 0 not compilable), 20 define the self: 10 identical pick-any copies, 0 T3 pick-any debt, 10 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+new-self check (S2_CST-2): 29 new selves (0 homes define no copy, 0 anonymous-namespace), 1477 candidate objects read (16 landed compiled, 0 not compilable), 20 define the self: 18 identical pick-any copies, 0 T3 pick-any debt, 2 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
  
 strongdef exit 0
 SELECTION_CHANGE 00a85e20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNavQuadTree@@UAEPAXI@Z
@@ -37,7 +35,5 @@ SELECTION_CHANGE 00bdbf20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ?
 SELECTION_CHANGE 00be2520 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
 SELECTION_CHANGE 00bf3490 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z
 SELECTION_CHANGE 00bfc860 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
-SELECTION_CHANGE summary: 44 rows measured, 27 unchanged, 17 changed, 0 not measured
+SELECTION_CHANGE summary: 52 rows measured, 35 unchanged, 17 changed, 0 not measured
  
-00a97850 same verdict as HEAD
-step6 C_ENGNAMES_1: 30 objects with class tables, exit 0
