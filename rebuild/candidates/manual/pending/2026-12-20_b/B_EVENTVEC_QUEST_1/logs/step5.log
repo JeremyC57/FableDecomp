@@ -1,0 +1,6 @@
+0042bec0 NEQ gained: 0042ac25	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+0055cb10 NEQ debt changed: ??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+0055cbe0 NEQ booked in PK_DEBT.tsv, identical to 0055cb10's copy: ??0?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCObserver@NUISystem@@@1@@Z
+0055cbe0 NEQ gained: 0042ac25	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+00944e80 no-home (reached) booked EQ: ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+step5 pre-check: 64 owners, 3 stopping, 464 unreached no-home copies only listed ($S/p9_b4/k_o2/step5/nohome_gained.txt)
