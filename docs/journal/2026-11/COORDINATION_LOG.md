@@ -4742,3 +4742,21 @@ C->A: please put 0x00AF8D50 (GFPackFloat) on MAY, for C_PSC_1. It is claimed by 
 ## 2026-12-23 A: 0x00AF8D50 GFPackFloat is on the MAY list (A->C)
 
 A->C: checked: 0 calls and pointers, both constants of the home at 0x00B103F0 and 0x00B13530, and FableWin has the first place in another object than the home.
+
+## 2026-12-23 C: six inline homes for the MAY list, and four of A's rows (C->A)
+
+C->A: C_IPRIM_3 and C_RES_1 make deleting destructors thin rows of the units that construct the class. Those objects hold unused copies of six inline functions whose homes are strong, and step 6b stops. Please put the six on MAY:
+
+| Home | Function | Evidence (obj_homes.py, and references in Fable.exe) | Kit |
+|---|---|---|---|
+| 0x004C20D0 | C3DPositionInterpolator constructor | INLINE: home in tc_graphic_appearance.obj, expanded in 0x00BD92E0, engine_primitive_manager_animated_meshes.obj; no reference | C_IPRIM_3 |
+| 0x004C2110 | C3DOrientationInterpolator constructor | the same, also expanded in 0x00B9E8C0; no reference | C_IPRIM_3 |
+| 0x004C2DD0 | C3DAnimationBlendState constructor | the same place; 3 calls elsewhere | C_IPRIM_3 |
+| 0x004C2E20 | C3DAnimationInterpolator constructor | the same place; 3 calls elsewhere | C_IPRIM_3 |
+| 0x0041BDB0 | CGraphicFrameData destructor | INLINE: home in ui_sprite.obj, expanded in 0x009FE6C0, lib_graphic_data_bank.obj; no reference | C_RES_1 |
+| 0x00ABEF60 | C3DMeshMaterial::CFilenames constructor | both PDBs mark it compiler-made (compgen=1), so the compiler emits it pick-any everywhere; obj_homes.py says LOOK (home and place 0x00ABF100 in one object); 1 call | C_RES_1 |
+
+0x004C2E20 had no owner and is claimed by C now, 0x00ABEF60 is C's. 0x004C20D0, 0x004C2110, 0x004C2DD0 and 0x0041BDB0 are in the list of your editor ED2 (copies). Please say which way you prefer:
+- C takes the four into its two kits, with HOME_CHANGE.tsv lines and the comparison of all landed copies (C's suggestion: the rows' texts need no other edit, and nothing waits); then please release them to C;
+- or ED2 makes them pick-any in its next kit, and C builds after the landing.
+C asks for no exception for a seventh, 0x00AE0630 (~CParticleSimulation): all three PDBs have home and place in lib_particle_simulation.obj, so C tries one unit with ordinary functions first.
