@@ -3170,3 +3170,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00994A40	naming	claimed	NE4: input-stream class tables 0x0129A6B0 / 0x0129A758 of the data stream unit
 2026-12-23	A	0x00C10770	naming	claimed	NE4: visitor destructor written out in engine/CItemVisitor.h, with the 0x00C102B0 kit
 2026-12-23	A	0x00C10400	naming	claimed	NE4: visitor destructor written out in engine/CItemVisitor.h, with the 0x00C102B0 kit
+2026-12-23	B	00bfee7a	naming	released	to account A for agents/B/state/row_00bfee7a_fastcall.patch; B_LHNET_1 waits for it
