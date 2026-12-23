@@ -1,0 +1,8 @@
+selection	2	2	same
+size	20	20	same
+value	0	0	same
+bytes	e0359ade662309f3a7ed96ab499985b7cb8f3122	e0359ade662309f3a7ed96ab499985b7cb8f3122	same
+relocs	2	2	same
+  reloc	+7	type 20	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+  reloc	+10	type 20	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+IDENTICAL

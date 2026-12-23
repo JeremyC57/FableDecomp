@@ -1,0 +1,7 @@
+selection	2	2	same
+size	41	41	same
+value	0	0	same
+bytes	b0fcdc60d8f51afec78d28f9a4fc9071e12b4d0a	b0fcdc60d8f51afec78d28f9a4fc9071e12b4d0a	same
+relocs	1	1	same
+  reloc	+1c	type 20	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+IDENTICAL

@@ -17,71 +17,28 @@
 //   debt, unchanged (engine/CQuestManager.h port queued: its __find 0x004B8E40 / Compare 0x00411570 same-TU bodies and the
 //   inlined operator== shape need the header CCharString first). Leaf line completed to the mangled self symbol (same symbol).
 // Leaf: ?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z
-#include <stddef.h>
-#include <new>
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
-#include "stlport/fable_containers.h"
-
-struct random_access_iterator_tag { random_access_iterator_tag() {} };
-
-// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
-//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
-//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CQUESTMANAGER_STARTSCREEN
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #include "fable_string.h"
-
-
-
-#pragma auto_inline(off)
-// 0x004B8E40: the STLport random-access __find instantiation (compiled in this TU, /Gr): four-way unrolled loop plus
-// the remainder switch, value and iterator tag by const reference.
-__declspec(noinline) CCharString* __fastcall FindString(CCharString* first, CCharString* last, const CCharString& value,
-                                                        const random_access_iterator_tag&)
-{
-    long tripCount = (last - first) >> 2;
-    for (; tripCount > 0; --tripCount) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        return last;
-    }
-}
-#pragma auto_inline(on)
-
-inline CCharString* find(CCharString* first, CCharString* last, const CCharString& value)
-{
-    return FindString(first, last, value, random_access_iterator_tag());
-}
-
-class CQuestManager { public:
-    unsigned char _pad00[0x4c];
-    std::vector<CCharString> BetweenStartAndEndScreenQuests;    // +0x4c
-    unsigned char _pad58[0x40];
-    long          NumberOfQuestsBetweenStartAndFinishScreens;   // +0x98
-    bool OnQuestStartScreenDisplayed(const CCharString& questName);
-};
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/CQuestManager.h"
 
 bool CQuestManager::OnQuestStartScreenDisplayed(const CCharString& questName)
 {
-    if (find(BetweenStartAndEndScreenQuests.begin(), BetweenStartAndEndScreenQuests.end(), questName) == BetweenStartAndEndScreenQuests.end()) {
+    if (std::find(BetweenStartAndEndScreenQuests.begin(), BetweenStartAndEndScreenQuests.end(), questName) == BetweenStartAndEndScreenQuests.end()) {
         ++NumberOfQuestsBetweenStartAndFinishScreens;
         BetweenStartAndEndScreenQuests.push_back(questName);
         return true;

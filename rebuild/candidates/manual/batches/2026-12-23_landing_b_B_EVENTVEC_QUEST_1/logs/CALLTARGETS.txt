@@ -1,0 +1,17 @@
+stand-in 004b3860 -> 004ba640 ?_M_insert_overflow@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std | home self ?_M_insert_overflow@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std
+stand-in 006d4d40 -> 00510d40 ?clear@CAIFollowerList@@QAEXXZ | home self ?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$all
+stand-in 006fa3f0 -> 006fd380 ??$sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@s | home self ?Sort_SElement12_006fd380@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 006fbfd0 -> 006fbd60 ?_Adjust_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@ | home self ?_Adjust_heap@FableHeap_006fbd60@@YIXPAU?$pair@KU?$CSmallVector@UCEven
+stand-in 006fc070 -> 006fbd60 ?_Adjust_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@ | home self ?_Adjust_heap@FableHeap_006fbd60@@YIXPAU?$pair@KU?$CSmallVector@UCEven
+stand-in 006fc3e0 -> 006fb960 ??$__unguarded_linear_insert@PAU?$pair@KV?$CSmallVector@VCEvent@NAnima | home self ?__unguarded_linear_insert@@YIXPAUSAnimEventPair@@U1@UCPairFirstLess@@
+stand-in 006fcb30 -> 006fc3e0 ?__linear_insert@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEven | home self ??$__linear_insert@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents
+stand-in 006fcb90 -> 006fbd60 ?_Adjust_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@ | home self ?_Adjust_heap@FableHeap_006fbd60@@YIXPAU?$pair@KU?$CSmallVector@UCEven
+stand-in 006fd1e0 -> 006fbee0 ??$__unguarded_partition@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimation | home self ?__unguarded_partition@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimatio
+stand-in 006fd1e0 -> 006fcea0 ??$__partial_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@ | home self ?__partial_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvent
+stand-in 0071b200 -> 0071b590 ?for_each@@YI?AVCKillThing@@UCThingListIterator@@0V1@@Z | home self ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCKil
+stand-in 00768210 -> 0076bd70 ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UPart | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UParticleAndEndPoints@FableD
+stand-in 00768210 -> 0076bdd0 ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UAttackParticleAndEndPoints@
+stand-in 007e92d0 -> 007ea040 ?GetAllThings@CThingSearchTools@@QBEXABUCFilter_Bind2@@AAUCThingList@@ | home self ??$GetAllThings@VCThing@@V?$list@V?$CIntelligentPointer@VCThing@@@@V?$
+stand-in 007e92d0 -> 007ea0e0 ?GetAllThings@CThingSearchTools@@QBEXABUCThingFilter_HasTCOfLeafType@@ | home self ??$GetAllThings@VCThing@@U?$CResultList@V?$CIntelligentPointer@VCThing
+stand-in 00944e80 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+CALLTARGETS B_EVENTVEC_QUEST_1: 284 references, 0 BAD, 0 BAD VALUE, 16 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

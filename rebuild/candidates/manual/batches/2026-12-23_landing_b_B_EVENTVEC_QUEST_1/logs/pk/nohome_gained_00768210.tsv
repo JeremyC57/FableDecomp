@@ -1,0 +1,9 @@
+??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+??$_Destroy@UParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1BasicParticleAndEndPoints@@QAE@XZ
+??1ParticleAndEndPoints@@QAE@XZ
+??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+??_GParticleAndEndPoints@@QAEPAXI@Z

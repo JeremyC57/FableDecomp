@@ -1,0 +1,17 @@
+??$GetInterface@UCTCUserActionPointBase@@@CThing@@QBE_NPAPAUCTCUserActionPointBase@@J@Z
+??$GetInterface@VCTCThingOwner@@@CThing@@QBE_NPAPAVCTCThingOwner@@J@Z
+??0C3DVector@@QAE@MMM@Z
+??0_List_iterator_base@CThingList@@QAE@PAUSNode@1@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9_List_iterator_base@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GetCreature@CAIStateGroup_WorkHammerAnvil@@QBEPAUCThingWorker@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?_M_incr@_List_iterator_base@CThingList@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ

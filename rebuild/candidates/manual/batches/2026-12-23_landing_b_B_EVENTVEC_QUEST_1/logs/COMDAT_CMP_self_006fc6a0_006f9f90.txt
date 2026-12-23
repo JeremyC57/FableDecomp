@@ -1,0 +1,13 @@
+selection	2	2	same
+size	247	247	same
+value	0	0	same
+bytes	81d4000fcd4572a1605584f05c612310a6e4ffe9	81d4000fcd4572a1605584f05c612310a6e4ffe9	same
+relocs	7	7	same
+  reloc	+40	type 20	_malloc
+  reloc	+5a	type 20	??$__uninitialized_copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+8a	type 20	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z
+  reloc	+a0	type 20	??$__uninitialized_fill_n@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@IU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  reloc	+bc	type 20	??$__uninitialized_copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+cd	type 20	??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z
+  reloc	+d9	type 20	_free
+IDENTICAL

@@ -1,0 +1,15 @@
+??$_Construct@VCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@ABV12@@Z
+??$_Destroy@VCCombatRing@CDefendingCombatantInfo@@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@0@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@QAE@XZ
+??0CCombatRing@CDefendingCombatantInfo@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1CCombatRing@CDefendingCombatantInfo@@QAE@XZ
+??1CProngVector@CDefendingCombatantInfo@@QAE@XZ
+??_GCCombatRing@CDefendingCombatantInfo@@QAEPAXI@Z
+?_M_alloc@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBE?AV?$allocator@VCCombatRing@CDefendingCombatantInfo@@@2@XZ
+?_M_clear@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@00@Z
+?allocate@?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@QAEPAVCCombatRing@CDefendingCombatantInfo@@I@Z
+?deallocate@?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@I@Z
+?size@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ

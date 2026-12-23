@@ -1,0 +1,10 @@
+selection	2	2	same
+size	122	122	same
+value	0	0	same
+bytes	1bc655b69d2333f5ab6da1461b144b31f983a3d8	1bc655b69d2333f5ab6da1461b144b31f983a3d8	same
+relocs	4	4	same
+  reloc	+2c	type 20	??$__copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+3d	type 20	??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z
+  reloc	+65	type 20	??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z
+  reloc	+6f	type 20	_free
+IDENTICAL

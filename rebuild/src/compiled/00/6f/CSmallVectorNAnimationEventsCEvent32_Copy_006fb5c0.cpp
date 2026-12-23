@@ -1,5 +1,5 @@
 // CSmallVector<NAnimationEvents::CEvent,32>::Copy(const CSmallVector<NAnimationEvents::CEvent,32>& other) -- make this a copy of `other`: Allocate(other.Size) (inlined) then element-wise event copy
-// Leaf: ?Copy@
+// Leaf: ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z
 // Retail: Fable.exe @ 0x006FB5C0, 96 bytes, `ret 4`. FableWin.pdb ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z (protected).
 // Layout: Ego_r.pdb CSmallVector<T,32> = Start (T*, +0) and Size (+4, int); the shared model below is the
 //   one all twelve CSmallVector rows of this batch match with (resize/push_back/erase public, Clear/Allocate/Copy protected).
@@ -28,6 +28,7 @@ public:
     void resize(long n, const T& fill);
     void push_back(const T& value);
     T* erase(T* where);
+protected:
     void Clear();
     void Allocate(unsigned long n);
     void Copy(const CSmallVector& other);

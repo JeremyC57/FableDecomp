@@ -1,0 +1,9 @@
+# leaf ?DebugGetAllProngVectors@CCombatRing@@QAEXAAUCProngVectorVector@@M@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@VC3DVector@@_N@@QAE@ABU0@@Z
+NEQ	NEQ	006f3260	a	strong	47	223	y	y	?_M_insert_overflow@CProngVectorVector@@QAEXPAU?$pair@VC3DVector@@_N@@ABU2@ABU__false_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$pair@VC3DVector@@_N@@QAE@ABVC3DVector@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?push_back@CProngVectorVector@@QAEXABU?$pair@VC3DVector@@_N@@@Z

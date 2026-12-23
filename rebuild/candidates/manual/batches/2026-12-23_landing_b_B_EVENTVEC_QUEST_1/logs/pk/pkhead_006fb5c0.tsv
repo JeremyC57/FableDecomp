@@ -1,0 +1,6 @@
+# leaf ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXABV1@@Z  source_a=yes  
+EQ	EQ	006f8aa0	b,c	pickany	3	3	n	n	??0CEvent@NAnimationEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXXZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	006fb110	c	pickany	55	55	n	n	?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXK@Z

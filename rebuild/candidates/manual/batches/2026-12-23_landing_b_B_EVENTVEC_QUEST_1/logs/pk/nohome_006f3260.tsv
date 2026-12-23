@@ -1,0 +1,8 @@
+??$_Construct@U?$pair@VC3DVector@@_N@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@_N@0@ABU10@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@VC3DVector@@_N@std@@QAE@ABU01@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@QAEXXZ
+?_M_set@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@QAEXPAU?$pair@VC3DVector@@_N@2@00@Z
+?size@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@QBEIXZ

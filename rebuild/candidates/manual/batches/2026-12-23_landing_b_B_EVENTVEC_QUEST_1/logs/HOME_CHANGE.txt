@@ -1,0 +1,2 @@
+HOME_CHANGE 0042bec0 NODUPLICATES -> ANY, as measured (compiler-generated destructor, flagged in both PDBs (EXTRA_RULES 2026-12-19, four conditions))
+HOME_CHANGE 004afd80 NODUPLICATES -> ANY, as measured (inline function of a shared header; Fable.exe has it inline at 0x004AFDD0 and 0x004B01B0)

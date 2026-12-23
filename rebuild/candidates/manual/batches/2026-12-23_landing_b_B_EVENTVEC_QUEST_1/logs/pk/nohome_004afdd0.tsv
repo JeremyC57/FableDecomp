@@ -1,0 +1,12 @@
+??$find@PBQBVCRegion@@PBV1@@std@@YAPBQBVCRegion@@PBQBV1@0ABQBV1@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??C?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QBEABV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@XZ
+??E?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@XZ
+?begin@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QBEPBQBVCRegion@@XZ
+?end@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Const_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@XZ
+?end@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QBEPBQBVCRegion@@XZ

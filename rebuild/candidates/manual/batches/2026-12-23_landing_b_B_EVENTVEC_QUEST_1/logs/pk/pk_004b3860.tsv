@@ -1,0 +1,27 @@
+# leaf ?AddPRegion@CActiveQuest@CQuestManager@@QAEXPBVCRegion@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAEPAPBVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAEPAPBVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PBVCRegion@@@std@@QAEPAPBVCRegion@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCRegion@@@std@@QAEXPAPBVCRegion@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PBVCRegion@@PBV1@@std@@YAXPAPBVCRegion@@ABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPBVCRegion@@PAPBV1@@std@@YAPAPBVCRegion@@PAPBV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@IAEXPAPBVCRegion@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPBVCRegion@@IPBV1@@std@@YAPAPBVCRegion@@PAPBV1@IABQBV1@@Z
+EQ	EQ	004b7550	a,b,c	pickany	112	112	y	y	??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find@PAPBVCRegion@@PBV1@@std@@YAPAPBVCRegion@@PAPBV1@0ABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCRegion@@PBV1@@std@@YAXPAPBVCRegion@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAEPAPBVCRegion@@PAPBV3@0@Z
+EQ	EQ	004ba640	a,b	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@IAEXPAPBVCRegion@@ABQBV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAEXABQBVCRegion@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAEXXZ

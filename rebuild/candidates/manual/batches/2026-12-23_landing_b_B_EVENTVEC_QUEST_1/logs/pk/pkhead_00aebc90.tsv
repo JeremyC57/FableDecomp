@@ -1,0 +1,20 @@
+# leaf ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEmitterListIterator@@QAE@PAUCEmitterListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DCEmitterListIterator@@QBEAAPAVCParticleEmitter@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ECEmitterListIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CEmitterListIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CEmitterList@@QAE?AUCEmitterListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CEmitterList@@QAE?AUCEmitterListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+EQ	EQ	00cd2d0b	b,c	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJK@Z
+NEQ	NEQ	00440990	a,b,c	pickany	180	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+NEQ	NEQ	004b8e40	a	pickany	173	427	y	y	??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z
+NEQ	NEQ	00485ff3	b	pickany	50	49	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z

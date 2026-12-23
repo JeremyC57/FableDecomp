@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/55/NUISystemCObservable_SetEvent_0055cb10.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/72/global_copy_00721f70.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/00/7c/CArrayCDefPointerconstCCreatureGenerationFamilyDef_pushback_007ca350_test.cpp: new local class __false_type (no shared header)

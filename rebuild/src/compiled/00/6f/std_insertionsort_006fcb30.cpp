@@ -1,5 +1,5 @@
 // std::__insertion_sort(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess comp)
-// Leaf: __insertion_sort
+// Leaf: ?__insertion_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FCB30, 81 bytes, `ret 4` (/Gr).
 // Label correction: catalog "AnimEvent_DeleteAll" -> std::__insertion_sort of the keyed event vector.
 // Callees: CSmallVector::Copy 0x006FB5C0 (the value copy), __linear_insert 0x006FC3E0.
@@ -12,7 +12,9 @@ namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
 template<class T, int N> class CSmallVector { public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {

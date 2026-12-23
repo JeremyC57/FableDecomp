@@ -1,0 +1,18 @@
+0055cb10 debt copy changed: ??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_b_B_EVENTVEC_QUEST_1/pk/debtcmp)
+006f4d00 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@0@Z
+006f4d00 no-home debt copy changed: ??$_Destroy@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@0@Z
+006f4d00 no-home debt copy changed: ??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z
+006f4d00 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@00@Z
+006f4d00 no-home debt copy changed: ??$__destroy@PAVCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@00@Z
+006f4d00 no-home debt copy changed: ??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z
+006f4d00 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@XZ
+006f4d00 no-home debt copy changed: ??1?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+006f4d00 no-home debt copy changed: ??1?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+006f4d00 no-home debt copy changed: ??1CAttackingCombatantInfo@@QAE@XZ
+006f4d00 no-home debt copy changed: ??1CCombatWheel@CDefendingCombatantInfo@@QAE@XZ
+006f4d00 no-home debt copy changed: ??1CCombatantInfo@@QAE@XZ
+006fc2d0 no-home debt copy changed: ??0?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@ABU01@@Z
+006fc2d0 no-home debt copy changed: ??1?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@XZ
+006fc2d0 no-home debt copy changed: ??_G?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEPAXI@Z
+006fc7a0 no-home debt copy changed: ??4?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEAAU01@ABU01@@Z
+006fc950 no-home debt copy changed: ??4?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEAAU01@ABU01@@Z

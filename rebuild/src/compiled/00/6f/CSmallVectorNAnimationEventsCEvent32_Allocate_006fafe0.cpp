@@ -1,5 +1,5 @@
 // CSmallVector<NAnimationEvents::CEvent,32>::Allocate(unsigned long n, const CEvent& value) -- clear, new[] n events, fill each with value
-// Leaf: ?Allocate@
+// Leaf: ?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXKABVCEvent@NAnimationEvents@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FAFE0, 87 bytes, `ret 8`.
 // Label correction: catalog "AnimEventArray_Reallocate" -> CSmallVector<NAnimationEvents::CEvent,32>::Allocate.
 // Callees: operator delete[] 0x00BFEB1C, operator new[] 0x00BFEB22.
@@ -27,6 +27,7 @@ public:
         Start = 0;
         Size = 0;
     }
+protected:
     void Allocate(unsigned long n, const T& value);
 };
 template <class T, int N> void CSmallVector<T, N>::Allocate(unsigned long n, const T& value)

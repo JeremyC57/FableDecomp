@@ -1,5 +1,5 @@
 // std::fill(std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >* first, std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >* last, const std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >& value) -- assign one (animation id, event list) pair to every element of a range
-// Leaf: ??$fill@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@
+// Leaf: ??$fill@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU10@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006FBBD0, 71 bytes, `__fastcall` (first ecx, last edx, value pointer
 //   on the stack), `ret 4`; `last` is spilled to the frame (`push ecx` slot) and reloaded after the call.
 // Identity: the manifest label agrees with the bytes: 12-byte stride = {unsigned long +0, CSmallVector<CEvent,32>
@@ -23,6 +23,7 @@ public:
             Copy(other);
         return *this;
     }
+protected:
     void Copy(const CSmallVector& other);                // 0x006FB5C0 for <CEvent, 32>
 };
 namespace std {

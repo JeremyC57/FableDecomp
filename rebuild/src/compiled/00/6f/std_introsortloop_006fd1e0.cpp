@@ -1,5 +1,5 @@
 // std::__introsort_loop(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents*, int depth_limit, CKeyPairCompareLess comp) -- STLport introsort recursion over the keyed anim-event vector: median-of-three partition until 16 elements remain, partial (heap) sort when the depth budget runs out
-// Leaf: ??$__introsort_loop@
+// Leaf: ??$__introsort_loop@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@HV?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@00HV?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FD1E0, 254 bytes, __fastcall (first ecx, last edx), `ret 0Ch` (the _Tp* tag,
 //   the depth limit, the comparator).
 // Label correction: catalog "std_sort_Heapify_Recursive" -> STLport 4.x __introsort_loop over
@@ -19,7 +19,9 @@ template<class T, int N> class CSmallVector {
 public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     ~CSmallVector() { delete[] Start; Start = 0; Size = 0; }
 };

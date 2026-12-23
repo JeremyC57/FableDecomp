@@ -1,0 +1,6 @@
+# leaf ?erase@?$vector@VCCharString@@@std@@QAEPAVCCharString@@PAV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCharString@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$__copy_ptrs@VCCharString@@@std@@YAPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z

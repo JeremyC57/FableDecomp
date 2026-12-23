@@ -24,6 +24,10 @@
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL      // 0x005B26E9, declared only
 #include "rebuild_abi.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
@@ -41,23 +45,6 @@ class CTCBase { public:
 
 struct CCountedItem { };
 #include "engine/CCountedPointer.h"
-
-struct CNodeValue_004b8050 { void* m_data[2]; };            // CIntelligentPointer<CThing>
-struct CRetailList_004b8050 {                               // STLport list<CIntelligentPointer<CThing>> (one word)
-    struct SNode {
-        SNode* m_next;
-        SNode* m_prev;
-        CNodeValue_004b8050 m_value;
-    };
-    SNode* m_head;
-    void clear_CRetailList_004b8050();                      // 0x004B8050
-    ~CRetailList_004b8050()
-    {
-        clear_CRetailList_004b8050();
-        if (m_head)
-            free(m_head);
-    }
-};
 
 class CThingBaseDef;
 template<class T> class CDefPointer;
@@ -79,8 +66,8 @@ struct CMeshMorphSet;
 
 class CTCHeroMorph : public CTCBase { public:                             // vtable 0x01265CF4
     CCountedPointer<CMeshMorphSet> PMeshMorphSet;           // +0x0c
-    CRetailList_004b8050       ParticleEmitters;            // +0x14
-    CRetailList_004b8050       IdleParticleEmitters;        // +0x18
+    std::list<CIntelligentPointer<CThing> > ParticleEmitters;            // +0x14
+    std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;        // +0x18
     CThingBaseDefPointerVector Tattoos;                     // +0x1c
     std::map<CCharString, std::pair<long, CDateAndTime> > CustomToBankIndex;   // +0x28
     long  FrameTattoosChanged;                              // +0x34
