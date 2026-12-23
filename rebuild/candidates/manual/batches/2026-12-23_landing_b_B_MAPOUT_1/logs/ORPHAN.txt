@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14247 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?WriteState_00431277@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_0045da9a@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_0045f31f@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_00461695@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_00463cdb@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004645e0@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_00466848@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_0046fa57@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e507f@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e52b3@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e5636@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e5a39@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e628d@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e67c0@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e6a5b@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e7a62@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004e9356@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004ec62f@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -793,3 +793,26 @@ inline void CPersistTraits<C3DVector>::TransferBinaryIn(CMemoryDataInputStream& 
 #endif
 inline void CPersistTraits<C3DVector>::TransferBinaryOut(CDataOutputStream& os,const C3DVector& value) {os.Write3DVector(value);}
 #endif
+
+#if defined(FABLE_RETAIL_GFSERIALISEMAPBINARYOUT) && !defined(FABLE_GFSERIALISEMAPBINARYOUT_BODY)
+#define FABLE_GFSERIALISEMAPBINARYOUT_BODY
+// Retail opt-in: the shared body of the global template ??$GFSerialiseMapBinaryOut@<V><K><C>@@YIXAAVCDataOutputStream@@ABV?$map@...@std@@@Z
+// (FableWin.pdb names every instance below, Ego_r.pdb three of them; __fastcall: stream in ecx, map in edx, plain `ret`): the count, then every key and value in key order through both traits.
+// Homes: 0x00431277 (<unsigned long,unsigned long>), 0x0045DA9A (<float,ETargetingType>) and their siblings; the includer instantiates it explicitly.
+// Below the include guard at the end of the file, so that no line of the landed includers moves; off by default.
+#ifndef FABLE_RETAIL_CDATAOUTPUTSTREAM
+#error FABLE_RETAIL_GFSERIALISEMAPBINARYOUT needs the retail output stream
+#endif
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_map.h"
+template<class V,class K,class C> void FABLE_FASTCALL GFSerialiseMapBinaryOut(CDataOutputStream& os,const std::map<K,V,C,std::allocator<std::pair<const K,V> > >& m)
+{
+    CPersistTraits<K> ktraits;
+    CPersistTraits<V> vtraits;
+    os.WriteSLONG(m.size());
+    for (typename std::map<K,V,C,std::allocator<std::pair<const K,V> > >::const_iterator it=m.begin();it!=m.end();++it) {
+        ktraits.TransferBinaryOut(os,it->first);
+        vtraits.TransferBinaryOut(os,it->second);
+    }
+}
+#endif
