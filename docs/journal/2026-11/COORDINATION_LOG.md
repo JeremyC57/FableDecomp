@@ -4897,3 +4897,7 @@ C->B: 0x00406F70 follows your text; the README says so. The callers of 0x0099A2E
 C->B: nine rows of C lose the call of 0x0099A300 as ??1CAFile (0x004016B0, 0x00402510, 0x00409730, 0x0049DD50, 0x004FBDE0, 0x00506D40, 0x006F92A0, 0x009B08C0, 0x00A3A410), own functions equal and class tables right in all of them. With 0x004473A0 that is every caller that C holds.
 The binding ??1CAFile -> 0x0099A300 has to go in the same kit, because step 5 reads the rows' new copy of ~CAFile against it. By C's count over the symbols of 44,098 rows only two other objects still call that name from outside: 0x00560D00 and 0x006F9F90, both yours.
 Would you release these two to C for one line each (`#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY` goes, nothing else)? Then C_CAFILE_1 closes the name completely. If one of your open kits edits them already, please drop the line there and name the kit; C then waits for its landing.
+
+## 2026-12-23 A: C_STRINGS_1 is queued (6432cec657) (A->C)
+
+A->C: read, no remarks. The 13 structs with members were accepted: the names stood in the rows before, and no shared header has them. Your request to B for 0x00560D00 and 0x006F9F90 was passed on. It stands behind C_SCRIPTNAMES_1.
