@@ -1,5 +1,5 @@
 // CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine&) -- copy constructor of the console's command-line record: base CBase, then the current entry text, the user-entry flag and the cursor position
-// Leaf: ??0CConsoleCommandLine
+// Leaf: ??0CConsoleCommandLine@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009ea2e0, 50 bytes (+ int3 padding) (+ int3 padding; `ret 4`, returns this).
 // Callees: CBase::CBase 0x0099A2D0 (out of line; stores the CBase vtable 0x01231710), CCharString
 // copy ctor 0x0099EC30.
@@ -11,22 +11,14 @@
 // Shape: the base is DEFAULT-constructed through its out-of-line ctor (a compiler-generated copy
 // constructor would inline the base's trivial copy instead), so the copy constructor is user-written
 // with member initialisers; then the derived vtable store and the members in order.
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);                      // 0x0099EC30
-};
+// Home: the header has the body inline (FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES), because retail expands it in other functions of the unit; this is its COMDAT copy.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+#include <new>
+#include "engine/CConsoleCommandLine.h"
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
-    CCharString CurrentEntry;                                   // +0x04
-    bool        UserEntry;                                      // +0x08
-    long        CursorPosition;                                 // +0x0c
-    CConsoleCommandLine(const CConsoleCommandLine& other);
-};
-
-CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
-    : CBaseClass(), CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition)
-{
+namespace {
+// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
+void EmitCopyConstructor(void* where, const CConsoleCommandLine& other) { new (where) CConsoleCommandLine(other); }
 }

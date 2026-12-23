@@ -1,27 +1,17 @@
-// std::_Construct(CTCHeroOnlineScoreboard::CActivity*, const CTCHeroOnlineScoreboard::CActivity&) -- placement copy of a scoreboard activity: three CCharStrings, decimal places and a lower-is-better flag
-// Retail: Fable.exe @ 0x00565780, 55 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: CCharString copy ctor @ 0x0099EC30 (x3).
-// Leaf: _Construct
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N00565780 {
-struct CCharString {
-    void* m_pData;                               // ref-counted string body
-    CCharString(const CCharString& other);       // 0x0099EC30
-};
-struct CActivity {                               // CTCHeroOnlineScoreboard::CActivity (PDB, sizeof 0x10)
-    CCharString   Name;                          // +0x00
-    CCharString   Description;                   // +0x04
-    CCharString   UnitOfMeasurement;             // +0x08
-    unsigned char NumDecPlacesToShow;            // +0x0C
-    bool          LowerIsBetter;                 // +0x0D
-    FABLE_FORCEINLINE CActivity(const CActivity& o) : Name(o.Name), Description(o.Description), UnitOfMeasurement(o.UnitOfMeasurement), NumDecPlacesToShow(o.NumDecPlacesToShow), LowerIsBetter(o.LowerIsBetter) { }
-};
-
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CActivity* p, const CActivity& value)
-{
-    if (p != 0)
-        new (p) CActivity(value);
-}
-}
+// std::_Construct<T, T>(T*, const T&), T = CTCHeroOnlineScoreboard::CActivity -- STLport 4.6 _construct.h: null-tested placement copy of a scoreboard activity: three strings, decimal places, lower-is-better flag
+// Leaf: ??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00565780, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: followed by __uninitialized_fill_n of the same class (0x005657C0).
+// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "fable_string.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+#include "stlport/fable_containers.h"
+typedef CTCHeroOnlineScoreboard::CActivity Value;
+template void __fastcall std::_Construct(Value*, const Value&);

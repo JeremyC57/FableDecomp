@@ -1,0 +1,8 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	4f3ce191ebe9b800fd8193cb514a97483580621f	4f3ce191ebe9b800fd8193cb514a97483580621f	same
+relocs	2	2	same
+  reloc	+c	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+18	type 20	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

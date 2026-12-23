@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+009ecd80.obj : error LNK2005: "public: __thiscall CConsoleCommandLine::CConsoleCommandLine(void)" (??0CConsoleCommandLine@@QAE@XZ) already defined in 009ea2b0.obj
+009eeb00.obj : error LNK2005: "public: __thiscall CConsoleCommandLine::CConsoleCommandLine(class CConsoleCommandLine const &)" (??0CConsoleCommandLine@@QAE@ABV0@@Z) already defined in 009ea2e0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_CONSTRUCT_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

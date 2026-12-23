@@ -1,25 +1,22 @@
-// std::_Construct(CQuestManager::CActivateQuestInfo*, const CQuestManager::CActivateQuestInfo&) -- placement copy of a quest-activation record: name string, script-info pointer and two flags
-// Retail: Fable.exe @ 0x004B8130, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: CCharString copy ctor @ 0x0099EC30.
-// Leaf: _Construct
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N004b8130 {
-struct CCharString {
-    void* m_pData;                               // ref-counted string body
-    CCharString(const CCharString& other);       // 0x0099EC30
-};
-struct CScriptInfo;
-struct CActivateQuestInfo {                      // CQuestManager::CActivateQuestInfo (PDB, sizeof 0xC)
-    CCharString  QuestName;                      // +0x00
-    CScriptInfo* PScriptInfo;                    // +0x04
-    bool         GameScript;                     // +0x08
-    bool         LoadResources;                  // +0x09
-};
-
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CActivateQuestInfo* p, const CActivateQuestInfo& value)
-{
-    if (p != 0)
-        new (p) CActivateQuestInfo(value);
-}
-}
+// std::_Construct<T, T>(T*, const T&), T = CQuestManager::CActivateQuestInfo -- STLport 4.6 _construct.h: null-tested placement copy of a quest-activation record: name string, script-info pointer, two flags
+// Leaf: ??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8130, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x004B8190, 0x004B81D0).
+// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+class CScriptInfo;
+class CScriptDataBase;
+class CScriptInfoManager;
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
+#include "engine/CQuestManager.h"
+#include "stlport/fable_containers.h"
+typedef CQuestManager::CActivateQuestInfo Value;
+template void __fastcall std::_Construct(Value*, const Value&);

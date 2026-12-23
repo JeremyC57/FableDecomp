@@ -1,0 +1,5 @@
+# leaf ??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DHelperPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0?$pair@VCCharString@@VC3DHelperPoint@@@std@@QAE@ABU01@@Z

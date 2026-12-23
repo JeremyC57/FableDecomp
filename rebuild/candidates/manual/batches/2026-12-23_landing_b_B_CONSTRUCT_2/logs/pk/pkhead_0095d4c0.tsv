@@ -1,0 +1,11 @@
+# leaf ?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0C2DBoxF@@QAE@ABVC2DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_IsPreferredFirePoint@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_IsOccupiableOccupied@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@QAE@ABVCThingFilter_IsOccupiableOccupied@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@QAE@ABVCThingFilter_IsPreferredFirePoint@@ABV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$not1@VCThingFilter_IsOccupiableOccupied@@@std@@YA?AV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@0@ABVCThingFilter_IsOccupiableOccupied@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$GFFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@YI?AV?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@ABVCThingFilter_IsPreferredFirePoint@@ABV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@Z

@@ -1,0 +1,3 @@
+009ee180.obj ??_7CConsoleCommandLine@@6B@ retail 0129c400 slots 1 OK notes 0
+  0 OK 009ee390 ??_ECConsoleCommandLine@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

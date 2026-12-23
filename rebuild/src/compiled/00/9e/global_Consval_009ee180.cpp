@@ -1,39 +1,15 @@
-// _global::_Cons_val(CConsoleCommandLine*, const CConsoleCommandLine&) -- STL construct helper: placement-copy-construct a console command-line record into raw container storage
+// std::_Construct<T, T>(T*, const T&), T = CConsoleCommandLine -- STLport 4.6 _construct.h: null-tested placement copy of a console command line
+// Leaf: ??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z
 // Flags: /Gr
-// Leaf: _Cons_val
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009ee180, 48 bytes.
-// Callees: CBase::CBase 0x0099A2D0, CCharString copy ctor 0x0099EC30.
-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
-// placement new's null test guards the inlined user copy constructor of CConsoleCommandLine (the
-// out-of-line copy is 0x009EA2E0): base default ctor, vtable 0x0129C400, string copy, the bool as a
-// byte, the cursor dword.  Layout as the landed CConsole::ResetCommandLineBuffers 0x009EA5A0.
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace FableCons_009ee180 {
-
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);                      // 0x0099EC30
-};
-
-}   // the retail root is file scope
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-namespace FableCons_009ee180 {
-
-struct CConsoleCommandLine : CBaseClass {                       // vtable 0x0129C400 (16 bytes)
-    CCharString CurrentEntry;                                   // +0x04
-    bool        UserEntry;                                      // +0x08
-    long        CursorPosition;                                 // +0x0c
-    CConsoleCommandLine(const CConsoleCommandLine& other)
-        : CBaseClass(), CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition)
-    {
-    }
-};
-
-void __fastcall _Cons_val(CConsoleCommandLine* ptr, const CConsoleCommandLine& value)
-{
-    new ((void*)ptr) CConsoleCommandLine(value);
-}
-
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009EE180, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: vftable 0x0129C400 of CConsoleCommandLine (RTTI), stored by the expanded copy constructor, which both PDBs list as written by hand (it calls CBaseClass() 0x0099A2D0).
+// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "engine/CConsoleCommandLine.h"
+#include "stlport/fable_containers.h"
+typedef CConsoleCommandLine Value;
+template void __fastcall std::_Construct(Value*, const Value&);

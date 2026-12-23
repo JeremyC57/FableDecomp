@@ -1,0 +1,2 @@
+  CURED ??_7CConsoleCommandLine@@6B@ 0129c400
+VTBETTER 009ecd80 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 1, gone 0, stopping 0

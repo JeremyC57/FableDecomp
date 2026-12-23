@@ -1,0 +1,14 @@
+# leaf ??0CConsole@@QAE@XZ  source_a=yes  
+EQ	EQ	009ea2b0	c	pickany	41	41	n	n	??0CConsoleCommandLine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CConsoleCommandLine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0iterator@CHistoryList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CHistoryList@@QAE@PAUNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CHistoryList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CHistoryList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CTreeIterator@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CRbTreeBase@$07@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CRbTreeBase@$0M@@@QAE@XZ
+EQ	EQ	009ee390	b,c	pickany	40	40	n	y	??_GCConsoleCommandLine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRbTree@$07@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRbTree@$0M@@@QAE@XZ

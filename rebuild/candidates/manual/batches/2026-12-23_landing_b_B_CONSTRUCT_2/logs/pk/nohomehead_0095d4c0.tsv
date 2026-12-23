@@ -1,0 +1,10 @@
+??$GFFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@YI?AV?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@ABVCThingFilter_IsPreferredFirePoint@@ABV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@Z
+??$not1@VCThingFilter_IsOccupiableOccupied@@@std@@YA?AV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@0@ABVCThingFilter_IsOccupiableOccupied@@@Z
+??0?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@QAE@ABVCThingFilter_IsPreferredFirePoint@@ABV?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@Z
+??0?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@QAE@ABVCThingFilter_IsOccupiableOccupied@@@Z
+??0C2DBoxF@@QAE@ABVC2DVector@@M@Z
+??0C2DVector@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_IsOccupiableOccupied@@QAE@XZ
+??0CThingFilter_IsPreferredFirePoint@@QAE@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

@@ -1,0 +1,57 @@
+addr       parity           behav  name
+00613d20   RELOCATION_MATCH PASS   _Construct
+0095d310   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0095d310   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095d310   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095d310   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+0095d310   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0095d310   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_RangedCombatUsePreferredFirePoint (engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h)
+0095d310   RELOCATION_MATCH PASS   CanUseRangedCombat
+009ea2e0   RELOCATION_MATCH PASS   CConsoleCommandLine
+009ee180   WARN STANDIN_LEAF ??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z (catalog CConsoleCommandLine::CConsoleCommandLine; names another function)
+009ee180   RELOCATION_MATCH PASS   CConsoleCommandLine
+009f8780   RELOCATION_MATCH PASS   _Construct
+00a6fdc0   RELOCATION_MATCH PASS   _Construct
+
+WINS: 6
+  00613d20 RELOCATION_MATCH std::??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z
+  0095d310 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
+  009ea2e0 RELOCATION_MATCH CConsoleCommandLine::??0CConsoleCommandLine@@QAE@ABV0@@Z
+  009ee180 RELOCATION_MATCH CConsoleCommandLine::??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z
+  009f8780 RELOCATION_MATCH std::??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z
+  00a6fdc0 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@ABU10@@Z
+addr       parity           behav  name
+007696a0   WARN STANDIN_LEAF ??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z (catalog _global::_Cons_val; names another function)
+007696a0   RELOCATION_MATCH PASS   _Cons_val
+0095d590   RELOCATION_MATCH PASS   IsRunnable
+009ecd80   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+009ecd80   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ecd80   RELOCATION_MATCH PASS   CConsole
+009eea10   RELOCATION_MATCH PASS   CConsoleCommandLine
+00a31e70   WARN STANDIN_LEAF ??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z (catalog _global::_Cons_val; names another function)
+00a31e70   RELOCATION_MATCH PASS   _Cons_val
+00ad15c0   RELOCATION_MATCH PASS   _Construct
+
+WINS: 6
+  007696a0 RELOCATION_MATCH _global::??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z
+  0095d590 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?IsRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE_NXZ
+  009ecd80 RELOCATION_MATCH CConsole::??0CConsole@@QAE@XZ
+  009eea10 RELOCATION_MATCH CConsoleCommandLine::??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
+  00a31e70 RELOCATION_MATCH _global::??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z
+  00ad15c0 RELOCATION_MATCH std::??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z
+addr       parity           behav  name
+0088ab90   RELOCATION_MATCH PASS   _Construct
+009ea2b0   RELOCATION_MATCH PASS   CConsoleCommandLine
+009edfe0   WARN STANDIN_LEAF ??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z (catalog CGenericVar::CGenericVar; names another function)
+009edfe0   RELOCATION_MATCH PASS   CGenericVar
+009eeb00   RELOCATION_MATCH PASS   insert
+00a6ed30   RELOCATION_MATCH PASS   _Construct
+00cb60b0   RELOCATION_MATCH PASS   _Construct
+
+WINS: 6
+  0088ab90 RELOCATION_MATCH std::??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z
+  009ea2b0 RELOCATION_MATCH CConsoleCommandLine::??0CConsoleCommandLine@@QAE@XZ
+  009edfe0 RELOCATION_MATCH CGenericVar::??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z
+  009eeb00 RELOCATION_MATCH std::list<CConsoleCommandLine>::?insert@?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@U?$_Nonconst_traits@VCConsoleCommandLine@@@std@@@2@U32@ABVCConsoleCommandLine@@@Z
+  00a6ed30 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z
+  00cb60b0 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z

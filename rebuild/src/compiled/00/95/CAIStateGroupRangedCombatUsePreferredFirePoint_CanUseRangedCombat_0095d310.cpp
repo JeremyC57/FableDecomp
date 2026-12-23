@@ -1,4 +1,5 @@
 // CAIStateGroup_RangedCombatUsePreferredFirePoint::CanUseRangedCombat() -- the thing in the creature's primary
+// Leaf: ?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
 // carrying slot is a projectile weapon.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0095D310, length 138 bytes (+ int3 padding).
 // Callees: CVectorMap::LowerBound @ 0x004365B0 (twice: inlined GetInterface for type 0x46 = CTCCarrying, bit 6 of
@@ -136,6 +137,7 @@ class CTCCarrying { public:                            // interface type 0x46
 };
 
 struct CAIStateGroup_RangedCombatUsePreferredFirePoint : CAIStateGroupBase {
+protected:
     bool CanUseRangedCombat();
 };
 

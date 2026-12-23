@@ -1,0 +1,9 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	1d0fa3163b518168030bd381381d8789e66db5d1	1d0fa3163b518168030bd381381d8789e66db5d1	same
+relocs	3	3	same
+  reloc	+5	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+16	type 6	??_7CConsoleCommandLine@@6B@
+  reloc	+1b	type 20	??0CCharString@@QAE@ABV0@@Z
+IDENTICAL
