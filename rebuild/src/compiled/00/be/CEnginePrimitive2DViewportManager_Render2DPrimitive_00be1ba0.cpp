@@ -1,3 +1,4 @@
+// Leaf: ?Render2DPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
 // CEnginePrimitive2DViewportManager::Render2DPrimitive(CEngineInternalPrimitiveBase& primitive, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type) -- wraps the 2D viewport primitive in a new sub-primitive and queues it on the renderer at the depth of the primitive's 2D layer
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE1BA0, length 98 bytes (112 with padding).
 // Callees: the sub-primitive class `operator new` @ 0x00BEB540 (`__fastcall`, size 0x18 in ecx), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
@@ -40,6 +41,7 @@ class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyabl
     CEngineSubPrimitiveBase*      m_pNext;         // +0x10
     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& primitive) : m_pPrimitive(&primitive), m_pNext(0) { }
     static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (Ego_r.pdb / FableWin.pdb ??2CEngineSubPrimitiveBase@@SIPAXI@Z)
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
 };
 
 struct CEngineSubPrimitive2DViewport : CEngineSubPrimitiveBase {   // vtable 0x012A7ED0, 0x18 bytes

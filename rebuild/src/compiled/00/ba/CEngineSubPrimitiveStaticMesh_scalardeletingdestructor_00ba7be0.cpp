@@ -1,24 +1,8 @@
-// CEngineSubPrimitiveStaticMesh::`vector deleting destructor'
-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
-//
-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
-// Both callees are declared but NOT defined in this TU so /O2 cannot
-// inline them away -- the compiler must emit a real `call`.
-
-class CEngineSubPrimitiveStaticMesh
-{ public:
-    void Destroy();                 // @0x838a00
-    void FreeSelf();                // @0x4c73b0
-    void *ScalarDeletingDestructor(unsigned int flags);
-};
-
-void *CEngineSubPrimitiveStaticMesh::ScalarDeletingDestructor(unsigned int flags)
-{
-    Destroy();
-    if (flags & 1)
-        FreeSelf();
-    return this;
-}
+// CEngineSubPrimitiveStaticMesh::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+// Leaf: ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BA7BE0.
+// Identity: slot 0 of the class table 0x012A41C8 in Fable.exe, whose type descriptor names CEngineSubPrimitiveStaticMesh; the name is in
+//   Ego_d.pdb, FableWin.pdb (`vector deleting destructor'). It calls 0x0099A300 and 0x00BEB550.
+// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
+//   0x00B9CB10 emits it.
+#include "../src/compiled/00/b9/CEngineSubPrimitiveStaticMesh_CEngineSubPrimitiveStaticMesh_00b9cb10.cpp"

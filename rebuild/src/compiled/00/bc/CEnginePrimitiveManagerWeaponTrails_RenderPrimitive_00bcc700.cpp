@@ -34,6 +34,7 @@ public:
     CEnginePrimitiveManager*      Manager;          // +0x14
     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
     static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
 };
 
 // NF46 (round 7): the 0x01436EA0 global is NEngineInternal::GPCamera (Ego_r.pdb / FableWin.pdb ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A),
@@ -52,7 +53,6 @@ public:
 class CEngineSubPrimitiveWeaponTrail : public CEngineSubPrimitiveBase {   // vtable 0x012A6AD0
 public:
     CEngineSubPrimitiveWeaponTrail(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }
-    virtual ~CEngineSubPrimitiveWeaponTrail();
 };
 class CEngineSubPrimitiveRenderer {
 public:

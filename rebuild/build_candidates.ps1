@@ -41985,7 +41985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b8d0b0'
-        Module = '_global'
+        Module = 'CEngineOcclusionManager'
         Source = '00/b8/CEngineInternalPrimitiveBase_AddChildPrimitive_00b8d0b0.cpp'
         TestSource = '00/b8/CEngineInternalPrimitiveBase_AddChildPrimitive_00b8d0b0_test.cpp'
         PassPattern = 'OK_00b8d0b0'
@@ -188298,7 +188298,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b49660'
-        Module = 'CDynamicObjectHeap_56_16'
+        Module = 'CDynamicObjectHeap<56,16>'
         Source = '00/b4/CDynamicObjectHeap5616_Allocate_00b49660.cpp'
         TestSource = '00/b4/CDynamicObjectHeap5616_Allocate_00b49660_test.cpp'
         PassPattern = '00b49660_TEST PASS'
@@ -201028,7 +201028,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a97850'
-        Module = 'CCountedBufferPair_00a97850'
+        Module = 'N3DPrimitive::CTriangleList'
         Source = '00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp'
         TestSource = '00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850_test.cpp'
         PassPattern = '00a97850_TEST PASS'

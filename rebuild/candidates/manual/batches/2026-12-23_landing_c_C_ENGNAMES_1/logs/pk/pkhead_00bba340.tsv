@@ -1,0 +1,7 @@
+# leaf ?RenderPrimitive@CEnginePrimitiveManagerDecal@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CEngineSubPrimitiveBase@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CEngineSubPrimitiveDecal@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+NEQ	NEQ	00bbbb60	b,c	pickany	30	28	n	y	??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+00bb6ab0.obj ??_7CEngineSubPrimitiveWeatherMask@@6B@ retail 012a5704 slots 1 OK notes 0
+  0 OK 00bb6c20 ??_ECEngineSubPrimitiveWeatherMask@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

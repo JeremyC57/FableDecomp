@@ -1,3 +1,4 @@
+// Leaf: ?SetParticles@CParticleSimulation@@QAEXABV?$CArray@VC3DVector@@@@ABV?$CArray@M@@AAVCMovableResourceMemoryPool@@@Z
 // CParticleSimulation::SetParticles -- allocate and initialize simulation arrays.
 // Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members Start/Finish are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -18,7 +19,9 @@ class CParticleSimulation { public:
     unsigned int Size;
     C4DVector* Positions; C4DVector* LastPositions; C4DVector* SavedPositions;
     C4DVector* Accelerations; float* SimulationAlphas;
-    bool AllocateArrays(CMovableResourceMemoryPool&); // 0x00adf2a0
+private:
+    bool AllocateArrays(CMovableResourceMemoryPool&);   // 0x00adf2a0
+public:
     void SetParticles(const CArray<C3DVector>&,const CArray<float>&,CMovableResourceMemoryPool&);
 };
 void CParticleSimulation::SetParticles(const CArray<C3DVector>& positions,const CArray<float>& alphas,CMovableResourceMemoryPool& pool) {

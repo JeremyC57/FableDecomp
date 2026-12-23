@@ -1,0 +1,4 @@
+# leaf ??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAVCEngineInternalPrimitiveAnimatedMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CEngineSubPrimitiveBase@@QAE@PAX0W4ERenderMode@@_N@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+EQ	EQ	00bd7cb0	b,c	pickany	28	28	n	y	??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z

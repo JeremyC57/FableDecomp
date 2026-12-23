@@ -1,0 +1,5 @@
+# leaf ?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0SOcclusionQuery@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?AllocateQuery@CEngineOcclusionManager@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@QAEPAPAVCEngineWaterBackgroundSubPatch@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@QAEPAPAVCEngineWaterBackgroundSubPatch@@XZ

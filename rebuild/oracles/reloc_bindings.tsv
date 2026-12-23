@@ -3423,7 +3423,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z	00995ae0	00aa7c70
 ??_7CChunkedFile@@6B@	0129e4e8	00aa7db0
 ??_7CChunkedFileSuperChunk_Retail@@6B@	0129e4f0	00aa83b0
-??4CRetailChunkArray@@QAEAAU0@ABU0@@Z	00aa9330	00aa8460
 ??_7CChunkedFileSaver@@6B@	0129e46c	00aa8d30
 ??_7C3DMeshFileHelpersChunk@@6B@	0129e538	00aa9650
 ??_7C3DMeshFileHelperPointChunk@@6B@	0129e5b4	00aa9b20
@@ -3634,7 +3633,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CShaderLight@@6B@	012a2108	00b492c0
 ??_7CShaderPointLight@@6B@	012a2114	00b49320
 ??_7CManagerShadowedSpotLight@CEngineLightingManager@@6B@	012a2120	00b493c0
-?CreateMoreBlocks@CDynamicObjectHeap_56_16@@QAEXXZ	00b49010	00b49660
 ??_7CShaderDirectionalLight@@6B@	012a221c	00b49950
 ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ	00b4a4a0	00b4a480
 ??_7CEngineWeatherSettings@@6B@	012a2424	00b50be0
@@ -4670,7 +4668,6 @@ __wcsupr	00f3fb8a	00557a10
 ?Update@CParticleEmitter@NParticleEngine@@QAEXXZ	00aee9f0	00aeb4a0
 ?BeginLoading@CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAEXXZ	00af1360	00af1480
 ?BuildEmitterTemplate@CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAEXXZ	00af12a0	00af1480
-?insert@CHandleMapper@@QAEPAUSHandlePair@@PAU2@ABU2@@Z	00b8f650	00b8d6c0
 ?LowerBound_CVectorMap_00819e60@CVectorMap_00819ec0@@QAEPAUSEntry@@ABJ@Z	00819e60	0081b160
 ?UpperBound_CVectorMap_00819ec0@CVectorMap_00819ec0@@QAEPAUSEntry@@ABJ@Z	00819ec0	0081b160
 ?resize@CParticleMorphsEntryVector@@QAEXKABUCParticleMorphsEntry@@@Z	0081db00	0081b160
@@ -11326,7 +11323,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AllocateResource@CMovableResourceMemoryPool@@QAE_NPAJPAVCMovableResource@@KK@Z	00a62e40	00adf2a0
 ?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPBVC4DVector@@PAV2@KM@Z	00a5cb90	00adf300
 ?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	00ac40a0	00ae0680
-?AllocateArrays@CParticleSimulation@@QAE_NAAVCMovableResourceMemoryPool@@@Z	00adf2a0	00ae1030
 ?AllocateParticles@CParticleArrayOwner@@QAE_NKPAVCMovableResourceMemoryPool@@@Z	00adf460	00ae1150
 ?TransformVertices@CParticleProgram@@ABEXPAVC4DVector@@PBV2@KPBVCMatrix4x4@@ABV?$CArray@VC3DGroup2@@@@@Z	00ae0e60	00ae1260
 ?GetUsedBones@CParticleProgram@@CIXAAV?$CArray@_N@@ABV?$CArray@VC3DGroup2@@@@@Z	00ae1210	00ae15d0
@@ -11419,7 +11415,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z	00ade080	00b9db80
 ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z	00b81ea0	00b9de90
 ??0SimulationPointer@@QAE@PAVCEngineSimulationBase@@@Z	00ba7cf0	00b9de90
-?occ@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@HH@Z	00b92d10	00bacba0
 ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	00b50c80	00bb6b50
 ?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	01436e44	00bb6b50
 ?RenderLandscapeDecal@CEnginePrimitiveManagerDecal@@IAEXAAVCEngineInternalPrimitiveDecal@@@Z	00bbac60	00bbbb00
@@ -11887,7 +11882,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300	00b15b20
 ?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
-??1CPatchTesselationEdgeStrip@@QAE@XZ	00baa2b0	00baa380
 ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
 ??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsDepartureScript@NScript@@@@6B@	012d16a8	00d61d20
 ?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d62360	00d61d20
@@ -12026,7 +12020,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	00770670	007898cc
 ?Release_007b3b50@T@@QAEXPAX0@Z	007b3b50	007b3fa0
 ?Release_00913690@T@@QAEXPAX0@Z	00913690	009137c0
-?CActiveSound_Destruct@@YIXPAX@Z	0099a300	00aac7f0
 ?C3DAnimationBuilder_Destruct@@YIXPAX@Z	0099a300	00ab3550
 ?DestructMember_00414ef0@@YIXPAX@Z	00414ef0	00ab3550
 ??1CBankFile@N_009d6490@@UAE@XZ	009d6490	00af1600
@@ -15282,8 +15275,6 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ?InitialiseFromMatrix@C3DKeyframe@@QAE_NABVCMatrix3x4@@@Z	00aaf1e0	00a8a9d0
 ??$__destroy_aux@PAUCStreamInfo@@@std@@YIXPAUCStreamInfo@@0ABU__false_type@0@@Z	00a5e900	00a98760
 ?CreateMoreBlocks@?$CDynamicObjectHeap@$0BI@$0DFF@@@AAEXXZ	00af88a0	00af8680
-?CreateMoreBlocks@?$CDynamicObjectHeap@$0JM@$0IDE@@@AAEXXZ	00af88f0	00af86c0
-?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@AAEXXZ	00af8c00	00af8b00
 @swd_remove_node@8	00c07140	00c07420
 _swd_search	00c072d0	00c07420
 _swd_search2	00c073c0	00c07420
@@ -25410,7 +25401,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z	00a2d5f0	00a26730
 ?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A	01397244	00a26730
 ?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aeeba0	00aeb550
-?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@@Z	00aee560	00b0c910
 ?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ	00657280	004379e0
 ?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	004649a3	00464931
 ?_M_fill_insert@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXPAVCCharString@@IABV3@@Z	004333b3	0049b760
@@ -25808,7 +25798,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GetIndexBufferUsage@CEngineResourceManager@@QAEKXZ	00b3b060	00be3110
 ?Lock@CIndexBuffer@@QAEPAEKKK@Z	00ac1fb0	00be3110
 ?Unlock@CIndexBuffer@@QAEXXZ	00ac1f00	00be3110
-?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z	00b8d0b0	00be79d0
 ?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z	00be6f70	00be79d0
 ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z	00bf7370	00be79d0
 ?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z	00ba0fc0	00bf12a0
@@ -27794,7 +27783,6 @@ __wcsicmp	00f3fb84	00599e3f
 ??_7CThingDeadCreature@@6B@	01272b04	00835c20
 ?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z	008fd1b0	00917bb0
 ??_7CIntelligentPointerGameObject@@6B@	0127b4d8	009183a0
-?IsQueryVisible@CEngineOcclusionManager@@QAEJK_N@Z	00b8d0b0	00b6e260
 ?RenderBackgroundPatch@CEngineWaterRenderer@@AAEXPAVCEngineWaterBackgroundSubPatch@@@Z	00b6e010	00b6e260
 ??_7CEngineSubPrimitiveRenderer@@6BCBaseClassNonCopyable@@@	012a3a60	00b84390
 ??_7CEngineSubPrimitiveRenderer@@6BCEngineComponent@@@	012a3a28	00b84390
@@ -32994,7 +32982,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	004fe630
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
 ??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	00a4a520
-?Sort_00a84cf0@@YIXPAUSElement12_00a84cf0@@0UCCompare_00a84ff0@@@Z	00a84cf0	00a84ff0
 ?BaseUpdate_00bd2920@C@@QAEXAAUP@@K@Z	00bd2920	00bd2b70
 ?MY_00becba0@Sub@@QAEXPAX@Z	00becba0	00bd2b70
 ?MX_00becde0@Sub@@QAEXPAX@Z	00becde0	00bd2b70
@@ -39446,7 +39433,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?BeginFlush@CBaseInputPin@@UAGJXZ	00ca8e10	00ca5030
 ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100	009c8340
 ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0200	00deff60
-?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z	00aa4170	00aa4150
 ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
 ?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z	00a44eb0	00a47020
@@ -39485,7 +39471,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CDraggable_dtor@@YIXPAUCDraggable@@@Z	0055aba0	0055ac70
 ?CEditBox_dtor@@YIXPAUCEditBox@@@Z	005408f0	00540dd0
 ?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z	00bb6730	00bb6710
-?CEngineDynamic3DResource_dtor@@YIXPAUCEngineDynamic3DResource@@@Z	00b564c0	00bf3490
 ?CEngineInternalPrimitive2DAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitive2DAnimatedMesh@@@Z	00bd9250	00bd96f0
 ?CEngineInternalPrimitiveAnimatedMeshFromFile_dtor@@YIXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@@Z	00bd9250	00bd9920
 ?CEngineInternalPrimitiveAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	00bd9250	00bd94c0
@@ -39626,7 +39611,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	00742930	00742910
 ?CMovableResourceMemoryPool_dtor@@YIXPAVCMovableResourceMemoryPool@@@Z	00a02db0	00a62f90
 ?CMovie_dtor@@YIXPAUCMovie@@@Z	005483c0	00548550
-?CNavQuadTree_dtor@@YIXPAVCNavQuadTree@@@Z	00a7a7f0	00a85e20
 ?COrbitGame_dtor@@YIXPAUCOrbitGame@@@Z	0056e0e0	0069e770
 ?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z	00b18780	00b18760
 ?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z	00b1ffc0	00b1ffa0
@@ -39639,7 +39623,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CParticleDataBank_dtor@@YIXPAUCParticleDataBank@@@Z	00af1600	00af21e0
 ?CParticleEmitter_dtor@@YIXPAUCParticleEmitter@@@Z	00af10e0	00af10c0
 ?CParticleProgram_dtor@@YIXPAVCParticleProgram@@@Z	00ae3670	00ae8520
-?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z	00bfc410	00bfc860
 ?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	00a87140	00a87120
 ?CProjectileWeapon_dtor@@YIXPAUCProjectileWeapon@@@Z	0087b660	0087b640
 ?CRetailBank_dtor@@YIXPAUCRetailBank@@@Z	009ac7c0	009ac7a0
@@ -39739,7 +39722,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z	00671100	006710e0
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
 ?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
-?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z	00a97850	00a97830
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
 ?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430	006582df
 ??1CWorldMap@@UAE@XZ	00506940	0051d1e0
@@ -39763,14 +39745,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z	00676720	00676840
 ?DeleteOcclusionGroup@CEngineSceneGridCell@@AAEXW4EEngineOcclusionLayer@@_N@Z	00b92450	00b92950
 ?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970	00d19af0
-?Destroy@CEngineSubPrimitive2DViewport@@QAEXXZ	0099a300	00be2520
-?Destroy@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ	0099a300	00bd7cb0
-?Destroy@CEngineSubPrimitiveDecal@@QAEXXZ	0099a300	00bbbb60
 ?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ	0099a300	00bbd480
-?Destroy@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ	0099a300	00b9c170
-?Destroy@CEngineSubPrimitiveStaticMesh@@QAEXXZ	0099a300	00ba7be0
-?Destroy@CEngineSubPrimitiveWeaponTrail@@QAEXXZ	0099a300	00bcc4f0
-?Destroy@CEngineSubPrimitiveWeatherMask@@QAEXXZ	0099a300	00bb6c20
 ?Destroy@CMemoryAllocatorVariableSize@@QAEXXZ	00a65690	00a65c60
 ?Destroy@CRandomAcceleration@@QAEXXZ	0099a300	00b0f3a0
 ?Destroy@CThingAICreature@@QAEXXZ	008320c0	008359c0
@@ -39828,7 +39803,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CDragonActionHoverDef@@QAEXXZ	009fc550	0044feeb
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
 ?Dtor@CEngineEnvironment@@QAEXXZ	00b59730	00b8cfd0
-?Dtor@CEngineInternalAttachedPrimitiveInfo@@QAEXXZ	00b3ab10	00b3ab80
 ?Dtor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEXXZ	00b9c660	00b9c710
 ?Dtor@CEngineInternalPrimitiveRepeatedZSprite@@QAEXXZ	00b9c660	00bac6e0
 ?Dtor@CEngineInternalPrimitiveStaticMesh@@QAEXXZ	00bebc50	00ba80f0
@@ -39840,7 +39814,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70
 ?Dtor@CEngineStateBlocks@@QAEXXZ	00b59730	00b28cf0
-?Dtor@CEngineVSConstantLayoutBasic@@QAEXXZ	0098d710	00bdbf20
 ?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	0098d710	00bdb5a0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
 ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
@@ -40037,14 +40010,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z	008f06f0	008f1d40
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
 ?FrameUpdate@CTCTavernGame@@QAEXXZ	005eb9e0	008f1d40
-?FreeMemory@CEngineSubPrimitive2DViewport@@QAEXXZ	00beb550	00be2520
-?FreeSelf@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ	00beb550	00bd7cb0
-?FreeSelf@CEngineSubPrimitiveDecal@@QAEXXZ	00beb550	00bbbb60
 ?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ	00beb550	00bbd480
-?FreeSelf@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ	00beb550	00b9c170
-?FreeSelf@CEngineSubPrimitiveStaticMesh@@QAEXXZ	00beb550	00ba7be0
-?FreeSelf@CEngineSubPrimitiveWeaponTrail@@QAEXXZ	00beb550	00bcc4f0
-?FreeSelf@CEngineSubPrimitiveWeatherMask@@QAEXXZ	00beb550	00bb6c20
 ?FreeSelf@CMemoryAllocatorVariableSize@@QAEXXZ	00a66750	00a65c60
 ?FreeSelf@CRandomAcceleration@@QAEXXZ	00af8620	00b0f3a0
 ?FreeSelf@CThingAICreature@@QAEXXZ	004c73b0	008359c0
@@ -40229,8 +40195,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Sizeof_00a43960@C3DMesh2@@QBEKXZ	00a43960	00a42af0
 ?StartCountdownTimer@CWorld@@QAEXJ@Z	0049d8b0	0088f8d0
 ?StartMinionSpawnTimer@CQ_MinionCampScript@NScript@@QAEXXZ	00d9f200	00d9f1b0
-?SubPrim_Delete@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z	00beb550	00b9c150
-?SubPrim_ScalarDtor@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z	0099a300	00b9c150
 ?Successor@@YAPAUSNode@@PAU1@@Z	004292c0	0057f906
 ?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ	00ed5830	00ed57e0
 ?TeleportOutHero@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ	00d64080	00d63dc0
@@ -40486,7 +40450,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?copy@CArrayUL@@QAEXPBU1@@Z	00514160	00518b60
 ?ctorFirst@Alloc@@QAEXPAVCCharString@@@Z	0099ec30	00a2daf0
 ?ctor_99ebf0@CCharString@@QAEPAV1@PBDH@Z	0099ebf0	00aa49d0
-?destroy@CEngineSubPrimitive2DClockSprite@@QAEXXZ	0099a300	00bb17b0
 ?destroy@CThingPlayerCreature@@QAEXXZ	006aa230	0052abf0
 ?destroy@Pair@@QAEXXZ	004db5bb	004e366b
 ?dv_h1_005fd0f0@@YIXPAX@Z	005fd0f0	005fe830
@@ -40516,7 +40479,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z	00515c20	00656fab
 ?erase_00656202@CArrayPair@@QAEXPAUPair@@0@Z	00656202	00656f6d
 ?find_0079f210@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	0079f210	0079dd80
-?freeMem@CEngineSubPrimitive2DClockSprite@@QAEXXZ	00beb550	00bb17b0
 ?gDataBankReadPriority@@3JA	01396314	009c8340
 ?gWaterRenderer@@3PAUCWaterRendererNative@@A	01436e54	00bfd290
 ?g_ArcCosTable@@3PAMA	013cb530	00b03ca0
@@ -47448,3 +47410,33 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z	00be25f0	00be25f0
 ?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00bec8b0	00bec8b0
 ?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00bec680	00bec8b0
+??1CNavQuadTree@@UAE@XZ	00a7a7f0	00a85e20
+??_GCNavQuadTree@@UAEPAXI@Z	00a85e20	00a85e20
+??1CTriangleList@N3DPrimitive@@UAE@XZ	00a97850	00a97850
+??_GC3DAnimationManager@@UAEPAXI@Z	00aa4150	00aa4150
+??1C3DAnimationManager@@UAE@XZ	00aa4170	00aa4150
+??4?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEAAV01@ABV01@@Z	00aa9330	00aa8460
+??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z	00aac7f0	00aac7f0
+??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z	00b3ab80	00b3ab80
+??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	00b48be0	00b48be0
+?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	00b49660	00b49660
+?insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@ABU32@@Z	00b8f650	00b8d6c0
+??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z	00b9c150	00b9c150
+??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z	00b9c170	00b9c170
+??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z	00ba7be0	00ba7be0
+??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ	00baa2b0	00baa380
+?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z	00b92d10	00bacba0
+??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z	00bb17b0	00bb17b0
+??0CEngineSubPrimitiveWeatherMask@@QAE@PAVCEngineInternalPrimitiveWeatherMask@@@Z	00bb6950	00bb6950
+??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z	00bb6c20	00bb6c20
+??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z	00bba260	00bba260
+??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z	00bbbb60	00bbbb60
+??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z	00bcc400	00bcc400
+??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z	00bcc4f0	00bcc4f0
+??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z	00bd7cb0	00bd7cb0
+??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z	00bdbf20	00bdbf20
+??0CEngineSubPrimitive2DViewport@@QAE@PAVCEngineInternalPrimitive2DViewport@@@Z	00be1b50	00be1b50
+??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z	00be2520	00be2520
+??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	00bf3490	00bf3490
+??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	00bfc860	00bfc860
+??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z	00a97830	00a97830

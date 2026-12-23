@@ -11,7 +11,7 @@ class CEngineOcclusionManager { public:
     int begins, ends; long lastEnd; unsigned long result; CMatrix3x4 lastBox; long boxRet;
     void BeginQuery() { ++begins; }
     void EndQuery(long h) { ++ends; lastEnd = h; }
-    unsigned long GetQueryResult(long, bool) { return result; }
+    unsigned long GetResult(unsigned long, bool) { return result; }
     long RenderOcclusionBox(const CMatrix3x4& b) { lastBox = b; return boxRet; }
     long AddQuery() { unsigned long index = QueryCount; if (index < 0x2000) { Queries[index] = SOcclusionQuery(); ++QueryCount; return index; } return -1; }
 };
@@ -31,7 +31,7 @@ class CLandscapeBackgroundPatch { public:
     {
         if (g_pEngine->OcclusionEnabled) {
             if (queryHandle >= 0) {
-                if (g_pOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
+                if (g_pOcclusionManager->GetResult(queryHandle, true) == 0) {
                     float y = (float)((Parent->Map->Header)->OriginY + MapY);
                     float x = (float)((Parent->Map->Header)->OriginX + MapX);
                     CMatrix3x4 box;

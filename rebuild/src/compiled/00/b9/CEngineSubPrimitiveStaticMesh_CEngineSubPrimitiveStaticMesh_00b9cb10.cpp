@@ -16,6 +16,7 @@ protected:
 };
 
 struct __declspec(novtable) CEngineSubPrimitiveBase : CBaseClassNonCopyable {   // vtable 0x012A3E7C (stored only by its own constructor @ 0x00B98A50)
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
     unsigned char _pad04[8];                       // +0x04 .. +0x0c
     void*         m_pPrimitive;                    // +0x0c
     long          m_pNext;                         // +0x10

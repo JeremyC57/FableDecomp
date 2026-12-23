@@ -1,0 +1,219 @@
+addr       parity           behav  name
+00a7a760   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE CNavigationPosition (engine/CNavigationPosition.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE CNavRegion (engine/CNavRegion.h)
+00a7a760   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a7a760   RELOCATION_MATCH PASS   CNavQuadTree
+00aa4150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00af86c0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CParticle (engine/CParticle.h)
+00af86c0   RELOCATION_MATCH PASS   operator new
+00b48be0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b48be0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b8d6c0   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00b8d6c0   RELOCATION_MATCH PASS   AllocateOccluderHandleWithRetrivalID
+00b9cb10   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b9cb10   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveStaticMesh (engine/CEngineSubPrimitiveStaticMesh.h)
+00b9cb10   RELOCATION_MATCH PASS   CEngineSubPrimitiveStaticMesh
+00baa380   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMeshBase (engine/CEngineInternalPrimitiveMeshBase.h)
+00baa380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb17b0   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z (catalog CEngineSubPrimitive2DClockSprite::`scalar_deleting_destructor'; names another function)
+00bb17b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcc400   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bcc400   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bcc400   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bcc400   RELOCATION_MATCH PASS   CEngineSubPrimitiveWeaponTrail
+00bdbf20   WARN STANDIN_LEAF ??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z (catalog CEngineVSConstantLayoutBasic::`scalar_deleting_destructor'; names another function)
+00bdbf20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bfc860   WARN STANDIN_LEAF ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z (catalog CPatchTesselationEdgeStrip::`scalar_deleting_destructor'; names another function)
+00bfc860   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b98b40   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b98b40   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00b98b40   RELOCATION_MATCH PASS   CEngineSubPrimitiveMeshBase
+00bcc700   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bcc700   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00bcc700   RELOCATION_MATCH PASS   RenderPrimitive
+00b9c150   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z (catalog CEngineSubPrimitiveMeshBase::`scalar_deleting_destructor'; names another function)
+00b9c150   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcc4f0   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z (catalog CEngineSubPrimitiveWeaponTrail::`scalar_deleting_destructor'; names another function)
+00bcc4f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  00a7a760 RELOCATION_MATCH CNavQuadTree::??0CNavQuadTree@@QAE@XZ
+  00aa4150 RELOCATION_MATCH C3DAnimationManager::??_GC3DAnimationManager@@UAEPAXI@Z
+  00af86c0 RELOCATION_MATCH NParticleEngine::CParticle::??2CParticle@NParticleEngine@@SIPAXI@Z
+  00b48be0 RELOCATION_MATCH CDynamicObjectHeap<12,16>::??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z
+  00b8d6c0 RELOCATION_MATCH CEngineOcclusionManager::?AllocateOccluderHandleWithRetrivalID@CEngineOcclusionManager@@QAEKK@Z
+  00b9cb10 RELOCATION_MATCH CEngineSubPrimitiveStaticMesh::??0CEngineSubPrimitiveStaticMesh@@QAE@PAVCEngineInternalPrimitiveStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
+  00baa380 RELOCATION_MATCH CMeshBaseWithStrip_00baa380::??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z
+  00bb17b0 RELOCATION_MATCH CEngineSubPrimitive2DClockSprite::??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
+  00bcc400 RELOCATION_MATCH CEngineSubPrimitiveWeaponTrail::??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z
+  00bdbf20 RELOCATION_MATCH CEngineVSConstantLayoutBasic::??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z
+  00bfc860 RELOCATION_MATCH CPatchTesselationEdgeStrip::??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
+  00b98b40 RELOCATION_MATCH CEngineSubPrimitiveMeshBase::??0CEngineSubPrimitiveMeshBase@@QAE@PAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
+  00bcc700 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::?RenderPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00b9c150 RELOCATION_MATCH CEngineSubPrimitiveMeshBase::??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+  00bcc4f0 RELOCATION_MATCH CEngineSubPrimitiveWeaponTrail::??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+addr       parity           behav  name
+00a85e20   WARN STANDIN_LEAF ??_GCNavQuadTree@@UAEPAXI@Z (catalog CNavQuadTree::`scalar_deleting_destructor'; names another function)
+00a85e20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00adf2a0   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00adf2a0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00adf2a0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00adf2a0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00adf2a0   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00adf2a0   RELOCATION_MATCH PASS   AllocateArrays
+00af8b00   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CDecal (engine/CDecal.h)
+00af8b00   RELOCATION_MATCH PASS   operator new
+00b6e260   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b6e260   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00b6e260   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+00b6e260   WARN SHARED_HEADER_AVAILABLE CEngineWaterBackgroundSubPatch (engine/CEngineWaterBackgroundSubPatch.h)
+00b6e260   WARN SHARED_HEADER_AVAILABLE CEngineWaterRenderer (engine/CEngineWaterRenderer.h)
+00b6e260   RELOCATION_MATCH PASS   RenderBackgroundList
+00b98bc0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b98bc0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRepeatedStaticMesh (engine/CEngineSubPrimitiveRepeatedStaticMesh.h)
+00b98bc0   RELOCATION_MATCH PASS   CEngineSubPrimitiveRepeatedStaticMesh
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionBase (engine/CEngineInternalPrimitiveOcclusionBase.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMeshBase (engine/CEngineInternalPrimitiveMeshBase.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveStaticMesh (engine/CEngineSubPrimitiveStaticMesh.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphInfo (engine/CEngineInternalPrimitiveMorphInfo.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveStaticMesh (engine/CEngineInternalPrimitiveStaticMesh.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphedStaticMesh (engine/CEngineInternalPrimitiveMorphedStaticMesh.h)
+00ba6dc0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerStaticMeshesBase (engine/CEnginePrimitiveManagerStaticMeshesBase.h)
+00ba6dc0   RELOCATION_MATCH PASS   DrawImmediately
+00bacba0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bacba0   RELOCATION_MATCH PASS   GetBoundingBoxWorldSpace
+00bb6950   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb6950   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bb6950   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bb6950   RELOCATION_MATCH PASS   CEngineSubPrimitiveWeatherMask
+00bce740   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bce740   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveAnimatedMesh (engine/CEngineSubPrimitiveAnimatedMesh.h)
+00bce740   RELOCATION_MATCH PASS   CEngineSubPrimitiveAnimatedMesh
+00be1b50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00be1b50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be1b50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DViewport (engine/CEngineInternalPrimitive2DViewport.h)
+00be1b50   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00be1b50   RELOCATION_MATCH PASS   CEngineSubPrimitive2DViewport
+00aab850   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aab850   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aab850   RELOCATION_MATCH PASS   CActiveSound
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00bb6ab0   RELOCATION_MATCH PASS   RenderPrimitive
+00be1ba0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be1ba0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer2D (engine/CEnginePrimitiveRenderer2D.h)
+00be1ba0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00be1ba0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DViewportManager (engine/CEnginePrimitive2DViewportManager.h)
+00be1ba0   RELOCATION_MATCH PASS   Render2DPrimitive
+00bb6c20   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z (catalog CEngineSubPrimitiveWeatherMask::`scalar_deleting_destructor'; names another function)
+00bb6c20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be2520   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z (catalog CEngineSubPrimitive2DViewport::`scalar_deleting_destructor'; names another function)
+00be2520   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  00a85e20 RELOCATION_MATCH CNavQuadTree::??_GCNavQuadTree@@UAEPAXI@Z
+  00adf2a0 RELOCATION_MATCH CParticleSimulation::?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z
+  00af8b00 RELOCATION_MATCH NParticleEngine::CDecal::??2CDecal@NParticleEngine@@SIPAXI@Z
+  00b6e260 RELOCATION_MATCH CEngineWaterRenderer::?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z
+  00b98bc0 RELOCATION_MATCH CEngineSubPrimitiveRepeatedStaticMesh::??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
+  00ba6dc0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?DrawImmediately@CEnginePrimitiveManagerStaticMeshesBase@@AAEXAAVCEngineInternalPrimitiveStaticMesh@@W4ERenderMode@@W4ERenderPassType@@@Z
+  00bacba0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::?CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace@@YI_NPAVCEngineInternalPrimitiveOcclusionGroup@@HAAVC3DBoundingBox@@@Z
+  00bb6950 RELOCATION_MATCH CEngineSubPrimitiveWeatherMask::??0CEngineSubPrimitiveWeatherMask@@QAE@PAVCEngineInternalPrimitiveWeatherMask@@@Z
+  00bce740 RELOCATION_MATCH CEngineSubPrimitiveAnimatedMesh::??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAVCEngineInternalPrimitiveAnimatedMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
+  00be1b50 RELOCATION_MATCH CEngineSubPrimitive2DViewport::??0CEngineSubPrimitive2DViewport@@QAE@PAVCEngineInternalPrimitive2DViewport@@@Z
+  00aab850 RELOCATION_MATCH CSoundEmitterLH::CActiveSound::??0CActiveSound@CSoundEmitterLH@@QAE@PAX000_N1@Z
+  00bb6ab0 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?RenderPrimitive@CEnginePrimitiveManagerWeatherMask@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00be1ba0 RELOCATION_MATCH CEnginePrimitive2DViewportManager::?Render2DPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00bb6c20 RELOCATION_MATCH CEngineSubPrimitiveWeatherMask::??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+  00be2520 RELOCATION_MATCH CEngineSubPrimitive2DViewport::??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+addr       parity           behav  name
+00a97850   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a97850   RELOCATION_MATCH PASS   ~CTriangleList
+00ae1030   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00ae1030   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae1030   RELOCATION_MATCH PASS   SetParticles
+00b0c910   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00b0c910   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00b0c910   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00b0c910   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0c910   RELOCATION_MATCH PASS   PreparePrimitives
+00b8d0b0   MATCH            PASS   GetResult
+00b9c170   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z (catalog CEngineSubPrimitiveRepeatedStaticMesh::`scalar_deleting_destructor'; names another function)
+00b9c170   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ba7be0   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z (catalog CEngineSubPrimitiveStaticMesh::`scalar_deleting_destructor'; names another function)
+00ba7be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bb1780   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb1780   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bb1780   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DClockSprite (engine/CEngineInternalPrimitive2DClockSprite.h)
+00bb1780   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bb1780   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitive2DClockSprite (engine/CEngineSubPrimitive2DClockSprite.h)
+00bb1780   RELOCATION_MATCH PASS   CEngineSubPrimitive2DClockSprite
+00bba260   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bba260   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bba260   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bba260   RELOCATION_MATCH PASS   CEngineSubPrimitiveDecal
+00bd7cb0   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z (catalog CEngineSubPrimitiveAnimatedMesh::`scalar_deleting_destructor'; names another function)
+00bd7cb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be79d0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00be79d0   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00be79d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00be79d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be79d0   RELOCATION_MATCH PASS   RenderWithOcclusion
+00b496b0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b496b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bba340   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bba340   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bba340   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bba340   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerDecal (engine/CEnginePrimitiveManagerDecal.h)
+00bba340   RELOCATION_MATCH PASS   RenderPrimitive
+00be8e60   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be8e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbb60   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z (catalog CEngineSubPrimitiveDecal::`scalar_deleting_destructor'; names another function)
+00bbbb60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  00a97850 RELOCATION_MATCH N3DPrimitive::CTriangleList::??1CTriangleList@N3DPrimitive@@UAE@XZ
+  00ae1030 RELOCATION_MATCH CParticleSimulation::?SetParticles@CParticleSimulation@@QAEXABV?$CArray@VC3DVector@@@@ABV?$CArray@M@@AAVCMovableResourceMemoryPool@@@Z
+  00b0c910 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?PreparePrimitives@CPSCUpdateNormal@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+  00b8d0b0 MATCH CEngineOcclusionManager::?GetResult@CEngineOcclusionManager@@QAEKK_N@Z
+  00b9c170 RELOCATION_MATCH CEngineSubPrimitiveRepeatedStaticMesh::??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+  00ba7be0 RELOCATION_MATCH CEngineSubPrimitiveStaticMesh::??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+  00bb1780 RELOCATION_MATCH CEngineSubPrimitive2DClockSprite::??0CEngineSubPrimitive2DClockSprite@@QAE@PAVCEngineInternalPrimitive2DClockSprite@@@Z
+  00bba260 RELOCATION_MATCH CEngineSubPrimitiveDecal::??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z
+  00bd7cb0 RELOCATION_MATCH CEngineSubPrimitiveAnimatedMesh::??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+  00be79d0 RELOCATION_MATCH CLandscapeBackgroundPatch::?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z
+  00b496b0 RELOCATION_MATCH CDynamicObjectHeap<12, 16>::??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+  00bba340 RELOCATION_MATCH CEnginePrimitiveManagerDecal::?RenderPrimitive@CEnginePrimitiveManagerDecal@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00be8e60 RELOCATION_MATCH CLandscapeBackgroundPatch::??_GCLandscapeBackgroundPatch@@UAEPAXI@Z
+  00bbbb60 RELOCATION_MATCH CEngineSubPrimitiveDecal::??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+??0CEngineSubPrimitiveBase@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+??0CEngineSubPrimitiveMeshBase@@QAE@AAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
+??0CEngineSubPrimitiveStaticMesh@@QAE@AAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
+??1CEngineSubPrimitiveBase@@UAE@XZ
+??1CEngineSubPrimitiveMeshBase@@UAE@XZ
+??1CEngineSubPrimitiveStaticMesh@@UAE@XZ
+?GetData@?$CArray@E@@QBEPBEXZ
+?GetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEPBEABVC3DMesh2@@@Z
+?empty@?$CArray@E@@QBE_NXZ
+?size@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QBEIXZ

@@ -1,0 +1,22 @@
+# leaf ??_GCNavQuadTree@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@PAUCNavigationLayer@@@@QAE@PAPAUCNavigationLayer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@PAVCNavigationTransitionPoint@@@@QAE@PAPAVCNavigationTransitionPoint@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@E@@QAE@PAE@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@VCNavigationPosition@@@@QAE@PAVCNavigationPosition@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@VC2DBoxF@@@@QAE@PAVC2DBoxF@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CNodeAllocProxy@VCNavRegion@@@@QAE@PAU?$SListNode@VCNavRegion@@@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$CNodeAllocProxy@VCNavRegion@@@@QAEPAU?$SListNode@VCNavRegion@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@USEntry@?$CVectorMap@KPAVCANavQuadTreeNode@@@@@@QAE@PAUSEntry@?$CVectorMap@KPAVCANavQuadTreeNode@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CStorageProxy@USEntry@?$CVectorMap@JUCNavConnectorNodePointer@@@@@@QAE@PAUSEntry@?$CVectorMap@JUCNavConnectorNodePointer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAUCNavigationLayer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCNavigationTransitionPoint@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@E@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCNavigationPosition@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VC2DBoxF@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@VCNavRegion@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@USEntry@?$CVectorMap@KPAVCANavQuadTreeNode@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@USEntry@?$CVectorMap@JUCNavConnectorNodePointer@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@KPAVCANavQuadTreeNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@JUCNavConnectorNodePointer@@@@QAE@XZ
+EQ	EQ	00a7a760	b,c	strong	136	136	n	n	??0CNavQuadTree@@QAE@XZ

@@ -25,7 +25,7 @@ public:
     SOcclusionQuery* Queries;                      // +0x4014
     long             _pad4018;
     unsigned long    QueryCount;                   // +0x401c
-    long IsQueryVisible(unsigned long id, bool wait);   // 0x00B8D0B0
+    unsigned long GetResult(unsigned long id, bool wait);   // 0x00B8D0B0
     unsigned long RenderOcclusionBox(const CMatrix3x4& box);     // 0x00B8D420 (Ego_r + FableWin QAEK)
     void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
     void EndOcclusionTest(unsigned long id);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
@@ -73,7 +73,7 @@ void CEngineWaterRenderer::RenderBackgroundList(CArray<CEngineWaterBackgroundSub
     for (CEngineWaterBackgroundSubPatch** it = list.begin(); it != list.end(); ++it) {
         if (OcclusionEnabled) {
             long id;
-            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
+            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->GetResult((*it)->OcclusionID, true)) {
                 CEngineWaterBackgroundSubPatch* patch = *it;
                 long y = patch->MapPos.Y;
                 unsigned short h = patch->Height;
