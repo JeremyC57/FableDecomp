@@ -18,6 +18,7 @@
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CThing;
 class CCombatManager;
 template <class T> struct CAllocator {                  // STLport allocator<T>: empty
@@ -70,7 +71,19 @@ class CWorld { public:
     CCombatManager* PCombatManager;                     // +0x4c
 };
 class CThingCreatureBase;
-class CTCCombat : public CTCBase { public:
+class CTCCombat : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual ~CTCCombat();
+private:
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:
     long                ComboChainPos;                  // +0x0c
     long                ComboChainID;                   // +0x10
     long                ComboChainGracePeriodCountdown; // +0x14

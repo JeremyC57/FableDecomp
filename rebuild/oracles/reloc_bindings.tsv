@@ -1770,7 +1770,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCHeroGuide@@6B@	0126b0f4	00780070
 ??_7CTCFlammable@@6B@	0126b1a4	00780820
 ??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z	007815a0	00780d20
-?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	007817b0	00781ce0
 ?InsertGrow@CRetailVector_CFirePoint@@QAEXPAUCFirePoint@@ABU2@ABUSScalarTag@@K_N@Z	00781a80	00781d30
 ??_7CTCBoastingPosition@@6B@	0126b24c	00781da0
 ??_7CTCBoastingArea@@6B@	0126b314	00782770
@@ -39489,12 +39488,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0	007dfc80
 ?CTCFishingRod_dtor@@YIXPAVCTCFishingRod@@@Z	007e24d0	007e24b0
 ?CTCFishing_dtor@@YIXPAVCTCFishing@@@Z	007b2720	007b2700
-?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z	00781ce0	00781cc0
 ?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z	007e1510	007e1aa0
 ?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80
 ?CTCGuard_dtor@@YIXPAVCTCGuard@@@Z	007b5130	007b5110
 ?CTCHealLife_dtor@@YIXPAVCTCHealLife@@@Z	007c3f10	007c53d0
-?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z	0077ee70	0077ee50
 ?CTCHeroExperience_dtor@@YIXPAVCTCHeroExperience@@@Z	006db7e0	006db7c0
 ?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z	007223d0	007223b0
 ?CTCHeroPodium_dtor@@YIXPAVCTCHeroPodium@@@Z	00771f30	00771f10
@@ -47394,3 +47391,7 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f43c0	006f46d0
 ??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f19f0	006f4990
 ??1CAFile@@UAE@XZ	00401620	00401620
+??_GCTCHeroCentre@@UAEPAXI@Z	0077ee50	0077ee50
+??1CTCHeroCentre@@UAE@XZ	0077ee70	0077ee50
+??_GCTCFlammable@@UAEPAXI@Z	00781cc0	00781cc0
+??1CTCFlammable@@UAE@XZ	00781ce0	00781cc0

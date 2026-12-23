@@ -1,0 +1,3 @@
+007e3c70.obj ??_7CTCWillResponse@@6B@ retail 01270534 slots 28 OK notes 0
+  0 OK 007e48c0 ??_ECTCWillResponse@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

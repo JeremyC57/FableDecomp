@@ -14,6 +14,7 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 struct SBoastingPosition;                                   // pair<long, CIntelligentPointer<CThing>>
@@ -35,13 +36,23 @@ struct CBoastingPodiumDefPointer {                          // CDefPointer<const
     CBoastingPodiumDefPointer() : m_pDef(0) { }
 };
 
-class CTCBoastingPodium : public CTCBase { public:                  // vtable 0x0124346C
+class CTCBoastingPodium : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:                  // vtable 0x0124346C
     CBoastingPositionMap      BoastingPositions;            // +0x0c
     long                      LastPositionsWithBoastCount;  // +0x1c
     unsigned long             FrameBoastListFrom;           // +0x20
     bool                      BoastingActive;               // +0x24
     CBoastingPodiumDefPointer PDef;                         // +0x28
     CTCBoastingPodium(CThing& thing);
+    public: virtual ~CTCBoastingPodium();   // its own function in retail
 };
 
 CTCBoastingPodium::CTCBoastingPodium(CThing& thing)

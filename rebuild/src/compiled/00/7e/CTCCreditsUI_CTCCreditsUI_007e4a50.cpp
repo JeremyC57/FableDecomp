@@ -10,6 +10,7 @@
 // Quitting (+0x1c), then CreditPart (+0x20) is constructed and LastRenderTime (+0x28, double) loaded from the pool.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CThing;
 
 class CCharString { public:
@@ -24,13 +25,23 @@ struct CComponentVector {                   // vector<NUISystem::CComponent*> (1
     CComponentVector() : First(0), Last(0), End(0) { }
 };
 
-class CTCCreditsUI : public CTCBase { public:
+class CTCCreditsUI : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+ public:
     bool Active;                            // +0x0c
     CComponentVector Components;            // +0x10
     bool Quitting;                          // +0x1c
     CCharString CreditPart;                 // +0x20
     double LastRenderTime;                  // +0x28
     CTCCreditsUI(CThing& parent);
+    public: virtual ~CTCCreditsUI();   // its own function in retail
 };
 
 CTCCreditsUI::CTCCreditsUI(CThing& parent)

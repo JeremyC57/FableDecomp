@@ -18,6 +18,7 @@
 class CThing;
 
 #include "engine/C3DVector.h"
+class CCharString; enum ETCInterfaceType;
 
 struct CLongVector {                           // retail std::vector<long>: first, last, end
     long* m_pFirst;
@@ -26,12 +27,21 @@ struct CLongVector {                           // retail std::vector<long>: firs
     CLongVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
 };
 
-class CTCHeroPodium : public CTCBase { public:
+class CTCHeroPodium : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+ public:
     long        NumberOfCrowdOccupants;        // +0x0C
     CLongVector CrowdOccupation;               // +0x10 (PDB +0x10, 16 bytes)
     C3DVector   E_X;                           // +0x1C (PDB +0x20)
     C3DVector   E_Y;                           // +0x28 (PDB +0x2C)
     CTCHeroPodium(CThing& parent);
+    public: virtual ~CTCHeroPodium();   // its own function in retail
 };
 
 CTCHeroPodium::CTCHeroPodium(CThing& parent)

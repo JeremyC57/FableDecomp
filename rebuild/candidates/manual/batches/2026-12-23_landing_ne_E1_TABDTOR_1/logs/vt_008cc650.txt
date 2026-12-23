@@ -1,0 +1,5 @@
+008cc650.obj ??_7CCreatureAction_SummonerUnsheatheStrike@@6B@ retail 012834c4 slots 81 OK notes 0
+  0 OK 008cc4c0 ??_ECCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z ??_G bytes EQ (30)
+008cc650.obj ??_7CCreatureAction_UnsheatheWeapons@@6B@ retail 0127b1b4 slots 81 OK notes 0
+  0 OK 008b8820 ??_ECCreatureAction_UnsheatheWeapons@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

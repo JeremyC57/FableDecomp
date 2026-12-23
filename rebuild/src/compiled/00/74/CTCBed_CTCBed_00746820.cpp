@@ -11,6 +11,7 @@
 // stores with the derived vtable store (the two zero bytes before it, the rest after).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBedDef;
 
@@ -19,7 +20,15 @@ template<class T> class CDefPointer { public:
     CDefPointer() : m_pDef(0) { }
 };
 
-class CTCBed : public CTCBase { public:
+class CTCBed : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+ public:
     bool                       Empty;                       // +0x0c
     bool                       GettingIn;                   // +0x0d
     bool                       GettingOut;                  // +0x0e
@@ -27,6 +36,7 @@ class CTCBed : public CTCBase { public:
     long                       BedSleepAnim;                // +0x10
     CDefPointer<const CBedDef> PDef;                        // +0x14
     CTCBed(CThing& parent);
+    public: virtual ~CTCBed();   // its own function in retail
 };
 
 CTCBed::CTCBed(CThing& parent)

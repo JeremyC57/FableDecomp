@@ -16,6 +16,7 @@
 // constructors.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 struct CHitLocation;
 class CHitLocationsDef;
@@ -34,7 +35,13 @@ struct CHitLocationsDefPointer {               // CDefPointer<const CHitLocation
 
 #include "engine/C3DVector.h"
 
-class CTCHitLocations : public CTCBase { public:             // vtable 0x012434E4
+class CTCHitLocations : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+ public:             // vtable 0x012434E4
     CHitLocationVector      HitLocations;                  // +0x0c
     CHitLocation*           PDefaultHitLocation;           // +0x18
     CHitLocationsDefPointer PDef;                          // +0x1c
@@ -42,6 +49,7 @@ class CTCHitLocations : public CTCBase { public:             // vtable 0x012434E
     float                   BoundingSphereRadius;          // +0x2c
     bool                    CachedBoundingSphere;          // +0x30
     CTCHitLocations(CThing& parent);
+    public: virtual ~CTCHitLocations();   // its own function in retail
 };
 
 CTCHitLocations::CTCHitLocations(CThing& parent)

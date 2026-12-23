@@ -10,6 +10,7 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CTCBase; enum ETCInterfaceType;
 class CThing;
 struct CDecapitationDef_Calls;
 
@@ -18,10 +19,18 @@ template<class T> class CDefPointer { public:
     CDefPointer() : m_pDef(0) { }
 };
 
-class CTCDecapitation : public CTCBase { public:
+class CTCDecapitation : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void Copy(const CTCBase &);
+ public:
     bool Decapitated;                                       // +0x0c
     CDefPointer<const CDecapitationDef_Calls> PDef;         // +0x10
     CTCDecapitation(CThing& parent);
+    public: virtual ~CTCDecapitation();   // its own function in retail
 };
 
 CTCDecapitation::CTCDecapitation(CThing& parent)

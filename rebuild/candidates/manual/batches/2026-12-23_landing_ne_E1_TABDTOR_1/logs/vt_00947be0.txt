@@ -1,0 +1,3 @@
+00947be0.obj ??_7CCreatureAction_PutDownTankard@@6B@ retail 01292e9c slots 70 OK notes 0
+  0 OK 0094b380 ??_ECCreatureAction_PutDownTankard@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

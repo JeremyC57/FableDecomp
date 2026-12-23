@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_CastWillForceSpell@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0CCreatureAction_CastWillForceSpell@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	008bdd00	nohome	pickany	30	30	n	y	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z

@@ -9,16 +9,11 @@
 // Layout: Ego_r.pdb CTCExpression::PDef (CDefPointer<const CExpressionDef>) at +0x0C.
 // Shape: agent951 G056 (0x004D369B) with a CDefPointer member: its inline default constructor nulls Object (`and dword ptr [esi+0Ch],0`
 //   under /Os).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
 class CDefPointeeBase;
 template <class T> class CDefPointer {                     // Ego_r.pdb 4 bytes
 public:
@@ -27,9 +22,19 @@ public:
 };
 class CExpressionDef;
 class CTCExpression : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+
 public:
     CTCExpression(CThing& thing);
     CDefPointer<const CExpressionDef> PDef;                    // +0x0c
+    public: virtual ~CTCExpression();   // its own function in retail
 };
 CTCExpression::CTCExpression(CThing& thing)
     : CTCBase(thing)

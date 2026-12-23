@@ -1,0 +1,191 @@
+00457da9	??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z	booked addr EQ (00457de7, reached)
+004d483f	??_GCTCSwitchableNavigation@@UAEPAXI@Z	booked addr EQ (004d486f, reached)
+004da8f7	??_GCTCTargeted@@UAEPAXI@Z	booked addr EQ (004dbf3a, reached)
+004da939	??_GCTCActionUseBase@@UAEPAXI@Z	booked addr EQ (004dbf76, reached)
+004daee9	??_GCTCVillageMember@@UAEPAXI@Z	booked addr EQ (004dc63d, reached)
+004db050	??_GCTCExpression@@UAEPAXI@Z	booked addr EQ (004dc7ac, reached)
+004db0ca	??_GCTCInterestingToVillagers@@UAEPAXI@Z	booked addr EQ (004dc8fa, reached)
+004db207	??_GCTCDecapitation@@UAEPAXI@Z	booked addr EQ (004dcbb2, reached)
+004db2b5	??_GCTCResurrectionItem@@UAEPAXI@Z	booked addr EQ (004dccb6, reached)
+004db399	??_GCTCDRumble@@UAEPAXI@Z	booked addr EQ (004dcde1, reached)
+004db3db	??_GCTCDiceGame@@UAEPAXI@Z	booked addr EQ (004db417, reached)
+004db543	??_GCTCHasName@@UAEPAXI@Z	booked addr EQ (004dcf32, reached)
+004de700	??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z	booked addr EQ (004e09a1, reached)
+004de7fd	??_GCTCParticleAttacher@@UAEPAXI@Z	booked addr EQ (004e0bda, reached)
+004e0aab	??_GCTCGatherPointBase@@UAEPAXI@Z	booked addr EQ (004e28d5, reached)
+004e7513	??_GCTCBoastingPodium@@UAEPAXI@Z	booked addr EQ (004e755c, reached)
+004e75d9	??_GCTCHitLocations@@UAEPAXI@Z	booked addr EQ (004e7e63, reached)
+006cf040	??_GCTCWife@@UAEPAXI@Z	booked addr EQ (006d4730, reached)
+00735540	??_GCTCCombat@@UAEPAXI@Z	booked addr EQ (00739d20, reached)
+00746820	??_GCTCBed@@UAEPAXI@Z	booked addr EQ (00746ce0, reached)
+00757640	??_GCTCWound@@UAEPAXI@Z	booked addr EQ (00759550, reached)
+00771db0	??_GCTCHeroPodium@@UAEPAXI@Z	booked addr EQ (00771f10, reached)
+0077d470	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z	listed: unbooked, unreached
+0077d470	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	listed: unbooked, unreached
+0077d470	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077d470	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	listed: unbooked, unreached
+0077d470	??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z	listed: unbooked, unreached
+0077d470	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	listed: unbooked, unreached
+0077d470	??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077d470	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077d470	??0?$CDefPointer@$$CBVCHeroCentreDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+0077d470	??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@PAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077d470	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	listed: unbooked, unreached
+0077d470	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077d470	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077d470	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077d470	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077d470	??0?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077d470	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077d470	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	??1?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077d470	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z	listed: unbooked, unreached
+0077d470	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	listed: unbooked, unreached
+0077ee50	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z	listed: unbooked, unreached
+0077ee50	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	listed: unbooked, unreached
+0077ee50	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077ee50	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	listed: unbooked, unreached
+0077ee50	??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z	listed: unbooked, unreached
+0077ee50	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	listed: unbooked, unreached
+0077ee50	??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077ee50	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077ee50	??0?$CDefPointer@$$CBVCHeroCentreDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+0077ee50	??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@PAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077ee50	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	listed: unbooked, unreached
+0077ee50	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077ee50	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077ee50	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077ee50	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077ee50	??0?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077ee50	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077ee50	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	??1?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee50	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z	listed: unbooked, unreached
+0077ee50	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	listed: unbooked, unreached
+0077ee70	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z	listed: unbooked, unreached
+0077ee70	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	listed: unbooked, unreached
+0077ee70	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077ee70	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	listed: unbooked, unreached
+0077ee70	??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z	listed: unbooked, unreached
+0077ee70	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	listed: unbooked, unreached
+0077ee70	??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077ee70	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+0077ee70	??0?$CDefPointer@$$CBVCHeroCentreDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+0077ee70	??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@PAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+0077ee70	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	listed: unbooked, unreached
+0077ee70	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077ee70	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077ee70	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077ee70	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0077ee70	??0?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+0077ee70	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+0077ee70	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	??1?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+0077ee70	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z	listed: unbooked, unreached
+0077ee70	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	listed: unbooked, unreached
+00780820	??$_Destroy@PAVCFirePoint@NFire@@@std@@YAXPAVCFirePoint@NFire@@0@Z	listed: unbooked, unreached
+00780820	??$__destroy@PAVCFirePoint@NFire@@V12@@std@@YAXPAVCFirePoint@NFire@@00@Z	listed: unbooked, unreached
+00780820	??0?$CDefPointer@$$CBVCFlammableDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+00780820	??0?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@PAVCFirePoint@NFire@@@Z	listed: unbooked, unreached
+00780820	??0?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00780820	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00780820	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00780820	??0?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00780820	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00780820	??1?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00780820	??1?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00780820	??1?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00780820	??1?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00780820	?deallocate@?$allocator@VCFirePoint@NFire@@@std@@QAEXPAVCFirePoint@NFire@@I@Z	listed: unbooked, unreached
+00781cc0	??$_Destroy@PAVCFirePoint@NFire@@@std@@YAXPAVCFirePoint@NFire@@0@Z	listed: unbooked, unreached
+00781cc0	??$__destroy@PAVCFirePoint@NFire@@V12@@std@@YAXPAVCFirePoint@NFire@@00@Z	listed: unbooked, unreached
+00781cc0	??0?$CDefPointer@$$CBVCFlammableDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+00781cc0	??0?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@PAVCFirePoint@NFire@@@Z	listed: unbooked, unreached
+00781cc0	??0?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00781cc0	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00781cc0	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	??0?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00781cc0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	??1?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	??1?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	??1?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	??1?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781cc0	?deallocate@?$allocator@VCFirePoint@NFire@@@std@@QAEXPAVCFirePoint@NFire@@I@Z	listed: unbooked, unreached
+00781ce0	??$_Destroy@PAVCFirePoint@NFire@@@std@@YAXPAVCFirePoint@NFire@@0@Z	listed: unbooked, unreached
+00781ce0	??$__destroy@PAVCFirePoint@NFire@@V12@@std@@YAXPAVCFirePoint@NFire@@00@Z	listed: unbooked, unreached
+00781ce0	??0?$CDefPointer@$$CBVCFlammableDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+00781ce0	??0?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@PAVCFirePoint@NFire@@@Z	listed: unbooked, unreached
+00781ce0	??0?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00781ce0	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00781ce0	??0?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	??0?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@ABV?$allocator@VCFirePoint@NFire@@@1@@Z	listed: unbooked, unreached
+00781ce0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	??1?$_STLP_alloc_proxy@PAVCFirePoint@NFire@@V12@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	??1?$_Vector_base@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	??1?$allocator@VCFirePoint@NFire@@@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	??1?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00781ce0	?deallocate@?$allocator@VCFirePoint@NFire@@@std@@QAEXPAVCFirePoint@NFire@@I@Z	listed: unbooked, unreached
+00789bb0	??_GCTCHeroRangedAttacks@@UAEPAXI@Z	booked addr EQ (0078afa0, reached)
+007a71b0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+007a71b0	??_GCTCBattleCharge@@UAEPAXI@Z	booked addr EQ (007a9800, reached)
+007abb80	??_GCTCAIScratchpad@@UAEPAXI@Z	booked addr EQ (007ada80, reached)
+007b8710	??_GCTCTavernTable@@UAEPAXI@Z	booked addr EQ (007b9d10, reached)
+007e08e0	??_GCTCHeroSpecialMovement@@UAEPAXI@Z	booked addr EQ (007e0b00, reached)
+007e3020	??_GCTCCameraCollision@@UAEPAXI@Z	booked addr EQ (007e3350, reached)
+007e3c70	??_GCTCWillResponse@@UAEPAXI@Z	booked addr EQ (007e48c0, reached)
+007e4a50	??_GCTCCreditsUI@@UAEPAXI@Z	booked addr EQ (007e4c50, reached)
+008435b0	??_GCCreatureAction_UseLamp@@UAEPAXI@Z	booked addr EQ (0084b300, reached)
+00843610	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	booked addr EQ (0084b330, reached)
+008be290	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z	booked addr EQ (008bdd00, reached)
+008be790	??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z	booked addr EQ (008bdfc0, reached)
+008be9c0	??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z	booked addr EQ (008be0d0, reached)
+008beab0	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z	booked addr EQ (008be130, reached)
+008c5dc0	??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z	booked addr EQ (008c5c90, reached)
+008cc650	??1CCreatureAction_UnsheatheWeapons@@UAE@XZ	listed: unbooked, unreached
+008cc650	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z	booked addr EQ (008cc4c0, reached)
+008cc6a0	??1CCreatureAction_SheatheWeapons@@UAE@XZ	listed: unbooked, unreached
+008cc6a0	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z	booked addr EQ (008cc4e0, reached)
+008cfb70	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z	booked addr EQ (008cfae0, reached)
+008e8c50	?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z	listed: unbooked, unreached
+008e8c50	??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z	booked addr EQ (008e8d00, reached)
+00910c30	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	booked addr EQ (00910c90, reached)
+00922f50	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+00922f50	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z	booked addr EQ (00923b90, reached)
+00923be0	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+00923be0	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z	booked addr EQ (00923b90, reached)
+00947be0	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+00947be0	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z	booked addr EQ (0094b380, reached)
+0094b6d0	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+0094b6d0	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z	booked addr EQ (0094b380, reached)
+00957210	?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z	listed: unbooked, unreached
+00957210	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z	booked addr EQ (00957340, reached)
+009572a0	?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z	listed: unbooked, unreached
+009572a0	??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	booked addr EQ (00957370, reached)
+00968100	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+00968100	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	booked addr EQ (00968070, reached)
+0096c820	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+0096c820	??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z	booked addr EQ (0096d4b0, reached)
+0096d500	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	listed: unbooked, unreached
+0096d500	??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z	booked addr EQ (0096d4b0, reached)
+00977690	??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z	booked addr EQ (009774c0, reached)

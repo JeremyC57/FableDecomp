@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14020 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 579 landed candidate objects
+orphan check: preprocessor cache 596 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 579 hits (19 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CEngineInternalPrimitiveMeshBase_00781ce0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCHeroCentre@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFlammable_scalar_deleting_destructor@@YIPAXPAVCTCFlammable@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroCentre_scalar_deleting_destructor@@YIPAXPAVCTCHeroCentre@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared

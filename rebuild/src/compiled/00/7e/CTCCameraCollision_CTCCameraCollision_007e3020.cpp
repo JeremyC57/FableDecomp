@@ -6,15 +6,10 @@
 // Shape (family K017, representative 0x00702AA0): the base call, the vtable store, then the one zero store at 0x0C
 //   (an init-list zero or an embedded CDefPointer's inline default ctor) -- agent952 H073's TC ctor shape in a speed TU.
 //   CTCBase is modelled locally as the landed G056/H073 rows do (engine/CTCBase.h has no constructor).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
-public:
-    CTCBase(CThing& thing);                              // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                 // +0x04
-    bool ToBeRemoved;                                    // +0x08
-    bool IsInGlobalUpdateTCs;                            // +0x09
-};
 class CCameraCollisionDef;
 class CDefPointeeBase;
 template <class T> class CDefPointer {                    // Ego_r.pdb: CDefPointeeBase* Object
@@ -23,10 +18,17 @@ public:
     CDefPointer() : Object(0) { }
 };
 class CTCCameraCollision : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void OnCreate();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+
 public:
     CTCCameraCollision(CThing& thing);
 public:
     CDefPointer<const CCameraCollisionDef> CameraCollisionDef;   // +0x0C
+    public: virtual ~CTCCameraCollision();   // its own function in retail
 };
 CTCCameraCollision::CTCCameraCollision(CThing& thing)
     : CTCBase(thing)

@@ -199971,7 +199971,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00781ce0'
-        Module = 'CEngineInternalPrimitiveMeshBase_00781ce0'
+        Module = 'CTCFlammable'
         Source = '00/78/CEngineInternalPrimitiveMeshBase00781ce0_CEngineInternalPrimitiveMeshBase00781ce0_00781ce0.cpp'
         TestSource = '00/78/CEngineInternalPrimitiveMeshBase00781ce0_CEngineInternalPrimitiveMeshBase00781ce0_00781ce0_test.cpp'
         PassPattern = '00781ce0_TEST PASS'

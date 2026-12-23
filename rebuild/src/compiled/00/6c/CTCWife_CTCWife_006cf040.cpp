@@ -15,6 +15,7 @@
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 template <class TNode> struct CTreeBase {       // STLport _Rb_tree_base: the header node pointer
     TNode* m_pHeader;
@@ -55,7 +56,21 @@ struct CDefPointerHeroMarriage {
     CDefPointerHeroMarriage() : Object(0) { }
 };
 extern const unsigned long INVALID_SAMPLE_ID;   // 0x0129D25C
-class CTCWife : public CTCBase { public:
+class CTCWife : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCWife();
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void GlobalUpdate(bool);
+ public:
     CDefPointerHeroMarriage PHeroMarriageDef;   // +0x0c
     long OpinionAttitude;                       // +0x10 EOpinionAttitudeType
     unsigned char AttitudeUpdateCounter;        // +0x14

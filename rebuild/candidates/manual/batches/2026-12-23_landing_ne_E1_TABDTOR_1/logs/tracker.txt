@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0077ee50	agree_unverified	->	agree_pdb	1	??_GCTCHeroCentre@@UAEPAXI@Z
+MOVE	0077ee70	split_unknown	->	agree_pdb	1	??1CTCHeroCentre@@UAE@XZ
+MOVE	007817b0	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@YIXPAVCFirePoint@NFire@@0ABU__false_type@0@@Z
+MOVE	00781cc0	agree_unverified	->	agree_pdb	1	??_GCTCFlammable@@UAEPAXI@Z
+MOVE	00781ce0	split_unknown	->	agree_pdb	1	??1CTCFlammable@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

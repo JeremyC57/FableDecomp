@@ -1,0 +1,5 @@
+004de700.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004de700.obj ??_7CTCCreatureItemLevitationNymph@@6B@ retail 012415f4 slots 32 OK notes 0
+  0 OK 004e09a1 ??_ECTCCreatureItemLevitationNymph@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

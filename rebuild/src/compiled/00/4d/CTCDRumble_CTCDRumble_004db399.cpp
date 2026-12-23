@@ -9,20 +9,12 @@
 // Layout: Ego_r.pdb CTCDRumble::PDef (CDefPointer<const CRumbleDef>) at +0x0C; the other members (Strength, Length, GlobalRumble, LifeTimer) are left uninitialised by the constructor, as retail shows.
 // Shape: agent951 G056 (0x004D369B) with a CDefPointer member: its inline default constructor nulls Object (`and dword ptr [esi+0Ch],0`
 //   under /Os); the base is CTCDriverBase, whose constructor 0x00771200 is out of line.
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL   // CTCDriverBase with all its virtuals and its destructor
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
-class CTCDriverBase : public CTCBase {                   // Ego_r.pdb 0x0C bytes, no members of its own
-public:
-    CTCDriverBase(CThing& thing);                          // 0x00771200 (FableWin.pdb ??0CTCDriverBase@@QAE@AAVCThing@@@Z)
-};
 class CDefPointeeBase;
 template <class T> class CDefPointer {                     // Ego_r.pdb 4 bytes
 public:
@@ -31,6 +23,15 @@ public:
 };
 class CRumbleDef;
 class CTCDRumble : public CTCDriverBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsDriverType(long) const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+
 public:
     CTCDRumble(CThing& thing);
     CDefPointer<const CRumbleDef> PDef;                    // +0x0c
@@ -38,6 +39,7 @@ public:
     float Length;                                      // +0x14
     bool GlobalRumble;                                 // +0x18
     long LifeTimer;                                    // +0x1C
+    public: virtual ~CTCDRumble();   // its own function in retail
 };
 CTCDRumble::CTCDRumble(CThing& thing)
     : CTCDriverBase(thing)

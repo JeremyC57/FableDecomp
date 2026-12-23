@@ -1,0 +1,3 @@
+004db2b5.obj ??_7CTCResurrectionItem@@6B@ retail 01240744 slots 28 OK notes 0
+  0 OK 004dccb6 ??_ECTCResurrectionItem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

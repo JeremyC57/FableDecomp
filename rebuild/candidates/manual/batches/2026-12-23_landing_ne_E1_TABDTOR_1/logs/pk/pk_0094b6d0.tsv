@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_PutDownTankard@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCreatureAction_PutDownThingAtTable@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+EQ	EQ	0084abe0	b,c	pickany	30	30	n	y	??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_PutDownTankard@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	0094b380	nohome	pickany	30	30	n	y	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z

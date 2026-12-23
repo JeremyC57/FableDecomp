@@ -1,0 +1,5 @@
+includer	0077ee70	rebuild/src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077ee70.cpp	../src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp	rebuild/src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp	carried
+includer	0077ee50	rebuild/src/compiled/00/77/CTCHeroCentre_scalardeletingdestructor_0077ee50.cpp	../src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp	rebuild/src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp	carried
+includer	00781ce0	rebuild/src/compiled/00/78/CEngineInternalPrimitiveMeshBase00781ce0_CEngineInternalPrimitiveMeshBase00781ce0_00781ce0.cpp	../src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp	rebuild/src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp	carried
+includer	00781cc0	rebuild/src/compiled/00/78/CTCFlammable_scalardeletingdestructor_00781cc0.cpp	../src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp	rebuild/src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp	carried
+include_gate: 58 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 118 file(s)

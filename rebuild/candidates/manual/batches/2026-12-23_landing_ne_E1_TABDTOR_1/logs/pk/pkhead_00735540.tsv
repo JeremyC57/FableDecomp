@@ -1,0 +1,13 @@
+# leaf ??0CTCCombat@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CRbTreeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRbTree@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCDefPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@PAX@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCDefPointer@@@@QAE@ABU?$CAllocator@UCDefPointer@@@@PAUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAX@@QAE@ABU?$CAllocator@PAX@@PAPAX@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCDefPointer@@@@QAE@ABU?$CAllocator@UCDefPointer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@PAX@@QAE@ABU?$CAllocator@PAX@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@UCDefPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@PAX@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00739d20	nohome	pickany	30	30	n	y	??_GCTCCombat@@UAEPAXI@Z

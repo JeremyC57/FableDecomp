@@ -1,0 +1,5 @@
+# leaf ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	004e09a1	nohome	pickany	38	38	n	y	??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z

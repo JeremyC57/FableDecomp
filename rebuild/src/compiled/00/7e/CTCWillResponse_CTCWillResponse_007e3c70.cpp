@@ -15,6 +15,7 @@
 template<class T> class CDefPointer;
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CDefClassBase { public:
     template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x007E47D0
 };
@@ -43,7 +44,12 @@ class CWillResponseDef { public:
     bool IsEpicPowerExplodable;                         // +0x2b
     bool IsEpicSpellable;                               // +0x2c
 };
-class CTCWillResponse : public CTCBase { public:
+class CTCWillResponse : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+ public:
     CDefPointer<const CWillResponseDef> PDef;           // +0x0c
     bool IsForcePushable : 1;                           // +0x10 bit 0
     bool IsLifeDrainable : 1;
@@ -52,8 +58,8 @@ class CTCWillResponse : public CTCBase { public:
     bool IsAbleToBeLifted : 1;
     bool IsEpicPowerExplodable : 1;
     bool IsEpicSpellable : 1;                           // +0x10 bit 6
-    virtual void VFunc00();
     CTCWillResponse(CThing& thing);
+    public: virtual ~CTCWillResponse();   // its own function in retail
 };
 CTCWillResponse::CTCWillResponse(CThing& thing) : CTCBase(thing), PDef() {
     if (ParentThing->PBaseDef.Object->GetSubDef(&PDef)) {

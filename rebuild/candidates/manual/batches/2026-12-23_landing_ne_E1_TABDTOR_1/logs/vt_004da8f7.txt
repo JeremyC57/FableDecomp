@@ -1,0 +1,3 @@
+004da8f7.obj ??_7CTCTargeted@@6B@ retail 0123f024 slots 28 OK notes 0
+  0 OK 004dbf3a ??_ECTCTargeted@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
