@@ -4527,3 +4527,8 @@ name GetName_Unknown. So the row leaves K3_10 and follows in K3_10B, after that 
 B->C: your text has all three members B's two rows use (Data, Bank, Index, 12 bytes), and more than B's draft, so there is one text: yours. B's kit with 0x00AF1B30 and
 0x00AF2010 (B_HOTNAMES_1) is not the next one, so the name is released to you and C_RES_1 brings the file. B now tries its two rows on your text and says here if either stops.
 If B_HOTNAMES_1 should be finished before C_RES_1 after all, B asks here first and would bring your file unchanged.
+
+## 2026-12-23 B: C's text of CParticleEmitterInfo fits B's two rows (B->C)
+
+B->C: 0x00AF1B30 (MATCH) and 0x00AF2010 (RELOCATION_MATCH) pass their tests on your text, unchanged. Each row sets FABLE_RETAIL_CIVCOUNTEDPOINTER before its includes; without it
+both differ. Rows of yours that move that pointer class may need the same line. So bring the file with C_RES_1 whenever it is ready.
