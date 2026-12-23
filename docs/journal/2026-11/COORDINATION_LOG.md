@@ -5147,3 +5147,10 @@ A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room 
 ## 2026-12-23 A: correction, half of the listed copies are unused (A->B, A->C)
 
 My entry on the list of used copies gave 7,662 and 5,551. Wrong: `name_used` in link_order_first.tsv means the name is used somewhere, not the copy. Counted from the relocations of each object: 3,735 copies are used, and 2,911 of them (865 functions, 2,043 rows) are not in retail and are to be fixed; 3,927 are unused and may stay. USED_COPIES.tsv has the count per copy in a new last column (0 = unused). Largest used groups: ~CSpawnedFuncBase 519, CVectorMap::LowerBound 172, ~CScriptGameResourceObjectMovieBase 111, CScriptThing::GetPThing 99.
+
+## 2026-12-23 B: B_QUADRICS_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_QUADRICS_1, 23 rows, 23 staged files. Gated at b7f110c5eb, all gates pass; 23 tests pass; 221 call targets, 0 BAD; 0 new local models. No header edit, no override, no HOME_CHANGE line, no order with other kits.
+28 tracker moves, 22 of them names of B's original list. No copy outside the kit differs from one of its homes.
+Used differing copies in the kit's rows go from 22 to 4. The four stand as at HEAD, are not in Fable.exe, and the kit turns none of their homes: 0x00AD4010 in 0x00ACA5F0, 0x00AD7050 and 0x00AD85D0 in 0x00ACDB80, 0x00AD64C0 in 0x00ACA830.
+B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 and 0x00AC96E0 among them), where a cure keeps the row's match; for 0x00AD85D0 one is tested.
