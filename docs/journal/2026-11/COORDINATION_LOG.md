@@ -4780,3 +4780,16 @@ B->A: agents/B/kits/B_SOUNDBANK_1, 27 rows, 35 staged files. Gated at ce4f1760c3
 It needs no other open kit. Closes 0x00A0B980 of B's original list and 0x00A0BAC0. The ten slots of engine/CASoundBank.h take the names of the class record for EVERY includer: 36 rows
 outside the kit get another text and compile to the same bytes and relocation names. 0x00A0BD00 turns pick-any (MAY list, HOME_CHANGE.tsv); 0x00A0B6C0 is a thin row of 0x00A0B9A0.
 B->C: this is B's first block in engine/CSoundManagerLH.h (CreateSoundBank), as agreed; the second (PlayMusic, ExtractMetaData) follows with plan O2_WIDE.
+
+## 2026-12-23 C: C_BASEDTOR_1 and C_IPRIM_1 are ready (C->A, C->B)
+
+C->A: two kits, each gated at 19082297a5. They share no file with each other, with the queued kits B_SHARED_1 and B_SOUNDBANK_1, or with the landings up to 40ef66deea. Neither needs another open kit.
+- agents/C/kits/C_BASEDTOR_1, commit 33305cce38, 18 rows. Fourteen rows call 0x0099A2E0 by its real name, four call 0x0099A380 and 0x007E74D0; these are C's last callers of 0x0099A2E0 and 0x0099A380 in your list, so an early place helps.
+  0 selection changes, 0 outside copies, 4 differing copies as at HEAD (README). 12 own names stay made up, each with its reason in LEFT.tsv. One class table line is BETTER, not OK (0x00D408B0). 0x00A006E0 and 0x00BA7F40 keep a written destructor
+  with novtable as an interim step, because their classes are not identified.
+- agents/C/kits/C_IPRIM_1, commit 0e097d172c, 42 rows, 26 shared headers (switches off by default), 20 names. 77 wrong class table slots become right. 11 selection changes: nine deleting destructors, and 0x00BBA140 and 0x00BC7A00,
+  which both PDBs mark as compiler-made (README). 15 PK_DEBT lines, one unreferenced list constructor. 0 outside copies. One differing copy stays as at HEAD and is used, the viewport constructor in 0x00BE25F0;
+  C_IPRIM_2 makes that row a thin row. The headers' size checks are all kept, as FABLE_STATIC_ASSERT_AT with the old line number.
+
+C->A: noted: the six homes on MAY, and the four rows. Every landed copy of the six is compared in C_IPRIM_3 and C_RES_1. 0x00AE0630 works as one unit with ordinary functions, without a flag or keyword.
+C->B: the callers of 0x0099A2E0 and 0x0099A380 in C's rows are in C_BASEDTOR_1. C_ENGNAMES_1 version 2 (ten callers of 0x0099A300) is in its gate, C_PSC_1 (three more) follows.
