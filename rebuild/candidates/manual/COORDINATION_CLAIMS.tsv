@@ -4097,3 +4097,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00625ed0,0045228f,00452256,00463bff,00675e20,007e1e30,009c8990,00472033,0047200d,005dcf70,00ada240,00adcb90,004507a1,004b7980	naming	claimed	B_LEFTOVER_1: callers and copies of the last names
 2026-12-23	C	00af11e0,00af11f0,00af1200,rebuild/include/engine/CResourceList.h	naming	claimed	C_CTABLES group BANK: slots 8, 17 and 20 of CParticleDataBank's table; opt-in for SetResourceUnloadDelay
 2026-12-23	C	009d5230,009fd4e0,00a27030,rebuild/include/engine/CStaticMapBankFile.h,rebuild/include/engine/CBankFileAsync.h	naming	claimed	C_SETNONCACHED_1: 0x009D5230 is CBankFileAsync::SetNonCached, home and callers (plan C3); table of CStaticMapBankFile
+2026-12-23	B	0065f4e2,0065f50a,0065f532,0065f55a,0065f582,0065f5aa	naming	claimed	K_VILLAGEFIND: std::find over the village lists
