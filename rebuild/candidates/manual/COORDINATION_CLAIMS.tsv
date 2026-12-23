@@ -2902,3 +2902,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00cbdef0,00cbdfd0,00cbe010,00cbdf70,00cbdff0,00cbe030,00cbd5d0,00cb8930	naming	claimed	B_SCRIPTMAP_1: sort, Update and Insert of the two script maps
 2026-12-23	B	00da30b0,00e5d0b0,00e9fb40	naming	claimed	B_CTIMER_1: class tables of three level scripts, right base destructor
 2026-12-23	B	00daab70,00e57bb0,00e9c360	naming	claimed	B_CTIMER_1: further units with copies of the three deleting destructors
+2026-12-23	B	004dce88,007f50b0	naming	claimed	B_CALLTARGETS_1: class table slots of CTCSoundAtmosphereVillage
