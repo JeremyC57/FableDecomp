@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp: new local class FakeStream (no shared header)
+NOTE	rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp: new local class Node (no shared header)

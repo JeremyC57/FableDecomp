@@ -1,0 +1,6 @@
+??0?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QBEABVCOpinionTransientOffset@@XZ
+??E?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QAEAAU01@XZ
+?allocate@?$allocator@U?$_List_node@VCOpinionTransientOffset@@@std@@@std@@QAEPAU?$_List_node@VCOpinionTransientOffset@@@2@IPBX@Z
+?insert@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@ABVCOpinionTransientOffset@@@Z

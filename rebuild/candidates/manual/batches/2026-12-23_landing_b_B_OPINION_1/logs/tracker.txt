@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00450855	split_unknown	->	agree_std	1	?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ
+MOVE	00450d90	split_unknown	->	agree_std	1	??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z
+MOVE	00450dab	split_unknown	->	agree_std	1	??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ
+MOVE	00453483	split_fixable	->	agree_pdb	1	??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ
+MOVE	00456da4	rtti_identified	->	agree_pdb	1	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z
+MOVE	00456dc0	split_unknown	->	agree_pdb	1	??1COpinionDeedEffectsDef@@UAE@XZ
+MOVE	00471c79	split_unknown	->	agree_std	1	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
+MOVE	00471c9a	split_fixable	->	agree_pdb	1	??0COpinionTransientOffset@@QAE@ABV0@@Z
+MOVE	004792cf	split_unknown	->	agree_std	1	??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+MOVE	0047931e	split_unknown	->	agree_pdb	1	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+MOVE	00479359	split_unknown	->	agree_pdb	1	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ
+MOVE	00479369	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+MOVE	00479449	split_fixable	->	agree_pdb	1	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

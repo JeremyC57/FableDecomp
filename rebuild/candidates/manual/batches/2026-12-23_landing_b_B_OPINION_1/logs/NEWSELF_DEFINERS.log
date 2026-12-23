@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 36083 landed candidate objects
+orphan check: preprocessor cache 37011 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36083 hits (928 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0COpinionTransientOffset@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1COpinionDeedEffectsDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCOpinionDeedEffectsDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ: 1 landed objects define or reference it, 1 not cleared

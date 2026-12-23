@@ -1,0 +1,7 @@
+selection	2	2	same
+size	57	57	same
+value	0	0	same
+bytes	022bd8e7f0ff1dfa36d78464d39d6a72ff1d8def	022bd8e7f0ff1dfa36d78464d39d6a72ff1d8def	same
+relocs	1	1	same
+  reloc	+1a	type 20	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
+IDENTICAL

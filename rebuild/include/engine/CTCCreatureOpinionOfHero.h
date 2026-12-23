@@ -56,7 +56,12 @@ class COpinionTransientOffset {
 public:
     // ??0COpinionTransientOffset@@QAE@XZ (Ego_r / FableWin), inline in retail: the stores run Opinion, the run-in pair, the run-out pair,
     // then FramesOfCappedPeak (0x00684F5E..0x00684F7A).
+#ifdef FABLE_RETAIL_COPINIONTRANSIENTOFFSET_CTOR_DECL
+    // Opt-in (B6, row 0x00479369, which calls it): the default constructor declared only, for a row that must not carry its own copy.
+    COpinionTransientOffset();                                         // 0x006815F0
+#else
     COpinionTransientOffset() { Opinion = (EOpinion)0; OffsetPerFrameRunIn = 0.0f; FramesToRunIn = 0; OffsetPerFrameRunOut = 0.0f; FramesToRunOut = 0; FramesOfCappedPeak = 0; }
+#endif
 #ifdef FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
     // Chunk 824 (row 0x00684610 CTCCreatureOpinionOfHero::OnSerialise): Ego_r.pdb ?TransferBinaryIn@COpinionTransientOffset@@QAEXAAVCMemoryDataInputStream@@@Z,
     // reached through the ILT thunk 0x004793F8 from Transfer<COpinionTransientOffset> 0x00685F80 (binary-load arm).

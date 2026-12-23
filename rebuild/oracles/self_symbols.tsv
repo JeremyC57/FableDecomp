@@ -876,7 +876,7 @@ address	symbol	status	leaf_given
 00450774	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	RELOCATION_MATCH	BuildTreeArray
 004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z
 00450828	?BuildTreeArray@CTree@@QAEXPAUNode@@@Z	RELOCATION_MATCH	BuildTreeArray
-00450855	?CGuiControlTreePane_SortTreeRecursively@@YIXPAUTree@@@Z	RELOCATION_MATCH	SortTreeRecursively
+00450855	?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ
 0045087c	?LTextTree_BuildTreeArray@@YIXPAULTextTree@@UNodePtr@@@Z	RELOCATION_MATCH	BuildTreeArray
 004508a9	?_M_erase@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@2@@Z
 00450930	?BuildTreeArray@CFoo@@QAEXPAUNode@@@Z	RELOCATION_MATCH	BuildTreeArray
@@ -889,7 +889,7 @@ address	symbol	status	leaf_given
 00450ba0	??1CThingComponentSet@@QAE@XZ	RELOCATION_MATCH	??1CThingComponentSet
 00450be3	?CGameDefinitionManager_scalar_deleting_destructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00450bff	??1CGameDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CGameDefinitionManager
-00450d90	?LinkedList_Initialize@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_Initialize
+00450d90	??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z
 00450dab	??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ
 00450e3a	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@
 00450e6e	?ListNode_AllocateNode@@YIPAPAXPAPAXPAXPBX@Z	RELOCATION_MATCH	ListNode_AllocateNode
@@ -1164,9 +1164,9 @@ address	symbol	status	leaf_given
 00456cff	?COpinionReactionMaskDef_scalar_deleting_destructor@@YIPAXPAVCOpinionReactionMaskDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00456d3f	?GetSizeofClass@COpinionDeedMaskDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionDeedMaskDef@@UAEKXZ
 00456d43	?COpinionDeedMaskDef_scalar_deleting_destructor@@YIPAXPADHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00456d69	??0COpinionDeedEffectsDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionDeedEffectsDef
+00456d69	??0COpinionDeedEffectsDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionDeedEffectsDef@@QAE@XZ
 00456d9e	?GetSizeofClass@COpinionDeedEffectsDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionDeedEffectsDef@@UAEKXZ
-00456da4	?COpinionDeedEffectsDef_scalar_deleting_destructor@@YIPAXPAVCOpinionDeedEffectsDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00456da4	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z
 00456df5	?GetSizeofClass@CCombatDialogueDef@@UAEKXZ	MATCH	?GetSizeofClass@CCombatDialogueDef@@UAEKXZ
 00456dfb	?Transfer@CCombatDialogueDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CCombatDialogueDef@@UAEXAAVCPersistContext@@@Z
 00456eed	?CCombatDialogueDef_scalar_deleting_destructor@@YIPAXPAVCCombatDialogueDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -1701,9 +1701,9 @@ address	symbol	status	leaf_given
 00471a77	??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionDeedEffectsDef@
 00471b73	??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRetailList_00471b73
 00471c19	?Insert@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1@Z	RELOCATION_MATCH	Insert
-00471c40	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@@std@@@?$list@VCOpinionTransientOffset@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@@1@00ABU__false_type@1@@Z	RELOCATION_MATCH	_M_insert_dispatch
-00471c79	?Alloc@@YGPAVCScriptDataBase@@J@Z	RELOCATION_MATCH	Alloc
-00471c9a	??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	MATCH	??0CNearestBuildingWithProperty@
+00471c40	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z
+00471c79	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	RELOCATION_MATCH	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
+00471c9a	??0COpinionTransientOffset@@QAE@ABV0@@Z	MATCH	??0COpinionTransientOffset@@QAE@ABV0@@Z
 00471cc5	??4?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAEAAV01@ABV01@@Z
 00471df4	?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ
 00471e17	??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionDeedReactionDef
@@ -1808,10 +1808,10 @@ address	symbol	status	leaf_given
 00478c79	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@
 00478dd6	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z
 00478ebc	?UninitFillN_CElement72_004787f6_00478ebc@@YIPAUCElement72_004787f6@@PAU1@KABU1@@Z	RELOCATION_MATCH	UninitFillN_CElement72_004787f6_00478ebc
-0047931e	?CPersistTraits_OpinionList_TransferBinaryOut_0047931e@@YIXPAX0PAUOpinionStream@@PAUOpinionList@@@Z	RELOCATION_MATCH	TransferBinaryOut
-00479359	?CalcStringLength@List@@QAEHXZ	MATCH	CalcStringLength
-00479369	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXPAUCMemoryDataInputStreamReader@@PAV?$list@VCOpinionTransientOffset@@@std@@@Z	RELOCATION_MATCH	TransferBinaryIn
-00479449	?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	RELOCATION_MATCH	push_back
+0047931e	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+00479359	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	MATCH	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ
+00479369	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+00479449	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	RELOCATION_MATCH	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z
 0047955b	?OnDie@@YIXPAVCTCInventoryItem@@@Z	RELOCATION_MATCH	OnDie
 004795e0	?erase@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAEPAVCOpinionDeedReactionDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCOpinionDeedReactionDef@@
 00479630	?_M_fill_insert@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAEXPAVCOpinionDeedReactionDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCOpinionDeedReactionDef@@
@@ -33415,3 +33415,5 @@ address	symbol	status	leaf_given
 00460fc6	??$_M_allocate_and_copy@PBVCMusicSetEntry@@@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEPAVCMusicSetEntry@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVCMusicSetEntry@@@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEPAVCMusicSetEntry@@IPBV2@0@Z
 0047204b	??$_M_allocate_and_copy@PBVCOpinionDeedReactionDef@@@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVCOpinionDeedReactionDef@@@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z
 004e3047	??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z
+00456dc0	??1COpinionDeedEffectsDef@@UAE@XZ	RELOCATION_MATCH	??1COpinionDeedEffectsDef@@UAE@XZ
+004792cf	??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	RELOCATION_MATCH	??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z

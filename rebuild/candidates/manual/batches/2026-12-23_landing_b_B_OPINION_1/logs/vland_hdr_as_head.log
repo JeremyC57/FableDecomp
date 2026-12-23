@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00456d69   RELOCATION_MATCH PASS   COpinionDeedEffectsDef
+004792cf   RELOCATION_MATCH PASS   list<COpinionTransientOffset> >
+
+WINS: 2
+  00456d69 RELOCATION_MATCH COpinionDeedEffectsDef::??0COpinionDeedEffectsDef@@QAE@XZ
+  004792cf RELOCATION_MATCH CPersistContext::Transfer<std::??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+addr       parity           behav  name
+00456da4   WARN STANDIN_LEAF ??_GCOpinionDeedEffectsDef@@UAEPAXI@Z (catalog COpinionDeedEffectsDef::`scalar_deleting_destructor'; names another function)
+00456da4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0047931e   RELOCATION_MATCH PASS   TransferBinaryOut
+
+WINS: 2
+  00456da4 RELOCATION_MATCH COpinionDeedEffectsDef::??_GCOpinionDeedEffectsDef@@UAEPAXI@Z
+  0047931e RELOCATION_MATCH CPersistTraits<std::list<COpinionTransientOffset::?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
+addr       parity           behav  name
+00456dc0   RELOCATION_MATCH PASS   ~COpinionDeedEffectsDef
+00479369   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 2
+  00456dc0 RELOCATION_MATCH COpinionDeedEffectsDef::??1COpinionDeedEffectsDef@@UAE@XZ
+  00479369 RELOCATION_MATCH CPersistTraits<std::list<COpinionTransientOffset> >::?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z

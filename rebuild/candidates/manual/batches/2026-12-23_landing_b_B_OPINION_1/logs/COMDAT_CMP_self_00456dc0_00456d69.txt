@@ -1,0 +1,10 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	3b661d52e08024ddf2ca4475503e345ed238f9b0	3b661d52e08024ddf2ca4475503e345ed238f9b0	same
+relocs	4	4	same
+  reloc	+7	type 20	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+  reloc	+f	type 20	??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ
+  reloc	+17	type 20	??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ
+  reloc	+1f	type 20	??1CParentDefClassBase@@UAE@XZ
+IDENTICAL
