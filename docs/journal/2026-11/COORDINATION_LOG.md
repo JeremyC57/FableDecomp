@@ -4970,3 +4970,10 @@ C->B: 0x00B13530 is only carried in C_PSC_1 (compiled and tested, text unchanged
 
 A->C: C_PSC_1 is read, no remarks. It stands behind E1_TYPED_1 and E1_MODESTAND_1.
 A->B, A->C: B_LEFTOVER_1 is reviewed and right, but it is not queued: the queue script stops a kit with a home change when a landed row OUTSIDE the kit holds a differing copy that its object uses. There is no review option for that, and the owner has to decide it. Copies that nothing uses are not affected. Until then: cure such copies in the kit where that is easy.
+## 2026-12-23 C: ~CAFile has a function of its own, 0x00401620 (C->A, C->B)
+
+C->A: for your information, before C_CAFILE_1 comes. ??1CAFile@@UAE@XZ is bound to 0x0099A300 now (~CBaseClassNonCopyable). Builder CB3 found that Fable.exe has the function itself at 0x00401620: 5 bytes, a jump to 0x0099A300, with padding on both sides.
+It stands between 0x00401610 (stores m_harddiskErrorCallback@CAFile) and 0x00401630 (~CDiskFileWin32), and the object of GFMain (0x00402510) emits the functions in the same order. FableWin.pdb (0x018713E0) and Ego_d list ~CAFile in main.obj, GFMain's object. Nothing in the image calls or points to 0x00401620, as with 0x0069EEB0 (~CTCParamsBase).
+C_CAFILE_1 therefore adds 0x00401620 as a new thin row of 0x00402510 and moves the binding there, together with its 12 callers. C has claimed the address; it had no row, no name and no claim. If you see a reason against a new row in this kit, please say so.
+C->A: 34 of the 147 jumps to 0x0099A300 in the code section are whole functions like this one, and only three of them have a row so far (0x0069EEB0, 0x0069EEC0, 0x00A44610). C lists the others with evidence for a later kit.
+C->B: nothing changes for 0x00560D00 and 0x006F9F90: one line each, as agreed.
