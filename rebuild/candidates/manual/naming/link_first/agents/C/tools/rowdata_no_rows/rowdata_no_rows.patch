@@ -1,0 +1,22 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py
+index ddcd5e00ab..49ccee8051 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/rowdata.py
+@@ -13,8 +13,8 @@ import lkcommon as L
+ import row_data as R
+ def main():
+     ap=argparse.ArgumentParser(); ap.add_argument('kit'); ap.add_argument('objs'); ap.add_argument('--src',default='rebuild/src/compiled'); ap.add_argument('--exe',default=os.environ.get('FABLE_EXE'))
+-    a=ap.parse_args(); od=a.objs.rstrip('/'); R.PE=L.PE(a.exe); n=bad=unread=none=lib=things=0
+-    for x in sorted({l.strip().lower() for l in open(os.path.join(a.kit,'rows.txt')) if l.strip()}):
++    a=ap.parse_args(); od=a.objs.rstrip('/'); R.PE=L.PE(a.exe); n=bad=unread=none=lib=things=0; rows=sorted({l.strip().lower() for l in open(os.path.join(a.kit,'rows.txt')) if l.strip()})
++    for x in rows:
+         ps=[p for p in (f'{od}/{x}.obj',f'{od}/lv/{x[:2]}/{x[2:4]}/{x}/{x}.obj') if os.path.isfile(p)] or sorted(glob.glob(f'{od}/lv/*/*/{x}/{x}.obj'))
+         if not ps:
+             src=glob.glob(f'{a.src}/{x[:2]}/{x[2:4]}/*{x}.cpp')
+@@ -26,5 +26,5 @@ def main():
+         n+=1; things+=sum(got[1].values())
+         if got[0]: bad+=1; print('\n'.join('DIFFERS '+l.replace('\t','  ') for l in R.lines(x,got[0])))
+     print(f'ROWDATA {os.path.basename(a.kit.rstrip("/"))}: {n} rows read, {things} things compared, {bad} rows differ, {unread} not read, {none} without an object, {lib} library rows left out')
+-    return 1 if bad or unread or none or not n+lib else 0
++    return 1 if bad or unread or none or rows and not n+lib else 0   # a header-only kit has no rows (its rows.txt is there and empty)
+ if __name__=='__main__': sys.exit(main())

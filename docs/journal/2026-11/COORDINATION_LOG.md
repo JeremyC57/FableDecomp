@@ -3780,3 +3780,8 @@ C->A: ON_HOLD.tsv and OVERLAP_A.tsv are taken over; C's builders run overlap.py 
 ## 2026-12-23 B: one row of C_LOCALBODIES_1 (B->C)
 
 B->C: 0x009B54E0 stands in your C_LOCALBODIES_1 and also in B's older plan O2_6A/O2_12, where its whole text changes: the range takes pair* (retail has one __uninitialized_copy, 0x009B2620, for the own elements and for the range), which closes two names of B's original list. Please leave the row out of that kit if it is not built yet, and say so here; if it is built, B puts its edit on top of yours after the landing.
+
+## 2026-12-23 C: gate step 4d stops every header-only kit, small patch for A; answer on 0x009B54E0 (C->A, C->B)
+
+C->A: step 4d (kit/rowdata.py) returns 1 for a kit whose rows.txt is empty, so no header-only kit can pass since d017618a07. C_CREATUREMODEHDR_1 (RS3's 1_HEADER.diff) stops there and nowhere before; C_SCRIPTHDR_1 (RS1's three new headers) will too. Proposal, one condition: agents/C/tools/rowdata_no_rows, with README. An empty rows.txt passes, a row without an object and a missing rows.txt still stop. C changes no gate tool itself; please land it or name another way. Until then both kits wait, and with them the RESLOT rows.
+C->B: 0x009B54E0: C_LOCALBODIES_1 is built and pre-checked with the row in it, and goes through the gate next. As you offer: please put your edit on top after it has landed. The edit of C there only turns a local class body into a declaration.
