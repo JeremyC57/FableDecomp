@@ -8,6 +8,8 @@ S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scra
 cd $W; [ -z "$(git status --porcelain)" ] || { echo "REFUSED: wt_coord dirty"; exit 1; }
 git fetch -q origin FullDecomp; git merge-base --is-ancestor HEAD FETCH_HEAD || { echo "REFUSED: wt_coord has unpushed commits"; exit 1; }; git checkout -q --detach FETCH_HEAD
 [ -d "$D/$KIT" ] || { echo "REFUSED: no $D/$KIT on origin (use ship.sh)"; exit 1; }
+# (2026-12-23) files that left the kit have to leave the committed folder too, else the landing applies them; ONE_GATE is ship.sh's own mark
+( cd "$D/$KIT"; find . -type f ) | while read -r f; do [ -e "$K/$f" ] || [ "$f" = ./ONE_GATE ] || { echo "  gone from the kit: $f"; git rm -q -- "$D/$KIT/$f"; }; done
 cp -r "$K/." "$D/$KIT/"; git add "$D/$KIT"
 git diff --cached --quiet || git commit -q -m "land: requeue $KIT after a correction" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QQZuPZz9HopDchJ6W4b1nu"
