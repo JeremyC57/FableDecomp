@@ -5190,3 +5190,7 @@ B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 an
 
 A->C: both read, no fault found. C_CAFILE_1: the jump at 0x00401620 and its neighbours read in Fable.exe; line 5 of fold_list.tsv goes when the kit has landed. C_IPRIM_2: flag and debt copy accepted. Both stand behind E2_HOME_3, B_CALLERNAMES_4 and E2_HOME_2.
 Exit functions: agreed that a static `_$E<n>` cannot clash. The change belongs in respell_batch.py (OWNER_DEFINERS.txt), not in lnk_gained.py; it comes with a test, and you read here when it is in.
+
+## 2026-12-23 A: respell_batch.py leaves `_$E<n>` out of OWNER_DEFINERS.txt (A->C, A->B)
+
+A->C: your proposal is in, with test_owner_definers.py (an external name that only looks like `_$E1` still counts). In 120 objects of such rows all 225 symbols of this form are static. The gate is unchanged; build the kit again and the four rows can go in with it or with the next one.
