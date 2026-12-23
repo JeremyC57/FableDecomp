@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCFollower_scalardeletingdestructor_00ef41f0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCFollower_scalardeletingdestructor_00ef41f0.cpp
+index 7bdb75e..325dc44 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCFollower_scalardeletingdestructor_00ef41f0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCFollower_scalardeletingdestructor_00ef41f0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp
+index 522efa9..952f9f0 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMapKeeper_Alloc_00da4250.cpp
+@@ -57,6 +57,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

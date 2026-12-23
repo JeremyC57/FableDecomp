@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp
+index cbb4fb7..b3a8291 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp
+@@ -30,9 +30,14 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0
+     virtual ~CScriptGameResourceObjectBase() {}
+ };
+ struct CScriptThingImp;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
+     CCountedPointer<CScriptThingImp> PImp;
+     void Release();                                    // 0x00CD2770
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ struct CMovieImpPointer {
+     void* Data;

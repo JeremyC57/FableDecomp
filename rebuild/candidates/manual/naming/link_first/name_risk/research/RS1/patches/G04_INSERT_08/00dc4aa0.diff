@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageGraveyardKeeper_Alloc_00dc4aa0.cpp b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageGraveyardKeeper_Alloc_00dc4aa0.cpp
+index e705692..2357d45 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageGraveyardKeeper_Alloc_00dc4aa0.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageGraveyardKeeper_Alloc_00dc4aa0.cpp
+@@ -58,6 +58,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

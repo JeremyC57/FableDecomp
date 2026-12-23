@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp
+index 960c27d..9257a7e 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp
+@@ -153,6 +153,10 @@ class CQ_SecretPassageScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+     std::map<CCharString, bool> FlagMap;                                         // +0x60
+     CScriptGameResourceObjectScriptedThingBase minions[11];                      // +0x6C
+     CScriptGameResourceObjectScriptedThingBase seh_Mother;                       // +0x11C
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DEC7F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

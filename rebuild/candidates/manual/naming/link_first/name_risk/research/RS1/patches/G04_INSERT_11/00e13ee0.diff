@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
+index ac2f33a..b304832 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
+@@ -31,6 +31,10 @@ public:
+     bool QuestStartScreenShown;   // +0x60 (persisted under this name; offset from the landed byte-matching OnPersist)
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_WhiteBalverineKnotholeGladeScript::CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

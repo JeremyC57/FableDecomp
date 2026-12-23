@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCProphetCage_OnPredicateFail_00d36760.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCProphetCage_OnPredicateFail_00d36760.cpp
+index 809e519..b577016 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCProphetCage_OnPredicateFail_00d36760.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCProphetCage_OnPredicateFail_00d36760.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CProphetCage@CQ_FireHeartScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

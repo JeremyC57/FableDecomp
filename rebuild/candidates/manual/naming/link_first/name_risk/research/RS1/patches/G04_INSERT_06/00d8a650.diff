@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_Alloc_00d8a650.cpp b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_Alloc_00d8a650.cpp
+index eaca3fe..1e9556b 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_Alloc_00d8a650.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_Alloc_00d8a650.cpp
+@@ -56,6 +56,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

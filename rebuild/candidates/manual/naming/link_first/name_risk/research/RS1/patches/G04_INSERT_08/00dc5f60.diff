@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageWoman_scalardeletingdestructor_00dc5f60.cpp b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageWoman_scalardeletingdestructor_00dc5f60.cpp
+index a021e54..2c3fbab 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageWoman_scalardeletingdestructor_00dc5f60.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageWoman_scalardeletingdestructor_00dc5f60.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

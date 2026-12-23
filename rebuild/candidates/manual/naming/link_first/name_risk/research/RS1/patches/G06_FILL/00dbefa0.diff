@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp
+index 00d0421..47bda7f 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CQ_NewOakValeIntroScript {
+ public:
+     CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CQ_NewOakValeIntroScript();                // 0x00DBEFC0 (??1CQ_NewOakValeIntroScript@NScript@@UAE@XZ)
++    virtual ~CQ_NewOakValeIntroScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                // 0x00DBEFC0 (??1CQ_NewOakValeIntroScript@NScript@@UAE@XZ)
+ };
+ }
+ 

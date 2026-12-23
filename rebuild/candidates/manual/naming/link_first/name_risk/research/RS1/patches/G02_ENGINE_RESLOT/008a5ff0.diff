@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetKillSelfAndStealableItemAfterReachingDestinat_008a5ff0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetKillSelfAndStealableItemAfterReachingDestinat_008a5ff0.cpp
+index 756849b..ce2576b 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_SetKillSelfAndStealableItemAfterReachingDestinat_008a5ff0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_SetKillSelfAndStealableItemAfterReachingDestinat_008a5ff0.cpp
+@@ -40,10 +40,15 @@ struct CScriptEntity {
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:             // 12 bytes, passed by value (vtable 0x01238C8C, rtti-vtables.tsv)
+     CCountedPointer<CScriptEntity> PImp;                  // +4 Data / +8 Info
+     ~CScriptThing() { }
+     CThing* GetThing() const { return PImp.Data == 0 ? 0 : PImp.Data->GetThing(); }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ 
+ namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>

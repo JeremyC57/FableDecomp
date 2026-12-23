@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_GetParentScript_00e1bc20.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_GetParentScript_00e1bc20.cpp
+index 1a9762b..3cbca5f 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_GetParentScript_00e1bc20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_GetParentScript_00e1bc20.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

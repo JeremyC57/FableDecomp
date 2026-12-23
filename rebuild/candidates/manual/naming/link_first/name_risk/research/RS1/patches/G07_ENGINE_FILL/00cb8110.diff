@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp b/rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp
+index e65e510..837d224 100644
+--- a/rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp
+@@ -14,10 +14,14 @@
+ //   Base: Ego_r.pdb ??0CBaseClassNonCopyable@@IAE@XZ (protected) / ??1CBaseClassNonCopyable@@MAE@XZ (protected virtual).
+ //   Model: no engine/CScriptBase.h exists; the STLport pieces are the ones this ctor inlines.
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (_STLP_USE_MALLOC node allocator, no OOM path)
++class CPersistContext;
+ class CBaseClassNonCopyable {
+ protected:
+     CBaseClassNonCopyable();                            // 0x0099A2F0
+     virtual ~CBaseClassNonCopyable();
++    public: 
++protected:
++
+ };
+ class CCharString { public: void* m_pStringData; };
+ #include "engine/CCountedPointer.h"
+@@ -89,6 +93,11 @@ class CScriptBase : public CBaseClassNonCopyable {
+ public:
+     CScriptBase();
+     virtual ~CScriptBase();
++    protected: virtual void RegisterMain(); public:
++    protected: virtual void Main(); public:
++    protected: virtual void Init(); public:
++    virtual void OnPersist(CPersistContext&);
++
+ protected:
+     std::list<CCountedPointer<CSpawnedFuncBase> > Threads;                                    // +0x04
+     CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>,

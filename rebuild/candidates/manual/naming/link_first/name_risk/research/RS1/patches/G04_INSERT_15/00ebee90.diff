@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp b/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp
+index 9152f64..fb25a45 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_ParanoidWhispersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_ParanoidWhispersScript::CV_ParanoidWhispersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

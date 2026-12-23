@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp
+index 5a6f9fe..785cb00 100644
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp
+@@ -72,8 +72,13 @@ public:   // vtable 0x012E96CC
+     CScriptGameResourceObjectScriptedThingBase seh_Rhodri;       // +0x88
+     CCharString Evidence;                          // +0x98
+     float MaxFlashDistFromStables;                 // +0x9c
+-    virtual void v00();
++    
+     CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_ExposeMayorScript;

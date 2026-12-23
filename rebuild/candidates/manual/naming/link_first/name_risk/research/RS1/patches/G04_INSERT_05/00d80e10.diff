@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp
+index 2e6c905..9754130 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp
+@@ -64,6 +64,10 @@ public:   // vtable 0x012D41BC
+     CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game);
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HeroSoulsBriarScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ using NScript::CQ_HeroSoulsBriarScript;

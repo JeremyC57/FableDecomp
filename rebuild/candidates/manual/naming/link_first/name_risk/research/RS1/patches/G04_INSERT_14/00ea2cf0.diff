@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp
+index 41d5088..b8b0e65 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_LostTraderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_LostTraderScript::CV_LostTraderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

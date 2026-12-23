@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttacker_GetParentScript_00e0cfc0.cpp b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttacker_GetParentScript_00e0cfc0.cpp
+index 90d6e32..e31940d 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttacker_GetParentScript_00e0cfc0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttacker_GetParentScript_00e0cfc0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

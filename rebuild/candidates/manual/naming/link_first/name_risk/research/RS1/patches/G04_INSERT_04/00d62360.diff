@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScriptCArtifactThief_Alloc_00d62360.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScriptCArtifactThief_Alloc_00d62360.cpp
+index 59187cd..e1fa46b 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScriptCArtifactThief_Alloc_00d62360.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScriptCArtifactThief_Alloc_00d62360.cpp
+@@ -56,6 +56,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

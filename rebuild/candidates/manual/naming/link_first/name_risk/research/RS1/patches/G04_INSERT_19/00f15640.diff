@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCNeedle_scalardeletingdestructor_00f15640.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCNeedle_scalardeletingdestructor_00f15640.cpp
+index 6ae80e9..4cadb9a 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCNeedle_scalardeletingdestructor_00f15640.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCNeedle_scalardeletingdestructor_00f15640.cpp
+@@ -48,6 +48,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

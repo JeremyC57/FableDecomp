@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_OnPredicateFail_00d1f5e0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_OnPredicateFail_00d1f5e0.cpp
+index 9b5956d..474cce3 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_OnPredicateFail_00d1f5e0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_OnPredicateFail_00d1f5e0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

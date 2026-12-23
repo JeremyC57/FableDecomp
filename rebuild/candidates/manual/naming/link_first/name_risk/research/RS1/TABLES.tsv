@@ -1,0 +1,684 @@
+table	retail_address	retail_slots	copies	closest_object	verdict	first_wrong_slot	classes_named_wrongly
+??_7?$CPersistContext_TransferableComponent@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@6B@	012e37b4	2	1	00e38dd0	wrong function	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z: wrong function 00e38f40, retail 00e38f60	?$CPersistContext_TransferableComponent:2
+??_7?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@6B@	0126d3ac	2	1	007ad6d0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXXZ: name shifted, retail 007ad7d0	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@6B@	012e149c	2	1	00e1df60	wrong function	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z: wrong function 00e1e0d0, retail 00e1e0f0	?$CPersistContext_TransferableComponent:2
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@					some copies right		CPredicateBase:2
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@					some copies right		CPredicateBase:2 ?$CPredicate_And:1
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@					some copies right		CPredicateBase:2 ?$CPredicate_And:2
+??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@					some copies right		CPredicateBase:4 ?$CPredicate_And:2 V?$CPredicate_And:1
+??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@					some copies right		?$CPredicate_And:5 CPredicateBase:4 __purecall:2 VCIsThingAlive:1
+??_7?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@6B@					some copies right		__purecall:2
+??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@					some copies right		__purecall:2
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	012f7ebc	7	1	00f081e0	wrong length	slot 4: ?SuspendableProcess@CASuspendableProcess@@UAEXXZ: wrong function 00a44600, retail 00f06370	CASuspendableProcess:1
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@					some copies right		?$CSpawnedFunc1:1
+??_7?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@6B@					some copies right		?$CSpawnedFunc1:1
+??_7CAC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@6B@	012e3178	7	2	00e33d30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e33e00	CEntityScriptBase:2
+??_7CAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@	012e315c	7	2	00e33bc0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e33c90	CEntityScriptBase:2
+??_7CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@6B@	012e30dc	7	3	00e334c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e33570	CEntityScriptBase:8
+??_7CAC_Owner@CV_ArcheryCompetitionScript@NScript@@6B@	012e30f8	7	2	00e335b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e33720	CEntityScriptBase:4
+??_7CAIStateGroup_SeekScriptTarget@@6B@	0128b804	14	1	008ff53a	wrong length	slot 0: ??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z: name shifted, retail 008ff562	:1
+??_7CAS_Ambusher@CV_AmbushScamScript@NScript@@6B@	012e2834	7	2	00e2bb60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e2bc10	CEntityScriptBase:6
+??_7CAS_Buddy@CV_AmbushScamScript@NScript@@6B@	012e286c	7	2	00e2bec0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e2bfa0	CEntityScriptBase:6
+??_7CAS_Trickster@CV_AmbushScamScript@NScript@@6B@	012e2850	7	2	00e2bc90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e2bd80	CEntityScriptBase:6
+??_7CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7d38	7	3	00cfd5d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfd680	CEntityScriptBase:3
+??_7CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@6B@	012f7d88	7	4	00f037a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f05f30	CEntityScriptBase:11
+??_7CAT_BanditContact@CQ_AmbushTradersScript@NScript@@6B@	012f7ea0	7	5	00f057e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f09640	CEntityScriptBase:13
+??_7CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@6B@	012f7e84	7	5	00f056a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f05750	CEntityScriptBase:13
+??_7CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@6B@	012f7df8	7	4	00f04280	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f08c30	CEntityScriptBase:7
+??_7CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@6B@	012f7e14	7	4	00f04360	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f04410	CEntityScriptBase:11
+??_7CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@6B@	012f7ddc	7	4	00f03f20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f08a30	CEntityScriptBase:7
+??_7CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@6B@	012f7da4	7	4	00f038a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f083a0	CEntityScriptBase:7
+??_7CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@6B@	012f7e4c	7	5	00f04bd0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f09420	CEntityScriptBase:13
+??_7CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@6B@	012f7e68	7	5	00f050e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f09530	CEntityScriptBase:13
+??_7CAT_Sentry@CQ_AmbushTradersScript@NScript@@6B@	012f7e30	7	4	00f04510	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f08e90	CEntityScriptBase:7
+??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@	012659fc	7	1	00717bc0	wrong length	slot 0: ?v00@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ: name shifted, retail 0071a5a0	CActionOverheadTalkToThing:1
+??_7CActionPlayAnimation@NTCScriptedControl@@6B@	0128d6f4	6	1	009034f0	wrong length	slot 0: ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z: name shifted, retail 00905070	NTCScriptedControl:1
+??_7CActionTalkBase@NTCScriptedControl@@6B@	012659a8	7	1	00717950	wrong length		
+??_7CActivateQuestDef@@6B@	0123c7f4	25	1	004d5056	wrong length	slot 0: ??_GCActivateQuestDef@@UAEPAXI@Z: name shifted, retail 004d8a48	:1
+??_7CAppleGirl@CQ_GuildTrainingScript@NScript@@6B@	012cd7e8	7	4	00d3d060	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d3d110	CEntityScriptBase:11
+??_7CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@6B@	012cda40	7	5	00d3e1f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d3e2a0	CEntityScriptBase:13
+??_7CArcherMan@CPersonalScript_EmptyScript@NScript@@6B@	012f61ec	7	2	00ef2420	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef24d0	CEntityScriptBase:2
+??_7CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c3208	7	3	00cdec30	wrong length	slot 1: ?OnPersist@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@EAEXAAVCPersistContext@@@Z: wrong function 00cdec30, retail 00cdec40	CArcheryCompetitionSignpost:1
+??_7CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@6B@	012f9b5c	7	2	00f19ab0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f19b60	CEntityScriptBase:4
+??_7CArenaCellDoorGuard@CQ_ArenaScript@NScript@@6B@	012f95a8	7	2	00f17b70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f17c20	CEntityScriptBase:4
+??_7CArenaCellExitGuard@CQ_ArenaScript@NScript@@6B@	012f9d2c	7	2	00f1b8e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1b990	CEntityScriptBase:2
+??_7CArenaEnemy@CQ_ArenaScript@NScript@@6B@	012f9c50	7	2	00f1a810	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1a8c0	CEntityScriptBase:4
+??_7CArenaSpawn@CQ_ArenaScript@NScript@@6B@	012f9ce4	7	2	00f1b5b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1b660	CEntityScriptBase:2
+??_7CArtefact@CQ_OrchardFarmRaidScript@NScript@@6B@	012db348	7	3	00dcdb80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dcfa10	CEntityScriptBase:6
+??_7CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	012d16dc	7	4	00d62360	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d62410	CEntityScriptBase:7
+??_7CAssassin1@CQ_BanditCampBossBattleScript@NScript@@6B@	012c8b9c	7	3	00d04990	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d04a60	CEntityScriptBase:3
+??_7CAssassin2@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:1
+??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:1
+??_7CAssassinChest@CV_AssassinAttacksScript@NScript@@6B@	012e3738	7	3	00e388f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e389a0	CEntityScriptBase:5
+??_7CAttackingAssassin@CV_AssassinAttacksScript@NScript@@6B@	012e36e8	7	3	00e382c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e38f80	CEntityScriptBase:5
+??_7CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@6B@	012e5aec	7	5	00e507e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e50890	CEntityScriptBase:13
+??_7CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@6B@	012c8de0	7	5	00d066b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d06760	CEntityScriptBase:13
+??_7CBCP_Bandit@CV_BanditCampPathScript@NScript@@6B@	012e4b44	7	4	00e47500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e475b0	CEntityScriptBase:7
+??_7CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@6B@	012ca554	7	1	00d15fc0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d16460	CEntityScriptBase:3
+??_7CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@6B@	012ca58c	7	1	00d161a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d169e0	CEntityScriptBase:3
+??_7CBH_GangGrunt@CQ_BountyHuntScript@NScript@@6B@	012ca524	7	1	00d15940	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d159f0	CEntityScriptBase:3
+??_7CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@6B@	012ca4f4	7	1	00d153f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d154a0	CEntityScriptBase:3
+??_7CBH_GangLeader@CQ_BountyHuntScript@NScript@@6B@	012ca5c4	7	1	00d16380	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d16dc0	CEntityScriptBase:3
+??_7CBH_Hostage1@CQ_BountyHuntScript@NScript@@6B@	012ca570	7	1	00d160b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d167c0	CEntityScriptBase:3
+??_7CBH_Hostage2@CQ_BountyHuntScript@NScript@@6B@	012ca5a8	7	1	00d16290	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d16bb0	CEntityScriptBase:3
+??_7CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c33fc	7	3	00cdfa10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cdfac0	CEntityScriptBase:5
+??_7CBS_Teacher@CV_BookCollectingScript@NScript@@6B@	012e5f40	7	3	00e54580	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e54630	CEntityScriptBase:3
+??_7CBS_Teacher@CV_HeroDollsScript@NScript@@6B@	012eceb4	7	3	00e96fb0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e97060	CEntityScriptBase:3
+??_7CBalvMarker@CBenTestScriptsScript@NScript@@6B@	012f6f4c	7	3	00efea80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efeb30	CEntityScriptBase:3
+??_7CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7490	7	3	00da4b80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da4c30	CEntityScriptBase:6
+??_7CBanditAttacker@CQ_BreakSiegeScript@NScript@@6B@	012cb024	7	3	00d1f510	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1f5c0	CEntityScriptBase:5
+??_7CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CBanditCronies@CQ_TraderEscortScript@NScript@@6B@	012df618	7	2	00e03730	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e037e0	CEntityScriptBase:2
+??_7CBanditFirstWave@CQ_BreakSiegeScript@NScript@@6B@	012cb054	7	2	00d1f910	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1f9c0	CEntityScriptBase:2
+??_7CBanditForger@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:5
+??_7CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@6B@	012d5ab8	7	3	00d90ff0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d910a0	CEntityScriptBase:3
+??_7CBanditKing@CQ_BanditCampBossBattleScript@NScript@@6B@	012c9474	7	3	00d0a700	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00d0a7b0	CEntityScriptBase:3
+??_7CBanditLeader@CV_BanditTollScript@NScript@@6B@	012e4fc4	7	2	00e4a890	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e4a940	CEntityScriptBase:4
+??_7CBanditSacrifice@CQ_HobbeCaveScript@NScript@@6B@	012d5a94	7	3	00d90e90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d90f40	CEntityScriptBase:6
+??_7CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CBanditWalker@CPersonalScript_EmptyScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc320	7	4	00d2c430	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c4e0	CEntityScriptBase:7
+??_7CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc304	7	4	00d2c340	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c3f0	CEntityScriptBase:7
+??_7CBeggar@CPersonalScript_EmptyScript@NScript@@6B@	012f636c	7	3	00ef3120	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef31d0	CEntityScriptBase:3
+??_7CBirdKiller@CQ_GuildTrainingScript@NScript@@6B@	012ce310	7	4	00d42f40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d42ff0	CEntityScriptBase:11
+??_7CBlockingBandit@CV_BanditTollScript@NScript@@6B@	012e4edc	7	2	00e49850	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e49900	CEntityScriptBase:2
+??_7CBodyGuard@CV_BodyGuardScript@NScript@@6B@					some copies right		CBodyGuard:1
+??_7CBordelloClient@CV_BordelloScript@NScript@@6B@	012e3b48	7	2	00e3b0f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e3b1a0	CEntityScriptBase:6
+??_7CBordelloGuard@CV_BordelloScript@NScript@@6B@	012e3b10	7	2	00e3ae60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e3af30	CEntityScriptBase:2
+??_7CBordelloLady@CV_BordelloScript@NScript@@6B@	012e3ac8	7	3	00e3ab90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e3ac70	CEntityScriptBase:5
+??_7CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	012c6384	7	3	00cf2a90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cf2b40	CEntityScriptBase:3
+??_7CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@6B@					some copies right		CEntityScriptBase:13
+??_7CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@6B@	012cb5e0	7	3	00d24330	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d243e0	CEntityScriptBase:3
+??_7CBriarRose@CQ_HeroSoulsBriarScript@NScript@@6B@	012d42f8	7	4	00d81630	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d816e0	CEntityScriptBase:7
+??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@	012d6d0c	7	3	00d9fed0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9e9e0	CEntityScriptBase:2 CBriarRose:1
+??_7CBriarRose@CV_IntroductionToTrophiesScript@NScript@@6B@	012ed67c	7	4	00e9d9d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e9dac0	CEntityScriptBase:7
+??_7CBurningPerson@CPersonalScript_alextestScript@NScript@@6B@	012f5874	7	2	00eed4d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eed580	CEntityScriptBase:6
+??_7CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@6B@	012e8468	7	5	00e6a500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e6aac0	CEntityScriptBase:13
+??_7CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@6B@	012e84a0	7	3	00e6a6e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e6a790	CEntityScriptBase:3
+??_7CCOE_Victim@CV_ChapelOfEvilScript@NScript@@6B@	012e8484	7	3	00e6a600	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e6a6b0	CEntityScriptBase:3
+??_7CCS_OakValeRevisitedScript@NScript@@6B@	012f53c0	5	3	00ee8c30	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ee8210	CScriptBase:4 CCS_OakValeRevisitedScript:1
+??_7CCagedBalverine@CQ_ArenaScript@NScript@@6B@	012f9ea4	7	2	00f1ca30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1cae0	CEntityScriptBase:2
+??_7CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@6B@	012c9080	7	3	00d08670	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d08720	CEntityScriptBase:3
+??_7CCampHostage@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:4
+??_7CCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc528	7	3	00dd8f10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8fc0	CEntityScriptBase:3
+??_7CCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc4f4	7	3	00dd8d20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8dd0	CEntityScriptBase:3
+??_7CCellWhisper@CQ_ArenaScript@NScript@@6B@	012f9458	7	2	00f16fe0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f17090	CEntityScriptBase:2
+??_7CCeremonialEffect@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da5f0	7	2	00dc4520	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc45d0	CEntityScriptBase:2
+??_7CCham@CQ_ArenaScript@NScript@@6B@	012f8fb4	7	2	00f14670	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f14720	CEntityScriptBase:2
+??_7CChasingScreamer@CQ_WizardBattleScript@NScript@@6B@	012e0fec	7	3	00e1ae50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1af00	CEntityScriptBase:3
+??_7CChatter1@CPersonalScript_EmptyScript@NScript@@6B@	012f6418	7	2	00ef3c60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef3d10	CEntityScriptBase:2
+??_7CChatter2@CPersonalScript_EmptyScript@NScript@@6B@	012f6434	7	2	00ef3d40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef3df0	CEntityScriptBase:2
+??_7CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@6B@	012e3704	7	2	00e385d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e38680	CEntityScriptBase:2
+??_7CChickenMaster@CV_ChickenKickingScript@NScript@@6B@	012e747c	7	3	00e634b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e63560	CEntityScriptBase:6
+??_7CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7c78	7	3	00cfc8a0	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00cfc950	CEntityScriptBase:3
+??_7CCinemaMan@CPersonalScript_EmptyScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CClickableDoor@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c32a4	7	3	00cdebf0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cdeec0	CEntityScriptBase:3
+??_7CCombatApprentice@CQ_GuildTrainingScript@NScript@@6B@	012ce094	7	3	00d41a30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d41ae0	CEntityScriptBase:3
+??_7CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7580	7	3	00da5c90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da5d40	CEntityScriptBase:3
+??_7CCrate1@CPersonalScript_EmptyScript@NScript@@6B@	012f5f90	7	3	00ef1050	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef1100	CEntityScriptBase:3
+??_7CCrate2@CPersonalScript_EmptyScript@NScript@@6B@	012f5fac	7	3	00ef1130	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef11e0	CEntityScriptBase:3
+??_7CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@6B@	012f5fc8	7	3	00ef1210	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef12c0	CEntityScriptBase:3
+??_7CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@6B@	012db364	7	3	00dcde20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dcdf60	CEntityScriptBase:6
+??_7CCreatureAction_ActivateQuest@@6B@					some copies right		CCreatureAction_ActivateQuest:2
+??_7CCreatureAction_PlayerInteractionViewQuests@@6B@	01270e7c	70	2	007eb490	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z: name shifted, retail 007eb540	:1 CCreatureAction_PlayerInteractionViewQuests:1
+??_7CDBMinion@CQ_DragonBossFightScript@NScript@@6B@	012cb78c	7	3	00d25c60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d25d10	CEntityScriptBase:6
+??_7CDBSummoner@CQ_DragonBossFightScript@NScript@@6B@	012cb7a8	7	3	00d25e30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d25ee0	CEntityScriptBase:6
+??_7CDF_Fireheart@CQ_FireHeartScript@NScript@@6B@	012ccebc	7	4	00d362b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d36360	CEntityScriptBase:7
+??_7CDW5_Balv@CQ_TraderEscortScript@NScript@@6B@	012df72c	7	2	00e04890	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e04940	CEntityScriptBase:2
+??_7CDW5_Bandit@CQ_TraderEscortScript@NScript@@6B@	012df710	7	2	00e046f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e047a0	CEntityScriptBase:2
+??_7CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@6B@	012df594	7	2	00e02d70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e02e20	CEntityScriptBase:2
+??_7CDarkwoodBalverineTrader@CQ_TraderEscortScript@NScript@@6B@	012df5c4	7	2	00e033a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e03450	CEntityScriptBase:2
+??_7CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@6B@	012df650	7	2	00e03a50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e03bf0	CEntityScriptBase:4
+??_7CDarkwoodTrader@CQ_TraderEscortScript@NScript@@6B@					some copies right		CDarkwoodTrader:1
+??_7CDemonDoorFace@CV_TrophyDealerScript@NScript@@6B@	012f52dc	7	3	00ee7430	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee74e0	CEntityScriptBase:3
+??_7CDisplacedTrader@CQ_BreakSiegeScript@NScript@@6B@	012cb070	7	3	00d1fc30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1fce0	CEntityScriptBase:5
+??_7CDoor@CPersonalScript_EmptyScript@NScript@@6B@	012f6350	7	3	00ef2f20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef2fd0	CEntityScriptBase:3
+??_7CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@6B@	012ddeec	7	3	00def0f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00def1a0	CEntityScriptBase:3
+??_7CDragon@CQ_DragonBossFightScript@NScript@@6B@	012cb770	7	3	00d257d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d25880	CEntityScriptBase:6
+??_7CDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@6B@	012d6b2c	7	3	00d9c1d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9c280	CEntityScriptBase:3
+??_7CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@6B@	012d6b10	7	3	00d9be30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9bee0	CEntityScriptBase:6
+??_7CDummy@CBenTestScriptsScript@NScript@@6B@	012f6f14	7	3	00efe620	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efe6d0	CEntityScriptBase:3
+??_7CDummy@CQ_CinemaTestScript@NScript@@6B@	012f7338	7	4	00f01b60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f01c10	CEntityScriptBase:7
+??_7CDummy@CTonyTestScriptsScript@NScript@@6B@	012f701c	7	3	00eff3f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eff4a0	CEntityScriptBase:3
+??_7CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@6B@	012d3f44	7	2	00d7f380	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d7f430	CEntityScriptBase:4
+??_7CEM_Rhodri@CV_ExposeMayorScript@NScript@@6B@	012e98d0	7	3	00e765d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e766a0	CEntityScriptBase:3
+??_7CEM_Sheriff@CV_ExposeMayorScript@NScript@@6B@	012e98b4	7	4	00e76470	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e76540	CEntityScriptBase:7
+??_7CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@6B@	012e9898	7	4	00e76360	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e76410	CEntityScriptBase:7
+??_7CEmptyGrave@CV_MazeResearchScript@NScript@@6B@	012ee4c0	7	3	00ea7990	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea80f0	CEntityScriptBase:3
+??_7CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c3434	7	1	00cdfeb0	wrong length	slot 0: ?v00@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEXXZ: name shifted, retail 00ce0ec0	CEndGameBarrier:1
+??_7CEndGameBarrier@CQ_WizardBattleScript@NScript@@6B@	012e10b0	7	3	00e1ba60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1bb10	CEntityScriptBase:3
+??_7CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc2cc	7	3	00d2c140	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c1f0	CEntityScriptBase:3
+??_7CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc2e8	7	3	00d2c260	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c310	CEntityScriptBase:3
+??_7CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@6B@	012cc6b4	7	3	00d2fa40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2faf0	CEntityScriptBase:3
+??_7CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc428	7	3	00d2cf80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2d030	CEntityScriptBase:3
+??_7CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc33c	7	3	00d2c650	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c700	CEntityScriptBase:3
+??_7CEndGameSister@CQ_EndGameBossBattleScript@NScript@@6B@	012cc6d0	7	3	00d2fc00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2fcb0	CEntityScriptBase:3
+??_7CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc358	7	3	00d2c730	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2c7e0	CEntityScriptBase:3
+??_7CEndTrader@CQ_TraderEscortScript@NScript@@6B@	012df748	7	2	00e04a30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e04b50	CEntityScriptBase:4
+??_7CEntityScriptBase@@6B@					some copies right		CEntityScriptBase:11
+??_7CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@6B@	012c6158	7	3	00cf0b60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cf0c10	CEntityScriptBase:5
+??_7CFH_BriarRose@CQ_FireHeartScript@NScript@@6B@	012cd000	7	3	00d37240	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d372f0	CEntityScriptBase:3
+??_7CFH_GuildMaster@CQ_FireHeartScript@NScript@@6B@	012ccf48	7	3	00d36790	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d36860	CEntityScriptBase:3
+??_7CFH_Prisoner@CQ_FireHeartScript@NScript@@6B@	012ccf10	7	4	00d36540	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d36620	CEntityScriptBase:7
+??_7CFH_Scythe@CQ_FireHeartScript@NScript@@6B@	012ccfe4	7	3	00d37140	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d371f0	CEntityScriptBase:3
+??_7CFH_Villager@CQ_FireHeartScript@NScript@@6B@	012cd01c	7	3	00d373d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d374a0	CEntityScriptBase:3
+??_7CFadeinSummoner@CQ_MinionCampScript@NScript@@6B@	012d6dc8	7	3	00d9f5b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9f660	CEntityScriptBase:3
+??_7CFader@CBenTestScriptsScript@NScript@@6B@	012f6f30	7	3	00efe7f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efe8a0	CEntityScriptBase:3
+??_7CFarmRearEntrance@CQ_OrchardFarmRaidScript@NScript@@6B@	012db4b8	7	3	00dcf3d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dcf480	CEntityScriptBase:3
+??_7CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	012d16c0	7	4	00d62270	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d62320	CEntityScriptBase:7
+??_7CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7d84	7	3	00cfdca0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfdd50	CEntityScriptBase:6
+??_7CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7b88	7	3	00cfbc00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfbcb0	CEntityScriptBase:3
+??_7CFireHeart@CQ_SummoningTheShipScript@NScript@@6B@	012de2f0	7	2	00df2e90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df2f40	CEntityScriptBase:2
+??_7CFireHeartHolder@CQ_SummoningTheShipScript@NScript@@6B@	012de2d4	7	2	00df2c20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df2cd0	CEntityScriptBase:2
+??_7CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@6B@					some copies right		CFishCompOrganiser:1
+??_7CFisherman@CV_FishermanScript@NScript@@6B@	012ea0b4	7	3	00e7b7b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e7bd60	CEntityScriptBase:3
+??_7CFishermanBulletinBoard@CV_FishermanScript@NScript@@6B@	012ea108	7	3	00e7bbe0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e7bc90	CEntityScriptBase:3
+??_7CFishermanWasp@CV_FishermanScript@NScript@@6B@	012ea0ec	7	3	00e7ba40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e7baf0	CEntityScriptBase:6
+??_7CFishermansWife@CQ_HerosOldHouseScript@NScript@@6B@	012d50dc	7	4	00d8a650	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8a700	CEntityScriptBase:11
+??_7CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@6B@	012eb02c	7	3	00e82870	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00e82940	CEntityScriptBase:3
+??_7CFisticuffsMember@CV_FisticuffsClubScript@NScript@@6B@					some copies right		CFisticuffsMember:1
+??_7CFleeingWoman@CQ_WaspBossScript@NScript@@6B@	012e0234	7	3	00e0f400	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0f4b0	CEntityScriptBase:3
+??_7CFleshEatingBalverine@CQ_TraderEscortScript@NScript@@6B@	012df4fc	7	2	00e02390	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e02440	CEntityScriptBase:2
+??_7CFlick@CQ_ArenaScript@NScript@@6B@	012f8fe8	7	2	00f14980	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f14a30	CEntityScriptBase:4
+??_7CFollower@CPersonalScript_EmptyScript@NScript@@6B@	012f646c	7	3	00ef4130	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef41e0	CEntityScriptBase:3
+??_7CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@6B@	012e20a4	7	4	00e27bb0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e27c60	CEntityScriptBase:7
+??_7CGameScriptInterface@@6B@	01260f0c	918	2	006e7740	wrong length		
+??_7CGameScriptInterfaceBase@@6B@	0126009c	917	2	006e7150	wrong length		
+??_7CGameScriptThing@@6B@	012852cc	79	3	008d4740	wrong function	slot 1: ?GetName@CScriptThing@@UBEABVCCharString@@XZ: wrong function 004aa8b0, retail 008cfdf0	CScriptThing:76 CGameScriptThing:2
+??_7CGameflowAssistanceScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CGameflowScript@NScript@@6B@					some copies right		CGameflowScript:1 NScript:1
+??_7CGate1GuardInner@CQ_BanditCampScript@NScript@@6B@	012c8850	7	3	00d02a70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d02b20	CEntityScriptBase:3
+??_7CGate1GuardOuter@CQ_BanditCampScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CGatewayUndead@CQ_EndGameScript@NScript@@6B@	012cbc74	7	2	00d29230	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d292e0	CEntityScriptBase:4
+??_7CGhostDude@CPersonalScript_EmptyScript@NScript@@6B@	012f64a4	7	3	00ef44d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef4580	CEntityScriptBase:3
+??_7CGhostFisherman@CQ_HerosOldHouseScript@NScript@@6B@	012d50c0	7	4	00d8a4b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8a560	CEntityScriptBase:7
+??_7CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@6B@	012ebb30	7	2	00e8be10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e8bec0	CEntityScriptBase:2
+??_7CGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@6B@	012ebb14	7	2	00e8bd30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e8bde0	CEntityScriptBase:4
+??_7CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@6B@	012ebc34	7	2	00e8ca60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e8cb10	CEntityScriptBase:2
+??_7CGift@CMarkTestScriptsScript@NScript@@6B@	012f6de8	7	3	00efd680	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efd730	CEntityScriptBase:3
+??_7CGlobal_TeleportToHeroGuildScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CGoalChest@CPersonalScript_EmptyScript@NScript@@6B@	012f6254	7	3	00ef2900	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef29b0	CEntityScriptBase:3
+??_7CGranny@CQ_HobbeCaveScript@NScript@@6B@	012d59e4	7	3	00d8fc70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8fd90	CEntityScriptBase:9
+??_7CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@6B@	012e03b8	7	3	00e109d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e10a80	CEntityScriptBase:3
+??_7CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da540	7	2	00dc3ee0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc3f90	CEntityScriptBase:2
+??_7CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@6B@	012caf54	7	3	00d1e230	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1e310	CEntityScriptBase:5
+??_7CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	012d4bb8	7	3	00d86390	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d86440	CEntityScriptBase:6
+??_7CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc3e0	7	4	00dd83c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8470	CEntityScriptBase:7
+??_7CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	012d4b80	7	3	00d85fa0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d86050	CEntityScriptBase:3
+??_7CGuardToHelpDefend@CQ_BreakSiegeScript@NScript@@6B@	012cafa4	7	2	00d1ea10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1eae0	CEntityScriptBase:2
+??_7CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@6B@	012ec184	7	3	00e908d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e909a0	CEntityScriptBase:3
+??_7CGuildSealTrigger@CGuildSealTriggerTestScript@NScript@@6B@	012f6c20	7	3	00efbd40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efbdf0	CEntityScriptBase:3
+??_7CGuildSealWarning@CV_BanditTollScript@NScript@@6B@	012e508c	7	2	00e4af50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e4b000	CEntityScriptBase:2
+??_7CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CHKC_Maze@CQ_WizardBattleScript@NScript@@6B@	012e1094	7	4	00e1b950	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1ba00	CEntityScriptBase:7
+??_7CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@6B@	012e1078	7	4	00e1b660	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1b710	CEntityScriptBase:7
+??_7CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@6B@	012e1018	7	4	00e1b100	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1b1b0	CEntityScriptBase:7
+??_7CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@6B@	012d4370	7	3	00d81b60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d81c10	CEntityScriptBase:3
+??_7CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@6B@	012d477c	7	3	00d83e60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d83f10	CEntityScriptBase:6
+??_7CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@6B@	012d223c	7	3	00d6ad70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6ae20	CEntityScriptBase:9
+??_7CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@6B@	012d2258	7	3	00d6b180	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6b230	CEntityScriptBase:3
+??_7CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@6B@	012d211c	7	3	00d69fd0	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00d6a080	CEntityScriptBase:3
+??_7CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@6B@	012d2170	7	3	00d6a3d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6a480	CEntityScriptBase:6
+??_7CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@6B@	012d20d8	7	3	00d69e30	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00d69ee0	CEntityScriptBase:3
+??_7CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@6B@	012d271c	7	3	00d6fd70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6fe20	CEntityScriptBase:3
+??_7CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@6B@	012d2738	7	3	00d6fe50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6ff00	CEntityScriptBase:3
+??_7CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@6B@	012d2754	7	3	00d6ff30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d6ffe0	CEntityScriptBase:3
+??_7CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@6B@	012d296c	7	3	00d724d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d72580	CEntityScriptBase:3
+??_7CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@6B@	012d29b8	7	1	00d73220	wrong function	slot 0: ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z: name shifted, retail 00d732c0	CEntityScriptBase:2 __purecall:2 CQ_HangingTreeGoodScript:1
+??_7CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@6B@	012d278c	7	3	00d700e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d70190	CEntityScriptBase:3
+??_7CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@6B@	012d27a8	7	3	00d70520	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d705d0	CEntityScriptBase:9
+??_7CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@6B@	012d28a0	7	3	00d71980	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d71a30	CEntityScriptBase:6
+??_7CHenchmanComment@CV_BodyGuardScript@NScript@@6B@	012e70c8	7	1	00e5f240	wrong function	slot 0: ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: name shifted, retail 00e5fcb0	__purecall:2 CV_BodyGuardScript:1 CEntityScriptBase:1
+??_7CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@6B@	012e70e4	7	1	00e5f640	wrong function	slot 0: ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: name shifted, retail 00e5fce0	__purecall:2 CV_BodyGuardScript:1 CEntityScriptBase:1
+??_7CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@6B@	012e7100	7	1	00e5f880	wrong function	slot 0: ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: name shifted, retail 00e5fd10	__purecall:2 CV_BodyGuardScript:1 CEntityScriptBase:1
+??_7CHeroBed@CQ_GuildTrainingScript@NScript@@6B@	012cdf60	7	3	00d40b30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d40be0	CEntityScriptBase:3
+??_7CHeroBoastsScript@NScript@@6B@	012c3688	5	3	00ce6c40	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ce1a30	CScriptBase:6 CHeroBoastsScript:2
+??_7CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@6B@	012d3ee8	7	2	00d7f020	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d7f0d0	CEntityScriptBase:4
+??_7CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@	012ee4dc	7	3	00ea7a60	wrong function	slot 1: ?Main@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ: name shifted, retail 00ea7b40	CHistoryBookcase:3 CEntityScriptBase:3
+??_7CHitSwitch@CHitSwitchTestScript@NScript@@6B@	012f6b9c	7	3	00efb7e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efb890	CEntityScriptBase:3
+??_7CHobbeBarrel@CQ_HobbeToothContestScript@NScript@@6B@	012d6b48	7	3	00d9c3c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9c470	CEntityScriptBase:3
+??_7CHobbeLarder@CQ_HobbeCaveScript@NScript@@6B@	012d5998	7	3	00d8f5e0	wrong function	slot 1: ?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ: name shifted, retail 00d8f6d0	CEntityScriptBase:6 CHobbeLarder:3
+??_7CHobbeLeader@CQ_HobbeCaveScript@NScript@@6B@	012d59b4	7	3	00d8f950	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8fa00	CEntityScriptBase:3
+??_7CHobbeRoaming@CQ_HobbeCaveScript@NScript@@6B@	012d597c	7	3	00d8f4f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8f5a0	CEntityScriptBase:6
+??_7CHobbeSpawn@CQ_HobbeCaveScript@NScript@@6B@	012d5944	7	3	00d8f310	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8f3c0	CEntityScriptBase:3
+??_7CHobbeTorrent@CQ_HobbeCaveScript@NScript@@6B@	012d5960	7	4	00d8f3f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8f4a0	CEntityScriptBase:7
+??_7CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	012c6480	7	3	00cf3c40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cf3cf0	CEntityScriptBase:3
+??_7CHookCoastTeleporter@CQ_EndGameScript@NScript@@6B@	012cbc3c	7	2	00d28f70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d29020	CEntityScriptBase:2
+??_7CHornetDrone@CQ_WaspBossScript@NScript@@6B@	012e0518	7	3	00e11cd0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e11d80	CEntityScriptBase:3
+??_7CImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@6B@	012caf38	7	2	00d1e090	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1e1b0	CEntityScriptBase:4
+??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@	012df55c	7	2	00e02870	wrong function	slot 1: ?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ: name shifted, retail 00e02950	CInfectedBalverine:2 CEntityScriptBase:2
+??_7CIngredientOwner@CV_SickChildScript@NScript@@6B@	012f2000	7	2	00ecafa0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ecb050	CEntityScriptBase:6
+??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@	012e10cc	7	4	00e1bb80	wrong function	slot 1: ?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ: name shifted, retail 00e1bc70	CEntityScriptBase:7 CInitialScreamerPoint:4
+??_7CInputProcessInventoryQuestsScreen@@6B@	0123782c	10	1	00488d10	wrong length		
+??_7CInputProcessQuestCompletionUI@@6B@	01237e00	9	1	00488d10	wrong length		
+??_7CInputProcessYesNoQuestion@@6B@	01237900	9	1	00488d10	wrong length		
+??_7CInventoryChest@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc44c	7	3	00dd8790	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8840	CEntityScriptBase:3
+??_7CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c34c0	7	2	00ce0280	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ce0330	CEntityScriptBase:2
+??_7CInvisibleCage@CQ_HobbeCaveScript@NScript@@6B@	012d5b54	7	3	00d91470	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d91520	CEntityScriptBase:3
+??_7CInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@6B@	012d752c	7	3	00da57a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da5850	CEntityScriptBase:3
+??_7CIsThingAlive@NScript@@6B@					some copies right		NScript:92 CPredicateBase:77 CIsThingAlive:15
+??_7CIsThingConscious@NScript@@6B@					some copies right		CPredicateBase:6 NScript:4
+??_7CJames@CQ_HobbeCaveScript@NScript@@6B@	012d5a1c	7	3	00d8ffa0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d900e0	CEntityScriptBase:6
+??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@	012d5a5c	7	3	00d906d0	wrong function	slot 1: ?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ: name shifted, retail 00d907b0	CJamesCommentMarker:3 CEntityScriptBase:3
+??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@	012d5a78	7	3	00d90a50	wrong function	slot 1: ?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ: name shifted, retail 00d90b30	CJamesCommentMarkerAdv:3 CEntityScriptBase:3
+??_7CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@6B@	012edb5c	7	3	00ea09f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea0aa0	CEntityScriptBase:6
+??_7CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@6B@	012eda38	7	5	00e9ff70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea0030	CEntityScriptBase:18
+??_7CKG_Chief@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	012e0b98	7	4	00e17750	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e17800	CEntityScriptBase:7
+??_7CKG_Chief@CQ_WhiteBalverineWWScript@NScript@@6B@	012e0e68	7	3	00e192e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e19390	CEntityScriptBase:3
+??_7CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@6B@	012caf00	7	2	00d1dde0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1de90	CEntityScriptBase:4
+??_7CKG_Sheriff@CQ_BreakSiegeScript@NScript@@6B@	012caf1c	7	3	00d1df20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d1dff0	CEntityScriptBase:5
+??_7CKillBird@CQ_GuildTrainingScript@NScript@@6B@	012ce32c	7	3	00d43040	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d430f0	CEntityScriptBase:6
+??_7CKillMan@CPersonalScript_EmptyScript@NScript@@6B@	012f61a4	7	3	00ef2070	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef2120	CEntityScriptBase:3
+??_7CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@6B@	012de590	7	4	00df4520	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df45d0	CEntityScriptBase:7
+??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@	012f05f4	7	3	00eb78b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eb7960	CEntityScriptBase:6
+??_7CLadyGreyWifeManagerScript@NScript@@6B@	012c6c10	5	3	00cf88c0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00cf9100	CScriptBase:6
+??_7CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c3490	7	2	00ce0090	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ce0140	CEntityScriptBase:2
+??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@	012f6450	7	3	00ef3e20	wrong function	slot 1: ?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ: name shifted, retail 00ef3f00	CLeader:3 CEntityScriptBase:3
+??_7CLookAtMe1@CPersonalScript_EmptyScript@NScript@@6B@	012f610c	7	3	00ef1c50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef1d00	CEntityScriptBase:3
+??_7CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@6B@	012e68c4	7	3	00e58c60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e58d10	CEntityScriptBase:3
+??_7CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@6B@	012ee050	7	2	00ea5150	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea5200	CEntityScriptBase:2
+??_7CLostTraderTrader@CV_LostTraderScript@NScript@@6B@	012edda8	7	3	00ea34f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea35a0	CEntityScriptBase:8
+??_7CMC_Minion@CQ_MinionCampScript@NScript@@6B@	012d6dac	7	3	00d9f0b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9f160	CEntityScriptBase:6
+??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@	012d6d44	7	3	00d9ed50	wrong function	slot 1: ?Main@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@EAEXXZ: name shifted, retail 00d9ee20	CMC_SpawnPoint:3 CEntityScriptBase:3
+??_7CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@6B@	012f0720	7	5	00eb8810	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eb88c0	CEntityScriptBase:13
+??_7CMK_GHC_HERO3@CQ_EndGameScript@NScript@@6B@	012cbc90	7	2	00d29460	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d29510	CEntityScriptBase:2
+??_7CM_AC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@6B@	012e3140	7	2	00e33a20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e33ad0	CEntityScriptBase:2
+??_7CM_AC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@	012e3114	7	2	00e33800	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e338b0	CEntityScriptBase:2
+??_7CM_ActivateLighthouse@CQ_SummoningTheShipScript@NScript@@6B@	012de334	7	2	00df3460	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df3510	CEntityScriptBase:2
+??_7CM_AssassinTrigger@CV_AssassinAttacksScript@NScript@@6B@	012e36b8	7	2	00e37d50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e37e00	CEntityScriptBase:4
+??_7CM_BanditLeader@CV_BanditTollScript@NScript@@6B@	012e4f94	7	2	00e4a660	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e4a710	CEntityScriptBase:2
+??_7CM_BanditTrigger@CQR_EscortTraderScript@NScript@@6B@	012e1538	7	3	00e1e880	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e1e930	CEntityScriptBase:5
+??_7CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@6B@	012ea0d0	7	3	00e7b890	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e7b940	CEntityScriptBase:3
+??_7CM_HiddenBooty@CV_HiddenBootyScript@NScript@@6B@	012ecae8	7	2	00e92f70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e93080	CEntityScriptBase:6
+??_7CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@6B@	012f166c	7	5	00ec41f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec42a0	CEntityScriptBase:13
+??_7CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CM_TauntingBandit@CV_BanditTollScript@NScript@@6B@	012e4db8	7	2	00e48d00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e48db0	CEntityScriptBase:2
+??_7CM_TollBandit@CV_BanditTollScript@NScript@@6B@	012e4d6c	7	2	00e48950	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e48a00	CEntityScriptBase:2
+??_7CM_UndeadSpawn@CQ_EndGameScript@NScript@@6B@	012cbc58	7	2	00d290a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d29150	CEntityScriptBase:2
+??_7CMadame@CV_BordelloScript@NScript@@6B@	012e3aac	7	3	00e3aab0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e3ab60	CEntityScriptBase:5
+??_7CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@6B@	012d74c8	7	3	00da4d40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da4df0	CEntityScriptBase:3
+??_7CMagicBarrier@CQ_TraderEscortScript@NScript@@6B@	012df6e8	7	2	00e03e80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e03f30	CEntityScriptBase:2
+??_7CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7510	7	3	00da53a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da5450	CEntityScriptBase:3
+??_7CMagicman@CV_BordelloScript@NScript@@6B@	012e3b2c	7	3	00e3af90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e3b060	CEntityScriptBase:5
+??_7CManInLove@CV_SickChildScript@NScript@@6B@	012f1a94	7	2	00ec8160	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec8210	CEntityScriptBase:6
+??_7CMansLover@CV_SickChildScript@NScript@@6B@	012f1d74	7	2	00ec9c00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec9cb0	CEntityScriptBase:6
+??_7CMapKeeper@CQ_MinionClifftopChaseScript@NScript@@6B@	012d73e0	7	3	00da4250	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da4350	CEntityScriptBase:6
+??_7CMazeAtTavern@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@6B@	012e1f74	7	2	00e26af0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e26bd0	CEntityScriptBase:4
+??_7CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@6B@	012e1e28	7	3	00e25c70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e25d20	CEntityScriptBase:6
+??_7CMazeJournal@CQ_EndGameScript@NScript@@6B@	012cbcac	7	2	00d29570	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d29620	CEntityScriptBase:2
+??_7CMeanBandit@CPersonalScript_EmptyScript@NScript@@6B@	012f6488	7	3	00ef4210	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef42c0	CEntityScriptBase:6
+??_7CMeleeApprentice@CQ_GuildTrainingScript@NScript@@6B@	012cdf7c	7	3	00d40c10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d40cc0	CEntityScriptBase:3
+??_7CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@6B@	012d0328	7	3	00d566a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d56750	CEntityScriptBase:3
+??_7CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@6B@	012d0564	7	3	00d57fa0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d58050	CEntityScriptBase:3
+??_7CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7474	7	3	00da4a30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da4ae0	CEntityScriptBase:3
+??_7CMinionEscort@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7420	7	4	00da4490	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da4540	CEntityScriptBase:11
+??_7CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@6B@	012d743c	7	3	00da4690	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00da4740	CEntityScriptBase:3
+??_7CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7564	7	3	00da5b40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da5bf0	CEntityScriptBase:6
+??_7CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	012d7458	7	3	00da4920	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00da49d0	CEntityScriptBase:3
+??_7CModeScripted@NCreatureMode@@6B@	01267670	12	2	0073ee30	wrong length	slot 2: ?GetAnimFilter@CModeScripted@NCreatureMode@@UBEABVCAnimFilterBase@@XZ: wrong function 0073eec0, retail 00862ec0	CModeScripted:1
+??_7CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc108	7	4	00dd68a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd6950	CEntityScriptBase:11
+??_7CMotherTorture@CQ_SecretPassageScript@NScript@@6B@	012dde6c	7	4	00dee1a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dee250	CEntityScriptBase:7
+??_7CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@	012f00bc	7	3	00eb3c60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eb3e40	CEntityScriptBase:9
+??_7CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@6B@	012f036c	7	4	00eb5450	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eb5500	CEntityScriptBase:7
+??_7CMurderTwistBrother@CV_MurderTwistScript@NScript@@6B@	012ef2dc	7	2	00eaaf10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eae700	CEntityScriptBase:4
+??_7CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@6B@	012ef604	7	2	00eac4e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eae790	CEntityScriptBase:4
+??_7CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@6B@	012ef4d4	7	2	00eaba10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eabac0	CEntityScriptBase:4
+??_7CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@6B@	012ef6c4	7	2	00eacde0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eace90	CEntityScriptBase:4
+??_7CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@6B@	012ef2c0	7	2	00eaae40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eae670	CEntityScriptBase:4
+??_7CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@6B@	012ef7c8	7	2	00ead730	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eae820	CEntityScriptBase:4
+??_7CMurderTwistLeader@CV_MurderTwistScript@NScript@@6B@	012ee758	7	2	00ea8e50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ea8f00	CEntityScriptBase:2
+??_7CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@6B@					some copies right		CMurderTwistSheriff:1
+??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@					some copies right		CMurderTwistSheriffGuard:1
+??_7CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@6B@	012d89ec	7	3	00db0880	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db0950	CEntityScriptBase:3
+??_7CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@6B@	012d8c98	7	3	00db29a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db2a70	CEntityScriptBase:3
+??_7CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@6B@	012d8c08	7	3	00db1db0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db1e80	CEntityScriptBase:3
+??_7CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@6B@	012d94f0	7	3	00db7d00	wrong function	slot 5: ?OnPredicateFail@CEntityScriptBase@@UAEXXZ: wrong function 00cdebd0, retail 00db7db0	CEntityScriptBase:3
+??_7CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@6B@	012d9014	7	3	00db51b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db5260	CEntityScriptBase:3
+??_7CNOVI_BarrelThug@CQ_NewOakValeIntroScript@NScript@@6B@	012d9234	7	3	00db6b40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db6bf0	CEntityScriptBase:3
+??_7CNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@6B@	012d8e80	7	3	00db3e30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db3f00	CEntityScriptBase:3
+??_7CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@6B@	012d879c	7	3	00daec60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00daed30	CEntityScriptBase:3
+??_7CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@6B@	012d83c0	7	3	00dac580	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dac650	CEntityScriptBase:3
+??_7CNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@6B@	012d8388	7	3	00dac2c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dac390	CEntityScriptBase:3
+??_7CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@6B@	012d87d4	7	3	00daef50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00daf000	CEntityScriptBase:3
+??_7CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@6B@	012d83a4	7	3	00dac420	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dac4f0	CEntityScriptBase:3
+??_7CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@6B@	012d87b8	7	3	00daede0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00daeeb0	CEntityScriptBase:3
+??_7CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@6B@	012d8678	7	3	00dade50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dadf00	CEntityScriptBase:3
+??_7CNPCComment@CQ_RansomVictimScript@NScript@@6B@	012dd448	7	2	00de3c00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de3cb0	CEntityScriptBase:4
+??_7CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7c94	7	3	00cfca60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfcb10	CEntityScriptBase:6
+??_7CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7ba4	7	4	00cfbce0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfbd90	CEntityScriptBase:7
+??_7CNeedle@CQ_ArenaScript@NScript@@6B@	012f911c	7	2	00f15550	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f15600	CEntityScriptBase:4
+??_7CNostro@CQ_HeroSoulsNostroScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CNymph@CQ_HobbeCaveScript@NScript@@6B@	012d5a00	7	3	00d8fe30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d8fee0	CEntityScriptBase:6
+??_7COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@6B@	012d957c	7	4	00db81b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00db8290	CEntityScriptBase:7
+??_7COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@	012d9f64	7	2	00dbfdd0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dbfea0	CEntityScriptBase:4
+??_7COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	012c6260	7	3	00cf17f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cf18a0	CEntityScriptBase:3
+??_7COpinionMan@CPersonalScript_EmptyScript@NScript@@6B@	012f63b4	7	3	00ef3660	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef3710	CEntityScriptBase:3
+??_7COracleGamesmaster@COracleMinigameTestScript@NScript@@6B@	012f7100	7	2	00f00000	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f000b0	CEntityScriptBase:4
+??_7COracleMinigameTestScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7COracleSpectator@COracleMinigameTestScript@NScript@@6B@	012f7274	7	2	00f00bb0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f00c60	CEntityScriptBase:2
+??_7COracleTablet@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7b6c	7	4	00cfbb20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cfbbd0	CEntityScriptBase:7
+??_7COrchardFarmWhisper@CQ_OrchardFarmRaidScript@NScript@@6B@	012db3e0	7	3	00dcef50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dcf000	CEntityScriptBase:3
+??_7CPAAWB_Guard@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	012f12a0	7	3	00ec14e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec1590	CEntityScriptBase:3
+??_7CPAAWB_Villager@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	012f1284	7	3	00ec13f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec14a0	CEntityScriptBase:3
+??_7CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@6B@	012f11dc	7	2	00ec0900	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec09b0	CEntityScriptBase:4
+??_7CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@6B@	012cc48c	7	1	00d2d7b0	wrong length	slot 0: ?v00@CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEXXZ: name shifted, retail 00d2d900	CPermanentBarrier:1
+??_7CPersonalScript_AardvarkScript@NScript@@6B@	012f6ca8	5	4	00efc4c0	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00efc4f0	CScriptBase:9
+??_7CPersonalScript_alextestScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	012cf858	7	2	00d51f00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d51fb0	CEntityScriptBase:2
+??_7CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@6B@	012ce420	7	3	00d43cd0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d43d80	CEntityScriptBase:3
+??_7CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	012cf874	7	2	00d52230	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d522e0	CEntityScriptBase:2
+??_7CPredicateBase@NScript@@6B@					some copies right		CPredicateBase:74 NScript:5
+??_7CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc074	7	3	00dd6330	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd63e0	CEntityScriptBase:3
+??_7CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dbe68	7	4	00dd43d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd4480	CEntityScriptBase:11
+??_7CPrisonKeyDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc544	7	3	00dd90c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd9170	CEntityScriptBase:3
+??_7CPrisonRaceGuard@CQ_PrisonRaceScript@NScript@@6B@	012dc97c	7	3	00ddb4a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddb570	CEntityScriptBase:3
+??_7CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@6B@	012dca48	7	3	00ddc500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddc5b0	CEntityScriptBase:3
+??_7CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@6B@	012dca10	7	3	00ddc2d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddc380	CEntityScriptBase:3
+??_7CPrisonRaceWinningPostGuard@CQ_PrisonRaceScript@NScript@@6B@	012dc9e8	7	3	00ddbf90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddc040	CEntityScriptBase:3
+??_7CPrisonRacer@CQ_PrisonRaceScript@NScript@@6B@	012dca2c	7	3	00ddc3e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddc490	CEntityScriptBase:3
+??_7CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@6B@	012dcc50	7	3	00dde630	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dde6e0	CEntityScriptBase:6
+??_7CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc02c	7	4	00dd5940	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd59f0	CEntityScriptBase:7
+??_7CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dbef0	7	4	00dd49a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd4a50	CEntityScriptBase:7
+??_7CProphetCage@CQ_FireHeartScript@NScript@@6B@	012ccf2c	7	4	00d36680	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d36730	CEntityScriptBase:7
+??_7CProximityPodium@CProximityPodiumTestScript@NScript@@6B@	012f6b20	7	3	00efb280	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efb330	CEntityScriptBase:3
+??_7CQR_EscortTrader_ManagerScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQS_GuardianSisterInfoScript@NScript@@6B@					some copies right		CScriptBase:5
+??_7CQS_GuardianTrophyDealerInfoScript@NScript@@6B@					some copies right		CScriptBase:5
+??_7CQS_MeetSisterScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_AmbushTradersScript@NScript@@6B@	012c6cac	5	3	00cf9350	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00cf9550	CScriptBase:12
+??_7CQ_ArenaHoldingScriptScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_ArenaScript@NScript@@6B@	012c7798	5	3	00cfac40	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00cfaa50	CScriptBase:8
+??_7CQ_AwakeningTheOracleScript@NScript@@6B@	012c78b0	5	2	00d005e0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00cfaeb0	CScriptBase:4
+??_7CQ_BanditCampBossBattleScript@NScript@@6B@	012c88e0	5	3	00d035e0	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00d03610	CScriptBase:5
+??_7CQ_BanditCampHoldingScriptScript@NScript@@6B@					some copies right		CScriptBase:5
+??_7CQ_BanditCampScript@NScript@@6B@	012c8300	5	3	00d006a0	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00d006d0	CScriptBase:8
+??_7CQ_BountyHuntScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_BowerstoneTownLifeIntroScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_BreakSiegeScript@NScript@@6B@	012cab18	5	3	00d1cc10	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00d1cc40	CScriptBase:8
+??_7CQ_DragonBossFightScript@NScript@@6B@					some copies right		CScriptBase:6
+??_7CQ_EndGameBossBattleScript@NScript@@6B@	012cc60c	5	2	00d2f6b0	wrong length	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d2f730	CScriptBase:6 CQ_EndGameBossBattleScript:2
+??_7CQ_EndGameFocalSitesScript@NScript@@6B@					some copies right		CScriptBase:8
+??_7CQ_EndGameScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_FireHeartScript@NScript@@6B@	012ccb90	5	3	00d3b010	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d34660	CScriptBase:8 CQ_FireHeartScript:1
+??_7CQ_GuildTrainingDepartureScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_GuildTrainingMeleeScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_GuildTrainingPreMeleeScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_GuildTrainingScript@NScript@@6B@	012cd458	5	3	00d3b390	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d3bb50	CScriptBase:12
+??_7CQ_GuildTrainingSkillScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_HangingTreeEvilScript@NScript@@6B@	012d1f98	5	4	00d68f00	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d69390	CScriptBase:15
+??_7CQ_HangingTreeGoodScript@NScript@@6B@	012d260c	5	3	00d782e0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d6f3c0	CScriptBase:8
+??_7CQ_HeroSoulsArenaScript@NScript@@6B@					some copies right		CScriptBase:4 CQ_HeroSoulsArenaScript:1
+??_7CQ_HeroSoulsBriarScript@NScript@@6B@					some copies right		CScriptBase:11
+??_7CQ_HeroSoulsMotherScript@NScript@@6B@					some copies right		CScriptBase:3
+??_7CQ_HeroSoulsNostroScript@NScript@@6B@	012d4d2c	5	3	00d87ae0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d87ba0	CScriptBase:12
+??_7CQ_HeroSoulsScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_HerosOldHouseScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_HobbeCaveScript@NScript@@6B@	012d5540	5	3	00d8d600	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d8dc00	CScriptBase:12
+??_7CQ_HobbeToothHobbe@CQ_HobbeToothContestScript@NScript@@6B@	012d6834	7	3	00d9b7c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9b870	CEntityScriptBase:6
+??_7CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@6B@	012d6bd4	7	3	00d9cf60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9d4f0	CEntityScriptBase:3
+??_7CQ_MinionCampScript@NScript@@6B@	012d6c60	5	3	00d9e210	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00d9e520	CScriptBase:6
+??_7CQ_NewOakValeIntroScript@NScript@@6B@					some copies right		CScriptBase:8
+??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_OrchardFarmRaidEvilScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_OrchardFarmRaidGoodScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CQ_OrchardFarmRaidScript@NScript@@6B@					some copies right		CScriptBase:8
+??_7CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012db86c	5	3	00dd26e0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00dd2bc0	CScriptBase:12
+??_7CQ_PrisonRaceScript@NScript@@6B@					some copies right		CScriptBase:5
+??_7CQ_PrisonWardenGameScript@NScript@@6B@	012dcb40	5	4	00dddc90	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00dddd80	CScriptBase:15
+??_7CQ_RansomVictimChiefsHouseScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CQ_RansomVictimScript@NScript@@6B@	012dce70	5	3	00debcb0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00de0790	CScriptBase:6
+??_7CQ_SecretPassageScript@NScript@@6B@	012ddc30	5	3	00df10d0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00deca10	CScriptBase:9
+??_7CQ_SummoningTheShipScript@NScript@@6B@	012de10c	5	3	00df11f0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00df12e0	CScriptBase:9
+??_7CQ_TentacleKrakenBossFightScript@NScript@@6B@	012de510	5	4	00df40f0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00df4150	CScriptBase:15
+??_7CQ_TraderConflictEvilScript@NScript@@6B@					some copies right		CScriptBase:6
+??_7CQ_TraderEscortScript@NScript@@6B@	012df16c	5	3	00e0af60	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e00c20	CScriptBase:12
+??_7CQ_UndeadRisingScript@NScript@@6B@					some copies right		CScriptBase:3 CQ_UndeadRisingScript:1 NScript:1
+??_7CQ_WaspBossScript@NScript@@6B@	012e00e4	5	3	00e0e7e0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e0e8e0	CScriptBase:12
+??_7CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	012e0768	5	4	00e13c20	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e13e20	CScriptBase:15
+??_7CQ_WhiteBalverineWWScript@NScript@@6B@	012e0ce4	5	3	00e18440	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e18570	CScriptBase:9
+??_7CQ_WizardBattleScript@NScript@@6B@	012e0f54	5	3	00e1a800	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e1a8d0	CScriptBase:6
+??_7CQueenHornet@CQ_WaspBossScript@NScript@@6B@	012e04fc	7	3	00e11ad0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e11b80	CEntityScriptBase:3
+??_7CQuestCardDef@@6B@	01241e44	25	1	004e00bc	wrong length	slot 0: ?v00@CQuestCardDef@@UAEXXZ: name shifted, retail 004e2349	CQuestCardDef:1
+??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@	0125a2b4	4	1	00656795	wrong length	slot 0: ?v00@CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@UAEXXZ: name shifted, retail 00bfea08	CQuestInfoElement:1
+??_7CQuestInfoElementBar@@6B@	0125a444	4	2	0064a450	wrong length	slot 0: ?v00@CQuestInfoElement@@UAEXXZ: name shifted, retail 0064fdb4	CQuestInfoElement:2
+??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@	0125a46c	4	1	00656caa	wrong length	slot 0: ?v00@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEXXZ: name shifted, retail 00651273	CQuestInfoElementMiniGameBar:1
+??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@	0125a46c	4	1	0064a515	wrong length	slot 0: ??_GCQuestInfoElementMiniGameBar@NPlayerGui@@UAEPAXI@Z: name shifted, retail 00651273	NPlayerGui:1
+??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@	0125a518	4	1	00656c77	wrong length	slot 0: ?v00@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEXXZ: name shifted, retail 00650e98	CQuestInfoElementTick:1
+??_7CQuestInfoElementTick@NPlayerGui@@6B@	0125a518	4	1	00656c3c	wrong length	slot 0: ?v00@CQuestInfoElementTick@NPlayerGui@@UAEXXZ: name shifted, retail 00650e98	CQuestInfoElementTick:1
+??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@	0125a458	4	1	0064a4e9	wrong length	slot 0: ?v00@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UAEXXZ: name shifted, retail 006507d5	CQuestInfoElementTimer:1
+??_7CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@6B@	012f16c4	7	4	00ec4490	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec4540	CEntityScriptBase:7
+??_7CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@6B@	012f16e0	7	4	00ec45c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec4670	CEntityScriptBase:7
+??_7CRaceMarker@CQ_GuildTrainingScript@NScript@@6B@	012cdf44	7	3	00d409e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d40a90	CEntityScriptBase:3
+??_7CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@6B@	012f1390	7	3	00ec1b70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec1cd0	CEntityScriptBase:6
+??_7CRansomHelper@CQ_RansomVictimScript@NScript@@6B@	012dd1e4	7	2	00de1d00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de1e20	CEntityScriptBase:4
+??_7CRansommer@CQ_RansomVictimScript@NScript@@6B@	012dd1c8	7	2	00de1ba0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de1cc0	CEntityScriptBase:4
+??_7CRegionScriptDef@@6B@					some copies right		CRegionScriptDef:1
+??_7CReluctantTrader@CV_BanditTollScript@NScript@@6B@	012e4ef8	7	2	00e49f10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e49fc0	CEntityScriptBase:4
+??_7CRingFighter@CV_FisticuffsClubScript@NScript@@6B@	012eb0dc	7	3	00e83780	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e83830	CEntityScriptBase:6
+??_7CRockTrollTrigger@CQ_TraderEscortScript@NScript@@6B@	012df634	7	2	00e03970	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e03a20	CEntityScriptBase:2
+??_7CRoth@CQ_ArenaScript@NScript@@6B@	012f8f98	7	2	00f14560	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f14610	CEntityScriptBase:4
+??_7CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@6B@	012dddac	7	4	00ded450	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ded500	CEntityScriptBase:7
+??_7CSP_DeskGuard@CQ_SecretPassageScript@NScript@@6B@	012dde28	7	4	00dede40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dedef0	CEntityScriptBase:7
+??_7CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@6B@	012ddde4	7	4	00deda90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dedb40	CEntityScriptBase:7
+??_7CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@6B@	012ddd60	7	4	00ded290	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ded340	CEntityScriptBase:7
+??_7CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@6B@	012ddd44	7	4	00ded1a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ded250	CEntityScriptBase:7
+??_7CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@6B@	012dddc8	7	4	00ded720	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ded7d0	CEntityScriptBase:7
+??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@					some copies right		CSP_UndeadTrigger:1
+??_7CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@6B@	012de1ac	7	2	00df16b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df1760	CEntityScriptBase:4
+??_7CSUMMONED_CREATURE@CQ_ArenaScript@NScript@@6B@	012f9cc8	7	2	00f1b0f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1b1a0	CEntityScriptBase:4
+??_7CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@6B@	012d4f34	7	3	00d890a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d89150	CEntityScriptBase:6
+??_7CSafeTrader@CV_BanditTollScript@NScript@@6B@	012e4f14	7	2	00e4a190	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e4a240	CEntityScriptBase:4
+??_7CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	012d19c0	7	4	00d63cc0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d63d80	CEntityScriptBase:7
+??_7CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@6B@	012d1da0	7	4	00d66ba0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d66c60	CEntityScriptBase:7
+??_7CScriptBase@@6B@	012c1648	5	2	00cb8110	wrong length		
+??_7CScriptConversation@@6B@	01265520	2	1	00717e60	wrong length		
+??_7CScriptConversation@NTCScriptedControl@@6B@	01265520	2	1	00714d30	wrong length		
+??_7CScriptDef@@6B@					some copies right		CScriptDef:1
+??_7CScriptDefinitionManager@@6B@					some copies right		CScriptDefinitionManagerBase:1 CScriptDefinitionManager:1
+??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	2	21	00ce15e0	wrong length		
+??_7CScriptGameResourceObjectMovieBase@@6B@					some copies right		CBaseObject:16 CScriptGameResourceObjectMovieBase:16
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@					some copies right		CScriptGameResourceObjectScriptedThingBase:295 CBaseObject:94 :5
+??_7CScriptModuleBase@NCameraModes@@6B@	01255f74	9	11	005ed120	wrong length		CScriptModuleBase:1
+??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@	0126cf04	9	1	007ab450	wrong length	slot 0: ?v00@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ: name shifted, retail 007ab4b0	CScriptModuleCameraOnAStick:1
+??_7CScriptModuleDolly@NCameraModes@@6B@	01278160	9	2	00892c20	wrong length		CScriptModuleDolly:1
+??_7CScriptModuleDollyThing@NCameraModes@@6B@	01278188	9	2	00892b50	wrong length		CScriptModuleDollyThing:1
+??_7CScriptModuleFOVZoom@NCameraModes@@6B@	01275a1c	9	2	00854480	wrong length		CScriptModuleFOVZoom:1
+??_7CScriptModuleFullTransition@NCameraModes@@6B@	01275a44	9	1	008525f0	wrong length	slot 0: ?v00@CScriptModuleFullTransition@NCameraModes@@UAEXXZ: name shifted, retail 008545b0	CScriptModuleFullTransition:1
+??_7CScriptModuleGoToLookAt@NCameraModes@@6B@	012657d8	9	3	00715a70	wrong length	slot 0: ??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z: name shifted, retail 00718810	CScriptModuleGoToLookAt:2 NCameraModes:1
+??_7CScriptModuleGoToLookInDirection@NCameraModes@@6B@	01255f9c	9	2	005ed3e0	wrong length		CScriptModuleGoToLookInDirection:1
+??_7CScriptModuleOpenChest@NCameraModes@@6B@	01275abc	9	2	00854500	wrong length	slot 1: ?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ: name contradiction, retail 00853830	CScriptModuleOpenChest:3 CScriptModuleSelfTerminateBase:1
+??_7CScriptModuleOpenGate@NCameraModes@@6B@	01275b0c	9	1	00853190	wrong length	slot 0: ?v00@CScriptModuleOpenGate@NCameraModes@@UAEXXZ: name shifted, retail 00854580	CScriptModuleOpenGate:1
+??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@	012759cc	9	7	00854500	wrong length	slot 1: ?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ: name contradiction, retail 00bfea08	CScriptModuleSelfTerminateBase:6
+??_7CScriptModuleSpline@NCameraModes@@6B@	01275a6c	9	1	00852710	wrong length	slot 0: ?v00@CScriptModuleSpline@NCameraModes@@UAEXXZ: name shifted, retail 008545d0	CScriptModuleSpline:1
+??_7CScriptModuleTavernGame@NCameraModes@@6B@	01255fc4	9	1	005ed240	wrong length		
+??_7CScriptModuleTransitionBetweenPoints@NCameraModes@@6B@	012759f4	9	3	008524c0	wrong length	slot 0: ?v00@CScriptModuleTransitionBetweenPoints@NCameraModes@@UAEXXZ: name shifted, retail 00854450	CScriptModuleTransitionBetweenPoints:3
+??_7CScriptModuleUseLamp@NCameraModes@@6B@	01275ae4	9	2	00854540	wrong length	slot 1: ?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ: name contradiction, retail 00853ba0	CScriptModuleUseLamp:3 CScriptModuleSelfTerminateBase:1
+??_7CScriptThing@@6B@					some copies right		CScriptThing:2556 :1 CBaseClass:1
+??_7CScriptThingConstructorView@@6B@	01238c8c	79	1	00ed76e0	wrong length	slot 0: ??_GCScriptThingConstructorView@@UAEPAXI@Z: name shifted, retail 004ab170	:1
+??_7CScriptThingInline@@6B@	01238c8c	79	5	00d907b0	wrong length		
+??_7CScriptThingParam@@6B@	01238c8c	79	1	00f081e0	wrong length	slot 0: ??_GCScriptThingParam@@UAEPAXI@Z: name shifted, retail 004ab170	:1
+??_7CScriptThingRuntime@@6B@	01238c8c	79	6	00f08a30	wrong length	slot 0: ??_GCScriptThingRuntime@@UAEPAXI@Z: name shifted, retail 004ab170	CScriptThingRuntime:174 :6
+??_7CScriptThing_Retail@@6B@	01238c8c	79	1	00cdb360	wrong length	slot 0: ??_GCScriptThing_Retail@@UAEPAXI@Z: name shifted, retail 004ab170	:1 CScriptThing_Retail:1
+??_7CScriptedControl@NCameraModes@@6B@	0125c58c	24	2	00699b00	wrong length	slot 0: ??_GCScriptedControl@NCameraModes@@UAEPAXI@Z: name shifted, retail 0069e700	NCameraModes:1 CScriptedControl:1
+??_7CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@6B@	012f6270	7	3	00ef2ac0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef2b70	CEntityScriptBase:3
+??_7CScytheNearOracle@CQS_ScytheInfoScript@NScript@@6B@	012e23b8	7	3	00e2a020	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e2a0f0	CEntityScriptBase:3
+??_7CSecretBook@CQ_PrisonWardenGameScript@NScript@@6B@	012dcc6c	7	3	00dde720	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dde7f0	CEntityScriptBase:3
+??_7CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da9ac	7	2	00dc7f50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc8000	CEntityScriptBase:2
+??_7CSecretPassageGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da9e4	7	2	00dc83e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc8490	CEntityScriptBase:2
+??_7CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da658	7	2	00dc4aa0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc4b50	CEntityScriptBase:4
+??_7CSecretPassageKeeperFriend@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da8c8	7	2	00dc7360	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc7410	CEntityScriptBase:4
+??_7CSecretPassageMan@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da6a8	7	2	00dc4c40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc4cf0	CEntityScriptBase:4
+??_7CSecretPassageSarcophagos@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da5d4	7	2	00dc4420	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc44d0	CEntityScriptBase:2
+??_7CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@					some copies right		CSecretPassageSkeleton:1
+??_7CSecretPassageWoman@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da7a4	7	2	00dc5e50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc5f00	CEntityScriptBase:4
+??_7CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@6B@	012f11f8	7	2	00ec0a50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec0b00	CEntityScriptBase:4
+??_7CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@6B@	012f1010	7	2	00ebfb00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ebfbb0	CEntityScriptBase:4
+??_7CShadow@CQ_ArenaScript@NScript@@6B@	012f927c	7	2	00f161a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f16250	CEntityScriptBase:4
+??_7CSickChild@CV_SickChildScript@NScript@@6B@	012f18dc	7	2	00ec5cd0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec5da0	CEntityScriptBase:2
+??_7CSickChildFishingSpot@CV_SickChildScript@NScript@@6B@	012f2420	7	2	00ecd450	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ecd500	CEntityScriptBase:2
+??_7CSickChildsMother@CV_SickChildScript@NScript@@6B@	012f18c0	7	2	00ec5bc0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec5c90	CEntityScriptBase:2
+??_7CSickChildsSister@CV_SickChildScript@NScript@@6B@	012f1964	7	2	00ec67b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec6860	CEntityScriptBase:4
+??_7CSignpost@CPersonalScript_alextestScript@NScript@@6B@					some copies right		CEntityScriptBase:2
+??_7CSingingStone@CV_SingingStonesScript@NScript@@6B@	012f2c1c	7	4	00ed1420	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed14e0	CEntityScriptBase:7
+??_7CSkillApprentice@CQ_GuildTrainingScript@NScript@@6B@	012ce0b0	7	3	00d41b10	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d41bc0	CEntityScriptBase:3
+??_7CSkillTarget@CQ_GuildTrainingScript@NScript@@6B@	012ce0cc	7	4	00d41bf0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d41ca0	CEntityScriptBase:7
+??_7CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@6B@	012d6bb8	7	3	00d9ce80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d9cf30	CEntityScriptBase:3
+??_7CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012daa00	7	2	00dc84e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc8590	CEntityScriptBase:2
+??_7CSpectator@CV_ChickenKickingScript@NScript@@6B@	012e74b4	7	2	00e63660	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e63730	CEntityScriptBase:2
+??_7CSpectator@CV_HeroDuelScript@NScript@@6B@	012ed1c8	7	4	00e997e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e99890	CEntityScriptBase:7
+??_7CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da890	7	2	00dc7020	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc70d0	CEntityScriptBase:2
+??_7CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@6B@	012f2fac	7	3	00ed44c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed4570	CEntityScriptBase:3
+??_7CStatueMasterChest@CV_StatueMasterScript@NScript@@6B@	012f2fe4	7	3	00ed4770	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed4820	CEntityScriptBase:3
+??_7CStatueMasterStatue@CV_StatueMasterScript@NScript@@6B@	012f2f28	7	3	00ed40c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed4170	CEntityScriptBase:3
+??_7CStealthGuard@CPersonalScript_EmptyScript@NScript@@6B@	012f6238	7	3	00ef2820	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef28d0	CEntityScriptBase:3
+??_7CStopDrawing@CPersonalScript_alextestScript@NScript@@6B@	012f58ac	7	2	00eed7d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eed880	CEntityScriptBase:2
+??_7CSummonerAttacker@CQ_SummoningTheShipScript@NScript@@6B@	012de274	7	2	00df21f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df2310	CEntityScriptBase:4
+??_7CSummonerMinion@CQ_SummoningTheShipScript@NScript@@6B@	012de2b8	7	2	00df2960	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df2a40	CEntityScriptBase:4
+??_7CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@6B@	012d3c6c	7	2	00d7dc90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d7dd40	CEntityScriptBase:4
+??_7CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@6B@	012d4e8c	7	3	00d88420	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d884d0	CEntityScriptBase:6
+??_7CSwordChest@CPersonalScript_EmptyScript@NScript@@6B@	012f61c0	7	3	00ef21b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef2260	CEntityScriptBase:3
+??_7CSwordCrowd@CV_SwordInTheStoneScript@NScript@@6B@	012f3174	7	3	00ed5260	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed5310	CEntityScriptBase:3
+??_7CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@6B@	012f3158	7	4	00ed5130	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ed51e0	CEntityScriptBase:7
+??_7CSwordVoid@CQ_EndGameBossBattleScript@NScript@@6B@	012cc6ec	7	3	00d2fce0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2fd90	CEntityScriptBase:3
+??_7CTB_Bard@CV_TalentlessBardScript@NScript@@6B@	012f3494	7	2	00ed7db0	wrong length		CTB_Bard:1
+??_7CTCActionUseActivateQuest@@6B@	012404ac	32	2	004dcb79	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseActivateQuest:2 CTCBase:2
+??_7CTCActionUseScriptedHook@@6B@	0126664c	28	3	00729a50	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00729cf0	CTCBase:5
+??_7CTCCameraPointScripted@@6B@	01269c84	36	1	0075cc60	wrong length	slot 0: ?v00@CTCCameraPointScripted@@UAEXXZ: name shifted, retail 0075f290	CTCCameraPointScripted:1
+??_7CTCCameraPointScriptedSpline@@6B@	0126a0bc	36	1	0075dd10	wrong length	slot 0: ?v00@CTCCameraPointScriptedSpline@@UAEXXZ: name shifted, retail 0075fc20	CTCCameraPointScriptedSpline:1
+??_7CTCCarriedActionUseActivateQuest@@6B@	0124036c	33	2	004dc953	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseActivateQuest:2 CTCBase:2
+??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	012585a0	4	2	0061a420	wrong length	slot 0: ?v00@CTCInventoryQuests@@UAEXXZ: name shifted, retail 0061a220	CTCInventoryQuests:1 :1
+??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	012585b4	88	2	0061a420	wrong length		
+??_7CTCQuestCard@@6B@					some copies right		CTCQuestCard:1
+??_7CTCQuestCompletionUI@@6B@	0125589c	28	2	005e41e0	wrong length		CTCQuestCompletionUI:1
+??_7CTCScriptedControl@@6B@	012658e4	28	1	007156b0	wrong function	slot 0: ??_GCTCScriptedControl@@UAEPAXI@Z: name shifted, retail 00719c50	CTCBase:2 __purecall:2 :1
+??_7CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@6B@	012de9c8	7	3	00df8890	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df8940	CEntityScriptBase:3
+??_7CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@6B@	012de92c	7	3	00df7f90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df8040	CEntityScriptBase:6
+??_7CTE_BanditLeader@CQ_TraderEscortScript@NScript@@6B@	012df5e0	7	2	00e03500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e035b0	CEntityScriptBase:2
+??_7CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@6B@	012f440c	7	2	00ee1400	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee14b0	CEntityScriptBase:2
+??_7CTH_Maze@CV_TravellingHeroesScript@NScript@@6B@	012f4278	7	3	00ee0060	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0110	CEntityScriptBase:5
+??_7CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@6B@	012f42b0	7	1	00ee02c0	wrong length	slot 0: ?v00@CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEXXZ: name shifted, retail 00ee1be0	CTH_SnowTroll:1
+??_7CTH_Thunder@CV_TravellingHeroesScript@NScript@@6B@	012f425c	7	2	00edff70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0020	CEntityScriptBase:4
+??_7CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@6B@	012f41a8	7	3	00edf2b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00edf360	CEntityScriptBase:5
+??_7CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@6B@	012f4208	7	3	00edf910	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00edf9c0	CEntityScriptBase:5
+??_7CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@6B@	012f439c	7	3	00ee0b60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0c10	CEntityScriptBase:5
+??_7CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@6B@	012f42cc	7	3	00ee03e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0490	CEntityScriptBase:5
+??_7CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@6B@	012f42e8	7	3	00ee04d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0580	CEntityScriptBase:5
+??_7CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@6B@	012f4438	7	3	00ee1af0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee1ba0	CEntityScriptBase:5
+??_7CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@6B@	012f4364	7	3	00ee0930	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee09e0	CEntityScriptBase:5
+??_7CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@6B@	012f4304	7	3	00ee05c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0670	CEntityScriptBase:5
+??_7CTH_Whisper@CV_TravellingHeroesScript@NScript@@6B@	012f4294	7	3	00ee0150	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee0200	CEntityScriptBase:5
+??_7CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@6B@	012f3e94	7	5	00edc1d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00edc720	CEntityScriptBase:13
+??_7CTOL_AltarGood@CV_TempleOfLightScript@NScript@@6B@	012f3eb0	7	3	00edc2d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00edc380	CEntityScriptBase:3
+??_7CTalkingTrader1@CV_SickChildScript@NScript@@6B@	012f216c	7	2	00ecbc80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ecbd50	CEntityScriptBase:2
+??_7CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c3418	7	3	00cdfd40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cdfdf0	CEntityScriptBase:5
+??_7CTauntingBandit@CV_BanditTollScript@NScript@@6B@	012e4dd4	7	2	00e48de0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e48eb0	CEntityScriptBase:2
+??_7CTestGateSwitch@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c33e0	7	2	00cdf930	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00cdf9e0	CEntityScriptBase:2
+??_7CTestMan@CMarkTestScriptsScript@NScript@@6B@	012f6d54	7	2	00efcb70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efcc20	CEntityScriptBase:2
+??_7CTestPerson@CPersonalScript_EmptyScript@NScript@@6B@	012f6534	7	3	00ef4a60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef4b10	CEntityScriptBase:3
+??_7CTestPos@CPersonalScript_EmptyScript@NScript@@6B@	012f63d0	7	3	00ef3740	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef37f0	CEntityScriptBase:6
+??_7CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@6B@	012de5ac	7	4	00df4730	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00df47e0	CEntityScriptBase:7
+??_7CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@6B@	012cc708	7	3	00d2fdc0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d2fe70	CEntityScriptBase:3
+??_7CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@6B@	012cf6c4	7	3	00d509d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d50a80	CEntityScriptBase:3
+??_7CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@6B@	012d030c	7	3	00d565c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d56670	CEntityScriptBase:3
+??_7CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	012cf83c	7	2	00d51e20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d51ed0	CEntityScriptBase:2
+??_7CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@6B@	012d09d8	7	3	00d5abe0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d5ac90	CEntityScriptBase:3
+??_7CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@6B@	012d1070	7	3	00d5dde0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d5de90	CEntityScriptBase:3
+??_7CThunder@CV_HeroDuelScript@NScript@@6B@	012ed1ac	7	4	00e996b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e99760	CEntityScriptBase:7
+??_7CTollBandit@CV_BanditTollScript@NScript@@6B@	012e4d88	7	3	00e48b40	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e48bf0	CEntityScriptBase:5
+??_7CTortureDoorCourtyard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc4ac	7	3	00dd8ae0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8b90	CEntityScriptBase:3
+??_7CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@6B@	012dded0	7	3	00deef00	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00deefb0	CEntityScriptBase:3
+??_7CTortureDoorPassage@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc468	7	3	00dd88d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dd8980	CEntityScriptBase:3
+??_7CTourGuideFollower@CV_TourGuideScript@NScript@@6B@	012f5160	7	3	00ee4cf0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee4da0	CEntityScriptBase:3
+??_7CTourGuideGuide@CV_TourGuideScript@NScript@@6B@	012f511c	7	4	00ee4bb0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee4c60	CEntityScriptBase:7
+??_7CTraderComment@CQ_TraderEscortScript@NScript@@6B@	012df578	7	2	00e02c90	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e02d40	CEntityScriptBase:2
+??_7CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@6B@	012dec68	7	3	00dfb050	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dfb1b0	CEntityScriptBase:6
+??_7CTrappedMan@CPersonalScript_EmptyScript@NScript@@6B@	012f6128	7	3	00ef1d30	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef1de0	CEntityScriptBase:3
+??_7CTriggerCrate@CPersonalScript_EmptyScript@NScript@@6B@	012f6208	7	3	00ef2500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef25b0	CEntityScriptBase:3
+??_7CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@6B@	012ed644	7	4	00e9d700	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e9d7b0	CEntityScriptBase:7
+??_7CTrophiesIntroWatcher@CV_IntroductionToTrophiesScript@NScript@@6B@	012ed614	7	3	00e9cee0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e9cf90	CEntityScriptBase:3
+??_7CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@6B@	012f52c0	7	3	00ee7340	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ee73f0	CEntityScriptBase:3
+??_7CTyler@CV_FisticuffsClubScript@NScript@@6B@	012eb0c0	7	2	00e83570	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e836f0	CEntityScriptBase:6
+??_7CUndeadDude@CPersonalScript_EmptyScript@NScript@@6B@	012f6388	7	3	00ef33c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef3470	CEntityScriptBase:3
+??_7CUndeadFellow@CPersonalScript_EmptyScript@NScript@@6B@	012f64fc	7	3	00ef47c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef4870	CEntityScriptBase:3
+??_7CUndeadLieutenant@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012daa1c	7	2	00dc85c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc8670	CEntityScriptBase:4
+??_7CUndeadRisingBoss@CQ_UndeadRisingScript@NScript@@6B@	012dff80	7	3	00e0d130	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0d1e0	CEntityScriptBase:3
+??_7CUndeadRisingCentre@CQ_UndeadRisingScript@NScript@@6B@	012e000c	7	3	00e0d760	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0d810	CEntityScriptBase:3
+??_7CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@6B@	012dff34	7	3	00e0c970	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0ca20	CEntityScriptBase:3
+??_7CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@6B@	012dff64	7	3	00e0cf20	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0daa0	CEntityScriptBase:6
+??_7CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@6B@	012dffdc	7	3	00e0d590	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0d640	CEntityScriptBase:6
+??_7CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da8ac	7	2	00dc71c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00dc7270	CEntityScriptBase:2
+??_7CVO_OracleMarker@CV_OracleScript@NScript@@6B@	012f0cd8	7	3	00ebce80	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ebcf30	CEntityScriptBase:6
+??_7CVO_Woman@CV_OracleScript@NScript@@6B@	012f0e50	7	3	00ebe540	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ebe5f0	CEntityScriptBase:3
+??_7CV_AmbushScamScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_ArcheryCompetitionScript@NScript@@6B@	012e2ee4	5	1	00e32350	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e324a0	CScriptBase:1
+??_7CV_AssassinAttacksScript@NScript@@6B@	012e35b0	5	3	00e376d0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e37730	CScriptBase:12
+??_7CV_BanditCampPathScript@NScript@@6B@	012e4a9c	5	3	00e477f0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e46c40	CScriptBase:8 CV_BanditCampPathScript:1
+??_7CV_BanditTollScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_BeardyBaldyScript@NScript@@6B@	012e5790	5	3	00e542b0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e4f730	CScriptBase:12
+??_7CV_BodyGuardScript@NScript@@6B@	012e6e4c	5	3	00e62780	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e5d240	CScriptBase:8 CV_BodyGuardScript:1
+??_7CV_BookCollectingScript@NScript@@6B@	012e5efc	5	2	00e57aa0	wrong function	slot 0: ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z: name shifted, retail 00e57a80	CScriptBase:8 NScript:1 CV_BookCollectingScript:1
+??_7CV_BordelloScript@NScript@@6B@	012e38b0	5	3	00e398f0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e39aa0	CScriptBase:8
+??_7CV_ChapelOfEvilScript@NScript@@6B@	012e8080	5	3	00e6e230	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e69030	CScriptBase:12 CV_ChapelOfEvilScript:2
+??_7CV_ChickenKickingScript@NScript@@6B@	012e7318	5	3	00e68eb0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e628e0	CScriptBase:8 CV_ChickenKickingScript:1
+??_7CV_ExposeMayorScript@NScript@@6B@	012e96cc	5	3	00e7b2e0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e756d0	CScriptBase:8 CV_ExposeMayorScript:1
+??_7CV_FishermanScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_FishingCompetitionScript@NScript@@6B@	012ea478	5	3	00e7e110	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e7e150	CScriptBase:12
+??_7CV_FisticuffsClubScript@NScript@@6B@	012eaf14	5	3	00e81f60	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e820d0	CScriptBase:8
+??_7CV_GhostGrannyNecklaceScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_GuildMasterScript@NScript@@6B@	012ec138	5	3	00e92900	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e90790	CScriptBase:9 CV_GuildMasterScript:2
+??_7CV_HeroDollsScript@NScript@@6B@					some copies right		CScriptBase:5
+??_7CV_HeroDuelScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CV_HiddenBootyScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_KnotholeGladeGatesScript@NScript@@6B@	012ed9d4	5	3	00e9fbd0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00e9fc10	CScriptBase:6
+??_7CV_LostTraderScript@NScript@@6B@	012edce8	5	3	00ea2cf0	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00ea2d20	CScriptBase:8
+??_7CV_MayorsInvitationScript@NScript@@6B@	012f0528	5	3	00eb6b90	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00eb6cb0	CScriptBase:12
+??_7CV_MazeResearchScript@NScript@@6B@					some copies right		CScriptBase:7 CV_MazeResearchScript:1
+??_7CV_MurderTwistFinalScript@NScript@@6B@	012ef978	5	3	00eb6ab0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00eae980	CScriptBase:8 CV_MurderTwistFinalScript:1
+??_7CV_ParanoidWhispersScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_RandomPopulationSimScript@NScript@@6B@	012f12d8	5	4	00ec17e0	wrong function	slot 3: ?Init@CScriptBase@@MAEXXZ: wrong function 00cbd4d0, retail 00ec1810	CScriptBase:9
+??_7CV_RockTrollFirstEncounterScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_SickChildScript@NScript@@6B@	012f17dc	5	2	00ec53c0	wrong length	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ec5440	CScriptBase:8 CV_SickChildScript:2
+??_7CV_SingingStonesScript@NScript@@6B@	012f2b0c	5	3	00ed0e60	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ed0f50	CScriptBase:12
+??_7CV_StatueMasterScript@NScript@@6B@					some copies right		CScriptBase:2
+??_7CV_SwordInTheStoneScript@NScript@@6B@	012f301c	5	3	00ed4aa0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ed4b90	CScriptBase:8
+??_7CV_TalentlessBardScript@NScript@@6B@	012f3428	5	3	00edad10	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ed7790	CScriptBase:4
+??_7CV_TempleOfLightScript@NScript@@6B@					some copies right		CScriptBase:4
+??_7CV_TourGuideScript@NScript@@6B@	012f46b8	5	3	00ee6c50	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00ee4710	CScriptBase:4
+??_7CV_TravellingHeroesScript@NScript@@6B@	012f407c	5	3	00ee40f0	wrong function	slot 1: ?RegisterMain@CScriptBase@@MAEXXZ: wrong function 00cbd4b0, retail 00edec70	CScriptBase:8 CV_TravellingHeroesScript:1
+??_7CVictim@CQ_RansomVictimScript@NScript@@6B@	012dd1ac	7	2	00de1a50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de1b60	CEntityScriptBase:6
+??_7CVictimsBrother@CQ_RansomVictimScript@NScript@@6B@	012dd200	7	2	00de1e60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de1f70	CEntityScriptBase:4
+??_7CVictimsBrotherHelper@CQ_RansomVictimScript@NScript@@6B@	012dd21c	7	2	00de1fb0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de20c0	CEntityScriptBase:4
+??_7CVictimsFather@CQ_RansomVictimScript@NScript@@6B@	012dd190	7	2	00de18e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de19f0	CEntityScriptBase:6
+??_7CVictimsFatherGuard@CQ_RansomVictimScript@NScript@@6B@	012dd260	7	2	00de2500	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00de25d0	CEntityScriptBase:2
+??_7CVillager@CPersonalScript_EmptyScript@NScript@@6B@	012f6518	7	3	00ef48a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef49a0	CEntityScriptBase:6
+??_7CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@6B@					some copies right		CEntityScriptBase:3
+??_7CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@6B@	012e0e30	7	4	00e190a0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e19150	CEntityScriptBase:7
+??_7CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@					some copies right		CEntityScriptBase:7
+??_7CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@					some copies right		CEntityScriptBase:7
+??_7CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	012e0b28	7	4	00e16990	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e16a40	CEntityScriptBase:7
+??_7CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	012e0b44	7	4	00e16b50	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e16c00	CEntityScriptBase:7
+??_7CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	012e0a50	7	4	00e15750	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e15830	CEntityScriptBase:7
+??_7CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	012d4bd4	7	3	00d86560	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d86610	CEntityScriptBase:6
+??_7CWalker@CPersonalScript_EmptyScript@NScript@@6B@	012f63ec	7	3	00ef39c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef3a70	CEntityScriptBase:3
+??_7CWaspChaseWoman@CQ_WaspBossScript@NScript@@6B@	012e0408	7	3	00e10d70	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e10e20	CEntityScriptBase:3
+??_7CWaspHelper@CQ_WaspBossScript@NScript@@6B@	012e0284	7	4	00e0f7c0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e0f870	CEntityScriptBase:7
+??_7CWaspVictim@CQ_WaspBossScript@NScript@@6B@	012e0490	7	3	00e11580	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00e11630	CEntityScriptBase:3
+??_7CWaypointSpeedCheck@CQ_PrisonRaceScript@NScript@@6B@	012dca64	7	3	00ddc5e0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ddc690	CEntityScriptBase:3
+??_7CWhisperAlly@CQ_ArenaScript@NScript@@6B@	012f9d10	7	2	00f1b800	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00f1b8b0	CEntityScriptBase:2
+??_7CWhispie@CPersonalScript_EmptyScript@NScript@@6B@	012f5fe4	7	3	00ef15b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ef1660	CEntityScriptBase:3
+??_7CWillApprentice@CQ_GuildTrainingScript@NScript@@6B@	012ce348	7	3	00d43280	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d43330	CEntityScriptBase:3
+??_7CWillDummy@CQ_GuildTrainingScript@NScript@@6B@	012ce364	7	2	00d43360	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d43410	CEntityScriptBase:4
+??_7CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@6B@	012d1f60	7	4	00d68720	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00d687d0	CEntityScriptBase:7
+??_7CWiseVillager@CV_MayorsInvitationScript@NScript@@6B@	012f0610	7	3	00eb79f0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00eb7aa0	CEntityScriptBase:3
+??_7CWitch@CV_SickChildScript@NScript@@6B@	012f1a78	7	2	00ec7ff0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ec80c0	CEntityScriptBase:4
+??_7CWomanToAttract@CV_SickChildScript@NScript@@6B@	012f2404	7	2	00ecd2d0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00ecd380	CEntityScriptBase:6
+??_7Chenchmen@Cguy_scriptScript@NScript@@6B@	012f69b0	7	3	00efa0b0	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efa160	CEntityScriptBase:3
+??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	012f6a70	7	3	00efaa60	wrong function	slot 2: ?Init@CEntityScriptBase@@UAEXXZ: wrong function 00cdebb0, retail 00efab10	CEntityScriptBase:3
+??_7ScriptMethods@@6B@	01238c8c	79	7	0089f910	unclear	slot 0: ??_GScriptMethods@@UAEPAXI@Z: name shifted, retail 004ab170	:4

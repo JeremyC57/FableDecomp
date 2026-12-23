@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp
+index 1d5b86a..8dea967 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp
+@@ -28,6 +28,9 @@ public:
+     CQS_GuardianTrophyDealerInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQS_GuardianTrophyDealerInfoScript::CQS_GuardianTrophyDealerInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,120 @@
+1. 00f051b0 CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@6B@ +8
+   exe: table ['012f7e68'] -> 00f09530, list says 00f09530; row NScriptCQAmbushTradersScriptCATPhase3Guard_Init_00f09530.cpp
+   Leaf ?Init@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ
+   list name ?Init@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ
+   was ?Init@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void Init();']
+2. 004abf40 CScriptThing@@6B@ +58
+   exe: table ['01238c8c'] -> 004aab50, list says 004aab50; row CScriptThing_MsgIsHitByWithFlourish_004aab50.cpp
+   Leaf ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+   list name ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+   was ?VirtualSlot22@CScriptThing@@UAEXXZ
+   patch ['// MsgIsHitByWithFlourish']
+3. 00dbfdd0 COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@ +8
+   exe: table ['012d9f64'] -> 00dbfea0, list says 00dbfea0; row NScriptCQOakValeBanditRaidScriptCOakValeBanditRaidBandit_Init_00dbfea0.cpp
+   Leaf ?Init@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+   list name ?Init@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+   was ?Init@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void Init();']
+4. 00ee1af0 CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@6B@ +14
+   exe: table ['012f4438'] -> 00ee1bb0, list says 00ee1bb0; row NScriptCVTravellingHeroesScriptCTHTriggerNorthernWastes_OnPredicateFail_00ee1bb0.cpp
+   Leaf ?OnPredicateFail@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ
+   list name ?OnPredicateFail@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ
+   was ?OnPredicateFail@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void OnPredicateFail();']
+5. 00e3bad0 CMagicman@CV_BordelloScript@NScript@@6B@ +8
+   exe: table ['012e3b2c'] -> 00e3b060, list says 00e3b060; row NScriptCVBordelloScriptCMagicman_Init_00e3b060.cpp
+   Leaf ?Init@CMagicman@CV_BordelloScript@NScript@@EAEXXZ
+   list name ?Init@CMagicman@CV_BordelloScript@NScript@@EAEXXZ
+   was ?Init@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void Init();']
+6. 00deefa0 CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@6B@ +8
+   exe: table ['012dded0'] -> 00deefb0, list says 00deefb0; row NScriptCQSecretPassageScriptCTortureDoorCourtyard_Init_00deefb0.cpp
+   Leaf ?Init@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@EAEXXZ
+   list name ?Init@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@EAEXXZ
+   was ?Init@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void Init();']
+7. 00ed54d0 CScriptThing@@6B@ +c
+   exe: table ['01238c8c'] -> 004aa900, list says 004aa900; row CScriptThing_GetDataString_004aa900.cpp
+   Leaf ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+   list name ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+   was ?v03@CScriptThing@@UAEXXZ
+   patch ['header: virtual CCharString GetDataString() const;  // slot 3  0x004AA900']
+8. 00ef84d0 CScriptGameResourceObjectScriptedThingBase@@6B@ +28
+   exe: table ['0127094c'] -> 007e7360, list says 007e7360; row CScriptGameResourceObjectScriptedThingBase_ClearCommands_007e7360.cpp
+   Leaf ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+   list name ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+   was ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_
+   patch ['header: virtual void ClearCommands();  // slot 10  0x007E7360']
+9. 00d2c510 CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@6B@ +14
+   exe: table ['012cc320'] -> 00d2c500, list says 00d2c500; row NScriptCQEndGameFocalSitesScriptCBattleGuard_OnPredicateFail_00d2c500.cpp
+   Leaf ?OnPredicateFail@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+   list name ?OnPredicateFail@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+   was ?OnPredicateFail@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void OnPredicateFail();']
+10. 00dc8c80 CScriptThing@@6B@ +34
+   exe: table ['01238c8c'] -> 004aaa90, list says 004aaa90; row CScriptThing_GetCurrentStateGroupType_004aaa90.cpp
+   Leaf ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+   list name ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+   was ?t013@CScriptThing@@UAEXXZ
+   patch ['header: virtual EAIStateGroupType GetCurrentStateGroupType() const;  // slot 13  0x004AAA90']
+11. 00cf9210 CLadyGreyWifeManagerScript@NScript@@6B@ +c
+   exe: table ['012c6c10'] -> 00cf8970, list says 00cf8970; row NScriptCLadyGreyWifeManagerScript_Init_00cf8970.cpp
+   Leaf ?Init@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+   list name ?Init@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+   was ?Init@CScriptBase@@MAEXXZ
+   patch ['virtual void Init();']
+12. 00e1cfd0 CScriptThing@@6B@ +90
+   exe: table ['01238c8c'] -> 004aac80, list says 004aac80; row CScriptThing_MsgReceivedInventoryItem_004aac80.cpp
+   Leaf ?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ
+   list name ?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ
+   was ?t036@CScriptThing@@UAEXXZ
+   patch ['header: virtual bool MsgReceivedInventoryItem() const;  // slot 36  0x004AAC80']
+13. 00f0ef60 CScriptThing@@6B@ +8c
+   exe: table ['01238c8c'] -> 004aac60, list says 004aac60; row CScriptThing_MsgIsPresentedWithItem_004aac60.cpp
+   Leaf ?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z
+   list name ?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z
+   was ?t035@CScriptThing@@UAEXXZ
+   patch ['header: virtual bool MsgIsPresentedWithItem(CCharString&) const;  // slot 35  0x004AAC60']
+14. 00eff930 CScriptThing@@6B@ +78
+   exe: table ['01238c8c'] -> 004abf40, list says 004abf40; row CScriptThing_MsgWhoExpressedToMe_004abf40.cpp
+   Leaf ?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ
+   list name ?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ
+   was ?s030@CScriptThing@@UBEXXZ
+   patch ['header: virtual CScriptThing MsgWhoExpressedToMe() const;  // slot 30  0x004ABF40']
+15. 00df4730 CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@6B@ +14
+   exe: table ['012de5ac'] -> 00df47f0, list says 00df47f0; row NScriptCQTentacleKrakenBossFightScriptCTheKraken_OnPredicateFail_00df47f0.cpp
+   Leaf ?OnPredicateFail@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+   list name ?OnPredicateFail@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+   was ?OnPredicateFail@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void OnPredicateFail();']
+16. 00ef5200 CScriptThing@@6B@ +d4
+   exe: table ['01238c8c'] -> 004aaea0, list says 004aaea0; row CScriptThing_MsgAttackedWithBareHandsWithoutHittingAnything_004aaea0.cpp
+   Leaf ?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ
+   list name ?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ
+   was ?v053@CScriptThing@@UBEXXZ
+   patch ['header: virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const;  // slot 53  0x004AAEA0']
+17. 00eb6310 CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@ +14
+   exe: table ['012f00bc'] -> 00eb3d10, list says 00eb3d10; row CMurderTwistAssassin_OnPredicateFail_00eb3d10.cpp
+   Leaf ?OnPredicateFail@CMurderTwistAssassin@@
+   list name ?OnPredicateFail@CMurderTwistAssassin@@UAEXXZ
+   was ?OnPredicateFail@CEntityScriptBase@@UAEXXZ
+   patch ['virtual void OnPredicateFail();']
+18. 00f09cd0 CScriptThing@@6B@ +cc
+   exe: table ['01238c8c'] -> 004aae60, list says 004aae60; row CScriptThing_MsgHitFriendWithBareHands_004aae60.cpp
+   Leaf ?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ
+   list name ?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ
+   was ?t051@CScriptThing@@UAEXXZ
+   patch ['header: virtual bool MsgHitFriendWithBareHands() const;  // slot 51  0x004AAE60']
+19. 00eb88d0 CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@6B@ +10
+   exe: table ['012f0720'] -> 00eb9950, list says 00eb9950; row NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPersist_00eb9950.cpp
+   Leaf ?OnPersist@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXAAVCPersistContext@@@Z
+   list name ?OnPersist@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXAAVCPersistContext@@@Z
+   was ?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z
+   patch ['virtual void OnPersist(CPersistContext&);']
+20. 00e3e720 CScriptGameResourceObjectScriptedThingBase@@6B@ +4
+   exe: table ['0127094c'] -> 007e72c0, list says 007e72c0; row CScriptGameResourceObjectScriptedThingBase_Validate_007e72c0.cpp
+   Leaf ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+   list name ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+   was ?Validate@CBaseObject@@UBEXXZ
+   patch ['header: protected: virtual void Validate() const; public:  // slot 1  0x007E72C0']

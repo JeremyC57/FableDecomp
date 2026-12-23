@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSelfTerminateBase_CScriptModuleSelfTerminateBase_00854310.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSelfTerminateBase_CScriptModuleSelfTerminateBase_00854310.cpp
+index f77ff7b..334077d 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSelfTerminateBase_CScriptModuleSelfTerminateBase_00854310.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSelfTerminateBase_CScriptModuleSelfTerminateBase_00854310.cpp
+@@ -28,6 +28,15 @@ public:
+         POwner = 0;
+         PCameraManager = 0;
+     }
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;
+     CIntelligentPointer<const CThing> PThingOrigin;
+     C3DVector CoordOrigin;
+@@ -46,6 +55,8 @@ public:
+     CScriptModuleSelfTerminateBase(long duration);
+     long WFDuration;
+     long EndFrame;
++
++    virtual bool IsFinished() const;
+ };
+ }
+ void DestroyModule(NCameraModes::CScriptModuleSelfTerminateBase* p) { p->NCameraModes::CScriptModuleSelfTerminateBase::~CScriptModuleSelfTerminateBase(); }
+\ No newline at end of file

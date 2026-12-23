@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp
+index 25593ca..2fb35fc 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_scalardeletingdestructor_00de1b40.cpp b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_scalardeletingdestructor_00de1b40.cpp
+index 5381076..b0b992f 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_scalardeletingdestructor_00de1b40.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_scalardeletingdestructor_00de1b40.cpp
+@@ -49,6 +49,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

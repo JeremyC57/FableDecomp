@@ -1,0 +1,45 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp
+index 195c36c..2662863 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp
+@@ -60,6 +60,7 @@ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : D
+ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+     CScriptGameResourceObjectBase() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+     CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
+     CScriptGameResourceObjectScriptedThingBase() { }    // out of line 0x007E72A0
+@@ -67,6 +68,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
+     bool IsValid() const;                                 // 0x00CD23B9
+     void Release();                                     // 0x00CD2770
+     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+     CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
+@@ -113,17 +118,14 @@ public:
+ };
+ }
+ using NScript::CQ_MinionClifftopChaseScript;
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#include "engine/CPredicateBase.h"
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
+     CScriptThing m_thing;                              // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive() { }
+ };
+ }

@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp b/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
+index 4dc31ee..4b56369 100644
+--- a/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
++++ b/rebuild/src/compiled/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp
+@@ -27,8 +27,13 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:        // vta
+     virtual ~CScriptGameResourceObjectBase() {}
+ };
+ struct CScriptThingImp;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+     CCountedPointer<CScriptThingImp> PImp;                  // +0x08
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ struct CMovieImpPointer {
+     void* Data;

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPredicateFail_00eb88d0.cpp b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPredicateFail_00eb88d0.cpp
+index 04fbd4e..fb3869e 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPredicateFail_00eb88d0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_OnPredicateFail_00eb88d0.cpp
+@@ -48,6 +48,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

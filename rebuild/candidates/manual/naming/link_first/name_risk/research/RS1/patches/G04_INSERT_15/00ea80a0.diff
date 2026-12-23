@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
+index a2ee86c..03154ab 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
+@@ -83,10 +83,14 @@ public:   // vtable 0x012EE444
+     bool BookRead;                                 // +0x49
+     CScriptThing Sword;                            // +0x4c
+     CRetailMap<0x18> cs_flags;                     // +0x58
+-    virtual void v00();
++    
+     CV_MazeResearchScript(void* data, CGameScriptInterface* game);
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CV_MazeResearchScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ using NScript::CV_MazeResearchScript;

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
+index 20d7760..3c9e992 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
+@@ -36,6 +36,10 @@ public:
+     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
+     CTimer        CommentaryTimer;                            // +0x54
+     unsigned char _tail[0x4];                           // members after the timer
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CQ_SummoningTheShipScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

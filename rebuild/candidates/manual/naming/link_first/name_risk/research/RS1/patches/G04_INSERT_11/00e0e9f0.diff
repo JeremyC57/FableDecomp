@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
+index 0772105..1c6f426 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
+@@ -35,6 +35,11 @@ public:
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x58 - 0x48];          // POD members up to the timer
+     CTimer        ReachedWaspHelper;                            // +0x58
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_WaspBossScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_scalardeletingdestructor_005ed3e0.cpp b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_scalardeletingdestructor_005ed3e0.cpp
+index 6a63d23..61c3b43 100644
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_scalardeletingdestructor_005ed3e0.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_scalardeletingdestructor_005ed3e0.cpp
+@@ -40,11 +40,22 @@ public:
+         POwner = 0;
+         PCameraManager = 0;
+     }
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+ };
+ class CScriptModuleGoToLookInDirection : public CScriptModuleBase {   // Ego_r.pdb
+ public:
+     C3DVector GoTo;                                       // +0x4C
+     C3DVector LookDirection;                              // +0x58
++
++    virtual void Update();
+ };
+ }
+ NCameraModes::CScriptModuleGoToLookInDirection* MakeCScriptModuleGoToLookInDirection() { return new NCameraModes::CScriptModuleGoToLookInDirection; }

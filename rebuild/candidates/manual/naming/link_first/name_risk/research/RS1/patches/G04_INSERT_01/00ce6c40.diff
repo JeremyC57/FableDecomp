@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
+index 9a1cf85..89a8644 100644
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
+@@ -19,6 +19,9 @@ public:
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     CCharString CurrentQuest;                        // +0x48 (Ego_r.pdb +0x5c; default ctor 0x0099E4B0)
+     unsigned char _members4c[0x50 - 0x4c];    // +0x4c (the script's own members; retail sizeof 0x50)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
+ };
+ CScriptBase* __fastcall CHeroBoastsScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

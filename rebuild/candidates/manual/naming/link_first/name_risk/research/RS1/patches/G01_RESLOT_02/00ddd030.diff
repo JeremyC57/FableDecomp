@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
+index 40e87f1..df43946 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
+@@ -73,10 +73,15 @@ struct CBaseObjectDtor {
+ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+     CCountedPointerWords PImp;
+     CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void s001();
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+     bool IsValid() const;                                // 0x00CD23B9
+     void Release();                                    // 0x00CD2770

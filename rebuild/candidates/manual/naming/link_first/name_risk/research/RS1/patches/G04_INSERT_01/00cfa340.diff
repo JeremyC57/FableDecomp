@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp b/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp
+index c5610e5..4a5a1fe 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp
+@@ -242,6 +242,11 @@ class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+     CCharString SpySpeechSentryRandom[5];                   // +0x1A4
+     std::map<CCharString, bool> CSFlagMap;                  // +0x1B8
+     std::vector<TeleportData> TeleportInfo;                 // +0x1C4
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF9350
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPNymphTrigger_scalardeletingdestructor_00ded360.cpp b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPNymphTrigger_scalardeletingdestructor_00ded360.cpp
+index 93141d2..0f2a6ee 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPNymphTrigger_scalardeletingdestructor_00ded360.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPNymphTrigger_scalardeletingdestructor_00ded360.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

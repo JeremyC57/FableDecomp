@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_GetParentScript_00ddc370.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_GetParentScript_00ddc370.cpp
+index d46bdbe..ff8fb8f 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_GetParentScript_00ddc370.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_GetParentScript_00ddc370.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

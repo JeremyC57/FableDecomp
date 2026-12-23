@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp
+index 0a9eef7..59a4116 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp
+@@ -101,6 +101,11 @@ public:
+     bool ShownCombatFlourishTutorial;                   // +0x8a
+     bool WhisperInCutscene;                             // +0x8b
+     CCrateTeamManager Teams[2];                         // +0x8c (Ego_r.pdb +0xa4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ }
+ 

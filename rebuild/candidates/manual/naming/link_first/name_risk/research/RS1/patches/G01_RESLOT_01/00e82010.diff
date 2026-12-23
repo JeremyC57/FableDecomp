@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_Init_00e82010.cpp b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_Init_00e82010.cpp
+index f18a518..d984064 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_Init_00e82010.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_Init_00e82010.cpp
+@@ -23,6 +23,7 @@ struct SScriptThingInfo {                          // the counted block behind C
+     void* m_pObject;                               // +8
+ };
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+     void* PImp_Data;                               // +0x04
+     SScriptThingInfo* PImp_Info;                   // +0x08
+@@ -58,6 +59,10 @@ class CScriptThing : public CBaseClass { public:                      // vtable
+         }
+         return *this;
+     }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ 
+ namespace NScript {

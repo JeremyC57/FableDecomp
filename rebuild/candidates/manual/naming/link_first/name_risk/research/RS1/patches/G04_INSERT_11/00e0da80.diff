@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_scalardeletingdestructor_00e0da80.cpp b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_scalardeletingdestructor_00e0da80.cpp
+index 5b1c948..169d6bc 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_scalardeletingdestructor_00e0da80.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_scalardeletingdestructor_00e0da80.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8100.cpp b/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8100.cpp
+index e25866d..26b2ea6 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8100.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8100.cpp
+@@ -90,8 +90,11 @@ public:
+     CScriptGameResourceObjectScriptedThingBase v5; // +0xac
+     CScriptGameResourceObjectScriptedThingBase v6; // +0xbc
+     CScriptGameResourceObjectScriptedThingBase v7; // +0xcc
+-    virtual void v00();
++    
+     CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
+ };
+ }
+ NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

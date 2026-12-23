@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e542b0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e542b0.cpp
+index 3c1415f..4044ff4 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e542b0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e542b0.cpp
+@@ -56,6 +56,11 @@ public:
+     CTimer      RandomSpeechTimer;                  // +0x74
+     CCharString RandomSpeech[10];                   // +0x78
+     enum { } BeardyBaldyPhase;                      // +0xa0 (Ego_r: <unnamed-type-BeardyBaldyPhase>; enumerators not recovered)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ FABLE_STATIC_ASSERT(sizeof(CV_BeardyBaldyScript) == 0xa4);
+ 

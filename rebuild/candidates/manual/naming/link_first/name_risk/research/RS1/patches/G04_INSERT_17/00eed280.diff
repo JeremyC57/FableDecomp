@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp
+index fcfbcf0..be577b5 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp
+@@ -28,6 +28,8 @@ public:
+     CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CPersonalScript_alextestScript::CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CalextestData>(data, game)

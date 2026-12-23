@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
+index b99568d..adeebc9 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
+@@ -99,6 +99,15 @@ namespace NCameraModes {
+ class CScriptModuleBase { public:
+     CScriptModuleBase();                                                        // 0x005ED070
+     virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;                                      // +0x04
+     CIntelligentPointer<const CThing> PThingOrigin;                             // +0x0C
+     C3DVector CoordOrigin;                                                      // +0x14
+@@ -114,6 +123,8 @@ class CScriptModuleGoToLookAt : public CScriptModuleBase { public:
+     CScriptModuleGoToLookAt(const C3DVector& goTo, const C3DVector& lookAt)
+         : CScriptModuleBase(), m_pLookAtThing(), m_goToPosition(goTo), m_lookAtPosition(lookAt) { }
+     virtual ~CScriptModuleGoToLookAt();
++    virtual void Update();
++
+     CIntelligentPointer<const CThing> m_pLookAtThing;                           // +0x4C (vtable 0x01237F1C)
+     C3DVector m_goToPosition;                                                   // +0x54
+     C3DVector m_lookAtPosition;                                                 // +0x60
+@@ -122,6 +133,9 @@ class CScriptModuleFullTransition : public CScriptModuleBase { public:
+     CScriptModuleFullTransition(const C3DVector& lookTo1, const C3DVector& lookFrom1, const C3DVector& lookTo2,
+                                               const C3DVector& lookFrom2, long frames);   // 0x008525F0
+     unsigned char _pad4c[0x80 - 0x4c];
++
++    virtual void Update();
++    virtual void OnInitLeaf();
+ };
+ }
+ 

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScriptCEndGameSister_Alloc_00d2fc00.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScriptCEndGameSister_Alloc_00d2fc00.cpp
+index 508bef8..8e68cd4 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScriptCEndGameSister_Alloc_00d2fc00.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScriptCEndGameSister_Alloc_00d2fc00.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

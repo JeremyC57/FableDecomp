@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScriptCWBWWWhiteBalverine_scalardeletingdestructor_00e191c0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScriptCWBWWWhiteBalverine_scalardeletingdestructor_00e191c0.cpp
+index 51d256a..7f0c1f2 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScriptCWBWWWhiteBalverine_scalardeletingdestructor_00e191c0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScriptCWBWWWhiteBalverine_scalardeletingdestructor_00e191c0.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

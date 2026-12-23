@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_scalardeletingdestructor_00df40c0.cpp b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_scalardeletingdestructor_00df40c0.cpp
+index 9c16fd7..baf7cb5 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_scalardeletingdestructor_00df40c0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_scalardeletingdestructor_00df40c0.cpp
+@@ -33,6 +33,10 @@ public:
+     CQ_SummoningTheShipScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        CommentaryTimer;                            // +0x54
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ 
+ CQ_SummoningTheShipScript::CQ_SummoningTheShipScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

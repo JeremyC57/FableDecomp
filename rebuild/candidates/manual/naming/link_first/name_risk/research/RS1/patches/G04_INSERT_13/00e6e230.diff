@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
+index f2a1893..6ddef61 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
+@@ -20,6 +20,11 @@ public:
+     unsigned char _members48[0x88 - 0x48];        // +0x48 (the script's own members before TortureSound)
+     CCharString TortureSound;                        // +0x88 (Ego_r.pdb +0x9c; default ctor 0x0099E4B0)
+     unsigned char _members8c[0x90 - 0x8c];    // +0x8c (the script's own members; retail sizeof 0x90)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CV_ChapelOfEvilScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

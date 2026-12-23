@@ -1,0 +1,124 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index 6ce130e2a3..e25227d8b1 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -38,6 +38,11 @@ KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, sid
+                                                      leafeq-equal; pk_all gains no NEQ on either. Home and thin row prove or revert together.
+                                                      The kit's NOHOME_BOOK.tsv books each home's ??_G copy at the ??_G row's address (addr: shape).
+ --pickany: rule 4 (owner 2026-12-18): a pick-any copy against a strong home may also become a declaration (off by default).
++--model MODEL.tsv (optional; class tables of the script classes, 2026-12-23): rows (first column) whose edit changes only what a local class
++                                                     declares (the slots of its class table). Nothing is respelt in them, so there is no pair; the unchanged self
++                                                     is proven like any other: objeq, or leafeq with the self as its own pair (LEAFEQ.tsv takes the line). A row
++                                                     outside the file is reverted as before. The build does NOT judge the tables: vtgate2 / vtbetter do (gate step
++                                                     6), so run them before the hand-over. The file may name rows this build does not change.
+ --pk-debt PKD.tsv (optional; coordinator ruling 2026-12-18, EXTRA_RULES "unreferenced pick-any debt copy", P3_CTS_1): lines `address symbol
+ emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused only when (a) nothing refers to it but its own `.debug$F` /
+ associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
+@@ -439,6 +444,8 @@ def build(a):
+     ssl_ = self_lines(); pl_ = planned(rows, L, hand, P_, ssl_, ent, fun_); stop_stale(rows, pl_[0], pl_[1], ent)
+     nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
+     num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
++    model, merr = read_model(a.model) if a.model else (set(), '')
++    if merr: sys.exit('--model: ' + merr)
+     if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
+     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
+     tgt_of = collections.defaultdict(set); wit = {}
+@@ -754,7 +761,7 @@ def build(a):
+             if not P_.get(o + '#self') and new == _lf: ln['fs'] = 'y'   # the parent's own name in a funclet row: the self of the leafeq proof only, no self line
+             mp.append((old, new, ln)); seen.add((old, new))
+         if o in fun_: mp = unwind_self(o, P_.get(o + '#self') or ssl_.get(o), selfs, ent, hs, ns, mp)
+-        if not mp and o not in eqd and o not in num: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
++        if not mp and not pairless(o, eqd, num, model): revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+         for x, p, ln in mp:
+@@ -796,7 +803,7 @@ def build(a):
+         elif r.returncode != 0:
+             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+             if selfm is None: selfm, calls = leafeq_plan(mp, _hs)   # a funclet row without a self line
+-            if o in num: selfm, calls = leafeq_plan(mp, _hs, True)   # the unchanged self needs no pair
++            if o in num or o in model: selfm, calls = leafeq_plan(mp, _hs, True)   # the unchanged self needs no pair
+             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
+                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
+                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
+@@ -1247,6 +1254,19 @@ def leafeq_plan(mp, hs, alone=False):
+     if not selfm and (calls or alone) and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+     return (selfm[0] if len(selfm) == 1 else None), calls
+ 
++def read_model(p):
++    """--model lines (first column the row address, a header line and further columns allowed): ({address}, error)"""
++    out = set()
++    for i, l in enumerate(open(p, encoding='utf-8').read().splitlines()):
++        a_ = l.split('\t')[0].strip().lower().replace('0x', '')
++        if not l.strip() or l.startswith('#') or (i == 0 and a_ in ('row', 'address')): continue
++        if not re.fullmatch(r'[0-9a-f]{8}', a_): return set(), 'line %d: the first column is not an 8-digit address' % (i + 1)
++        out.add(a_)
++    return out, ''
++def pairless(o, eqd, num, model):
++    """may row o be proven although the kit respells nothing in it? A changed header reaches it, NUMBER_SYMBOL.tsv names it, or --model does"""
++    return o in eqd or o in num or o in model
++
+ def read_pkd(p):
+     """--pk-debt lines (address symbol emitter): ([(address, symbol, emitter)], error)"""
+     out = []
+@@ -1468,7 +1488,7 @@ def verify_moves(out, tch, selfs, pred):
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
++    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_model_flag.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_model_flag.py
+new file mode 100644
+index 0000000000..4e49f84b6a
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_model_flag.py
+@@ -0,0 +1,46 @@
++#!/usr/bin/env python3
++"""test_model_flag.py: unit tests of respell_batch --model (class tables of the script classes, 2026-12-23): a row whose edit changes only
++what a local class declares respells nothing, so it has no kit pair.
++  M1  read_model: header and further columns allowed; a first column that is no address is refused
++  M2  pairless: a row in --model is not reverted for having no pair; a row outside it is, as before; a changed header and NUMBER_SYMBOL.tsv
++      keep their own exemption
++  M3  the proof of such a row: its unchanged self is its own pair (leafeq_plan), and the real kit/leafeq.py passes an object whose class table
++      changed and refuses one whose own function changed (bytes, or a call target) - also for a row in --model
++  M4  the build wiring (static checks): the revert goes through pairless, --model never skips the proof
++Synthetic COFF objects; no compiler. Run: python3 test_model_flag.py [-v]"""
++import os, subprocess, sys, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++import test_pk_debt_flag as T   # noqa: E402  its synthetic COFF writer; it also changes to the repo root
++RB = T.RB; SELF = '??_GCGhost@CQ_Script@NScript@@UAEPAXI@Z'; TABLE = '??_7CGhost@CQ_Script@NScript@@6B@'
++def tu(name, slots, raw=b'\x90' * 8, call='??1CGhost@CQ_Script@NScript@@UAE@XZ'):
++    return T.obj(name, [dict(name='.text', leaf=SELF, raw=raw, relocs=[call]), dict(name='.rdata', leaf=TABLE, raw=b'\0' * 4 * len(slots), relocs=slots)])
++S0 = ['?Init@CEntityScriptBase@@UAEXXZ', SELF]; S1 = ['?Init@CGhost@CQ_Script@NScript@@EAEXXZ', SELF]
++
++class Model(unittest.TestCase):
++    def w(self, text):
++        p = os.path.join(T.TMP, 'model_%d.tsv' % abs(hash(text))); open(p, 'w').write(text); return p
++    def test_M1(self):
++        self.assertEqual(RB.read_model(self.w('row\tgroup\n00CF88C0\tG04\n0x00cfbdd0\n\n')), ({'00cf88c0', '00cfbdd0'}, ''))
++        self.assertIn('line 2', RB.read_model(self.w('row\nCGhost\n'))[1])
++    def test_M2(self):
++        self.assertTrue(RB.pairless('00cf88c0', set(), {}, {'00cf88c0'}))
++        self.assertFalse(RB.pairless('00cfbdd0', set(), {}, {'00cf88c0'}))
++        self.assertFalse(RB.pairless('00cfbdd0', set(), {}, set()))
++        self.assertTrue(RB.pairless('00cfbdd0', {'00cfbdd0'}, {}, set())); self.assertTrue(RB.pairless('00cfbdd0', set(), {'00cfbdd0': []}, set()))
++    def test_M3(self):
++        self.assertEqual(RB.leafeq_plan([], SELF, True), ((SELF, SELF), [])); self.assertEqual(RB.leafeq_plan([], SELF), (None, []))
++        mp = os.path.join(T.TMP, 'model.map'); open(mp, 'w').write('old\tnew\n')
++        run = lambda new: subprocess.run([sys.executable, os.path.join(RB.KT, 'leafeq.py'), '--retail-addr', '00cf88c0', head, new, SELF, SELF, mp], capture_output=True, text=True)
++        head = tu('m_head.obj', S0); r = run(tu('m_slots.obj', S1)); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++        for bad in (tu('m_bytes.obj', S1, raw=b'\x90' * 7 + b'\xc3'), tu('m_call.obj', S1, call='??1CEntityScriptBase@@UAE@XZ')):
++            r = run(bad); self.assertNotEqual(r.returncode, 0); self.assertIn('FAIL', r.stdout)
++    def test_M4(self):
++        t = open(os.path.join(HERE, 'respell_batch.py')).read()
++        self.assertIn("ap.add_argument('--model', default='')", t)
++        self.assertEqual(t.count("if not mp and not pairless(o, eqd, num, model): revert("), 1)
++        self.assertIn("if o in num or o in model: selfm, calls = leafeq_plan(mp, _hs, True)", t)
++        body = t[t.index('        # 3. proof\n'):t.index('        ok.append(o)\n        for x, p, ln in mp:')]
++        self.assertEqual(body.count('in model'), 1)   # between the proof and the acceptance --model is asked once: for the pair, never to pass a failure
++
++if __name__ == '__main__':
++    unittest.main()

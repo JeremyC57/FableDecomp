@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCGameflowAssistanceScript_scalardeletingdestructor_00cf0680.cpp b/rebuild/src/compiled/00/cf/NScriptCGameflowAssistanceScript_scalardeletingdestructor_00cf0680.cpp
+index e45fa0d..bbfc8e2 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCGameflowAssistanceScript_scalardeletingdestructor_00cf0680.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCGameflowAssistanceScript_scalardeletingdestructor_00cf0680.cpp
+@@ -24,6 +24,9 @@ public:
+     CGameflowAssistanceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CGameflowAssistanceScript::CGameflowAssistanceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

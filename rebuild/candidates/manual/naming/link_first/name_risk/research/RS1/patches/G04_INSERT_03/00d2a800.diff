@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_scalardeletingdestructor_00d2a800.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_scalardeletingdestructor_00d2a800.cpp
+index 4674072..13457dc 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_scalardeletingdestructor_00d2a800.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_scalardeletingdestructor_00d2a800.cpp
+@@ -24,6 +24,9 @@ public:
+     CQ_EndGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_EndGameScript::CQ_EndGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

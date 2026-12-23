@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp
+index de0f817..874773f 100644
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_ExposeMayorScript {
+ public:
+     CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_ExposeMayorScript();                    // 0x00E7B2E0 (??1CV_ExposeMayorScript@NScript@@UAE@XZ)
++    virtual ~CV_ExposeMayorScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                    // 0x00E7B2E0 (??1CV_ExposeMayorScript@NScript@@UAE@XZ)
+ };
+ }
+ 

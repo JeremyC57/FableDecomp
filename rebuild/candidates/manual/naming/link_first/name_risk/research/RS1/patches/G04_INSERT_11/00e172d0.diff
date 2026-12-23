@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScriptCWBGuard2_GetParentScript_00e172d0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScriptCWBGuard2_GetParentScript_00e172d0.cpp
+index 03dcd06..da8c6f7 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScriptCWBGuard2_GetParentScript_00e172d0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScriptCWBGuard2_GetParentScript_00e172d0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_scalardeletingdestructor_00cdfe10.cpp b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_scalardeletingdestructor_00cdfe10.cpp
+index 75b02d5..ab9afc7 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_scalardeletingdestructor_00cdfe10.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_scalardeletingdestructor_00cdfe10.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

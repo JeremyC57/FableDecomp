@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_scalardeletingdestructor_00d3aff0.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_scalardeletingdestructor_00d3aff0.cpp
+index 481a82c..38d5ef8 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_scalardeletingdestructor_00d3aff0.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_scalardeletingdestructor_00d3aff0.cpp
+@@ -6,10 +6,16 @@
+ // Shape: the class's destructor is user-declared and out of line (one slot-0 entry); the vtable (and so this ??_G) is emitted by the
+ //   construction helper below, as the landed ??_G rows 0x008C37C0 / 0x00BB6520 are. The helper is not retail code.
+ void __cdecl operator delete(void* p);                       // 0x00BFE9BC
++class CPersistContext;
+ namespace NScript {
+ class CQ_FireHeartScript {                               // Ego_r.pdb; only the slot-0 destructor matters here
+ public:
+-    virtual ~CQ_FireHeartScript();                       // 0x00D3B010 (??1CQ_FireHeartScript@NScript@@UAE@XZ)
++    virtual ~CQ_FireHeartScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                       // 0x00D3B010 (??1CQ_FireHeartScript@NScript@@UAE@XZ)
+ };
+ }
+ void* MakeOne_00d3aff0()

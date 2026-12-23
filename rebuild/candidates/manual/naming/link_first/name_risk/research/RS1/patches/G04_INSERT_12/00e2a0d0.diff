@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_scalardeletingdestructor_00e2a0d0.cpp b/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_scalardeletingdestructor_00e2a0d0.cpp
+index 0529b30..f6643ea 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_scalardeletingdestructor_00e2a0d0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_scalardeletingdestructor_00e2a0d0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp
+index a622553..2ead30a 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp
+@@ -45,9 +45,14 @@ public:            // vtable 0x012D3994
+     long m_value5c;                                  // +0x5c
+     long m_value60;                                  // +0x60
+     long m_value64;                                  // +0x64
+-    virtual void v00();
++    
+     CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CQ_HeroSoulsArenaScript();    // ??1CQ_HeroSoulsArenaScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ }
+ using NScript::CQ_HeroSoulsArenaScript;

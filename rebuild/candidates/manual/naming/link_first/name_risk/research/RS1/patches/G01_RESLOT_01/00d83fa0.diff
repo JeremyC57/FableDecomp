@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp
+index 49cb479..91bfa9c 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp
+@@ -55,9 +55,12 @@ template <class T> class CCountedPointer { public:
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ #include "engine/C3DVector.h"
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+-    virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const;
+-    virtual const C3DVector& GetPos() const;   // slot 6 (+0x18)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
+@@ -73,17 +76,16 @@ class CScriptGameResourceObjectBase : public CBaseIntelligentPointer { public:
+ };
+ enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CPredicateBase.h"
++#undef FABLE_RETAIL_NSCRIPT
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
+     CScriptThing m_thing;                               // +0x04 (copied and destroyed out of line)
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive();
+ };
+ }

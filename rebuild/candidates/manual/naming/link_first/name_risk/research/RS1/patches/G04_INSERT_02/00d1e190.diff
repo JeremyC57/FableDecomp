@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_scalardeletingdestructor_00d1e190.cpp b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_scalardeletingdestructor_00d1e190.cpp
+index 33233cb..4a6cc76 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_scalardeletingdestructor_00d1e190.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_scalardeletingdestructor_00d1e190.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

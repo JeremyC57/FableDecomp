@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Alloc_00d88420.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Alloc_00d88420.cpp
+index 319ee0f..eea7dcd 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Alloc_00d88420.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Alloc_00d88420.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

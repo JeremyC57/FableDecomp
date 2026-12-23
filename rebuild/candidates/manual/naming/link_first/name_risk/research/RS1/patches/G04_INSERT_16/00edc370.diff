@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp
+index 67ed73e..8b6134e 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

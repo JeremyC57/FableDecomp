@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp
+index 776e284..36dd8c8 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp
+@@ -28,6 +28,8 @@ public:
+     CQ_BanditCampBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_BanditCampBossBattleScript::CQ_BanditCampBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

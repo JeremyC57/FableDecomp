@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp b/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp
+index bc9296e..0bcc921 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_HiddenBootyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_HiddenBootyScript::CV_HiddenBootyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

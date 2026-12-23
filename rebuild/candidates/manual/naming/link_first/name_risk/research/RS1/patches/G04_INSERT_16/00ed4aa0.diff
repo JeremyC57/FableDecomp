@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp
+index a0e2191..1ebe151 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp
+@@ -61,6 +61,11 @@ public:
+     CScriptThing CrowdMemberPullingNull;           // +0x70
+     CTimer       CrowdSwordTimer;                  // +0x7c
+     CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

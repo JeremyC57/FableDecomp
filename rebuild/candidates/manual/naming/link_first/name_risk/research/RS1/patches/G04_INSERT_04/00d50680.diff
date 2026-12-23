@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp
+index 3c54941..982eb95 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp
+@@ -28,6 +28,8 @@ public:
+     CQ_GuildTrainingDepartureScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_GuildTrainingDepartureScript::CQ_GuildTrainingDepartureScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

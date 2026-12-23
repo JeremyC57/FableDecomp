@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp
+index 7e4366d..8b3d731 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp
+@@ -233,6 +233,11 @@ class CQ_FireHeartScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { pub
+     bool  HasScytheCutscenePlayed;                          // +0x1A1
+     bool  KilledAllPrisoners;                               // +0x1A2
+     bool  FreedAllPrisoners;                                // +0x1A3
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D34470
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

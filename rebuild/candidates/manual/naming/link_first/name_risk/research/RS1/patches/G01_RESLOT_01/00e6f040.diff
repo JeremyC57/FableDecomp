@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp b/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp
+index 5c7a147..b097ea5 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp
+@@ -21,6 +21,7 @@ struct SScriptThingInfo {                                   // the counted block
+     void* m_pObject;                                        // +8
+ };
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+     void*             PImp_Data;                            // +0x04
+     SScriptThingInfo* PImp_Info;                            // +0x08
+@@ -37,6 +38,10 @@ class CScriptThing : public CBaseClass { public:                               /
+         PImp_Data = 0;
+         PImp_Info = 0;
+     }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ void __fastcall FadeOutAndKillEntity(const CScriptThing& thing, float seconds, bool kill, bool fadeIn);   // 0x00CBE716
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

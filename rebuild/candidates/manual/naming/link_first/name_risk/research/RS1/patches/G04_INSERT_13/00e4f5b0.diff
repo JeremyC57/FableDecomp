@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp b/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp
+index f17d0f0..74ce8a9 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBeardyBaldyScript_CVBeardyBaldyScript_00e4f5b0.cpp
+@@ -86,8 +86,13 @@ public:   // vtable 0x012E5790
+     CTimer RandomSpeechTimer;                      // +0x74
+     CCharString RandomSpeech[10];                  // +0x78
+     long BeardyBaldyPhase;                         // +0xa0
+-    virtual void v00();
++    
+     CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_BeardyBaldyScript;

@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp
+index 785b9fd..46873c8 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp
+@@ -37,6 +37,7 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable
+ };
+ 
+ struct CScriptThingImp;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
+     CCountedPointer<CScriptThingImp> PImp;              // +0x08
+     CScriptGameResourceObjectScriptedThingBase() {}
+@@ -47,6 +48,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
+         return *this;
+     }
+     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ 
+ struct CMovieImpPointer {

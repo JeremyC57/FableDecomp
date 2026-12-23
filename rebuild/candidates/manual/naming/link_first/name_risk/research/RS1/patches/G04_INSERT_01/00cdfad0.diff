@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_OnPredicateFail_00cdfad0.cpp b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_OnPredicateFail_00cdfad0.cpp
+index c86b3e7..2e66648 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_OnPredicateFail_00cdfad0.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_OnPredicateFail_00cdfad0.cpp
+@@ -46,6 +46,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

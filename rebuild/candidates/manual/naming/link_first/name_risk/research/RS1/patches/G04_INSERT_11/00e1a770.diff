@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
+index 268f47c..3da9f6d 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
+@@ -32,6 +32,10 @@ public:
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  WhiteBalverine;                            // +0x50
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CQ_WhiteBalverineWWScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

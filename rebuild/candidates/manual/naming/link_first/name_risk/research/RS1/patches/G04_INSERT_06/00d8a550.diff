@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp
+index 71dfaac..b5710d6 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

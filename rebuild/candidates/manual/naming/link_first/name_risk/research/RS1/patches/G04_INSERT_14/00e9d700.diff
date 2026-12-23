@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_Alloc_00e9d700.cpp b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_Alloc_00e9d700.cpp
+index 4950593..4f52f46 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_Alloc_00e9d700.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesBriarTrophy_Alloc_00e9d700.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

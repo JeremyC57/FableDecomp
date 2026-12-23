@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp
+index d5ad18c..d2fa378 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp
+@@ -46,9 +46,14 @@ public:            // vtable 0x012C9E68
+     long m_value88;                                  // +0x88
+     long m_value8c;                                  // +0x8c
+     long m_value90;                                  // +0x90
+-    virtual void v00();
++    
+     CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CQ_BountyHuntScript();    // ??1CQ_BountyHuntScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ }
+ using NScript::CQ_BountyHuntScript;

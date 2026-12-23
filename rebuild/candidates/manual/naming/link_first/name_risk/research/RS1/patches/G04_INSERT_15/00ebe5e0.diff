@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVOracleScriptCVOWoman_GetParentScript_00ebe5e0.cpp b/rebuild/src/compiled/00/eb/NScriptCVOracleScriptCVOWoman_GetParentScript_00ebe5e0.cpp
+index f9306a8..acc04d8 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVOracleScriptCVOWoman_GetParentScript_00ebe5e0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVOracleScriptCVOWoman_GetParentScript_00ebe5e0.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

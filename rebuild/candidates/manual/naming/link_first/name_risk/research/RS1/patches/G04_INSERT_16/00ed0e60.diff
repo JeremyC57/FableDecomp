@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScript_CV_SingingStonesScript_00ed0e60.cpp b/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScript_CV_SingingStonesScript_00ed0e60.cpp
+index a744607..7210e6d 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScript_CV_SingingStonesScript_00ed0e60.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScript_CV_SingingStonesScript_00ed0e60.cpp
+@@ -88,6 +88,11 @@ public:
+     bool                      DoorManAttackedByHero;     // +0x99
+     bool                      DoorManHasBribe;           // +0x9a
+     bool                      DoorManComplete;           // +0x9b
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ FABLE_STATIC_ASSERT(sizeof(CV_SingingStonesScript) == 0x9c);
+ 

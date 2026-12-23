@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp
+index 8e8e85a..3b07bb8 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_HeroDollsScript::CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

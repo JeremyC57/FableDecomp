@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp
+index 566b270..b0e978f 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp
+@@ -28,6 +28,8 @@ public:
+     CV_StatueMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CV_StatueMasterScript::CV_StatueMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp
+index 1f4bdc9..9ee4feb 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_GetParentScript_00d073e0.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp
+index 8053dd8..554cdbb 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp
+@@ -50,6 +50,10 @@ public:
+     CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+     virtual ~CQ_UndeadRisingScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CQ_UndeadRisingScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

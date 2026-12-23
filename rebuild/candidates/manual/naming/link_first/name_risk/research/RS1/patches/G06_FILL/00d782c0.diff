@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
+index cf0fe39..f1fa1d3 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CQ_HangingTreeGoodScript {
+ public:
+     CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CQ_HangingTreeGoodScript();                // 0x00D782E0 (??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ)
++    virtual ~CQ_HangingTreeGoodScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                // 0x00D782E0 (??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ)
+ };
+ }
+ 

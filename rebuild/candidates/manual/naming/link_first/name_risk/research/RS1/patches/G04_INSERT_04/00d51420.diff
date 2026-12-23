@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp
+index 642b448..4f366ac 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp
+@@ -28,6 +28,8 @@ public:
+     CQ_GuildTrainingPreMeleeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_GuildTrainingPreMeleeScript::CQ_GuildTrainingPreMeleeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

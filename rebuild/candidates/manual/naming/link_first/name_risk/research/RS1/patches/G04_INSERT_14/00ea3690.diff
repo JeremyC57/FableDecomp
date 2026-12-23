@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_scalardeletingdestructor_00ea3690.cpp b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_scalardeletingdestructor_00ea3690.cpp
+index 77b9a59..a1666ad 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_scalardeletingdestructor_00ea3690.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_scalardeletingdestructor_00ea3690.cpp
+@@ -50,6 +50,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

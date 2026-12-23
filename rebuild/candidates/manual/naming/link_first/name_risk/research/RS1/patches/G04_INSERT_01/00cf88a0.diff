@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_scalardeletingdestructor_00cf88a0.cpp b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_scalardeletingdestructor_00cf88a0.cpp
+index a169b97..eba9558 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_scalardeletingdestructor_00cf88a0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_scalardeletingdestructor_00cf88a0.cpp
+@@ -24,6 +24,8 @@ public:
+     CQ_ArenaHoldingScriptScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_ArenaHoldingScriptScript::CQ_ArenaHoldingScriptScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

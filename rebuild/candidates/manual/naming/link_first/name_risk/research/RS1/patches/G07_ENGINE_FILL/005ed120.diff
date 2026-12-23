@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed120.cpp b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed120.cpp
+index 778b132..69a77f8 100644
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed120.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed120.cpp
+@@ -29,6 +29,15 @@ public:
+         POwner = 0;
+         PCameraManager = 0;
+     }
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;
+     CIntelligentPointer<const CThing> PThingOrigin;
+     C3DVector CoordOrigin;

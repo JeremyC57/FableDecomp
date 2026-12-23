@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp
+index 5e11931..d7adc73 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp
+@@ -113,8 +113,13 @@ public:              // vtable 0x012C7798
+     bool         PauseCrowdChecker;                  // +0x114
+     bool         WhisperNeededForCutscene;           // +0x115
+     long         StopTimeIndex;                      // +0x118
+-    virtual void v00();
++    
+     CQ_ArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CQ_ArenaScript;

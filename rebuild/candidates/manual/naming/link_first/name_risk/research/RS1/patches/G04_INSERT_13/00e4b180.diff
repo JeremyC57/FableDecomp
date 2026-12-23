@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCGuildSealWarning_scalardeletingdestructor_00e4b180.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCGuildSealWarning_scalardeletingdestructor_00e4b180.cpp
+index 8c08bf8..593c92b 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCGuildSealWarning_scalardeletingdestructor_00e4b180.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCGuildSealWarning_scalardeletingdestructor_00e4b180.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

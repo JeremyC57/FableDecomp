@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp
+index 1fecc01..3094ac9 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp
+@@ -24,7 +24,10 @@ public:
+     void* Info;                                    // +0x04
+ protected:
+     CBaseObject();                                       // 0x0099A380
+-    virtual ~CBaseObject();                              // 0x0099A430
++    virtual ~CBaseObject();
++    public: virtual void Validate() const;
++protected:
++                              // 0x0099A430
+ };
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+@@ -61,7 +64,9 @@ namespace NTCScriptedControl {
+ class CScriptConversation : public CBaseObject {   // vtable 0x01265520, 8 bytes
+ public:
+     CScriptConversation() { }
+-    virtual ~CScriptConversation();                // 0x00718840 (??_G)
++    virtual ~CScriptConversation();
++    
++                // 0x00718840 (??_G)
+ };
+ }
+ 

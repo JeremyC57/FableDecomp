@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp
+index 564e2f1..2be18b6 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp
+@@ -73,8 +73,12 @@ public:   // vtable 0x012DDC30
+     CRetailMap<0x18> FlagMap;                      // +0x60 map<CCharString, bool>
+     CScriptGameResourceObjectScriptedThingBase minions[11];   // +0x6c
+     CScriptGameResourceObjectScriptedThingBase seh_Mother;   // +0x11c
+-    virtual void v00();
++    
+     CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ using NScript::CQ_SecretPassageScript;

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGGuard_scalardeletingdestructor_00d706c0.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGGuard_scalardeletingdestructor_00d706c0.cpp
+index 89aad05..4e23f2a 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGGuard_scalardeletingdestructor_00d706c0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGGuard_scalardeletingdestructor_00d706c0.cpp
+@@ -47,6 +47,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+ };
+ };
+ 

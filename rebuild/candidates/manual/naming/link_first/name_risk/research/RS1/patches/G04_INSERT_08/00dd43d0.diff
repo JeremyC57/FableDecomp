@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Alloc_00dd43d0.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Alloc_00dd43d0.cpp
+index 2f29e2c..b00cca2 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Alloc_00dd43d0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Alloc_00dd43d0.cpp
+@@ -54,6 +54,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+ };
+ };
+ 

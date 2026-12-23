@@ -1,0 +1,684 @@
+table	state	rows_with_a_wrong_copy	rows_left	rows	cause
+??_7?$CPersistContext_TransferableComponent@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@6B@	auto	1	0		
+??_7?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@6B@	hand	1	1	007ad6d0	HAND_ENGINE
+??_7?$CPersistContext_TransferableComponent@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@6B@	auto	1	0		
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	auto	1	0		
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	hand	2	1	00ef7060	HAND_PREDICATE
+??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	hand	3	2	00ef6fe0 00ef7060	HAND_PREDICATE
+??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@	hand	4	2	00ef6f40 00ef87d0	HAND_PREDICATE
+??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@	hand	8	5	00e86e60 00ef5c00 00ef5cb0 00ef6f40 00ef87d0	HAND_PREDICATE
+??_7?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@6B@	auto	1	0		
+??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@	auto	1	0		
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	hand	1	1	00f081e0	HAND_SPAWNED
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	hand	1	1	00f08e90	HAND_SPAWNED
+??_7?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@6B@	hand	1	1	00e04bd0	HAND_SPAWNED
+??_7CAC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@6B@	auto	2	0		
+??_7CAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@	auto	2	0		
+??_7CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@6B@	auto	3	0		
+??_7CAC_Owner@CV_ArcheryCompetitionScript@NScript@@6B@	auto	2	0		
+??_7CAIStateGroup_SeekScriptTarget@@6B@	hand	1	1	008ff53a	HAND_ENGINE
+??_7CAS_Ambusher@CV_AmbushScamScript@NScript@@6B@	auto	2	0		
+??_7CAS_Buddy@CV_AmbushScamScript@NScript@@6B@	auto	2	0		
+??_7CAS_Trickster@CV_AmbushScamScript@NScript@@6B@	auto	2	0		
+??_7CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	3	0		
+??_7CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CAT_BanditContact@CQ_AmbushTradersScript@NScript@@6B@	auto	5	0		
+??_7CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@6B@	auto	5	0		
+??_7CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@6B@	auto	5	0		
+??_7CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@6B@	auto	5	0		
+??_7CAT_Sentry@CQ_AmbushTradersScript@NScript@@6B@	auto	4	0		
+??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@	hand	1	1	00717bc0	HAND_ENGINE
+??_7CActionPlayAnimation@NTCScriptedControl@@6B@	hand	1	1	009034f0	HAND_ENGINE
+??_7CActionTalkBase@NTCScriptedControl@@6B@	hand	1	1	00717950	HAND_ENGINE
+??_7CActivateQuestDef@@6B@	hand	1	1	004d5056	HAND_ENGINE
+??_7CAppleGirl@CQ_GuildTrainingScript@NScript@@6B@	auto	4	0		
+??_7CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@6B@	auto	5	0		
+??_7CArcherMan@CPersonalScript_EmptyScript@NScript@@6B@	auto	2	0		
+??_7CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	3	0		
+??_7CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CArenaCellDoorGuard@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CArenaCellExitGuard@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CArenaEnemy@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CArenaSpawn@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CArtefact@CQ_OrchardFarmRaidScript@NScript@@6B@	auto	3	0		
+??_7CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	auto	4	0		
+??_7CAssassin1@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CAssassin2@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	1	0		
+??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	1	0		
+??_7CAssassinChest@CV_AssassinAttacksScript@NScript@@6B@	auto	3	0		
+??_7CAttackingAssassin@CV_AssassinAttacksScript@NScript@@6B@	auto	3	0		
+??_7CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@6B@	auto	5	0		
+??_7CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	5	0		
+??_7CBCP_Bandit@CV_BanditCampPathScript@NScript@@6B@	auto	4	0		
+??_7CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_GangGrunt@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_GangLeader@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_Hostage1@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBH_Hostage2@CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	3	0		
+??_7CBS_Teacher@CV_BookCollectingScript@NScript@@6B@	auto	3	0		
+??_7CBS_Teacher@CV_HeroDollsScript@NScript@@6B@	auto	3	0		
+??_7CBalvMarker@CBenTestScriptsScript@NScript@@6B@	auto	3	0		
+??_7CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CBanditAttacker@CQ_BreakSiegeScript@NScript@@6B@	auto	3	0		
+??_7CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CBanditCronies@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CBanditFirstWave@CQ_BreakSiegeScript@NScript@@6B@	auto	2	0		
+??_7CBanditForger@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CBanditKing@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CBanditLeader@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CBanditSacrifice@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@6B@	auto	1	0		
+??_7CBanditWalker@CPersonalScript_EmptyScript@NScript@@6B@	auto	2	0		
+??_7CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	4	0		
+??_7CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	4	0		
+??_7CBeggar@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CBirdKiller@CQ_GuildTrainingScript@NScript@@6B@	auto	4	0		
+??_7CBlockingBandit@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CBodyGuard@CV_BodyGuardScript@NScript@@6B@	auto	1	0		
+??_7CBordelloClient@CV_BordelloScript@NScript@@6B@	auto	2	0		
+??_7CBordelloGuard@CV_BordelloScript@NScript@@6B@	auto	2	0		
+??_7CBordelloLady@CV_BordelloScript@NScript@@6B@	auto	3	0		
+??_7CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	auto	3	0		
+??_7CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@6B@	auto	5	0		
+??_7CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@6B@	auto	3	0		
+??_7CBriarRose@CQ_HeroSoulsBriarScript@NScript@@6B@	auto	4	0		
+??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@	hand	3	1	00d9feb0	HAND_SCRIPT_BASE
+??_7CBriarRose@CV_IntroductionToTrophiesScript@NScript@@6B@	auto	4	0		
+??_7CBurningPerson@CPersonalScript_alextestScript@NScript@@6B@	auto	2	0		
+??_7CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@6B@	auto	5	0		
+??_7CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@6B@	auto	3	0		
+??_7CCOE_Victim@CV_ChapelOfEvilScript@NScript@@6B@	auto	3	0		
+??_7CCS_OakValeRevisitedScript@NScript@@6B@	hand	3	1	00ee8c10	HAND_SCRIPT_BASE
+??_7CCagedBalverine@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CCampHostage@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	2	0		
+??_7CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	2	0		
+??_7CCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CCellWhisper@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CCeremonialEffect@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CCham@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CChasingScreamer@CQ_WizardBattleScript@NScript@@6B@	auto	3	0		
+??_7CChatter1@CPersonalScript_EmptyScript@NScript@@6B@	auto	2	0		
+??_7CChatter2@CPersonalScript_EmptyScript@NScript@@6B@	auto	2	0		
+??_7CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@6B@	auto	2	0		
+??_7CChickenMaster@CV_ChickenKickingScript@NScript@@6B@	auto	3	0		
+??_7CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	3	0		
+??_7CCinemaMan@CPersonalScript_EmptyScript@NScript@@6B@	auto	2	0		
+??_7CClickableDoor@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	3	0		
+??_7CCombatApprentice@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CCrate1@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CCrate2@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@6B@	auto	3	0		
+??_7CCreatureAction_ActivateQuest@@6B@	hand	2	2	00843f50 0084c900	HAND_ENGINE
+??_7CCreatureAction_PlayerInteractionViewQuests@@6B@	hand	2	2	007eb490 007eb600	HAND_ENGINE
+??_7CDBMinion@CQ_DragonBossFightScript@NScript@@6B@	auto	3	0		
+??_7CDBSummoner@CQ_DragonBossFightScript@NScript@@6B@	auto	3	0		
+??_7CDF_Fireheart@CQ_FireHeartScript@NScript@@6B@	auto	4	0		
+??_7CDW5_Balv@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CDW5_Bandit@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CDarkwoodBalverineTrader@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CDarkwoodTrader@CQ_TraderEscortScript@NScript@@6B@	auto	1	0		
+??_7CDemonDoorFace@CV_TrophyDealerScript@NScript@@6B@	auto	3	0		
+??_7CDisplacedTrader@CQ_BreakSiegeScript@NScript@@6B@	auto	3	0		
+??_7CDoor@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@6B@	auto	3	0		
+??_7CDragon@CQ_DragonBossFightScript@NScript@@6B@	auto	3	0		
+??_7CDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CDummy@CBenTestScriptsScript@NScript@@6B@	auto	3	0		
+??_7CDummy@CQ_CinemaTestScript@NScript@@6B@	auto	4	0		
+??_7CDummy@CTonyTestScriptsScript@NScript@@6B@	auto	3	0		
+??_7CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@6B@	auto	2	0		
+??_7CEM_Rhodri@CV_ExposeMayorScript@NScript@@6B@	auto	3	0		
+??_7CEM_Sheriff@CV_ExposeMayorScript@NScript@@6B@	auto	4	0		
+??_7CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@6B@	auto	4	0		
+??_7CEmptyGrave@CV_MazeResearchScript@NScript@@6B@	auto	3	0		
+??_7CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	1	0		
+??_7CEndGameBarrier@CQ_WizardBattleScript@NScript@@6B@	auto	3	0		
+??_7CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	3	0		
+??_7CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	3	0		
+??_7CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	3	0		
+??_7CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	3	0		
+??_7CEndGameSister@CQ_EndGameBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@6B@	auto	3	0		
+??_7CEndTrader@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CEntityScriptBase@@6B@	hand	14	2	00d2d7b0 00dc3df0	HAND_SCRIPT_BASE
+??_7CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@6B@	auto	3	0		
+??_7CFH_BriarRose@CQ_FireHeartScript@NScript@@6B@	auto	3	0		
+??_7CFH_GuildMaster@CQ_FireHeartScript@NScript@@6B@	auto	3	0		
+??_7CFH_Prisoner@CQ_FireHeartScript@NScript@@6B@	auto	4	0		
+??_7CFH_Scythe@CQ_FireHeartScript@NScript@@6B@	auto	3	0		
+??_7CFH_Villager@CQ_FireHeartScript@NScript@@6B@	auto	3	0		
+??_7CFadeinSummoner@CQ_MinionCampScript@NScript@@6B@	auto	3	0		
+??_7CFader@CBenTestScriptsScript@NScript@@6B@	auto	3	0		
+??_7CFarmRearEntrance@CQ_OrchardFarmRaidScript@NScript@@6B@	auto	3	0		
+??_7CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	auto	4	0		
+??_7CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	3	0		
+??_7CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	3	0		
+??_7CFireHeart@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CFireHeartHolder@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@6B@	hand	2	1	00e7f1f0	HAND_SCRIPT_BASE
+??_7CFisherman@CV_FishermanScript@NScript@@6B@	auto	3	0		
+??_7CFishermanBulletinBoard@CV_FishermanScript@NScript@@6B@	auto	3	0		
+??_7CFishermanWasp@CV_FishermanScript@NScript@@6B@	auto	3	0		
+??_7CFishermansWife@CQ_HerosOldHouseScript@NScript@@6B@	auto	4	0		
+??_7CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@6B@	auto	3	0		
+??_7CFisticuffsMember@CV_FisticuffsClubScript@NScript@@6B@	auto	1	0		
+??_7CFleeingWoman@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CFleshEatingBalverine@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CFlick@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CFollower@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@6B@	auto	4	0		
+??_7CGameScriptInterface@@6B@	hand	2	2	006e7740 006e7d50	HAND_ENGINE
+??_7CGameScriptInterfaceBase@@6B@	hand	2	2	006e7150 006e7d50	HAND_ENGINE
+??_7CGameScriptThing@@6B@	hand	3	2	008cff60 008d0250	HAND_ENGINE
+??_7CGameflowAssistanceScript@NScript@@6B@	auto	2	0		
+??_7CGameflowScript@NScript@@6B@	hand	2	2	00ce6cb0 00cef950	HAND_SCRIPT_BASE
+??_7CGate1GuardInner@CQ_BanditCampScript@NScript@@6B@	auto	3	0		
+??_7CGate1GuardOuter@CQ_BanditCampScript@NScript@@6B@	auto	2	0		
+??_7CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	2	0		
+??_7CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@6B@	auto	2	0		
+??_7CGatewayUndead@CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CGhostDude@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CGhostFisherman@CQ_HerosOldHouseScript@NScript@@6B@	auto	4	0		
+??_7CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@6B@	auto	2	0		
+??_7CGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@6B@	auto	2	0		
+??_7CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@6B@	auto	2	0		
+??_7CGift@CMarkTestScriptsScript@NScript@@6B@	auto	3	0		
+??_7CGlobal_TeleportToHeroGuildScript@NScript@@6B@	auto	2	0		
+??_7CGoalChest@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CGranny@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@6B@	auto	3	0		
+??_7CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	auto	3	0		
+??_7CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
+??_7CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	auto	3	0		
+??_7CGuardToHelpDefend@CQ_BreakSiegeScript@NScript@@6B@	auto	2	0		
+??_7CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@6B@	auto	3	0		
+??_7CGuildSealTrigger@CGuildSealTriggerTestScript@NScript@@6B@	auto	3	0		
+??_7CGuildSealWarning@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	auto	3	0		
+??_7CHKC_Maze@CQ_WizardBattleScript@NScript@@6B@	auto	4	0		
+??_7CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@6B@	auto	4	0		
+??_7CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@6B@	auto	4	0		
+??_7CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@6B@	auto	3	0		
+??_7CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@6B@	auto	3	0		
+??_7CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@6B@	auto	3	0		
+??_7CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@6B@	auto	1	0		
+??_7CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CHenchmanComment@CV_BodyGuardScript@NScript@@6B@	auto	1	0		
+??_7CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@6B@	auto	1	0		
+??_7CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@6B@	auto	1	0		
+??_7CHeroBed@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CHeroBoastsScript@NScript@@6B@	auto	3	0		
+??_7CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@6B@	auto	2	0		
+??_7CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@6B@	auto	3	0		
+??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@	auto	3	0		
+??_7CHitSwitch@CHitSwitchTestScript@NScript@@6B@	auto	3	0		
+??_7CHobbeBarrel@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CHobbeLarder@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CHobbeLeader@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CHobbeRoaming@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CHobbeSpawn@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CHobbeTorrent@CQ_HobbeCaveScript@NScript@@6B@	auto	4	0		
+??_7CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	auto	3	0		
+??_7CHookCoastTeleporter@CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CHornetDrone@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@6B@	auto	2	0		
+??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CIngredientOwner@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@	auto	4	0		
+??_7CInputProcessInventoryQuestsScreen@@6B@	hand	1	1	00488d10	HAND_ENGINE
+??_7CInputProcessQuestCompletionUI@@6B@	hand	1	1	00488d10	HAND_ENGINE
+??_7CInputProcessYesNoQuestion@@6B@	hand	1	1	00488d10	HAND_ENGINE
+??_7CInventoryChest@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	2	0		
+??_7CInvisibleCage@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CIsThingAlive@NScript@@6B@	hand	93	6	00ce15e0 00d22880 00e86e60 00ef5cb0 00ef6fe0 00ef87d0	HAND_DTOR_VIEW HAND_PREDICATE
+??_7CIsThingConscious@NScript@@6B@	open	10	10	00d1e3e0 00d68810 00dc7100 00dc72a0 00df4610 00df4be0 00e0cff0 00e16a80 00e16c40 00e386e0	OPEN_CONSCIOUS
+??_7CJames@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@6B@	auto	3	0		
+??_7CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@6B@	auto	5	0		
+??_7CKG_Chief@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CKG_Chief@CQ_WhiteBalverineWWScript@NScript@@6B@	auto	3	0		
+??_7CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@6B@	auto	2	0		
+??_7CKG_Sheriff@CQ_BreakSiegeScript@NScript@@6B@	auto	3	0		
+??_7CKillBird@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CKillMan@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@6B@	auto	4	0		
+??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@	auto	3	0		
+??_7CLadyGreyWifeManagerScript@NScript@@6B@	hand	3	1	00cf91f0	HAND_SCRIPT_BASE
+??_7CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	2	0		
+??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CLookAtMe1@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@6B@	auto	3	0		
+??_7CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@6B@	auto	2	0		
+??_7CLostTraderTrader@CV_LostTraderScript@NScript@@6B@	auto	3	0		
+??_7CMC_Minion@CQ_MinionCampScript@NScript@@6B@	auto	3	0		
+??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@	auto	3	0		
+??_7CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@6B@	auto	5	0		
+??_7CMK_GHC_HERO3@CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CM_AC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@6B@	auto	2	0		
+??_7CM_AC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@	auto	2	0		
+??_7CM_ActivateLighthouse@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CM_AssassinTrigger@CV_AssassinAttacksScript@NScript@@6B@	auto	2	0		
+??_7CM_BanditLeader@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CM_BanditTrigger@CQR_EscortTraderScript@NScript@@6B@	auto	3	0		
+??_7CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@6B@	auto	3	0		
+??_7CM_HiddenBooty@CV_HiddenBootyScript@NScript@@6B@	auto	2	0		
+??_7CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@6B@	auto	5	0		
+??_7CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@6B@	auto	2	0		
+??_7CM_TauntingBandit@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CM_TollBandit@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CM_UndeadSpawn@CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CMadame@CV_BordelloScript@NScript@@6B@	auto	3	0		
+??_7CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMagicBarrier@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMagicman@CV_BordelloScript@NScript@@6B@	auto	3	0		
+??_7CManInLove@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CMansLover@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CMapKeeper@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMazeAtTavern@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@6B@	auto	2	0		
+??_7CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@6B@	auto	3	0		
+??_7CMazeJournal@CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CMeanBandit@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CMeleeApprentice@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@6B@	auto	3	0		
+??_7CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@6B@	auto	3	0		
+??_7CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMinionEscort@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	4	0		
+??_7CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
+??_7CModeScripted@NCreatureMode@@6B@	hand	2	2	0073ee30 008a1a10	HAND_ENGINE
+??_7CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
+??_7CMotherTorture@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@	auto	3	0		
+??_7CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@6B@	auto	4	0		
+??_7CMurderTwistBrother@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistLeader@CV_MurderTwistScript@NScript@@6B@	auto	2	0		
+??_7CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@6B@	auto	1	0		
+??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@	hand	1	1	00eb2000	HAND_SCRIPT_BASE
+??_7CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_BarrelThug@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CNPCComment@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	3	0		
+??_7CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	4	0		
+??_7CNeedle@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CNostro@CQ_HeroSoulsNostroScript@NScript@@6B@	auto	3	0		
+??_7CNymph@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@6B@	auto	4	0		
+??_7COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@	auto	2	0		
+??_7COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@6B@	auto	3	0		
+??_7COpinionMan@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7COracleGamesmaster@COracleMinigameTestScript@NScript@@6B@	auto	2	0		
+??_7COracleMinigameTestScript@NScript@@6B@	auto	2	0		
+??_7COracleSpectator@COracleMinigameTestScript@NScript@@6B@	auto	2	0		
+??_7COracleTablet@CQ_AwakeningTheOracleScript@NScript@@6B@	auto	4	0		
+??_7COrchardFarmWhisper@CQ_OrchardFarmRaidScript@NScript@@6B@	auto	3	0		
+??_7CPAAWB_Guard@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	auto	3	0		
+??_7CPAAWB_Villager@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	auto	3	0		
+??_7CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@6B@	auto	2	0		
+??_7CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@6B@	hand	1	1	00d2d7b0	HAND_SCRIPT_BASE
+??_7CPersonalScript_AardvarkScript@NScript@@6B@	auto	4	0		
+??_7CPersonalScript_alextestScript@NScript@@6B@	auto	2	0		
+??_7CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
+??_7CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
+??_7CPredicateBase@NScript@@6B@	open	85	14	00ce15e0 00d1e3e0 00d22880 00d68810 00dc7100 00dc72a0 00df4610 00df4be0 00e0cff0 00e16a80 00e16c40 00e86e60 00ef5cb0 00ef87d0	HAND_DTOR_VIEW HAND_PREDICATE OPEN_CONSCIOUS
+??_7CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
+??_7CPrisonKeyDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CPrisonRaceGuard@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CPrisonRaceWinningPostGuard@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CPrisonRacer@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@6B@	auto	3	0		
+??_7CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
+??_7CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
+??_7CProphetCage@CQ_FireHeartScript@NScript@@6B@	auto	4	0		
+??_7CProximityPodium@CProximityPodiumTestScript@NScript@@6B@	auto	3	0		
+??_7CQR_EscortTrader_ManagerScript@NScript@@6B@	auto	2	0		
+??_7CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@6B@	auto	2	0		
+??_7CQS_GuardianSisterInfoScript@NScript@@6B@	auto	3	0		
+??_7CQS_GuardianTrophyDealerInfoScript@NScript@@6B@	auto	3	0		
+??_7CQS_MeetSisterScript@NScript@@6B@	auto	2	0		
+??_7CQ_AmbushTradersScript@NScript@@6B@	auto	3	0		
+??_7CQ_ArenaHoldingScriptScript@NScript@@6B@	auto	2	0		
+??_7CQ_ArenaScript@NScript@@6B@	auto	3	0		
+??_7CQ_AwakeningTheOracleScript@NScript@@6B@	hand	2	1	00cfad30	HAND_SCRIPT_BASE
+??_7CQ_BanditCampBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CQ_BanditCampHoldingScriptScript@NScript@@6B@	auto	3	0		
+??_7CQ_BanditCampScript@NScript@@6B@	auto	3	0		
+??_7CQ_BountyHuntScript@NScript@@6B@	auto	1	0		
+??_7CQ_BowerstoneTownLifeIntroScript@NScript@@6B@	auto	2	0		
+??_7CQ_BreakSiegeScript@NScript@@6B@	auto	3	0		
+??_7CQ_DragonBossFightScript@NScript@@6B@	auto	2	0		
+??_7CQ_EndGameBossBattleScript@NScript@@6B@	auto	2	0		
+??_7CQ_EndGameFocalSitesScript@NScript@@6B@	auto	2	0		
+??_7CQ_EndGameScript@NScript@@6B@	auto	2	0		
+??_7CQ_FireHeartScript@NScript@@6B@	auto	3	0		
+??_7CQ_GuildTrainingDepartureScript@NScript@@6B@	auto	2	0		
+??_7CQ_GuildTrainingMeleeScript@NScript@@6B@	auto	2	0		
+??_7CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
+??_7CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CQ_GuildTrainingSkillScript@NScript@@6B@	auto	2	0		
+??_7CQ_HangingTreeEvilScript@NScript@@6B@	auto	4	0		
+??_7CQ_HangingTreeGoodScript@NScript@@6B@	auto	3	0		
+??_7CQ_HeroSoulsArenaScript@NScript@@6B@	auto	1	0		
+??_7CQ_HeroSoulsBriarScript@NScript@@6B@	auto	3	0		
+??_7CQ_HeroSoulsMotherScript@NScript@@6B@	auto	1	0		
+??_7CQ_HeroSoulsNostroScript@NScript@@6B@	auto	3	0		
+??_7CQ_HeroSoulsScript@NScript@@6B@	auto	2	0		
+??_7CQ_HerosOldHouseScript@NScript@@6B@	auto	2	0		
+??_7CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
+??_7CQ_HobbeToothHobbe@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CQ_MinionCampScript@NScript@@6B@	hand	3	1	00da2f70	HAND_SCRIPT_BASE
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	auto	3	0		
+??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	1	0		
+??_7CQ_OrchardFarmRaidEvilScript@NScript@@6B@	auto	2	0		
+??_7CQ_OrchardFarmRaidGoodScript@NScript@@6B@	auto	2	0		
+??_7CQ_OrchardFarmRaidScript@NScript@@6B@	auto	2	0		
+??_7CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CQ_PrisonWardenGameScript@NScript@@6B@	auto	4	0		
+??_7CQ_RansomVictimChiefsHouseScript@NScript@@6B@	auto	2	0		
+??_7CQ_RansomVictimScript@NScript@@6B@	hand	3	1	00debc90	HAND_SCRIPT_BASE
+??_7CQ_SecretPassageScript@NScript@@6B@	auto	3	0		
+??_7CQ_SummoningTheShipScript@NScript@@6B@	auto	3	0		
+??_7CQ_TentacleKrakenBossFightScript@NScript@@6B@	auto	4	0		
+??_7CQ_TraderConflictEvilScript@NScript@@6B@	auto	2	0		
+??_7CQ_TraderEscortScript@NScript@@6B@	auto	3	0		
+??_7CQ_UndeadRisingScript@NScript@@6B@	hand	2	1	00e0afe0	HAND_SCRIPT_BASE
+??_7CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CQ_WhiteBalverineWWScript@NScript@@6B@	auto	3	0		
+??_7CQ_WizardBattleScript@NScript@@6B@	hand	3	1	00e1da20	HAND_SCRIPT_BASE
+??_7CQueenHornet@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CQuestCardDef@@6B@	hand	1	1	004e00bc	HAND_ENGINE
+??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@	hand	1	1	00656795	HAND_ENGINE
+??_7CQuestInfoElementBar@@6B@	open	2	2	0064a450 00656b1b	OPEN_NAMES
+??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@	hand	1	1	00656caa	HAND_ENGINE
+??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@	hand	1	1	0064a515	HAND_ENGINE
+??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@	hand	1	1	00656c77	HAND_ENGINE
+??_7CQuestInfoElementTick@NPlayerGui@@6B@	hand	1	1	00656c3c	HAND_ENGINE
+??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@	hand	1	1	0064a4e9	HAND_ENGINE
+??_7CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@6B@	auto	4	0		
+??_7CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@6B@	auto	4	0		
+??_7CRaceMarker@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@6B@	auto	3	0		
+??_7CRansomHelper@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CRansommer@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CRegionScriptDef@@6B@	hand	2	2	00f29c10 00f29c50	HAND_ENGINE
+??_7CReluctantTrader@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CRingFighter@CV_FisticuffsClubScript@NScript@@6B@	auto	3	0		
+??_7CRockTrollTrigger@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CRoth@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_DeskGuard@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@6B@	auto	4	0		
+??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@	hand	1	1	00def6a0	HAND_SCRIPT_BASE
+??_7CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CSUMMONED_CREATURE@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@6B@	auto	3	0		
+??_7CSafeTrader@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	auto	4	0		
+??_7CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@6B@	auto	4	0		
+??_7CScriptBase@@6B@	auto	2	0		
+??_7CScriptConversation@@6B@	auto	1	0		
+??_7CScriptConversation@NTCScriptedControl@@6B@	hand	1	1	00714d30	HAND_ENGINE
+??_7CScriptDef@@6B@	hand	1	1	00f28f90	HAND_ENGINE
+??_7CScriptDefinitionManager@@6B@	open	3	3	00c331a0 00cd3f00 00cd4330	OPEN_TABLE
+??_7CScriptGameResourceObjectBaseDtor@@6B@	open	21	21	00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00ddd030 00deb000 00df4be0 00e1bc70 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00ef3f00 00efc500 00efeb60 00f14770	HAND_DTOR_VIEW OPEN_CONSCIOUS
+??_7CScriptGameResourceObjectMovieBase@@6B@	open	22	19	006e7630 00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00deb000 00df4be0 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00efc500	HAND_DTOR_VIEW HAND_ENGINE OPEN_CONSCIOUS
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	open	102	11	00ce15e0 00d22880 00ddd030 00df4be0 00e1bc70 00e292c0 00e96660 00ef3f00 00efc500 00efeb60 00f14770	HAND_DTOR_VIEW OPEN_CONSCIOUS
+??_7CScriptModuleBase@NCameraModes@@6B@	hand	11	3	005ed070 005ed150 00854410	HAND_CAMERA
+??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@	auto	1	0		
+??_7CScriptModuleDolly@NCameraModes@@6B@	auto	2	0		
+??_7CScriptModuleDollyThing@NCameraModes@@6B@	auto	2	0		
+??_7CScriptModuleFOVZoom@NCameraModes@@6B@	hand	2	1	00852560	HAND_CAMERA
+??_7CScriptModuleFullTransition@NCameraModes@@6B@	auto	1	0		
+??_7CScriptModuleGoToLookAt@NCameraModes@@6B@	hand	3	1	007187c0	HAND_CAMERA
+??_7CScriptModuleGoToLookInDirection@NCameraModes@@6B@	hand	2	1	005ed190	HAND_CAMERA
+??_7CScriptModuleOpenChest@NCameraModes@@6B@	hand	2	1	008530b0	HAND_CAMERA
+??_7CScriptModuleOpenGate@NCameraModes@@6B@	hand	1	1	00853190	HAND_CAMERA
+??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@	hand	7	5	00852490 008530b0 00853120 00853190 00854410	HAND_CAMERA
+??_7CScriptModuleSpline@NCameraModes@@6B@	auto	1	0		
+??_7CScriptModuleTavernGame@NCameraModes@@6B@	auto	1	0		
+??_7CScriptModuleTransitionBetweenPoints@NCameraModes@@6B@	auto	3	0		
+??_7CScriptModuleUseLamp@NCameraModes@@6B@	hand	2	1	00853120	HAND_CAMERA
+??_7CScriptThing@@6B@	hand	87	3	00def6a0 00e96660 00f051d0	HAND_DTOR_VIEW HAND_SCRIPT_BASE HAND_VIEW
+??_7CScriptThingConstructorView@@6B@	hand	1	1	00ed76e0	HAND_SCRIPT_BASE
+??_7CScriptThingInline@@6B@	hand	5	5	00d907b0 00d90b30 00ef3f00 00efc500 00efeb60	HAND_DTOR_VIEW HAND_VIEW
+??_7CScriptThingParam@@6B@	hand	1	1	00f081e0	HAND_SPAWNED
+??_7CScriptThingRuntime@@6B@	hand	6	6	00d167c0 00d16bb0 00d16dc0 00e38f80 00f08a30 00f08c30	HAND_RUNTIME
+??_7CScriptThing_Retail@@6B@	hand	1	1	00cdb360	HAND_VIEW
+??_7CScriptedControl@NCameraModes@@6B@	hand	2	2	00699b00 0069dfe0	HAND_ENGINE
+??_7CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CScytheNearOracle@CQS_ScytheInfoScript@NScript@@6B@	auto	3	0		
+??_7CSecretBook@CQ_PrisonWardenGameScript@NScript@@6B@	auto	3	0		
+??_7CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageKeeperFriend@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageMan@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageSarcophagos@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	hand	1	1	00dc3df0	HAND_SCRIPT_BASE
+??_7CSecretPassageWoman@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@6B@	auto	2	0		
+??_7CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@6B@	auto	2	0		
+??_7CShadow@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CSickChild@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CSickChildFishingSpot@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CSickChildsMother@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CSickChildsSister@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CSignpost@CPersonalScript_alextestScript@NScript@@6B@	auto	2	0		
+??_7CSingingStone@CV_SingingStonesScript@NScript@@6B@	auto	4	0		
+??_7CSkillApprentice@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CSkillTarget@CQ_GuildTrainingScript@NScript@@6B@	auto	4	0		
+??_7CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@6B@	auto	3	0		
+??_7CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CSpectator@CV_ChickenKickingScript@NScript@@6B@	auto	2	0		
+??_7CSpectator@CV_HeroDuelScript@NScript@@6B@	auto	4	0		
+??_7CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@6B@	auto	3	0		
+??_7CStatueMasterChest@CV_StatueMasterScript@NScript@@6B@	auto	3	0		
+??_7CStatueMasterStatue@CV_StatueMasterScript@NScript@@6B@	auto	3	0		
+??_7CStealthGuard@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CStopDrawing@CPersonalScript_alextestScript@NScript@@6B@	auto	2	0		
+??_7CSummonerAttacker@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CSummonerMinion@CQ_SummoningTheShipScript@NScript@@6B@	auto	2	0		
+??_7CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@6B@	auto	2	0		
+??_7CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@6B@	auto	3	0		
+??_7CSwordChest@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CSwordCrowd@CV_SwordInTheStoneScript@NScript@@6B@	auto	3	0		
+??_7CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@6B@	auto	4	0		
+??_7CSwordVoid@CQ_EndGameBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CTB_Bard@CV_TalentlessBardScript@NScript@@6B@	auto	2	0		
+??_7CTCActionUseActivateQuest@@6B@	hand	2	2	004db1c2 004dcb79	HAND_ENGINE
+??_7CTCActionUseScriptedHook@@6B@	hand	3	3	00729a50 00729a90 0072a450	HAND_ENGINE
+??_7CTCCameraPointScripted@@6B@	hand	1	1	0075cc60	HAND_ENGINE
+??_7CTCCameraPointScriptedSpline@@6B@	hand	1	1	0075dd10	HAND_ENGINE
+??_7CTCCarriedActionUseActivateQuest@@6B@	open	2	2	004db0fc 004dc953	OPEN_NAMES
+??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	open	2	2	0061a420 0061a500	OPEN_NAMES
+??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	open	2	2	0061a420 0061a500	OPEN_NAMES
+??_7CTCQuestCard@@6B@	hand	1	1	007026a0	HAND_ENGINE
+??_7CTCQuestCompletionUI@@6B@	hand	2	2	005e4030 005e41e0	HAND_ENGINE
+??_7CTCScriptedControl@@6B@	hand	1	1	007156b0	HAND_ENGINE
+??_7CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@6B@	auto	3	0		
+??_7CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@6B@	auto	3	0		
+??_7CTE_BanditLeader@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@6B@	auto	2	0		
+??_7CTH_Maze@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@6B@	auto	1	0		
+??_7CTH_Thunder@CV_TravellingHeroesScript@NScript@@6B@	auto	2	0		
+??_7CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTH_Whisper@CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@6B@	auto	5	0		
+??_7CTOL_AltarGood@CV_TempleOfLightScript@NScript@@6B@	auto	3	0		
+??_7CTalkingTrader1@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	3	0		
+??_7CTauntingBandit@CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CTestGateSwitch@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	2	0		
+??_7CTestMan@CMarkTestScriptsScript@NScript@@6B@	auto	2	0		
+??_7CTestPerson@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CTestPos@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@6B@	auto	4	0		
+??_7CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@6B@	auto	3	0		
+??_7CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@6B@	auto	3	0		
+??_7CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@6B@	auto	3	0		
+??_7CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
+??_7CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@6B@	auto	3	0		
+??_7CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@6B@	auto	3	0		
+??_7CThunder@CV_HeroDuelScript@NScript@@6B@	auto	4	0		
+??_7CTollBandit@CV_BanditTollScript@NScript@@6B@	auto	3	0		
+??_7CTortureDoorCourtyard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@6B@	auto	3	0		
+??_7CTortureDoorPassage@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
+??_7CTourGuideFollower@CV_TourGuideScript@NScript@@6B@	auto	3	0		
+??_7CTourGuideGuide@CV_TourGuideScript@NScript@@6B@	auto	4	0		
+??_7CTraderComment@CQ_TraderEscortScript@NScript@@6B@	auto	2	0		
+??_7CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@6B@	auto	3	0		
+??_7CTrappedMan@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CTriggerCrate@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@6B@	auto	4	0		
+??_7CTrophiesIntroWatcher@CV_IntroductionToTrophiesScript@NScript@@6B@	auto	3	0		
+??_7CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@6B@	auto	3	0		
+??_7CTyler@CV_FisticuffsClubScript@NScript@@6B@	auto	2	0		
+??_7CUndeadDude@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CUndeadFellow@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CUndeadLieutenant@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CUndeadRisingBoss@CQ_UndeadRisingScript@NScript@@6B@	auto	3	0		
+??_7CUndeadRisingCentre@CQ_UndeadRisingScript@NScript@@6B@	auto	3	0		
+??_7CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@6B@	auto	3	0		
+??_7CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@6B@	auto	3	0		
+??_7CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@6B@	auto	3	0		
+??_7CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	auto	2	0		
+??_7CVO_OracleMarker@CV_OracleScript@NScript@@6B@	auto	3	0		
+??_7CVO_Woman@CV_OracleScript@NScript@@6B@	auto	3	0		
+??_7CV_AmbushScamScript@NScript@@6B@	auto	1	0		
+??_7CV_ArcheryCompetitionScript@NScript@@6B@	hand	1	1	00e32350	HAND_SCRIPT_BASE
+??_7CV_AssassinAttacksScript@NScript@@6B@	auto	3	0		
+??_7CV_BanditCampPathScript@NScript@@6B@	auto	3	0		
+??_7CV_BanditTollScript@NScript@@6B@	auto	2	0		
+??_7CV_BeardyBaldyScript@NScript@@6B@	auto	3	0		
+??_7CV_BodyGuardScript@NScript@@6B@	auto	3	0		
+??_7CV_BookCollectingScript@NScript@@6B@	auto	2	0		
+??_7CV_BordelloScript@NScript@@6B@	auto	3	0		
+??_7CV_ChapelOfEvilScript@NScript@@6B@	auto	3	0		
+??_7CV_ChickenKickingScript@NScript@@6B@	auto	3	0		
+??_7CV_ExposeMayorScript@NScript@@6B@	auto	3	0		
+??_7CV_FishermanScript@NScript@@6B@	auto	2	0		
+??_7CV_FishingCompetitionScript@NScript@@6B@	auto	3	0		
+??_7CV_FisticuffsClubScript@NScript@@6B@	auto	3	0		
+??_7CV_GhostGrannyNecklaceScript@NScript@@6B@	auto	2	0		
+??_7CV_GuildMasterScript@NScript@@6B@	auto	3	0		
+??_7CV_HeroDollsScript@NScript@@6B@	auto	3	0		
+??_7CV_HeroDuelScript@NScript@@6B@	auto	2	0		
+??_7CV_HiddenBootyScript@NScript@@6B@	auto	2	0		
+??_7CV_KnotholeGladeGatesScript@NScript@@6B@	auto	3	0		
+??_7CV_LostTraderScript@NScript@@6B@	auto	3	0		
+??_7CV_MayorsInvitationScript@NScript@@6B@	auto	3	0		
+??_7CV_MazeResearchScript@NScript@@6B@	auto	2	0		
+??_7CV_MurderTwistFinalScript@NScript@@6B@	auto	3	0		
+??_7CV_ParanoidWhispersScript@NScript@@6B@	auto	2	0		
+??_7CV_RandomPopulationSimScript@NScript@@6B@	auto	4	0		
+??_7CV_RockTrollFirstEncounterScript@NScript@@6B@	auto	2	0		
+??_7CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CV_SingingStonesScript@NScript@@6B@	auto	3	0		
+??_7CV_StatueMasterScript@NScript@@6B@	auto	2	0		
+??_7CV_SwordInTheStoneScript@NScript@@6B@	auto	3	0		
+??_7CV_TalentlessBardScript@NScript@@6B@	hand	3	1	00ed76e0	HAND_SCRIPT_BASE
+??_7CV_TempleOfLightScript@NScript@@6B@	auto	2	0		
+??_7CV_TourGuideScript@NScript@@6B@	hand	3	1	00ee41f0	HAND_SCRIPT_BASE
+??_7CV_TravellingHeroesScript@NScript@@6B@	auto	3	0		
+??_7CVictim@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CVictimsBrother@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CVictimsBrotherHelper@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CVictimsFather@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CVictimsFatherGuard@CQ_RansomVictimScript@NScript@@6B@	auto	2	0		
+??_7CVillager@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@6B@	auto	3	0		
+??_7CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@6B@	auto	4	0		
+??_7CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@	auto	4	0		
+??_7CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@6B@	auto	3	0		
+??_7CWalker@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CWaspChaseWoman@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CWaspHelper@CQ_WaspBossScript@NScript@@6B@	auto	4	0		
+??_7CWaspVictim@CQ_WaspBossScript@NScript@@6B@	auto	3	0		
+??_7CWaypointSpeedCheck@CQ_PrisonRaceScript@NScript@@6B@	auto	3	0		
+??_7CWhisperAlly@CQ_ArenaScript@NScript@@6B@	auto	2	0		
+??_7CWhispie@CPersonalScript_EmptyScript@NScript@@6B@	auto	3	0		
+??_7CWillApprentice@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
+??_7CWillDummy@CQ_GuildTrainingScript@NScript@@6B@	auto	2	0		
+??_7CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@6B@	auto	4	0		
+??_7CWiseVillager@CV_MayorsInvitationScript@NScript@@6B@	auto	3	0		
+??_7CWitch@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7CWomanToAttract@CV_SickChildScript@NScript@@6B@	auto	2	0		
+??_7Chenchmen@Cguy_scriptScript@NScript@@6B@	auto	3	0		
+??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	auto	3	0		
+??_7ScriptMethods@@6B@	hand	7	7	0089f910 0089f9e0 0089fbb0 00d1e310 00d408b0 00d9c2b0 00f00ae0	HAND_SCRIPTMETHODS

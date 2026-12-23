@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScriptCGTDIMaze_OnPredicateFail_00e27c80.cpp b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScriptCGTDIMaze_OnPredicateFail_00e27c80.cpp
+index 20b736d..817cffd 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScriptCGTDIMaze_OnPredicateFail_00e27c80.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScriptCGTDIMaze_OnPredicateFail_00e27c80.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_GetParentScript_00e99750.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_GetParentScript_00e99750.cpp
+index d7b0fb9..91e0146 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_GetParentScript_00e99750.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_GetParentScript_00e99750.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

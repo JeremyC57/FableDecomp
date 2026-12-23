@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/71/CScriptConversation_CScriptConversation_00717e60.cpp b/rebuild/src/compiled/00/71/CScriptConversation_CScriptConversation_00717e60.cpp
+index 67799bd..aa79297 100644
+--- a/rebuild/src/compiled/00/71/CScriptConversation_CScriptConversation_00717e60.cpp
++++ b/rebuild/src/compiled/00/71/CScriptConversation_CScriptConversation_00717e60.cpp
+@@ -13,7 +13,7 @@
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ 
+ class CScriptConversation : public CBaseObject { public:
+-    virtual void v00();                    // this class has its own vtable
++    
+     CScriptConversation();
+ };
+ 

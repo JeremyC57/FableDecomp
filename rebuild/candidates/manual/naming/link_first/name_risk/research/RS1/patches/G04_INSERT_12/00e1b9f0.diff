@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_GetParentScript_00e1b9f0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_GetParentScript_00e1b9f0.cpp
+index e64c82a..03950b7 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_GetParentScript_00e1b9f0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_GetParentScript_00e1b9f0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

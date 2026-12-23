@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Alloc_00f03f20.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Alloc_00f03f20.cpp
+index 96e3b2c..1a5634f 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Alloc_00f03f20.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Alloc_00f03f20.cpp
+@@ -55,6 +55,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

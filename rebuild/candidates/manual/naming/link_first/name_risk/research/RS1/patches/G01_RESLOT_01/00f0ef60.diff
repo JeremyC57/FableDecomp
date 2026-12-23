@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForSpySpeechMarkers_00f0ef60.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForSpySpeechMarkers_00f0ef60.cpp
+index d78f2ca..d2d8801 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForSpySpeechMarkers_00f0ef60.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForSpySpeechMarkers_00f0ef60.cpp
+@@ -44,9 +44,16 @@ struct CScriptThingImpl {                               // the game-side object
+     virtual bool IsAlive() const;                       // slot 75 (+0x12c)
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
+-    virtual void t001(); SLOTS_2_74
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 74
++#include "engine/CScriptThingSlots.h"
+     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
++#define FABLE_SLOT_FIRST 76
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++
+     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing() {}
+     FABLE_FORCEINLINE ~CScriptThing() {}                    // out-of-line copy 0x004AA840

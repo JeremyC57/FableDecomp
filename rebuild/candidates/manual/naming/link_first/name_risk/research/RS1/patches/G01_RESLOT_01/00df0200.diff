@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
+index e27717c..4f38fca 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_BossBlockingPrisonPassage_00df0200.cpp
+@@ -56,9 +56,12 @@ template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+ };
+ 
+ #include "engine/C3DVector.h"
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+-    virtual void t001(); virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005();
+-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+     void* PImpData;
+     void* PImpInfo;
+     CScriptThing() : PImpData(0), PImpInfo(0) {}

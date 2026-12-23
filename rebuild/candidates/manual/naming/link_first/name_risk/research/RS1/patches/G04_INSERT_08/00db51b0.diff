@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Alloc_00db51b0.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Alloc_00db51b0.cpp
+index 62fb4d7..043fd65 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Alloc_00db51b0.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Alloc_00db51b0.cpp
+@@ -57,6 +57,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

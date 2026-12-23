@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Archer_scalardeletingdestructor_00f04ca0.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Archer_scalardeletingdestructor_00f04ca0.cpp
+index 8303b6f..270f99f 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Archer_scalardeletingdestructor_00f04ca0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Archer_scalardeletingdestructor_00f04ca0.cpp
+@@ -46,6 +46,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

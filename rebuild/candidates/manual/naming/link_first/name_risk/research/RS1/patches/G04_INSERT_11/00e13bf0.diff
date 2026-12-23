@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_scalardeletingdestructor_00e13bf0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_scalardeletingdestructor_00e13bf0.cpp
+index b2cc437..8a4f135 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_scalardeletingdestructor_00e13bf0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_scalardeletingdestructor_00e13bf0.cpp
+@@ -33,6 +33,11 @@ public:
+     CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x58 - 0x48];           // POD members up to the timer
+     CTimer        ReachedWaspHelper;                            // +0x58
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ 
+ CQ_WaspBossScript::CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

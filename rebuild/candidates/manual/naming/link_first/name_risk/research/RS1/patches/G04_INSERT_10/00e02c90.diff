@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Alloc_00e02c90.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Alloc_00e02c90.cpp
+index a1074c4..76d0484 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Alloc_00e02c90.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Alloc_00e02c90.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

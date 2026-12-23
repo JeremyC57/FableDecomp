@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_GetParentScript_00f04400.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_GetParentScript_00f04400.cpp
+index 9e9efa5..54fd3a9 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_GetParentScript_00f04400.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_GetParentScript_00f04400.cpp
+@@ -44,6 +44,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

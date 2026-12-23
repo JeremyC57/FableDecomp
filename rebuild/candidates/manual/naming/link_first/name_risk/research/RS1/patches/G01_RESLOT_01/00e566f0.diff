@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_BookReaction_00e566f0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_BookReaction_00e566f0.cpp
+index 29af976..a65fc81 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_BookReaction_00e566f0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_BookReaction_00e566f0.cpp
+@@ -18,11 +18,16 @@
+ #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
+ class CScriptThing;
+ class CScriptGameResourceObjectScriptedThingBase;
+-typedef long EScriptAIPriority;
++enum EScriptAIPriority;
+ class CCPPointerInfo { public: long RefCount; };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                       // 12 bytes, vtable 0x01238C8C {vptr, PImp_Data, PImp_Info}
+-    virtual void v01();
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++
+     void* PImp_Data;
+     CCPPointerInfo* PImp_Info;
+     CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp_Data(other.PImp_Data), PImp_Info(other.PImp_Info)
+@@ -194,12 +199,12 @@ void NScript::CV_BookCollectingScript::BookReaction(long book)
+     CScriptThing girl = Game->GetThingWithScriptName("girl0");
+     CScriptThing boyMark = Game->GetThingWithScriptName(pGlobalScriptDef->BookBoyMarker[book]);
+     CScriptThing girlMark = Game->GetThingWithScriptName(pGlobalScriptDef->BookGirlMarker[book]);
+-    Game->StartScriptingEntity(boy, seh_Boy, 4);
++    Game->StartScriptingEntity(boy, seh_Boy, (EScriptAIPriority)4);
+     Game->EntityTeleportToThing(boy, boyMark, false);
+     Game->SetIsPushableByHero(boy, false);
+     seh_Boy.ClearAllActionsIncludingLoopingAnimations();
+     seh_Boy.ClearCommands();
+-    Game->StartScriptingEntity(girl, seh_Girl, 4);
++    Game->StartScriptingEntity(girl, seh_Girl, (EScriptAIPriority)4);
+     Game->EntityTeleportToThing(girl, girlMark, false);
+     Game->SetIsPushableByHero(girl, false);
+     seh_Girl.ClearAllActionsIncludingLoopingAnimations();

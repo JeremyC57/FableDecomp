@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp b/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp
+index 805d1a9..7d9fed1 100644
+--- a/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp
++++ b/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp
+@@ -24,6 +24,7 @@ struct SScriptThingInfo {                                   // the counted block
+     void* m_pObject;                                        // +8
+ };
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+     void*             PImp_Data;                            // +0x04
+     SScriptThingInfo* PImp_Info;                            // +0x08
+@@ -40,8 +41,10 @@ class CScriptThing : public CBaseClass { public:                               /
+         PImp_Data = 0;
+         PImp_Info = 0;
+     }
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual const C3DVector& GetPos() const;                // slot 6 (+0x18)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_scalardeletingdestructor_00d8d5e0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_scalardeletingdestructor_00d8d5e0.cpp
+index 8724b4e..0c0c846 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_scalardeletingdestructor_00d8d5e0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_scalardeletingdestructor_00d8d5e0.cpp
+@@ -24,6 +24,9 @@ public:
+     CQ_HerosOldHouseScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_HerosOldHouseScript::CQ_HerosOldHouseScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

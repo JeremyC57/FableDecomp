@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp
+index a90376e..a9634cc 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp
+@@ -176,6 +176,10 @@ public:
+     std::map<CCharString, bool> cs_flags;                                // +0x84
+     CTimer MinionSpawnDelay;                                             // +0x90
+     CTimer SummonerSpawnDelay;                                           // +0x94
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D25410
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

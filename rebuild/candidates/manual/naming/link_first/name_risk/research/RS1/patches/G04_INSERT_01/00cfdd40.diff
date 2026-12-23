@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalSummoner_GetParentScript_00cfdd40.cpp b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalSummoner_GetParentScript_00cfdd40.cpp
+index 7797a17..5cc8c95 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalSummoner_GetParentScript_00cfdd40.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalSummoner_GetParentScript_00cfdd40.cpp
+@@ -44,6 +44,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

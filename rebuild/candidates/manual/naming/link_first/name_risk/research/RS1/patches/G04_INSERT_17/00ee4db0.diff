@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_scalardeletingdestructor_00ee4db0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_scalardeletingdestructor_00ee4db0.cpp
+index e571c1f..88415bd 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_scalardeletingdestructor_00ee4db0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_scalardeletingdestructor_00ee4db0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp
+index 020f395..19c958c 100644
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp
+@@ -57,6 +57,11 @@ public:
+     CScriptGameResourceObjectScriptedThingBase seh_Rhodri;               // +0x88
+     CCharString                                Evidence;                 // +0x98
+     float                                      MaxFlashDistFromStables;  // +0x9c
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E755F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

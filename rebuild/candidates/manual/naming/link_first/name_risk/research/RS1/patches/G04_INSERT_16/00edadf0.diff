@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp
+index 01ed454..5e3e3b8 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_TempleOfLightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_TempleOfLightScript::CV_TempleOfLightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_GetParentScript_00cfbca0.cpp b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_GetParentScript_00cfbca0.cpp
+index 7337cc8..2766b42 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_GetParentScript_00cfbca0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_GetParentScript_00cfbca0.cpp
+@@ -44,6 +44,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

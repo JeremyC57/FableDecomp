@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCGuardHoldingBandit_Main_00d1e3e0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCGuardHoldingBandit_Main_00d1e3e0.cpp
+index 71486ba..e03f9c4 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCGuardHoldingBandit_Main_00d1e3e0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCGuardHoldingBandit_Main_00d1e3e0.cpp
+@@ -104,15 +104,17 @@ class CIsThingConscious : public CPredicateBase { public:
+     ~CIsThingConscious() { }
+ };
+ }
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
+     CScriptGameResourceObjectScriptedThingBase() { }
+     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+     bool IsValid() const;                                 // 0x00CD23B9
+     void Release();                                     // 0x00CD2770
+-    CScriptThing GetScriptThing() const;                // 0x007E7490
+-    void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // 0x007E7390
+-    bool IsPerformingScriptTask() const;                // 0x007E7450
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ struct CMovieImpPointer {
+     void* Data;

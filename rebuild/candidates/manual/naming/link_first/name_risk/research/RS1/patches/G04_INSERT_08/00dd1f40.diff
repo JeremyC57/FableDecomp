@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
+index 7c88a1f..f0495af 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
+@@ -123,6 +123,11 @@ public:
+     bool ShownCombatFlourishTutorial;                                    // +0x8a
+     bool WhisperInCutscene;                                              // +0x8b
+     CCrateTeamManager Teams[2];                                          // +0x8c
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DCC040
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_scalardeletingdestructor_00d43430.cpp b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_scalardeletingdestructor_00d43430.cpp
+index 87ed1f6..90a16d1 100644
+--- a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_scalardeletingdestructor_00d43430.cpp
++++ b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillDummy_scalardeletingdestructor_00d43430.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

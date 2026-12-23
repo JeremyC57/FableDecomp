@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp
+index 1c9ce6b..63e24d3 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp
+@@ -60,6 +60,10 @@ public:   // vtable 0x012D45F0
+     CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game);
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HeroSoulsMotherScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ using NScript::CQ_HeroSoulsMotherScript;

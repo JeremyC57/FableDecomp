@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscort_GetParentScript_00da4530.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscort_GetParentScript_00da4530.cpp
+index b60bebe..6f9acd7 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscort_GetParentScript_00da4530.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscort_GetParentScript_00da4530.cpp
+@@ -45,6 +45,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

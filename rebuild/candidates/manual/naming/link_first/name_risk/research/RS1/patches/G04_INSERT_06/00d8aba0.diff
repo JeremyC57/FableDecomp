@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_OnPersist_00d8aba0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_OnPersist_00d8aba0.cpp
+index 91a0fdf..16310d9 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_OnPersist_00d8aba0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCFishermansWife_OnPersist_00d8aba0.cpp
+@@ -50,6 +50,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

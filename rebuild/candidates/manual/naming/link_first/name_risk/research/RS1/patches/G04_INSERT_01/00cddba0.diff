@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_scalardeletingdestructor_00cddba0.cpp b/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_scalardeletingdestructor_00cddba0.cpp
+index 092f80e..66d57c9 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_scalardeletingdestructor_00cddba0.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_scalardeletingdestructor_00cddba0.cpp
+@@ -24,6 +24,8 @@ public:
+     CGlobal_TeleportToHeroGuildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CGlobal_TeleportToHeroGuildScript::CGlobal_TeleportToHeroGuildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

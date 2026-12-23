@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp
+index e03aab8..466fd27 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp
+@@ -57,7 +57,7 @@ class CRGBColour { public:                                     // D3DCOLOR byte
+     FABLE_FORCEINLINE CRGBColour(const CRGBColour& o) { B = o.B; G = o.G; R = o.R; A = o.A; }
+ };
+ class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
++    virtual void b000(); virtual void Validate() const;
+     void* m_pIntelligentPointer;                        // +0x04
+ protected:
+     CBaseObject();                                      // 0x0099A380
+@@ -79,7 +79,6 @@ struct CMovieImpWords { void* Data; void* Info; };
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+     CMovieImpWords PImp;                                // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();

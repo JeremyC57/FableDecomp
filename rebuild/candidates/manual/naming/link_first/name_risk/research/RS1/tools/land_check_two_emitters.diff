@@ -1,0 +1,28 @@
+diff --git a/rebuild/oracles/nohome_copies.tsv b/rebuild/oracles/nohome_copies.tsv
+index b39df5837a..17b6d2700d 100644
+--- a/rebuild/oracles/nohome_copies.tsv
++++ b/rebuild/oracles/nohome_copies.tsv
+@@ -5,7 +5,7 @@ symbol	shape	source	note
+ ??_G?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z	addr:00af8a70	P5C_HEAP_2	slot 0 of the CDynamicObjectHeap<156,2100> vftable 0x0129F644 (reached by the leaf of the Option S thin row 0x0122AC90 and of 0x00AF89F0 through the ??_E alias); grades EQ at 0x00AF8A70 (home row leaf ??_G)
+ ??_G?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z	addr:00af8ca0	P5C_HEAP_2	slot 0 of the CDynamicObjectHeap<116,529> vftable 0x0129F650 (reached by the leaves of 0x00AF8B40, 0x00AF8C50 and the Option S thin row 0x0122ACB0 through the ??_E alias); grades EQ at 0x00AF8CA0 (home row leaf ??_G)
+ ??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	addr:00b496e0	P5C_HEAP_2	slot 0 of the CDynamicObjectHeap<72,16> vftable 0x012A20F0 (reached by the leaf of 0x00B495F0 through the ??_E alias); grades EQ at 0x00B496E0 (home row leaf ??_G)
+-??1CPredicateBase@NScript@@UAE@XZ	emitter:00e799f0	a11_db1f00	retail has no out-of-line body (byte search 0 hits); reached only through the PK_DEBT ??_GCIsThingConscious 0x00CDDB10; IDENTICAL to 00E799F0 and 00DB3FA0; EXTRA_RULES 2026-12-18
++??1CPredicateBase@NScript@@UAE@XZ	emitter:00e799f0,00d04ae0	a11_db1f00	retail has no out-of-line body (byte search 0 hits); reached only through the PK_DEBT ??_GCIsThingConscious 0x00CDDB10; IDENTICAL to 00E799F0 and 00DB3FA0; EXTRA_RULES 2026-12-18
+ ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	addr:0050f3a0	P4B_R24A	slot 0 of the CIntelligentPointer<CThingBuilding> vftable 0x01244344 that the 0x00931010 / 0x00966930 / 0x00968E00 temporaries store (reached by the leaf); retail body 0x0050F3A0 (landed self, agree_pdb)
+ ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	addr:00655180	P4B_R24A	inline copy that the CThingPhysical rows 0x006A5950 / 0x006A5AF0 / 0x006A5D90 define for CIntelligentPointer<CThingPhysical> (vtable 0x01244DCC); the 26-byte body is byte-identical to 0x00655180 (one of 24 identical instance bodies), now CIntelligentPointer<const CThingPhysical>::operator= (P4B_R24A correction)
+ ??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	addr:00d16090	P1_GD_BH_1	slot 0 of the vftable the home 0x00D15FC0 stores (reached by its leaf); the ??_G row 0x00D16090 is an Option S thin row of the home and its scalar body grades EQ there
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index 24ea3c844a..f66e57fbca 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -406,7 +406,9 @@ pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while I
+ # `addr:` booking that grades EQ; an unreached copy clears by an `emitter:` booking that is comdat_cmp IDENTICAL, or is listed (a note,
+ # counted in the step line) when unbooked. A booked shape that differs stops the run.
+ NQ='$1=="NEQ" || $1=="NEQ_AMBIG"'; NH=rebuild/oracles/nohome_copies.tsv; [ -f $NH ] || stop "no $NH"; : > $L/NOHOME_gained.txt
+-nohome_emitter() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
++# emitter:<hex>,<hex>: a copy with two landed shapes (??1CPredicateBase: 00e799f0 stores the base table, 00d04ae0 is the NOVTABLE row's empty body); identical to either one clears
++nohome_emitter() { local x; for x in ${1//,/ }; do nohome_emitter1 $x "$2" $3 && return 0; done; return 1; }
++nohome_emitter1() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
+     IFS=$'\t' read pa src fl < $L/nohome/$e.plan; python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/nohome/$e.obj $fl > $L/nohome/$e.log 2>&1 || return 1; fi
+   python3 $KT/comdat_cmp.py "$sym" $obj $L/nohome/$e.obj > $L/nohome/CMP_${e}_$(echo "$sym" | sha1sum | cut -c1-8).txt 2>&1; }
+ neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk

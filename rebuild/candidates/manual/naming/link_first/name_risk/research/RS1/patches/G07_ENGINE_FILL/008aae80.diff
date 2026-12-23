@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
+index bfff85d..5f26ae1 100644
+--- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
++++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
+@@ -18,7 +18,15 @@
+ #include "engine/C3DVector.h"
+ 
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char m_state[0x4C - 4];       // +0x4 .. +0x4C: base state, untouched here
+     CScriptModuleBase();                   // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -26,7 +34,7 @@ namespace NCameraModes { struct CScriptModuleBase {
+ namespace NCameraModes {
+ 
+ struct CScriptModuleDolly : CScriptModuleBase {
+-    virtual void v00();                    // own vtable (0x01278160)
++    virtual void Update();                    // own vtable (0x01278160)
+     C3DVector m_start;                     // +0x4C
+     C3DVector m_end;                       // +0x58
+     float     m_time;                      // +0x64

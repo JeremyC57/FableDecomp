@@ -1,0 +1,58 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_Main_00e02470.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_Main_00e02470.cpp
+index 69e98bb..7bff19b 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_Main_00e02470.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_Main_00e02470.cpp
+@@ -151,7 +151,7 @@ typedef long ECrime;
+ typedef long ECutsceneBehaviour;
+ typedef long EDoorTriggerType;
+ typedef long EGameAction;
+-typedef long EHeroAbility;
++enum EHeroAbility;
+ typedef long EHeroTitle;
+ typedef long EHeroTrainableStatType;
+ typedef long EMiniGameType;
+@@ -162,12 +162,12 @@ typedef long EOpinionAttitudeType;
+ typedef long EOpinionDeedType;
+ typedef long EOpinionPostDeedType;
+ typedef long EOpinionReactionType;
+-typedef long EScriptAIPriority;
++enum EScriptAIPriority;
+ typedef long EScriptVillageAttitude;
+ typedef long EScriptingStateGroups;
+ typedef long ESex;
+ typedef long ETargetingType;
+-typedef long ETextGroupSelectionMethod;
++enum ETextGroupSelectionMethod;
+ typedef long ETutorialCategory;
+ namespace NEntityEvents {typedef long EEventType;}
+ struct GameCalls {virtual ~GameCalls();
+@@ -1024,6 +1024,7 @@ class CCharString { public:
+ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+  CCountedPointerWords PImp;
+  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+@@ -1031,9 +1032,9 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
+ public:
+-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
+-    virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool);   // 0x007E73D0
+-    virtual void PlayCombatAnimation(const CCharString&, bool, bool, bool, bool, bool, bool);   // 0x007E73E0
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+@@ -1082,7 +1083,7 @@ void NScript::CQ_TraderEscortScript::CFleshEatingBalverine::Main()
+  CScriptGameResourceObjectScriptedThingBase handle;
+  if (handle.IsValid())
+   handle.Release();
+- while (!Game->StartScriptingEntity(Me, handle, 4)) {
++ while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+   Game->NewScriptFrame();
+   if (IsActiveThreadTerminating()) return;
+  }

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
+index 2187ba1..07da1c8 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
+@@ -32,6 +32,10 @@ public:
+     CScriptThing  TheKraken;                            // +0x4C
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_TentacleKrakenBossFightScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_TentacleKrakenBossFightScript::CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

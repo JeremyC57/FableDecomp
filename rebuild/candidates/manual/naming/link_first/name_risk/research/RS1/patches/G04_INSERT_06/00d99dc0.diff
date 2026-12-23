@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
+index 0506913..c0b2166 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
+@@ -36,6 +36,11 @@ public:
+     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
+     CTimer        BanditComment;                            // +0x54
+     unsigned char _tail[0x20];                           // members after the timer
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_HobbeCaveScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

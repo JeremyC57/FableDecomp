@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp
+index 58a5efd..6b7bffe 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp
+@@ -11,7 +11,15 @@
+ // CurrentSplineFOV +0x50, CurrentSplineRollAngle +0x54, ReallyFinished +0x58, FinishedSpline +0x59,
+ // NodeToStartOn +0x5c, NodeToEndOn +0x60.
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char m_state[0x4C - 4];       // +0x4 .. +0x4C: base state, untouched here
+     CScriptModuleBase();                   // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -19,7 +27,11 @@ namespace NCameraModes { struct CScriptModuleBase {
+ namespace NCameraModes {
+ 
+ struct CScriptModuleSpline : CScriptModuleBase {
+-    virtual void v00();                    // own vtable (0x01275A6C)
++    virtual void Update();
++    virtual bool IsFinished() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual void OnInitLeaf();                    // own vtable (0x01275A6C)
+     float Index;                           // +0x4c
+     float CurrentSplineFOV;                // +0x50
+     float CurrentSplineRollAngle;          // +0x54

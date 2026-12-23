@@ -1,0 +1,42 @@
+order	group	method	closes	cumulative_percent	files	rows_to_recompile	risk	claims	must_come_first
+0	G00_HEADERS	auto_header	0	0.0	3	0	none: new files, nobody includes them yet		first of all
+1	G00_NAMES	auto_respell	0	0.0	98	98	name only; 75 of the 124 names stand in tables of the patches (EDITS says which groups wait for them)		before the rows that list them in PROVEN.names_first
+2	G00_NAMES_HELD_B	auto_respell	0	0.0	26	26	name only	B: all	B lands them or releases them
+3	G01_RESLOT_01	auto_patch	1876	28.9	80	80	own bytes proven; `typedef long E...` became the enum, so a call with a bare number needs the cast (done where cl asked)		G00_HEADERS landed as a kit of its own (respell_batch build stops on new files); tool change respell_batch --model (REPORT.md); names of 4 rows: 007e7400 007e7430 007e7440 007e7460
+4	G01_RESLOT_02	auto_patch	909	42.8	79	79	own bytes proven; `typedef long E...` became the enum, so a call with a bare number needs the cast (done where cl asked)		G00_HEADERS landed as a kit of its own (respell_batch build stops on new files); tool change respell_batch --model (REPORT.md); names of 9 rows: 007e7400 007e7430 007e7440 007e7460 00d8f6d0 00e02950 00e0d6a0 00e1bc70 00ef3f00
+5	G02_ENGINE_RESLOT	auto_patch	272	47.0	19	20	own bytes proven; `typedef long E...` became the enum, so a call with a bare number needs the cast (done where cl asked)		G00_HEADERS landed as a kit of its own (respell_batch build stops on new files); tool change respell_batch --model (REPORT.md); names of 13 rows: 007e7400 007e7430 007e7440 007e7460 008cfe00 008d0820 008d1440 008d1890 008d1b80 008d1dd0 008d21b0 008d23c0 008d4690
+6	G03_PREDICATE	auto_patch	168	49.6	61	61	own bytes proven; NOVTABLE only where retail stores no base table (2 rows go without); the empty inline copy ??0CPredicateBase@NScript@@QAE@XZ (no home in retail, engine/CPredicateBase.h) changes in 70 rows of the RESLOT, PREDICATE and HELD_B groups: one NOHOME_BOOK.tsv line per kit		tool change respell_batch --model (REPORT.md)
+7	G04_INSERT_01	auto_patch	133	51.7	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+8	G04_INSERT_02	auto_patch	151	54.0	80	87	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+9	G04_INSERT_03	auto_patch	125	55.9	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+10	G04_INSERT_04	auto_patch	113	57.6	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+11	G04_INSERT_05	auto_patch	149	59.9	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+12	G04_INSERT_06	auto_patch	146	62.2	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+13	G04_INSERT_07	auto_patch	101	63.7	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+14	G04_INSERT_08	auto_patch	128	65.7	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+15	G04_INSERT_09	auto_patch	138	67.8	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+16	G04_INSERT_10	auto_patch	136	69.9	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+17	G04_INSERT_11	auto_patch	142	72.1	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+18	G04_INSERT_12	auto_patch	149	74.4	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+19	G04_INSERT_13	auto_patch	168	77.0	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+20	G04_INSERT_14	auto_patch	154	79.3	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+21	G04_INSERT_15	auto_patch	158	81.8	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+22	G04_INSERT_16	auto_patch	157	84.2	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+23	G04_INSERT_17	auto_patch	101	85.7	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+24	G04_INSERT_18	auto_patch	98	87.2	80	80	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+25	G04_INSERT_19	auto_patch	149	89.5	74	74	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md)
+26	G05_INSERT_NAMED_01	auto_patch	97	91.0	47	47	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md); names of 18 rows: 00cfcb20 00d83f20 00d8f5b0 00d8f6a0 00d8f6d0 00d907b0 00d90b30 00d9ee20 00d9f1a0 00da5c30 00db7db0 00dbff80 00dd6a00 00dfb100 00e02950 00e03b00 00e0d6a0 00e0de90
+27	G05_INSERT_NAMED_02	auto_patch	96	92.5	47	47	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md); names of 18 rows: 00e0d6a0 00e11d80 00e1bc70 00e33660 00e4a000 00e4a250 00e4a990 00e7bb00 00e82940 00e83840 00e93020 00ea0ab0 00ea7b40 00eb3d10 00eb7990 00ebfc10 00ec80c0 00ef3f00
+28	G06_FILL	auto_patch	9	92.6	23	23	whether the destructor is declared or implicit changes bytes: take the patch as it is		tool change respell_batch --model (REPORT.md); names of 2 rows: 00e83990 00e839d0
+29	G07_ENGINE_FILL	auto_patch	18	92.9	24	24	whether the destructor is declared or implicit changes bytes: take the patch as it is		tool change respell_batch --model (REPORT.md); names of 14 rows: 005ed0e0 005ed260 005ed420 00718810 007ab4b0 00851e50 00853260 00853580 008543b0 00854450 008545b0 008545d0 008aaed0 008aaf30
+30	G08_ENGINE_INSERT_NAMED	auto_patch	0	92.9	1	1	none seen: a declaration at the end of the class body moves no slot and no member		tool change respell_batch --model (REPORT.md); names of 1 rows: 00718840
+31	G09_HELD_B	auto_patch	110	94.6	14	14	as the group of the same edit	B: all	G00_HEADERS landed as a kit of its own (respell_batch build stops on new files); tool change respell_batch --model (REPORT.md); names of 14 rows: 007e7400 007e7430 007e7440 007e7460 00cdff50 00ce0ec0 00d732a0 00d732c0 00e54990 00e57a80 00e5fcb0 00e5fce0 00e5fd10 00ee1be0
+32	HAND_RUNTIME	hand	180	97.4	6	6	the row must be matched again		the patches of the same rows
+33	HAND_DTOR_VIEW	hand	43	98.0	21	21	the row must be matched again	B: 00deb000	the patches of the same rows
+34	HAND_ENGINE	hand	41	98.7	44	44	the row must be matched again	B: 0073ee30	the patches of the same rows
+35	HAND_PREDICATE	hand	19	99.0	7	7	the row must be matched again		the patches of the same rows
+36	HAND_SCRIPT_BASE	hand	12	99.2	18	18	the row must be matched again	B: 00d2d7b0 00e32350	the patches of the same rows
+37	HAND_CAMERA	hand	11	99.3	10	10	the row must be matched again		the patches of the same rows
+38	HAND_SCRIPTMETHODS	hand	4	99.4	7	7	the row must be matched again	B: 00d408b0	the patches of the same rows
+39	HAND_SPAWNED	hand	4	99.4	3	3	the row must be matched again		the patches of the same rows
+40	HAND_VIEW	hand	3	99.5	4	4	the row must be matched again		the patches of the same rows

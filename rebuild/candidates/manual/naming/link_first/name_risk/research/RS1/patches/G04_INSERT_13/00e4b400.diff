@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp
+index d3bcec5..22a85f0 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_OnPersist_00e4b400.cpp
+@@ -52,6 +52,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CTollBandit@CV_BanditTollScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
+ };
+ };
+ 

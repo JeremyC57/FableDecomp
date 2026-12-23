@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_Alloc_00f1b800.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_Alloc_00f1b800.cpp
+index 93f72fc..d4440f3 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_Alloc_00f1b800.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_Alloc_00f1b800.cpp
+@@ -55,6 +55,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

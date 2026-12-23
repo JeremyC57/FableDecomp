@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp
+index ca5e793..082ec9d 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp
+@@ -52,6 +52,11 @@ public:
+     CQ_TraderEscortScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+     virtual ~CQ_TraderEscortScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_TraderEscortScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

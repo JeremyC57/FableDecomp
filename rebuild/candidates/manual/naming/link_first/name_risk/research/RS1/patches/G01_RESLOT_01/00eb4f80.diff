@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassin_DoRemindingHeroToKillSheriff_00eb4f80.cpp b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassin_DoRemindingHeroToKillSheriff_00eb4f80.cpp
+index cae1c18..0ba3878 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassin_DoRemindingHeroToKillSheriff_00eb4f80.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassin_DoRemindingHeroToKillSheriff_00eb4f80.cpp
+@@ -35,7 +35,7 @@ class CCPPointerInfo;
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+ class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
++    virtual void b000(); virtual void Validate() const;
+     void* m_pIntelligentPointer;                        // +0x04
+ protected:
+     CBaseObject();                                      // 0x0099A380
+@@ -57,7 +57,6 @@ struct CMovieImpWords { void* Data; void* Info; };
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+     CMovieImpWords PImp;                                // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();

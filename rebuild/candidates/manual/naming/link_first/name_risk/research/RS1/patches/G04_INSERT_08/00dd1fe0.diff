@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp
+index a989ea1..c5e3840 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp
+@@ -28,6 +28,8 @@ public:
+     CQ_OrchardFarmRaidEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_OrchardFarmRaidEvilScript::CQ_OrchardFarmRaidEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

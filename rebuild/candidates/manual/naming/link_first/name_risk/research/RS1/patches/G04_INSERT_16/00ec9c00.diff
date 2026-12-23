@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp
+index 069e85d..4816700 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp
+@@ -54,6 +54,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

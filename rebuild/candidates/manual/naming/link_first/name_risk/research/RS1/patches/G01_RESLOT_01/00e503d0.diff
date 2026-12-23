@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0.cpp
+index 24088ed..0374b27 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0.cpp
+@@ -30,7 +30,12 @@ struct CScriptThingImpl {                                   // the game-side thi
+     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+     virtual bool MsgIsKilledBy(const CCharString& killer);  // slot 18 (+0x48)
+ };
+-class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
++#include "engine/fable_slot_types.h"
++class CScriptThing : public CBaseClass { public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++                               // vtable 0x01238C8C, 12 bytes
+     CCountedPointer<CScriptThingImpl> PImp;                 // +0x04 Data, +0x08 Info
+     CScriptThing(const CScriptThing& other);
+     ~CScriptThing() {}                                      // out of line 0x004AA840

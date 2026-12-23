@@ -1,0 +1,78 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp
+index 808cb19..a9cfde6 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp
+@@ -45,26 +45,27 @@ struct CScriptThingImpl {                              // the game-side thing be
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+ protected:
+     static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+ public:
+-    virtual void s001() const; virtual void s002() const;
+-    virtual const CCharString& GetDataString() const { return !PImp.Data ? CScriptThing::NullString : PImp.Data->GetDataString(); }   // slot 3 (+0xc)
+-    virtual void s004() const; virtual void s005() const;
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 5
++#include "engine/CScriptThingSlots.h"
+     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+     virtual const C3DVector& GetPos() const { CScriptThingImpl* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }   // slot 6 (+0x18)
+-    virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const; virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const;
+-    virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const; virtual void s020() const; virtual void s021() const; virtual void s022() const;
+-    virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const; virtual void s027() const; virtual void s028() const; virtual void s029() const; virtual void s030() const;
+-    virtual void s031() const; virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const; virtual void s036() const; virtual void s037() const; virtual void s038() const;
+-    virtual void s039() const; virtual void s040() const; virtual void s041() const; virtual void s042() const; virtual void s043() const; virtual void s044() const; virtual void s045() const; virtual void s046() const;
+-    virtual void s047() const; virtual void s048() const; virtual void s049() const; virtual void s050() const; virtual void s051() const; virtual void s052() const; virtual void s053() const; virtual void s054() const;
+-    virtual void s055() const; virtual void s056() const; virtual void s057() const; virtual void s058() const; virtual void s059() const; virtual void s060() const; virtual void s061() const; virtual void s062() const;
+-    virtual void s063() const; virtual void s064() const; virtual void s065() const; virtual void s066() const; virtual void s067() const; virtual void s068() const; virtual void s069() const; virtual void s070() const;
+-    virtual void s071() const; virtual void s072() const; virtual void s073() const; virtual void s074() const;
++#define FABLE_SLOT_FIRST 7
++#define FABLE_SLOT_LAST 74
++#include "engine/CScriptThingSlots.h"
+     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c)
+-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04
++#define FABLE_SLOT_FIRST 76
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++
++    const CCharString& DataStringInline() const { return !PImp.Data ? CScriptThing::NullString : PImp.Data->GetDataString(); }   // slot 3 (+0xc)
++        CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
+     CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+@@ -82,17 +83,16 @@ public:
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CPredicateBase.h"
++#undef FABLE_RETAIL_NSCRIPT
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
+     CScriptThing m_thing;                               // +0x04 (copied and destroyed out of line)
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive() { }
+ };
+ }
+@@ -196,7 +196,7 @@ void NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::Main()
+             exitPoint = Game->GetNearestWithDefName(Me, "REGION_EXIT_POINT");
+             GuardsCalledAfterMe = false;
+             prisoner.ClearCommands();
+-            if (exitPoint.IsAlive() && exitPoint.GetDataString() != "NoQuestRoute") {
++            if (exitPoint.IsAlive() && exitPoint.DataStringInline() != "NoQuestRoute") {
+                 if (IsActiveThreadTerminating())
+                     return;
+                 while (ParentClass->HTG_State == 5) {

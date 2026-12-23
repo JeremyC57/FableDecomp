@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp
+index e73b2b8..2ad7912 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp
+@@ -156,6 +156,11 @@ public:
+     CScriptGameResourceObjectScriptedThingBase seh_Madam;                // +0x94
+     CScriptGameResourceObjectScriptedThingBase seh_Whore;                // +0xa4
+     std::map<CCharString, CCharString>         csargs;                   // +0xb4
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E398F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

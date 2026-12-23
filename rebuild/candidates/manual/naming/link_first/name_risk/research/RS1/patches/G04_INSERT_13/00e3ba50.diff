@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCMadame_OnPersist_00e3ba50.cpp b/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCMadame_OnPersist_00e3ba50.cpp
+index 38856d4..cc0f11b 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCMadame_OnPersist_00e3ba50.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCMadame_OnPersist_00e3ba50.cpp
+@@ -49,6 +49,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CMadame@CV_BordelloScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
+index 0915cfb..6c80efa 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

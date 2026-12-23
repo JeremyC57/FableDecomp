@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp
+index 862fb81..72549ee 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp
+@@ -40,7 +40,7 @@ inline CScriptThing::CScriptThing() {}
+ FABLE_FORCEINLINE CScriptThing::~CScriptThing() {}
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
++    virtual void b000(); virtual void Validate() const;
+     void* m_pIntelligentPointer;                        // +0x04
+ protected:
+     CBaseObject();                                      // 0x0099A380
+@@ -81,7 +81,6 @@ struct CMovieImpWords { void* Data; void* Info; };
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+     CMovieImpWords PImp;                                // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();

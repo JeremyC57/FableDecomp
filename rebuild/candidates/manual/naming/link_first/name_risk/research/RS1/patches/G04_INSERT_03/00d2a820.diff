@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp
+index 5398061..a3d9b73 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2a820.cpp
+@@ -61,8 +61,13 @@ public:  // vtable 0x012CBEB4
+     CTimer      JackTimer;                           // +0x88
+     CTimer      WorldTimer;                          // +0x8c
+     bool        JackReached;                         // +0x90
+-    virtual void v00();
++    
+     CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CQ_EndGameFocalSitesScript;

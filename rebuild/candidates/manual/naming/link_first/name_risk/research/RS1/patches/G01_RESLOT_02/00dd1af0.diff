@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_DoMultiplierCutscene_00dd1af0.cpp b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_DoMultiplierCutscene_00dd1af0.cpp
+index e3f71ff..b494a37 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_DoMultiplierCutscene_00dd1af0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_DoMultiplierCutscene_00dd1af0.cpp
+@@ -39,10 +39,15 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable
+ };
+ 
+ struct CScriptThingImp;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
+     CCountedPointer<CScriptThingImp> PImp;              // +0x08
+     CScriptGameResourceObjectScriptedThingBase() {}
+     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ 
+ struct CMovieImpPointer {

@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp
+index 60ba245..4f11b86 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp
+@@ -37,18 +37,15 @@ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScrip
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+-namespace NScript {
+-class __declspec(novtable) CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#include "engine/CPredicateBase.h"
+ #pragma inline_depth(0)
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
+     CScriptThing m_thing;                              // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive() { }
+ };
+ }

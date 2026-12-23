@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
+index ceb3392..0b08a90 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
+@@ -50,6 +50,11 @@ public:
+         CV_BodyGuardScript* ParentClass;                             // +0x14
+         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+         std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
++    private:
++        virtual void Main();
++        virtual void Init();
++    public:
++        virtual CScriptBase* GetParentScript() const;
+     };
+ };
+ CV_BodyGuardScript::CHenchmanRegionExitComment::CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)

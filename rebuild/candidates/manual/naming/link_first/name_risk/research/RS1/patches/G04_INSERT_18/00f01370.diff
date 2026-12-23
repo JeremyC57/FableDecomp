@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScript_scalardeletingdestructor_00f01370.cpp b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScript_scalardeletingdestructor_00f01370.cpp
+index 28cdd6f..94b18dc 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScript_scalardeletingdestructor_00f01370.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScript_scalardeletingdestructor_00f01370.cpp
+@@ -24,6 +24,8 @@ public:
+     COracleMinigameTestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ COracleMinigameTestScript::COracleMinigameTestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

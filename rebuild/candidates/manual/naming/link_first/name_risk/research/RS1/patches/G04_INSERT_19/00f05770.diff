@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp
+index 92de829..6b3e27e 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

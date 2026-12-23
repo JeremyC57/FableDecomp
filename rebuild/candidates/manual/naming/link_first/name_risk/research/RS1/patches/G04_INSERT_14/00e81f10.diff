@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_scalardeletingdestructor_00e81f10.cpp b/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_scalardeletingdestructor_00e81f10.cpp
+index 1c21c15..7478a77 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_scalardeletingdestructor_00e81f10.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_scalardeletingdestructor_00e81f10.cpp
+@@ -68,6 +68,11 @@ public:
+     float BiggestFish;                                  // +0x6c
+     float BiggestCompetitorFish;                        // +0x70
+     std::vector<long> SizeComment;                      // +0x74
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_FishingCompetitionScript::CV_FishingCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

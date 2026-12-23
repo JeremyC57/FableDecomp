@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_CQMinionCampScript_00d9e210.cpp b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_CQMinionCampScript_00d9e210.cpp
+index 70434e4..a61f9a7 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_CQMinionCampScript_00d9e210.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScript_CQMinionCampScript_00d9e210.cpp
+@@ -80,6 +80,10 @@ public:
+     long BriarState;                               // +0xa8 (BriarRoseState)
+     virtual ~CQ_MinionCampScript();
+     CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ using NScript::CQ_MinionCampScript;

@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
+index ae9d5bc..f6074cb 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852510.cpp
+@@ -22,7 +22,15 @@ class CBaseObjectPointer;
+ class CThing;
+ 
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char m_state[0x4c - 4];
+     CScriptModuleBase();                             // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -38,7 +46,10 @@ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {   // vtable 0x
+     long      EndFrame;                              // +0x84
+     float     FOV;                                   // +0x88
+     bool      PreventSelfTermination;                // +0x8c
+-    virtual void v00();
++    virtual void Update();
++    virtual bool IsFinished() const;
++    virtual bool GetModuleFOV(float&) const;
++    protected: virtual void OnInitLeaf(); public:
+     void SetUpTransitionCamera(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,
+                                const C3DVector& endLookAt, long frames, float fov);   // 0x00851ED0
+     CScriptModuleTransitionBetweenPoints(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,

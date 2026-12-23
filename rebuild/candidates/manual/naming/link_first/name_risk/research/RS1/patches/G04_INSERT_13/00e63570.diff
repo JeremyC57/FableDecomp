@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCChickenMaster_scalardeletingdestructor_00e63570.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCChickenMaster_scalardeletingdestructor_00e63570.cpp
+index 6810c1b..1d4b897 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCChickenMaster_scalardeletingdestructor_00e63570.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCChickenMaster_scalardeletingdestructor_00e63570.cpp
+@@ -50,6 +50,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

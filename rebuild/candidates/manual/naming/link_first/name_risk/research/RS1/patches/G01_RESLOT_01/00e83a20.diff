@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Init_00e83a20.cpp b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Init_00e83a20.cpp
+index 905c8c3..4c9c578 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Init_00e83a20.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Init_00e83a20.cpp
+@@ -35,12 +35,17 @@ class CBaseClass { public:                                    // vtable 0x012317
+     virtual ~CBaseClass();                             // 0x0099A2E0
+     FABLE_FORCEINLINE CBaseClass() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
+     CCountedPointer<CScriptThing>     PImp;            // +0x04
+     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
+     FABLE_FORCEINLINE CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+     ~CScriptThing();                                   // 0x004AA840
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ class CGameScriptInterfaceBase { public:              // the interface CGameScriptInterface (vtable 0x01260F0C) implements; (ghidra_out/cgsi_slots_aligned.tsv)
+     virtual void g000(); virtual void g001(); virtual void g002(); virtual void g003(); virtual void g004(); virtual void g005(); virtual void g006(); virtual void g007(); virtual void g008(); virtual void g009();

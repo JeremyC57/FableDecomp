@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
+index e0c9a26..5879a15 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
+@@ -50,6 +50,10 @@ public:
+     bool         NewRegionEntered;                                       // +0x88
+     CCharString  InteriorRegion;                                         // +0x8c
+     CCharString  ExteriorRegion;                                         // +0x90
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF88C0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

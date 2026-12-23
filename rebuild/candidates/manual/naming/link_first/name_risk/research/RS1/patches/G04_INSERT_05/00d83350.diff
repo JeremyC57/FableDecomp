@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d83350.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d83350.cpp
+index fb4d6ab..dc4f91a 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d83350.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d83350.cpp
+@@ -147,6 +147,11 @@ public:
+     CTimer BriarRoseImposterTauntTimer;                                  // +0x68
+     CTimer BriarRoseImposterHereTimer;                                   // +0x6c
+     bool KickOffQuestStartScreen;                                        // +0x70
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D80C30
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

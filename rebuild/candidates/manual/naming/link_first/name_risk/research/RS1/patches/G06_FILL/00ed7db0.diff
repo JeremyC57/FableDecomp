@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
+index 88ab38d..7072e55 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
+@@ -7,17 +7,30 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ED7DB0, 30 bytes: push esi; mov esi,ecx; call 0x00ED7DD0; test byte [esp+8],1; je;
+ //   push esi; call operator delete 0x00BFE9BC; add esp,4; mov eax,esi; pop esi; ret 4.
+ // Shape: the deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
++class CPersistContext;
++class CScriptBase;
+ class CEntityScriptBase {                               // vtable 0x012C3224
+ public:
+     CEntityScriptBase();
+-    virtual ~CEntityScriptBase();                       // 0x00F35B40
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
++                       // 0x00F35B40
+ };
+ namespace NScript {
+ class CV_TalentlessBardScript {
+ public:
+     class CTB_Bard : public CEntityScriptBase {         // vtable 0x012F3494
+     public:
+-        virtual ~CTB_Bard();                            // 0x00ED7DD0
++        virtual ~CTB_Bard();
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
++                            // 0x00ED7DD0
+     };
+ };
+ }

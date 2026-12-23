@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_Alloc_00e63660.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_Alloc_00e63660.cpp
+index 1eb94a9..93c66a0 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_Alloc_00e63660.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_Alloc_00e63660.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

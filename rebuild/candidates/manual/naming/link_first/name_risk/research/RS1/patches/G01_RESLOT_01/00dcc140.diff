@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Init_00dcc140.cpp b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Init_00dcc140.cpp
+index f1b4e87..d8bf03b 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Init_00dcc140.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_Init_00dcc140.cpp
+@@ -33,6 +33,7 @@ struct SScriptThingInfo {
+     void (__fastcall* m_pfnDestroy)(void*);
+     void* m_pObject;
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+     void* PImp_Data;
+     SScriptThingInfo* PImp_Info;
+@@ -68,6 +69,10 @@ class CScriptThing : public CBaseClass { public:                           // vt
+         }
+         return *this;
+     }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

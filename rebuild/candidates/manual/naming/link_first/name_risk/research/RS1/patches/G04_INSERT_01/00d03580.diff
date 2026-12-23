@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
+index 7ba5c7c..b6d4693 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
+@@ -17,6 +17,11 @@ public:
+     virtual ~CQ_BanditCampScript();    // ??1CQ_BanditCampScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x50 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x50)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_BanditCampScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

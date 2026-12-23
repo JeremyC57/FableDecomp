@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_scalardeletingdestructor_00e98680.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_scalardeletingdestructor_00e98680.cpp
+index f7350a7..67f8d32 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_scalardeletingdestructor_00e98680.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_scalardeletingdestructor_00e98680.cpp
+@@ -24,6 +24,9 @@ public:
+     CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_HeroDollsScript::CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

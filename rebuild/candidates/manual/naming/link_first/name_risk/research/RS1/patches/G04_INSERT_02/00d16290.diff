@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Alloc_00d16290.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Alloc_00d16290.cpp
+index d55c95e..83dba13 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Alloc_00d16290.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Alloc_00d16290.cpp
+@@ -53,6 +53,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

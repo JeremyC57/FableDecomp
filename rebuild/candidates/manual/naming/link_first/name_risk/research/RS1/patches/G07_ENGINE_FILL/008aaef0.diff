@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
+index 523518a..888f8a3 100644
+--- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
++++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
+@@ -11,7 +11,15 @@
+ struct SHandle_008aaef0 { long m_id; };
+ 
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char _pad[0x48];                      // +0x04 .. +0x4c
+     CScriptModuleBase();                           // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -23,7 +31,7 @@ struct CScriptModuleDollyThing : CScriptModuleBase {   // vtable 0x01278188
+     float            m_offsetY;                     // +0x54
+     float            m_offsetZ;                     // +0x58
+     SHandle_008aaef0 m_target;                     // +0x5c
+-    virtual void v00();
++    virtual void Update();
+     CScriptModuleDollyThing(void* thing, const C3DVector& offset, const SHandle_008aaef0& target);
+ };
+ }

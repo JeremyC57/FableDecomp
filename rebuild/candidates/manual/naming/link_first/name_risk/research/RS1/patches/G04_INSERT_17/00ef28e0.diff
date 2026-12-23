@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCStealthGuard_scalardeletingdestructor_00ef28e0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCStealthGuard_scalardeletingdestructor_00ef28e0.cpp
+index ebc1dc1..93ac4f8 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCStealthGuard_scalardeletingdestructor_00ef28e0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCStealthGuard_scalardeletingdestructor_00ef28e0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

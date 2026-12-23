@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScriptCSingingStone_Alloc_00ed1420.cpp b/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScriptCSingingStone_Alloc_00ed1420.cpp
+index a4650f6..121daaf 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScriptCSingingStone_Alloc_00ed1420.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSingingStonesScriptCSingingStone_Alloc_00ed1420.cpp
+@@ -57,6 +57,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_scalardeletingdestructor_00cbd4f0.cpp b/rebuild/src/compiled/00/cb/CScriptBase_scalardeletingdestructor_00cbd4f0.cpp
+index 73655b4..9597929 100644
+--- a/rebuild/src/compiled/00/cb/CScriptBase_scalardeletingdestructor_00cbd4f0.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_scalardeletingdestructor_00cbd4f0.cpp
+@@ -9,10 +9,14 @@
+ // Shape: the deleting destructor is emitted with the vtable, i.e. in the constructor's TU: the class model and the PDB constructor of
+ //   the landed row 0x00CB8110 (rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp), its own source unchanged. The constructor body is not part of this graded body.
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (_STLP_USE_MALLOC node allocator, no OOM path)
++class CPersistContext;
+ class CBaseClassNonCopyable {
+ protected:
+     CBaseClassNonCopyable();                            // 0x0099A2F0
+     virtual ~CBaseClassNonCopyable();
++    public: 
++protected:
++
+ };
+ class CCharString { public: void* m_pStringData; };
+ #include "engine/CCountedPointer.h"
+@@ -32,6 +36,11 @@ class CScriptBase : public CBaseClassNonCopyable {
+ public:
+     CScriptBase();
+     virtual ~CScriptBase();
++    protected: virtual void RegisterMain(); public:
++    protected: virtual void Main(); public:
++    protected: virtual void Init(); public:
++    virtual void OnPersist(CPersistContext&);
++
+ protected:
+     std::list<CCountedPointer<CSpawnedFuncBase> > Threads;                                    // +0x04
+     CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>,

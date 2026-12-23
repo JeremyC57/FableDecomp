@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCBodyGuard_CBodyGuard_00e5dde0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCBodyGuard_CBodyGuard_00e5dde0.cpp
+index 1ebafc4..a654d00 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCBodyGuard_CBodyGuard_00e5dde0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCBodyGuard_CBodyGuard_00e5dde0.cpp
+@@ -29,8 +29,16 @@ class CScriptDataBase;
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::~CScriptThing() { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++class CPersistContext;
++class CScriptBase;
+ class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+     CScriptThing          Me;                 // +0x08
+     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+@@ -59,7 +67,11 @@ public:
+     CTimer                  AngerTimer;                 // +0x30
+     CTimer                  AttackedBySummonersTimer;   // +0x34
+     long                    MyHealthBarID;              // +0x38
+-    virtual void v00();
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
++    private: virtual void OnPersist(CPersistContext&); public:
++    private: virtual void OnPredicateFail(); public:
+     CBodyGuard(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+ };
+ CV_BodyGuardScript::CBodyGuard::CBodyGuard(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)

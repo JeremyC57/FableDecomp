@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp
+index 927a4da..a92e463 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

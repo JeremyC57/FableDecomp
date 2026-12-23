@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_scalardeletingdestructor_00eee710.cpp b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_scalardeletingdestructor_00eee710.cpp
+index 3eab56f..fc74146 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_scalardeletingdestructor_00eee710.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_scalardeletingdestructor_00eee710.cpp
+@@ -24,6 +24,8 @@ public:
+     CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CPersonalScript_alextestScript::CPersonalScript_alextestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CalextestData>(data, game)

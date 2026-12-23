@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScarletRobe_scalardeletingdestructor_00d2d040.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScarletRobe_scalardeletingdestructor_00d2d040.cpp
+index 02d6949..3992ebb 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScarletRobe_scalardeletingdestructor_00d2d040.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameScarletRobe_scalardeletingdestructor_00d2d040.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

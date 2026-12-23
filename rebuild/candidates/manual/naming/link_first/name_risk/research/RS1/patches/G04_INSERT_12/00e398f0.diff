@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_CVBordelloScript_00e398f0.cpp b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_CVBordelloScript_00e398f0.cpp
+index 5462d26..7c61387 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_CVBordelloScript_00e398f0.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_CVBordelloScript_00e398f0.cpp
+@@ -81,6 +81,11 @@ class CV_BordelloScript : public CQuestScriptObject { public:
+     CRetailMap<0x18> csargs;                            // +0xb4 map<CCharString,CCharString>
+     virtual ~CV_BordelloScript();
+     CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CQuestScriptObject(data, game)

@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp
+index f61e21f..e3bc984 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp
+@@ -58,10 +58,15 @@ struct CCountedPointer_CScriptThing {              // CScriptThing::PImp
+     CCPPointerInfo*  Info;                         // +4
+     CCountedPointer_CScriptThing() : Data(0), Info(0) { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+     CCountedPointer_CScriptThing PImp;             // +0x04
+     CScriptThing() { }
+     virtual ~CScriptThing();
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ namespace NScript {
+ class CV_MurderTwistFinalScript : public CQuestScriptObject {
+@@ -74,9 +79,14 @@ public:   // vtable 0x012EF978
+     CRetailVector<CScriptThing> Guards;            // +0x60
+     CScriptGameResourceObjectScriptedThingBase seh_Sheriff;   // +0x6c
+     CRetailVector<CScriptGameResourceObjectScriptedThingBase> seh_Guards;   // +0x7c
+-    virtual void v00();
++    
+     CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CV_MurderTwistFinalScript();    // ??1CV_MurderTwistFinalScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ }
+ using NScript::CV_MurderTwistFinalScript;

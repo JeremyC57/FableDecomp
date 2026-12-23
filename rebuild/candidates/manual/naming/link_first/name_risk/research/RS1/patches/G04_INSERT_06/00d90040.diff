@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJames_GetParentScript_00d90040.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJames_GetParentScript_00d90040.cpp
+index 266c691..41aaabd 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJames_GetParentScript_00d90040.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJames_GetParentScript_00d90040.cpp
+@@ -50,6 +50,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

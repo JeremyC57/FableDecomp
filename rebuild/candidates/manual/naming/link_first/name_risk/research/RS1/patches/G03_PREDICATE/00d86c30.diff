@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp
+index 6d2ec4e..36c1cfc 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp
+@@ -37,17 +37,14 @@ struct CBase {
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/EHeroAbility.h"
+ #include "engine/CScriptThing.h"
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#include "engine/CPredicateBase.h"
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
+     CScriptThing m_thing;                               // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive() { }
+ };
+ }

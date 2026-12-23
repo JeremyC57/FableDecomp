@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_scalardeletingdestructor_00d035c0.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_scalardeletingdestructor_00d035c0.cpp
+index 67e608e..e6afc96 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_scalardeletingdestructor_00d035c0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_scalardeletingdestructor_00d035c0.cpp
+@@ -24,6 +24,9 @@ public:
+     CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_BanditCampScript::CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)
