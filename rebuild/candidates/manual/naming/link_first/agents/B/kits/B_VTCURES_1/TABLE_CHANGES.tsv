@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z	00af5690	00b1db00	respell_batch B_VTCURES_1: every binder of this spelling is respelt (00b1db00)
+delete	?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0	007f5070	respell_batch B_VTCURES_1: every binder of this spelling is respelt (007f5070)
+delete	?PoolDecal@CPSCDecalRenderer@@QAE_NPAVCParticleSystem@@AAU?$_List_iterator@PAUCDecal@@@@@Z	00b1d790	00b1db00	respell_batch B_VTCURES_1: every binder of this spelling is respelt (00b1db00)
+add	?FrameUpdate@CTCStockItem@@UAEXXZ	007f5070	007f5070	respell_batch B_VTCURES_1: the PDB spelling, bound by 007f5070
+add	?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z	00af29c0	00af29c0	respell_batch B_VTCURES_1: the PDB spelling, bound by 00af29c0
+add	?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00af29d0	00af29d0	respell_batch B_VTCURES_1: the PDB spelling, bound by 00af29d0
+add	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00afe480	00afe480	respell_batch B_VTCURES_1: the PDB spelling, bound by 00afe480
+add	?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b1b810	00b1b810	respell_batch B_VTCURES_1: the PDB spelling, bound by 00b1b810
+add	?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b1ba10	00b1ba10	respell_batch B_VTCURES_1: the PDB spelling, bound by 00b1ba10
+add	?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00b1db00	00b1db00	respell_batch B_VTCURES_1: the PDB spelling, bound by 00b1db00
+add	?PoolDecal@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@AAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	00b1d790	00b1db00	respell_batch B_VTCURES_1: the PDB spelling, bound by 00b1db00
+add	?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z	00af5690	00b1db00	respell_batch B_VTCURES_1: the PDB spelling, bound by 00b1db00

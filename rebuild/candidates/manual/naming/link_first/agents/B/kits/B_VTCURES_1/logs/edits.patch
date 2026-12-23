@@ -1,0 +1,1048 @@
+diff --git a/rebuild/include/engine/CDecal.h b/rebuild/include/engine/CDecal.h
+index 739221c92a..1cb114ff33 100644
+--- a/rebuild/include/engine/CDecal.h
++++ b/rebuild/include/engine/CDecal.h
+@@ -183,6 +183,21 @@ public:
+         ParentHandleList[list] = parent;
+     }
+ #endif
++#ifdef FABLE_RETAIL_CDECAL_AGE
++    // Opt-in (row 0x00B1DB00 CPSCDecalRenderer::Update): FableWin.pdb inline members, all expanded in retail: ?GetLifetimer@CDecal@NParticleEngine@@QBEJXZ,
++    // ?IncrementLifetimer@..@QAEXXZ (FableWin 0x02F579C0) and ?Update@..@QAEXXZ (0x02F57A00: on the update tick the old factors follow and the two
++    // collision bits clear). Bodies only: no layout change.
++    long GetLifetimer() const { return Lifetimer; }
++    void IncrementLifetimer() { ++Lifetimer; }
++    void Update() {
++        if (UpdateTimer == Lifetimer) {
++            AlphaFactor[1] = AlphaFactor[0];
++            SizeFactor[1] = SizeFactor[0];
++            SizeCollisionThisFrame = false;
++            AlphaCollisionThisFrame = false;
++        }
++    }
++#endif
+ #ifdef FABLE_RETAIL_CDECAL_UPDATE
+  // Both PDB accessors; native B0E66x onward uses these exact field locations.
+     void SetPosition(const C3DVector& position) { Position = position; }
+diff --git a/rebuild/include/engine/CPSCDecalRenderer.h b/rebuild/include/engine/CPSCDecalRenderer.h
+index 9b6320ed80..0e051dd435 100644
+--- a/rebuild/include/engine/CPSCDecalRenderer.h
++++ b/rebuild/include/engine/CPSCDecalRenderer.h
+@@ -76,6 +76,16 @@ public:
+     virtual EPSCSubType GetComponentSubType() const;
+     virtual CCharString GetGUIName() const;
+     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
++#endif
++#ifdef FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
++    // Opt-in (row 0x00B1DFD0, which emits the vftable 0x012A09BC): the destructor and the overrides of the slots 9, 23 and 28 that no other opt-in declares.
++    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
++    // With FABLE_RETAIL_CPSCDECALRENDERER_ALLOC and _ADDTOBOUNDINGSPHERE every override of the table is declared.
++    virtual ~CPSCDecalRenderer();                                        //  0 0x00B1FFA0 (deleting); 0x00B1FFC0
++    virtual void Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, bool& alive);   //  9 0x00B1DB00
++    virtual bool GetDecalLifeSecs(float& life_secs);                     // 23 0x00B1FF70
++    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                            CEnginePrimitiveHandle& handle);             // 28 0x00B1B710
+ #endif
+     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
+     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
+diff --git a/rebuild/include/engine/CPSCRenderSprite.h b/rebuild/include/engine/CPSCRenderSprite.h
+index c375c3e7cd..9f9bebd66f 100644
+--- a/rebuild/include/engine/CPSCRenderSprite.h
++++ b/rebuild/include/engine/CPSCRenderSprite.h
+@@ -65,6 +65,15 @@ public:
+     virtual void WriteBinary(CDataOutputStream&) const;
+     virtual void DatabaseCopy(const CPSCBase&);
+     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
++#endif
++#ifdef FABLE_RETAIL_CPSCRENDERSPRITE_OVERRIDES
++    // Opt-in (row 0x00AFB7C0, which emits the vftable 0x0129F67C): the destructor and the overrides of the slots 17 and 28 that no other opt-in declares.
++    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
++    // With FABLE_RETAIL_CPSCRENDERSPRITE_ALLOC and _BOUNDING_PASS24 every override of the table is declared.
++    virtual ~CPSCRenderSprite();                                         //  0 0x00AFE5A0 (deleting); 0x00AFBBD0
++    virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 17 0x00AFBCE0
++    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                            CEnginePrimitiveHandle& handle);             // 28 0x00AF9310
+ #endif
+     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
+     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
+diff --git a/rebuild/include/engine/CTCStockItem.h b/rebuild/include/engine/CTCStockItem.h
+index aae573209e..e0b5cf8915 100644
+--- a/rebuild/include/engine/CTCStockItem.h
++++ b/rebuild/include/engine/CTCStockItem.h
+@@ -36,6 +36,9 @@ FABLE_STATIC_ASSERT(sizeof(CTCStockItem)==28);
+ // `mov cl,[eax+0Ch] ; test cl,cl`, 0x006ACAA6). Ego_r.pdb member names; Price / PrimHandle kept opaque.
+ #include "engine/CTCBase.h"
+ #include "engine/ETCInterfaceType.h"
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++#include "engine/CEnginePrimitiveHandle.h"
++#endif
+ #ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
+ class CTCShop;
+ #endif
+@@ -67,6 +70,18 @@ protected:
+     virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_OVERRIDES
++    // Add-only opt-in (row 0x004DC737, which emits the vftable 0x01240C1C): the constructor, the destructor and the overrides of the slots 8, 9, 21, 22 and 23 that no
++    // other opt-in of this branch declares. Ego_r.pdb / FableWin.pdb names, signatures and access. Declarations only: no layout change, no new slot.
++    // With FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS and _DRAWPREPARE every override of the table is declared.
++    CTCStockItem(CThing&);                                               // 0x004DC737
++    virtual ~CTCStockItem();                                             //  0 0x004DE431 (deleting); 0x004DE44D
++    virtual bool HasFrameUpdate() const;                                 //  8 0x004DC78C
++    virtual void FrameUpdate();                                          //  9 0x007F5070
++    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x004DC775
++    virtual CCharString GetClassTypeName() const;                        // 22 0x004DC779
++    virtual bool IsComponentSerialisable() const;                        // 23 0x004DC789
++#endif
+ #ifdef FABLE_RETAIL_CTCSTOCKITEM_DRAWPREPARE
+     // Add-only opt-in (missing-code kit MC1_SMALLVIRT_1, row 0x007F4E70): Ego_r.pdb / FableWin.pdb
+     // ?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot 11 override (retail
+@@ -78,7 +93,11 @@ private:
+     bool          Stealable;                                 // +0x0d
+     bool          Initialised;                               // +0x0e
+     long          Price;                                     // +0x10
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++    CEnginePrimitiveHandle PrimHandle;                       // +0x14 opt-in: the member with its class (Ego_r.pdb), for the constructor 0x004DC737 and FrameUpdate 0x007F5070
++#else
+     unsigned char PrimHandle[0x8];                           // +0x14 CEnginePrimitiveHandle
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CTCStockItem) == 0x1c);
+ #else
+diff --git a/rebuild/src/compiled/00/4d/CTCStockItem_CTCStockItem_004dc737.cpp b/rebuild/src/compiled/00/4d/CTCStockItem_CTCStockItem_004dc737.cpp
+index 5ee0e4c514..7e65a726f6 100644
+--- a/rebuild/src/compiled/00/4d/CTCStockItem_CTCStockItem_004dc737.cpp
++++ b/rebuild/src/compiled/00/4d/CTCStockItem_CTCStockItem_004dc737.cpp
+@@ -6,39 +6,34 @@
+ // push, `and dword ptr [..],0` zero stores).
+ // Callees: CTCBase::CTCBase(CThing&) @ 0x00686800, CBaseClass::CBaseClass @ 0x0099A2D0 (the handle's base).
+ // Vtables: 0x01240C1C = CTCStockItem, 0x0122F598 = CEnginePrimitiveHandle (rtti-vtables.tsv).
+-// Layout: Ego_r.pdb CTCStockItem (engine/CTCStockItem.h, 0x1c bytes): ForSale +0x0c, Stealable +0x0d, Initialised +0x0e,
+-// Price +0x10, PrimHandle +0x14. The header is a flattened POD (`void* __vftable`), unusable as a polymorphic class, so [superseded 2026-11-16: the header's FABLE_RETAIL_CTCBASE branch is polymorphic; see the Ported note]
+-// the constructor is modelled locally with the header's names and offsets.
++// Layout: the shared engine/CTCStockItem.h (Ego_r.pdb members, 0x1c bytes; every override of the vftable, which this unit emits): ForSale +0x0c, Stealable +0x0d,
++//   Initialised +0x0e, Price +0x10, PrimHandle +0x14.
+ // Shape: init list in declaration order; the handle is a member object with an inline constructor whose data pointer is
+ // itself a CIVCountedPointer member object (its zero follows the handle vtable, as 0x00BFBBC0); under optimize("s")
+ // both constructors must be `__forceinline` or the handle's is called out of line.
+ #define FABLE_RETAIL_CTCBASE
+-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CTCSTOCKITEM
++#define FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
++#define FABLE_RETAIL_CTCSTOCKITEM_DRAWPREPARE
++#define FABLE_RETAIL_CTCSTOCKITEM_OVERRIDES
++#define FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
++#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
++#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#include "engine/CEnginePrimitiveHandle.h"          // before the size pragma: its copies keep the home bytes
+ #pragma optimize("s", on)
+-class CThing;
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CEnginePersistentPrimitiveBase;
+-struct CIVCountedPointer {                                  // CIVCountedPointer<CEnginePersistentPrimitiveBase>
+-    CEnginePersistentPrimitiveBase* m_pObject;
+-    FABLE_FORCEINLINE CIVCountedPointer() : m_pObject(0) { }
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:                // vtable 0x0122F598, 8 bytes
+-    CIVCountedPointer Data;                                 // +0x04
+-    FABLE_FORCEINLINE CEnginePrimitiveHandle() { }
+-};
+-
+-class CTCStockItem : public CTCBase { public:
+-    bool                   ForSale;                         // +0x0c
+-    bool                   Stealable;                       // +0x0d
+-    bool                   Initialised;                     // +0x0e
+-    long                   Price;                           // +0x10
+-    CEnginePrimitiveHandle PrimHandle;                      // +0x14
+-    CTCStockItem(CThing& parent);
+-};
++#include "engine/CTCStockItem.h"
+ 
+ CTCStockItem::CTCStockItem(CThing& parent)
+     : CTCBase(parent)
+@@ -47,4 +42,4 @@ CTCStockItem::CTCStockItem(CThing& parent)
+     , Initialised(false)
+     , Price(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7f/CTCStockItem_FrameUpdate_007f5070.cpp b/rebuild/src/compiled/00/7f/CTCStockItem_FrameUpdate_007f5070.cpp
+index 7a20999700..983ae0e948 100644
+--- a/rebuild/src/compiled/00/7f/CTCStockItem_FrameUpdate_007f5070.cpp
++++ b/rebuild/src/compiled/00/7f/CTCStockItem_FrameUpdate_007f5070.cpp
+@@ -1,33 +1,28 @@
+-// Leaf: ?FrameUpdate@CTCStockItem_Methods@@QAEXXZ
+-// CTCStockItem::FrameUpdate()
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F5070, oracle length 37 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call <stock holder> ; test eax,eax ; je R ; mov al,[esi+0Ch] ; test al,al ; je R ; mov eax,[esi+18h] ; test eax,eax ; jne R ; mov ecx,[esi+4] ; pop esi ; jmp CThing::SetAsFrameUpdated ; R: pop esi ; ret
+-// engine/CTCStockItem.h (PDB): +0x0C bool ForSale, +0x14 CEnginePrimitiveHandle PrimHandle (8
+-// bytes; its second dword at +0x18 is the live handle id). +0x04 is the owning CThing (component
+-// base). A for-sale item that has a stock holder (0x007F4FC0, __fastcall, returns pointer) but no
+-// price-tag primitive yet asks its thing for a frame update (0x004C7C40, tail call) so the
+-// primitive gets created.
+-// Naming (PLAN7 Q2 class:CThing): the callee is the shared engine/CThing.h CThing (FABLE_RETAIL_CTHING_MOREACCESS:
+-//   ?SetAsFrameUpdated@CThing@@QAEXXZ, Ego_r + FableWin; the 0x004C7C40 self), replacing the local CThingCalls stand-in.
++// CTCStockItem::FrameUpdate() -- a for-sale item that has a shop but no price-tag primitive yet asks its thing for a frame update, so that the primitive gets created
++// Leaf: ?FrameUpdate@CTCStockItem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007F5070, 37 bytes: push esi ; mov esi,ecx ; call GetShopTC ; test eax,eax ; je R ; mov al,[esi+0Ch] ; test al,al ; je R ;
++//   mov eax,[esi+18h] ; test eax,eax ; jne R ; mov ecx,[esi+4] ; pop esi ; jmp CThing::SetAsFrameUpdated ; R: pop esi ; ret
++// Name: Ego_r.pdb + FableWin.pdb; slot 9 of the vftable 0x01240C1C (its only reference), FrameUpdate in engine/CTCBase.h. Was ?FrameUpdate@CTCStockItem_Methods@@QAEXXZ.
++// Callees: CTCStockItem::GetShopTC() const 0x007F4FC0 (the landed row's self; was a private GetStockHolder), CThing::SetAsFrameUpdated 0x004C7C40 (tail jump).
++// Layout: engine/CTCStockItem.h (Ego_r.pdb): ForSale +0x0C, PrimHandle +0x14 (its Data +0x18); ParentThing +0x04 through GetParentThing.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSTOCKITEM
++#define FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
++#define FABLE_RETAIL_CTCSTOCKITEM_OVERRIDES
++#define FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+ #include "fable_string.h"
+ #include "engine/CThing.h"
+ #include "engine/CTCStockItem.h"
+ 
+-struct CTCStockItem_Methods : CTCStockItem {
+-    void* GetStockHolder();              // 0x007F4FC0
+-    void FrameUpdate();
+-};
+-
+-void CTCStockItem_Methods::FrameUpdate()
++void CTCStockItem::FrameUpdate()
+ {
+-    if (GetStockHolder() && this->ForSale && *(long*)&this->PrimHandle[4] == 0)
+-        reinterpret_cast<CThing*>(*(void**)&this->_pad_0x04[0])->SetAsFrameUpdated();
++    if (GetShopTC() && ForSale && PrimHandle.IsNull())
++        GetParentThing().SetAsFrameUpdated();
+ }
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_StartUpdate_00af29c0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_StartUpdate_00af29c0.cpp
+index 64ec1bfebe..0ed1cdccec 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_StartUpdate_00af29c0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_StartUpdate_00af29c0.cpp
+@@ -1,3 +1,11 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCBase { void StartUpdate(int parameters); };
+-void CPSCBase::StartUpdate(int parameters) {}
+\ No newline at end of file
++// NParticleEngine::CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long,unsigned long>&) -- does nothing
++// Leaf: ?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF29C0, thiscall, `ret 4`.
++// Name: slot 8 of the CPSCBase tables (the neighbours 7 and 10 to 12 are landed CPSCBase virtuals; engine/CPSCBase.h lists the class in table order). FableWin.pdb
++//   has this symbol; the derived classes' StartUpdate in Ego_r.pdb have the same signature. Was a non-virtual stand-in with int parameters.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CPSCBase.h"
++
++void NParticleEngine::CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&)
++{
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_Update_00af29d0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_Update_00af29d0.cpp
+index f8cc597ab2..47addd904c 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_Update_00af29d0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCBase_Update_00af29d0.cpp
+@@ -1,3 +1,11 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CPSCBase { void Update(int a0, int parameters, int a2); };
+-void CPSCBase::Update(int a0, int parameters, int a2) {}
+\ No newline at end of file
++// NParticleEngine::CPSCBase::Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long,unsigned long>&, bool&) -- does nothing
++// Leaf: ?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF29D0, thiscall, `ret 0Ch`.
++// Name: slot 9 of the CPSCBase tables (the neighbours 7 and 10 to 12 are landed CPSCBase virtuals; engine/CPSCBase.h lists the class in table order). FableWin.pdb
++//   has this symbol; the derived classes' Update in Ego_r.pdb have the same signature. Was a non-virtual stand-in with int parameters.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CPSCBase.h"
++
++void NParticleEngine::CPSCBase::Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool&)
++{
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_CPSCRenderSprite_00afb7c0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_CPSCRenderSprite_00afb7c0.cpp
+index 6bdc476f8c..f4a576c788 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_CPSCRenderSprite_00afb7c0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_CPSCRenderSprite_00afb7c0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??0CPSCRenderSprite@NParticleEngine@@QAE@XZ
+ // Flags: /O2 /Oy /W3
+ // Retail-asm: 0x00AFB841 `fld dword ptr [esp+0Ch]` + 0x00AFB845 `fistp dword ptr [esp+10h]` -- the engine's inline-assembly float-to-long helper (landed FloatToLong, CPSCEmitterGeneric::GetRandomRadius 0x00B102C0), 16 sites (round to two decimals, then pack); VC7.1 `(long)x` calls __ftol2.
+-// Helper (2026-11-03 asm twins): the retail inline-asm block is the shared engine/GFFloatToLongNear.h (two-path: the byte-matching asm, and a FABLE_PORTABLE C++ twin); this row carries no asm of its own.
++// Helper: engine/GFFloatToLongNear.h; no asm in this row. The two static packing functions are the row's own: the shared GFPackFloat would leave a second copy of 0x00AF8D50.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AFB7C0, 1038 bytes, plain `ret` (no catalog length: extent from the retail bytes, BOUNDS_FIX.tsv).
+ // Name: Ego_r.pdb + FableWin.pdb ??0CPSCRenderSprite@NParticleEngine@@QAE@XZ + the manifest row; vtable 0x0129F67C.
+ // Callees: CPSCBase::CPSCBase() 0x00AF2620 (FableWin.pdb ??0CPSCBase@NParticleEngine@@QAE@XZ), CBaseClass() 0x0099A2D0 (the two
+@@ -11,30 +11,27 @@
+ //   GetParticleEmitterDatabase 0x00AEAAE0 and GetPSCManager 0x00AEAB00 as in the Ego_r TU order; manifest "GFGetPreMainMemoryUsed"
+ //   is propagated) -- called five times for its inline const GetDefaultAlignmentMode / GetDefaultBlendMode / GetDefaultBlendOp
+ //   (FableWin.pdb, return type `const long`), whose results fold to constants.
+-// Layout: Ego_r.pdb CPSCRenderSprite (0x54 bytes; bit fields as GetComponentCost 0x00AF90C0; +0x38 AlphaFadeEnable / SizeFadeEnable /
+-//   FlickerEnable / ForceAnimationTime; +0x3c PrimHandle, +0x44 ChildPrimIndex, +0x48 TrailPrimHandle, +0x50 ChildTrailPrimIndex).
+-// Shape: every member, the bit fields included, is in the mem-initialiser list (the handles are built after the packed fields);
+-//   the blend defaults are assigned in the body. The pack is round-to-2-decimals, `(r - min) * (1 / (max - min))` as one statement,
+-//   then `* steps` into GFFloatToLongNear(one expression lets VC7.1 fold the two constants into one multiply). PackParam is a local
+-//   helper for that database macro shape (unproven spelling; fully inlined, no symbol).
++// Layout: the shared engine/CPSCRenderSprite.h (Ego_r.pdb members, 0x54 bytes; every override of the vftable, which this unit emits).
++// Shape: every member, the bit fields included, is in the mem-initialiser list (the handles are built after the packed fields); the blend defaults are
++//   assigned in the body. Each packed float is the text of the engine's GFPackFloat(value, bits, min, max, 2) (FableWin.pdb ?GFPackFloat@@YIKMKMMK@Z).
+ // Constants: 10.0f 0x01237F0C, 1.0f 0x0122DED8, 0.0f 0x0122DEDC, -1.0f 0x0122DEE0, 0.1f 0x0122EE58, 0.5f 0x0122F59C, 255.0f 0x01230014,
+ //   15.0f 0x0124E640, 0.05f 0x0125A15C, 127.0f 0x0125A160, 1/30 0x012856DC, 2047.0f 0x01288BE4, 1023.0f 0x0129EF90, 4095.0f 0x0129F668,
+ //   16383.0f 0x0129F66C, 1/99.9 0x0129F670 (read from the binary).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCRENDERSPRITE_ALLOC                    // these three: every override of the vftable 0x0129F67C, which this unit emits
++#define FABLE_RETAIL_CPSCRENDERSPRITE_BOUNDING_PASS24
++#define FABLE_RETAIL_CPSCRENDERSPRITE_OVERRIDES
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_BULLETTIME_PASS23
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTBLEND
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTALIGNMENT
++#include "engine/CPSCRenderSprite.h"
++#include "engine/CParticleEmitterManager.h"
+ #include "fable_compiler.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0
+-
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-
+-class CEngineInternalPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {   // vtable 0x0122F598
+-public:
+-    CEngineInternalPrimitiveBase* Data;              // +0x04
+-    CEnginePrimitiveHandle() : Data(0) { }
+-};
+-
+ #include "engine/GFFloatToLongNear.h"
+ static FABLE_FORCEINLINE float RoundToDecimals(float value, long decimals)
+ {
+@@ -55,60 +52,6 @@ static FABLE_FORCEINLINE unsigned long PackParam(float value, float min, float m
+ 
+ namespace NParticleEngine {
+ 
+-class CParticleEmitterManager { public:
+-    const long GetDefaultBlendMode() const { return 2; }        // FableWin.pdb ?GetDefaultBlendMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ (inline)
+-    const long GetDefaultBlendOp() const { return 0; }          // FableWin.pdb ?GetDefaultBlendOp@...@@QBE?BJXZ (inline)
+-    const long GetDefaultAlignmentMode() const { return 0; }    // FableWin.pdb ?GetDefaultAlignmentMode@...@@QBE?BJXZ (inline)
+-};
+-CParticleEmitterManager& __fastcall GetParticleEmitterManager();    // 0x00AEAAF0
+-
+-class CPSCBase { public:
+-    CPSCBase();                                      // 0x00AF2620
+-    virtual ~CPSCBase();
+-    void*         ParticleSystem;               // +0x04
+-    bool          UpdateStarted : 1;            // +0x08
+-    bool          Initialised : 1;
+-};
+-
+-class CPSCRenderSprite : public CPSCBase { public:
+-    long          SpriteBankIndex;              // +0x0c
+-    long          TrailBankIndex;               // +0x10
+-    CRGBColour    StartColour;                  // +0x14
+-    CRGBColour    MidColour;                    // +0x18
+-    CRGBColour    EndColour;                    // +0x1c
+-    unsigned long BlendMode : 3;                // +0x20
+-    unsigned long TrailBlendMode : 3;
+-    unsigned long BlendOp : 3;
+-    unsigned long TrailBlendOp : 3;
+-    unsigned long Flags : 10;
+-    unsigned long FadeInEndInteger : 10;
+-    unsigned long FadeOutBeginInteger : 10;     // +0x24
+-    unsigned long TrailLengthInteger : 12;
+-    unsigned long FlickerMinAlphaInteger : 10;
+-    unsigned long FlickerMinSizeInteger : 10;   // +0x28
+-    unsigned long NoCrossedSprites : 5;
+-    unsigned long StartRenderSize : 11;
+-    unsigned long AlphaFadeMinimum : 7;         // +0x2c
+-    unsigned long EndRenderSize : 11;
+-    unsigned long FlickerBias : 8;
+-    unsigned long AnimationTimeSecs : 14;       // +0x30
+-    unsigned long SizeFadeMinimum : 7;
+-    unsigned long TrailWidth : 10;
+-    unsigned long FlickerSpeed : 12;            // +0x34
+-    unsigned long UseStartColour : 1;
+-    unsigned long UseMidColour : 1;
+-    unsigned long UseEndColour : 1;
+-    unsigned char AlphaFadeEnable : 1;          // +0x38
+-    unsigned char SizeFadeEnable : 1;
+-    unsigned char FlickerEnable : 1;
+-    unsigned char ForceAnimationTime : 1;
+-    CEnginePrimitiveHandle PrimHandle;          // +0x3c
+-    long          ChildPrimIndex;               // +0x44
+-    CEnginePrimitiveHandle TrailPrimHandle;     // +0x48
+-    long          ChildTrailPrimIndex;          // +0x50
+-    CPSCRenderSprite();
+-};
+-
+ CPSCRenderSprite::CPSCRenderSprite()
+     : SpriteBankIndex(0), TrailBankIndex(0),
+       StartColour(255, 255, 255, 255), MidColour(255, 255, 255, 255), EndColour(255, 255, 255, 255),
+@@ -130,4 +73,4 @@ CPSCRenderSprite::CPSCRenderSprite()
+     TrailBlendOp = GetParticleEmitterManager().GetDefaultBlendOp();
+ }
+ 
+-} // namespace NParticleEngine
+\ No newline at end of file
++} // namespace NParticleEngine
+diff --git a/rebuild/src/compiled/00/af/global_GetNameSpriteRenderer_00afe480.cpp b/rebuild/src/compiled/00/af/global_GetNameSpriteRenderer_00afe480.cpp
+index d2309f90d4..790c84a66f 100644
+--- a/rebuild/src/compiled/00/af/global_GetNameSpriteRenderer_00afe480.cpp
++++ b/rebuild/src/compiled/00/af/global_GetNameSpriteRenderer_00afe480.cpp
+@@ -1,20 +1,17 @@
+-// _global::GetName_SpriteRenderer() -- returns "Sprite Renderer" as a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE480, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+-//
+-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "Sprite Renderer" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+-// name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++// NParticleEngine::CPSCRenderSprite::GetGUIName() const -- the component's display name "Sprite Renderer" as a CCharString
++// Leaf: ?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AFE480, 25 bytes: push esi ; mov esi,[esp+8] ; push -1 ; push offset "Sprite Renderer" ; mov ecx,esi ;
++//   call CCharString::CCharString(const char*, long) 0x0099EBF0 ; mov eax,esi ; pop esi ; ret 4 (the hidden result pointer is the one stack argument).
++// Name: Ego_r.pdb + FableWin.pdb; slot 6 of the vftable 0x0129F67C (its only reference), GetGUIName in engine/CPSCBase.h, as the landed 0x00B05A90 and
++//   0x00B1FF50. Was the stand-in ?GetName_SpriteRenderer@global_Methods@@.
++#define FABLE_RETAIL_CCHARSTRING
+ #include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CPSCRENDERSPRITE_ALLOC
++#include "engine/CPSCRenderSprite.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_SpriteRenderer();
+-};
+-
+-CCharString global_Methods::GetName_SpriteRenderer()
++CCharString NParticleEngine::CPSCRenderSprite::GetGUIName() const
+ {
+     return CCharString("Sprite Renderer", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_CPSCRenderMesh_00b012e0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_CPSCRenderMesh_00b012e0.cpp
+index 9998a4d024..c270a3682a 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_CPSCRenderMesh_00b012e0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_CPSCRenderMesh_00b012e0.cpp
+@@ -12,8 +12,7 @@
+ //   GetParticleEmitterDatabase 0x00AEAAE0 and GetPSCManager 0x00AEAB00 as in the Ego_r TU order; manifest "GFGetPreMainMemoryUsed"
+ //   is propagated) -- called four times for its inline const GetDefaultBlendMode / GetDefaultBlendOp
+ //   (FableWin.pdb, return type `const long`), whose results fold to constants.
+-// Layout: Ego_r.pdb CPSCRenderMesh (100 bytes, as CPSCRenderMesh::GetComponentCost 0x00B00DB0; no shared header, so the class is
+-//   declared here on the shared CPSCBase / CRGBColour / CEnginePrimitiveHandle); RenderSizeParam (+0x48) is not initialised.
++// Layout: the shared engine/CPSCRenderMesh.h (Ego_r.pdb members, every override of the vftable, which this unit emits); RenderSizeParam (+0x48) is not initialised.
+ //   Header opt-in FABLE_RETAIL_CPSCBASE_CTOR (hand3c overlay) declares the out-of-line CPSCBase() 0x00AF2620.
+ // Shape: every member, the bit fields included, is in the mem-initialiser list (the handles are built after the packed fields);
+ //   the blend defaults are assigned in the body. Each packed float is the engine's GFPackFloat(value, bits, min, max, 2)
+@@ -28,66 +27,17 @@
+ #define FABLE_RETAIL_CPSCBASE_CTOR
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_BULLETTIME_PASS23
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTBLEND
+ #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
+-#include "engine/CRGBColour.h"
+-#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CPSCRenderMesh.h"
+ #include "engine/CParticleEmitterManager.h"
+-#include "engine/CPSCBase.h"
+ #include "engine/GFPackFloat.h"
+ 
+ namespace NParticleEngine {
+ 
+-class CPSCRenderMesh : public CPSCBase { public:
+-    long          BankIndex;                    // +0x0c
+-    long          TrailBankIndex;               // +0x10
+-    CRGBColour    TrailStartColour;             // +0x14
+-    CRGBColour    TrailMidColour;               // +0x18
+-    CRGBColour    TrailEndColour;               // +0x1c
+-    CRGBColour    StartColour;                  // +0x20
+-    CRGBColour    MidColour;                    // +0x24
+-    CRGBColour    EndColour;                    // +0x28
+-    unsigned long BlendMode : 3;                // +0x2c
+-    unsigned long TrailBlendMode : 3;
+-    unsigned long BlendOp : 3;
+-    unsigned long TrailBlendOp : 3;
+-    unsigned long FadeInEndInteger : 10;
+-    unsigned long FadeOutBeginInteger : 10;
+-    unsigned long TrailLengthInteger : 12;      // +0x30
+-    unsigned long FlickerMinAlphaInteger : 10;
+-    unsigned long FlickerMinSizeInteger : 10;
+-    unsigned long StartRenderSizeX : 11;        // +0x34
+-    unsigned long StartRenderSizeY : 11;
+-    unsigned long StartRenderSizeZ : 11;        // +0x38
+-    unsigned long CentredOnPos : 1;
+-    unsigned long AlphaFadeEnable : 1;
+-    unsigned long EndRenderSizeX : 11;          // bit 13
+-    unsigned long EndRenderSizeY : 11;          // +0x3c
+-    unsigned long EndRenderSizeZ : 11;
+-    unsigned long SizeFadeEnable : 1;
+-    unsigned long FlickerEnable : 1;
+-    unsigned long TrailUseStartColour : 1;
+-    unsigned long TrailUseMidColour : 1;
+-    unsigned long TrailUseEndColour : 1;
+-    unsigned long UseRenderSizeParam : 1;
+-    unsigned long FlickerBias : 8;              // +0x40
+-    unsigned long FlickerSpeed : 12;
+-    unsigned long AlphaFadeMinimum : 7;
+-    unsigned long UseStartColour : 1;
+-    unsigned long SizeFadeMinimum : 7;          // +0x44
+-    unsigned long UseMidColour : 1;
+-    unsigned long TrailWidth : 10;              // bit 8
+-    unsigned long UseEndColour : 1;
+-    unsigned long RenderSizeParam;              // +0x48
+-    CEnginePrimitiveHandle PrimHandle;          // +0x4c
+-    long          ChildPrimIndex;               // +0x54
+-    CEnginePrimitiveHandle TrailPrimHandle;     // +0x58
+-    long          ChildTrailPrimIndex;          // +0x60
+-    CPSCRenderMesh();
+-};
+-
+ CPSCRenderMesh::CPSCRenderMesh()
+     : BankIndex(0), TrailBankIndex(0),
+       TrailStartColour(255, 255, 255, 255), TrailMidColour(255, 255, 255, 255), TrailEndColour(255, 255, 255, 255),
+@@ -110,4 +60,4 @@ CPSCRenderMesh::CPSCRenderMesh()
+     TrailBlendOp = GetParticleEmitterManager().GetDefaultBlendOp();
+ }
+ 
+-} // namespace NParticleEngine
+\ No newline at end of file
++} // namespace NParticleEngine
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_CPSCDecalRenderer_00b1dfd0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_CPSCDecalRenderer_00b1dfd0.cpp
+index 656273b441..11f49e9946 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_CPSCDecalRenderer_00b1dfd0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_CPSCDecalRenderer_00b1dfd0.cpp
+@@ -22,9 +22,13 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CPSCBASE_CTOR
+ #define FABLE_RETAIL_CPSCDECALRENDERER_CTOR
++#define FABLE_RETAIL_CPSCDECALRENDERER_ALLOC                   // these three: every override of the vftable 0x012A09BC, which this unit emits
++#define FABLE_RETAIL_CPSCDECALRENDERER_ADDTOBOUNDINGSPHERE
++#define FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_BULLETTIME_PASS23
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTBLEND
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTALIGNMENT
+@@ -55,4 +59,4 @@ CPSCDecalRenderer::CPSCDecalRenderer()
+     BlendOp = GetParticleEmitterManager().GetDefaultBlendOp();
+ }
+ 
+-} // namespace NParticleEngine
+\ No newline at end of file
++} // namespace NParticleEngine
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_DatabaseCopy_00b1b810.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_DatabaseCopy_00b1b810.cpp
+index b98cb0765b..d2ea1972e9 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_DatabaseCopy_00b1b810.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_DatabaseCopy_00b1b810.cpp
+@@ -1,7 +1,8 @@
+-// NParticleEngine::CPSCDecalRenderer::DatabaseCopy(const CPSCBase* other) -- copy another decal-renderer component's settings field by field: life, bank, the packed blend/fade/size/animation/flicker bit-fields, the colours, the pooling flags and limits, the stencil cube width
+-// Leaf: DatabaseCopy
++// NParticleEngine::CPSCDecalRenderer::DatabaseCopy(const CPSCBase& other) -- copy another decal-renderer component's settings field by field: life, bank, the packed blend/fade/size/animation/flicker bit-fields, the colours, the pooling flags and limits, the stencil cube width
++// Leaf: ?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B1B810, length 512 bytes (509 + int3 padding), `ret 4`. No callees.
+-// Layout: Ego_r.pdb CPSCDecalRenderer (retail offsets equal the PDB): DecalLifeSecs +0x0c, DecalBankIndex +0x10, colours
++// Name: Ego_r.pdb + FableWin.pdb (virtual, reference parameter); was a non-virtual member with a pointer parameter.
++// Layout: engine/CPSCDecalRenderer.h, Ego_r.pdb CPSCDecalRenderer (retail offsets equal the PDB): DecalLifeSecs +0x0c, DecalBankIndex +0x10, colours
+ //   +0x14/+0x18/+0x1c, ulong bit-field words +0x20 (BlendMode:3, BlendOp:3, Flags:10, FadeInEndInteger:10), +0x24
+ //   (FadeOutBeginInteger:10, StartRenderSize:11, AlphaFadeMinimum:7), +0x28 (EndRenderSize:11, AnimationTimeSecs:14,
+ //   SizeFadeMinimum:7), +0x2c (three Use*Colour bits, FlickerBias:8, FlickerMinAlphaInteger:10, FlickerMinSizeInteger:10),
+@@ -9,93 +10,47 @@
+ //   +0x38..+0x44, StencilCubeWidth +0x48.
+ // Shape: one bit-field assignment per setting in the editor's order (not declaration order); each compiles to VC7.1's
+ //   `xor ; and mask ; xor` merge, and a field ending at the top bit of its unit uses the `& ~mask ^ src` form.
+-namespace NParticleEngine {
+-struct CRGBColour { unsigned long Colour; };
+-class CParticleSystem;
+-class CPSCBase { public:
+-    virtual void v00();
+-    CParticleSystem* ParticleSystem;                    // +0x04
+-    bool UpdateStarted : 1;                             // +0x08
+-    bool Initialised : 1;
+-};
+-class CPSCDecalRenderer : public CPSCBase { public:
+-    float         DecalLifeSecs;                        // +0x0c
+-    long          DecalBankIndex;                       // +0x10
+-    CRGBColour    StartColour;                          // +0x14
+-    CRGBColour    MidColour;                            // +0x18
+-    CRGBColour    EndColour;                            // +0x1c
+-    unsigned long BlendMode : 3;                        // +0x20
+-    unsigned long BlendOp : 3;
+-    unsigned long Flags : 10;
+-    unsigned long FadeInEndInteger : 10;
+-    unsigned long FadeOutBeginInteger : 10;             // +0x24
+-    unsigned long StartRenderSize : 11;
+-    unsigned long AlphaFadeMinimum : 7;
+-    unsigned long EndRenderSize : 11;                   // +0x28
+-    unsigned long AnimationTimeSecs : 14;
+-    unsigned long SizeFadeMinimum : 7;
+-    unsigned long UseStartColour : 1;                   // +0x2c
+-    unsigned long UseMidColour : 1;
+-    unsigned long UseEndColour : 1;
+-    unsigned long FlickerBias : 8;
+-    unsigned long FlickerMinAlphaInteger : 10;
+-    unsigned long FlickerMinSizeInteger : 10;
+-    unsigned long FlickerSpeed : 12;                    // +0x30
+-    unsigned char AlphaFadeEnable : 1;                  // +0x34
+-    unsigned char SizeFadeEnable : 1;
+-    unsigned char ForceAnimationTime : 1;
+-    unsigned char FlickerEnable : 1;
+-    unsigned char PoolingEnable : 1;
+-    unsigned char PoolIncreaseAlphaEnable : 1;
+-    unsigned char PoolIncreaseSizeEnable : 1;
+-    unsigned char PoolIncreaseLifeEnable : 1;
+-    unsigned char PoolIncreaseFrameEnable : 1;          // +0x35
+-    float         MaxPoolSize;                          // +0x38
+-    float         MaxPoolAlpha;                         // +0x3c
+-    float         MaxPoolLife;                          // +0x40
+-    float         PoolFrameIncreaseRate;                // +0x44
+-    float         StencilCubeWidth;                     // +0x48
+-    void DatabaseCopy(const CPSCBase* other);
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CPSCDecalRenderer.h"
+ 
+-void CPSCDecalRenderer::DatabaseCopy(const CPSCBase* other)
++void NParticleEngine::CPSCDecalRenderer::DatabaseCopy(const CPSCBase& other)
+ {
+-    const CPSCDecalRenderer* source = (const CPSCDecalRenderer*)other;
+-    DecalLifeSecs = source->DecalLifeSecs;
+-    DecalBankIndex = source->DecalBankIndex;
+-    ForceAnimationTime = source->ForceAnimationTime;
+-    AnimationTimeSecs = source->AnimationTimeSecs;
+-    StartRenderSize = source->StartRenderSize;
+-    EndRenderSize = source->EndRenderSize;
+-    BlendMode = source->BlendMode;
+-    BlendOp = source->BlendOp;
+-    FadeInEndInteger = source->FadeInEndInteger;
+-    FadeOutBeginInteger = source->FadeOutBeginInteger;
+-    AlphaFadeEnable = source->AlphaFadeEnable;
+-    AlphaFadeMinimum = source->AlphaFadeMinimum;
+-    SizeFadeEnable = source->SizeFadeEnable;
+-    SizeFadeMinimum = source->SizeFadeMinimum;
+-    UseStartColour = source->UseStartColour;
+-    UseMidColour = source->UseMidColour;
+-    UseEndColour = source->UseEndColour;
+-    StartColour = source->StartColour;
+-    MidColour = source->MidColour;
+-    EndColour = source->EndColour;
+-    Flags = source->Flags;
+-    FlickerEnable = source->FlickerEnable;
+-    FlickerSpeed = source->FlickerSpeed;
+-    FlickerBias = source->FlickerBias;
+-    FlickerMinAlphaInteger = source->FlickerMinAlphaInteger;
+-    FlickerMinSizeInteger = source->FlickerMinSizeInteger;
+-    PoolingEnable = source->PoolingEnable;
+-    PoolIncreaseAlphaEnable = source->PoolIncreaseAlphaEnable;
+-    PoolIncreaseSizeEnable = source->PoolIncreaseSizeEnable;
+-    PoolIncreaseLifeEnable = source->PoolIncreaseLifeEnable;
+-    MaxPoolSize = source->MaxPoolSize;
+-    MaxPoolAlpha = source->MaxPoolAlpha;
+-    MaxPoolLife = source->MaxPoolLife;
+-    PoolIncreaseFrameEnable = source->PoolIncreaseFrameEnable;
+-    PoolFrameIncreaseRate = source->PoolFrameIncreaseRate;
+-    StencilCubeWidth = source->StencilCubeWidth;
++    const CPSCDecalRenderer& source = static_cast<const CPSCDecalRenderer&>(other);
++    DecalLifeSecs = source.DecalLifeSecs;
++    DecalBankIndex = source.DecalBankIndex;
++    ForceAnimationTime = source.ForceAnimationTime;
++    AnimationTimeSecs = source.AnimationTimeSecs;
++    StartRenderSize = source.StartRenderSize;
++    EndRenderSize = source.EndRenderSize;
++    BlendMode = source.BlendMode;
++    BlendOp = source.BlendOp;
++    FadeInEndInteger = source.FadeInEndInteger;
++    FadeOutBeginInteger = source.FadeOutBeginInteger;
++    AlphaFadeEnable = source.AlphaFadeEnable;
++    AlphaFadeMinimum = source.AlphaFadeMinimum;
++    SizeFadeEnable = source.SizeFadeEnable;
++    SizeFadeMinimum = source.SizeFadeMinimum;
++    UseStartColour = source.UseStartColour;
++    UseMidColour = source.UseMidColour;
++    UseEndColour = source.UseEndColour;
++    StartColour = source.StartColour;
++    MidColour = source.MidColour;
++    EndColour = source.EndColour;
++    Flags = source.Flags;
++    FlickerEnable = source.FlickerEnable;
++    FlickerSpeed = source.FlickerSpeed;
++    FlickerBias = source.FlickerBias;
++    FlickerMinAlphaInteger = source.FlickerMinAlphaInteger;
++    FlickerMinSizeInteger = source.FlickerMinSizeInteger;
++    PoolingEnable = source.PoolingEnable;
++    PoolIncreaseAlphaEnable = source.PoolIncreaseAlphaEnable;
++    PoolIncreaseSizeEnable = source.PoolIncreaseSizeEnable;
++    PoolIncreaseLifeEnable = source.PoolIncreaseLifeEnable;
++    MaxPoolSize = source.MaxPoolSize;
++    MaxPoolAlpha = source.MaxPoolAlpha;
++    MaxPoolLife = source.MaxPoolLife;
++    PoolIncreaseFrameEnable = source.PoolIncreaseFrameEnable;
++    PoolFrameIncreaseRate = source.PoolFrameIncreaseRate;
++    StencilCubeWidth = source.StencilCubeWidth;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_Update_00b1db00.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_Update_00b1db00.cpp
+index 451e4b9c72..a83f2a889e 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_Update_00b1db00.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_Update_00b1db00.cpp
+@@ -1,96 +1,89 @@
+-// NParticleEngine::CPSCDecalRenderer::Update(CParticleSystem*, float, bool&) -- age the particle system's decals: give fresh decals their life (or pool them into an existing one), delete expired and inactive decals, reset a decal's collision state on its update tick, and report whether any decal is still alive
+-// Leaf: ?Update@CPSCDecalRenderer
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1DB00, 219 bytes (+ int3 padding; `ret 0Ch`).
+-// Callees: the update-rate query 0x00AEA9F0 (a long; manifest "GFGetPreMainMemoryUsed" is propagated), CPSCDecalRenderer::
+-//   PoolDecal(CParticleSystem*, iterator&) 0x00B1D790, CParticleSystem::DeleteDecal(iterator&) 0x00AF5690 (the next iterator
+-//   returned through the hidden pointer); __ftol2 0x00BFEA70.
+-// Layout: Ego_r.pdb CPSCDecalRenderer {DecalLifeSecs +0xc, PoolingEnable bit 4 of +0x34}; CParticleSystem Decals
+-//   (list<CDecal*>, a 4-byte STLport header pointer) at retail +0x20; CDecal {Lifetimer +0x28, MaxLife +0x30, SizeFactor[2]
+-//   +0x38, AlphaFactor[2] +0x40, UpdateTimer +0x4c, Active / SizeCollisionThisFrame / AlphaCollisionThisFrame bits 0-2 of
+-//   +0x58} at retail offsets.
+-// Shape: the decal life in frames is a long local; the walk's iterator lives in the dead system-argument slot; the three
+-//   `it = DeleteDecal(it)` exits share one call site (each with its own temporary slot for the hidden result).
+-struct CDecal;
+-template <class T> struct _List_node {
+-    _List_node* _M_next;
+-    _List_node* _M_prev;
+-    T           _M_data;                           // +0x08
+-};
+-template <class T> struct _List_iterator {
+-    _List_node<T>* _M_node;
+-    _List_iterator(_List_node<T>* n) : _M_node(n) { }
+-    T& operator*() const { return _M_node->_M_data; }
+-    void operator++() { _M_node = _M_node->_M_next; }
+-};
+-typedef _List_iterator<CDecal*> CDecalIterator;
+-struct CDecal {
+-    void*         __vftable;                       // +0x00
+-    unsigned char _pad04[0x24];                    // Position, RHSet
+-    long          Lifetimer;                       // +0x28
+-    float         CreationTime;                    // +0x2c
+-    long          MaxLife;                         // +0x30
+-    unsigned char FlickerIndex;                    // +0x34
+-    unsigned char FlickerTimeOffset;               // +0x35
+-    float         SizeFactor[2];                   // +0x38
+-    float         AlphaFactor[2];                  // +0x40
+-    float         GraphicFrame;                    // +0x48
+-    long          UpdateTimer;                     // +0x4c
+-    float         MinLife;                         // +0x50
+-    float         MinSize;                         // +0x54
+-    bool          Active : 1;                      // +0x58 bit 0
+-    bool          SizeCollisionThisFrame : 1;      // +0x58 bit 1
+-    bool          AlphaCollisionThisFrame : 1;     // +0x58 bit 2
+-    bool          LandscapeOnlyDecal : 1;          // +0x58 bit 3
+-};
+-class CParticleSystem {
+-public:
+-    unsigned char           _pad00[0x20];
+-    _List_node<CDecal*>*    Decals;                // +0x20 list<CDecal*> header node
+-    CDecalIterator DeleteDecal(CDecalIterator& it);   // 0x00AF5690
+-};
+-namespace NParticleEngine { long __fastcall GetTickRate(); }   // 0x00AEA9F0, FableWin.pdb ?GetTickRate@NParticleEngine@@YIJXZ
+-class CPSCDecalRenderer {
+-public:
+-    void*         __vftable;                       // +0x00
+-    unsigned char _pad04[8];
+-    float         DecalLifeSecs;                   // +0x0c
+-    unsigned char _pad10[0x24];
+-    unsigned char AlphaFadeEnable : 1;             // +0x34 bit 0
+-    unsigned char SizeFadeEnable : 1;              // +0x34 bit 1
+-    unsigned char ForceAnimationTime : 1;          // +0x34 bit 2
+-    unsigned char FlickerEnable : 1;               // +0x34 bit 3
+-    unsigned char PoolingEnable : 1;               // +0x34 bit 4
+-    bool PoolDecal(CParticleSystem* system, CDecalIterator& it);   // 0x00B1D790
+-    void Update(CParticleSystem* system, float timeDelta, bool& anyAlive);
+-};
++// NParticleEngine::CPSCDecalRenderer::Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long,unsigned long>&, bool&) -- age the particle system's decals: give fresh decals their life (or pool them into an existing one), delete expired and inactive decals, reset a decal's collision state on its update tick, and report whether any decal is still alive
++// Leaf: ?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1DB00, 219 bytes (+ int3 padding; `ret 0Ch`). Slot 9 of the vftable 0x012A09BC, its only reference.
++// Name: Ego_r.pdb + FableWin.pdb. Was ?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z over local models of the four classes (the unread second parameter taken for a float).
++// Shape: FableWin.pdb's /Od body 0x02F57730, statement for statement. The CDecal members (GetMaxLife, SetMaxLife, IsActive, GetLifetimer, Update, IncrementLifetimer) are expanded.
++// Callees: NParticleEngine::GetTickRate 0x00AEA9F0, PoolDecal 0x00B1D790, CParticleSystem::DeleteDecal 0x00AF5690 (hidden result pointer), _ftol2 0x00BFEA70.
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_GETDECALLIST
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CDECAL_PREPARE
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_CDECAL_ISACTIVE_MAXLIFE
++#define FABLE_RETAIL_CDECAL_GETSIZEFACTOR_NOARG
++#define FABLE_RETAIL_CDECAL_POOLING
++#define FABLE_RETAIL_CDECAL_UPDATE
++#define FABLE_RETAIL_CPSCDECALRENDERER_DECALCOLLIDES
++#define FABLE_RETAIL_CPSCDECALRENDERER_POOLDECAL
++#define FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
++#define FABLE_RETAIL_CDECAL_AGE
++#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CPSCDecalRenderer.h"
++#include "engine/CDecal.h"
++#include "engine/CParticleSystem.h"
++#include "engine/CParticleEmitterManager.h"
+ 
+-void CPSCDecalRenderer::Update(CParticleSystem* system, float timeDelta, bool& anyAlive)
++namespace NParticleEngine {
++
++long FABLE_FASTCALL GetTickRate();   // 0x00AEA9F0 ?GetTickRate@NParticleEngine@@YIJXZ
++
++void CPSCDecalRenderer::Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool& alive)
+ {
+-    long lifeFrames = (long)(NParticleEngine::GetTickRate() * DecalLifeSecs);
+-    for (CDecalIterator it(system->Decals->_M_next); it._M_node != system->Decals; ) {
+-        CDecal* decal = *it;
+-        if (decal->MaxLife < 0) {
+-            if (PoolingEnable && PoolDecal(system, it)) {
+-                it = system->DeleteDecal(it);
++    const long max_life = (long)(GetTickRate() * DecalLifeSecs);
++    for (std::list<CDecal*>::iterator it_decal = system.GetDecalList().begin(); it_decal != system.GetDecalList().end(); ) {
++        CDecal* decal = *it_decal;
++        if (decal->GetMaxLife() < 0) {
++            if (PoolingEnable && PoolDecal(system, it_decal)) {
++                it_decal = system.DeleteDecal(it_decal);
+                 continue;
+             }
+-            decal->MaxLife = lifeFrames;
++            decal->SetMaxLife(max_life);
+         }
+-        if (decal->MaxLife > -1 && decal->Active) {
+-            if (decal->Lifetimer >= decal->MaxLife) {
+-                it = system->DeleteDecal(it);
++        if (decal->IsActive()) {
++            if (decal->GetLifetimer() >= decal->GetMaxLife()) {
++                it_decal = system.DeleteDecal(it_decal);
+                 continue;
+             }
+-            if (decal->UpdateTimer == decal->Lifetimer) {
+-                decal->AlphaFactor[1] = decal->AlphaFactor[0];
+-                decal->SizeFactor[1] = decal->SizeFactor[0];
+-                decal->SizeCollisionThisFrame = false;
+-                decal->AlphaCollisionThisFrame = false;
+-            }
+-            ++decal->Lifetimer;
+-            ++it;
+-            anyAlive = true;
++            decal->Update();
++            decal->IncrementLifetimer();
++            ++it_decal;
++            alive = true;
+         } else
+-            it = system->DeleteDecal(it);
++            it_decal = system.DeleteDecal(it_decal);
+     }
+-}
+\ No newline at end of file
++}
++
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_WriteBinary_00b1ba10.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_WriteBinary_00b1ba10.cpp
+index 4c0dc1ead0..32bedcdf44 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_WriteBinary_00b1ba10.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_WriteBinary_00b1ba10.cpp
+@@ -1,99 +1,56 @@
+-// NParticleEngine::CPSCDecalRenderer::WriteBinary(CDataOutputStream*) -- serialize the decal renderer: life, bank, the three colours, the packed bit-field integers and flags, the pool floats and the stencil width
++// NParticleEngine::CPSCDecalRenderer::WriteBinary(CDataOutputStream&) const -- serialize the decal renderer: life, bank, the three colours, the packed bit-field integers and flags, the pool floats and the stencil width
++// Leaf: ?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B1BA10, 610 bytes (vtable slot 16 of CPSCDecalRenderer, 0x012A09BC).
+ // Callees (lane names, as in the landed CPSCAttractor/CPSCLight WriteBinary): WriteFloat 0x00993EE0, WriteLong
+ //   0x00993EB0, WriteColour(const CRGBColour&) 0x00993F30, WriteULong 0x00993EA0 (propagated label "WriteCBYTE"),
+ //   WriteEBOOL 0x00993E30.
+-// Layout: PDB (Ego_r) CPSCDecalRenderer names/types; retail offsets equal the PDB: unsigned long bit-field words at
++// Name: Ego_r.pdb + FableWin.pdb (virtual, const, reference parameter); was a non-virtual member with a pointer parameter.
++// Layout: engine/CPSCDecalRenderer.h, Ego_r.pdb names/types; retail offsets equal the PDB: unsigned long bit-field words at
+ //   +0x20 (BlendMode:3 BlendOp:3 Flags:10 FadeInEndInteger:10), +0x24, +0x28, +0x2c (three colour flags, FlickerBias:8,
+ //   two 10-bit flicker integers), +0x30 FlickerSpeed:12; unsigned char flag bits at +0x34/+0x35.
+ // Shape: one stream call per member in the original's write order (the flicker integers are written alpha, size,
+ //   bias, speed, unlike their declaration order); VC7.1 picks byte/word loads for fields at byte boundaries.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CPSCDecalRenderer.h"
+ #include "engine/CDataOutputStream.h"
+-class CRGBColour { public: union { struct { unsigned char B, G, R, A; }; unsigned long Colour; }; };
+-class CEnginePrimitiveHandle { public: long Index; long Generation; };
+-namespace NParticleEngine {
+-class CPSCDecalRenderer { public:
+-    unsigned char _base[0xc];                           // CPSCBase
+-    float DecalLifeSecs;                                // +0x0c
+-    long DecalBankIndex;                                // +0x10
+-    CRGBColour StartColour;                             // +0x14
+-    CRGBColour MidColour;                               // +0x18
+-    CRGBColour EndColour;                               // +0x1c
+-    unsigned long BlendMode : 3;                        // +0x20
+-    unsigned long BlendOp : 3;
+-    unsigned long Flags : 10;
+-    unsigned long FadeInEndInteger : 10;
+-    unsigned long FadeOutBeginInteger : 10;             // +0x24
+-    unsigned long StartRenderSize : 11;
+-    unsigned long AlphaFadeMinimum : 7;
+-    unsigned long EndRenderSize : 11;                   // +0x28
+-    unsigned long AnimationTimeSecs : 14;
+-    unsigned long SizeFadeMinimum : 7;
+-    unsigned long UseStartColour : 1;                   // +0x2c
+-    unsigned long UseMidColour : 1;
+-    unsigned long UseEndColour : 1;
+-    unsigned long FlickerBias : 8;
+-    unsigned long FlickerMinAlphaInteger : 10;
+-    unsigned long FlickerMinSizeInteger : 10;
+-    unsigned long FlickerSpeed : 12;                    // +0x30
+-    unsigned char AlphaFadeEnable : 1;                  // +0x34
+-    unsigned char SizeFadeEnable : 1;
+-    unsigned char ForceAnimationTime : 1;
+-    unsigned char FlickerEnable : 1;
+-    unsigned char PoolingEnable : 1;
+-    unsigned char PoolIncreaseAlphaEnable : 1;
+-    unsigned char PoolIncreaseSizeEnable : 1;
+-    unsigned char PoolIncreaseLifeEnable : 1;
+-    unsigned char PoolIncreaseFrameEnable : 1;          // +0x35
+-    float MaxPoolSize;                                  // +0x38
+-    float MaxPoolAlpha;                                 // +0x3c
+-    float MaxPoolLife;                                  // +0x40
+-    float PoolFrameIncreaseRate;                        // +0x44
+-    float StencilCubeWidth;                             // +0x48
+-    CEnginePrimitiveHandle LandscapeDecalsPrimHandle;   // +0x4c
+-    long LandscapeDecalsChildPrimIndex;                 // +0x54
+-    CEnginePrimitiveHandle MeshDecalsPrimHandle;        // +0x58
+-    long MeshDecalsChildPrimIndex;                      // +0x60
+-    void WriteBinary(CDataOutputStream* out);
+-};
+-void CPSCDecalRenderer::WriteBinary(CDataOutputStream* destination)
++
++void NParticleEngine::CPSCDecalRenderer::WriteBinary(CDataOutputStream& out) const
+ {
+-    CDataOutputStream* out = (CDataOutputStream*)destination;
+-    out->WriteFloat(DecalLifeSecs);
+-    out->WriteSLONG(DecalBankIndex);
+-    out->WriteColour(StartColour);
+-    out->WriteColour(MidColour);
+-    out->WriteColour(EndColour);
+-    out->WriteULONG(BlendMode);
+-    out->WriteULONG(BlendOp);
+-    out->WriteULONG(Flags);
+-    out->WriteULONG(FadeInEndInteger);
+-    out->WriteULONG(FadeOutBeginInteger);
+-    out->WriteULONG(StartRenderSize);
+-    out->WriteULONG(AlphaFadeMinimum);
+-    out->WriteULONG(EndRenderSize);
+-    out->WriteULONG(AnimationTimeSecs);
+-    out->WriteULONG(SizeFadeMinimum);
+-    out->WriteEBOOL(UseStartColour);
+-    out->WriteEBOOL(UseMidColour);
+-    out->WriteEBOOL(UseEndColour);
+-    out->WriteEBOOL(AlphaFadeEnable);
+-    out->WriteEBOOL(SizeFadeEnable);
+-    out->WriteEBOOL(ForceAnimationTime);
+-    out->WriteULONG(FlickerMinAlphaInteger);
+-    out->WriteULONG(FlickerMinSizeInteger);
+-    out->WriteULONG(FlickerBias);
+-    out->WriteULONG(FlickerSpeed);
+-    out->WriteEBOOL(FlickerEnable);
+-    out->WriteEBOOL(PoolingEnable);
+-    out->WriteEBOOL(PoolIncreaseAlphaEnable);
+-    out->WriteEBOOL(PoolIncreaseSizeEnable);
+-    out->WriteEBOOL(PoolIncreaseLifeEnable);
+-    out->WriteFloat(MaxPoolSize);
+-    out->WriteFloat(MaxPoolAlpha);
+-    out->WriteFloat(MaxPoolLife);
+-    out->WriteEBOOL(PoolIncreaseFrameEnable);
+-    out->WriteFloat(PoolFrameIncreaseRate);
+-    out->WriteFloat(StencilCubeWidth);
++    out.WriteFloat(DecalLifeSecs);
++    out.WriteSLONG(DecalBankIndex);
++    out.WriteColour(StartColour);
++    out.WriteColour(MidColour);
++    out.WriteColour(EndColour);
++    out.WriteULONG(BlendMode);
++    out.WriteULONG(BlendOp);
++    out.WriteULONG(Flags);
++    out.WriteULONG(FadeInEndInteger);
++    out.WriteULONG(FadeOutBeginInteger);
++    out.WriteULONG(StartRenderSize);
++    out.WriteULONG(AlphaFadeMinimum);
++    out.WriteULONG(EndRenderSize);
++    out.WriteULONG(AnimationTimeSecs);
++    out.WriteULONG(SizeFadeMinimum);
++    out.WriteEBOOL(UseStartColour);
++    out.WriteEBOOL(UseMidColour);
++    out.WriteEBOOL(UseEndColour);
++    out.WriteEBOOL(AlphaFadeEnable);
++    out.WriteEBOOL(SizeFadeEnable);
++    out.WriteEBOOL(ForceAnimationTime);
++    out.WriteULONG(FlickerMinAlphaInteger);
++    out.WriteULONG(FlickerMinSizeInteger);
++    out.WriteULONG(FlickerBias);
++    out.WriteULONG(FlickerSpeed);
++    out.WriteEBOOL(FlickerEnable);
++    out.WriteEBOOL(PoolingEnable);
++    out.WriteEBOOL(PoolIncreaseAlphaEnable);
++    out.WriteEBOOL(PoolIncreaseSizeEnable);
++    out.WriteEBOOL(PoolIncreaseLifeEnable);
++    out.WriteFloat(MaxPoolSize);
++    out.WriteFloat(MaxPoolAlpha);
++    out.WriteFloat(MaxPoolLife);
++    out.WriteEBOOL(PoolIncreaseFrameEnable);
++    out.WriteFloat(PoolFrameIncreaseRate);
++    out.WriteFloat(StencilCubeWidth);
+ }
+-}
+\ No newline at end of file

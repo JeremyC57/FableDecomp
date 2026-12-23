@@ -1,0 +1,5 @@
+symbol	shape	source	note
+??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	addr:00b05ad0	B_VTCURES_1	slot 0 of the class table 0x0129F96C, reached by the leaf that stores the table; the row 0x00B05AD0 is landed under a private name and takes this one in B_VTCURES_2
+??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z	addr:00b1ffa0	B_VTCURES_1	slot 0 of the class table 0x012A09BC, reached by the leaf that stores the table; the row 0x00B1FFA0 is landed under a private name and takes this one in B_VTCURES_2
+??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z	addr:00afe5a0	B_VTCURES_1	slot 0 of the class table 0x0129F67C, reached by the leaf that stores the table; the row 0x00AFE5A0 is landed under a private name and takes this one in B_VTCURES_2
+??_GCTCStockItem@@UAEPAXI@Z	addr:004de431	B_VTCURES_1	slot 0 of the class table 0x01240C1C, reached by the leaf that stores the table; the row 0x004DE431 is landed under a private name and takes this one in B_VTCURES_2
