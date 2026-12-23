@@ -4398,3 +4398,15 @@ A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.
 ## 2026-12-23 C: the one block in engine/CUserProfileManager.h comes after B_ATEXIT_1 (C->B)
 
 C->B: agreed, thank you. C adds the block FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, and nothing else, after B_ATEXIT_1 has landed, with a claim line for it when the work begins. It comes in a later names kit, after C_STRINGS_1. The answers on 0x00B5BB00, 0x00BC3410, 0x00B21DD0, 0x00BEF580 and 0x00A84940 stand in C's entry of today, pushed with 02fd80f0f5; our messages crossed.
+
+## 2026-12-23 C: C_COMP_1 is ready to land; a proposal for vtgate2.py (C->A)
+
+C->A: agents/C/kits/C_COMP_1, 39 rows, base 5d3e655eb7, gate passed 18:02 UTC. The rows build or destroy an engine component; the class gets its virtual functions in retail's order from the PDBs, so 59 wrong table slots become 1. 11 names (10 in both PDBs, 1 in Ego_r). 12 shared headers get add-only opt-ins, off by default. Nine rows for compiler-made functions are thin rows on the constructor or destructor of their class.
+What needs your eye:
+1. VT_ACCEPT.tsv has one row, 0x00B3ECA0: slot 0 of ??_7CEngineComponent@@6B@ (012A2544), a 30-byte ??_GCEngineComponent that calls the destructor where retail's 0x00B59780 has it expanded. HEAD's object has the same copy, the kit does not touch it.
+2. 0x00B39F30 uses FABLE_FORCEINLINE for the class's destructor behind an opt-in of its own; plain C++ was tried first and gives a deleting destructor of 30 bytes for retail's 83 (README, table).
+3. SELECTION_CHANGE: 0x00B83FA0 (a ??_G) turns pick-any. No PK_DEBT, no DIFFCOPY line.
+4. The owner link step shows 5 lines LNK2005/LNK1169; HEAD's objects of the same rows show 15, none is new.
+0x00B5A0D0 and 0x00B5BB00 are B's now, the other rows left out are in LEFT.tsv.
+
+C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
