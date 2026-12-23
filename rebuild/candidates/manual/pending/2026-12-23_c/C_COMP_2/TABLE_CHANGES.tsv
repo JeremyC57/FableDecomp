@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	00b33b50	respell_batch C_COMP_2: every binder of this spelling is respelt (00b33b50,00b38d10,00bbeaf0)
+delete	?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70	respell_batch C_COMP_2: every binder of this spelling is respelt (00b66e70)
+add	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	00b33b50	respell_batch C_COMP_2: the PDB spelling, bound by 00b33b50
+add	??1CIndexBuffer@@UAE@XZ	00b564e0	00b564e0	respell_batch C_COMP_2: the PDB spelling, bound by 00b564e0
+add	??1CEngineSkyRenderer@@UAE@XZ	00b621a0	00b621a0	respell_batch C_COMP_2: the PDB spelling, bound by 00b621a0
+add	??_GCEngineSkyRenderer@@UAEPAXI@Z	00b66e70	00b66e70	respell_batch C_COMP_2: the PDB spelling, bound by 00b66e70
