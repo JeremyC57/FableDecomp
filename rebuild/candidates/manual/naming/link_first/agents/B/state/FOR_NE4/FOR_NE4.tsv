@@ -1,0 +1,2 @@
+caller	address	spelling	reason
+00c17400	00c17740	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	claimed by A (NE4). Today it binds ?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ. The body names libpk\PKCAutoDelete.h line 32 and the pointer is the CBankData of PKSerialiseLoad; the landed 00c17940 binds this spelling. Text that matches HEAD headers (RELOCATION_MATCH): 00c17400.cpp (include libpk/PKCAutoDelete.h, use PKCAutoDelete<CBankData>, drop the two CBankDataOwner bodies)
