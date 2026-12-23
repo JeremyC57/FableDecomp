@@ -29,3 +29,7 @@
 - From GEN6 via main: gSkinIME (013ac708) is no row fault: the word at +4 is a colour (member symbolColor), a number. Take it from the member types of the declared class; only if that is not known, a
   one-line entry with this reason. GEN6's next kit gives CODA its full size in 01224ba0 and removes the names of places inside it (0143bb5c, 0143bb70, 0143bbd4, 0143bbfc) and inside g_SalCaps
   (0139c988..): until it lands mark them "known, GEN6" in the open list.
+- 01:33 handed over: patches/LK2_3_data.patch (gen_data, check_data, gen_vendor_objs cut, chain.sh, tables.sh, test_blocks, test_small). Applies to fca79e293d.
+- Plumbing set: lp0 / out0 in the lane folder (419 objects, throwaway). chain.sh ran through on it; 5 check_link errors there come from 248 self names removed by hand (to be confirmed at the snapshot).
+- Snapshot recipe: when the five logs say DONE: LP=$L/lp1, FABLE_ROOT=wt_lk (still 7b8a205111, equal to wt_census in rebuild/), build_objs.py 3 under nice -n 10, tables.sh, chain.sh, chain.sh tests.
+- Next: open_report.py (kit column), check_copies.py (four lists, two deliberate mistakes), find_addresses.py.

@@ -1,0 +1,1009 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index 810523d..ff10c65 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -13,7 +13,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH; `--stubs`: the vendor objects behind a list of landed stubs, cut down to exactly these names |
+ | `gen_layouts.py` | data that a vendor's own object defines (DirectInput's formats, an interface id, Vorbis and Ogg tables): place, size and address words, each byte compared with retail |
+ | `test_layouts.py` | five deliberate mistakes in the exe or the names; each must refuse exactly the names whose data it touches |
+-| `test_small.py` | needs no snapshot: the name pattern of `gen_vars.py`; which words of a PDB class are addresses, against the relocation table of the PDB's exe |
++| `test_small.py` | needs no snapshot: the name pattern of `gen_vars.py`; what `gen_data.py` reads out of declarations; which words of a PDB class are addresses, against the relocation table of the PDB's exe |
+ | `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
+ | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
+ | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
+@@ -31,6 +31,8 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `gen_data.py` (`pdbdata.py`) | one object with the global data nobody defines, in retail's layout and with its first values; aliases for the names that mean a variable or table somebody has |
+ | `check_data.py` | that object and its aliases against retail, from the files on disk: addresses, first values, addresses or numbers, second copies |
+ | `test_data.py` | the real linker on the data object with some hundred rows, and deliberate mistakes in both |
++| `test_blocks.py` | deliberate mistakes in the data without a name (vendor blocks) and in `_PDATA`; `check_data.py` must report each |
++| `chain.sh` | all steps in order, or `chain.sh tests` |
+ | `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
+ | `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
+ | `open_report.py` | what became of each open name and table, and the list of what is still open with what to do |
+@@ -204,3 +206,11 @@ and stays open. Checked 2026-12-23 (39 blocks, none refused):
+ 
+ `floor1.c` and `psy.c` fail with the recorded `/Gr`; the tool compiles them without it. That changes names and calls of functions, not the data.
+ Seven variables of FableWin.pdb carry a wrong type record (listed in `test_small.py`), so their size from the PDB is wrong too; none is a name the link needs.
++
++All of the above in one call: `chain.sh` (its head names the variables), `chain.sh tests` for the test programs. A probe folder is made by `../probe/build_objs.py` and
++`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. carry.sh is not proven yet: carry.py passes its test on a made-up repository, but the
++script has not carried a real snapshot. Until one has been carried and compared, build a new folder instead.
++
++Names that need no kit any more: the vendor data above; `?gSkinIME@@3UIMEUI_APPEARANCE@@A` (its class in the PDBs says that the word 0x00404040 is a colour, not an address);
++`?ApplyFilterOrder2_quad@CReverbFnsSSE@@...` (the member `ReverbFns_SSE.obj` of the CODA library is proven for this function and cut down to it, because its other
++functions are landed rows); a library member is always cut down to the proven names.
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+new file mode 100755
+index 0000000..b12053d
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -0,0 +1,92 @@
++#!/bin/bash
++# chain.sh [tests]: the build link's generated parts from a probe folder, all steps of README.md in order. Without `tests` about six minutes, 200 MB in $OUT.
++#   LP        probe folder (obj, rows.tsv, self.tsv, coff.tsv, coffanon/unresolved.tsv), only read
++#   FABLE_ROOT  the source tree of its commit (probe/carry.py makes both)            OUT  output folder, a new one for each snapshot
++#   PDBDIR    folder with Ego_r.pdb, Ego_d.pdb, FableWin.pdb, FableWin.exe            UUID  uuid.lib of the VC 7.1 lane
++#   DXLIB     Lib folder of the DirectX SDK (Summer 2004): dinput8.lib, dxguid.lib, strmiids.lib; the xiph sources of vendor_libs.tsv under FABLE_THIRDPARTY
++#   FABLE_EXE, FABLE_VC71, FABLE_VS2003_LIB, FABLE_THIRDPARTY, WINEPREFIX as for the lane; FABLE_LIBSIG_LIBDIRS as lib_verify.py wants it (vs2003rtm=<dir>:coda=<dir>)
++#   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
++#   All paths absolute. Stops at the first step that fails.
++#   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
++# `tests` runs the test programs on an existing $OUT, one after the other.
++set -u -o pipefail
++mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
++STUBS=strmbase-dxsdk-sum2004                                                         # its landed stubs in rows.tsv
++LINKEXE=$FABLE_VC71/bin/link.exe; SYS=$WINEPREFIX/drive_c/windows/system32
++export PYTHONDONTWRITEBYTECODE=1; unset LINK
++step() { local t=$SECONDS n=$1; shift; [ -z "${FROM:-}" ] || [ "$FROM" = "$n" ] || return 0; FROM=; echo "== $n"; nice -n 15 "$@" 2>&1 | tail -${TAIL:-12}; local rc=$?; echo "   rc $rc, $((SECONDS - t)) s"; [ $rc = 0 ] || BAD="${BAD:-FAILED:} [$n]"; [ $rc = 0 ] || [ -n "${TESTS:-}" ] || { echo "CHAIN FAILED at $n"; exit 1; }; }
++py() { local s=$1; shift; step "${LABEL:-$s}" python3 "$G/$s.py" "$@"; }
++SRC=(--exe "$FABLE_EXE" --root "$R" --rows "$LP/rows.tsv" --self "$LP/self.tsv")
++# the vendor objects of the link: those that vendor.tsv calls a MATCH. VLIB: of them the ones for names of the link; WHOLE: vendor sources taken whole (gen_dropped.py)
++loose() {
++  LOOSE=(); VLIB=(); WHOLE=(); local d x
++  for d in vendor strmbase; do
++    [ -e "$O/$d/vendor.tsv" ] || continue
++    for x in $(awk -F'\t' 'NR > 1 && $4 == "MATCH" {print $1}' "$O/$d/vendor.tsv" | sort -u); do
++      [ -s "$O/$d/$x" ] || { echo "CHAIN FAILED: $d/$x is not there"; exit 1; }
++      LOOSE+=(--loose "$O/$d/$x"); [ $d = strmbase ] || VLIB+=(--lib "$O/$d/$x")
++      case $x in lzo1x_f1.obj|inflate.obj) WHOLE+=(--loose "$O/$d/$x");; esac
++    done
++  done
++  REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
++  CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
++  DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
++        --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
++  CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
++}
++COFF=(--coff "$LP/coff.tsv"); OBJ=(--objdir "$LP/obj"); NAMES=(--libnames "$O/check/names.tsv"); DROP=(--dropped "$O/dropped/dropped.txt"); DROPT=(--dropped "$O/dropped/dropped.tsv")
++PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}" --pdb-exe "$PDBDIR/FableWin.exe")
++CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
++       --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
++LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv" --vendor "$O/vendor" --vendor "$O/strmbase" --source libogg-1.1.1 --source libvorbis-1.0.1
++     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
++export FABLE_VENDOR_OBJ=$O/vendor/cache
++loose
++if [ "${1:-}" = tests ]; then
++  TESTS=1; TAIL=${TAIL:-90}
++  W=${WORK:?}; mkdir -p "$W"
++  py check_alias "$R" "$LP/rows.tsv" "$CENSUS" "$O/alias/names_alias.tsv"
++  TEST_OTHER_DLL=$SYS/oleaut32.dll py test_implibs "$(realpath "$O/libs")" -- "${CHECK[@]}" --out "$W/ti"
++  py test_slots "$LP" "$O" "$R" "$CENSUS" "$W/ts"
++  py test_cut "${OBJ[@]}" --cut "$O/cut" --link "$LINKEXE" --work "$W/tc" -- "${CLINK[@]}"
++  py test_names --cut "$O/cut" --link "$LINKEXE" --work "$W/tn" -- "${CLINK[@]}" "${OBJ[@]}"
++  py test_vendor --exe "$FABLE_EXE" --root "$R" --stubs "$O/strmbase/vendor.stubs" --work "$W/tv" --cut "$O/cut" --link "$LINKEXE"
++  py test_layouts --work "$W/tl" "${LAY[@]}"
++  py test_small --pdb "$PDBDIR/FableWin.pdb" --pdb-exe "$PDBDIR/FableWin.exe"
++  py test_vars --link "$LINKEXE" --work "$W/tr" --cut "$O/cut" --made "$O/vars" "${CDATA[@]}" --out "$W/cd"
++  py test_data --link "$LINKEXE" --work "$W/td" "${CDATA[@]}" --out "$W/cd" -- "${DATA[@]:2}"
++  py test_blocks --work "$W/tb" "${CDATA[@]}" --out "$W/cd"
++  py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
++  echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
++fi
++mkdir -p "$O/trap"
++tail -n +2 "$UNRES" | cut -f2 > "$O/unres_names.txt"
++py uses "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "$O/unres_names.txt" "$O/uses.tsv"
++py uses "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "+$O/unres_names.txt" "$O/uses_all.tsv"
++py gen_implibs --exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --out "$O/libs" --libdir "$FABLE_VS2003_LIB" --libdir "$FABLE_VC71/lib" \
++  --ordinals "$SYS/wsock32.dll" --ordinals "$SYS/oleaut32.dll"
++TAIL=2 LABEL="check_implibs, for the vendor objects" py check_implibs "${CHECK[@]}" --out "$O/check" --link "$LINKEXE"
++py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --names "$O/check/names.tsv" --out "$O/vendor"
++LABEL="gen_vendor_objs, stubs" py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --stubs "$STUBS" --rows "$LP/rows.tsv" --out "$O/strmbase"
++tail -n +2 "$O/strmbase/vendor.tsv" | cut -f2 > "$O/strmbase/vendor.stubs"
++loose
++py check_implibs "${CHECK[@]}" ${VLIB[@]+"${VLIB[@]}"} --out "$O/check" --link "$LINKEXE"
++py gen_dropped "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --members "$O/check/members.tsv" ${WHOLE[@]+"${WHOLE[@]}"} --out "$O/dropped"
++py gen_alias "${SRC[@]}" --uses "$O/uses_all.tsv" --defined --unresolved "$UNRES" "${COFF[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --out "$O/alias"
++py vft_census "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "$O/alias/names_alias.tsv" "$O/check/names.tsv" "$R" "$O/vft" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"}
++py gen_cut "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --alias "$O/alias" --vft "$O/vft" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} \
++  --pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/Ego_d.pdb" --pdb "$PDBDIR/FableWin.pdb" --out "$O/cut"
++LABEL="check_link after the cuts" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/cut/objs.txt" --alias "$O/cut/alias.rsp" --out "$O/link"
++py gen_vars "${SRC[@]}" "${OBJ[@]}" --cut "$O/cut" "${PDB2[@]}" --out "$O/vars"
++LABEL="gen_reach, the list" py gen_reach "${REACH[@]}" --objs "$O/vars/objs.txt" --alias "$O/cut/alias.rsp" --list --out "$O/list"
++py gen_layouts "${LAY[@]}" --out "$O/layouts.tsv"
++py gen_data "${DATA[@]}" --out "$O/data"
++cp "$G/lk_unreached.cpp" "$O/trap/"; cd "$O/trap" || exit 1
++step "lk_unreached.obj" wine "$FABLE_VC71/bin/cl.exe" /nologo /c /O2 lk_unreached.cpp
++py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --trap "$O/trap/lk_unreached.obj" --again "$O/data/discounted.tsv" --out "$O/reach"
++LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
++py check_data "${CDATA[@]}" --out "$O/check_data"
++if [ -n "${BEFORE:-}" ]; then
++  py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} --out "$O/report"
++fi
++echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
+index 35dd7f8..9c469e5 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """check_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
+                 --data <data.obj> --libnames names.tsv [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
+-                --out <folder> [--jobs N]
++                --out <folder> [--layouts <layouts.tsv>] [--jobs N]
+ Checks the data object of gen_data.py against retail. It reads data.obj, objs.txt and alias.rsp as they are on disk, never the lists of the
+ generator, and plays the link (check_link.py) to see which definition every name gets.
+   address   every readable use of a name that ends in data.obj: retail's address minus the name's place is one number per section; the use
+@@ -21,6 +21,8 @@ generator, and plays the link (check_link.py) to see which definition every name
+   words     a word whose retail value lies inside the image and that belongs to a name (from its start to its size by the PDB or the type in
+             the name, at least to the last offset the code uses): it must be a relocation, or a number with retail's value, and the
+             evidence for that is worked out again (decide() of gen_data.py)
++  unnamed   what belongs to no name and is reached by an address: a block of --layouts must be whole, with a relocation at its address words and
++            retail's value at the others; a relocation outside the blocks must be a slot of a table or the first word of an object that points at a table
+   gaps      such a word that belongs to no name and to no string must be zero; a relocation to bytes without a name must find no such word up to the next name or used address
+ Prints one line per check and the first errors; writes errors.tsv and notes.tsv (variables of other objects with several retail addresses or another
+ first value, which no alias of gen_data.py leads to: object that supplies it, name, what, retail addresses, uses as object@address). Exit 1 on an error."""
+@@ -87,6 +89,7 @@ def arguments(argv):
+     ap.add_argument("--pdb", action="append", default=[])
+     ap.add_argument("--pdb-exe")
+     ap.add_argument("--vars", help="vars.tsv of gen_vars.py: sizes of the variables taken out of objects")
++    ap.add_argument("--layouts", help="layouts.tsv of gen_layouts.py, as given to gen_data.py")
+     ap.add_argument("--jobs", type=int, default=2)
+     return ap.parse_args(argv)
+ 
+@@ -95,6 +98,7 @@ def collect(a):
+     """what does not depend on the data object: ({name: [objects that define it]}, first definitions, aliases inside objects, uses, PDB facts)"""
+     U.setup(a.objdir, a.rows, a.self, a.exe, None)
+     pe, ctx = G["pe"], mp.get_context("fork")
++    G["lay"], G["tables"] = D.Layouts(a.layouts), U.rtti.stored(pe) | U.rtti.tables(pe)[1]
+     paths = [p for p in open(a.objs).read().split() if os.path.basename(p) != "data.obj"]
+     G["written"] = {q[0]: {int(q[1], 16)} for p in paths if os.path.basename(p) == "vft.obj"
+                     for q in (l.split("\t") for l in open(os.path.dirname(p) + "/tables_written.tsv").read().splitlines()[1:])}
+@@ -144,10 +148,12 @@ def judge(state, data, alias):
+         if nm in defs:
+             err("double", nm, "also defined in " + " ".join(defs[nm][:5]))
+     G["first"] = {**{x: v[0] for x, v in defs.items()}, **{x: "data" for x in mine if x not in defs}}
+-    R, tables, through = [], collections.defaultdict(set), collections.defaultdict(set)
++    R, tables, through, far = [], collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(list)
+     for x, w, add, t, u, o, start in uses_:
+         by, y = C.bind(x, {x: w} if w else None)
+         R.append((by or "", y, add, t, u, o, start))
++        if 0 < add < 0x20000:
++            far[(by or "", y)].append((add, u, start, x))
+         if y.startswith("__imp_") and x in led_from:
+             n["uses of an import behind an alias"] += 1
+             if G["slots"].get(y) != t:
+@@ -162,6 +168,10 @@ def judge(state, data, alias):
+         if by == "data":
+             votes[mine[x][0]][t - mine[x][1]] += 1
+     base = {k: votes[k].most_common(1)[0][0] if votes[k] else None for k in range(1, len(ob.secs) + 1)}
++    for k in [k for k in base if base[k] is None]:       # only addresses in other sections lead there
++        c = collections.Counter(pe.u32(base[j] + ra) - ob.syms[si][2] - struct.unpack_from("<I", ob.data(j), ra)[0]
++                                for j in base if base[j] is not None and ob.secs[j - 1][9] & 0x40 for ra, si, _ in ob.relocs(j) if ob.syms[si][1] == k)
++        base[k] = c.most_common(1)[0][0] if c else None
+     if None in base.values():
+         sys.exit("a section of the data object without a readable use")
+     size = {k: ob.secs[k - 1][3] for k in base}
+@@ -211,6 +221,13 @@ def judge(state, data, alias):
+         n["object variables"] += 1
+         w = D.width(b, s)
+         own += [(y, y + w, x) for y in ts]
++        over = [y for y in far[(o, x)] if y[0] >= w > 0 and not D.taken(pe, y[2], y[1])]
++        for add, u, start, y in over:                    # through an alias of gen_data.py: its mistake; by the variable's own name: the row declares it too small
++            if y != x:
++                err("object", y, "%08x" % u, f"reads or writes at offset {add:x} of {x}, which has {w} bytes")
++        if over:
++            n["object variables smaller than what the code uses"] += 1
++            notes.append((o, x, f"{w} bytes, used to offset {max(over)[0]:x}", " ".join("%08x" % y for y in sorted(ts)), " ".join("%08x" % y[1] for y in sorted(over)[-4:])))
+         d = b.data(s[1])[s[2]:s[2] + w] if s[1] > 0 and b.secs[s[1] - 1][9] & 0x40 else b"\0" * w
+         m = {i for ra, _, rt in (b.relocs(s[1]) if s[1] > 0 else ()) for i in range(ra - s[2], ra - s[2] + 4)}
+         differ = [y for y in sorted(ts) if any(i not in m and (pe.read(y + i, 1) or b"\0")[0] != d[i] for i in range(w))]
+@@ -241,6 +258,10 @@ def judge(state, data, alias):
+         if lead[t] > 1 or not lead[t] and G["homeof"].get("%08x" % t) in G["path"]:
+             err("startup", "%08x" % t, f"{lead[t]} pointers")
+     # which words belong to which name, and what they must be
++    lay, points = G["lay"], {}                           # points: bytes of a class that the rows declare as nothing but pointers
++    for y, (_, _, x, what) in lay.at.items():
++        if what == "guid" and x in mine and base[mine[x][0]] + mine[x][1] != y:
++            err("address", x, "%08x" % y, "the vendor object uses it there")
+     member, form, known, raw, same = collections.defaultdict(list), {}, {}, {}, collections.defaultdict(int)
+     for x, at_ in mine.items():
+         same[at_] = max(same[at_], facts.size(x) or 0)
+@@ -251,7 +272,9 @@ def judge(state, data, alias):
+         end = min([base[k] + y for kk, y in mine.values() if kk == k and y > v] + [base[k] + size[k]])
+         if body[k] and not facts.size(x):
+             raw[x] = D.vertex_table(pe, x, base[k] + v, end) or D.plain_bytes(pe, facts.bytes_class(x, read[x]), base[k] + v, end - base[k] - v)
+-        known[x] = facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
++        inlay = lay.at.get(base[k] + v)
++        points[x] = 0 if inlay or facts.size(x) else facts.pointers_only(x, read[x])
++        known[x] = (inlay[0] if inlay else 0) or facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0) or points[x] or facts.declared(x, read[x])
+         if body[k] and most[x] >= known[x]:              # behind the end: only what the code does not just compare with
+             most[x] = next((add for add, start, u in sorted(end_[x], reverse=True) if add < known[x] or not D.compares(pe, start, u)), 0)
+         for w in range(v & ~3, v + max(known[x], most[x] + 1), 4) if body[k] else ():
+@@ -267,24 +290,52 @@ def judge(state, data, alias):
+         """what the evidence says about a word: {True}, {False}, or something else"""
+         ns = member[(k, w)]
+         ns = [x for x in ns if facts.size(x)] or ns if len(ns) > 1 else ns
++        if lay.word(base[k] + w):
++            return {lay.word(base[k] + w)[0]}
++        if any(points[x] and w - mine[x][1] < points[x] for x in ns):
++            return {True}
+         if any(raw.get(x) for x in ns):                  # a vertex table, or a class of plain bytes
+             return {False}
+         return {D.decide(x, w - mine[x][1], facts, form[x], w - mine[x][1] < max(known[x], most[x] + 1), pe.read(base[k] + w, 4))[0] for x in ns} - {None}
++    # data without a name: the blocks of --layouts that something leads to, tables, objects
++    lead_to = {ob.syms[si][2] + word(k, ra) + base[ob.syms[si][1]] for k in base for ra, si in rels[k].items() if ob.syms[si][1] > 0}
++    need = {lay.holds(t) for t in lead_to} - {None}
++    code = lambda w: any(base[k] <= w < base[k] + size[k] and w - base[k] in rels[k] for k in base) and pe.region(pe.u32(w)) == ".text"
++
++    def unnamed(k, ra):
++        """a relocation that belongs to no name: an address word of a block, a slot of a table that something leads to, or the table of an object"""
++        w = base[k] + ra
++        if lay.word(w):
++            return lay.word(w)[0] and lay.holds(w) in need
++        if pe.region(pe.u32(w)) != ".text":
++            return w in lead_to and pe.u32(w) in G["tables"]
++        while w not in lead_to and w not in G["tables"] and code(w - 4):
++            w -= 4
++        return w in lead_to
++    for x in sorted(need):
++        k = next((k for k in base if base[k] <= x and x + lay.at[x][0] <= base[k] + size[k]), None)
++        n["blocks without a name of vendor data"] += 1
++        for w in range(x & ~3, x + lay.at[x][0], 4) if k else ():
++            if lay.word(w)[0] != (w - base[k] in rels[k]) or not lay.word(w)[0] and word(k, w - base[k]) != pe.u32(w):
++                err("words", "%08x" % w, f"not as the vendor's {lay.at[x][2]} has it")
++        if not k:
++            err("bytes", "%08x" % x, f"{lay.at[x][2]} is not whole in the build")
+     strings, TOP = set(), max(s[1] + max(s[2], s[3]) for s in pe.secs)
+-    seen_at = sorted({x[3] for x in uses_} | {base[k] + v for k, v in mine.values()})
++    seen_at = sorted({x[3] for x in uses_} | {base[k] + v for k, v in mine.values()} | lead_to | {y - 4 for y in U.rtti.tables(pe)[1]} | U.rtti.descriptors(pe))
+     for k in base:
+         for ra, si in rels[k].items():
+             s, add, v = ob.syms[si], word(k, ra), pe.u32(base[k] + ra)
+             n["relocations"] += 1
+             if s[1] > 0:
+                 t = base[s[1]] + s[2] + add
+-                if s[3] == 3:                            # section + addend: a string
++                if s[3] == 3 and lay.holds(t) is None:   # section + addend: a string
+                     j = add
+                     while body[s[1]] and j < size[s[1]] and body[s[1]][j]:
+                         j += 1 if body[s[1]][add + 1:add + 2] != b"\0" else 2
+-                    strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
+                     i = bisect.bisect_right(seen_at, t)
+-                    if j == add or not all(32 <= c < 127 or c in (0, 9, 10, 13) for c in body[s[1]][add:j]):        # bytes without a name
++                    if j > add and all(32 <= c < 127 or c in (0, 9, 10, 13) for c in body[s[1]][add:j]):
++                        strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
++                    else:                                # bytes without a name
+                         n["relocations to bytes without a name"] += 1
+                         for w in range(t & ~3, min(seen_at[i] if i < len(seen_at) else t + 4, base[s[1]] + size[s[1]]), 4):
+                             if w - base[s[1]] not in rels[s[1]] and pe.base <= (pe.u32(w) or 0) < TOP:
+@@ -298,12 +349,14 @@ def judge(state, data, alias):
+                 t = v if good else None
+             if t != v:
+                 err("bytes", "%08x" % (base[k] + ra), f"the relocation to {s[0]}+{add:x} does not end where retail's does")
+-            if (k, ra) not in member:                    # behind the proven part of a name: an unbroken row of addresses in a table of pointers
++            if (k, ra) not in member and unnamed(k, ra):
++                n["relocations in data without a name"] += 1
++            elif (k, ra) not in member:                  # behind the proven part of a name: an unbroken row of addresses in a table of pointers
+                 n["relocations behind the last offset the code uses"] += 1
+                 ns = [x for x, (kk, y) in mine.items() if kk == k and y <= ra]
+                 y = max((mine[x][1] for x in ns), default=0)
+                 if not any(mine[x][1] == y and D.named_type(x)[0] == "pointer" for x in ns) or \
+-                        any(w not in rels[k] and pe.u32(base[k] + w) for w in range(y, ra, 4)) or s[3] == 3 and pe.read(v - 1, 1) != b"\0" and pe.read(v, 1) != b"\0":
++                        any(w not in rels[k] for w in range(y, ra, 4)) or s[3] == 3 and pe.read(v - 1, 1) != b"\0" and pe.read(v, 1) != b"\0":
+                     err("words", "%08x" % (base[k] + ra), "an address in the build that belongs to no name")
+             if (k, ra) in member and proof(k, ra) != {True}:
+                 err("words", "%08x" % (base[k] + ra), member[(k, ra)][0], "an address in the build, not proven to be one")
+@@ -325,6 +378,8 @@ def judge(state, data, alias):
+                 if not x:
+                     err("words", "%08x" % (base[k] + w), member[(k, w)][0], "zero in the build, not in retail")
+                     continue
++            elif pe.base <= v < END and lay.holds(base[k] + w) in need and lay.word(base[k] + w)[0] is False:
++                n["number words"] += 1
+             elif pe.base <= v < END and (k, w) not in strings:
+                 n["gap words that are zero"] += 1
+                 if x:
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_data.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_data.py
+index ee320f9..f7ff035 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_data.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_data.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """gen_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <objects> --coff coff.tsv --uses uses_all.tsv
+                --alias <alias folder> --vft <census folder> --cut <folder of gen_cut.py> --open <open.tsv of check_link.py> --libnames names.tsv
+-               --dropped dropped.txt [--vars <folder of gen_vars.py>] [--unreached functions.tsv] [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe> --out <dir> [--jobs N]
++               --dropped dropped.txt [--vars <folder of gen_vars.py>] [--layouts <layouts.tsv of gen_layouts.py>] [--unreached functions.tsv] [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe> --out <dir> [--jobs N]
+ The global data that rows use and nobody defines: one object, data.obj, with retail's layout and first values. Build-only: values come
+ from the user's exe, types and sizes from the user's PDBs; neither ever goes into the repo.
+ 
+@@ -11,20 +11,27 @@ Address     what retail holds at every readable use of the name, one address. A
+             discounted.tsv lists them, and the last gen_reach.py run looks at each of them again.
+ Not made    a name at the start of a virtual table becomes an alias of its `??_7` name; a name at the address of a variable that an
+             object defines (one external name; several copies only if they are pick-any copies with the same bytes) becomes an alias of
+-            that variable, if its size and first value fit retail. The variable must have one address in retail, unless it is a constant that
++            that variable, if its size and first value fit retail; the offset one past its end counts as fitting when the rows declare the name as an array of
++            just that size and the code only takes that address. The variable must have one address in retail, unless it is a constant that
+             the compiler makes and names after its value (__real@, __xmm@, __mask@): those are read only and one is as good as another.
+             A name at the address of an import slot becomes an alias of the import that retail has there.
+             A number that retail keeps in .rdata is made although objects define it under other names: nothing can write to it.
+ Taken out   with --vars also the variables that gen_vars.py took out of the objects: address and size come from there.
+ Layout      one section per retail section (.rdata, .data, .bss = the part of .data that is not stored in the exe), every name at retail's
+             distance from the others: members, elements and shared addresses need no special care.
+-Size        a PDB variable (all PDBs agree; also of another name at the address), a class with its PDB size, a basic type in the name, a pointer
++Size        a block of --layouts, a PDB variable (all PDBs agree; also of another name at the address), a class with its PDB size, a basic type in the name, a pointer
+             that a landed row declares, the end marker of a table of D3DVERTEXELEMENT9 ({0xFF,0,17,0,0,0}), a class that a landed row declares
+             as nothing but N bytes (if the next name stands N bytes on, or all bytes are 0 or 1), or `layout`: up to the next known variable or
+             type descriptor, when that lies behind the largest offset the code uses. An offset at or behind the end does not count if the
+             code only compares with that address (`cmp reg, imm32`, a loop's end). In the part of .data that is zero in the exe a name
+             reaches as far as the code uses it: there is no first value to be wrong, and every name stands at retail's distance.
+-Words       a word of a name whose value lies inside the image is an address or a number. The relocation table of the PDB's exe decides
++            Before `layout`: an array of a basic type or of pointers that the rows declare with a number of elements, and a class that they declare as nothing but
++            pointers when no PDB has it.
++Blocks      an address may lead to data without a name, which is copied with it when every word is known and each address in it leads somewhere again: a block of --layouts
++            (data of a vendor's object; DirectInput's lie in .text, they get a section of their own), an object of a class, if the pointer's type names
++            the class, the PDB has its members and it ends where the next known thing starts, and a virtual table without a name: slots up to the first word
++            that is no code address or to the next table, each one a landed function.
++Words       --layouts and the members of a class in the PDBs (all agree) say which words are addresses. Else: a word of a name whose value lies inside the image is an address or a number. The relocation table of the PDB's exe decides
+             where every PDB has the variable with one size: a word it lists is an address; one it does not list is a number, if that exe
+             holds the same value there. Else the type in the name decides; `T*` and `T[]` have one spelling, so there the declaration
+             in a landed row, an offset the code uses or the PDB tells which. A layout size may reach past the end of the variable: behind the
+@@ -51,7 +58,32 @@ import uses as U
+ 
+ G = U.G
+ BASIC = {"_N": 1, "D": 1, "E": 1, "C": 1, "F": 2, "G": 2, "_W": 2, "H": 4, "I": 4, "J": 4, "K": 4, "M": 4, "N": 8, "_J": 8, "_K": 8, "W": 4}
+-PARTS = [(".rdata", 0x40000040 | 0x500000), (".data", 0xC0000040 | 0x500000), (".bss", 0xC0000080 | 0x500000)]     # aligned to 16
++PARTS = [(".rdata", 0x40000040 | 0x500000), (".data", 0xC0000040 | 0x500000), (".bss", 0xC0000080 | 0x500000),     # aligned to 16
++         (".rdata", 0x40000040 | 0x500000),                                             # data that retail keeps in .text (gen_layouts.py)
++         ("_PDATA", 0x40000040 | 0x500000)]                                             # a section of its own in retail: one table of filter records
++
++
++class Layouts:
++    """layouts.tsv of gen_layouts.py: blocks of data that a vendor's source describes. at: {address: (size, {offsets of address words}, name, kind)};
++    word(w): (is the word at w an address, kind of the block), None outside the blocks"""
++
++    def __init__(self, path=None):
++        self.at, self.w = {}, {}
++        for q in (l.split("\t") for l in open(path, encoding="utf-8").read().splitlines()[1:]) if path else ():
++            x, s, p = int(q[0], 16), int(q[1]), {int(y, 16) for y in q[2].split(",") if y}
++            self.at[x] = s, p, q[3], q[4]
++            self.w.update({w: (w - x in p, KIND[q[4]]) for w in range(x & ~3, x + s, 4)})
++        self.word = self.w.get
++        self.starts = sorted(self.at)
++
++    def holds(self, v):
++        """start of the block that v lies in, else None"""
++        i = bisect.bisect_right(self.starts, v) - 1
++        return self.starts[i] if i >= 0 and v < self.starts[i] + self.at[self.starts[i]][0] else None
++
++
++KIND = {"vendor": "vendor source", "guid": "interface id"}
++
+ 
+ 
+ def refs(o):
+@@ -150,6 +182,17 @@ def compares(pe, start, use):
+     return False
+ 
+ 
++def taken(pe, start, use):
++    """is the address at `use` an immediate operand, so that the code takes the address and does not read or write there? False if it cannot be read"""
++    import capstone
++    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
++    md.detail = True
++    for i in md.disasm(pe.read(start, use - start + 16), start):
++        if i.address + i.size > use:
++            return i.address < use and i.imm_offset == use - i.address and i.imm_size == 4
++    return False
++
++
+ class Facts:
+     """what the PDBs say about the open names"""
+ 
+@@ -160,7 +203,7 @@ class Facts:
+             if "Address" in kv:
+                 self.src[kv["Address"].lower()] = kv["Source"]
+         self.pdbs = [pdbdata.Pdb(p) for p in pdbs]
+-        self.exe, self.of = (pdbdata.Exe(exe, self.pdbs[-1]) if exe else None), {}
++        self.exe, self.of, self.shapes, self.said, self.numbers, self.tables, self.include = (pdbdata.Exe(exe, self.pdbs[-1]) if exe else None), {}, {}, {}, set(), set(), f"{root}/rebuild/include"
+ 
+     def bytes_class(self, n, read):
+         """N, if every landed row that uses the name and declares its class says `struct T { unsigned char x[N]; };`"""
+@@ -197,6 +240,108 @@ class Facts:
+         d = self.var(n)
+         return next(iter(d[-1])) if self.exe and self.size(n) and len(d[-1]) == 1 and all(any(v[0] for v in x.values()) for x in d) else None
+ 
++    def shape(self, n):
++        """{offset: True / False / None}: which words of the class of a variable (`T x`, `T x[]`: of one element) are addresses, where all PDBs that have
++        the class say the same; else what the rows declare (`struct T { void* p; };`); None if nobody knows. And the size of the class"""
++        if n not in self.shapes:
++            k, c = named_type(n)
++            u = re.search(r"@@[0-4][PQ][AB][UV]((?:[A-Za-z_]\w*@)+)@", n)
++            c = c if k == "class" else "::".join(u.group(1).split("@")[:-1][::-1]) if u else None
++            self.shapes[n] = self.of_class(c)
++        return self.shapes[n]
++
++    def of_class(self, c):
++        got = [(p.classes[c], p.words(p.full[c])) for p in self.pdbs if c in p.classes]
++        return got[0] if got and all(g == got[0] for g in got) and got[0][1] is not None else None
++
++    def pointers_only(self, n, read):
++        """bytes of a class without a PDB type that every landed row which uses the name and declares the class says to hold nothing but pointers"""
++        k, c = named_type(n)
++        got = set()
++        for o in sorted(set(read) & set(self.src)) if k == "class" and c and "::" not in c and not any(c in p.classes for p in self.pdbs) else ():
++            t = re.sub(r"//.*|/\*.*?\*/", "", open(self.base + self.src[o], encoding="utf-8", errors="replace").read())
++            for m in re.finditer(r"\b(?:struct|class)\s+" + re.escape(c) + r"\b\s*(?::[^{;]*)?\{([^}]*)\}", t):
++                y = re.fullmatch(r"\s*(?:public\s*:)?((?:\s*(?:const\s+)?\w+\s*\*+\s*(?:const\s+)?\w+\s*;)+)\s*", m.group(1))
++                got.add(4 * y.group(1).count(";") if y else None)
++        return (next(iter(got)) or 0) if len(got) == 1 else 0
++
++    def sources(self, read):
++        """the text of the rows and of the headers of the repo that they include, without comments"""
++        seen, text = set(), []
++        todo = [self.base + self.src[o] for o in set(read) & set(self.src)]
++        while todo:
++            f = os.path.normpath(todo.pop())
++            if f in seen or not os.path.isfile(f):
++                continue
++            seen.add(f)
++            t = open(f, encoding="utf-8", errors="replace").read()
++            todo += [d + "/" + i for i in re.findall(r'^\s*#\s*include\s*"([^"]+)"', t, re.M) for d in (os.path.dirname(f), self.include)]
++            text.append(re.sub(r"//.*|/\*.*?\*/", "", t))
++        return "\n".join(text)
++
++    def count(self, dims):
++        """the number of elements of `[a][b * c]`; 0 without brackets, None if a bracket holds no number"""
++        k = [x.strip() for x in re.findall(r"\[([^\]]*)\]", dims)]
++        if not all(re.fullmatch(r"(?:\d+|0x[0-9a-fA-F]+)(?:\s*\*\s*(?:\d+|0x[0-9a-fA-F]+))*", x) for x in k):
++            return None
++        r = 1
++        for x in "*".join(k).split("*") if k else ():
++            r *= int(x, 0)
++        return r if k else 0
++
++    def declared_c(self, n, x, text):
++        """declared() for a C variable: a declaration with `extern` in an extern "C" of its own or inside such a block"""
++        got = set()
++        for d in re.finditer(r"\bextern\s+(?:\"C\"\s+)?(?:extern\s+)?([^;(){}=\"]*?)\b" + re.escape(x) + r"\s*((?:\[[^\]]*\]\s*)*);", text):
++            t = " ".join(re.sub(r"\b(?:const|struct|class)\b", " ", d.group(1)).split())
++            if re.match(r"\[\s*\]", d.group(2)):
++                continue                                 # `T x[];` does not say how far it goes
++            c, z = self.count(d.group(2)), value_type(t, text)
++            got.add((z[0] * (c or 1), bool(c)) if z and c is not None else None)
++        if len(got) != 1 or None in got:
++            return 0
++        self.said[n], table = next(iter(got))
++        self.numbers.add(n)
++        if table:
++            self.tables.add(n)
++        return self.said[n]
++
++    def declared(self, n, read):
++        """bytes of a variable that the landed rows using it (or a header they include) declare: an array with a number of elements, or one object of a class of
++        numbers (flat()). The element is a basic type, a pointer, or a class whose size a PDB or the declaring file (flat(), or `unsigned char x[N];` and functions) gives.
++        The name of a C variable (`_x`) has no type in it: there the element type comes from the declaration too, and only numbers count. Several declarations must agree"""
++        if n in self.said:
++            return self.said[n]
++        self.said[n] = 0
++        m, plain_c = re.match(r"\?([^@]+)@", n), re.fullmatch(r"_([A-Za-z_]\w*)", n)
++        if plain_c:
++            return self.declared_c(n, plain_c.group(1), self.sources(read))
++        e = re.search(r"@@[0-4](?:([PQ])([AB])((?:Y[0-9](?:[0-9]|[A-P]+@))?))?(_[A-Z]|[A-Z])((?:\w+@)*)", n)
++        if not m or not e or e.group(4) not in BASIC and e.group(4) not in "PQUV" or not e.group(1) and e.group(4) not in "UV":
++            return 0
++        c = "::".join(e.group(5).split("@")[:-1][::-1]) if e.group(4) in "UV" else None
++        if c == "":                                      # a template
++            return 0
++        z = {p.classes[c] for p in self.pdbs if c in p.classes} if c else {4 if e.group(4) in "PQ" else BASIC[e.group(4)]}
++        got, z, text = set(), next(iter(z)) if len(z) == 1 else 0, self.sources(read)
++        if c and not z:
++            y = re.search(r"\b(?:struct|class)\s+" + re.escape(c) + r"\s*\{\s*(?:unsigned\s+)?char\s+\w+\s*\[\s*(\d+)\s*\]\s*;(?:[^{};=]*\([^{};]*\)[^{};]*;)*\s*\}", text)
++            z = int(y.group(1)) if y else (flat(c, text) or (0, 0))[0]
++            if z and not y:
++                self.numbers.add(n)
++        for d in re.finditer(r"(?:^|(?<=[;{}]))[^\n;(){}=]*?\b(?:extern|static)\b[^;(){}=]*?\b" + re.escape(m.group(1)) + r"\s*((?:\[[^\]]*\]\s*)*);", text, re.M):
++            k = self.count(d.group(1))
++            if k == 0 and not e.group(1):
++                got.add(z)
++            elif k:
++                got.add(k * z)
++            elif k is None and not re.match(r"\[\s*\]", d.group(1)):        # `T x[];` says nothing, `T x[N];` something that is not known here
++                got.add(None)
++        self.said[n] = (next(iter(got)) or 0) if len(got) == 1 else 0
++        if self.said[n] and e.group(1):
++            self.tables.add(n)
++        return self.said[n]
++
+     def form(self, n, most, read):
+         """`array` or `pointer` for a name whose type can be both; most: the largest offset the code uses, read: the objects that use it"""
+         k, x = named_type(n)[0], re.match(r"\?([^@]+)@", n)
+@@ -207,6 +352,8 @@ class Facts:
+             return "array"
+         if "pointer" in kinds:
+             return "pointer"
++        if self.declared(n, read):
++            return "array"
+         got = set()
+         for o in sorted(set(read) & set(self.src))[:5]:
+             t = re.sub(r"//.*|/\*.*?\*/", "", open(self.base + self.src[o], encoding="utf-8", errors="replace").read())
+@@ -215,6 +362,38 @@ class Facts:
+         return next(iter(got)) if len(got) == 1 and "?" not in got else None
+ 
+ 
++CTYPES = {"char": 1, "signed char": 1, "unsigned char": 1, "bool": 1, "short": 2, "unsigned short": 2, "wchar_t": 2, "int": 4, "unsigned int": 4, "unsigned": 4, "long": 4,
++          "unsigned long": 4, "float": 4, "double": 8, "__int64": 8, "unsigned __int64": 8, "long long": 8}
++
++
++def value_type(t, text, deep=0):
++    """(size, alignment) of a type of numbers by its spelling: a basic type, a typedef of one in the text, or a class (flat()); None for any other"""
++    if t not in CTYPES:
++        u = {" ".join(x.split()) for x in re.findall(r"\btypedef\s+((?:\w+\s+)*?\w+)\s+" + re.escape(t) + r"\s*;", text)} if t else ()
++        t = min(u) if len({CTYPES.get(x) for x in u}) == 1 else t
++    return (CTYPES[t],) * 2 if t in CTYPES else flat(t, text, deep) if re.fullmatch(r"[A-Za-z_]\w*", t) else None
++
++
++def flat(c, text, deep=0):
++    """(size, alignment) of a class that the text declares, once or always the same, with nothing but numbers: basic types, arrays with a number of elements,
++    typedefs of basic types, other such classes. None if a function, a pointer, a base class, a bit field or a type that the text does not give is in it"""
++    got = set()
++    for m in re.finditer(r"\b(?:struct|class)\s+" + re.escape(c) + r"\s*(:[^{;]*)?\{([^{}]*)\}\s*;", text) if deep < 8 else ():
++        at = most = 0
++        for d in [" ".join(x.split()) for x in re.sub(r"\bpublic\s*:", "", m.group(2)).split(";")[:-1]]:
++            y = re.fullmatch(r"(?:const )?((?:unsigned |signed )?\w+) (\w+(?: ?\[ ?\w+ ?\])*(?: ?, ?\w+(?: ?\[ ?\w+ ?\])*)*)", d)
++            z = value_type(y.group(1), text, deep + 1) if y else None
++            n = [re.findall(r"\[ ?(\w+) ?\]", x) for x in y.group(2).split(",")] if z else [["?"]]
++            if any(not re.fullmatch(r"\d+|0x[0-9a-fA-F]+", k) for x in n for k in x):
++                at = None
++                break
++            for x in n:
++                at = (at + z[1] - 1) // z[1] * z[1] + z[0] * int(eval("*".join(["1"] + [str(int(k, 0)) for k in x])))
++            most = max(most, z[1])
++        got.add(((at + most - 1) // most * most, most) if at and not m.group(1) else None)
++    return next(iter(got)) if len(got) == 1 else None
++
++
+ def decide(n, k, facts, form, sure, value):
+     """is the word at offset k (may start before the variable) of the name an address: (True / False / None, why). form: `array`,
+     `pointer` or None for a name whose type can be both; sure: the word surely belongs to the variable; value: retail's four bytes"""
+@@ -224,7 +403,11 @@ def decide(n, k, facts, form, sure, value):
+             return True, "relocation table"
+         if facts.exe.read(at[0], at[1] + k, 4) == value:
+             return False, "relocation table, same value"
+-    t = named_type(n)[0]
++    t, c = named_type(n)[0], facts.shape(n)
++    if c and k >= 0 and sure and (t == "class" and k < c[0] or form == "array") and c[1].get(k % c[0]) is not None:
++        return c[1][k % c[0]], "PDB class"
++    if n in facts.numbers and sure and 0 <= k < facts.said[n]:
++        return False, "declared numbers"
+     if form == "pointer":
+         return True, "declared a pointer"
+     if t == "pointer":
+@@ -243,6 +426,7 @@ def main():
+     ap.add_argument("--pdb-exe")
+     ap.add_argument("--vars")
+     ap.add_argument("--unreached")
++    ap.add_argument("--layouts")
+     ap.add_argument("--jobs", type=int, default=2)
+     a = ap.parse_args()
+     tsv = lambda p: [l.split("\t") for l in open(p, encoding="utf-8").read().splitlines()[1:]]
+@@ -255,6 +439,9 @@ def main():
+     V = {q[0]: (int(q[1], 16), int(q[2])) for q in tsv(f"{a.vars}/vars.tsv")} if a.vars else {}
+     here = {(q[2], int(q[4]), int(q[5])): q[0] for q in tsv(f"{a.vars}/local.tsv")} if a.vars else {}
+     N.update({n: x for n, (x, _) in V.items()})
++    lay = Layouts(a.layouts)
++    ids = {n: x for x, (_, _, n, k) in lay.at.items() if k == "guid" and n in opn and n not in N}
++    N.update(ids)
+     R = []
+     with mp.get_context("fork").Pool(a.jobs) as p:
+         for r in p.imap(refs, objs, chunksize=200):
+@@ -264,7 +451,7 @@ def main():
+     data = next(s for s in pe.secs if s[0] == ".data")
+     ZERO, END = data[1] + data[3], max(s[1] + max(s[2], s[3]) for s in pe.secs)
+     inimage = lambda w: w is not None and pe.base <= w < END
+-    part = lambda x: 2 if pe.region(x) == ".data" and x >= ZERO else {".rdata": 0, ".data": 1}.get(pe.region(x))
++    part = lambda x: 2 if pe.region(x) == ".data" and x >= ZERO else 3 if pe.region(x) == ".text" and lay.holds(x) else {".rdata": 0, ".data": 1, "_PDATA": 4}.get(pe.region(x))
+     facts = Facts(a.pdb, a.pdb_exe, a.root)
+     # facts about the address
+     read, unread, dark, discounted = collections.defaultdict(set), collections.Counter(), set(), set()
+@@ -297,6 +484,8 @@ def main():
+         x = facts.exe.read(*at, facts.size(n)) if at else None
+         if x and x == pe.read(N[n], len(x)) and len(set(x)) >= 4:
+             fact[n].append("first value")
++    for n in ids:
++        fact[n].append("vendor object")
+     # what else has an address: variables of objects, tables, everything the code uses
+     ext, sel, first = collections.defaultdict(dict), {}, {}
+     home = {r: o for o, rs in G["covers"].items() for r in rs if o not in drop}
+@@ -327,7 +516,7 @@ def main():
+             most[s] = max(most[s], add)
+             far[s].add((add, start, use))
+     stored, locs = rtti.stored(pe), rtti.tables(pe)[1]
+-    base = sorted({r[0] for r in R} | stored | {t - 4 for t in locs} | rtti.descriptors(pe) | set(N.values()))
++    base = sorted({r[0] for r in R} | stored | {t - 4 for t in locs} | rtti.descriptors(pe) | set(N.values()) | set(lay.at))
+ 
+     def after(x):
+         i = bisect.bisect_right(base, x)
+@@ -442,7 +631,7 @@ def main():
+                 put(n, "open", "several copies that are not pick-any copies of one size")
+             elif len(places[v[0][1]]) > 1 and not CONSTANT.match(v[0][1]):
+                 put(n, "open", "retail has the variable of the object at several addresses")
+-            elif v[0][3] <= most[n] or (facts.size(n) or 0) > v[0][3]:
++            elif v[0][3] <= most[n] and not (v[0][3] == most[n] == facts.declared(n, read[n]) and all(taken(pe, start, use) for add, start, use in far[n] if add == most[n])) or (facts.size(n) or 0) > v[0][3]:
+                 put(n, "open", f"the variable of the object is too small: {v[0][3]} bytes, used to offset {most[n]}" + whose(v))
+             elif not all(variable(y[0], y[4], y[5], y[3], y[6], x) for y in v):
+                 put(n, "open", "the variable of the object has another first value" + whose(v))
+@@ -453,7 +642,7 @@ def main():
+             put(n, "open", "inside a variable that an object defines" + whose(own[owned[i][0]]))
+         else:
+             k, t = named_type(n)
+-            s, src = facts.size(n), "PDB variable"
++            s, src = (lay.at[x][0], KIND[lay.at[x][3]]) if x in lay.at else (facts.size(n), "PDB variable")
+             if not s and k == "class":
+                 z = {p.classes[t] for p in facts.pdbs if t in p.classes}
+                 s, src = (next(iter(z)) if len(z) == 1 else None), "PDB class"
+@@ -473,6 +662,10 @@ def main():
+                 if b:
+                     s, src = b, "declared bytes"
+                     plainwords.add(n)
++            if not s and facts.pointers_only(n, read[n]):
++                s, src = facts.pointers_only(n, read[n]), "declared pointers"
++            if not s and facts.declared(n, read[n]) > most[n]:
++                s, src = facts.declared(n, read[n]), "declared type" if n in facts.numbers else "declared array"
+             if not s:
+                 s, src = after(x) - x, "layout"
+             j, need = bisect.bisect_right(owned, (x, 1 << 40)), reaches(n, s) if s <= most[n] else 0
+@@ -484,6 +677,8 @@ def main():
+                 put(n, "open", "runs over a variable that an object defines")
+             elif part(x + s - 1) != part(x):
+                 put(n, "open", "runs over the end of the section")
++            elif part(x) == 4 and not (n in facts.tables and s == facts.said[n]):
++                put(n, "open", f"one object at the start of the table in {pe.region(x)}: the rows have to declare the table with its number of records")
+             else:
+                 span[n] = (x, s, src)
+                 put(n, "made")
+@@ -496,11 +691,12 @@ def main():
+     for w, ns in cover.items():
+         if len(ns) > 1:                                  # a type from a PDB counts before one from a name alone
+             ns = [n for n in ns if span[n][2] == "PDB variable"] or ns
+-        d = [(False, span[n][2]) if n in plainwords and w >= N[n] else
++        d = [lay.word(w)] if lay.word(w) else \
++            [(False, span[n][2]) if n in plainwords and w >= N[n] else (True, span[n][2]) if span[n][2] == "declared pointers" and w >= N[n] else
+              decide(n, w - N[n], facts, forms[n], span[n][2] != "layout" or w - N[n] <= most[n], pe.read(w, 4)) for n in ns]
+         yes = {v for v, _ in d if v is not None}
+         word[w] = (next(iter(yes)) if len(yes) == 1 else None, next((y for v, y in d if v is not None), "") if len(yes) < 2 else "names disagree")
+-    loose = lambda w: all(span[n][2] == "layout" and w - N[n] > most[n] for n in cover[w])
++    loose = lambda w: w in cover and all(span[n][2] == "layout" and w - N[n] > most[n] for n in cover[w])
+     near = {}                                            # word -> the address words of the same variables
+     for n in span:
+         ws = [w for w in range(N[n] & ~3, N[n] + span[n][1], 4) if w in word and word[w][0]]
+@@ -508,8 +704,42 @@ def main():
+             near.setdefault(w, set()).update(ws)
+     aliased = {N[n]: to[n] for n in sorted(N) if res[n] == "alias"}
+ 
++    blockof, whole, tables = {}, {}, stored | locs       # address in a block -> (start, size, its address words); block start -> does each of them lead somewhere
++
++    def object_at(w, v):
++        """the object of a class that a pointer of a named variable leads to: the type is in the variable's name, the PDB has the class, and it ends
++        exactly where the next known thing starts"""
++        for n in cover.get(w, ()):
++            u = re.search(r"@@[0-4]([PQ][AB])?[PQ][AB][UV]((?:[A-Za-z_]\w*@)+)@", n)
++            row = u and u.group(1) and (most[n] or any("array" in y[1] for d in facts.var(n) for y in d.values()) or facts.declared(n, read[n]))
++            c = facts.of_class("::".join(u.group(2).split("@")[:-1][::-1])) if row or u and not u.group(1) and forms[n] == "pointer" else None
++            e = min([after(v)] + [x for x in map(pe.u32, near.get(w, ())) if x > v]) - v
++            if c and c[0] == e and all(c[1].get(k) is not None for k in range(0, e, 4)):
++                return v, e, [v + k for k in sorted(c[1]) if c[1][k]]
++
++    def class_table(w, v):
++        """a virtual table that has no name in the link: from its start (type information, or a constructor stores it, or the object's declared first word)
++        to the first word that is no code address, or to the next table"""
++        k = 0
++        if part(v) in (0, 1) and (v in tables or word.get(w, (0, 0))[1] == "declared pointers"):
++            while pe.region(pe.u32(v + 4 * k) or 0) == ".text" and (not k or v + 4 * k not in tables):
++                k += 1
++        return (v, 4 * k, [v + 4 * i for i in range(k)]) if k else None
++
++    def block(w, v):
++        """is there data without a name at v whose words are all known, and does each address in it lead somewhere"""
++        x = lay.holds(v)
++        b = (x, lay.at[x][0], [x + p for p in sorted(lay.at[x][1])]) if x is not None else object_at(w, v) or class_table(w, v)
++        if not b or part(b[0]) is None or any(e > b[0] and s < b[0] + b[1] for s, e in owned[max(0, bisect.bisect_left(owned, (b[0],)) - 1):][:3]):
++            return False
++        if b[0] not in whole:
++            whole[b[0]] = True
++            whole[b[0]] = all(target(p) for p in b[2])
++        blockof[v] = b
++        return whole[b[0]]
++
+     def target(w):
+-        """(name, addend) or (`text`, address) for the address stored at w"""
++        """(name, addend), or (`text`, `bytes` or `block`, address) for data without a name, for the address stored at w"""
+         v = pe.u32(w)
+         f = function(v) if pe.region(v) == ".text" else table.get(v) or aliased.get(v)
+         if f:
+@@ -520,8 +750,10 @@ def main():
+                 return n, v - x
+         if text(v, not loose(w)):
+             return "text", v
++        if not loose(w) and block(w, v):
++            return "block", v
+         # an empty string: a zero byte, and every other address in the variable is one of a string
+-        others = [x for x in near[w] if pe.read(pe.u32(x), 1) != b"\0"]
++        others = [x for x in near.get(w, ()) if pe.read(pe.u32(x), 1) != b"\0"]
+         if pe.region(v) == ".rdata" and pe.read(v, 1) == b"\0" and others and all(text(pe.u32(x)) for x in others):
+             return "text", v
+         return ("bytes", v) if not loose(w) and plain_to(v) else None
+@@ -534,6 +766,7 @@ def main():
+         return 0 if any(inimage(pe.u32(w)) for w in range(v & ~3, e, 4)) else e - v
+     where = lambda w, n: f" (word at {w:08x}, offset {w - N[n]:x}, behind the last offset used {most[n]:x})" if w - N[n] > most[n] else f" (word at {w:08x}, offset {w - N[n]:x})"
+     while True:
++        whole.clear()
+         starts = sorted((span[n][0], n) for n in span if res[n] == "made")
+         out = {}
+         for w, ns in cover.items():
+@@ -555,9 +788,20 @@ def main():
+     made = [n for n in span if res[n] == "made"]
+     use = {w for n in made if part(N[n]) != 2 for w in range(N[n] & ~3, N[n] + span[n][1], 4)}
+     rel = {w: target(w) for w in cover if w in use and word[w][0]}
+-    for t in rel.values():
+-        if t[0] in ("text", "bytes"):
++    blocks, todo = set(), list(rel.values())
++    while todo:
++        t = todo.pop()
++        if t and t[0] in ("text", "bytes"):
+             texts[t[1]] = text(t[1]) or 2 if t[0] == "text" else plain_to(t[1])
++        elif t and t[0] == "block" and blockof[t[1]][0] not in blocks:
++            x, s, ps = blockof[t[1]]
++            blocks.add(x)
++            texts[x] = s
++            for q in ps:
++                rel[q] = rel.get(q) or target(q)
++                todo.append(rel[q])
++    if not all(rel.values()):
++        sys.exit("an address of a block leads nowhere: " + " ".join("%08x" % w for w in rel if not rel[w]))
+     filled = use | {w for x, k in texts.items() for w in range(x & ~3, x + k, 4)}
+     # the sections
+     lo, hi, parts, gaps = {}, {}, [], []
+@@ -576,7 +820,7 @@ def main():
+         for w in range(lo[k], lo[k] + size, 4):
+             if w in rel:
+                 t = rel[w]
+-                rs.append((w - lo[k], num[part(t[1])], t[1] - lo[part(t[1])]) if t[0] in ("text", "bytes") else (w - lo[k], t[0], t[1]))
++                rs.append((w - lo[k], num[part(t[1])], t[1] - lo[part(t[1])]) if t[0] in ("text", "bytes", "block") else (w - lo[k], t[0], t[1]))
+             elif w not in filled and inimage(pe.u32(w)):
+                 d[w - lo[k]:w - lo[k] + 4] = b"\0\0\0\0"
+                 if run and run[0] + 4 * run[1] == w:
+@@ -614,6 +858,8 @@ def main():
+             t = rel.get(w)
+             f.write("\t".join(("%08x" % w, {True: "address", False: "number", None: "undecided"}[word[w][0]], word[w][1], t[0] if t else "", "%x" % t[1] if t else "",
+                                " ".join(cover[w]))) + "\n")
++        for w in sorted(set(rel) - set(cover)):
++            f.write("%08x\taddress\tblock\t%s\t%x\t\n" % (w, rel[w][0], rel[w][1]))
+     with open(f"{a.out}/names.tsv", "w", encoding="utf-8") as f:
+         f.write("name\tresult\taddress\tsection\tsize\tsize_from\tfacts\talias_of\treason\n")
+         for n in sorted(N, key=lambda n: (N[n], n)):
+@@ -633,7 +879,8 @@ def main():
+     for k, v in collections.Counter(re.sub(r"\d+", "N", re.sub(r" \(.*|: .*", "", why[n])) for n in N if res[n] == "open").most_common():
+         print(f"  open {v}: {k}")
+     print(f"words inside the image, in all names looked at: address {sum(v[0] is True for v in word.values())}, number {sum(v[0] is False for v in word.values())}, "
+-          f"undecided {sum(v[0] is None for v in word.values())}; relocations in data.obj {len(rel)}, of them to text {sum(t[0] == 'text' for t in rel.values())}, to bytes without a name {sum(t[0] == 'bytes' for t in rel.values())}")
++          f"undecided {sum(v[0] is None for v in word.values())}; relocations in data.obj {len(rel)}, of them to text {sum(t[0] == 'text' for t in rel.values())}, to bytes without a name {sum(t[0] == 'bytes' for t in rel.values())}, "
++          f"to blocks without a name {sum(t[0] == 'block' for t in rel.values())} ({len(blocks)} blocks)")
+     inside, names7, starts7 = set(), rtti.tables(pe), rtti.stored(pe)
+     for t in names7[1] | {t for t in starts7 if pe.region(pe.u32(t) or 0) == ".text"}:                      # class tables with their locator word
+         inside.add(t - 4)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
+index d1b2841..521e01f 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
+@@ -2,7 +2,8 @@
+ """gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv | --stubs <list.tsv>) --out <dir>
+ Build-only: the vendor objects behind the names no import or C runtime library defines. The landed stub at the name's retail
+ address names the vendor file; lib_verify.py's own routines fetch it and prove it, this script only writes the object:
+-  <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir)
++  <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir) and cut down to the proven names: the
++                          other functions of the member are landed rows of their own
+   <tree>(<file>.asm)      ML 7.10 assembles the vendor file                  (FABLE_THIRDPARTY)
+   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
+ --stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
+@@ -121,8 +122,13 @@ def main():
+                     if obj:
+                         shutil.copy(obj, out)
+             else:
+-                p = LV.find_libs(c["lib"])[0][1]
+-                open(out, "wb").write(next(m for m in C.Archive(p).members if m.name == c["member"]).data)
++                b = next(m for m in C.Archive(LV.find_libs(c["lib"])[0][1]).members if m.name == c["member"]).data
++                keep = {n for t2, n in todo.items() for c2 in [LV.parse_claim(Path(LV.catalog_source(t2)).read_text(encoding="utf-8", errors="replace"))]
++                        if (c2["lib"], c2["member"]) == (c["lib"], c["member"]) and LV.verify(c2, pe)[0]}
++                b, more = only(b, keep)
++                ok, why = not more, why if not more else f"the cut member still defines {more[0]}"
++                if ok:
++                    open(out, "wb").write(b)
+         bad += not ok
+         log.append((os.path.basename(out) if ok else "-", "%08x" % t, name, "MATCH" if ok else "NOT WRITTEN", why[:200]))
+     open(f"{a.out}/vendor.tsv", "w", encoding="utf-8").write("object\taddress\tsymbol\tresult\treason\n" + "".join("\t".join(x) + "\n" for x in log))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_blocks.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_blocks.py
+new file mode 100644
+index 0000000..19fde47
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_blocks.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""test_blocks.py --work <folder> <the arguments of check_data.py, with --layouts>
++Deliberate mistakes in what data.obj holds without a name (blocks of gen_layouts.py) and in its sections of their own (_PDATA, data that retail keeps in
++.text): check_data.py must report each under its own heading, and none in the object as it is. Places come from the object, so any snapshot will do."""
++import os
++import struct
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import check_data as K
++import coffedit
++import test_data as T
++import uses as U
++
++argv = sys.argv[1:]
++i = argv.index("--work")
++work = argv[i + 1]
++a = K.arguments(argv[:i] + argv[i + 2:])
++os.makedirs(work, exist_ok=True)
++state, fails, G = K.collect(a), 0, U.G
++pe, lay = G["pe"], G["lay"]
++parts, names = T.load(a.data)
++used = {}
++for x, w, add, t, u, o, _ in state[2]:
++    used.setdefault(x, t)
++base = {k: used[n] - v for n, k, v in names if n in used}
++sec = {}
++for k, p in enumerate(parts):                            # a section without a used name: from an address word that leads there
++    for o, to, add in p[3]:
++        if isinstance(to, int) and to not in base and k in base:
++            base[to] = pe.u32(base[k] + o) - add
++
++
++def say(good, what):
++    global fails
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what)
++
++
++def wrong(what, kind, p, n=names):
++    f = work + "/data.obj"
++    open(f, "wb").write(coffedit.image([tuple(x) for x in p], n))
++    e = K.judge(state, f, a.alias)[0]
++    os.remove(f)
++    hit = [x for x in e if x[0] == kind]
++    say(bool(hit), f"{what}: " + (" ".join(hit[0])[:150] + f" ({len(e)} errors)" if hit else f"not noticed under `{kind}` ({len(e)} errors: {e[:2]})"))
++
++
++def patch(k, off, value=None, rel=None):
++    q = [list(x) for x in parts]
++    d = bytearray(q[k][2])
++    if value is not None:
++        struct.pack_into("<I", d, off, value)
++    q[k][2], q[k][3] = bytes(d), [r for r in q[k][3] if r[0] != off] + ([(off,) + rel] if rel else [])
++    return q
++
++
++e = K.judge(state, a.data, a.alias)[0]
++say(not e, f"the object as generated ({len(e)} errors)")
++where = lambda t: next(((k, t - b) for k, b in base.items() if not isinstance(parts[k][2], int) and b <= t < b + len(parts[k][2])), None)
++rels = {(k, r[0]): r for k, p in enumerate(parts) for r in p[3]}
++led = {base[r[1]] + r[2] for r in rels.values() if isinstance(r[1], int) and r[1] in base}
++blocks = [(t, where(t)) for t in sorted(lay.at) if t in led and where(t)]
++say(len(blocks) > 0, f"blocks without a name in the object: {len(blocks)}")
++t, (k, off) = next(x for x in blocks if not lay.at[x[0]][1] and lay.at[x[0]][0] >= 8)
++v = struct.unpack_from("<I", parts[k][2], off)[0]
++wrong(f"a value of {lay.at[t][2]} changed", "words", patch(k, off, v ^ 1))
++t, (k, off), w = next((t, p, w) for t, p in blocks for w in sorted(lay.at[t][1]) if (p[0], p[1] + w) in rels)
++wrong(f"an address of {lay.at[t][2]} written as a number", "words", patch(k, off + w, pe.u32(t + w)))
++r = rels[(k, off + w)]
++wrong(f"an address of {lay.at[t][2]} that ends four bytes further", "bytes", patch(k, off + w, rel=(r[1], r[2] + 4)))
++named = {n[1] for n in names}                            # the section of the data in .text has no names: address words lead to it, so its place is still known
++t, (k, off) = max(blocks, key=lambda x: (x[1][0] not in named, x[1][1]))
++q = [list(x) for x in parts]
++q[k][2], q[k][3] = q[k][2][:off + (lay.at[t][0] // 8 * 4)], [r for r in q[k][3] if r[0] < off + (lay.at[t][0] // 8 * 4)]
++wrong(f"half of {lay.at[t][2]} missing at the end of its section", "bytes", q, [n for n in names if n[1] != k or n[2] < len(q[k][2])])
++own = [n for n in names if parts[n[1]][0] == "_PDATA" and n[0] in used]
++if own:
++    n = own[0]
++    wrong(f"{n[0][:50]} in _PDATA: another first value", "bytes", patch(n[1], n[2] + 4, struct.unpack_from("<I", parts[n[1]][2], n[2] + 4)[0] ^ 1))
++else:
++    print("not run  _PDATA: no name of this object lies there")
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_small.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_small.py
+index 2569a46..d1b3fe3 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_small.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_small.py
+@@ -2,6 +2,7 @@
+ """test_small.py [--pdb <x.pdb> --pdb-exe <its exe>] ...
+ Tests of the readers that need no snapshot.
+   names     gen_vars.py leaves the compiler's exception data alone and takes variables whose names only begin like it
++  declared  what gen_data.py reads out of the rows' declarations (sizes, numbers, classes of pointers), on made-up rows; what it does not understand must give 0
+   words     Pdb.words() of pdbdata.py (which words of a class are addresses) against the relocation table of the PDB's exe, over all variables of class
+             type and arrays of them. check_data.py uses the same words() as gen_data.py, so only this test can see a mistake in it. WRONG lists the variables
+             of FableWin.pdb whose type record is of something else (read one by one: Lua's string tables are recorded as Windows structures, an enum
+@@ -11,6 +12,7 @@ import collections
+ import os
+ import struct
+ import sys
++import tempfile
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import gen_data as D
+ import gen_vars as V
+@@ -60,6 +62,37 @@ for x in ("_TIME_TO_LEAVE_SHOUT_MESSAGE", "__TIME__x", "_CTRL_KEYS", "_TITLE", "
+     if V.NOT.match(x):
+         say(False, f"names: the variable {x} is taken as exception data")
+ say(not fails, "names: exception data and variables that begin like it")
++with tempfile.TemporaryDirectory() as d:
++    os.makedirs(d + "/rebuild/src/compiled")
++    os.makedirs(d + "/rebuild/include/engine")
++    put = lambda f, x: open(d + "/rebuild/" + f, "w").write(x)
++    put("include/engine/H.h", "typedef unsigned short WORD;\nstruct InHeader { WORD a; float b[3]; };\nextern int g_h[6];\n")
++    ROW = {"00000001": """#include "engine/H.h"
++extern float g_f[2 * 4]; extern int g_open[]; extern int g_n[N]; extern char* g_p; extern int g_two[3];   // extern int g_f[99];
++extern const unsigned short g_2d[5][0x1f]; extern int (*g_fn[4])(void); extern InHeader g_in; extern InHeader g_ins[3];
++struct Bits { unsigned int a : 3; }; extern Bits g_bits; struct Ptr { void* a; const char *b; }; extern Ptr g_ptr; struct Mix { void* a; int b; }; extern Mix g_mix;
++struct Der : Bits { int x; }; extern Der g_der; extern "C" short c_tab[7]; extern "C" char* c_ptr; extern "C" long c_one;
++""", "00000002": "extern int g_two[4]; struct Ptr { void* a; const char *b; }; extern Ptr g_ptr;\n"}
++    put("build_candidates.ps1", "".join("[pscustomobject]@{\n    Address = '%s'\n    Source = 'r%s.cpp'\n    }\n" % (x, x) for x in ROW))
++    for x, y in ROW.items():
++        put(f"src/compiled/r{x}.cpp", y)
++    f, bad = D.Facts([], None, d), []
++
++    def want(what, got, need):
++        if got != need:
++            bad.append(f"{what}: {got}, not {need}")
++    for n, k in (("?g_f@@3PAMA", 32), ("?g_open@@3PAHA", 0), ("?g_n@@3PAHA", 0), ("?g_p@@3PADA", 0), ("?g_2d@@3QAY0BP@$$CBGA", 0), ("?g_in@@3UInHeader@@A", 16), ("?g_ins@@3PAUInHeader@@A", 48),
++                 ("?g_h@@3PAHA", 24), ("?g_bits@@3UBits@@A", 0), ("?g_ptr@@3UPtr@@A", 0), ("?g_mix@@3UMix@@A", 0), ("?g_der@@3UDer@@A", 0), ("_c_tab", 14), ("_c_ptr", 0), ("_c_one", 4)):
++        want("declared " + n, f.declared(n, {"00000001"}), k)
++    want("two rows that disagree", f.declared("?g_two@@3PAHA", {"00000001", "00000002"}), 0)
++    want("pointers only", f.pointers_only("?g_ptr@@3UPtr@@A", {"00000001", "00000002"}), 8)
++    want("a pointer and a number", f.pointers_only("?g_mix@@3UMix@@A", {"00000001"}), 0)
++    # `T*` and `T[]` have one spelling: the members of T say something only if the name is known to be an array
++    f.shapes["?g_x@@3PAUT@@A"] = f.shapes["?g_t@@3UT@@A"] = 8, {0: False, 4: True}
++    for n, form, k, need in (("?g_x@@3PAUT@@A", None, 0, None), ("?g_x@@3PAUT@@A", "pointer", 0, True), ("?g_x@@3PAUT@@A", "array", 8, False), ("?g_x@@3PAUT@@A", "array", 12, True),
++                             ("?g_t@@3UT@@A", None, 0, False), ("?g_t@@3UT@@A", None, 4, True), ("?g_t@@3UT@@A", None, 8, None)):
++        want(f"decide {n} {form} +{k}", D.decide(n, k, f, form, True, b"\0\0\x40\0")[0], need)
++    say(not bad, "declared: " + ("; ".join(bad) if bad else "sizes and words from made-up rows"))
+ a = sys.argv[1:]
+ for path, exe in zip(a[1::4], a[3::4]):
+     p = pdbdata.Pdb(path)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.sh
+index ad4f69c..54862e6 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.sh
+@@ -24,8 +24,4 @@ done
+ for w in "${pid[@]}"; do wait "$w"; done
+ tail -qn1 "$LP"/cs/census/logs/*.log
+ step tables
+-nice -n 15 python3 "$P/coffscan.py" "$LP/obj" "$LP/coff.tsv.new"; rm -f "$LP/coff.tsv"; mv "$LP/coff.tsv.new" "$LP/coff.tsv"
+-nice -n 15 python3 "$P/mk_coffonly.py"
+-mkdir -p "$LP/coffanon"; cp --remove-destination "$LP/coffonly/link.log" "$LP/coffanon/link.log"
+-CENSUS=$LP/cs/census/cache nice -n 15 python3 "$P/analyze.py" coffanon --alias-out "$LP/coffanon/alias.rsp" > "$LP/coffanon/analyze.out"
+-head -4 "$LP/coffanon/analyze.out"; step done
++CENSUS=$LP/cs/census/cache bash "$P/tables.sh"; step done
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/tables.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/tables.sh
+new file mode 100755
+index 0000000..4c05f63
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/tables.sh
+@@ -0,0 +1,10 @@
++#!/bin/bash
++# tables.sh: the tables of a probe folder that already has its objects: coff.tsv, self.tsv, coffanon/unresolved.tsv (what gen/chain.sh reads).
++#   LP, FABLE_ROOT as for build_objs.py      CENSUS   the census cache of the same commit, only read
++set -e -o pipefail
++P=$(cd "$(dirname "$0")" && pwd); export PYTHONDONTWRITEBYTECODE=1 LP FABLE_ROOT CENSUS=${CENSUS:?}; cd "${LP:?}"
++nice -n 15 python3 "$P/coffscan.py" "$LP/obj" "$LP/coff.tsv.new"; mv -f "$LP/coff.tsv.new" "$LP/coff.tsv"
++nice -n 15 python3 "$P/mk_coffonly.py"
++mkdir -p "$LP/coffanon"; cp --remove-destination "$LP/coffonly/link.log" "$LP/coffanon/link.log"
++nice -n 15 python3 "$P/analyze.py" coffanon --alias-out "$LP/coffanon/alias.rsp" > "$LP/coffanon/analyze.out"
++head -4 "$LP/coffanon/analyze.out"

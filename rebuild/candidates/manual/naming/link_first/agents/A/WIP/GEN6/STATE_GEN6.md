@@ -33,3 +33,10 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
 - 00c33590 and 00c1c700: main asks B; do not touch until main writes. GEN_OPEN_1 (8 rows) is its own kit and goes first if I must build before.
 - Checks for item 1: (1) 01224ba0 must define CODA with the exe's size and the same first values; (2) the names inside CODA (0143bb5c, 0143bb70, 0143bbd4, 0143bbfc) must disappear from the tables and from every landed object that refers to them; list the referring rows from the census cache once it is full.
 - PKRASlaveCallback::ReplyToUser is fine; class and slot get descriptive_names lines with the basis given.
+
+## B's six rows (main, about 02:00 UTC): 00c33590 00c1c700 00c3ea60 00c3ea80 00c59960 00c599c0 are mine now (in GEN5.txt), all in the CODA kit
+- B's sheet on origin/FullDecomp: naming/link_first/agents/B/state/STRONG/research/sheets/CODA_OUTPUTCONFIG/ (SHEET.md, rows.tsv, tables.tsv); six drafts in agents/B/handover/CODA_OUTPUTCONFIG/, never compiled: compile and compare each.
+- 00c33590 = _CODA_GetOutputConfig@8, 00c3ea60 = CSalPlatform::GetOutputConfig, 00c3ea80 = CSalPlatform::GetSpeakerSeparation. One-source names: a descriptive line each.
+- Header opt-ins for the CODA kit are written by ed3.py (CSalPlatform.h, CSalMixer.h, CodaPlatformDesc.h, CCodaContext.h).
+
+- Main (about 02:10 UTC): 00460ea7 and 00461009 went to account B (_M_clear of vector<CMusicEntry> / vector<CMusicSetEntry>): not mine any more. B released all six CODA rows: they may be edited.

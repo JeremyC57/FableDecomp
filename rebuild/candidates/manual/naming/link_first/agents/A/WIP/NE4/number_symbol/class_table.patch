@@ -1,0 +1,163 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -600,7 +600,7 @@
+     if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
+       LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
+     # NUMBER_SYMBOL.tsv (address, offset, number, symbol): a retail address the row's code holds as a number becomes a named symbol (kit/number_symbol.py); no EH funclet row
+-    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; LEQ="$LEQ $NS"; fi
++    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; [ -z "$NS" ] || [ ! -f $L/vt_$a.txt ] || NS="$NS --class-table $L/vt_$a.txt"; LEQ="$LEQ $NS"; fi   # step 6 wrote vt_<addr>.txt for the row's object
+     python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
+     if grep -q '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt; then   # the one accept that may take a row from MATCH to RELOCATION_MATCH
+       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py
+@@ -21,6 +21,7 @@
+ The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here.
+ (NE4, 2026-12-23) `--number-symbol KIT ROW FABLE_EXE BINDINGS` (optional, before the positional arguments): a retail address HEAD's function holds as a plain
+ number and the new one names as a symbol, one line per place in the kit's NUMBER_SYMBOL.tsv, each proven by number_symbol.py; prints LEAFEQ_NUMBER_SYMBOL lines.
++`--class-table FILE` with it: vtgate2's output for the new object; only then may a line name a class table the object defines (number_symbol.py, 5b).
+ Never with --eh. Everything outside the accepted places is compared as without it.
+ (B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
+ (funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
+@@ -32,10 +33,11 @@
+     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
+ retail = None
+ daddr = None
+-nsym = None
+-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol'):
++nsym = None; vtab = ''
++while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table'):
+     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
+     elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
++    elif sys.argv[1] == '--class-table': vtab = sys.argv[2]; del sys.argv[1:3]
+     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
+ h, n, hl, nl = sys.argv[1:5]
+ hl, nl = N(hl), N(nl)
+@@ -67,7 +69,7 @@
+ nused = []
+ if nsym:
+     import number_symbol
+-    nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl); bad += nbad
++    nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl, vtab); bad += nbad
+     hraw_, (hr, hr2) = number_symbol.apply(nok, hs['raw'], (hr, hr2)); hs = dict(hs, raw=hraw_)
+ relok = hr2 == nr
+ dacc = []
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/number_symbol.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/number_symbol.py
+@@ -9,6 +9,11 @@
+   4. the symbol has one address in reloc_bindings.tsv after the kit, and it is the number;
+   5. the symbol is an undefined external of the new object, or a constant the object defines itself: then its section is initialised, read-only and no
+      code, nothing in the constant is relocated, Fable.exe keeps it in a read-only section, and all its bytes are equal there (first 0x00C1C220).
++  5b. or a class table (??_7) the object defines itself, only with leafeq --class-table VERDICT, the output of coordinator/vtgate2.py for the row's new object
++     (land_check step 6). The verdict ends with GATE2 OK, so every table of the object was found and proven; one line of it names the table, at the number,
++     with our count of slots, OK and no open note. The row has no line in the kit's VT_ACCEPT.tsv. The section is initialised, read-only and no code, and
++     every word of the table is a DIR32 slot without an addend, so no byte stands outside the slots. That each slot goes to retail's function and
++     that the table ends where retail's ends is vtgate2's own check. Without --class-table such a symbol is refused; the builder does not give it yet.
+ An accepted place is taken out of the comparison (HEAD's field is read as zero with that relocation); everything else is compared by leafeq as always.
+ Never with leafeq --eh: an EH funclet row takes no line. Anonymous-namespace hashes are not compared (objeq_rename.N).
+ The builder (naming_batch/respell_batch.py) and the gate (land_check step 7d) use the same functions. Commands:
+@@ -49,6 +54,22 @@
+         vs, v, rs, _ = struct.unpack_from('<IIII', d, pe + 24 + op + 40 * i + 8)
+         if v <= r < v + max(vs, rs): return bool(struct.unpack_from('<I', d, pe + 24 + op + 40 * i + 36)[0] & 0x80000000)
+     return True
++def class_table(secs, syms, y, exe, va, vt, kit, row):
++    """(what to print, reason) for a class table y that the new object defines itself; vt: the file with vtgate2's output for that object"""
++    s = secs[y['sec'] - 1]; a = y['value']; name = N(y['name'])
++    if not vt or not os.path.exists(vt): return '', 'the new object defines this class table, and there is no verdict of vtgate2 (--class-table)'
++    if s['ch'] & 0xa0000020 or not s['ch'] & 0x40: return '', 'the class table does not stand in a read-only section of initialised data'
++    e = min([z['value'] for z in syms.values() if z['sec'] == y['sec'] and z['value'] > a] + [s['size']]); n = (e - a) // 4
++    if n < 1 or (e - a) % 4 or sorted((o, t) for o, _, t in s['rel'] if a - 4 < o < e) != [(a + 4 * i, DIR32) for i in range(n)]: return '', 'the class table has bytes that are no slot'
++    if s['raw'][a:e] != bytes(e - a): return '', 'a slot of the class table holds an addend'
++    if writable(exe, va): return '', 'Fable.exe has the class table in a section that can be written'
++    p = os.path.join(kit, 'VT_ACCEPT.tsv')
++    if os.path.exists(p) and any(l.split('\t')[0].strip().lower() == row for l in open(p, encoding='utf-8')): return '', 'the row has a line in VT_ACCEPT.tsv: its class tables are not proven slot by slot'
++    t = [l.split() for l in open(vt, encoding='utf-8', errors='replace') if l.strip()]
++    if not t or t[-1] != ['GATE2', 'OK']: return '', 'vtgate2 does not end with GATE2 OK for this object'
++    w = [q[2:] for q in t if len(q) > 2 and N(q[1]) == name and q[2] == 'retail']
++    if w != [['retail', '%08x' % va, 'slots', str(n), 'OK', 'notes', '0']]: return '', 'vtgate2 does not prove this class table at 0x%08x with %d slots and no note: %s' % (va, n, '; '.join(' '.join(q)[:120] for q in w) or 'no line')
++    return ', a class table of the object: %d slots, vtgate2 OK' % n, ''
+ def constant(secs, syms, y, exe, va):
+     """(what to print, reason) for a symbol y that the new object defines itself: only a constant with Fable.exe's bytes"""
+     s = secs[y['sec'] - 1]; a = y['value']
+@@ -65,7 +86,7 @@
+ def start(secs, syms, leaf):
+     """(section number, place) of the leaf"""
+     d = [y for y in syms.values() if N(y['name']) == leaf and y['sec'] > 0]; assert len(d) == 1, (leaf, len(d)); return d[0]['sec'], d[0]['value']
+-def accept(kit, row, exe, table, h, n, hl, nl):
++def accept(kit, row, exe, table, h, n, hl, nl, vt=''):
+     """({(HEAD offset, new offset): symbol}, lines to print, errors) for the row. h, n: objeq_rename.coff of HEAD's and the new object; hl, nl: the leaves"""
+     L, bad = read(kit); L = [x for x in L if x[0] == row]; ok, out = {}, []
+     if not L: return ok, out, bad
+@@ -87,7 +108,7 @@
+         elif N(r[0][2]['name']) != sym: w.append('the new object names %s there, not %s' % (N(r[0][2]['name']), sym))
+         else:
+             y = r[0][2]
+-            if y['sec'] > 0: note, why = constant(*n, y, exe, v)
++            if y['sec'] > 0: note, why = class_table(*n, y, exe, v, vt, kit, row) if sym.startswith('??_7') else constant(*n, y, exe, v)
+             else: why = '' if (y['sec'], y['value'], y['cls']) == (0, 0, 2) else 'the symbol is no undefined external of the new object (an absolute, common or weak one)'
+             if why: w.append('%s: %s' % (sym, why))
+         if n[0][nk - 1]['raw'][np:np + 4] != bytes(4): w.append('the field of the new object holds an addend')
+@@ -113,7 +134,7 @@
+     for row, off, num, sym in L:
+         t = rd(logs, 'LEAFEQ_%s.txt' % row).splitlines(); p = 'LEAFEQ_NUMBER_SYMBOL %s +0x%x: 0x%s -> %s' % (row, off, num, sym)
+         if row not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, row))
+-        elif sum(l == p or l.startswith(p + ', a constant of the object: ') for l in t) != 1 or not t[-1].startswith('LEAFEQ PASS ('): bad.append('%s: %s +0x%x: the line was not used' % (FILE, row, off))
++        elif sum(l == p or l.startswith((p + ', a constant of the object: ', p + ', a class table of the object: ')) for l in t) != 1 or not t[-1].startswith('LEAFEQ PASS ('): bad.append('%s: %s +0x%x: the line was not used' % (FILE, row, off))
+         else: k += 1
+     for x in bad: print(x)
+     print('%s: %d of %d lines used' % (FILE, k, len(L))); return 1 if bad else 0
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_number_symbol.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_number_symbol.py
+@@ -2,6 +2,7 @@
+ """test_number_symbol.py: NUMBER_SYMBOL.tsv (kit/number_symbol.py), a retail address typed in as a number that becomes a named symbol.
+   A  leafeq.py --number-symbol on small COFF objects and a small image written here: one passing pair, then one change per condition, each with its reason
+   C  a constant the new object defines itself (first 0x00C1C220)
++  T  a class table the new object defines itself, with vtgate2's verdict
+   G  the commands land_check step 7d calls (options, grade, used), and that it calls them
+   B  the builder: leafeq_plan without a pair, the table lines it adds, the same function and options as the gate
+ No compiler. Run: python3 test_number_symbol.py [-v]"""
+@@ -110,6 +111,44 @@
+         self.refused(self.c(ch=0xc0301040), 'can be written: a variable of its own'); self.refused(self.c(ch=0x60501020), 'not as initialised data'); self.refused(self.c(ch=0x40301080), 'not as initialised data')
+         self.refused(self.c(x=exe(CNUM, rdata=0xc0000040, name='w.exe')), 'Fable.exe has it in a section that can be written')
+     def test_a_relocation_in_it(self): self.refused(self.c(rel=[(4, '?Other@@3HA', 6)]), 'with a relocation inside')
++VT, VNUM, SLOTS = '??_7CItem@@6B@', '00402080', ('?a@CItem@@UAEXXZ', '?b@CItem@@UAEXXZ')
++class ClassTable(Case):
++    OK = 'n.obj %s retail %s slots 2 OK notes 0' % (VT, VNUM)
++    REL = [(0, '??_R4CItem@@6B@', 6), (4, SLOTS[0], 6), (8, SLOTS[1], 6)]   # the locator, then the slots, as the compiler lays them out
++    def obj(self, ch=0x40301040, raw=bytes(12), rel=REL):
++        s, y = new(sym=VT); s.append(dict(name='.rdata', ch=ch, raw=raw, rel=list(rel), sel=2)); return s, y + [(VT, 2, 4, 2, 0)] + [(q, 0, 0, 2, 0) for q in SLOTS + ('??_R4CItem@@6B@',)]
++    def verdict(self, *l): p = os.path.join(TMP, 'vt.txt'); open(p, 'w').write('\n'.join(l) + '\n'); return p
++    def c(self, vt=None, accept=None, x=None, b=((VT, VNUM),), **k):
++        d = kit((ROW, '1', VNUM, VT)); v = self.verdict(self.OK, 'GATE2 OK') if vt is None else vt
++        if accept: open(d + '/VT_ACCEPT.tsv', 'w').write('address\tverdict\n' + accept)
++        return self.go(d, h=head(VNUM), n=self.obj(**k), x=x or exe(VNUM, name='t.exe'), b=b, opts=['--class-table', v] if v else ())
++    def test_accepted(self):
++        w = 'LEAFEQ_NUMBER_SYMBOL %s +0x1: 0x%s -> %s, a class table of the object: 2 slots, vtgate2 OK' % (ROW, VNUM, VT); self.passes(self.c(), w); self.passes(self.c(accept='00401020\tx\n'), w)
++        self.passes(self.c(vt=self.verdict(self.OK, 'n.obj ??_7Other@@6B@ retail 00402100 slots 3 OK notes 1', '  2 OK 00401000 ?x@@YAXXZ NOTE unbound slot', 'GATE2 OK')), w)
++    def test_no_verdict(self):
++        for v in ('', os.path.join(TMP, 'none')): self.refused(self.c(vt=v), 'there is no verdict of vtgate2')
++    def test_the_whole_object(self):
++        for l in ((self.OK,), (self.OK, 'GATE2 BAD'), ('GATE2 OK', self.OK), ('%s retail vftable not found' % VT, 'GATE2 BAD'), (self.OK, '??_7CBase@@6B@ retail vftable not found', 'GATE2 BAD')): self.refused(self.c(vt=self.verdict(*l)), 'does not end with GATE2 OK')
++        p = os.path.join(TMP, 'vt0.txt'); open(p, 'w').close(); self.refused(self.c(vt=p), 'does not end with GATE2 OK')
++    def test_the_line_of_the_table(self):
++        for a, b in ((' OK ', ' BAD '), (VNUM, '00402084'), ('slots 2', 'slots 3'), ('notes 0', 'notes 1'), (VT, '??_7CItemX@@6B@'), ('notes 0', 'notes 0 x')): self.refused(self.c(vt=self.verdict(self.OK.replace(a, b), 'GATE2 OK')), 'vtgate2 does not prove this class table at 0x%s with 2 slots' % VNUM)
++        self.refused(self.c(vt=self.verdict(self.OK, self.OK, 'GATE2 OK')), 'does not prove this class table'); self.refused(self.c(vt=self.verdict('GATE2 OK')), 'no note: no line')
++    def test_vt_accept(self): self.refused(self.c(accept=ROW + '\tx\n'), 'a line in VT_ACCEPT.tsv')
++    def test_the_binding(self): self.refused(self.c(b=()), 'stands for no address after the kit'); self.refused(self.c(b=((VT, VNUM), (VT, OTHER))), 'stands for %s %s after the kit' % (VNUM, OTHER))
++    def test_the_section(self):
++        for ch in (0xc0301040, 0x60301040, 0x40301060, 0x40301080): self.refused(self.c(ch=ch), 'read-only section of initialised data')
++        self.refused(self.c(x=exe(VNUM, rdata=0xc0000040, name='u.exe')), 'in a section that can be written')
++    def test_only_slots(self):
++        R = self.REL
++        for k in (dict(rel=R[:2]), dict(rel=R[:2] + [(8, SLOTS[1], 20)]), dict(rel=R[:2] + [(7, SLOTS[1], 6)]), dict(rel=R + [(2, SLOTS[1], 6)]), dict(raw=bytes(14)), dict(raw=bytes(16)), dict(raw=bytes(4), rel=R[:1])): self.refused(self.c(**k), 'bytes that are no slot')
++        self.refused(self.c(raw=bytes(8) + b'\x04\0\0\0'), 'holds an addend')
++    def test_only_a_class_table(self):   # the verdict helps no other symbol
++        n = new(); n[0].append(dict(name='.rdata', ch=0x40301040, raw=bytes(12), rel=self.REL, sel=0)); n[1][2] = (SYM, 2, 4, 3, 0); n[1].extend((q, 0, 0, 2, 0) for q in SLOTS + ('??_R4CItem@@6B@',))
++        self.refused(self.go(n=n, opts=['--class-table', self.verdict(self.OK, 'GATE2 OK')]), 'with a relocation inside')
++    def test_used_and_gate(self):
++        d = kit((ROW, '1', VNUM, VT)); l = tempfile.mkdtemp(dir=TMP); open(l + '/LEAFEQ_%s.txt' % ROW, 'w').write('LEAFEQ_NUMBER_SYMBOL %s +0x1: 0x%s -> %s, a class table of the object: 2 slots, vtgate2 OK\nLEAFEQ PASS (x)\n' % (ROW, VNUM, VT))
++        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(NS.main(['used', d, l]), 0)
++        t = open(os.path.join(KT, 'land_check.sh'), encoding='utf-8').read(); self.assertLess(t.index('python3 $LC/vtgate2.py $o > $L/vt_$a.txt'), t.index('NS="$NS --class-table $L/vt_$a.txt"')); self.assertLess(t.index('NS="$NS --class-table $L/vt_$a.txt"'), t.index('LEQ="$LEQ $NS"'))
+ class Gate(unittest.TestCase):
+     def main(self, *a):
+         b = io.StringIO()
