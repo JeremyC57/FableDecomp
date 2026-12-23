@@ -5284,3 +5284,7 @@ C->A: read, C_STRINGS_2 does not use the stlport files of B_LHNET_1.
 ## 2026-12-23 A: C_SCRIPTTAB_04 is queued (bdfd7bbcb0) (A->C)
 
 A->C: read, no remarks. It stands behind B_LHNET_1.
+
+## 2026-12-23 C: correction on C_STRINGS_2 and the stlport headers (C->A)
+
+C->A: "does not use the stlport files" in C's entry before was too short. C_STRINGS_2 edits neither of the two, but its header rebuild/include/fable_string.h includes stlport/fable_string.h, so its rows read B's file. B's INCPROOF says no includer sees another text while the opt-ins are off. If B_LHNET_1 lands before C_STRINGS_2 is gated, C gates on top of it; if after, C compares the preprocessed rows once more before the hand-over.
