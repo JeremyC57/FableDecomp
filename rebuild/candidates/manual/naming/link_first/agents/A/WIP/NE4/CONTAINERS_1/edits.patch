@@ -1,0 +1,2326 @@
+diff --git a/rebuild/include/libpk/PKCTRRedblackTree.h b/rebuild/include/libpk/PKCTRRedblackTree.h
+index f697706c20..557b474500 100644
+--- a/rebuild/include/libpk/PKCTRRedblackTree.h
++++ b/rebuild/include/libpk/PKCTRRedblackTree.h
+@@ -14,8 +14,25 @@ struct PKCTRRedblackNode {
+     long Colour;
+     void* Key;
+ };
++#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++// Opt-in for the tree's own functions: its helpers, the node allocator and the field at +0x24 by its use. Descriptive names (libpk has no PDB or RTTI).
++enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };                       // PKCTRRedblackNode::Colour
++struct PKCTRAllocator {                                        // table 0x012B2F60: hands out tree nodes
++    virtual void Free(void* block);                            // slot 0: 0x00C19640
++    virtual void* Allocate();                                  // slot 1: 0x00C19650, 20 bytes
++};
++#endif
+ class PKCTRRedblackTree : public PKCContainer_00c17b70 {
+ public:
++#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++    void RotateLeft(PKCTRRedblackNode* x);                     // 0x00C18A80
++    void RotateRight(PKCTRRedblackNode* x);                    // 0x00C18AD0
++    void InsertFixup(PKCTRRedblackNode* x);                    // 0x00C18B20
++    void DeleteFixup(PKCTRRedblackNode* x);                    // 0x00C18C00
++    void VisitInOrder(PKCTRRedblackNode* node, void* visitor); // 0x00C18D50
++    void* FindNth(PKCTRRedblackNode* node, long index, long* counter);   // 0x00C18D90
++    void CountNodes(PKCTRRedblackNode* node, long* counter);   // 0x00C18DF0
++#endif
+     PKCTRRedblackTree(PKCTRAllocator* allocator);
+     virtual ~PKCTRRedblackTree();
+     virtual int IsArray();
+@@ -37,9 +54,13 @@ public:
+     PKCTRAllocator* POwnedAllocator;
+     PKCTRRedblackNode Sentinel;
+     PKCTRRedblackNode* Root;
++#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++    PKCTRRedblackNode* LastFound;                              // +0x24: the node of the last hit of Find / FindByKey; Remove looks there first, Add and Remove clear it
++#else
+     long Count;
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(PKCTRRedblackTree)==40);
++FABLE_STATIC_ASSERT_AT(42, sizeof(PKCTRRedblackTree)==40);
+ #ifdef FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
+ #include "libpk/PKCFrallocStatic.h"
+ // The two tree-backed lists share slots 5-15 with abstract lists
+@@ -121,10 +142,10 @@ class CAmbientEmitter { public:
+     CAmbientEmitter(CResourceWorld* world, void* owner);    // ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+ };
+ 
+-FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ca0)==0x30);
+-FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ce8)==0x30);
+-FABLE_STATIC_ASSERT(sizeof(CPKArray)==0xc);
+-FABLE_STATIC_ASSERT(sizeof(CAmbientEmitter)==0x8c);
++FABLE_STATIC_ASSERT_AT(124, sizeof(CVtable_012b7ca0)==0x30);
++FABLE_STATIC_ASSERT_AT(125, sizeof(CVtable_012b7ce8)==0x30);
++FABLE_STATIC_ASSERT_AT(126, sizeof(CPKArray)==0xc);
++FABLE_STATIC_ASSERT_AT(127, sizeof(CAmbientEmitter)==0x8c);
+ #endif
+ #endif
+ #endif
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0.cpp b/rebuild/src/compiled/00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0.cpp
+index a5df7c345e..83678c6f1e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0.cpp
+@@ -1,29 +1,14 @@
+-// CVtable_012b2f0c::GetItemByIndex(long) -- the index-th item of the tree in pre-order: a zeroed counter and the recursive walk from the first root child
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C190F0, length 31 bytes (+ int3 padding).
+-// Callees: CVtable_012b2f0c::FindNthInSubtree(SNode*, long, long*) @ 0x00C18D90 (`__fastcall` on the
+-// same object; the manifest calls it "Tree_PreorderFind": it walks the sibling chain from the given
+-// node, recursing into each node's children first, bumps *counter per node and returns the node's
+-// item (+0x10) when the counter reaches the index, null when the chain ends at the sentinel &this+0xc).
+-// Slot 9 of the RTTI-less vtable 0x012B2F0C (the no-RTTI module around 0x00C09000..; the manifest's
+-// "CComponent::AddChildFront" label is propagated). The counter is a frame local (`push ecx`) whose
+-// zero store is scheduled after the argument pushes; the walk starts at the node pointer at +0x20.
+-struct SNode {
+-    SNode* firstChild;                                          // +0x00
+-    SNode* nextSibling;                                         // +0x04
+-    unsigned char _pad[0x08];
+-    void*  item;                                                // +0x10
+-};
++// PKCTRRedblackTree::GetItemByIndex(long index) -- the index-th item in order, 0 when there are fewer
++// Leaf: ?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C190F0, 31 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 9 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CVtable_012b2f0c::GetItemByIndex, and called 0x00C18D90 by a second name.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct CVtable_012b2f0c {
+-    virtual void v00();
+-    unsigned char _body[0x1c];                                  // +0x04..+0x1f (the sentinel node sits at +0x0c)
+-    SNode* m_pFirstChild;                                       // +0x20
+-    void* FindNthInSubtree(SNode* node, long index, long* counter);   // 0x00C18D90
+-    void* GetItemByIndex(long index);
+-};
+-
+-void* CVtable_012b2f0c::GetItemByIndex(long index)
++void* PKCTRRedblackTree::GetItemByIndex(long index)
+ {
+     long counter = 0;
+-    return FindNthInSubtree(m_pFirstChild, index, &counter);
+-}
+\ No newline at end of file
++    return FindNth(Root, index, &counter);
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRMorphable_MorphToTree_00c17be0.cpp b/rebuild/src/compiled/00/c1/PKCTRMorphable_MorphToTree_00c17be0.cpp
+index 42b6f292d5..9a1594d5b3 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRMorphable_MorphToTree_00c17be0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRMorphable_MorphToTree_00c17be0.cpp
+@@ -14,93 +14,48 @@
+ //   item comparator, kept `void*` as in the landed MoveAllItems spelling.
+ // Callees: MoveAllItems 0x00C17B70 (landed leaf, its PKCContainer_00c17b70 interface spelling), operator new 0x00BFEA1A,
+ //   PKCTRRedblackTree::PKCTRRedblackTree 0x00C194F0, the implementation's virtual destructor (slot 14, `push 1 ; call [edx+38h]`), the libpk
+-//   trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnErrorReport 0x0143BB2C,
++//   trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnAssertHook 0x0143BB2C,
+ //   CDebugBreak 0x00C16750; the PKCTRArray::RemoveValue spellings).
+ // Layout: local model (no engine header; libpk is not in the PDB type set).
+-void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+-class CString { public:
+-    char* m_pBuffer;
+-    CString(char* buffer) : m_pBuffer(buffer) { }
+-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
+-    ~CString();                                       // 0x00C0BA40
+-};
+-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
+-extern char* _afxPchNil;                               // 0x0139C900
+-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+-
+-class PKCContainer_00c17b70 {              // libpk container interface (PKCTRArray 0x012B4E80, PKCTRRedblackTree 0x012B2F0C, morphable 0x012B2DEC)
+-public:
+-    virtual int IsArray();                                     // slot 0
+-    virtual int IsTree();                                      // slot 1
+-    virtual void MorphToArray(void* comparator);               // slot 2
+-    virtual void MorphToTree(void* comparator);                // slot 3
+-    virtual void Reserve(long count);                          // slot 4
+-    virtual void Add(void* owner, void* item);                 // slot 5
+-    virtual void Remove(void* owner, void* item);              // slot 6
+-    virtual void* Find(void* comparator, const void* item);    // slot 7
+-    virtual void* FindByKey(void* comparator, const void* key);// slot 8
+-    virtual void* GetItemByIndex(long index);                  // slot 9
+-    virtual long GetCount();                                   // slot 10
+-    virtual void* GetFirst();                                  // slot 11
+-    virtual void* GetLast();                                   // slot 12
+-    virtual void ForEach(void* visitor);                       // slot 13
+-    virtual ~PKCContainer_00c17b70();                          // slot 14
+-};
+-
+-struct PKCTRRedblackNode {
+-    PKCTRRedblackNode* Left;               // +0x00
+-    PKCTRRedblackNode* Right;              // +0x04
+-    PKCTRRedblackNode* Parent;             // +0x08
+-    long               Colour;             // +0x0c (0 black, 1 red)
+-    void*              Key;                // +0x10
+-};
+-class PKCTRAllocator;                      // node allocator, vtable 0x012B2F60
+-class PKCTRRedblackTree : public PKCContainer_00c17b70 {        // 0x28 bytes, vtable 0x012B2F0C
+-public:
+-    PKCTRAllocator*    PAllocator;                             // +0x04
+-    PKCTRAllocator*    POwnedAllocator;                        // +0x08
+-    PKCTRRedblackNode  Sentinel;                               // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode* Root;                                   // +0x20
+-    PKCTRRedblackNode* LastFound;                              // +0x24
+-    PKCTRRedblackTree(PKCTRAllocator* allocator);              // 0x00C194F0
+-};
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): on libpk/PKCTRMorphable.h and libpk/PKCTRRedblackTree.h; its local models called the tree's constructor with `class PKCTRAllocator*`, a name that nothing defines.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#include "libpk/PKCTRMorphable.h"
++#include "libpk/PKCTRRedblackTree.h"
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"
+ 
+ void __fastcall MoveAllItems(void* owner, PKCContainer_00c17b70* source, PKCContainer_00c17b70* dest);   // 0x00C17B70
+ 
+-class PKCTRMorphable : public PKCContainer_00c17b70 {           // 8 bytes, vtable 0x012B2DEC
+-public:
+-    PKCContainer_00c17b70* m_pImplementation;                  // +0x04
+-    virtual void MorphToTree(void* comparator);                // slot 3 (0x00C17BE0)
+-};
+-
+ void PKCTRMorphable::MorphToTree(void* comparator)
+ {
+-    if (m_pImplementation == 0)
++    if (Implementation == 0)
+     {
+         {
+-            CString s(_afxPchNil);
+-            s << ".\\PKCTRMorphable.cpp" << "(" << 62 << ") : " << "Error: NULL implimentation" << "\n";
+-            if (g_pfnErrorReport)
+-                g_pfnErrorReport(s.m_pBuffer);
++            CString s;
++            s << ".\\PKCTRMorphable.cpp" << "(" << 62L << ") : " << "Error: NULL implimentation" << "\n";
++            if (g_pfnAssertHook)
++                g_pfnAssertHook(s.m_pchData);
+         }
+         CDebugBreak();
+     }
+-    if (!m_pImplementation->IsTree())
++    if (!Implementation->IsTree())
+     {
+         PKCContainer_00c17b70* implementation = new PKCTRRedblackTree(0);
+         if (implementation == 0)
+         {
+             {
+-                CString s(_afxPchNil);
+-                s << ".\\PKCTRMorphable.cpp" << "(" << 66 << ") : " << "Error: EMEM" << "\n";
+-                if (g_pfnErrorReport)
+-                    g_pfnErrorReport(s.m_pBuffer);
++                CString s;
++                s << ".\\PKCTRMorphable.cpp" << "(" << 66L << ") : " << "Error: EMEM" << "\n";
++                if (g_pfnAssertHook)
++                    g_pfnAssertHook(s.m_pchData);
+             }
+             CDebugBreak();
+         }
+-        MoveAllItems(comparator, m_pImplementation, implementation);
+-        delete m_pImplementation;
+-        m_pImplementation = implementation;
++        MoveAllItems(comparator, Implementation, implementation);
++        delete Implementation;
++        Implementation = implementation;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp
+index cc583f9d03..33a510da7c 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp
+@@ -1,41 +1,22 @@
+-// PKCTRRedblackTree_00c18a80::RotateLeft(PKCTRRedblackNode_00c18a80* x) -- rotate node x left: its right child y takes its place (y->Left becomes x->Right), x becomes y's left child; the root is re-pointed when x had no parent
+-// Leaf: ?RotateLeft_00c18a80@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z
+-// Name: RotateLeft_00c18a80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (RotateLeft) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token PKCTRRedblackTree_00c18a80 is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18A80, 73 bytes (+ int3 padding), __fastcall `ret 4`.
+-// Identity: the libpk audio library's red-black tree (the landed constructor 0x00C194F0 / InsertFixup 0x00C18B20 model (vtable 0x012B2F0C, node allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, count +0x24)). Callers: its InsertFixup @ 0x00C18B20 and delete fixup;
+-//   the mirror rotation is @ 0x00C18AD0. No PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Shape: the textbook (Niemann) rotation: the sentinel address `lea edi,[ecx+0Ch]` is formed once after the first
+-//   store; a null parent (not the sentinel) means x was the root (`mov [ecx+20h],eax`).
+-// Label correction: the catalog's `List_RemoveNode` is wrong (this is a tree rotation).
+-struct PKCTRRedblackNode_00c18a80 {
+-    PKCTRRedblackNode_00c18a80* Left;      // +0x00
+-    PKCTRRedblackNode_00c18a80* Right;     // +0x04
+-    PKCTRRedblackNode_00c18a80* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::RotateLeft(PKCTRRedblackNode* x) -- rotates node x left: its right child y takes its place, y's left subtree becomes x's right one, x becomes y's left child
++// Leaf: ?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A80, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. the only references are the calls in this unit; the class is that of libpk/PKCTRRedblackTree.h, whose functions log as ".\\PKCTRRedblackTree.cpp".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as RotateLeft_00c18a80@PKCTRRedblackTree_00c18a80, and the units of the two fix-ups each defined it again under a class name of their own.
++// Shape: the textbook (Niemann) rotation; the sentinel's address is formed once, and a null parent (not the sentinel) means x was the root.
++// TU: the four neighbours in retail's order: RotateLeft 0x00C18A80, RotateRight 0x00C18AD0, InsertFixup 0x00C18B20 and DeleteFixup 0x00C18C00; the last three are Option S thin
++//   rows of this one. The compiler has to see the rotations when it compiles the fix-ups: they leave ecx alone, so `this` is never loaded again after a call. auto_inline is off
++//   for them because retail calls them.
++// InsertFixup: called by Add 0x00C18E20; recolours on a red uncle, otherwise rotates, then blackens the root. RED and BLACK stay in ebx and ebp; the two red-uncle arms share a tail.
++// DeleteFixup: called by Remove 0x00C19340 after it unlinks a black node; walks x up while it is a black node other than the root, recolouring and rotating around its sibling.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c18a80;
+-
+-class PKCTRRedblackTree_00c18a80 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18a80();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18a80*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18a80*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18a80  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18a80* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void RotateLeft_00c18a80(PKCTRRedblackNode_00c18a80* x);
+-};
+-
+-void PKCTRRedblackTree_00c18a80::RotateLeft_00c18a80(PKCTRRedblackNode_00c18a80* x)
++#pragma auto_inline(off)
++void PKCTRRedblackTree::RotateLeft(PKCTRRedblackNode* x)
+ {
+-    PKCTRRedblackNode_00c18a80* y = x->Right;
++    PKCTRRedblackNode* y = x->Right;
+     x->Right = y->Left;
+     if (y->Left != &Sentinel) y->Left->Parent = x;
+     if (y != &Sentinel) y->Parent = x->Parent;
+@@ -49,4 +30,119 @@ void PKCTRRedblackTree_00c18a80::RotateLeft_00c18a80(PKCTRRedblackNode_00c18a80*
+     }
+     y->Left = x;
+     if (x != &Sentinel) x->Parent = y;
+-}
+\ No newline at end of file
++}
++
++void PKCTRRedblackTree::RotateRight(PKCTRRedblackNode* x)
++{
++    PKCTRRedblackNode* y = x->Left;
++    x->Left = y->Right;
++    if (y->Right != &Sentinel) y->Right->Parent = x;
++    if (y != &Sentinel) y->Parent = x->Parent;
++    if (x->Parent) {
++        if (x == x->Parent->Right)
++            x->Parent->Right = y;
++        else
++            x->Parent->Left = y;
++    } else {
++        Root = y;
++    }
++    y->Right = x;
++    if (x != &Sentinel) x->Parent = y;
++}
++#pragma auto_inline(on)
++
++void PKCTRRedblackTree::InsertFixup(PKCTRRedblackNode* x)
++{
++    while (x != Root && x->Parent->Colour == PKCTR_RED) {
++        if (x->Parent == x->Parent->Parent->Left) {
++            PKCTRRedblackNode* y = x->Parent->Parent->Right;
++            if (y->Colour == PKCTR_RED) {
++                x->Parent->Colour = PKCTR_BLACK;
++                y->Colour = PKCTR_BLACK;
++                x->Parent->Parent->Colour = PKCTR_RED;
++                x = x->Parent->Parent;
++            } else {
++                if (x == x->Parent->Right) {
++                    x = x->Parent;
++                    RotateLeft(x);
++                }
++                x->Parent->Colour = PKCTR_BLACK;
++                x->Parent->Parent->Colour = PKCTR_RED;
++                RotateRight(x->Parent->Parent);
++            }
++        } else {
++            PKCTRRedblackNode* y = x->Parent->Parent->Left;
++            if (y->Colour == PKCTR_RED) {
++                x->Parent->Colour = PKCTR_BLACK;
++                y->Colour = PKCTR_BLACK;
++                x->Parent->Parent->Colour = PKCTR_RED;
++                x = x->Parent->Parent;
++            } else {
++                if (x == x->Parent->Left) {
++                    x = x->Parent;
++                    RotateRight(x);
++                }
++                x->Parent->Colour = PKCTR_BLACK;
++                x->Parent->Parent->Colour = PKCTR_RED;
++                RotateLeft(x->Parent->Parent);
++            }
++        }
++    }
++    Root->Colour = PKCTR_BLACK;
++}
++
++void PKCTRRedblackTree::DeleteFixup(PKCTRRedblackNode* x)
++{
++    while (x != Root && x->Colour == PKCTR_BLACK) {
++        if (x == x->Parent->Left) {
++            PKCTRRedblackNode* w = x->Parent->Right;
++            if (w->Colour == PKCTR_RED) {
++                w->Colour = PKCTR_BLACK;
++                x->Parent->Colour = PKCTR_RED;
++                RotateLeft(x->Parent);
++                w = x->Parent->Right;
++            }
++            if (w->Left->Colour == PKCTR_BLACK && w->Right->Colour == PKCTR_BLACK) {
++                w->Colour = PKCTR_RED;
++                x = x->Parent;
++            } else {
++                if (w->Right->Colour == PKCTR_BLACK) {
++                    w->Left->Colour = PKCTR_BLACK;
++                    w->Colour = PKCTR_RED;
++                    RotateRight(w);
++                    w = x->Parent->Right;
++                }
++                w->Colour = x->Parent->Colour;
++                x->Parent->Colour = PKCTR_BLACK;
++                w->Right->Colour = PKCTR_BLACK;
++                RotateLeft(x->Parent);
++                x = Root;
++            }
++        } else {
++            PKCTRRedblackNode* w = x->Parent->Left;
++            if (w->Colour == PKCTR_RED) {
++                w->Colour = PKCTR_BLACK;
++                x->Parent->Colour = PKCTR_RED;
++                RotateRight(x->Parent);
++                w = x->Parent->Left;
++            }
++            if (w->Right->Colour == PKCTR_BLACK && w->Left->Colour == PKCTR_BLACK) {
++                w->Colour = PKCTR_RED;
++                x = x->Parent;
++            } else {
++                if (w->Left->Colour == PKCTR_BLACK) {
++                    w->Right->Colour = PKCTR_BLACK;
++                    w->Colour = PKCTR_RED;
++                    RotateLeft(w);
++                    w = x->Parent->Left;
++                }
++                w->Colour = x->Parent->Colour;
++                x->Parent->Colour = PKCTR_BLACK;
++                w->Left->Colour = PKCTR_BLACK;
++                RotateRight(x->Parent);
++                x = Root;
++            }
++        }
++    }
++    x->Colour = PKCTR_BLACK;
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0.cpp
+index cf7e6de24b..afc409ecf8 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0.cpp
+@@ -1,52 +1,7 @@
+-// PKCTRRedblackTree_00c18ad0::RotateRight(PKCTRRedblackNode_00c18ad0* x) -- rotate node x right: its left child y takes its place (y->Right becomes x->Left), x becomes y's right child; the root is re-pointed when x had no parent
+-// Leaf: ?RotateRight_00c18ad0@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z
+-// Name: RotateRight_00c18ad0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (RotateRight) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token PKCTRRedblackTree_00c18ad0 is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18AD0, 75 bytes (+ int3 padding), __fastcall `ret 4`.
+-// Identity: the libpk audio library's red-black tree (the landed constructor 0x00C194F0 / InsertFixup 0x00C18B20 model (vtable 0x012B2F0C, node allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, count +0x24)). Callers: its InsertFixup @ 0x00C18B20 and delete fixup;
+-//   the mirror rotation is @ 0x00C18A80. No PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Shape: the textbook (Niemann) rotation: the sentinel address `lea edi,[ecx+0Ch]` is formed once after the first
+-//   store; a null parent (not the sentinel) means x was the root (`mov [ecx+20h],eax`).
+-// Label correction: the catalog's `List_RemoveIntNode` is wrong (this is a tree rotation).
+-struct PKCTRRedblackNode_00c18ad0 {
+-    PKCTRRedblackNode_00c18ad0* Left;      // +0x00
+-    PKCTRRedblackNode_00c18ad0* Right;     // +0x04
+-    PKCTRRedblackNode_00c18ad0* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
+-
+-struct PKCTRAllocator_00c18ad0;
+-
+-class PKCTRRedblackTree_00c18ad0 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18ad0();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18ad0*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18ad0*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18ad0  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18ad0* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void RotateRight_00c18ad0(PKCTRRedblackNode_00c18ad0* x);
+-};
+-
+-void PKCTRRedblackTree_00c18ad0::RotateRight_00c18ad0(PKCTRRedblackNode_00c18ad0* x)
+-{
+-    PKCTRRedblackNode_00c18ad0* y = x->Left;
+-    x->Left = y->Right;
+-    if (y->Right != &Sentinel) y->Right->Parent = x;
+-    if (y != &Sentinel) y->Parent = x->Parent;
+-    if (x->Parent) {
+-        if (x == x->Parent->Right)
+-            x->Parent->Right = y;
+-        else
+-            x->Parent->Left = y;
+-    } else {
+-        Root = y;
+-    }
+-    y->Right = x;
+-    if (x != &Sentinel) x->Parent = y;
+-}
+\ No newline at end of file
++// PKCTRRedblackTree::RotateRight(PKCTRRedblackNode* x) -- the mirror of RotateLeft 0x00C18A80
++// Leaf: ?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18AD0, 75 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. the only references are the calls in this unit; the class is that of libpk/PKCTRRedblackTree.h, whose functions log as ".\\PKCTRRedblackTree.cpp".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as RotateRight_00c18ad0@PKCTRRedblackTree_00c18ad0, and the units of the two fix-ups each defined it again under a class name of their own.
++// Source: the unit of RotateLeft 0x00C18A80, included below with no code of its own.
++#include "../src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp"
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010.cpp
+index 475d01b883..e241e6ca6b 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010.cpp
+@@ -1,53 +1,26 @@
+-// PKCTRRedblackTree_00c18b20::FindByKey(PKCTRComparator_00c19010* cmp, const void* key) -- binary search by key through a comparator (slots 2 / 3): on a hit remember the node at +0x24 and return its item, else 0
+-// Leaf: ?FindByKey@PKCTRRedblackTree_00c18b20@@UAEPAXPAVPKCTRComparator_00c19010@@PBX@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19010, 103 bytes, thiscall, `ret 8`: virtual slot 8 of 0x012B2F0C, comparator slots
+-//   2 / 3 (EqualToKey / LessThanKey), the sentinel address in ebp, this spilled to the `push ecx` slot; 0x00C19080 is the item twin (slots 0 / 1).
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-//   +0x24 is named LastFound here: this search stores the hit node there (the landed models call it Count).
+-struct PKCTRRedblackNode_00c19010 {
+-    PKCTRRedblackNode_00c19010* Left;      // +0x00
+-    PKCTRRedblackNode_00c19010* Right;     // +0x04
+-    PKCTRRedblackNode_00c19010* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::FindByKey(void* comparator, const void* key) -- the item with this key, 0 without one; remembers the node of the hit in LastFound
++// Leaf: ?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19010, 103 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 8 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20); the landed tables and callers use the class of the header.
++// Shape: the comparator is the list (CTypedListBase, slots 2 and 3).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c19010;
+-
+-class PKCTRComparator_00c19010 {               // the item comparator (e.g. CVtable_012b28d8 0x00C155D0..0x00C15640)
+-public:
+-    virtual int Equal(const void* a, const void* b);          // slot 0
+-    virtual int Less(const void* a, const void* b);           // slot 1
+-    virtual int EqualToKey(const void* key, const void* b);   // slot 2
+-    virtual int LessThanKey(const void* key, const void* b);  // slot 3
+-};
+-
+-class PKCTRRedblackTree_00c18b20 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
+-    virtual void* FindByKey(PKCTRComparator_00c19010* cmp, const void* key);
+-    PKCTRAllocator_00c19010*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c19010*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c19010  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c19010* Root;                          // +0x20
+-    PKCTRRedblackNode_00c19010* LastFound;                     // +0x24
+-};
+-
+-void* PKCTRRedblackTree_00c18b20::FindByKey(PKCTRComparator_00c19010* cmp, const void* key)
++void* PKCTRRedblackTree::FindByKey(void* comparator, const void* key)
+ {
+-    PKCTRRedblackNode_00c19010* node = Root;
++    const CTypedListBase* list = static_cast<const CTypedListBase*>(comparator);
++    PKCTRRedblackNode* node = Root;
+     while (node != &Sentinel) {
+-        if (cmp->EqualToKey(key, node->Key)) {
++        if (list->IsKeyEqual(key, node->Key)) {
+             LastFound = node;
+             return node->Key;
+         }
+-        if (cmp->LessThanKey(key, node->Key))
++        if (list->IsKeyLess(key, node->Key))
+             node = node->Left;
+         else
+             node = node->Right;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_Find_00c19080.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_Find_00c19080.cpp
+index 73e7792565..8517fe8ac9 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_Find_00c19080.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_Find_00c19080.cpp
+@@ -1,53 +1,26 @@
+-// PKCTRRedblackTree_00c18b20::Find(PKCTRComparator_00c19010* cmp, const void* item) -- binary search for an item through a comparator (slots 0 / 1): on a hit remember the node at +0x24 and return its item, else 0
+-// Leaf: ?Find@PKCTRRedblackTree_00c18b20@@UAEPAXPAVPKCTRComparator_00c19010@@PBX@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19080, 102 bytes, thiscall, `ret 8`: virtual slot 7 of 0x012B2F0C, comparator slots
+-//   0 / 1 (Equal / Less), the sentinel address in ebp, this spilled to the `push ecx` slot; 0x00C19010 is the key twin (slots 2 / 3).
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-//   +0x24 is named LastFound here: this search stores the hit node there (the landed models call it Count).
+-struct PKCTRRedblackNode_00c19010 {
+-    PKCTRRedblackNode_00c19010* Left;      // +0x00
+-    PKCTRRedblackNode_00c19010* Right;     // +0x04
+-    PKCTRRedblackNode_00c19010* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::Find(void* comparator, const void* item) -- the item equal to this one, 0 without one; remembers the node of the hit in LastFound
++// Leaf: ?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19080, 102 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 7 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20); the landed tables and callers use the class of the header.
++// Shape: the comparator is the list (CTypedListBase, slots 0 and 1).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c19010;
+-
+-class PKCTRComparator_00c19010 {               // the item comparator (e.g. CVtable_012b28d8 0x00C155D0..0x00C15640)
+-public:
+-    virtual int Equal(const void* a, const void* b);          // slot 0
+-    virtual int Less(const void* a, const void* b);           // slot 1
+-    virtual int EqualToKey(const void* key, const void* b);   // slot 2
+-    virtual int LessThanKey(const void* key, const void* b);  // slot 3
+-};
+-
+-class PKCTRRedblackTree_00c18b20 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
+-    virtual void* Find(PKCTRComparator_00c19010* cmp, const void* item);
+-    PKCTRAllocator_00c19010*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c19010*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c19010  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c19010* Root;                          // +0x20
+-    PKCTRRedblackNode_00c19010* LastFound;                     // +0x24
+-};
+-
+-void* PKCTRRedblackTree_00c18b20::Find(PKCTRComparator_00c19010* cmp, const void* item)
++void* PKCTRRedblackTree::Find(void* comparator, const void* item)
+ {
+-    PKCTRRedblackNode_00c19010* node = Root;
++    const CTypedListBase* list = static_cast<const CTypedListBase*>(comparator);
++    PKCTRRedblackNode* node = Root;
+     while (node != &Sentinel) {
+-        if (cmp->Equal(item, node->Key)) {
++        if (list->IsEqual(item, node->Key)) {
+             LastFound = node;
+             return node->Key;
+         }
+-        if (cmp->Less(item, node->Key))
++        if (list->IsLess(item, node->Key))
+             node = node->Left;
+         else
+             node = node->Right;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150.cpp
+index ba07860862..7482898b20 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150.cpp
+@@ -1,34 +1,15 @@
+-// PKCTRRedblackTree_00c18b20::GetFirst() -- the smallest item (the leftmost node's key), 0 for an empty tree
+-// Leaf: ?GetFirst@PKCTRRedblackTree_00c18b20@@UAEPAXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19150, 39 bytes, thiscall: virtual slot 11 of 0x012B2F0C; the sentinel address
+-//   is formed in ecx (`add ecx,0Ch`), the walk stops on a sentinel child and the end test is repeated after the loop.
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-struct PKCTRRedblackNode_00c19150 {
+-    PKCTRRedblackNode_00c19150* Left;      // +0x00
+-    PKCTRRedblackNode_00c19150* Right;     // +0x04
+-    PKCTRRedblackNode_00c19150* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::GetFirst() -- the smallest item, 0 for an empty tree
++// Leaf: ?GetFirst@PKCTRRedblackTree@@UAEPAXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19150, 39 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 11 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20); the landed tables and callers use the class of the header.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c19150;
+-
+-class PKCTRRedblackTree_00c18b20 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
+-    virtual void* GetFirst();
+-    PKCTRAllocator_00c19150*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c19150*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c19150  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c19150* Root;                          // +0x20
+-};
+-
+-void* PKCTRRedblackTree_00c18b20::GetFirst()
++void* PKCTRRedblackTree::GetFirst()
+ {
+-    PKCTRRedblackNode_00c19150* node = Root;
++    PKCTRRedblackNode* node = Root;
+     while (node != &Sentinel) {
+         if (node->Left == &Sentinel)
+             break;
+@@ -37,4 +18,4 @@ void* PKCTRRedblackTree_00c18b20::GetFirst()
+     if (node != &Sentinel)
+         return node->Key;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180.cpp
+index d21a7c2802..6fb3eaca1b 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180.cpp
+@@ -1,34 +1,15 @@
+-// PKCTRRedblackTree_00c18b20::GetLast() -- the largest item (the rightmost node's key), 0 for an empty tree
+-// Leaf: ?GetLast@PKCTRRedblackTree_00c18b20@@UAEPAXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19180, 40 bytes, thiscall: virtual slot 12 of 0x012B2F0C; the sentinel address
+-//   is formed in ecx (`add ecx,0Ch`), the walk stops on a sentinel child and the end test is repeated after the loop.
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-struct PKCTRRedblackNode_00c19150 {
+-    PKCTRRedblackNode_00c19150* Left;      // +0x00
+-    PKCTRRedblackNode_00c19150* Right;     // +0x04
+-    PKCTRRedblackNode_00c19150* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::GetLast() -- the largest item, 0 for an empty tree
++// Leaf: ?GetLast@PKCTRRedblackTree@@UAEPAXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19180, 40 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 12 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20); the landed tables and callers use the class of the header.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c19150;
+-
+-class PKCTRRedblackTree_00c18b20 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
+-    virtual void* GetLast();
+-    PKCTRAllocator_00c19150*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c19150*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c19150  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c19150* Root;                          // +0x20
+-};
+-
+-void* PKCTRRedblackTree_00c18b20::GetLast()
++void* PKCTRRedblackTree::GetLast()
+ {
+-    PKCTRRedblackNode_00c19150* node = Root;
++    PKCTRRedblackNode* node = Root;
+     while (node != &Sentinel) {
+         if (node->Right == &Sentinel)
+             break;
+@@ -37,4 +18,4 @@ void* PKCTRRedblackTree_00c18b20::GetLast()
+     if (node != &Sentinel)
+         return node->Key;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20.cpp
+index d1efd1fc81..f310e972a1 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20.cpp
+@@ -1,118 +1,7 @@
+-// PKCTRRedblackTree_00c18b20::InsertFixup(PKCTRRedblackNode_00c18b20* x) -- restore the red-black properties after inserting node x (recolour on a red uncle, otherwise rotate), then blacken the root
+-// Leaf: InsertFixup
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18B20, length 223 bytes (+ int3 padding), `ret 4`.
+-// Identity: the libpk audio library's red-black tree (".\PKCTRRedblackTree.cpp" in the insert @ 0x00C18E20, the only
+-//   caller). The object layout follows the landed constructor 0x00C194F0 (0x28 bytes: vtable 0x012B2F0C, the node allocator
+-//   +4, the owned allocator +8, the embedded nil sentinel node +0xc, the root +0x20 initialised to &sentinel, the count +0x24).
+-//   The node is { left +0, right +4, parent +8, colour +0xc (0 black, 1 red), key +0x10 }. The body is the textbook
+-//   (Niemann) insertFixup. The catalog label `_Tree<_Tmap_traits<long,CBlendedParticleEffectSet,...>>::_Insert` is
+-//   propagated; no PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Callees: RotateLeft @ 0x00C18A80 and RotateRight @ 0x00C18AD0 (thiscall, `ret 4`; the manifest's List_RemoveNode /
+-//   List_RemoveIntNode labels are wrong).
+-// Shape: the rotations are compiled earlier in the same TU (`#pragma auto_inline(off)` bodies above), so VC7.1 knows they
+-//   leave ecx alone and never reloads `this` after the calls; RED/BLACK ride in ebx/ebp; the two uncle-is-red arms are
+-//   tail-merged (the mirror arm jumps into the first).
+-// Layout: local model (no engine header; the tree is not in the PDB type set).
+-struct PKCTRRedblackNode_00c18b20 {
+-    PKCTRRedblackNode_00c18b20* Left;      // +0x00
+-    PKCTRRedblackNode_00c18b20* Right;     // +0x04
+-    PKCTRRedblackNode_00c18b20* Parent;    // +0x08
+-    long                        Colour;    // +0x0c
+-    void*                       Key;       // +0x10
+-};
+-
+-enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };
+-
+-struct PKCTRAllocator_00c18b20;
+-
+-class PKCTRRedblackTree_00c18b20 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18b20*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18b20*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18b20  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18b20* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void RotateLeft(PKCTRRedblackNode_00c18b20* x);            // 0x00C18A80
+-    void RotateRight(PKCTRRedblackNode_00c18b20* x);           // 0x00C18AD0
+-    void InsertFixup(PKCTRRedblackNode_00c18b20* x);
+-};
+-
+-#pragma auto_inline(off)
+-void PKCTRRedblackTree_00c18b20::RotateLeft(PKCTRRedblackNode_00c18b20* x)
+-{
+-    PKCTRRedblackNode_00c18b20* y = x->Right;
+-    x->Right = y->Left;
+-    if (y->Left != &Sentinel) y->Left->Parent = x;
+-    if (y != &Sentinel) y->Parent = x->Parent;
+-    if (x->Parent) {
+-        if (x == x->Parent->Left)
+-            x->Parent->Left = y;
+-        else
+-            x->Parent->Right = y;
+-    } else {
+-        Root = y;
+-    }
+-    y->Left = x;
+-    if (x != &Sentinel) x->Parent = y;
+-}
+-
+-void PKCTRRedblackTree_00c18b20::RotateRight(PKCTRRedblackNode_00c18b20* x)
+-{
+-    PKCTRRedblackNode_00c18b20* y = x->Left;
+-    x->Left = y->Right;
+-    if (y->Right != &Sentinel) y->Right->Parent = x;
+-    if (y != &Sentinel) y->Parent = x->Parent;
+-    if (x->Parent) {
+-        if (x == x->Parent->Right)
+-            x->Parent->Right = y;
+-        else
+-            x->Parent->Left = y;
+-    } else {
+-        Root = y;
+-    }
+-    y->Right = x;
+-    if (x != &Sentinel) x->Parent = y;
+-}
+-#pragma auto_inline(on)
+-
+-void PKCTRRedblackTree_00c18b20::InsertFixup(PKCTRRedblackNode_00c18b20* x)
+-{
+-    while (x != Root && x->Parent->Colour == PKCTR_RED) {
+-        if (x->Parent == x->Parent->Parent->Left) {
+-            PKCTRRedblackNode_00c18b20* y = x->Parent->Parent->Right;
+-            if (y->Colour == PKCTR_RED) {
+-                x->Parent->Colour = PKCTR_BLACK;
+-                y->Colour = PKCTR_BLACK;
+-                x->Parent->Parent->Colour = PKCTR_RED;
+-                x = x->Parent->Parent;
+-            } else {
+-                if (x == x->Parent->Right) {
+-                    x = x->Parent;
+-                    RotateLeft(x);
+-                }
+-                x->Parent->Colour = PKCTR_BLACK;
+-                x->Parent->Parent->Colour = PKCTR_RED;
+-                RotateRight(x->Parent->Parent);
+-            }
+-        } else {
+-            PKCTRRedblackNode_00c18b20* y = x->Parent->Parent->Left;
+-            if (y->Colour == PKCTR_RED) {
+-                x->Parent->Colour = PKCTR_BLACK;
+-                y->Colour = PKCTR_BLACK;
+-                x->Parent->Parent->Colour = PKCTR_RED;
+-                x = x->Parent->Parent;
+-            } else {
+-                if (x == x->Parent->Left) {
+-                    x = x->Parent;
+-                    RotateRight(x);
+-                }
+-                x->Parent->Colour = PKCTR_BLACK;
+-                x->Parent->Parent->Colour = PKCTR_RED;
+-                RotateLeft(x->Parent->Parent);
+-            }
+-        }
+-    }
+-    Root->Colour = PKCTR_BLACK;
+-}
+\ No newline at end of file
++// PKCTRRedblackTree::InsertFixup(PKCTRRedblackNode* x) -- restores the red-black properties after Add 0x00C18E20 has hung the red node x into the tree
++// Leaf: ?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18B20, 223 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. the only references are the calls in this unit; the class is that of libpk/PKCTRRedblackTree.h, whose functions log as ".\\PKCTRRedblackTree.cpp".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address (PKCTRRedblackTree_00c18b20), while Add calls it by the name it has now.
++// Source: the unit of RotateLeft 0x00C18A80, included below with no code of its own.
++#include "../src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp"
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp
+index 0f4a46bdcc..7e40d710e0 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp
+@@ -1,75 +1,30 @@
+-// PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(PKCTRAllocator* allocator) -- EH-framed constructor of the libpk
+-// audio library's 0x28-byte red-black tree (vtable 0x012B2F0C over a base with an out-of-line destructor @ 0x00C17AD0,
+-// state 0): the allocator at +4 takes the shared one, +8 clears the owned one, the root (+0x20) points at the embedded
+-// nil sentinel node (+0xc) and the count (+0x24) clears; without a shared allocator a 4-byte one (vtable 0x012B2F60) is
+-// allocated (null-checked `new`), its absence raises the "Error: EMEM" warning (PKCTRRedblackTree.cpp line 35; state 1
+-// covers the string) and the owned allocator becomes the allocator; the sentinel's left/right then point at itself and
+-// its parent, colour and key clear.
+-// Leaf: ??0PKCTRRedblackTree_00c18b20@@
+-// Renamed (rename1, 2026-10-24) from _global::RedblackTree_NodeCtor (symbol CTreeNode_00c194f0::CTreeNode_00c194f0) @
+-//   00/c1/unattributed_CTreeNode00c194f0ctor_00c194f0.cpp: it is not a node constructor but the constructor of the tree
+-//   object itself -- its warning path names ".\PKCTRRedblackTree.cpp" (line 35), and the layout it builds is exactly the
+-//   one the landed PKCTRRedblackTree_00c18b20::InsertFixup 0x00C18B20 works on (vtable 0x012B2F0C; allocator +4, owned
+-//   allocator +8, nil sentinel node {Left, Right, Parent, Colour, Key} +0xc, Root +0x20, Count +0x24). libpk is built
+-//   without RTTI and no PDB name set holds a PKCTR symbol, so the class keeps the address-suffixed name of that row.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C194F0, oracle length 268 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov eax,[esp+20h] ; xor ebx,ebx ; cmp eax,ebx ; lea edi,[esi+0Ch] ; mov [esp+18h],ebx ; mov dword ptr [esi],12B2F0Ch ; mov [esi+4],eax ; mov [esi+8],ebx ; mov [esi+20h],edi ; mov [esi+24h],ebx ; jne link ; push 4 ; call operator new ; add esp,4 ; cmp eax,ebx ; je null ; mov dword ptr [eax],12B2F60h ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov [esi+8],eax ; jne own ; mov eax,[g_pchNil] ; mov [esp+20h],eax ; mov edx,offset ".\PKCTRRedblackTree.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,23h ; ... call AppendNumber ; ... call Append ("Error: EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov byte ptr [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; own: mov ecx,[esi+8] ; mov [esi+4],ecx ; link: ... mov [esi+10h],edi ; mov [edi],edi ; mov [esi+14h],ebx ; mov [esi+18h],ebx ; mov [esi+1Ch],ebx ; ... mov eax,esi ; ... ret 4
+-// The tree is the one the landed containers build (mode 0) and the 0x00C185B0 holder allocates.
+-void* __cdecl operator new(unsigned int size);
+-extern char* _afxPchNil;            // 0x0139C900
+-typedef void (__fastcall* PFNLOGSINK_00c194f0)(const char* text);
+-extern PFNLOGSINK_00c194f0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
++// PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) -- an empty tree on this node allocator, or on one of its own when it gets none
++// Leaf: ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C194F0, 268 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. it stores the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h, and logs as ".\\PKCTRRedblackTree.cpp(35)".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20), while the ported callers call it by the header's name.
++// Shape: the interface's own table store is dead and dropped; its inline destructor gives the frame EH state 0 (funclets 0x012120D8 and 0x012120E0).
++#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++#include "engine/CString.h"
+ 
+-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                       // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+-};
+-
+-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte (here the argument slot)
+-    CDebugBreak();                         // 0x00C16750
+-};
+-
+-struct PKCTRAllocator_00c18b20 {           // 4 bytes: vtable 0x012B2F60
+-    virtual void v00();
+-};
+-
+-struct PKCTRRedblackNode_00c18b20 {        // 0x14 bytes
+-    PKCTRRedblackNode_00c18b20* Left;      // +0x00
+-    PKCTRRedblackNode_00c18b20* Right;     // +0x04
+-    PKCTRRedblackNode_00c18b20* Parent;    // +0x08
+-    long                        Colour;    // +0x0c
+-    void*                       Key;       // +0x10
+-};
+-
+-struct PKCTRRedblackTreeBase_00c18b20 {    // polymorphic base: its vtable store is dead and dropped
+-    virtual void v00();
+-    PKCTRRedblackTreeBase_00c18b20() { }
+-    ~PKCTRRedblackTreeBase_00c18b20();     // 0x00C17AD0
+-};
+-
+-struct PKCTRRedblackTree_00c18b20 : PKCTRRedblackTreeBase_00c18b20 {   // 0x28 bytes
+-    PKCTRAllocator_00c18b20*    PAllocator;        // +0x04
+-    PKCTRAllocator_00c18b20*    POwnedAllocator;   // +0x08
+-    PKCTRRedblackNode_00c18b20  Sentinel;          // +0x0c
+-    PKCTRRedblackNode_00c18b20* Root;              // +0x20
+-    long                        Count;             // +0x24
+-    PKCTRRedblackTree_00c18b20(PKCTRAllocator_00c18b20* shared);
+-};
+-
+-PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(PKCTRAllocator_00c18b20* shared)
+-    : PAllocator(shared), POwnedAllocator(0), Root(&Sentinel), Count(0)
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator)
++    : PAllocator(allocator), POwnedAllocator(0), Root(&Sentinel), LastFound(0)
+ {
+-    if (shared == 0) {
+-        POwnedAllocator = new PKCTRAllocator_00c18b20;
++    if (allocator == 0) {
++        POwnedAllocator = new PKCTRAllocator;
+         if (POwnedAllocator == 0) {
+             {
+                 CString line;
+                 line << ".\\PKCTRRedblackTree.cpp" << "(" << 35L << ") : " << "Error: EMEM" << "\n";
+-                if (g_pfnLogSink_0143bb2c)
+-                    g_pfnLogSink_0143bb2c(line.m_pchData);
++                if (g_pfnAssertHook)
++                    g_pfnAssertHook(line.m_pchData);
+             }
+             CDebugBreak();
+         }
+@@ -80,4 +35,4 @@ PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(PKCTRAllocator_00c18b20*
+     Sentinel.Parent = 0;
+     Sentinel.Colour = 0;
+     Sentinel.Key = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110.cpp
+index cf9de961a8..891c620e91 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110.cpp
+@@ -1,40 +1,13 @@
+-// PKCTRRedblackTree_00c18d50::ForEach(PKCTRVisitor_00c18d50* visitor) -- visit every item in order (VisitInOrder from the root)
+-// Leaf: ?ForEach@PKCTRRedblackTree_00c18d50@@UAEXPAVPKCTRVisitor_00c18d50@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19110, 17 bytes, thiscall, `ret 4`: virtual slot 13 of 0x012B2F0C,
+-//   `push visitor ; push [ecx+20h] ; call 0x00C18D50` with this passed through.
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-//   The class is spelled as the landed callee's (VisitInOrder 0x00C18D50) so the call binds to the same symbol.
+-struct PKCTRRedblackNode_00c18d50 {
+-    PKCTRRedblackNode_00c18d50* Left;      // +0x00
+-    PKCTRRedblackNode_00c18d50* Right;     // +0x04
+-    PKCTRRedblackNode_00c18d50* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
+-
+-struct PKCTRAllocator_00c18d50;
+-
+-class PKCTRVisitor_00c18d50 {
+-public:
+-    virtual void Visit(void** key) = 0;                        // slot 0
+-};
+-
+-class PKCTRRedblackTree_00c18d50 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18d50();                     // vtable 0x012B2F0C
+-    virtual void ForEach(PKCTRVisitor_00c18d50* visitor);
+-    PKCTRAllocator_00c18d50*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18d50*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18d50  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18d50* Root;                          // +0x20
+-
+-    void VisitInOrder(PKCTRRedblackNode_00c18d50* node, PKCTRVisitor_00c18d50* visitor);   // 0x00C18D50
+-};
+-
+-void PKCTRRedblackTree_00c18d50::ForEach(PKCTRVisitor_00c18d50* visitor)
++// PKCTRRedblackTree::ForEach(void* visitor) -- shows the visitor every item in order
++// Leaf: ?ForEach@PKCTRRedblackTree@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19110, 17 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 13 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18d50); the landed tables and callers use the class of the header.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++void PKCTRRedblackTree::ForEach(void* visitor)
+ {
+     VisitInOrder(Root, visitor);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50.cpp
+index c15b262774..90e68b3f67 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50.cpp
+@@ -1,45 +1,19 @@
+-// PKCTRRedblackTree_00c18d50::VisitInOrder(PKCTRRedblackNode_00c18d50* node, PKCTRVisitor_00c18d50* visitor) -- in-order walk of the subtree at node: the left subtree recursively, then the visitor's first virtual on the node's key, then on along the right spine
+-// Leaf: VisitInOrder
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18D50, 56 bytes (+ int3 padding), __fastcall `ret 8`.
+-// Identity: the libpk audio library's red-black tree (the landed constructor 0x00C194F0 / InsertFixup 0x00C18B20 model:
+-//   vtable 0x012B2F0C, node allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, count +0x24; node { left,
+-//   right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Callers: itself (0x00C18D6B) and the public ForEach @ 0x00C19110 (`push visitor ; push [ecx+20h] ; call`).
+-// Shape: the right-hand recursion is the loop (`while (node != &Sentinel)`): one entry test, the sentinel address in ebp,
+-//   the visitor in edi loaded inside the guarded block; the visitor slot 0 takes the key's address (`lea eax,[esi+10h]`).
+-// Label correction: the catalog's `Tree_PreorderTraverse` is descriptive and wrong about the order (in-order).
+-struct PKCTRRedblackNode_00c18d50 {
+-    PKCTRRedblackNode_00c18d50* Left;      // +0x00
+-    PKCTRRedblackNode_00c18d50* Right;     // +0x04
+-    PKCTRRedblackNode_00c18d50* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::VisitInOrder(PKCTRRedblackNode* node, void* visitor) -- shows the visitor every item of the subtree at node, in order
++// Leaf: ?VisitInOrder@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18D50, 56 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. a helper of the class with the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18d50); the landed tables and callers use the class of the header.
++// Shape: the right-hand recursion is the loop. The visitor (libpk/PKCTRList.h, table 0x012B1C90) gets the address of the node's item; the parameter is `void*` as in ForEach.
++#define FABLE_RETAIL_ITEM_ADAPTERS                     // CVtable_012b1c90, the container visitor
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c18d50;
+-
+-class PKCTRVisitor_00c18d50 {
+-public:
+-    virtual void Visit(void** key) = 0;                        // slot 0
+-};
+-
+-class PKCTRRedblackTree_00c18d50 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18d50();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18d50*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18d50*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18d50  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18d50* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void VisitInOrder(PKCTRRedblackNode_00c18d50* node, PKCTRVisitor_00c18d50* visitor);
+-};
+-
+-void PKCTRRedblackTree_00c18d50::VisitInOrder(PKCTRRedblackNode_00c18d50* node, PKCTRVisitor_00c18d50* visitor)
++void PKCTRRedblackTree::VisitInOrder(PKCTRRedblackNode* node, void* visitor)
+ {
+     while (node != &Sentinel) {
+         VisitInOrder(node->Left, visitor);
+-        visitor->Visit(&node->Key);
++        static_cast<CVtable_012b1c90*>(visitor)->Visit(&node->Key);
+         node = node->Right;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90.cpp
+index dfe6da9b4d..686f6402ec 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90.cpp
+@@ -1,39 +1,14 @@
+-// PKCTRRedblackTree_00c18d90::FindNth(PKCTRRedblackNode_00c18d90* node, long index, long* counter) -- in-order index lookup: walks the subtree at node counting keys in *counter and returns the key of the one whose position equals index (0 when the subtree runs out)
+-// Leaf: FindNth
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18D90, 86 bytes (+ int3 padding), __fastcall `ret 0Ch`.
+-// Identity: the libpk audio library's red-black tree (the landed constructor 0x00C194F0 / InsertFixup 0x00C18B20 model:
+-//   vtable 0x012B2F0C, node allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, count +0x24; node { left,
+-//   right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Callers: itself (0x00C18DB7) and the public GetAt(index) @ 0x00C190F0 (`long counter = 0; return FindNth(Root, index,
+-//   &counter);`, landed as CVtable012b2f0c::GetItemByIndex).
+-// Shape: written fully recursive -- VC7.1 turns the right-hand tail call into the loop back to the entry test (the
+-//   sentinel address re-formed there, `lea eax,[ebp+0Ch]`), so the sentinel `return 0` keeps its own epilogue (`xor
+-//   eax,eax` scheduled among the pops) while the two key returns share the other; the `while` form merges the zero into
+-//   the found-key exit.
+-// Label correction: the catalog's `Tree_PreorderFind` is descriptive (in-order index lookup).
+-struct PKCTRRedblackNode_00c18d90 {
+-    PKCTRRedblackNode_00c18d90* Left;      // +0x00
+-    PKCTRRedblackNode_00c18d90* Right;     // +0x04
+-    PKCTRRedblackNode_00c18d90* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::FindNth(PKCTRRedblackNode* node, long index, long* counter) -- the index-th item of the subtree at node in order, counting in *counter; 0 when it has fewer
++// Leaf: ?FindNth@PKCTRRedblackTree@@QAEPAXPAUPKCTRRedblackNode@@JPAJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18D90, 86 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. a helper of the class with the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18d90); the landed tables and callers use the class of the header.
++// Shape: written fully recursive; VC7.1 turns the right-hand tail call into the loop back to the entry test. The `while` form merges the two exits and differs.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c18d90;
+-
+-class PKCTRRedblackTree_00c18d90 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18d90();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18d90*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18d90*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18d90  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18d90* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void* FindNth(PKCTRRedblackNode_00c18d90* node, long index, long* counter);
+-};
+-
+-void* PKCTRRedblackTree_00c18d90::FindNth(PKCTRRedblackNode_00c18d90* node, long index, long* counter)
++void* PKCTRRedblackTree::FindNth(PKCTRRedblackNode* node, long index, long* counter)
+ {
+     if (node == &Sentinel)
+         return 0;
+@@ -44,4 +19,4 @@ void* PKCTRRedblackTree_00c18d90::FindNth(PKCTRRedblackNode_00c18d90* node, long
+         return node->Key;
+     ++*counter;
+     return FindNth(node->Right, index, counter);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0.cpp
+index fc2f326321..dde7b8405a 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0.cpp
+@@ -1,39 +1,18 @@
+-// PKCTRRedblackTree_00c18df0::CountNodes(PKCTRRedblackNode_00c18df0* node, long* counter) -- adds the number of nodes of the subtree at node to *counter (left subtree recursively, then the node, then along the right spine)
+-// Leaf: CountNodes
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C18DF0, 48 bytes, __fastcall `ret 8`.
+-// Identity: the libpk audio library's red-black tree (the landed constructor 0x00C194F0 / InsertFixup 0x00C18B20 model:
+-//   vtable 0x012B2F0C, node allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, count +0x24; node { left,
+-//   right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes are named by address.
+-// Callers: itself (0x00C18E0B) and the public counter @ 0x00C19130 (`long n = 0; CountNodes(Root, &n);`).
+-// Shape: the right-hand recursion is the loop; `inc dword ptr [edi]` straight on the counter.
+-// Label correction: the catalog's `Tree_PreorderCount` is descriptive (in-order walk).
+-struct PKCTRRedblackNode_00c18df0 {
+-    PKCTRRedblackNode_00c18df0* Left;      // +0x00
+-    PKCTRRedblackNode_00c18df0* Right;     // +0x04
+-    PKCTRRedblackNode_00c18df0* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
++// PKCTRRedblackTree::CountNodes(PKCTRRedblackNode* node, long* counter) -- adds the number of nodes of the subtree at node to *counter
++// Leaf: ?CountNodes@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18DF0, 48 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. a helper of the class with the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18df0); the landed tables and callers use the class of the header.
++// Shape: the right-hand recursion is the loop.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
+ 
+-struct PKCTRAllocator_00c18df0;
+-
+-class PKCTRRedblackTree_00c18df0 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18df0();                     // vtable 0x012B2F0C
+-    PKCTRAllocator_00c18df0*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18df0*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18df0  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18df0* Root;                          // +0x20
+-    long                        Count;                         // +0x24
+-
+-    void CountNodes(PKCTRRedblackNode_00c18df0* node, long* counter);
+-};
+-
+-void PKCTRRedblackTree_00c18df0::CountNodes(PKCTRRedblackNode_00c18df0* node, long* counter)
++void PKCTRRedblackTree::CountNodes(PKCTRRedblackNode* node, long* counter)
+ {
+     while (node != &Sentinel) {
+         CountNodes(node->Left, counter);
+         ++*counter;
+         node = node->Right;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130.cpp
+index 14cae0c731..02e9d57915 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130.cpp
+@@ -1,37 +1,15 @@
+-// PKCTRRedblackTree_00c18df0::GetCount() -- number of items in the tree, counted by an in-order walk from the root
+-// Leaf: ?GetCount@PKCTRRedblackTree_00c18df0@@UAEJXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19130, 27 bytes, thiscall: virtual slot 10 of 0x012B2F0C; the counter lives in
+-//   the `push ecx` slot and is cleared after the argument pushes.
+-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
+-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
+-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
+-//   are named by address, as the landed members are.
+-//   The class is spelled as the landed callee's (CountNodes 0x00C18DF0) so the call binds to the same symbol.
+-struct PKCTRRedblackNode_00c18df0 {
+-    PKCTRRedblackNode_00c18df0* Left;      // +0x00
+-    PKCTRRedblackNode_00c18df0* Right;     // +0x04
+-    PKCTRRedblackNode_00c18df0* Parent;    // +0x08
+-    long                        Colour;    // +0x0c (0 black, 1 red)
+-    void*                       Key;       // +0x10
+-};
+-
+-struct PKCTRAllocator_00c18df0;
+-
+-class PKCTRRedblackTree_00c18df0 {
+-public:
+-    virtual ~PKCTRRedblackTree_00c18df0();                     // vtable 0x012B2F0C
+-    virtual long GetCount();
+-    PKCTRAllocator_00c18df0*    PAllocator;                    // +0x04
+-    PKCTRAllocator_00c18df0*    POwnedAllocator;               // +0x08
+-    PKCTRRedblackNode_00c18df0  Sentinel;                      // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode_00c18df0* Root;                          // +0x20
+-
+-    void CountNodes(PKCTRRedblackNode_00c18df0* node, long* counter);   // 0x00C18DF0
+-};
+-
+-long PKCTRRedblackTree_00c18df0::GetCount()
++// PKCTRRedblackTree::GetCount() -- the number of items, counted by a walk over the tree
++// Leaf: ?GetCount@PKCTRRedblackTree@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19130, 27 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 10 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18df0); the landed tables and callers use the class of the header.
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++long PKCTRRedblackTree::GetCount()
+ {
+     long count = 0;
+     CountNodes(Root, &count);
+     return count;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackTree_DeleteFixup_00c18c00.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackTree_DeleteFixup_00c18c00.cpp
+index f9ccf06758..e3bc277814 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackTree_DeleteFixup_00c18c00.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackTree_DeleteFixup_00c18c00.cpp
+@@ -1,130 +1,7 @@
+-// PKCTRRedblackTree::DeleteFixup(PKCTRRedblackNode* x) -- restore the red-black properties after unlinking a black node: walk x up while it is a black non-root, recolouring and rotating around its sibling w (four textbook cases, mirrored for a right child), then blacken x
++// PKCTRRedblackTree::DeleteFixup(PKCTRRedblackNode* x) -- restores the red-black properties after Remove 0x00C19340 has unlinked a black node
+ // Leaf: ?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18C00, 335 bytes, __fastcall, `ret 4`.
+-// Identity: libpk's red-black tree class, the one compiled from ".\PKCTRRedblackTree.cpp" (the string 0x012B2E98 is
+-//   referenced only by this class's functions 0x00C18E73..0x00C1955F; libpk names its classes after their files:
+-//   PKCTRList.h, PKCTRArray.cpp, PKCTRMorphable.cpp). Layout of the landed ctor 0x00C194F0 / InsertFixup 0x00C18B20 (vtable
+-//   0x012B2F0C, nil sentinel +0x0C, root +0x20). The body is the textbook (Niemann) deleteFixup, the twin of the landed
+-//   InsertFixup; the method name is descriptive (libpk has no PDB). The manifest label "RedBlackTree_RemoveNode" is a guess.
+-// Callees: RotateLeft 0x00C18A80, RotateRight 0x00C18AD0 (thiscall `ret 4`; landed as PKCTRRedblackTree_00c18b20 placeholders,
+-//   NAME_FIXES), compiled above in the same TU like the landed InsertFixup, so VC7.1 knows they keep ecx and never reloads `this`.
+-// Layout: local model (no engine header; libpk is not in the PDB type set).
+-struct PKCTRRedblackNode {
+-    PKCTRRedblackNode* Left;               // +0x00
+-    PKCTRRedblackNode* Right;              // +0x04
+-    PKCTRRedblackNode* Parent;             // +0x08
+-    long               Colour;             // +0x0c (0 black, 1 red)
+-    void*              Key;                // +0x10
+-};
+-
+-enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };
+-
+-struct PKCTRAllocator;
+-
+-class PKCTRRedblackTree {
+-public:
+-    virtual ~PKCTRRedblackTree();                              // vtable 0x012B2F0C
+-    PKCTRAllocator*    PAllocator;                             // +0x04
+-    PKCTRAllocator*    POwnedAllocator;                        // +0x08
+-    PKCTRRedblackNode  Sentinel;                               // +0x0c (0x14 bytes)
+-    PKCTRRedblackNode* Root;                                   // +0x20
+-    long               Count;                                  // +0x24
+-
+-    void RotateLeft(PKCTRRedblackNode* x);                     // 0x00C18A80
+-    void RotateRight(PKCTRRedblackNode* x);                    // 0x00C18AD0
+-    void DeleteFixup(PKCTRRedblackNode* x);                    // 0x00C18C00
+-};
+-
+-#pragma auto_inline(off)
+-void PKCTRRedblackTree::RotateLeft(PKCTRRedblackNode* x)
+-{
+-    PKCTRRedblackNode* y = x->Right;
+-    x->Right = y->Left;
+-    if (y->Left != &Sentinel) y->Left->Parent = x;
+-    if (y != &Sentinel) y->Parent = x->Parent;
+-    if (x->Parent) {
+-        if (x == x->Parent->Left)
+-            x->Parent->Left = y;
+-        else
+-            x->Parent->Right = y;
+-    } else {
+-        Root = y;
+-    }
+-    y->Left = x;
+-    if (x != &Sentinel) x->Parent = y;
+-}
+-
+-void PKCTRRedblackTree::RotateRight(PKCTRRedblackNode* x)
+-{
+-    PKCTRRedblackNode* y = x->Left;
+-    x->Left = y->Right;
+-    if (y->Right != &Sentinel) y->Right->Parent = x;
+-    if (y != &Sentinel) y->Parent = x->Parent;
+-    if (x->Parent) {
+-        if (x == x->Parent->Right)
+-            x->Parent->Right = y;
+-        else
+-            x->Parent->Left = y;
+-    } else {
+-        Root = y;
+-    }
+-    y->Right = x;
+-    if (x != &Sentinel) x->Parent = y;
+-}
+-#pragma auto_inline(on)
+-
+-void PKCTRRedblackTree::DeleteFixup(PKCTRRedblackNode* x)
+-{
+-    while (x != Root && x->Colour == PKCTR_BLACK) {
+-        if (x == x->Parent->Left) {
+-            PKCTRRedblackNode* w = x->Parent->Right;
+-            if (w->Colour == PKCTR_RED) {
+-                w->Colour = PKCTR_BLACK;
+-                x->Parent->Colour = PKCTR_RED;
+-                RotateLeft(x->Parent);
+-                w = x->Parent->Right;
+-            }
+-            if (w->Left->Colour == PKCTR_BLACK && w->Right->Colour == PKCTR_BLACK) {
+-                w->Colour = PKCTR_RED;
+-                x = x->Parent;
+-            } else {
+-                if (w->Right->Colour == PKCTR_BLACK) {
+-                    w->Left->Colour = PKCTR_BLACK;
+-                    w->Colour = PKCTR_RED;
+-                    RotateRight(w);
+-                    w = x->Parent->Right;
+-                }
+-                w->Colour = x->Parent->Colour;
+-                x->Parent->Colour = PKCTR_BLACK;
+-                w->Right->Colour = PKCTR_BLACK;
+-                RotateLeft(x->Parent);
+-                x = Root;
+-            }
+-        } else {
+-            PKCTRRedblackNode* w = x->Parent->Left;
+-            if (w->Colour == PKCTR_RED) {
+-                w->Colour = PKCTR_BLACK;
+-                x->Parent->Colour = PKCTR_RED;
+-                RotateRight(x->Parent);
+-                w = x->Parent->Left;
+-            }
+-            if (w->Right->Colour == PKCTR_BLACK && w->Left->Colour == PKCTR_BLACK) {
+-                w->Colour = PKCTR_RED;
+-                x = x->Parent;
+-            } else {
+-                if (w->Left->Colour == PKCTR_BLACK) {
+-                    w->Right->Colour = PKCTR_BLACK;
+-                    w->Colour = PKCTR_RED;
+-                    RotateLeft(w);
+-                    w = x->Parent->Left;
+-                }
+-                w->Colour = x->Parent->Colour;
+-                x->Parent->Colour = PKCTR_BLACK;
+-                w->Left->Colour = PKCTR_BLACK;
+-                RotateRight(x->Parent);
+-                x = Root;
+-            }
+-        }
+-    }
+-    x->Colour = PKCTR_BLACK;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18C00, 335 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. the only references are the calls in this unit; the class is that of libpk/PKCTRRedblackTree.h, whose functions log as ".\\PKCTRRedblackTree.cpp".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): no change of name; its unit had copies of the two rotations, which are in the one unit of the four now.
++// Source: the unit of RotateLeft 0x00C18A80, included below with no code of its own.
++#include "../src/compiled/00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp"
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c18a40_00c18a40.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c18a40_00c18a40.cpp
+index 89315c583e..ced7f01369 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c18a40_00c18a40.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c18a40_00c18a40.cpp
+@@ -1,9 +1,13 @@
+-// Leaf: ?ReturnZero_00c18a40@T@@QAEHXZ
+-// Name: ReturnZero_00c18a40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int ReturnZero_00c18a40(); };
+-int T::ReturnZero_00c18a40() { return 0; }
+\ No newline at end of file
++// PKCTRRedblackTree::IsArray() -- a tree is no array: 0
++// Leaf: ?IsArray@PKCTRRedblackTree@@UAEHXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A40, 3 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 0 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (ReturnZero_00c18a40).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++int PKCTRRedblackTree::IsArray()
++{
++    return 0;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c18a50_00c18a50.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c18a50_00c18a50.cpp
+index 133af11e3f..70cb97ecf9 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c18a50_00c18a50.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c18a50_00c18a50.cpp
+@@ -1,9 +1,13 @@
+-// Leaf: ?GetIntMember_00c18a50@T@@QAEHXZ
+-// Name: GetIntMember_00c18a50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c18a50(); };
+-int T::GetIntMember_00c18a50() { return 0x1; }
+\ No newline at end of file
++// PKCTRRedblackTree::IsTree() -- a tree is one: 1
++// Leaf: ?IsTree@PKCTRRedblackTree@@UAEHXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A50, 6 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 1 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (GetIntMember_00c18a50).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++int PKCTRRedblackTree::IsTree()
++{
++    return 1;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c18a60_00c18a60.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c18a60_00c18a60.cpp
+index fbd720198a..0bd538ae43 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c18a60_00c18a60.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c18a60_00c18a60.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?DoNothing_00c18a60@T@@QAEXH@Z
+-// Name: DoNothing_00c18a60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c18a60(int a0); };
+-void T::DoNothing_00c18a60(int a0) {}
+\ No newline at end of file
++// PKCTRRedblackTree::MorphToTree(void* comparator) -- it is one already: nothing to do
++// Leaf: ?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A60, 3 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 3 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (DoNothing_00c18a60).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++void PKCTRRedblackTree::MorphToTree(void* comparator)
++{
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c18a70_00c18a70.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c18a70_00c18a70.cpp
+index e9cf054b0d..dc2040d225 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c18a70_00c18a70.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c18a70_00c18a70.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?DoNothing_00c18a70@T@@QAEXH@Z
+-// Name: DoNothing_00c18a70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c18a70(int a0); };
+-void T::DoNothing_00c18a70(int a0) {}
+\ No newline at end of file
++// PKCTRRedblackTree::Reserve(long count) -- a tree has no room to set aside: nothing to do
++// Leaf: ?Reserve@PKCTRRedblackTree@@UAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A70, 3 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 4 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (DoNothing_00c18a70).
++#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
++#include "libpk/PKCTRRedblackTree.h"
++
++void PKCTRRedblackTree::Reserve(long count)
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/CActionParamString_CActionParamString_00c32ba0.cpp b/rebuild/src/compiled/00/c3/CActionParamString_CActionParamString_00c32ba0.cpp
+index dd706b2e13..4c52c21eeb 100644
+--- a/rebuild/src/compiled/00/c3/CActionParamString_CActionParamString_00c32ba0.cpp
++++ b/rebuild/src/compiled/00/c3/CActionParamString_CActionParamString_00c32ba0.cpp
+@@ -1,27 +1,16 @@
+-// CActionParamString::CActionParamString(const char*) -- EH-framed constructor: destructible polymorphic base (EH state 0), three members zeroed inline, the derived vtable (0x012B4E80) stored and the string set out of line (@ 0x00C32B80)
+-// Leaf: ??0CActionParamString@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32BA0, oracle length 80 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; xor eax,eax ; mov [esp+10h],eax ; mov [esi+4],eax ; mov [esi+8],eax ; mov [esi+0Ch],eax ; mov eax,[text] ; push eax ; mov dword ptr [esi],offset vtable ; call Set ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// EH state 0 is entered before the three members are zeroed, so it marks the base: a polymorphic
+-// base with a trivial inline constructor (its vtable store is dead and dropped) and an out-of-line
+-// destructor. The derived class zeroes its three members from the shared zero register, stores
+-// its vtable and calls the out-of-line Set with the argument. The class comes from the manifest
+-// label; the base and members are descriptive.
+-struct CActionParam_00c32ba0 {
+-    virtual void v00();
+-    ~CActionParam_00c32ba0();
+-};
++// PKCTRArray::PKCTRArray(unsigned int capacity) -- an empty array with room for capacity items
++// Leaf: ??0PKCTRArray@@QAE@I@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32BA0, 80 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. it stores the table 0x012B4E80, that of libpk/PKCTRArray.h.
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CActionParamString::CActionParamString, a propagated label; PKCTRMorphable (0x00C185B0, 0x00C18870) calls it by the name it has now.
++// Shape: the interface's own table store is dead and dropped; its inline destructor gives the frame EH state 0 (funclet 0x01214276). Reserve 0x00C32B80 is called directly.
++#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
++#define FABLE_RETAIL_PKCTRARRAY_CTOR
++#include "libpk/PKCTRArray.h"
+ 
+-struct CActionParamString : CActionParam_00c32ba0 {   // vtable 0x012B4E80
+-    void* m_pBuffer;                       // +4
+-    long m_length;                         // +8
+-    long m_capacity;                       // +0xc
+-    void Set(const char* text);            // 0x00C32B80
+-    CActionParamString(const char* text);
+-};
+-
+-CActionParamString::CActionParamString(const char* text)
+-    : m_pBuffer(0), m_length(0), m_capacity(0)
++PKCTRArray::PKCTRArray(unsigned int capacity)
++    : Entries(0), Capacity(0), Count(0)
+ {
+-    Set(text);
+-}
+\ No newline at end of file
++    Reserve(capacity);
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
+index 1f0745442b..12bd460935 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
+@@ -1,9 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c32bf0(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c32bf0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRArray::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x00C32BF0, then operator delete when bit 0 of flags is set
++// Leaf: ??_GPKCTRArray@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32F10, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 14 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as the hand-written ?VecDel@T@@QAEPAXI@Z. It is the compiler's own function, emitted with the table by the unit of the destructor, included below with no code of its own.
++#include "../src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp b/rebuild/src/compiled/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp
+index 704b5281df..01bf1cd96f 100644
+--- a/rebuild/src/compiled/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp
++++ b/rebuild/src/compiled/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp
+@@ -1,25 +1,14 @@
+-// CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant  @ 0x00c32b80
+-// Leaf: CaptureBackBufferForUIBackgroundIfNonExistant
+-// Retail is a tiny __fastcall(this, unsigned int pos) that subtracts a member
+-// span at [this+8] and tail-jumps to a sibling routine at 0x00c32950.
+-
+-class CUserProfileManager
+-{ public:
+-    int   m_0;    // +0x00
+-    int   m_4;    // +0x04
+-    unsigned int m_8;    // +0x08
+-
+-    // sibling routine reached by the tail jump; a __fastcall member so no edx
+-    // parameter is emitted (matches retail: ecx=this, one stacked arg).
+-    void Sibling_00c32950(unsigned int pos);
+-
+-    void CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int pos);
+-};
+-
+-void CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int pos)
++// PKCTRArray::Reserve(long count) -- makes room for count items in all; grows by what is missing
++// Leaf: ?Reserve@PKCTRArray@@UAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32B80, 25 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 4 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant, a propagated label.
++// Shape: the compare is unsigned; ResizeAllocation 0x00C32950 is reached by a tail jump.
++#include "libpk/PKCTRArray.h"
++
++void PKCTRArray::Reserve(long count)
+ {
+-    unsigned int span = this->m_8;
+-    if (pos <= span)
++    if ((unsigned long)count <= Capacity)
+         return;
+-    this->Sibling_00c32950(pos - span);
+-}
+\ No newline at end of file
++    ResizeAllocation(count - Capacity);
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c32130_00c32130.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c32130_00c32130.cpp
+index 2a959ba1c6..ef708af261 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c32130_00c32130.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c32130_00c32130.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?GetIntMember_00c32130@T@@QAEHXZ
+-// Name: GetIntMember_00c32130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c32130(); };
+-int T::GetIntMember_00c32130() { return 0x1; }
+\ No newline at end of file
++// PKCTRArray::IsArray() -- an array is one: 1
++// Leaf: ?IsArray@PKCTRArray@@UAEHXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32130, 6 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 0 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (GetIntMember_00c32130).
++#include "libpk/PKCTRArray.h"
++
++int PKCTRArray::IsArray()
++{
++    return 1;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c32140_00c32140.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c32140_00c32140.cpp
+index 59f19fdd05..fe31fb42a7 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c32140_00c32140.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c32140_00c32140.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?ReturnZero_00c32140@T@@QAEHXZ
+-// Name: ReturnZero_00c32140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int ReturnZero_00c32140(); };
+-int T::ReturnZero_00c32140() { return 0; }
+\ No newline at end of file
++// PKCTRArray::IsTree() -- an array is no tree: 0
++// Leaf: ?IsTree@PKCTRArray@@UAEHXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32140, 3 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 1 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (ReturnZero_00c32140).
++#include "libpk/PKCTRArray.h"
++
++int PKCTRArray::IsTree()
++{
++    return 0;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c32150_00c32150.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c32150_00c32150.cpp
+index 5609974b87..7fbefa5ab8 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c32150_00c32150.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c32150_00c32150.cpp
+@@ -1,9 +1,10 @@
+-// Leaf: ?DoNothing_00c32150@T@@QAEXH@Z
+-// Name: DoNothing_00c32150 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c32150(int a0); };
+-void T::DoNothing_00c32150(int a0) {}
+\ No newline at end of file
++// PKCTRArray::MorphToArray(void* comparator) -- it is one already: nothing to do
++// Leaf: ?MorphToArray@PKCTRArray@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32150, 3 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 2 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (DoNothing_00c32150).
++#include "libpk/PKCTRArray.h"
++
++void PKCTRArray::MorphToArray(void* comparator)
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c325e0_00c325e0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c325e0_00c325e0.cpp
+index 2b89ec5abc..f7030fbe37 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c325e0_00c325e0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c325e0_00c325e0.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetIntMember_00c325e0@T@@QAEHXZ
+-// Name: GetIntMember_00c325e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0xc. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0xc];
+-    int field;
+-    int GetIntMember_00c325e0();
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c325e0() { return this->field; }
+\ No newline at end of file
++// PKCTRArray::GetCount() -- the number of items
++// Leaf: ?GetCount@PKCTRArray@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C325E0, 4 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. slot 10 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (GetIntMember_00c325e0).
++#include "libpk/PKCTRArray.h"
++
++long PKCTRArray::GetCount()
++{
++    return Count;
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp b/rebuild/src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp
+index 220ff7914b..666a2284ce 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp
+@@ -1,50 +1,31 @@
+-// CResourceArray_00c32bf0::~CResourceArray_00c32bf0() -- EH-framed destructor (vtable 0x012B4E80 over the base 0x012B2DB0): a non-zero count at +0xc logs `.\\PKCTRArray.cpp(59) : Error: this array collection still has items in it!` through a stack string (in its own block, state 1 over the base state 0; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and lands an empty trace temporary on a dead frame byte (@ 0x00C16750); the block at +4 is freed (`operator delete`) and nulled; the inlined base destructor stores its vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32BF0, oracle length 223 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov dword ptr [esi],012B4E80h ; mov eax,[esi+0Ch] ; test eax,eax ; mov dword ptr [esp+18h],0 ; je free ; mov eax,[g_pchNil] ; mov [esp+8],eax ; mov edx,offset file ; lea ecx,[esp+8] ; mov byte ptr [esp+18h],1 ; call Append ; ... AppendNumber(3Bh) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov byte ptr [esp+18h],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; free: mov eax,[esi+4] ; test eax,eax ; je done ; push eax ; call operator delete ; add esp,4 ; mov dword ptr [esi+4],0 ; done: mov ecx,[esp+10h] ; mov dword ptr [esi],012B2DB0h ; ...
+-// The manifest label is a description; the classes are named by address.
+-extern char* _afxPchNil;            // 0x0139C900
+-typedef void (__fastcall* PFNLOGSINK_00c32bf0)(const char* text);
+-extern PFNLOGSINK_00c32bf0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
++// PKCTRArray::~PKCTRArray() -- frees the entries; logs an error when items are still in it
++// Leaf: ??1PKCTRArray@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32BF0, 223 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. it stores the table 0x012B4E80, that of libpk/PKCTRArray.h, and logs as ".\\PKCTRArray.cpp(59)".
++// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CResourceArray_00c32bf0::~CResourceArray_00c32bf0, named by address, and gave the interface's table 0x012B2DB0 a second name.
++// Shape: the interface's inline destructor stores its table at the end; EH state 0 covers the body (funclets 0x01214288 and 0x01214290).
++// TU: the unit also emits the array's table and with it the scalar deleting destructor 0x00C32F10, which is an Option S thin row of this one.
++#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "libpk/PKCTRArray.h"
++#include "engine/CString.h"
+ 
+-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                       // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+-};
+-
+-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+-    CDebugBreak();                         // 0x00C16750
+-};
+-
+-void __cdecl operator delete(void* block);
+-
+-struct CResourceBase_00c32bf0 {            // vtable 0x012B2DB0
+-    virtual void v00();
+-    ~CResourceBase_00c32bf0() { }
+-};
+-
+-struct CResourceArray_00c32bf0 : CResourceBase_00c32bf0 {   // vtable 0x012B4E80
+-    void* m_pData;                         // +4
+-    long m_8;
+-    long m_count;                          // +0xc
+-    ~CResourceArray_00c32bf0();
+-};
+-
+-CResourceArray_00c32bf0::~CResourceArray_00c32bf0()
++PKCTRArray::~PKCTRArray()
+ {
+-    if (m_count) {
++    if (Count) {
+         {
+             CString line;
+             line << ".\\PKCTRArray.cpp" << "(" << 59L << ") : " << "Error: this array collection still has items in it!" << "\n";
+-            if (g_pfnLogSink_0143bb2c)
+-                g_pfnLogSink_0143bb2c(line.m_pchData);
++            if (g_pfnAssertHook)
++                g_pfnAssertHook(line.m_pchData);
+         }
+         CDebugBreak();
+     }
+-    if (m_pData) {
+-        operator delete(m_pData);
+-        m_pData = 0;
++    if (Entries) {
++        operator delete(Entries);
++        Entries = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0_test.cpp b/rebuild/tests/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0_test.cpp
+index 2ea05b08ec..b9d2d1bbbb 100644
+--- a/rebuild/tests/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0_test.cpp
++++ b/rebuild/tests/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0_test.cpp
+@@ -1,17 +1,43 @@
++// Behaviour test for 0x00C194F0: PKCTRRedblackTree::PKCTRRedblackTree is empty, on the allocator it is given or on one of its own; without memory for that it logs one line and breaks.
+ #include <cstdio>
+-#include <new>
+-#include <cstring>
+-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
+-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
+-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
+ #include <cstdlib>
+-static bool g_fail = false; struct Sn { virtual void v0() {} static void* operator new(size_t n) throw() { return g_fail ? 0 : std::malloc(n); } static void operator delete(void* p) { std::free(p); } }; struct Lk { Lk* next; }; struct Bs { virtual void v0() {} Bs() {} ~Bs() {} };
+-struct Nd : Bs { Sn* root; Sn* owned; Lk link; Lk* head; long m14, m18, m1c; Lk* tail; long m24; Nd(Sn* shared) : root(shared), owned(0), tail(&link), m24(0) { if (shared == 0) { owned = new Sn; if (owned == 0) WARN(".\\PKCTRRedblackTree.cpp", 35, "Error: EMEM"); root = owned; } head = &link; link.next = &link; m14 = 0; m18 = 0; m1c = 0; } };
+-static bool Check() { Sn sh; Nd* a = new Nd(&sh); if (a->root != &sh || a->owned != 0 || a->tail != &a->link || a->head != &a->link || a->link.next != &a->link || a->m24 != 0 || a->m1c != 0 || g_lines) return false; Nd* b = new Nd(0); if (b->owned == 0 || b->root != b->owned || g_lines) return false; delete b->owned; g_fail = true; Nd* c = new Nd(0); bool ok = c->owned == 0 && c->root == 0 && g_lines == 1 && g_trace == 1 && std::strstr(g_buf, "(35) : Error: EMEM") != 0; delete a; delete b; delete c; return ok; }
+-
++#include <cstring>
++#include "../src/compiled/00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp"
++static bool g_bNoMemory = false; static unsigned int g_nSize = 0; static void* g_freed[8]; static int g_nFreed = 0;
++void* __cdecl operator new(unsigned int size) { g_nSize = size; return g_bNoMemory ? 0 : std::malloc(size); }
++void __cdecl operator delete(void* block) { if (block && g_nFreed < 8) g_freed[g_nFreed++] = block; }        // records the block and keeps it, so it can be looked at
++static int g_nBreaks = 0, g_nLines = 0; static char g_szLine[256]; static char g_szSent[256];
++static char g_nil[1] = { 0 }; char* _afxPchNil = g_nil;
++static void __fastcall Sink(const char* message) { ++g_nLines; std::strcpy(g_szSent, message); }
++PFNASSERTHOOK g_pfnAssertHook = Sink;
++CDebugBreak::CDebugBreak() { ++g_nBreaks; }
++CString::~CString() { }
++CString& __fastcall CString::operator<<(const char* text) { std::strcat(g_szLine, text); m_pchData = g_szLine; return *this; }
++CString& __fastcall CString::operator<<(long value) { std::sprintf(g_szLine + std::strlen(g_szLine), "%ld", value); m_pchData = g_szLine; return *this; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 0; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }  void PKCTRRedblackTree::Reserve(long) { }
++void PKCTRRedblackTree::Add(void*, void*) { }  void PKCTRRedblackTree::Remove(void*, void*) { }  void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long) { return 0; }  long PKCTRRedblackTree::GetCount() { return 0; }  void* PKCTRRedblackTree::GetFirst() { return 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++PKCTRRedblackTree::~PKCTRRedblackTree() { }
++void PKCTRAllocator::Free(void*) { }  void* PKCTRAllocator::Allocate() { return 0; }
++static int Empty(PKCTRRedblackTree& t) { return t.Root == &t.Sentinel && t.LastFound == 0 && t.Sentinel.Left == &t.Sentinel && t.Sentinel.Right == &t.Sentinel && t.Sentinel.Parent == 0 && t.Sentinel.Colour == PKCTR_BLACK && t.Sentinel.Key == 0; }
++static int Check()
++{
++    PKCTRAllocator shared;
++    PKCTRRedblackTree a(&shared);
++    if (a.PAllocator != &shared || a.POwnedAllocator != 0 || g_nSize != 0 || !Empty(a)) return 1;
++    PKCTRRedblackTree b(0);
++    if (b.POwnedAllocator == 0 || b.PAllocator != b.POwnedAllocator || g_nSize != 4 || !Empty(b)) return 2;
++    if (g_nBreaks || g_nLines) return 3;
++    g_bNoMemory = true;
++    PKCTRRedblackTree c(0);
++    if (c.PAllocator != 0 || c.POwnedAllocator != 0 || g_nBreaks != 1 || g_nLines != 1 || !Empty(c)) return 4;
++    if (std::strcmp(g_szSent, ".\\PKCTRRedblackTree.cpp(35) : Error: EMEM\n")) return 5;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c194f0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c194f0_TEST FAIL step %d\n", step); return 1; }
+     std::printf("00c194f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c18a40_00c18a40_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c18a40_00c18a40_test.cpp
+index 8498583c37..e1e0966fca 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c18a40_00c18a40_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c18a40_00c18a40_test.cpp
+@@ -1,2 +1,20 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c18a40\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C18A40: PKCTRRedblackTree::IsArray answers 0 and touches nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c1/gapscan_sub00c18a40_00c18a40.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    int answer = reinterpret_cast<PKCTRRedblackTree*>(raw + 8)->PKCTRRedblackTree::IsArray();
++    if (answer != 0) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c18a40_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c18a40\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c18a50_00c18a50_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c18a50_00c18a50_test.cpp
+index 9c35ca2a23..5da8f5f288 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c18a50_00c18a50_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c18a50_00c18a50_test.cpp
+@@ -1,2 +1,20 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c18a50\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C18A50: PKCTRRedblackTree::IsTree answers 1 and touches nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c1/gapscan_sub00c18a50_00c18a50.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    int answer = reinterpret_cast<PKCTRRedblackTree*>(raw + 8)->PKCTRRedblackTree::IsTree();
++    if (answer != 1) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c18a50_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c18a50\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c18a60_00c18a60_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c18a60_00c18a60_test.cpp
+index cae0adb1f4..e8ab0814a1 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c18a60_00c18a60_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c18a60_00c18a60_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c18a60\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C18A60: PKCTRRedblackTree::MorphToTree does nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c1/gapscan_sub00c18a60_00c18a60.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    long argument = 77;
++    reinterpret_cast<PKCTRRedblackTree*>(raw + 8)->PKCTRRedblackTree::MorphToTree(&argument);
++    if (argument != 77) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c18a60_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c18a60\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c18a70_00c18a70_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c18a70_00c18a70_test.cpp
+index e61ad73849..f2d7f87409 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c18a70_00c18a70_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c18a70_00c18a70_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c18a70\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C18A70: PKCTRRedblackTree::Reserve does nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c1/gapscan_sub00c18a70_00c18a70.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    long argument = 77;
++    reinterpret_cast<PKCTRRedblackTree*>(raw + 8)->PKCTRRedblackTree::Reserve(argument);
++    if (argument != 77) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c18a70_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c18a70\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/CActionParamString_CActionParamString_00c32ba0_test.cpp b/rebuild/tests/00/c3/CActionParamString_CActionParamString_00c32ba0_test.cpp
+index d6b763d80c..24a4364d89 100644
+--- a/rebuild/tests/00/c3/CActionParamString_CActionParamString_00c32ba0_test.cpp
++++ b/rebuild/tests/00/c3/CActionParamString_CActionParamString_00c32ba0_test.cpp
+@@ -1,10 +1,29 @@
++// Behaviour test for 0x00C32BA0: PKCTRArray::PKCTRArray clears its three fields, then makes room for the capacity it is given.
+ #include <cstdio>
+-static const char* g_t = 0; struct B { virtual void v() {} ~B() {} }; struct X : B { void* p; long l; long c; void S(const char* t) { g_t = t; } X(const char* t) : p(0), l(0), c(0) { S(t); } };
+-static bool Check() { X x("a"); return g_t && g_t[0] == 'a' && x.p == 0 && x.l == 0; }
+-
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c3/CActionParamString_CActionParamString_00c32ba0.cpp"
++static long* Raw(void* object) { return static_cast<long*>(object); }      // Entries is word 1, Capacity 2, Count 3
++static int g_nCalls = 0; static long g_nRoom = 0, g_nBefore = 0;
++int PKCTRArray::IsArray() { return 0; }  int PKCTRArray::IsTree() { return 0; }  void PKCTRArray::MorphToArray(void*) { }  void PKCTRArray::MorphToTree(void*) { }  void PKCTRArray::Reserve(long count) { ++g_nCalls; g_nRoom = count; g_nBefore = (Entries != 0) + Capacity + Count; Capacity = count; }
++void PKCTRArray::Add(void*, void*) { }  void PKCTRArray::Remove(void*, void*) { }  void* PKCTRArray::Find(void*, const void*) { return 0; }  void* PKCTRArray::FindByKey(void*, const void*) { return 0; }
++void* PKCTRArray::GetItemByIndex(long) { return 0; }  long PKCTRArray::GetCount() { return 0; }  void* PKCTRArray::GetFirst() { return 0; }  void* PKCTRArray::GetLast() { return 0; }  void PKCTRArray::ForEach(void*) { }
++PKCTRArray::~PKCTRArray() { }
++static int Check()
++{
++    static long raw[6]; std::memset(raw, 0x5a, sizeof raw);
++    PKCTRArray* array = new (raw) PKCTRArray(12);
++    if (g_nCalls != 1 || g_nRoom != 12) return 1;
++    if (g_nBefore != 0) return 2;
++    if (Raw(array)[1] != 0 || Raw(array)[2] != 12 || Raw(array)[3] != 0) return 3;
++    if (raw[4] != 0x5a5a5a5a) return 4;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c32ba0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c32ba0_TEST FAIL step %d\n", step); return 1; }
+     std::printf("00c32ba0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
+index 1ade7c5f18..216f90c5a3 100644
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp
+@@ -1,2 +1,40 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c32f10\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C32F10: slot 14 of PKCTRArray: the destructor always runs, the object is freed only when bit 0 of the flags is set.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#define FABLE_RETAIL_PKCTRARRAY_CTOR
++#include "../src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp"
++static bool g_bNoMemory = false; static unsigned int g_nSize = 0; static void* g_freed[8]; static int g_nFreed = 0;
++void* __cdecl operator new(unsigned int size) { g_nSize = size; return g_bNoMemory ? 0 : std::malloc(size); }
++void __cdecl operator delete(void* block) { if (block && g_nFreed < 8) g_freed[g_nFreed++] = block; }        // records the block and keeps it, so it can be looked at
++static int g_nBreaks = 0, g_nLines = 0; static char g_szLine[256]; static char g_szSent[256];
++static char g_nil[1] = { 0 }; char* _afxPchNil = g_nil;
++static void __fastcall Sink(const char* message) { ++g_nLines; std::strcpy(g_szSent, message); }
++PFNASSERTHOOK g_pfnAssertHook = Sink;
++CDebugBreak::CDebugBreak() { ++g_nBreaks; }
++CString::~CString() { }
++CString& __fastcall CString::operator<<(const char* text) { std::strcat(g_szLine, text); m_pchData = g_szLine; return *this; }
++CString& __fastcall CString::operator<<(long value) { std::sprintf(g_szLine + std::strlen(g_szLine), "%ld", value); m_pchData = g_szLine; return *this; }
++static long* Raw(void* object) { return static_cast<long*>(object); }      // Entries is word 1, Capacity 2, Count 3
++int PKCTRArray::IsArray() { return 0; }  int PKCTRArray::IsTree() { return 0; }  void PKCTRArray::MorphToArray(void*) { }  void PKCTRArray::MorphToTree(void*) { }  void PKCTRArray::Reserve(long) { }
++void PKCTRArray::Add(void*, void*) { }  void PKCTRArray::Remove(void*, void*) { }  void* PKCTRArray::Find(void*, const void*) { return 0; }  void* PKCTRArray::FindByKey(void*, const void*) { return 0; }
++void* PKCTRArray::GetItemByIndex(long) { return 0; }  long PKCTRArray::GetCount() { return 0; }  void* PKCTRArray::GetFirst() { return 0; }  void* PKCTRArray::GetLast() { return 0; }  void PKCTRArray::ForEach(void*) { }
++PKCTRArray::PKCTRArray(unsigned int) : Entries((void**)std::malloc(16)), Capacity(4), Count(0) { }      // the real one is 0x00C32BA0
++static int Check()
++{
++    PKCTRArray* a = new PKCTRArray(4); void* entries = (void*)Raw(a)[1];
++    PKCContainer_00c17b70* asBase = a;
++    asBase->~PKCContainer_00c17b70();                                  // through slot 14 with flags 0
++    if (g_nFreed != 1 || g_freed[0] != entries || Raw(a)[1] != 0) return 1;
++    a = new PKCTRArray(4); entries = (void*)Raw(a)[1]; asBase = a;
++    delete asBase;                                                     // through slot 14 with flags 1
++    if (g_nFreed != 3 || g_freed[1] != entries || g_freed[2] != a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c32f10_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c32f10\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80_test.cpp b/rebuild/tests/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80_test.cpp
+index 01c546520d..47bb907917 100644
+--- a/rebuild/tests/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80_test.cpp
++++ b/rebuild/tests/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80_test.cpp
+@@ -1,40 +1,27 @@
++// Behaviour test for 0x00C32B80: PKCTRArray::Reserve grows the array by what is missing, and only then; the compare is unsigned.
+ #include <cstdio>
+-
+-class CUserProfileManager
+-{ public:
+-    int   m_0;
+-    int   m_4;
+-    unsigned int m_8;
+-
+-    void Sibling_00c32950(unsigned int pos);
+-    void CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int pos);
+-};
+-
+-static unsigned int g_last = 0xFFFFFFFF;
+-static int g_called = 0;
+-
+-void CUserProfileManager::Sibling_00c32950(unsigned int pos)
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp"
++static int g_nCalls = 0; static unsigned long g_nExtra = 0;
++void PKCTRArray::ResizeAllocation(unsigned long extra) { ++g_nCalls; g_nExtra = extra; }
++static int Check()
+ {
+-    g_called = 1;
+-    g_last = pos;
++    long raw[4] = { 0, 0, 100, 60 };
++    PKCTRArray* array = reinterpret_cast<PKCTRArray*>(raw);
++    array->PKCTRArray::Reserve(40); array->PKCTRArray::Reserve(100);
++    if (g_nCalls) return 1;
++    array->PKCTRArray::Reserve(130);
++    if (g_nCalls != 1 || g_nExtra != 30) return 2;
++    array->PKCTRArray::Reserve(-1);
++    if (g_nCalls != 2 || g_nExtra != 0xffffffffUL - 100) return 3;
++    if (raw[2] != 100 || raw[3] != 60) return 4;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CUserProfileManager o;
+-    o.m_0 = 0; o.m_4 = 0; o.m_8 = 100;
+-
+-    g_called = 0; g_last = 0xFFFFFFFF;
+-    o.CaptureBackBufferForUIBackgroundIfNonExistant(100);
+-    if (g_called != 0) { printf("FAIL early\n"); return 1; }
+-
+-    o.CaptureBackBufferForUIBackgroundIfNonExistant(50);
+-    if (g_called != 0) { printf("FAIL early2\n"); return 1; }
+-
+-    g_called = 0; g_last = 0xFFFFFFFF;
+-    o.CaptureBackBufferForUIBackgroundIfNonExistant(150);
+-    if (g_called != 1 || g_last != 50) { printf("FAIL sub\n"); return 1; }
+-
+-    printf("PROFILE_CAPTURE_OK\n");
++    int step = Check();
++    if (step) { std::printf("00c32b80_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c32b80\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c32130_00c32130_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c32130_00c32130_test.cpp
+index 12112e28e9..77ee8ecc83 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c32130_00c32130_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c32130_00c32130_test.cpp
+@@ -1,2 +1,20 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c32130\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C32130: PKCTRArray::IsArray answers 1 and touches nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c3/gapscan_sub00c32130_00c32130.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    int answer = reinterpret_cast<PKCTRArray*>(raw + 8)->PKCTRArray::IsArray();
++    if (answer != 1) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c32130_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c32130\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c32140_00c32140_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c32140_00c32140_test.cpp
+index c0b62502ef..cd5cfb9430 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c32140_00c32140_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c32140_00c32140_test.cpp
+@@ -1,2 +1,20 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c32140\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C32140: PKCTRArray::IsTree answers 0 and touches nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c3/gapscan_sub00c32140_00c32140.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    int answer = reinterpret_cast<PKCTRArray*>(raw + 8)->PKCTRArray::IsTree();
++    if (answer != 0) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c32140_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c32140\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c32150_00c32150_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c32150_00c32150_test.cpp
+index 4e9c07a34d..9f23ac924f 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c32150_00c32150_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c32150_00c32150_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c32150\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C32150: PKCTRArray::MorphToArray does nothing.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c3/gapscan_sub00c32150_00c32150.cpp"
++static int Check()
++{
++    static unsigned char raw[64]; std::memset(raw, 0x5a, sizeof raw);
++    long argument = 77;
++    reinterpret_cast<PKCTRArray*>(raw + 8)->PKCTRArray::MorphToArray(&argument);
++    if (argument != 77) return 1;
++    for (int i = 0; i < 64; ++i) if (raw[i] != 0x5a) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c32150_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c32150\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c325e0_00c325e0_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c325e0_00c325e0_test.cpp
+index 1ed38f5734..1215767ad8 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c325e0_00c325e0_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c325e0_00c325e0_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c325e0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C325E0: PKCTRArray::GetCount answers the word at +0x0C.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "../src/compiled/00/c3/gapscan_sub00c325e0_00c325e0.cpp"
++static int Check()
++{
++    long raw[8] = { 1, 2, 3, 41, 5, 6, 7, 8 };
++    if (reinterpret_cast<PKCTRArray*>(raw)->PKCTRArray::GetCount() != 41 || raw[3] != 41) return 1;
++    raw[3] = 0;
++    if (reinterpret_cast<PKCTRArray*>(raw)->PKCTRArray::GetCount() != 0) return 2;
++    if (raw[0] != 1 || raw[1] != 2 || raw[2] != 3 || raw[4] != 5) return 3;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c325e0_TEST FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c325e0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0_test.cpp b/rebuild/tests/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0_test.cpp
+index d03432bb7b..ae1162df4b 100644
+--- a/rebuild/tests/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0_test.cpp
++++ b/rebuild/tests/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0_test.cpp
+@@ -1,17 +1,44 @@
++// Behaviour test for 0x00C32BF0: PKCTRArray::~PKCTRArray frees the entries once and clears the pointer; items still in it are one logged line and a break.
+ #include <cstdio>
+-#include <new>
+-#include <cstring>
+-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
+-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
+-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber(LINE)->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
+ #include <cstdlib>
+-static int g_free = 0; static void Free(void* p) { ++g_free; std::free(p); } struct Bs { virtual void v0() {} ~Bs() {} };
+-struct X : Bs { void* data; long m8; long count; ~X() { if (count) WARN(".\\PKCTRArray.cpp", 59, "Error: this array collection still has items in it!"); if (data) { Free(data); data = 0; } } };
+-static bool Check() { X* x = new X; x->count = 0; x->data = std::malloc(4); delete x; if (g_lines || g_free != 1) return false; X* y = new X; y->count = 2; y->data = 0; delete y; return g_lines == 1 && g_trace == 1 && g_free == 1 && std::strstr(g_buf, "(59) : Error: this array") != 0; }
+-
++#include <cstring>
++#define FABLE_RETAIL_PKCTRARRAY_CTOR
++#include "../src/compiled/00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp"
++static bool g_bNoMemory = false; static unsigned int g_nSize = 0; static void* g_freed[8]; static int g_nFreed = 0;
++void* __cdecl operator new(unsigned int size) { g_nSize = size; return g_bNoMemory ? 0 : std::malloc(size); }
++void __cdecl operator delete(void* block) { if (block && g_nFreed < 8) g_freed[g_nFreed++] = block; }        // records the block and keeps it, so it can be looked at
++static int g_nBreaks = 0, g_nLines = 0; static char g_szLine[256]; static char g_szSent[256];
++static char g_nil[1] = { 0 }; char* _afxPchNil = g_nil;
++static void __fastcall Sink(const char* message) { ++g_nLines; std::strcpy(g_szSent, message); }
++PFNASSERTHOOK g_pfnAssertHook = Sink;
++CDebugBreak::CDebugBreak() { ++g_nBreaks; }
++CString::~CString() { }
++CString& __fastcall CString::operator<<(const char* text) { std::strcat(g_szLine, text); m_pchData = g_szLine; return *this; }
++CString& __fastcall CString::operator<<(long value) { std::sprintf(g_szLine + std::strlen(g_szLine), "%ld", value); m_pchData = g_szLine; return *this; }
++static long* Raw(void* object) { return static_cast<long*>(object); }      // Entries is word 1, Capacity 2, Count 3
++int PKCTRArray::IsArray() { return 0; }  int PKCTRArray::IsTree() { return 0; }  void PKCTRArray::MorphToArray(void*) { }  void PKCTRArray::MorphToTree(void*) { }  void PKCTRArray::Reserve(long) { }
++void PKCTRArray::Add(void*, void*) { }  void PKCTRArray::Remove(void*, void*) { }  void* PKCTRArray::Find(void*, const void*) { return 0; }  void* PKCTRArray::FindByKey(void*, const void*) { return 0; }
++void* PKCTRArray::GetItemByIndex(long) { return 0; }  long PKCTRArray::GetCount() { return 0; }  void* PKCTRArray::GetFirst() { return 0; }  void* PKCTRArray::GetLast() { return 0; }  void PKCTRArray::ForEach(void*) { }
++PKCTRArray::PKCTRArray(unsigned int) : Entries((void**)std::malloc(16)), Capacity(4), Count(0) { }      // the real one is 0x00C32BA0
++static int Check()
++{
++    PKCTRArray* a = new PKCTRArray(4); void* entries = (void*)Raw(a)[1];
++    a->PKCTRArray::~PKCTRArray();
++    if (g_nFreed != 1 || g_freed[0] != entries || Raw(a)[1] != 0) return 1;
++    if (g_nLines || g_nBreaks) return 2;
++    a = new PKCTRArray(4); entries = (void*)Raw(a)[1]; Raw(a)[3] = 2;
++    a->PKCTRArray::~PKCTRArray();
++    if (g_nLines != 1 || g_nBreaks != 1 || g_nFreed != 2 || g_freed[1] != entries) return 3;
++    if (std::strcmp(g_szSent, ".\\PKCTRArray.cpp(59) : Error: this array collection still has items in it!\n")) return 4;
++    a = new PKCTRArray(4); Raw(a)[1] = 0;
++    a->PKCTRArray::~PKCTRArray();
++    if (g_nFreed != 2 || g_nLines != 1) return 5;
++    return 0;
++}
+ int main()
+ {
+-    if (!Check()) { std::printf("00c32bf0_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c32bf0_TEST FAIL step %d\n", step); return 1; }
+     std::printf("00c32bf0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

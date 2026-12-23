@@ -35,7 +35,7 @@ The table 0x012B2DEC has 15 slots; 14 were landed as PKCTRMorphable before this 
 
 **Left open, on purpose.** 0x00C32BF0, the array's destructor, still gives the table 0x012B2DB0 a second name, and the constructors of the tree and the array, 0x00C194F0 and 0x00C32BA0, are bound here by their header names while their own rows have others. The next kit, NE3_CONTAINERS_1, takes these three.
 
-**Tracker.** Six moves to agree_descriptive: the five functions and the table 0x012B2DEC.
+**Tracker.** Nine moves: to agree_descriptive 0x00C17B10, 0x00C185B0, 0x00C18A20 and the table 0x012B2DEC; to agree_std the five unwind funclets of the first two. 0x00C17AD0 and 0x00C17AF0 stay stand-ins in the tracker, because the class name PKCContainer_00c17b70 holds an address.
 
 ## Landing
 - Queue subject: `land: the container inside every libpk list is PKCTRMorphable, not CPixelShaderData, with its 28 callers (NE3_MORPHABLE_1)`
