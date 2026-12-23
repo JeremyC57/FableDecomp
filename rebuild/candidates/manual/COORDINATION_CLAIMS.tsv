@@ -3563,3 +3563,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01210C08	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
 2026-12-23	A	0x01210C13	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
 2026-12-23	B	00669df0,0066a1c0	naming	claimed	correction kit of equal container functions (clear and destructor pairs)
+2026-12-23	B	0088ea50,00890710,00896a30,0089ac10,0089bcd0,0089bd90,0089d970,0089dc70,0089dd30,008a0cb0,008a1890,00d1e3e0,00eff930	naming	released	to C for the script class tables (research RS1, groups G09 and G00_NAMES_HELD_B)
