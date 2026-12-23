@@ -1,0 +1,16 @@
+# leaf ??4?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$__copy@PBVCExplosionRing@@PAV1@H@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@VCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCExplosionRing@@@std@@YAXPAVCExplosionRing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__copy_ptrs@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__uninitialized_copy@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0@Z

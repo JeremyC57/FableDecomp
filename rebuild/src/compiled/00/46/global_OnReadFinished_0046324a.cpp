@@ -1,22 +1,10 @@
+// std::vector<std::pair<EReactionSpeechType, long> >::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
+// Leaf: ?_M_clear@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046324A, 14 bytes, thiscall; size TU
+// Identity: its only caller is operator= 0x00463169 of this vector; CSimVoice::operator= 0x0046313E calls it for the map Voices (Ego_r.pdb).
+// Callees: free 0x00BFEA14.
 #include "rebuild_abi.h"
-// Leaf: OnReadFinished
-
-// 0x0046324a  CActiveFile::OnReadFinished (14 bytes)
-// mov eax,[ecx]; test eax,eax; je end; push eax; call <free>; pop ecx; ret
-//
-// Pattern: if (this->m_ptr) operator delete(this->m_ptr);
-// The callee is cdecl (single arg cleaned by `pop ecx`), address relocation-masked.
-
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-struct CActiveFile_46324a {
-    void* m_ptr; // +0x00
-};
-
-void __fastcall OnReadFinished_46324a(CActiveFile_46324a* thisptr)
-{
-    void* p = thisptr->m_ptr;
-    if (p) {
-        free(p);
-    }
-}
+#include "stlport/fable_containers.h"
+#include "engine/EReactionSpeechType.h"
+#pragma optimize("s", on)
+template void std::vector<std::pair<EReactionSpeechType, long> >::_M_clear();

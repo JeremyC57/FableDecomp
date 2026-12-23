@@ -17,5 +17,11 @@ public:
     bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const;                // 0x0081AE50
 private:
     CVectorMap<unsigned long, CEntry, CKeyPairCompareLess<unsigned long, CEntry> > Morphs;
+#ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+    // Opt-in (row 0x004E6F0B CHeroMorphDef::operator=): the member-wise assignment expanded at the call, as FABLE_RETAIL_CVECTORMAP_ASSIGN
+    // does for the map; left implicit, VC7.1 calls it out of line under optimize("s"), and Fable.exe has no such function.
+public:
+    FABLE_FORCEINLINE CSkeletalMorphs& operator=(const CSkeletalMorphs& other) { Morphs = other.Morphs; return *this; }
+#endif
 };
 #endif

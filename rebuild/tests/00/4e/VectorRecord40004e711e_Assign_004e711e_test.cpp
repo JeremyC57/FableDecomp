@@ -1,63 +1,79 @@
-#include "fable_compiler.h"
-#include <assert.h>
+// Behaviour test for 0x004E711E std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
+// Links with the row's object: operator= is declared only; _M_allocate_and_copy and _M_clear are counting stubs.
 #include <stdio.h>
-#include <stdlib.h>
-// BEGIN exact source snapshot SHA256 8e2b1e350b954a81b9e2a2d83be832e02a9b940af32a04789d4ba90e1637636a
-// 004e711e Vector<Record40_004e711e>::Assign
-// Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 004e711e reads vector pointers at +0,+4,+8; signed pointer differences divide by 40. Element identity remains uncertain.
-#include <stddef.h>
-#include <new>
-struct Payload_004e711e {unsigned word[9];};
-struct Record40_004e711e {
- unsigned first; Payload_004e711e payload;
- Record40_004e711e() {}
- FABLE_FORCEINLINE Record40_004e711e(const Record40_004e711e& other):first(other.first),payload(other.payload) {}
-};
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
-  return result;
- }
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    Copy(other.begin_,other.end_,begin_);
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<Record40_004e711e>& Vector<Record40_004e711e>::Assign(const Vector<Record40_004e711e>&);
+#include <string.h>
 
-// END exact source snapshot
-template<class T> T* Vector<T>::AllocateCopy(unsigned n,const T* first,const T* last) { T* out=(T*)malloc(n*sizeof(T)); Construct(first,last,out); return out; }
-template<class T> void Vector<T>::Dispose() { free(begin_); }
-int main() {
- Record40_004e711e data[3]; for(int i=0;i<3;++i) {data[i].first=10+i;for(int j=0;j<9;++j)data[i].payload.word[j]=100+i+j;}
- Vector<Record40_004e711e> source={data,data+3,data+3};
- Vector<Record40_004e711e> target={(Record40_004e711e*)malloc(sizeof(Record40_004e711e)),0,0}; target.end_=target.begin_;target.limit_=target.begin_+1;
- assert(&target.Assign(source)==&target); assert(target.end_-target.begin_==3);assert(target.begin_[2].first==12);assert(target.begin_[1].payload.word[0]==101);
- Record40_004e711e* saved=target.begin_; target.Assign(target);assert(target.begin_==saved);
- source.end_=data+1;target.Assign(source); assert(target.end_-target.begin_==1);assert(target.begin_[0].first==10);
- source.end_=data+3;target.Assign(source); assert(target.end_-target.begin_==3);assert(target.begin_[2].payload.word[0]==102);
- source.end_=source.begin_;target.Assign(source);assert(target.end_==target.begin_);free(target.begin_);
- puts("004e711e_TEST PASS");return 0;
+enum EHeroMorphType { };
+class CParticleMorphs { public: class CEntry { public: unsigned long Words[9]; }; };
+namespace std {
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    vector& operator=(const vector&);
+protected:
+    template <class _ForwardIter> _Tp* _M_allocate_and_copy(unsigned int, _ForwardIter, _ForwardIter);
+    void _M_clear();
+};
+}
+typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> Element;
+typedef char ElementSize[sizeof(Element) == 40 ? 1 : -1];
+
+static int g_allocated = 0, g_cleared = 0;
+static Element g_block[3];
+namespace std {
+template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
+template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(unsigned int n, const Element* first, const Element* last)
+{
+    ++g_allocated;
+    if (n != 3 || last - first != 3) return 0;
+    memcpy(g_block, first, sizeof(g_block));
+    return g_block;
+}
+template <> void vector<Element>::_M_clear() { ++g_cleared; }
+}
+
+static void Fill(Element* p, int n, int seed)
+{
+    unsigned char* b = (unsigned char*)p;
+    for (unsigned int i = 0; i < n * sizeof(Element); ++i) b[i] = (unsigned char)(seed + i * 5);
+}
+static bool Same(const std::vector<Element>& v, const Element* from, int n)
+{
+    return v._M_finish - v._M_start == n && memcmp(v._M_start, from, n * sizeof(Element)) == 0;
+}
+#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
+
+int main()
+{
+    static Element data[4], other[5], old[2];
+    std::vector<Element> source, target;
+    Fill(data, 4, 11);
+    source._M_start = data; source._M_finish = data + 3; source._M_end_of_storage = data + 4;
+
+    Fill(old, 2, 90);                                    // grow: two elements, room for two
+    target._M_start = old; target._M_finish = old + 2; target._M_end_of_storage = old + 2;
+    CHECK(&(target = source) == &target);
+    CHECK(g_allocated == 1 && g_cleared == 1 && target._M_start == g_block && target._M_end_of_storage == g_block + 3 && Same(target, data, 3));
+
+    target = target;                                     // self assignment
+    CHECK(g_allocated == 1 && g_cleared == 1 && Same(target, data, 3));
+
+    Fill(other, 5, 40);                                  // shrink: five elements, three remain
+    Element fourth = other[3];
+    target._M_start = other; target._M_finish = other + 5; target._M_end_of_storage = other + 5;
+    target = source;
+    CHECK(target._M_start == other && target._M_end_of_storage == other + 5 && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
+
+    Fill(other, 5, 40);                                  // fill in place: one element, room for five
+    target._M_finish = other + 1;
+    target = source;
+    CHECK(target._M_start == other && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
+    CHECK(g_allocated == 1 && g_cleared == 1);
+
+    printf("004e711e_TEST PASS\n");
+    return 0;
 }

@@ -1,0 +1,6 @@
+# leaf ??4CEngineGraphicVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CEngineGraphicVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@CEngineGraphicVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCEngineGraphic@@PAV1@H@@YAPAVCEngineGraphic@@PBV0@0PAV0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCEngineGraphic@@PAV1@@@YAPAVCEngineGraphic@@PBV0@0PAV0@@Z

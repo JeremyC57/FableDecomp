@@ -1,0 +1,14 @@
+??$_Construct@VCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@ABV1@@Z
+??$_Destroy@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0@Z
+??$_Destroy@VCExplosionRing@@@std@@YAXPAVCExplosionRing@@@Z
+??$__copy@PBVCExplosionRing@@PAV1@H@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@00@Z
+??$__destroy_aux@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QBEIXZ
+?size@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QBEIXZ

@@ -1,44 +1,39 @@
-// 004e711e Vector<Record40_004e711e>::Assign
-// Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 004e711e reads vector pointers at +0,+4,+8; signed pointer differences divide by 40. Element identity remains uncertain.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include <new>
-struct Payload_004e711e {unsigned word[9];};
-struct Record40_004e711e {
- unsigned first; Payload_004e711e payload;
- Record40_004e711e() {}
- FABLE_FORCEINLINE Record40_004e711e(const Record40_004e711e& other):first(other.first),payload(other.payload) {}
-};
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
-  return result;
- }
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    Copy(other.begin_,other.end_,begin_);
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<Record40_004e711e>& Vector<Record40_004e711e>::Assign(const Vector<Record40_004e711e>&);
+// std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::operator=(const vector&) -- STLport 4.6 _vector.c: reallocate when the source outgrows the capacity, else copy over the live elements and construct the tail; returns *this
+// Leaf: ??4?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E711E, 333 bytes, thiscall, `ret 4`; size TU
+// Identity: CHeroMorphDef::operator= 0x004E6F0B calls it at +0x48 and +0x58, ParticleMorphs and IdleParticleMorphs (Ego_r.pdb); the element has 40 bytes.
+// Callees: _M_allocate_and_copy 0x004E7279 and _M_clear 0x004E726B, both out of line.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was Assign of a made-up class Vector<Record40_004e711e>.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+#pragma optimize("s", on)
+template std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >& std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::operator=(const std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >&);

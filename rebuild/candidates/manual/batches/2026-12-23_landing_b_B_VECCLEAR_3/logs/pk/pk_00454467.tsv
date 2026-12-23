@@ -1,0 +1,16 @@
+# leaf ??4?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCDegradableInfo@@PAV1@H@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@VCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$__copy_ptrs@PBVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0@Z

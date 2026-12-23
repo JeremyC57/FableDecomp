@@ -1,0 +1,16 @@
+# leaf ??4?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$__copy@PBVCMusicSetEntry@@PAV1@H@std@@YAPAVCMusicSetEntry@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCMusicSetEntry@@V1@@std@@YAXPAVCMusicSetEntry@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$__copy_ptrs@PBVCMusicSetEntry@@PAV1@@std@@YAPAVCMusicSetEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PBVCMusicSetEntry@@PAV1@@std@@YAPAVCMusicSetEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCMusicSetEntry@@V1@@std@@YAXPAVCMusicSetEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@0@Z

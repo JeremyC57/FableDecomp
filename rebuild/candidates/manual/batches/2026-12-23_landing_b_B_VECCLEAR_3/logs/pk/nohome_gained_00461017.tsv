@@ -1,0 +1,14 @@
+??$_Construct@VCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@ABV1@@Z
+??$_Destroy@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0@Z
+??$_Destroy@VCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@@Z
+??$__copy@PBVCReverbEnvironmentEntry@@PAV1@H@std@@YAPAVCReverbEnvironmentEntry@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCReverbEnvironmentEntry@@PAV1@@std@@YAPAVCReverbEnvironmentEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@00@Z
+??$__destroy_aux@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCReverbEnvironmentEntry@@PAV1@@std@@YAPAVCReverbEnvironmentEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QBEIXZ
+?size@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QBEIXZ

@@ -1,27 +1,10 @@
+// std::vector<CRGBColour>::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
+// Leaf: ?_M_clear@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045BBB7, 14 bytes, thiscall; size TU
+// Identity: its only caller is operator= 0x0045BAAA of this vector; def copies call it for their colour vectors (0x0046CE2D five times, 0x0045A159, 0x0082CAC0, 0x0082CD00).
+// Callees: free 0x00BFEA14.
 #include "rebuild_abi.h"
-// Leaf: OnReadFinished
-
-// 0x0045bbb7 CActiveFile::OnReadFinished (__fastcall, modeled as __fastcall)
-// Disasm:
-//   mov eax,[ecx]     ; load first member
-//   test eax,eax
-//   je  end
-//   push eax
-//   call <freefn>     ; some free/cdecl callee taking the pointer
-//   pop  ecx
-//   ret
-
-struct CActiveFile
-{
-    void* field_0;
-};
-
-// Relocation-masked callee; takes the member pointer.
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
-{
-    void* p = thisptr->field_0;
-    if (p)
-        free(p);
-}
+#include "stlport/fable_containers.h"
+#include "engine/CRGBColour.h"
+#pragma optimize("s", on)
+template void std::vector<CRGBColour>::_M_clear();

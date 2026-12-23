@@ -1,58 +1,60 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x00471DF4 std::vector<COpinionDeedReactionDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
+// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
 #include <stdio.h>
 
-struct CActiveFileReader;
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
 
-struct CActiveFile
-{
-    CActiveFileReader* m_reader; // +0x00
-    fable_i32          m_status; // +0x04
+class COpinionDeedReactionDef;
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_clear();
+};
+template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+}
+typedef COpinionDeedReactionDef Element;
+
+static int g_ranges = 0;
+static void* g_first = 0;
+static void* g_last = 0;
+namespace std {
+template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 99; }
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Clear() { _M_clear(); }
 };
 
-extern void FABLE_FASTCALL CActiveFileReader_Notify_00450aea(CActiveFileReader* thisptr,
-                                                    fable_i32 status,
-                                                    fable_u8* outByte);
-void FABLE_FASTCALL CActiveFile_OnReadFinished_471df4(CActiveFile* thisptr);
-
-static int g_notify = 0;
-static int g_release = 0;
-
-void FABLE_FASTCALL CActiveFileReader_Notify_00450aea(CActiveFileReader* thisptr,
-                                             fable_i32 status,
-                                             fable_u8* outByte)
+int main()
 {
-    (void)thisptr; (void)outByte;
-    g_notify = status;
-    if (outByte) *outByte = 0;
-}
+    static char block[64];
+    CTestVector v;
+    g_hook = 1;
+    v._M_start = (Element*)block;
+    v._M_finish = (Element*)(block + 48);
+    v._M_end_of_storage = (Element*)(block + 64);
+    v.Clear();
+    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
+    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
 
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* reader_v)
-{
-    if (!g_free_hook) return;
-    CActiveFileReader* reader = (CActiveFileReader*)reader_v;
-    (void)reader;
-    g_release += 1;
-}
-
-int main(void)
-{
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case 1: reader non-null -> notify + release called.
-    CActiveFile a;
-    a.m_reader = (CActiveFileReader*)0x1234;
-    a.m_status = 7;
-    CActiveFile_OnReadFinished_471df4(&a);
-
-    // Case 2: reader null -> notify called (with status), release NOT called.
-    CActiveFile b;
-    b.m_reader = (CActiveFileReader*)0;
-    b.m_status = 42;
-    CActiveFile_OnReadFinished_471df4(&b);
-
-    if (g_notify == 42 && g_release == 1)
-        printf("OK_471df4\n");
-    else
-        printf("FAIL_471df4 notify=%d release=%d\n", g_notify, g_release);
+    g_frees = 0;
+    g_ranges = 0;
+    v._M_start = 0;                          // no block
+    v._M_finish = 0;
+    v.Clear();
+    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
+    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
+    g_hook = 0;
+    printf("OK_471df4\n");
     return 0;
 }

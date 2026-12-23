@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCMusicEntry@@@std@@QAEXPAVCMusicEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCMusicEntry@@@std@@YAXPAVCMusicEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCMusicEntry@@@std@@YAXPAVCMusicEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCMusicEntry@@V1@@std@@YAXPAVCMusicEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCMusicEntry@@@std@@YAXPAVCMusicEntry@@0@Z

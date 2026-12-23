@@ -1,0 +1,5 @@
+# leaf ??4?$vector@VCRGBColour@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCRGBColour@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCRGBColour@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__copy@PBVCRGBColour@@PAV1@H@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@PBVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABU__false_type@0@@Z

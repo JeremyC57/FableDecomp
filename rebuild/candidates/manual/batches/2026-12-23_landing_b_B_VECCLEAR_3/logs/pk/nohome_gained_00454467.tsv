@@ -1,0 +1,14 @@
+??$_Construct@VCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@ABV1@@Z
+??$_Destroy@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0@Z
+??$_Destroy@VCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@@Z
+??$__copy@PBVCDegradableInfo@@PAV1@H@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@00@Z
+??$__destroy_aux@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ
+?size@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ

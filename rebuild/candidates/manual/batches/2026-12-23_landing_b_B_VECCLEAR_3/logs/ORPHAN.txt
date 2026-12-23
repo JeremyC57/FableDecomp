@@ -1,0 +1,62 @@
+orphan check: 57 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14336 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: 36266 landed candidate objects
+orphan check: preprocessor cache 36158 hits, 108 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36246 hits, 20 compiled ($S/orphan_cache)
+  ??4?$vector@VCRGBColour@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CAtmosBankEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CDegradableInfoVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CEngineGraphicVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CExplosionRingVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CMusicEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CMusicSetEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4COpinionDeedReactionDefVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CParticleMorphEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CReverbEnvironmentEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSkeletalMorphEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSoundBankEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CTextureMorphEntryVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4OpinionOffsetList@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4ReactionVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4WarningVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@URecord20_00460aca@@@@QAEPAURecord20_00460aca@@IPBU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@URecord40_004e711e@@@@QAEPAURecord40_004e711e@@IPBU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@URecord20_00460aca@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@URecord40_004e711e@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00440ba0@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFileReader_Notify_00450aea@@YIXPAUCActiveFileReader@@HPAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_OnReadFinished_471df4@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CReplaceableMeshDef_Copy@@YIXPAVCReplaceableMeshDef@@PAXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_004e5f70@Member28@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@URecord20_00460aca@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@URecord40_004e711e@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeStorage_00460ea7@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeStorage_00461009@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeStorage_004e70c1@@YIXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeStorage_004e740f@@YIXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished@@YIXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_46324a@@YIXPAUCActiveFile_46324a@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_004545ca@CFirstMemberOwner_004545ca@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_00456389@CFirstMemberOwner_00456389@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_0046117a@CFirstMemberOwner_0046117a@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_004e3088@CFirstMemberOwner_004e3088@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_004e60ca@CFirstMemberOwner_004e60ca@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCRGBColour@@@std@@QAEPAVCRGBColour@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CDegradableInfoVector@@QAEPAVCDegradableInfo@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CEngineGraphicVector@@QAEPAVCEngineGraphic@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CExplosionRingVector@@QAEPAVCExplosionRing@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CMusicEntryVector@@QAEPAVCMusicEntry@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CMusicSetEntryVector@@QAEPAVCMusicSetEntry@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@COpinionDeedReactionDefVector@@QAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CReverbEnvironmentEntryVector@@QAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CSkeletalMorphEntryVector@@QAEPAUCSkeletalMorphEntry@@IPBU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@CTextureMorphEntryVector@@QAEPAVCTextureMorphEntry@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CDegradableInfoVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CEngineGraphicVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CExplosionRingVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CMusicEntryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CMusicSetEntryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@COpinionDeedReactionDefVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CReverbEnvironmentEntryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CSkeletalMorphEntryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CTextureMorphEntryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

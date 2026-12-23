@@ -1,31 +1,48 @@
-#include "rebuild_abi.h"
-#include <cstdio>
+// Behaviour test for 0x0045BBB7 std::vector<CRGBColour>::_M_clear(): the block is freed once, and an empty vector frees nothing.
+// Links with the row's object: the member is declared only; free is the hooked stub below.
+#include <stdio.h>
 
-struct CActiveFile { void* field_0; };
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
 
-static int g_called = 0;
-static void* g_arg = 0;
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return; g_called++; g_arg = p; }
+class CRGBColour;
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_clear();
+};
+}
+typedef CRGBColour Element;
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
+class CTestVector : public std::vector<Element> {
+public:
+    void Clear() { _M_clear(); }
+};
 
 int main()
 {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // null member -> no call
-    CActiveFile a; a.field_0 = 0;
-    CActiveFile_OnReadFinished(&a);
-    // non-null member -> call with the pointer
-    int dummy = 42;
-    CActiveFile b; b.field_0 = &dummy;
-    CActiveFile_OnReadFinished(&b);
+    static char block[64];
+    CTestVector v;
+    g_hook = 1;
+    v._M_start = (Element*)block;
+    v._M_finish = (Element*)(block + 48);
+    v._M_end_of_storage = (Element*)(block + 64);
+    v.Clear();
+    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
 
-    if (g_called == 1 && g_arg == &dummy)
-        printf("OK_0045bbb7\n");
-    else
-        printf("FAIL_0045bbb7\n");
+    g_frees = 0;
+    v._M_start = 0;                          // no block
+    v._M_finish = 0;
+    v.Clear();
+    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
+    g_hook = 0;
+    printf("OK_0045bbb7\n");
     return 0;
 }

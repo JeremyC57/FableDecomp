@@ -1,0 +1,5 @@
+# leaf ?_M_clear@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@QAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCEmbeddedHighlight@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@0@Z

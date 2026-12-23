@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCExplosionRing@@@std@@QAEXPAVCExplosionRing@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCExplosionRing@@@std@@YAXPAVCExplosionRing@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0@Z

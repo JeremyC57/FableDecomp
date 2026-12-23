@@ -1,0 +1,7 @@
+# leaf ??4CTextureMorphEntryVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CTextureMorphEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CTextureMorphEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@CTextureMorphEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCTextureMorphEntry@@PAV1@H@@YAPAVCTextureMorphEntry@@PBV0@0PAV0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$__uninitialized_copy@PBVCTextureMorphEntry@@PAV1@@@YAPAVCTextureMorphEntry@@PBV0@0PAV0@@Z

@@ -1,68 +1,77 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#pragma pack(push, 2)
-class CEngineGraphic { public:                        // PDB: 14 bytes, 2-byte packed (3 dwords + a word)
-    unsigned long BankIndex;                   // +0x00
-    float         AnimStep;                    // +0x04
-    float         RenderSizeX;                 // +0x08
-    bool          AdditiveAlpha;               // +0x0c
-    unsigned char Type;                        // +0x0d
-};
-#pragma pack(pop)
+// Behaviour test for 0x004E5F70 std::vector<CEngineGraphic>::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
+// Links with the row's object: operator= is declared only; _M_allocate_and_copy and _M_clear are counting stubs.
+#include <stdio.h>
+#include <string.h>
 
-struct CEngineGraphicVector {
-    typedef CEngineGraphic* pointer;
-    typedef const CEngineGraphic* const_pointer;
-    pointer _M_start, _M_finish, _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    pointer _M_allocate_and_copy(unsigned int n, const_pointer f, const_pointer l)
-    { pointer b = n ? (CEngineGraphic*)std::malloc(n * sizeof(CEngineGraphic)) : 0; for (pointer d = b; f != l; ++f, ++d) new (d) CEngineGraphic(*f); return b; }
-    void _M_clear() { std::free(_M_start); }
-    CEngineGraphicVector& operator=(const CEngineGraphicVector& __x)
-    {
-        if (&__x != this) {
-            const unsigned int __xlen = __x.size();
-            if (__xlen > capacity()) {
-                pointer __tmp = _M_allocate_and_copy(__xlen, __x._M_start, __x._M_finish);
-                _M_clear(); _M_start = __tmp; _M_end_of_storage = _M_start + __xlen;
-            } else if (size() >= __xlen) {
-                pointer d = _M_start; for (const_pointer s = __x._M_start; s != __x._M_finish; ++s, ++d) *d = *s;
-            } else {
-                pointer d = _M_start; const_pointer s = __x._M_start;
-                for (; s != __x._M_start + size(); ++s, ++d) *d = *s;
-                for (; s != __x._M_finish; ++s, ++d) new (d) CEngineGraphic(*s);
-            }
-            _M_finish = _M_start + __xlen;
-        }
-        return *this;
-    }
+class CEngineGraphic { public: unsigned short Words[7]; };
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    vector& operator=(const vector&);
+protected:
+    template <class _ForwardIter> _Tp* _M_allocate_and_copy(unsigned int, _ForwardIter, _ForwardIter);
+    void _M_clear();
 };
-static void make(CEngineGraphicVector& v, unsigned int n, unsigned int cap, int seed)
-{
-    v._M_start = cap ? (CEngineGraphic*)std::malloc(cap * sizeof(CEngineGraphic)) : 0; v._M_finish = v._M_start + n; v._M_end_of_storage = v._M_start + cap;
-    for (unsigned int i = 0; i < n; ++i) std::memset(&v._M_start[i], seed + (int)i, sizeof(CEngineGraphic));
 }
-static bool same(const CEngineGraphicVector& a, const CEngineGraphicVector& b)
+typedef CEngineGraphic Element;
+typedef char ElementSize[sizeof(Element) == 14 ? 1 : -1];
+
+static int g_allocated = 0, g_cleared = 0;
+static Element g_block[3];
+namespace std {
+template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
+template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(unsigned int n, const Element* first, const Element* last)
 {
-    if (a.size() != b.size()) return false;
-    for (unsigned int i = 0; i < a.size(); ++i) if (std::memcmp(&a._M_start[i], &b._M_start[i], sizeof(CEngineGraphic))) return false;
-    return true;
+    ++g_allocated;
+    if (n != 3 || last - first != 3) return 0;
+    memcpy(g_block, first, sizeof(g_block));
+    return g_block;
 }
+template <> void vector<Element>::_M_clear() { ++g_cleared; }
+}
+
+static void Fill(Element* p, int n, int seed)
+{
+    unsigned char* b = (unsigned char*)p;
+    for (unsigned int i = 0; i < n * sizeof(Element); ++i) b[i] = (unsigned char)(seed + i * 5);
+}
+static bool Same(const std::vector<Element>& v, const Element* from, int n)
+{
+    return v._M_finish - v._M_start == n && memcmp(v._M_start, from, n * sizeof(Element)) == 0;
+}
+#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    CEngineGraphicVector a, b, c, d;
-    make(a, 2, 2, 1); make(b, 5, 5, 20);
-    a = b;                                   // grow: reallocate
-    if (!same(a, b) || a.capacity() != 5) { std::printf("004e5f70_TEST FAIL\n"); return 1; }
-    make(c, 1, 1, 40); a = c;                // shrink: copy over
-    if (!same(a, c) || a.capacity() != 5) { std::printf("004e5f70_TEST FAIL\n"); return 1; }
-    make(d, 4, 4, 60); a = d;                // within capacity: copy + construct tail
-    if (!same(a, d) || a.capacity() != 5) { std::printf("004e5f70_TEST FAIL\n"); return 1; }
-    a = a;
-    if (!same(a, d)) { std::printf("004e5f70_TEST FAIL\n"); return 1; }
-    std::printf("004e5f70_TEST PASS\n");
+    static Element data[4], other[5], old[2];
+    std::vector<Element> source, target;
+    Fill(data, 4, 11);
+    source._M_start = data; source._M_finish = data + 3; source._M_end_of_storage = data + 4;
+
+    Fill(old, 2, 90);                                    // grow: two elements, room for two
+    target._M_start = old; target._M_finish = old + 2; target._M_end_of_storage = old + 2;
+    CHECK(&(target = source) == &target);
+    CHECK(g_allocated == 1 && g_cleared == 1 && target._M_start == g_block && target._M_end_of_storage == g_block + 3 && Same(target, data, 3));
+
+    target = target;                                     // self assignment
+    CHECK(g_allocated == 1 && g_cleared == 1 && Same(target, data, 3));
+
+    Fill(other, 5, 40);                                  // shrink: five elements, three remain
+    Element fourth = other[3];
+    target._M_start = other; target._M_finish = other + 5; target._M_end_of_storage = other + 5;
+    target = source;
+    CHECK(target._M_start == other && target._M_end_of_storage == other + 5 && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
+
+    Fill(other, 5, 40);                                  // fill in place: one element, room for five
+    target._M_finish = other + 1;
+    target = source;
+    CHECK(target._M_start == other && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
+    CHECK(g_allocated == 1 && g_cleared == 1);
+
+    printf("004e5f70_TEST PASS\n");
     return 0;
 }

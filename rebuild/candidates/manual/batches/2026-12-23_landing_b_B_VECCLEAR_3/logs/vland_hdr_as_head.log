@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00454467   WARN RELOC_NAME: ??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z -> 00454586 labelled '_global::AllocateAndCopy_SElement28'
+00454467   RELOCATION_MATCH PASS   operator=
+00460a61   RELOCATION_MATCH PASS   operator=
+00471a77   RELOCATION_MATCH PASS   operator=
+004e2ecf   RELOCATION_MATCH PASS   operator=
+004e5f70   RELOCATION_MATCH PASS   operator=
+
+WINS: 5
+  00454467 RELOCATION_MATCH std::vector<CDegradableInfo>::??4?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00460a61 RELOCATION_MATCH CSoundDef::??4CSoundDef@@QAEAAV0@ABV0@@Z
+  00471a77 RELOCATION_MATCH COpinionDeedEffectsDef::??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z
+  004e2ecf RELOCATION_MATCH CExplosionDef::??4CExplosionDef@@QAEAAV0@ABV0@@Z
+  004e5f70 RELOCATION_MATCH std::vector<CEngineGraphic>::??4?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEAAV01@ABV01@@Z
+addr       parity           behav  name
+0045baaa   RELOCATION_MATCH PASS   operator=
+00460ea7   RELOCATION_MATCH PASS   _M_clear
+00471cc5   RELOCATION_MATCH PASS   operator=
+004e2f56   RELOCATION_MATCH PASS   operator=
+004e6f0b   RELOCATION_MATCH PASS   operator=
+
+WINS: 5
+  0045baaa RELOCATION_MATCH std::vector<CRGBColour>::??4?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00460ea7 RELOCATION_MATCH std::vector<CMusicEntry>::?_M_clear@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@IAEXXZ
+  00471cc5 RELOCATION_MATCH std::vector<COpinionDeedReactionDef>::??4?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004e2f56 RELOCATION_MATCH std::vector<CExplosionRing>::??4?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004e6f0b RELOCATION_MATCH CHeroMorphDef::??4CHeroMorphDef@@QAEAAV0@ABV0@@Z
+addr       parity           behav  name
+0045bbb7   RELOCATION_MATCH PASS   _M_clear
+00461009   RELOCATION_MATCH PASS   _M_clear
+00471df4   RELOCATION_MATCH PASS   _M_clear
+004e5f51   RELOCATION_MATCH PASS   Copy
+
+WINS: 4
+  0045bbb7 RELOCATION_MATCH std::vector<CRGBColour>::?_M_clear@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXXZ
+  00461009 RELOCATION_MATCH std::vector<CMusicSetEntry>::?_M_clear@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEXXZ
+  00471df4 RELOCATION_MATCH std::vector<COpinionDeedReactionDef>::?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ
+  004e5f51 RELOCATION_MATCH CReplaceableMeshDef::?Copy@CReplaceableMeshDef@@UAEXPBVCDefClassBase@@@Z

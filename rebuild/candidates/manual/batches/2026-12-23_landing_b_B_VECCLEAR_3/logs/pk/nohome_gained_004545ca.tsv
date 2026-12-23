@@ -1,0 +1,6 @@
+??$_Destroy@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0@Z
+??$_Destroy@VCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@@Z
+??$__destroy@PAVCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@00@Z
+??$__destroy_aux@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCDegradableInfo@@@std@@QAEXPAVCDegradableInfo@@I@Z

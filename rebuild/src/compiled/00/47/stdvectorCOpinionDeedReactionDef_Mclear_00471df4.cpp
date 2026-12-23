@@ -1,48 +1,16 @@
-#pragma optimize("s",on)
+// std::vector<COpinionDeedReactionDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
+// Leaf: ?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00471DF4, 35 bytes, thiscall; size TU
+// Identity: called by operator= 0x00471CC5 and _M_insert_overflow 0x0047978D of this vector; COpinionDeedEffectsDef::operator= 0x00471A77 calls it for Reaction (Ego_r.pdb).
+// Callees: __destroy_aux<COpinionDeedReactionDef*> 0x00450AEA, free 0x00BFEA14.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #include "rebuild_abi.h"
-
-// std::vector<COpinionDeedReactionDef>::_M_clear @ 0x00471df4
-//
-// thisptr (esi):
-//   +0x00  Reader*    m_reader   (object with a __fastcall member taking edx + &byte)
-//   +0x04  fable_i32  m_status   (loaded into edx -> __fastcall 2nd register arg)
-//
-// Retail disasm:
-//   push ecx                 ; reserve 1 dword local (byte buffer)
-//   push esi ; mov esi,ecx   ; save esi, esi = this
-//   mov edx,[esi+4]          ; edx = this->m_status
-//   mov ecx,[esi]            ; ecx = this->m_reader
-//   lea eax,[esp+7]          ; &localByte (high byte of reserved dword)
-//   push eax
-//   call Reader_Notify       ; __fastcall(reader, status, &localByte)
-//   mov esi,[esi]            ; r = this->m_reader
-//   test esi,esi ; je +      ; if (r)
-//   push esi ; call Release ; pop ecx   ; __cdecl release
-//   pop esi ; pop ecx ; ret
-
-struct CActiveFileReader;
-
-struct CActiveFile
-{
-    CActiveFileReader* m_reader; // +0x00
-    fable_i32          m_status; // +0x04
-};
-
-// __fastcall member on the reader, modeled as free __fastcall so edx carries m_status.
-extern void FABLE_FASTCALL CActiveFileReader_Notify_00450aea(CActiveFileReader* thisptr,
-                                                    fable_i32 status,
-                                                    fable_u8* outByte);
-
-// free release helper (single stack arg, __cdecl)
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void FABLE_FASTCALL CActiveFile_OnReadFinished_471df4(CActiveFile* thisptr)
-{
-    fable_u8 localByte;
-
-    CActiveFileReader_Notify_00450aea(thisptr->m_reader, thisptr->m_status, &localByte);
-
-    CActiveFileReader* r = thisptr->m_reader;
-    if (r)
-        free(r);
-}
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/COpinionDeedReactionDef.h"
+#pragma optimize("s", on)
+template void std::vector<COpinionDeedReactionDef>::_M_clear();

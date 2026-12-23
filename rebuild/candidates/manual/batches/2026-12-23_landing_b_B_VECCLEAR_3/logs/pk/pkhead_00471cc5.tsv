@@ -1,0 +1,7 @@
+# leaf ??4COpinionDeedReactionDefVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_Destroy@@YAXPAVCOpinionDeedReactionDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@COpinionDeedReactionDefVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@COpinionDeedReactionDefVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCOpinionDeedReactionDef@@PAV1@H@@YAPAVCOpinionDeedReactionDef@@PBV0@0PAV0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_copy@PBVCOpinionDeedReactionDef@@PAV1@@@YAPAVCOpinionDeedReactionDef@@PBV0@0PAV0@@Z

@@ -1,68 +1,80 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int g_live = 0;
+// Behaviour test for 0x00471CC5 std::vector<COpinionDeedReactionDef>::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
+// Links with the row's object: operator= is declared only. _M_allocate_and_copy, _M_clear and the element's copy constructor, assignment and virtual destructor are counting stubs.
+#include <stdio.h>
+
 class COpinionDeedReactionDef {
 public:
-    int value;
-    COpinionDeedReactionDef() : value(0) { ++g_live; }
-    COpinionDeedReactionDef(int v) : value(v) { ++g_live; }
-    COpinionDeedReactionDef(const COpinionDeedReactionDef& o) : value(o.value) { ++g_live; }
-    virtual ~COpinionDeedReactionDef() { --g_live; }
-    COpinionDeedReactionDef& operator=(const COpinionDeedReactionDef& o) { value = o.value; return *this; }
+    COpinionDeedReactionDef() { }
+    virtual ~COpinionDeedReactionDef();
+    unsigned long Words[19];
+    COpinionDeedReactionDef(const COpinionDeedReactionDef&);
+    COpinionDeedReactionDef& operator=(const COpinionDeedReactionDef&);
 };
-struct COpinionDeedReactionDefVector {
-    typedef COpinionDeedReactionDef* pointer;
-    typedef const COpinionDeedReactionDef* const_pointer;
-    pointer _M_start, _M_finish, _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    pointer _M_allocate_and_copy(unsigned int n, const_pointer f, const_pointer l)
-    { pointer b = n ? (pointer)std::malloc(n * sizeof(COpinionDeedReactionDef)) : 0; for (pointer d = b; f != l; ++f, ++d) new (d) COpinionDeedReactionDef(*f); return b; }
-    void _M_clear() { for (pointer p = _M_start; p != _M_finish; ++p) p->~COpinionDeedReactionDef(); std::free(_M_start); }
-    COpinionDeedReactionDefVector& operator=(const COpinionDeedReactionDefVector& __x)
-    {
-        if (&__x != this) {
-            const unsigned int __xlen = __x.size();
-            if (__xlen > capacity()) {
-                pointer __tmp = _M_allocate_and_copy(__xlen, __x._M_start, __x._M_finish);
-                _M_clear(); _M_start = __tmp; _M_end_of_storage = _M_start + __xlen;
-            } else if (size() >= __xlen) {
-                pointer d = _M_start; for (const_pointer s = __x._M_start; s != __x._M_finish; ++s, ++d) *d = *s;
-                for (; d != _M_finish; ++d) d->~COpinionDeedReactionDef();
-            } else {
-                pointer d = _M_start; const_pointer s = __x._M_start;
-                for (; s != __x._M_start + size(); ++s, ++d) *d = *s;
-                for (; s != __x._M_finish; ++s, ++d) new (d) COpinionDeedReactionDef(*s);
-            }
-            _M_finish = _M_start + __xlen;
-        }
-        return *this;
-    }
+typedef COpinionDeedReactionDef Element;
+typedef char ElementSize[sizeof(Element) == 80 ? 1 : -1];
+static int g_copied = 0, g_assigned = 0, g_destroyed = 0, g_allocated = 0, g_cleared = 0;
+static const Element* g_gone[8];
+Element::COpinionDeedReactionDef(const Element& other) { ++g_copied; Words[18] = other.Words[18]; }
+Element& Element::operator=(const Element& other) { ++g_assigned; Words[18] = other.Words[18]; return *this; }
+Element::~COpinionDeedReactionDef() { if (g_destroyed < 8) g_gone[g_destroyed] = this; ++g_destroyed; }
+
+static Element g_block[3];
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    vector& operator=(const vector&);
+protected:
+    template <class _ForwardIter> _Tp* _M_allocate_and_copy(unsigned int, _ForwardIter, _ForwardIter);
+    void _M_clear();
 };
-static void make(COpinionDeedReactionDefVector& v, unsigned int n, unsigned int cap, int seed)
+template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
+template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(unsigned int n, const Element* first, const Element* last)
 {
-    v._M_start = (COpinionDeedReactionDef*)std::malloc((cap ? cap : 1) * sizeof(COpinionDeedReactionDef));
-    v._M_finish = v._M_start + n; v._M_end_of_storage = v._M_start + cap;
-    for (unsigned int i = 0; i < n; ++i) new (&v._M_start[i]) COpinionDeedReactionDef(seed + (int)i);
+    ++g_allocated;
+    if (n != 3 || last - first != 3) return 0;
+    for (int i = 0; i < 3; ++i) g_block[i].Words[18] = first[i].Words[18];
+    return g_block;
 }
-static bool same(const COpinionDeedReactionDefVector& a, const COpinionDeedReactionDefVector& b)
+template <> void vector<Element>::_M_clear() { ++g_cleared; }
+}
+
+static bool Same(const std::vector<Element>& v, const Element* from, int n)
 {
-    if (a.size() != b.size()) return false;
-    for (unsigned int i = 0; i < a.size(); ++i) if (a._M_start[i].value != b._M_start[i].value) return false;
+    if (v._M_finish - v._M_start != n) return false;
+    for (int i = 0; i < n; ++i) if (v._M_start[i].Words[18] != from[i].Words[18]) return false;
     return true;
 }
+#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    COpinionDeedReactionDefVector a, b, c, d;
-    make(a, 2, 2, 1); make(b, 5, 5, 20); make(c, 1, 1, 40); make(d, 4, 4, 60);
-    int before = g_live;                         // 12 live
-    a = b;                                       // grow: 2 destroyed, 5 built
-    if (!same(a, b) || a.capacity() != 5 || g_live != before + 3) { std::printf("00471cc5_TEST FAIL\n"); return 1; }
-    a = c;                                       // shrink: 4 surplus destroyed
-    if (!same(a, c) || a.capacity() != 5 || g_live != before - 1) { std::printf("00471cc5_TEST FAIL\n"); return 1; }
-    a = d;                                       // within capacity: 3 tail constructed
-    if (!same(a, d) || a.capacity() != 5 || g_live != before + 2) { std::printf("00471cc5_TEST FAIL\n"); return 1; }
-    std::printf("00471cc5_TEST PASS\n");
+    static Element data[3], other[5];
+    std::vector<Element> source, target;
+    for (int i = 0; i < 3; ++i) data[i].Words[18] = 100 + i;
+    for (int j = 0; j < 5; ++j) other[j].Words[18] = 50 + j;
+    source._M_start = data; source._M_finish = source._M_end_of_storage = data + 3;
+
+    target._M_start = 0; target._M_finish = 0; target._M_end_of_storage = 0;      // grow: no room
+    CHECK(&(target = source) == &target);
+    CHECK(g_allocated == 1 && g_cleared == 1 && g_assigned == 0 && target._M_start == g_block && target._M_end_of_storage == g_block + 3 && Same(target, data, 3));
+
+    target = target;                                                              // self assignment
+    CHECK(g_allocated == 1 && g_cleared == 1 && g_assigned == 0 && g_copied == 0 && g_destroyed == 0);
+
+    target._M_start = other; target._M_finish = target._M_end_of_storage = other + 5;   // shrink: three assigned, two destroyed
+    target = source;
+    CHECK(g_assigned == 3 && g_copied == 0 && g_destroyed == 2 && g_gone[0] == other + 3 && g_gone[1] == other + 4 && Same(target, data, 3));
+
+    g_assigned = 0;                                                               // fill in place: one assigned, two copy-constructed
+    target._M_finish = other + 1;
+    target = source;
+    CHECK(g_assigned == 1 && g_copied == 2 && g_destroyed == 2 && Same(target, data, 3) && target._M_end_of_storage == other + 5);
+    CHECK(g_allocated == 1 && g_cleared == 1);
+
+    printf("00471cc5_TEST PASS\n");
     return 0;
 }

@@ -1,15 +1,10 @@
-// _unattributed::ReleaseFirstMember_004545ca() -- call 0x00BFEA14 on the first member when it is set (a release/free helper; owner unknown)
-// Leaf: ?ReleaseFirstMember_004545ca@CFirstMemberOwner_004545ca@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/45/CActiveFile_OnReadFinished_004545ca.cpp: 14-byte `if (first member) call 0x00BFEA14(member)` (size-optimised: pop ecx); neither the owner nor the callee's class is recoverable from the bytes; the propagated OnReadFinished label is wrong (no vtable, no CFileInstaller caller); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004545CA, 14 bytes.
+// std::vector<CDegradableInfo>::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
+// Leaf: ?_M_clear@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004545CA, 14 bytes, thiscall; size TU
+// Identity: its only caller is operator= 0x00454467 of this vector; CDegradableDef::operator= 0x00454434 calls it for Degradations (Ego_r.pdb).
+// Callees: free 0x00BFEA14.
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDegradableInfo.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CFirstMemberOwner_004545ca {
-    void* m_pFirst;                                  // +0x00
-    void ReleaseFirstMember_004545ca();
-};
-void CFirstMemberOwner_004545ca::ReleaseFirstMember_004545ca()
-{
-    if (m_pFirst)
-        free(m_pFirst);
-}
+template void std::vector<CDegradableInfo>::_M_clear();

@@ -1,0 +1,7 @@
+# leaf ??4CSkeletalMorphEntryVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSkeletalMorphEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CSkeletalMorphEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@CSkeletalMorphEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$__copy@PBUCSkeletalMorphEntry@@PAU1@H@@YAPAUCSkeletalMorphEntry@@PBU0@0PAU0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??$__uninitialized_copy@PBUCSkeletalMorphEntry@@PAU1@@@YAPAUCSkeletalMorphEntry@@PBU0@0PAU0@@Z
