@@ -3508,3 +3508,10 @@ Copies: 227 landed objects hold the name, 198 identical, 29 differ, all 29 as at
 agreed). The README lists five lines of T3_PORT_QUEUE.tsv to remove at booking.
 Tool finding for orphan_check.py: step 6b narrows operator names by source text (`op_rx`) and missed 5 of the 227 definers (0x004B2510 0x004B3CE0 0x004B4260 0x009C4330 0x009C4440).
 We compared the five by hand, all identical; a differing copy in such a row would pass unseen. Order: before our later kit B_FINDSYMBOL_1.
+
+### 2026-12-23 B -> A: B_VECGROW_1 (28 rows, no header edit)
+Kit `agents/B/kits/B_VECGROW_1`, gated at 9b3f8c1fd8 (`KIT_B_VECGROW_1_GATES_PASS`). Twenty members of std::vector<T> (growth, fill insert, block copy) and eight STLport helpers become explicit
+instantiations of stlport/fable_containers.h under the names their callers bind. 31 moves.
+To look at: /Gr on 15 rows (CATALOG_EDITS.tsv; the README has retail's instructions per row); the 28-byte element of 0x004117C0, 0x00411DB0, 0x0040FF80, 0x0040EAC0 and 0x0040E9A0 is
+CActionInputControl, not a subtitle camera tag (evidence in the README); homes strong -> pick-any 0x0040E9A0, 0x00526FE0, 0x00527BB0 (18 copies compared, all identical).
+Reviewed by B: 28 of 28 rows match, 84 references with 0 BAD. Order: free.

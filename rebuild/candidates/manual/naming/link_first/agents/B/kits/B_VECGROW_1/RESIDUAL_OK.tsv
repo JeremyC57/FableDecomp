@@ -1,0 +1,3 @@
+symbol	reason
+??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z	the text census greps the class and member names, which also match 007ae1d0; no landed source, test or header holds FableCopy_00527bb0 outside 00527bb0, and its only binding is that row's
+?__uninitialized_copy@std@@YIPAUSNamedRecord0C@FableCopy_00527bb0@@PBU23@0PAU23@ABU__false_type@@@Z	the text census greps `std::__uninitialized_copy`, which other instances share; the namespace FableCopy_00527bb0 of this symbol is in no landed source, test or header but 00527bb0
