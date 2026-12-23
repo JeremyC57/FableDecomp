@@ -3314,3 +3314,17 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01213F38	naming	claimed	NE4: PKCTRMorphable and the list container base (NE3_MORPHABLE_1)
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	naming	claimed	B_SOUND_GETDEF_1: add-only opt-in GETLIFETIME, off by default
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	naming	released	not edited: the two rows that wanted the opt-in left B_SOUND_GETDEF_1
+2026-12-23	A	0x00C32130	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32140	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32150	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C325E0	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32950	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32B80	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32BA0	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32BF0	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32F10	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x012120D8	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x012120E0	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x01214276	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x01214288	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	A	0x01214290	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
