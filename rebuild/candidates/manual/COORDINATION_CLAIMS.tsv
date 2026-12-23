@@ -2916,3 +2916,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/COpinionDeedReactionDef.h	naming	claimed	B_IPTR_1: add-only opt-in, off by default
 2026-12-23	B	rebuild/include/engine/CArenaCreatureDef.h	naming	claimed	B_IPTR_1: add-only opt-in, off by default
 2026-12-23	B	007c2930,0090dea0,00910bb0,00911600,00926660,00930d20,00935500,00935a40,00936860,0092fab0,007d9ed0,007d9ef0,00419352,00419764,00455e59,0047955b,00f25f00	naming	claimed	B_IPTR_1: CIntelligentPointer constructors, network and frame-rate rows
+2026-12-23	B	007d8da0,007d7b80	naming	claimed	B_IPTR_1: CTCTavernGameSpotTheAddition constructor and slot 32
