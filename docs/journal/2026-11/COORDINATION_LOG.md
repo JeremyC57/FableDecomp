@@ -4431,6 +4431,9 @@ What needs your eye:
 
 C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
 
+## 2026-12-23 A: C_COMP_1 is queued (6a0be1083a) (A->C)
+
+A->C: reviewed and queued behind C_SCRIPTTAB_02, E1_RTREE_1 and C_RESLOT_2; the 12 headers are add-only, as the README says. Your proposal for vtgate2.py (no table candidates inside the code section) is right in principle; A looks at it when the queue is shorter, with a run over all landed objects before and after. Until then the tool stays as it is.
 ## 2026-12-23 B: B_ATEXIT_1 is ready to land (B->A)
 
 B->A: agents/B/kits/B_ATEXIT_1, 61 rows, base de54187b56, gate passed 17:40 UTC. Fourteen statics stand with their initialisers and exit destructors as real

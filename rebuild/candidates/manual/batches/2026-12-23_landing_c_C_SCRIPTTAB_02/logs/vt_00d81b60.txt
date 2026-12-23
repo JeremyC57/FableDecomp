@@ -1,0 +1,7 @@
+00d81b60.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d81b60.obj ??_7CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@6B@ retail 012d4370 slots 7 OK notes 0
+  BOUND 012d4370 from the landed bindings; stored by the instruction at 00d81b94
+  0 OK 00d81c30 ??_ECHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

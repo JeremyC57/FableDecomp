@@ -1,0 +1,8 @@
+00d6fd70.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d6fd70.obj ??_7CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@6B@ retail 012d271c slots 7 OK notes 0
+  BOUND 012d271c from the landed bindings; stored by the instruction at 00d6fda4
+  0 OK 00d6fe30 ??_ECHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012d2738 starts here, stored by the instruction at 00d6fe84
+GATE2 OK

@@ -1,0 +1,10 @@
+# leaf ?OnPredicateFail@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+EQ	EQ	00d24310	c	pickany	30	30	n	n	??_GCBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+EQ	EQ	00ce1000	b	pickany	53	53	n	n	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+EQ	EQ	00cdee00	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+EQ	EQ	00cdedb0	b	pickany	78	78	n	n	??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z
+EQ	EQ	00d24210	b	strong	145	145	n	n	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

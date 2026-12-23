@@ -1,0 +1,35 @@
+action	symbol	target	witness	note
+delete	?ApplyDisplacement@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ	00b87870	00b88ed0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b88ed0)
+delete	?CEngineSimulationManager_dtor@@YIXPAVCEngineSimulationManager@@@Z	00b81cf0	00b83fa0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b83fa0)
+delete	?InitGraphics_00b3b870@CFrontendGameComponent_00495610@@QAE_NXZ	00b3b870	00b3ec90	respell_batch C_COMP_1: every binder of this spelling is respelt (00b3ec90)
+delete	?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z	00b66190	00b662f0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b662f0)
+delete	?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ	00b64550	00b662f0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b662f0)
+delete	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ	00b88bc0	00b88ed0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b88ed0)
+delete	?resize@CHandleMapVector@@QAEXK@Z	009b8350	00b8dbe0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b8dbe0)
+delete	?resize@COccluderVector@@QAEXKABUSOccluderBehaviour@@@Z	00b8f780	00b8dbe0	respell_batch C_COMP_1: every binder of this spelling is respelt (00b8dbe0)
+add	?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ	00987cf0	00987cf0	respell_batch C_COMP_1: the PDB spelling, bound by 00987cf0
+add	?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	00b2aee0	00b2aee0	respell_batch C_COMP_1: the PDB spelling, bound by 00b2aee0
+add	?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	00b2f7c0	00b2f7c0	respell_batch C_COMP_1: the PDB spelling, bound by 00b2f7c0
+add	??1CEnginePrimitiveAttachmentManager@@UAE@XZ	00b39f70	00b39f70	respell_batch C_COMP_1: the PDB spelling, bound by 00b39f70
+add	??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z	00b3aad0	00b3aad0	respell_batch C_COMP_1: the PDB spelling, bound by 00b3aad0
+add	??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z	00b3adc0	00b3adc0	respell_batch C_COMP_1: the PDB spelling, bound by 00b3adc0
+add	?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z	00b3ec90	00b3ec90	respell_batch C_COMP_1: the PDB spelling, bound by 00b3ec90
+add	?FrameEnd@CEngineResourceManager@@QAEXXZ	00b3b870	00b3ec90	respell_batch C_COMP_1: the PDB spelling, bound by 00b3ec90
+add	??_GCEngineResourceManager@@UAEPAXI@Z	00b3eca0	00b3eca0	respell_batch C_COMP_1: the PDB spelling, bound by 00b3eca0
+add	??1CEngineWorldMap@@UAE@XZ	00b42e70	00b42e70	respell_batch C_COMP_1: the PDB spelling, bound by 00b42e70
+add	??_GCEngineLocalDetailGenerator@@UAEPAXI@Z	00b5a090	00b5a090	respell_batch C_COMP_1: the PDB spelling, bound by 00b5a090
+add	??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z	00b5eb00	00b5eb00	respell_batch C_COMP_1: the PDB spelling, bound by 00b5eb00
+add	??_GCEngineScreenEffectGlowRenderer@@UAEPAXI@Z	00b61a20	00b61a20	respell_batch C_COMP_1: the PDB spelling, bound by 00b61a20
+add	?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	00b662f0	00b662f0	respell_batch C_COMP_1: the PDB spelling, bound by 00b662f0
+add	?RenderSunFlare@CEngineSkyRenderer@@AAEXXZ	00b64550	00b662f0	respell_batch C_COMP_1: the PDB spelling, bound by 00b662f0
+add	?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z	00b80790	00b80790	respell_batch C_COMP_1: the PDB spelling, bound by 00b80790
+add	?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z	00b819e0	00b819e0	respell_batch C_COMP_1: the PDB spelling, bound by 00b819e0
+add	??1CEngineSimulationManager@@UAE@XZ	00b81cf0	00b81cf0	respell_batch C_COMP_1: the PDB spelling, bound by 00b81cf0
+add	??_ECEngineSimulationManager@@W3AEPAXI@Z	00b83d20	00b83d20	respell_batch C_COMP_1: the PDB spelling, bound by 00b83d20
+add	??_GCEngineSimulationManager@@UAEPAXI@Z	00b83fa0	00b83fa0	respell_batch C_COMP_1: the PDB spelling, bound by 00b83fa0
+add	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	00b88bc0	00b88bc0	respell_batch C_COMP_1: the PDB spelling, bound by 00b88bc0
+add	?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	00b88ed0	00b88ed0	respell_batch C_COMP_1: the PDB spelling, bound by 00b88ed0
+add	?ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	00b87870	00b88ed0	respell_batch C_COMP_1: the PDB spelling, bound by 00b88ed0
+add	?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	00b8dbe0	00b8dbe0	respell_batch C_COMP_1: the PDB spelling, bound by 00b8dbe0
+add	?resize@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEXIABUCOccluderFlareEntry@CEngineOcclusionManager@@@Z	00b8f780	00b8dbe0	respell_batch C_COMP_1: the PDB spelling, bound by 00b8dbe0
+add	??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z	00b8fb60	00b8fb60	respell_batch C_COMP_1: the PDB spelling, bound by 00b8fb60

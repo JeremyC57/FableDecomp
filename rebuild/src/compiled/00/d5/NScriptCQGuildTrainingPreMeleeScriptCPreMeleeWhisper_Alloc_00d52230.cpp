@@ -48,12 +48,13 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CPreMeleeWhisper();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingPreMeleeScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
 public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+private:
+    virtual void Init();
 };
 };
 

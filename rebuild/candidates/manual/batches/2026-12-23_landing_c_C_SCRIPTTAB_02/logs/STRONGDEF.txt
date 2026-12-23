@@ -1,0 +1,8 @@
+HEAD	00d06770 (strong) v 0x00D066B0 (strong): ?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23
+HEAD	00d07290 (strong) v 0x00D071F0 (pickany): ?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@
+HEAD	00d073e0 (strong) v 0x00D07340 (pickany): ?Alloc@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@P
+HEAD	00d07dc0 (strong) v 0x00D07D20 (pickany): ?Alloc@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@
+HEAD	00d08ef0 (strong) v 0x00D08E50 (pickany): ?Alloc@CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@A
+HEAD	00d0c360 (strong) v 0x00D0C2C0 (pickany): ?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23
+HEAD	00d0ee10 (strong) v 0x00D066B0 (strong): ?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23
+HEAD	00d0ee40 (strong) v 0x00D0C2C0 (pickany): ?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23

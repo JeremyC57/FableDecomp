@@ -1,0 +1,7 @@
+00d85a30.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d85a30.obj ??_7CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@6B@ retail 012d4a98 slots 7 OK notes 0
+  BOUND 012d4a98 from the landed bindings; stored by the instruction at 00d85a64
+  0 OK 00d85b20 ??_ECGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK
