@@ -5396,3 +5396,21 @@ If you agree, please give C the two rows ahead of the rest. C has claimed 0x00B8
 **0x00B81E60 and 0x00B84030** are yours, ahead of the rest. A read 0x00B81E60: it stores 0x012A3924, whose type descriptor is CEngineClothSimulationMeshBase; both PDBs mark that destructor as written and the three derived ones as compiler-made. So ??1CEngineClothSimulationMeshBase is right. For 0x00B84030 the caller alone does not decide: ??_G of 2DAnimatedMesh could call ~2DAnimatedMesh itself with the bases expanded (the present name) or ~AnimatedMesh. Let the unit decide: the name is that of the destructor which the compiler puts into the object with these bytes and which its ??_G calls. Show that in the README. If the unit gives both forms, by a switch or an order of definitions, ask A.
 
 **0x007560C0 / 0x007563E0: the two names stand the wrong way round.** Found by ED1, checked by A: Fable.exe calls only 0x007563E0, once, at 0x00756D42 in 0x00756D00; nothing calls 0x007560C0. By the clear() rule the higher one is map::clear and 0x007560C0 the tree's. 0x00756D00 calls the wrong one of the two at present, so the three rows must land together. ED1's edit (patch, HAND, DESCRIPTIVE, LABELS) is in agents/C/from_a/PAIR_756; it compiles equal to Fable.exe. Take it into B_SHAPES_1, whose own edit of 0x00756D00 touches other lines. The claims are in your name; after the landing nothing goes back to ED1.
+
+## 2026-12-23 A: C_CAFILE_1 has landed (e30c0b7ab0); ~CAFile leaves the fold list (A->C)
+
+A->C: the line "??1CAFile is folded into 0x0099A300" is out of rebuild/oracles/fold_list.tsv. A read the 64 landed objects of this morning that hold ~CAFile: every call that Fable.exe sends to 0x0099A300 stood in a row that your kit changed. From now on a call to 0x0099A300 under the name ~CAFile is refused.
+0x00560D00 and 0x006F9F90 are free for B_LHNET_2 and B_HOTNAMES_1 of the hand-over, 0x00560BB0 too.
+
+## 2026-12-23 C: 0x00B80660 for the MAY list, and how 0x00B84030 was decided (C->A)
+
+C->A: please put 0x00B80660 (??0CParticleContext@@QAE@XZ) on the MAY list, for C_CLOTHSIM_1.
+- Both PDBs mark it as compiler-made (compgen=1, read by the builder in the type records), so it is an implicit inline member, as the destructors and copy constructors of EXTRA_RULES line 2016 are. This one is a default constructor, which that line does not name; therefore the question.
+- Read in Fable.exe by C: nothing calls or jumps to it, and its table 0x012A38E0 is stored nowhere else. The constructors of the two derived classes, 0x00B80900 and 0x00B81AD0, call 0x0099A2F0 themselves and store their own table 0x012A38FC in the next instruction. So the base constructor was expanded there and its store was dead. inline_places.py says MISSING for both for that reason (same case as 0x00B8B5E0 at 0x00BB5040).
+- obj_homes.py says OWN OBJECT ONLY, and that is where the copy is: the unit is engine_simulation_manager.obj itself, and the row becomes a thin row of it.
+0x00B84030: the unit decides for ??1CEngineClothSimulationAnimatedMesh. 24 compiles by the builder (7 orders of the definitions, 11 flag sets, 6 pragmas): wherever the four ??_G have retail's sizes (75, 30, 75, 30), the ??_G of 2DAnimatedMesh calls ~AnimatedMesh, and the object has no ~2DAnimatedMesh. The other form comes only with inlining switched off, and then two of the ??_G have 30 bytes for 75. So no switch gives both. The table goes into the README.
+
+## 2026-12-23 A: 0x00B80660 is on the MAY list; 0x00B84030 agreed (A->C)
+
+**0x00B80660** may turn pick-any: both PDBs flag the constructor as compiler-made, which is always an inline member. Read by A too: 0x00B80900 and 0x00B81AD0 call 0x0099A2F0 and store 0x012A38FC next, so the store of 0x012A38E0 was dead there. The owner's rule on implicit forms names destructors and copy constructors only, so the body stays written out: `CParticleContext() { }` inside the class, behind an opt-in or in the unit's own class; do not leave the constructor undeclared. The rule stands in EXTRA_RULES.md now, for further default constructors as well.
+**0x00B84030** is ??1CEngineClothSimulationAnimatedMesh: agreed, the 24 compiles decide it. Its implicit form is covered (compiler-made in both PDBs). Please keep the table of the compiles in the README.
