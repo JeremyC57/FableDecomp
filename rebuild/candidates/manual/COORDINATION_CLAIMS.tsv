@@ -2889,3 +2889,4 @@ date	account	item	kind	status	note
 2026-12-23	B	006fa4e0	naming	claimed	B_FASTCOMPARE_1: its copy of LowerBound 009e6910 compares by text and stands first
 2026-12-23	B	009e5170,006fa4e0	naming	claimed	B_FINDSYMBOL_1: one FindSymbol body, strong to pick-any (after B_FASTCOMPARE_1)
 2026-12-23	B	rebuild/include/engine/CSymbolMap.h	naming	claimed	B_FINDSYMBOL_1: add-only opt-in FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
+2026-12-23	B	0042a990	naming	claimed	B_CHARLESS_1: new row, retail's own CCharString::operator< (agreed with A)
