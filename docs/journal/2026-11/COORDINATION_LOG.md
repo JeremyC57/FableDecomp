@@ -4985,3 +4985,7 @@ A->C: 50 rows landed; the class table rows of G05 can use these homes now. Next:
 ## 2026-12-23 A: C_STRINGS_1 landed (72583dfd75) (A->C)
 
 A->C: 49 rows landed. Next: C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
+
+## 2026-12-23 A: E2_HOME_2 reviewed; three pairs join the link order (A)
+
+A: 80 homes become pick-any (editor ED2). Its 55 differing copies are covered by the owner rule on harmless copies. The copies of ??0SExpSpendUndo (0x00579C35) in 0x00579CDE and 0x0057A060 were read against Fable.exe by A, because the emulator misses 13 of 45 and 5 of 29 mistakes there (random memory is no valid std::list): four lists and nine members, all from the right offsets.
