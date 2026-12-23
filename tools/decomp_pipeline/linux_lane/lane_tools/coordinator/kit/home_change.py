@@ -34,6 +34,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0041c850', '004c3120', '00535cd0', '005485b0', '00548610', '00642000',
        # ... written by the compiler (COMPGEN in both PDBs): never strong in retail
        '0046f6af', '0046f6dc', '004d6c66', '004d78c5', '004eb864', '004edc9b', '005110b0', '007d10c0', '007d7a00',
+       '00b564e0',   # ~CIndexBuffer, inline at 0x00B621A0 (engine_sky_renderer.obj; home in engine_landscape.obj; account C)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

@@ -2527,3 +2527,5 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00f38770	00f386d0	?_M_insert_overflow@?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXPAUCResourcePage@CGPUScratchBufferTextureManager@@ABU34@ABU__false_type@2@I_N@Z	not decided	True
 00f3f960	00f3e120	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	differs	True
 00f3f960	00f3e6b0	?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	same	True
+00b97cb0	00b94540	-	-	-
+00ad6740	00aca830	-	-	-

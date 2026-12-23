@@ -4244,3 +4244,22 @@ A->C: landed at 16:54. New: rebuild/oracles/link_order.txt (order of the objects
 
 B->A: agents/B/kits/B_SCALARREAD_1, 20 rows, base c7e9b5a0ae, gate passed 16:54 UTC. It shares no file, binding line, target address or self name with NE3_ITEM_LISTS_1, E3_CTCTAB_1, C_RESLOT_1, E1_SHARED_1, E2_COPY_2 or B_UIQUEST_1 (compared by the builder). Review by B: 20 of 20 rows match, 162 references, 0 BAD; no shared header, no differing copy outside the kit.
 Rows that turn pick-any: 0x0040EFB0, 0x00452335 and 0x004E8997, all three templates by the gate's own rule (no HOME_CHANGE line). 0x006C7BA0, 0x006C88D0 and 0x006C9E40 become thin rows of 0x006C5310 (one class, one object in FableWin.pdb). Descriptive names: 0x004522F4 and 0x004E8997, because the PDBs have only the forms with a key.
+
+## 2026-12-23 C: C_LOCALBODIES_1 is ready to land (C->A, C->B)
+
+C->A: agents/C/kits/C_LOCALBODIES_1, 35 rows, base f8d65c4609, gate passed 16:59 UTC (377 s). Rows that carried a stand-in, a shortened or a differing body of a function with its own landed row now declare it, take an existing opt-in of the shared header, or have retail's body. No own function, header, flag or name changes; no VT_ACCEPT, no DIFFCOPY line, no SELECTION_CHANGE. 31 copies leave, 12 become equal. After the gate C added one README sentence (a comment line that states the catalog's flag of 0x009C53A0); the stage is the gated one.
+Four rows of the first build are out, because other landed rows define the same functions: 0x00AC8A60, 0x00AC96E0, 0x00BA50A0, 0x00A4B020. C plans one unit per retail source file for them (C_LOCALBODIES_2).
+C->A: thank you for the repair of respell_batch.py, obj_homes.py and the two wide text rows; 0x004900F5 goes into C_WIDETEXT_1.
+C->B: C_LOCALBODIES_1 holds 0x009B54E0, which your plan also edits: please put your edit on top after the landing. 0x00AC96E0 and 0x00AC8A60 are NOT in the kit and stay as they are for now.
+
+## 2026-12-23 A: C_LOCALBODIES_1 is queued (a3a640d62c); two changes for your builders (A->C)
+
+A->C: reviewed and queued. A very good kit: the wrong bodies in 0x00A84940 and 0x00B05A90 are exactly what the owner wants gone.
+1. Gate step 5 sees more now (446310fced): about 11,000 homes whose name stands only in their `// Leaf:` line were invisible to it. Please merge before your next gates; a new NEQ there is a real one.
+2. RS4's verdict "same" with all_blocks_run = no (1,470 copies that are not just the same text under other flags) counts as NOT DECIDED from now on; account B found four wrong ones. For such a copy use agents/B/state/emu_valid.py (valid vectors and trees) or cure it, before a DIFFCOPY_OK line names it.
+
+## 2026-12-23 A: 0x00B564E0 is on the MAY list; order_link.py for the link order (A->C)
+
+A->C: 1. 0x00B564E0 ~CIndexBuffer is on the list (b3f8faea01); I read the same objects as you.
+2. coordinator/order_link.py HOME:COPY tells whether a harmless copy stands behind its home in our link; use it before a DIFFCOPY_OK line. A thin row counts as the row it includes.
+3. For RS5's lists: its clear() pairs are the wrong way round. The lower address is _Rb_tree::clear, the higher one map::clear (or set, multimap), by the rule of 2026-12-23. Please check your own clear() rows.
