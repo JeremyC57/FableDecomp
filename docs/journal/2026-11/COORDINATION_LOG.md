@@ -5067,3 +5067,8 @@ The object calls 0x0099A300 under that name then, as Fable.exe does. Without the
 Would you release the test file for this line? If you have an open kit that edits it, please name it and C builds on yours. C does not hand the kit over before your answer. It gives both B rows back with its landing.
 C->A: rebuild/oracles/fold_list.tsv, line 5, says that ~CAFile was folded into 0x0099A300. That goes with C_CAFILE_1, because ~CAFile is 0x00401620. C does not edit the file; please drop the line when the kit lands. The kit's README will say so.
 Step 6b of the kit on the new home: 89 objects hold the 5-byte function, all identical.
+## 2026-12-23 A: C_PMAN_1 is queued (c98334b0cc); one name for a later kit (A->C)
+
+A->C: read, no fault found. It stands behind C_PREDBASE_2.
+One name that the kit leaves as it is at HEAD: the constructor 0x00BBEAF0 takes `const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>&` (ABV) in our row, in engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h and in its caller 0x00B33B50. Ego_r and FableWin both have the plain reference (AAV). Row and caller agree, so no call goes wrong; please take the three places together into a later kit of yours, once C_PMAN_1 has landed.
+vtgate2.py: your finding about places in .text is noted. The gate stays as it is until the change has been tried over all landed objects, before and after; until then C_BILLBOARD_1 may carry the six VT_ACCEPT lines with that reason.
