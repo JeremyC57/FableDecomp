@@ -51,5 +51,6 @@ w('CATALOG_EDITS.tsv','address field old new',[(a,'Module',mod[a],cm(a)[0]) for 
 w('HOME_CHANGE.tsv','address from to rule',[(a,'NODUPLICATES','ANY','inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)') for a in '00c0f580 00c0f780 00c0f980 00c0fdf0 00c0fe40 00c0fe90 00c0fee0 00c0ff30'.split()])
 st={l.split('\t')[0]:l.split('\t')[3] for l in open(os.environ['ST'],errors='replace') if l.count('\t')>3}
 mv=[(a,st.get(a,'-'),'agree_descriptive') for a in sorted(set(A))]+[(f,st.get(f,'-'),'agree_std') for f in FUN if FUN[f] in set(A)]
-w('EXPECTED_MOVES.tsv','address from to',sorted(x for x in mv if x[1] not in('-',x[2])))
+w('EXPECTED_MOVES.tsv','address from to',sorted(x for x in mv if x[1] not in('-',x[2]) and not(x[1]=='standin' and new.get(x[0],'').startswith('??0?$PKCTRList@'))))
 print(len(own),'rows',len(out),'hand lines',len(mv),'moves; no status:',[x[0] for x in mv if x[1]=='-'])
+open(os.path.dirname(os.path.abspath(__file__))+'/tables.tsv','w').write(''.join('%s\t%s\n'%(n,x) for n,x in sorted(T.items()) if n.startswith('??_7')))      # for KEEP/extra.py

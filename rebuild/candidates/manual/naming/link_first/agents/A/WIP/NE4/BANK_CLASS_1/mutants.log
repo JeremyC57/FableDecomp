@@ -1,0 +1,211 @@
+ok  00c0e980 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c0eb70 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c0e600 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c08940 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c08a00 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c08d40 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c0ece0 '    DeleteAllGroups();\n' -> '' | fails
+ok  00c0ece0 '    DeleteAllDrivers();\n' -> '' | fails
+ok  00c0ece0 '    DeleteAllSamples();\n' -> '' | fails
+ok  00c0ece0 '    RemoveDeferredTriggerTable();\n' -> '' | fails
+ok  00c0ece0 '    m_pSystem->m_banks.Remove(this);\n' -> '' | fails
+ok  00c0ece0 '    DeleteAllGroups();\n    DeleteAllDrivers();\n' -> '    DeleteAllDrivers();\n    DeleteAllGroups();\n' | fails
+ok  00c0ece0 '    DeleteAllDrivers();\n    DeleteAllSamples();\n' -> '    DeleteAllSamples();\n    DeleteAllDrivers();\n' | fails
+ok  00c0ece0 '    DeleteAllSamples();\n    RemoveDeferredTriggerT' -> '    RemoveDeferredTriggerTable();\n    DeleteAllSam' | fails
+ok  00c0ffa0 '    DeleteAllGroups();\n' -> '' | fails
+ok  00c0ffa0 '    DeleteAllDrivers();\n' -> '' | fails
+ok  00c0ffa0 '    DeleteAllSamples();\n' -> '' | fails
+ok  00c0ffa0 '    RemoveDeferredTriggerTable();\n' -> '' | fails
+ok  00c0ffa0 '    m_pSystem->m_banks.Remove(this);\n' -> '' | fails
+ok  00c0ffa0 '    DeleteAllGroups();\n    DeleteAllDrivers();\n' -> '    DeleteAllDrivers();\n    DeleteAllGroups();\n' | fails
+ok  00c0ffa0 '    DeleteAllDrivers();\n    DeleteAllSamples();\n' -> '    DeleteAllSamples();\n    DeleteAllDrivers();\n' | fails
+ok  00c0ffa0 '    DeleteAllSamples();\n    RemoveDeferredTriggerT' -> '    RemoveDeferredTriggerTable();\n    DeleteAllSam' | fails
+ok  00c0edf0 '    m_pSystem->m_banks.Add(this);\n' -> '' | fails
+ok  00c0edf0 'm_pStream(0)' -> 'm_pStream((CStreamBlockReader*)system)' | fails
+ok  00c0edf0 'm_pSystem(system)' -> 'm_pSystem(0)' | fails
+ok  00c0edf0 'm_bufferedSamples(1)' -> 'm_bufferedSamples(0)' | fails
+ok  00c0edf0 'm_bDeferred(0)' -> 'm_bDeferred(1)' | fails
+ok  00c0edf0 'm_highestPriority(1)' -> 'm_highestPriority(0)' | fails
+ok  00c0edf0 'm_drivers(1)' -> 'm_drivers(0)' | fails
+ok  00c0edf0 'm_deferredTriggers(1)' -> 'm_deferredTriggers(0)' | fails
+ok  00c0edf0 'm_70(-1)' -> 'm_70(0)' | fails
+ok  00c0edf0 ', m_70(-1)' -> '' | fails
+ok  00c0edf0 'm_groups(0)' -> 'm_groups((PKCTRAllocator*)system)' | fails
+ok  00c16310 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c16310 'format.m_loopEnd < format.m_length && ' -> '' | fails
+ok  00c16310 ' && format.m_loopStart <= format.m_loopEnd' -> '' | fails
+BAD 00c16310 'format.m_loopStart < format.m_length && ' -> '' | NOT CAUGHT
+ok  00c16310 'static_cast<unsigned short>(desc.NumChannels)' -> '2' | fails
+ok  00c16310 'desc.LoopStart + desc.LoopLength' -> 'desc.LoopLength' | fails
+ok  00c16310 'options.MinDist' -> 'options.MaxDist' | fails
+ok  00c16310 '    params.SetProbability(options.Probability);\n' -> '' | fails
+ok  00c16310 'desc.ContainsRiffEncoding' -> '1' | fails
+ok  00c16310 'CreateDriver(sample, params)' -> 'CreateDriver(0, params)' | fails
+ok  00c164b0 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c164b0 '    if (!driver)\n        return -1;\n' -> '' | fails
+ok  00c164b0 '!= m_pHelper' -> '== m_pHelper' | fails
+ok  00c164b0 '    m_pHelper->DeleteDriver(actual);\n    m_pHelper' -> '    m_pHelper->DeleteSample(sample);\n    m_pHelper' | fails
+ok  00c164b0 '    m_pHelper->DeleteSample(sample);\n' -> '' | fails
+ok  00c164b0 'return 0;' -> 'return 1;' | fails
+ok  00c16580 '        m_pHelper = 0;\n' -> '' | fails
+ok  00c16580 'm_pHelper->DeleteMe()' -> 'delete m_pHelper' | fails
+ok  00c16580 '    if (m_pHelper) {' -> '    if (m_pSource) {' | fails
+ok  00c165a0 'm_pSource(source)' -> 'm_pSource(0)' | fails
+ok  00c165a0 'static_cast<CSoundSystem*>(m_pSource)' -> '0' | fails
+ok  00c165a0 '    m_pHelper = new CStreamSoundBank(static_cast<C' -> '' | fails
+ok  00c1e260 'm_drivers.Remove(this)' -> 'm_drivers.Add(this)' | fails
+ok  00c1e260 '    m_pSample->m_pHost->m_drivers.Remove(this);\n' -> '' | fails
+ok  00c1e260 'm_drivers.Remove(this)' -> 'm_drivers.Remove(m_pSample->m_pHost->m_drivers.Get' | fails
+ok  00c0e970 '    m_pSystem->DeleteBank(this);\n' -> '' | fails
+ok  00c0e970 '    m_pSystem->DeleteBank(this);\n' -> '    delete this;\n' | fails
+ok  00c0e970 'm_pSystem->' -> 'reinterpret_cast<CSoundSystem*>(this)->' | fails
+ok  00c0e980 'm_drivers.GetCount()' -> 'm_drivers.GetCount() + 1' | fails
+ok  00c0e980 'm_drivers' -> 'm_groups' | fails
+ok  00c0eb70 '>= (unsigned int)' -> '> (unsigned int)' | fails
+ok  00c0eb70 'index >= (unsigned int)' -> '(int)index >= (int)' | fails
+ok  00c0eb70 'GetDriver(index)' -> 'GetDriver(index + 1)' | fails
+ok  00c0eb70 'GetDriver(index)' -> 'm_drivers.GetItemByIndex(index)' | fails
+ok  00c0ea10 '        delete trigger;\n' -> '' | fails
+ok  00c0ea10 '        m_deferredTriggers.Remove(trigger);\n      ' -> '        m_deferredTriggers.Remove(trigger);\n      ' | fails
+ok  00c0e6b0 'return -1' -> 'return 0' | fails
+ok  00c0e6b0 'trigger->m_offset' -> 'trigger->m_size' | fails
+ok  00c0e6b0 'trigger->m_size' -> 'trigger->m_offset' | fails
+ok  00c0e6b0 'return 0;\n}' -> 'return 1;\n}' | fails
+ok  00c0e600 '    if (m_bDeferred)\n        return false;\n' -> '' | fails
+ok  00c0e600 '->Close();' -> '->GetUnitSize();' | fails
+ok  00c0e600 'Open(path)' -> 'Open(0)' | fails
+ok  00c0e600 '    if (!m_pStream)\n        return false;\n' -> '' | fails
+ok  00c0e600 'return true' -> 'return false' | fails
+ok  00c0e5c0 '    m_drivers.MorphToArray();\n' -> '' | fails
+ok  00c0e5c0 '    m_deferredTriggers.MorphToArray();\n' -> '' | fails
+ok  00c0e5c0 'm_drivers.MorphToArray' -> 'm_drivers.MorphToTree' | fails
+ok  00c0e5c0 'm_drivers' -> 'm_bufferedSamples' | fails
+ok  00c0e5e0 '    m_drivers.MorphToTree();\n' -> '' | fails
+ok  00c0e5e0 '    m_deferredTriggers.MorphToTree();\n' -> '' | fails
+ok  00c0e5e0 'm_drivers.MorphToTree' -> 'm_drivers.MorphToArray' | fails
+ok  00c0e5e0 '    m_deferredTriggers.MorphToTree();\n    m_driver' -> '    m_drivers.MorphToTree();\n    m_deferredTrigger' | fails
+ok  00c0e6e0 'return 1' -> 'return 0' | fails
+ok  00c0e6e0 'return m_pStream->GetBlockSize()' -> 'return m_pStream->GetBlockSize() + 1' | fails
+ok  00c0e700 'this, dataOffset' -> 'this, 0' | fails
+ok  00c0e700 'this, dataOffset' -> '0, dataOffset' | fails
+ok  00c0e700 '*format' -> 'CAudioFormat()' | fails
+ok  00c0e7e0 'headerSize, compressed, *format' -> 'compressed, headerSize, *format' | fails
+ok  00c0e7e0 'this, position' -> 'this, 0' | fails
+ok  00c0e7e0 'this, position' -> '0, position' | fails
+ok  00c0e870 'sample, params' -> '0, params' | fails
+ok  00c0e870 'return new CDriver(sample, params);' -> 'CDriver* driver = new CDriver(sample, params); m_d' | fails
+ok  00c0e9e0 '    m_deferredTriggers.Add(trigger);\n' -> '' | fails
+ok  00c0e9e0 'm_offset = offset' -> 'm_offset = size' | fails
+ok  00c0e9e0 'm_size = size' -> 'm_size = offset' | fails
+ok  00c0e9e0 'm_key = key' -> 'm_key = offset' | fails
+ok  00c1d880 'm_position(position)' -> 'm_position(0)' | fails
+ok  00c1d880 'CSample(bank, format)' -> 'CSample(0, format)' | fails
+ok  00c1d8b0 'CStreamedSample::~CStreamedSample()\n{\n' -> 'CStreamedSample::~CStreamedSample()\n{\n    ::operat' | fails
+ok  00c1dd30 'virtual ~CSample();' -> '~CSample();' | fails
+ok  00c1e230 'virtual ~CSample();' -> '~CSample();' | fails
+ok  00c1d930 'return 1' -> 'return 0' | fails
+ok  00c1d940 'return 1' -> 'return 0' | fails
+ok  00c1d9b0 'return m_position' -> 'return (long)this' | fails
+ok  00c1e1e0 'return 0' -> 'return 1' | fails
+ok  00c1e1f0 'm_compressed' -> 'm_headerSize' | fails
+ok  00c1e200 'm_headerSize' -> 'm_compressed' | fails
+ok  00c1e220 'm_position' -> 'm_headerSize' | fails
+ok  00c1e210 'return -1' -> 'return 0' | fails
+ok  00c1e210 'return -1' -> 'return *(long*)buffer = -1' | fails
+ok  00c1d820 'GetAlignedPosition()' -> 'GetAlignedPosition() + 0x600' | fails
+ok  00c1d820 'position / m_pHost' -> '(position + 0x7ff) / m_pHost' | fails
+ok  00c1d8c0 '    if (!m_pHost->m_pStream)\n        return -1;\n' -> '    if (!m_pHost->m_pStream)\n        return 0;\n' | fails
+ok  00c1d8c0 'GetFirstBlock(), GetBlockCount()' -> 'GetBlockCount(), GetFirstBlock()' | fails
+ok  00c1d8c0 'GetReadLength()' -> '0' | fails
+ok  00c1d8c0 'buffer->GetPoolData(manager)' -> 'buffer' | fails
+ok  00c1d8c0 'GetPoolData(manager)' -> 'GetPoolData(0)' | fails
+ok  00c1d8c0 'reinterpret_cast<CPooledResource*>(buffer)' -> '0' | fails
+ok  00c1d8c0 '->HelperA' -> '->HelperB' | fails
+ok  00c1d8c0 'asked ? 0 : -1' -> 'asked ? -1 : 0' | fails
+ok  00c1d950 '    if (!stream)\n        return -1;\n' -> '    if (!stream)\n        return 0;\n' | fails
+ok  00c1d950 '(void*)GetFirstBlock(), (void*)GetBlockCount()' -> '(void*)GetBlockCount(), (void*)GetFirstBlock()' | fails
+ok  00c1d950 '(void*)GetReadLength()' -> '0' | fails
+ok  00c1d950 ', buffer)' -> ', 0)' | fails
+ok  00c1d950 '? 0 : -1' -> '? -1 : 0' | fails
+ok  00c1d950 'read.m_pStream = stream' -> 'read.m_pStream = 0' | fails
+ok  00c1e110 '    bank->m_bufferedSamples.Add(this);\n' -> '' | fails
+ok  00c1e110 'm_compressed(compressed)' -> 'm_compressed(headerSize)' | fails
+ok  00c1e110 'm_headerSize(headerSize)' -> 'm_headerSize(compressed)' | fails
+ok  00c1e110 'm_position(position)' -> 'm_position(0)' | fails
+ok  00c1e180 '    m_pHost->m_bufferedSamples.Remove(this);\n' -> '' | fails
+ok  00c1ec40 'virtual ~CSample();' -> '~CSample();' | fails
+ok  00c10100 '    m_items.MorphToTree();\n' -> '' | fails
+ok  00c10100 '    m_names.MorphToTree();\n' -> '' | fails
+ok  00c10100 'm_items.MorphToTree' -> 'm_items.MorphToArray' | fails
+ok  00c100f0 '    m_items.MorphToArray();\n' -> '' | fails
+ok  00c100f0 '    m_items.MorphToTree();                        ' -> '' | fails
+ok  00c100f0 'm_items.MorphToTree' -> 'm_names.MorphToArray' | fails
+ok  00c0ea70 'visitor(index)' -> 'visitor(index + 1)' | fails
+ok  00c0ea70 '    m_drivers.ForEach(&visitor);\n' -> '' | fails
+ok  00c0ea70 'return visitor.m_pFound' -> 'return 0' | fails
+ok  00c0efe0 'm_count == m_index' -> 'm_count + 1 == m_index' | fails
+ok  00c0efe0 '    ++m_count;\n' -> '' | fails
+ok  00c0efe0 'm_pFound = driver' -> 'm_pFound = 0' | fails
+ok  00c0f000 '    visitor->CFindDriverByIndex::~CFindDriverByInd' -> '' | fails
+ok  00c0f4b0 'virtual ~CFindDriverByIndex() { }' -> 'virtual ~CFindDriverByIndex() { ::operator delete(' | fails
+ok  00c0f010 'virtual ~CDriverVisitor() { }' -> '~CDriverVisitor() { }' | fails
+ok  00c08940 '    if (Atmos)\n' -> '' | fails
+ok  00c08940 'DeleteBankChannels(bank)' -> 'DeleteBankChannels(0)' | fails
+ok  00c08940 '    EventManager->ReleaseBank(bank);\n' -> '' | fails
+ok  00c08940 '    m_items.ReleaseBank(bank);\n' -> '' | fails
+ok  00c08940 '    EventManager->ReleaseBank(bank);\n    m_items.R' -> '    m_items.ReleaseBank(bank);\n    EventManager->R' | fails
+ok  00c08940 '->Close();' -> '->GetUnitSize();' | fails
+ok  00c08940 '        bank->m_pStream = 0;\n' -> '' | fails
+ok  00c08940 '    delete bank;\n' -> '' | fails
+ok  00c08940 '    delete bank;\n' -> '    bank->DeleteMe();\n' | fails
+ok  00c08a00 '        DeleteBank(bank);\n' -> '        m_banks.Remove(bank);\n' | fails
+ok  00c08a00 'bank; bank = m_banks.GetFirst()' -> 'bank; bank = 0' | fails
+ok  00c09920 '"Should ' -> '"Shall ' | fails
+ok  00c09920 '32L' -> '33L' | fails
+ok  00c09920 '(s.m_pchData);\n        }\n        CDebugBreak();\n  ' -> '(s.m_pchData);\n        }\n    }\n    return Object' | fails
+ok  00c099f0 '"Shouls ' -> '"Shall ' | fails
+ok  00c099f0 '42L' -> '43L' | fails
+ok  00c099f0 '(s.m_pchData);\n        }\n        CDebugBreak();\n  ' -> '(s.m_pchData);\n        }\n    }\n    T* object = Obj' | fails
+ok  00c099f0 '    Object = 0;\n    return object;' -> '    return object;' | fails
+ok  00c31d90 '    if (m_pFile)\n' -> '' | fails
+ok  00c31d90 '->Close()' -> '->GetUnitSize()' | fails
+ok  00c31d90 '        m_pFile->Close();\n' -> '        m_pFile->Close(), m_pFile = 0;\n' | fails
+ok  00c31db0 '26L' -> '27L' | fails
+ok  00c31db0 'Should have' -> 'Shall have' | fails
+ok  00c31db0 '        CDebugBreak();\n' -> '' | fails
+ok  00c31db0 'return m_pFile;' -> 'return 0;' | fails
+ok  00c31db0 '            if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c08d40 'PKCAutoDelete<CStreamSoundBank> owner(bank)' -> 'PKCAutoDelete<CStreamSoundBank> owner(0)' | fails
+ok  00c08d40 'request.NumberTriggers = &m_items' -> 'request.NumberTriggers = &bank->m_items' | fails
+ok  00c08d40 'request.NumberTriggers = &bank->m_items' -> 'request.NumberTriggers = &m_items' | fails
+ok  00c08d40 'request.CriteriaTriggers = &m_items' -> 'request.CriteriaTriggers = &bank->m_items' | fails
+ok  00c08d40 'request.CriteriaTriggers = &bank->m_items' -> 'request.CriteriaTriggers = &m_items' | fails
+ok  00c08d40 'options.GenerateEventTriggersFromWavNames' -> 'options.StoreFullText' | fails
+ok  00c08d40 '= options.StoreFullText' -> '= options.GenerateEventTriggersFromWavNames' | fails
+ok  00c08d40 'options.AllowSubEventDecoding' -> 'options.ProcessGainSendFaderFlags' | fails
+ok  00c08d40 'options.ProcessGainSendFaderFlags' -> 'options.ProcessPitchSendFaderFlags' | fails
+ok  00c08d40 'options.ProcessPitchSendFaderFlags' -> 'options.ProcessEnvironmentFlags' | fails
+ok  00c08d40 'options.ProcessEnvironmentFlags' -> 'options.AllowSubEventDecoding' | fails
+ok  00c08d40 '(Capacity + alignment - 1)' -> 'Capacity' | fails
+ok  00c08d40 '(Capacity + alignment - 1)' -> '(Capacity + alignment)' | fails
+ok  00c08d40 '        request.CriteriaTriggers->Lock();\n' -> '        ;\n' | fails
+ok  00c08d40 '        request.NumberTriggers->Lock();\n' -> '        ;\n' | fails
+ok  00c08d40 '    bank->Lock();\n' -> '' | fails
+ok  00c08d40 '    bank->Unlock();\n' -> '' | fails
+ok  00c08d40 '        request.CriteriaTriggers->Unlock();\n' -> '        ;\n' | fails
+ok  00c08d40 '        request.NumberTriggers->Unlock();\n' -> '        ;\n' | fails
+ok  00c08d40 'fileName, owner.GetChecked()' -> '0, owner.GetChecked()' | fails
+ok  00c08d40 '    if (!loaded)\n        return 0;\n' -> '' | fails
+ok  00c08d40 '".lug"' -> '".lux"' | fails
+ok  00c08d40 '".lut"' -> '".lux"' | fails
+ok  00c08d40 '        if (stream == 0)\n            return 0;\n' -> '' | fails
+ok  00c08d40 '        bank->m_pStream = stream;\n' -> '' | fails
+ok  00c08d40 'return owner.Release()' -> 'return owner.GetChecked()' | fails
+ok  00c17640 'RunBankProcessor(bank,&data,log,settings)' -> '0' | fails
+ok  00c17640 'processor.m_option74=settings->Option74' -> 'processor.m_option74=settings->Option75' | fails
+ok  00c17640 'processor.m_option75=settings->Option75' -> 'processor.m_option75=settings->Option74' | fails
+ok  00c17640 'processor.m_option76=settings->Option76' -> 'processor.m_option76=settings->Option74' | fails
+ok  00c17640 'processor.m_pNumberTriggers=settings->NumberTrigge' -> 'processor.m_pNumberTriggers=0' | fails
+ok  00c17640 '".lug"' -> '".lux"' | fails
+ok  00c17640 '".met"' -> '".lux"' | fails
+210 wrong bodies; 1 not caught; rows without one: ['00c16ce0', '00c16d90', '00c16f00', '00c17400', '00c174a0']

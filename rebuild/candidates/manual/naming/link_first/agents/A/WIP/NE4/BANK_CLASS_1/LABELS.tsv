@@ -1,0 +1,74 @@
+address	name	evidence
+00c088c0	CPurgeOwnersVisitor::Visit	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c08940	CSoundSystem::DeleteBank	descriptive (libpk, no PDB or RTTI): member of the sound system (table 0x012B1E24): it reads the event manager at +0x38, the item dispatcher at +0x3C and the atmosphere system at +0x64. Called by CStreamSoundBank::DeleteMe 0x00C0E970 and DeleteAllBanks 0x00C08A00
+00c08a00	CSoundSystem::DeleteAllBanks	descriptive (libpk, no PDB or RTTI): member of the sound system (table 0x012B1E24) that empties its list of banks at +4; called by its destructor 0x00C09380.; it was ProcessAll
+00c08d40	CSoundSystem::LoadBank	descriptive (libpk, no PDB or RTTI): slot 10 of table 0x012B1E24, which implements LHA::CSystem (class records of Ego_r.pdb and FableWin.pdb): name and parameters are the interface's. The assertion names .\\CSystem.cpp, line 54
+00c09920	PKCAutoDelete<CStreamSoundBank>::GetChecked	descriptive (libpk, no PDB or RTTI): the assertion's text names libpk's PKCAutoDelete.h, line 32; the only caller, CSoundSystem::LoadBank 0x00C08D40, gives it a new bank
+00c099f0	PKCAutoDelete<CStreamSoundBank>::Release	descriptive (libpk, no PDB or RTTI): the assertion's text names libpk's PKCAutoDelete.h, line 42; the only caller is CSoundSystem::LoadBank 0x00C08D40
+00c09e80	PKCTRList<CStreamSoundBank>::Remove	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0a1b0	CSoundSystemList::TransferAllFrom	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0a3b0	PKCTRList<CStreamSoundBank>::ForEach	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0a400	PKCTRItemAdapter<CStreamSoundBank>::~PKCTRItemAdapter	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0a410	PKCTRItemAdapter<CStreamSoundBank>::Visit	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0a430	PKCTRItemAdapter<CStreamSoundBank>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0e5c0	CStreamSoundBank::Unlock	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CSoundSystem::LoadBank 0x00C08D40 after the load
+00c0e5e0	CStreamSoundBank::Lock	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CSoundSystem::LoadBank 0x00C08D40 before the load
+00c0e600	CStreamSoundBank::SetBinaryLocation	LHA::CBank slot (PDB type records): slot 5 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0e6b0	CStreamSoundBank::GetDeferredTriggerParams	LHA::CBank slot (PDB type records): slot 4 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0e6e0	CStreamSoundBank::GetAlignment	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CSoundSystem::LoadBank 0x00C08D40
+00c0e700	CStreamSoundBank::CreateSample	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CBankProcessor::AddSample 0x00C2E190
+00c0e770	CStreamSoundBank::CreateMemorySample	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0e7e0	CStreamSoundBank::CreateBufferedSample	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CStreamLoadHandler::Process 0x00C267E0 with 0x24 bytes of header
+00c0e870	CStreamSoundBank::CreateDriver	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by CBankProcessor::AddDriver 0x00C2E2B0, PKCCustomDrivers::Add16BitDriver 0x00C16310 and CStreamLoadHandler::Process 0x00C267E0
+00c0e8e0	CStreamSoundBank::CreateGroup	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0e950	CStreamSoundBank::FindGroup	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0e970	CStreamSoundBank::DeleteMe	LHA::CBank slot (PDB type records): slot 0 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0e980	CStreamSoundBank::GetAudioDriverCount	LHA::CBank slot (PDB type records): slot 1 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0e9e0	CStreamSoundBank::AddDeferredTrigger	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by ReadDeferredBank 0x00C16F00 for each line of a .lut bank; the word is that of the interface's slots 3 and 4
+00c0ea10	CStreamSoundBank::RemoveDeferredTriggerTable	LHA::CBank slot (PDB type records): slot 3 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0ea70	CStreamSoundBank::GetDriver	descriptive (libpk, no PDB or RTTI): member of the sound bank (table 0x012B25A8); Called by GetAudioDriver 0x00C0EB70
+00c0ead0	CStreamSoundBank::DeleteDriver	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0eaf0	CStreamSoundBank::DeleteAllDrivers	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0eb20	CStreamSoundBank::DeleteGroup	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0eb40	CStreamSoundBank::DeleteAllGroups	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0eb70	CStreamSoundBank::GetAudioDriver	LHA::CBank slot (PDB type records): slot 2 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's
+00c0ec10	CStreamSoundBank::DeleteSample	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0ec60	CStreamSoundBank::DeleteAllSamples	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0ec90	CStreamSoundBank::DeleteUnreferencedSamples	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c0ece0	CStreamSoundBank::~CStreamSoundBank	descriptive (libpk, no PDB or RTTI): destructor of the class of table 0x012B25A8; its deleting destructor 0x00C0FFA0 calls it
+00c0edf0	CStreamSoundBank::CStreamSoundBank	descriptive (libpk, no PDB or RTTI): constructor that stores table 0x012B25A8 over that of LHA::CBank; called by CSoundSystem::LoadBank 0x00C08D40 and by PKCCustomDrivers 0x00C165A0, each with 0xA4 new bytes
+00c0efe0	CFindDriverByIndex::Visit	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B2240; CStreamSoundBank::GetDriver 0x00C0EA70 builds the visitor
+00c0f000	CFindDriverByIndex::~CFindDriverByIndex	descriptive (libpk, no PDB or RTTI): destructor of the class of table 0x012B2240, which leaves that of CDriverVisitor (0x012B2238); 0x00C0F4B0 calls it
+00c0f010	CDriverVisitor::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B2238, the abstract visitor of a list of drivers
+00c0f4b0	CFindDriverByIndex::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B2240
+00c0ffa0	CStreamSoundBank::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 6 of table 0x012B25A8, the virtual destructor of LHA::CBank
+00c100f0	CItemDispatcher::Unlock	descriptive (libpk, no PDB or RTTI): member of the item dispatcher (constructor 0x00C0A6D0); called by CSoundSystem::LoadBank 0x00C08D40 after a bank is loaded, as CStreamSoundBank::Unlock 0x00C0E5C0
+00c10100	CItemDispatcher::Lock	descriptive (libpk, no PDB or RTTI): member of the item dispatcher (constructor 0x00C0A6D0); called by CSoundSystem::LoadBank 0x00C08D40 before a bank is loaded, as CStreamSoundBank::Lock 0x00C0E5E0
+00c16ce0	RunBankProcessor	descriptive (libpk, no PDB or RTTI): file-local function of the bank load chain; Called by ProcessBankEntry 0x00C16D90 and ReadMetadataBank 0x00C17400
+00c16d90	ProcessBankEntry	descriptive (libpk, no PDB or RTTI): file-local function of the bank load chain; Called by LoadBankByFormat 0x00C174A0
+00c16f00	ReadDeferredBank	descriptive (libpk, no PDB or RTTI): file-local function of the bank load chain; Called by LoadBankByFormat 0x00C174A0
+00c17400	ReadMetadataBank	descriptive (libpk, no PDB or RTTI): file-local function of the bank load chain; Called by LoadBankByFormat 0x00C174A0
+00c174a0	LoadBankByFormat	descriptive (libpk, no PDB or RTTI): file-local function of the bank load chain; Only caller OpenBankFile 0x00C17640
+00c17640	OpenBankFile	descriptive (libpk, no PDB or RTTI): Called by CSoundSystem::LoadBank 0x00C08D40
+00c1d820	CStreamedSample::GetFirstBlock	descriptive (libpk, no PDB or RTTI): called by the slots 1 and 2 of table 0x012B32A0 (0x00C1D8C0, 0x00C1D950) as the first argument of the read; descriptive
+00c1d880	CStreamedSample::CStreamedSample	descriptive (libpk, no PDB or RTTI): constructor that stores table 0x012B32A0; called by CStreamSoundBank::CreateSample 0x00C0E700
+00c1d8b0	CStreamedSample::~CStreamedSample	descriptive (libpk, no PDB or RTTI): destructor of the class of table 0x012B32A0; the deleting destructor 0x00C1DD30 calls it
+00c1d8c0	CStreamedSample::ReadIntoBuffer	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B32A0, the sample that stays in the bank file and is read block by block; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1d930	CStreamedSample::IsStreamed	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B32A0, the sample that stays in the bank file and is read block by block; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1d940	CStreamedSample::IsCompressed	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B32A0, the sample that stays in the bank file and is read block by block; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1d950	CStreamedSample::CopyData	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B32A0, the sample that stays in the bank file and is read block by block; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1d9b0	CStreamedSample::GetStreamPosition	descriptive (libpk, no PDB or RTTI): slot 6 of table 0x012B32A0, the sample that stays in the bank file and is read block by block; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1dd30	CStreamedSample::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B32A0
+00c1e050	CMemorySample::CMemorySample	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c1e110	CBufferedSample::CBufferedSample	descriptive (libpk, no PDB or RTTI): constructor that stores table 0x012B33C0; called by CStreamSoundBank::CreateBufferedSample 0x00C0E7E0
+00c1e180	CBufferedSample::~CBufferedSample	descriptive (libpk, no PDB or RTTI): destructor of the class of table 0x012B33C0; the deleting destructor 0x00C1E230 calls it
+00c1e1e0	CBufferedSample::IsStreamed	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1e1f0	CBufferedSample::IsCompressed	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1e200	CBufferedSample::GetHeaderSize	descriptive (libpk, no PDB or RTTI): slot 5 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1e210	CBufferedSample::CopyData	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1e220	CBufferedSample::GetStreamPosition	descriptive (libpk, no PDB or RTTI): slot 6 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI
+00c1e230	CBufferedSample::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B33C0
+00c1e6d0	CDriverGroup::CDriverGroup	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c1eaa0	CSample::CSample	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost
+00c1ec40	CSample::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B3404
+00c2e0c0	CBankProcessor::CBankProcessor	descriptive (libpk, no PDB or RTTI): the class of table 0x012B25A8 is CStreamSoundBank; the row said CScriptHost

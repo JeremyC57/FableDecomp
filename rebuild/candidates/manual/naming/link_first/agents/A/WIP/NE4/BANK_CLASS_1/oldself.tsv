@@ -50,3 +50,5 @@
 00c17400	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
 00c174a0	?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
 00c17640	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z
+00c31d90	?AddChildDynamically@CChangingStateComponent@@QAEXXZ
+00c31db0	?GetChecked@PKCAutoFile@@QAEPAXXZ

@@ -1,0 +1,38 @@
+PASS untouched objects are the same
+PASS another time stamp only: same
+PASS one code byte changed: refused
+PASS one addend changed: refused
+PASS a relocation to another name: refused
+PASS a relocation of another type: refused
+PASS one class table slot changed: refused
+PASS a symbol more: refused
+PASS a COMDAT selection changed: refused
+PASS the same EH object is the same
+PASS exception data associated with another function: refused
+PASS other section characteristics: refused
+PASS 3 labels renumbered: same
+PASS two labels of the object under one name: refused
+PASS two labels change places, the relocations do not follow: refused
+PASS a function under another name: refused
+PASS a label where the other object has a function: refused
+    eqobj: equal in text 0 + equal objects 1 + kit rows 0 = 1 of 1 includers, 0 refused, 3 s
+PASS an unused declaration in the header: passed by the object, listed
+    eqobj: equal in text 0 + equal objects 0 + kit rows 0 = 0 of 1 includers, 1 refused, 3 s
+PASS a virtual function more, the includer outside the kit: refused
+    eqobj: equal in text 0 + equal objects 0 + kit rows 1 = 1 of 1 includers, 0 refused, 3 s
+PASS the same includer as a kit row: not compiled here
+    eqobj: equal in text 0 + equal objects 0 + kit rows 0 = 0 of 1 includers, 1 refused, 3 s
+PASS an includer that does not compile: refused
+    eqobj: equal in text 0 + equal objects 0 + kit rows 0 = 0 of 1 includers, 1 refused, 2 s
+PASS a timeout: refused
+    eqobj: equal in text 0 + equal objects 0 + kit rows 0 = 0 of 1 includers, 1 refused, 3 s
+PASS its test reads the header: refused
+    eqobj: equal in text 0 + equal objects 0 + kit rows 0 = 0 of 1 includers, 1 refused, 3 s
+PASS a preprocessor error only under the new header: refused
+    eqobj: equal in text 1 + equal objects 0 + kit rows 0 = 1 of 2 includers, 1 refused, 3 s
+PASS a line that is no plain difference: refused
+    eqobj: equal in text 1 + equal objects 0 + kit rows 0 = 1 of 1 includers, 1 refused, 2 s
+PASS a differing row that the gate did not list: refused
+PASS a row that compiles a file the kit changes: refused
+PASS a row that was never compared: refused
+28 of 28 cases ALL PASS

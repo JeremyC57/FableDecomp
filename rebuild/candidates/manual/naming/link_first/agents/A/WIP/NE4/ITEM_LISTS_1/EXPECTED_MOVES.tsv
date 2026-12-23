@@ -5,7 +5,6 @@ address	from	to
 00c09c90	standin	agree_descriptive
 00c09d00	generated_linkonly	agree_descriptive
 00c09dc0	standin	agree_descriptive
-00c09de0	standin	agree_descriptive
 00c09f30	split_unknown	agree_descriptive
 00c09f80	standin	agree_descriptive
 00c09ff0	generated_linkonly	agree_descriptive
@@ -42,3 +41,5 @@ address	from	to
 012113dc	standin	agree_std
 012113e4	standin	agree_std
 012113ec	standin	agree_std
+012b1b78	split_unknown	agree_descriptive
+012b1c40	split_unknown	agree_descriptive

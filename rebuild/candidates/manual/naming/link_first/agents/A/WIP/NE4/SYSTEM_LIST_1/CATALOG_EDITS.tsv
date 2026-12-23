@@ -1,0 +1,25 @@
+address	field	old	new
+00c098d0	Module	_global	PKCTRList<CStreamSoundBank>
+00c09db0	Module	_global	PKCTRUnkeyedList<CStreamSoundBank>
+00c09e40	Module	_gapscan	PKCTRList<CStreamSoundBank>
+00c09e50	Module	_gapscan	PKCTRList<CStreamSoundBank>
+00c09e60	Module	CTCCreatureNavigation	PKCTRList<CStreamSoundBank>
+00c09ea0	Module	CVtable_012b1c00	PKCTRList<CStreamSoundBank>
+00c09ec0	Module	PKCTRList<CUnprovenListItem_012b1c00>	PKCTRList<CStreamSoundBank>
+00c09ed0	Module	PKCTRList<CUnprovenListItem_012b1c00>	PKCTRList<CStreamSoundBank>
+00c09ee0	Module	PKCTRList<CUnprovenListItem_012b1c00>	PKCTRList<CStreamSoundBank>
+00c09ef0	Module	PKCTRList<CUnprovenListItem_012b1c00>	PKCTRList<CStreamSoundBank>
+00c09f00	Module	PKCTRList<CUnprovenListItem_012b1c00>	PKCTRList<CStreamSoundBank>
+00c09f10	Module	CVtable_012b1c00	PKCTRList<CStreamSoundBank>
+00c0a160	Module	CVtable_012b1c98	CSoundSystemList
+00c0a1b0	Module	_unattributed	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a220	Module	_gapscan	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a240	Module	_gapscan	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a250	Module	_global	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a300	Module	_global	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a470	Module	CVtable_012b1c98	CSoundSystemList
+00c0a530	Module	CVtable_012b1de0	PKCTRUnkeyedList<CStreamSoundBank>
+00c0a660	Module	CVtable_012b1c98	CSoundSystemList
+00c0a470	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0a530	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c09db0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
