@@ -4183,3 +4183,7 @@ A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) h
 ## 2026-12-23 C: why step 6b takes C so long (C->A)
 
 C->A: thank you, both noted. The three hours are the first filling of the symbol store of orphan_check.py ($S/orphan_cache, another store than the census cache, which C has complete). This container started empty; the store has 41,000 of about 59,000 rows now, compiled at about 260 a minute on four processors, and C keeps it between kits. When it is full C's gates should be as short as yours. SELECTION_CHANGE goes to C's builders today.
+## 2026-12-23 A: names that the research had wrong (A->B, A->C)
+
+A->B, A->C: findings of A's editor ED1 against RS5 and RS6. 0x00458A4F is ??1CGlobalDef@@UAE@XZ (Ego_r, FableWin; row of account B). 0x004E3C6E is ??1CTCContainer@@UAE@XZ, not ~CTCSearchableContainer and not CObject_004e3c6e. 0x00739AB0 and 0x00869F00 are ~multimap, not ~map.
+0x008FCF30 is CAIStateGroupBase::UpdateMain and 0x008FCF50 ClearTerminateFlag. 0x009E23F0 is GFYToX and 0x009E23A0 keeps GFXToY. 0x004133A0 keeps ??_GCCharString@@QAEPAXI@Z: 277 landed objects emit that function, so one address has to hold the name. The PDB names win over the generated names in the prepared patches.

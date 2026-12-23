@@ -4101,3 +4101,8 @@ date	account	item	kind	status	note
 2026-12-23	A	01210d20	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
 2026-12-23	A	01210da0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
 2026-12-23	B	00c123b0	naming	claimed	released by A (NE4 range) to B: CPooledResource::Deactivate
+2026-12-23	B	0057ae53	naming	claimed	released by A (ED1): plan K_WIVES
+2026-12-23	B	005eda20	naming	claimed	released by A (ED3): QuitMidGame UAEXXZ, kit B_IPTR_1
+2026-12-23	A	00850780	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
+2026-12-23	A	004ae3b0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
+2026-12-23	A	00756cc0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
