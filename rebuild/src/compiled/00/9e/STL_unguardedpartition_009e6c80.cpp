@@ -1,21 +1,21 @@
 // std::__unguarded_partition(pair<CCharString,CSymbolInfo>* first, pair<CCharString,CSymbolInfo>* last, pair<CCharString,CSymbolInfo> pivot, CCompareString comp) -- STLport quicksort partition step over the symbol-map entries: advance first past entries below the pivot, retreat last past entries above it, swap, until they cross; returns the cut
-// Leaf: ??$__unguarded_partition@
+// Leaf: ??$__unguarded_partition@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6C80, length 133 bytes (`ret 14h`: the 16-byte pivot + the 4-byte comparator).
 // Label correction: the catalog's "Partition_QuickSort" is STLport `__unguarded_partition` instantiated for
 //   pair<CCharString, CSymbolMap::CSymbolInfo>* with CCompareString<CSymbolMap::CSymbolInfo> -- the SLONGMap sort TU
 //   (same element as the landed __unguarded_insertion_sort_aux 0x009E6D10 and __push_heap 0x009E67C0).
-// Callees: CCharString::operator< @ 0x009E6530 (the inline comparator `a.first < b.first`), iter_swap @ 0x009E6480
+// Callees: CCharString::FastCompare @ 0x009E6530 (the inline comparator `a.first.FastCompare(b.first)`), iter_swap @ 0x009E6480
 //   (`__fastcall`), CCharString::~CCharString @ 0x0099EAE0 (three: the by-value pivot's EntryName, GroupName, first).
 // Convention: the sort TU is /Gr -- `__fastcall` with first in ecx, last in edx, the pivot and the comparator on the stack.
 // Shape: STLport 4.x verbatim (`for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last))
 //   --last; if (!(first < last)) return first; iter_swap(first, last); ++first; }`); the comparator's operator() is
-//   inline, so each test is a direct operator< call; the pivot's implicit destructor runs once at the single return.
+//   inline, so each test is a direct FastCompare call; the pivot's implicit destructor runs once at the single return.
 class CCharString {
 public:
     void* PStringData;
     CCharString(const CCharString& other);        // 0x0099EC30
     ~CCharString();                               // 0x0099EAE0
-    bool operator<(const CCharString& other) const;   // 0x009E6530
+    bool FastCompare(const CCharString& other) const;   // 0x009E6530
 };
 
 class CSymbolMap {
@@ -60,7 +60,7 @@ typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> SSymbolEntry;
 
 template <class T>
 class CCompareString { public:
-    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.operator<(b.first); }
+    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.FastCompare(b.first); }
 };
 
 template SSymbolEntry* __fastcall std::__unguarded_partition(SSymbolEntry*, SSymbolEntry*, SSymbolEntry, CCompareString<CSymbolMap::CSymbolInfo>);

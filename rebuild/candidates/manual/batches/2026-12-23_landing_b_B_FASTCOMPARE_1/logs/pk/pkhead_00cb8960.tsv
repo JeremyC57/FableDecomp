@@ -1,0 +1,17 @@
+# leaf ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@CEntityScriptMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CBindingMap@@QAEPAUSBindingEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?find@CBindingMap@@QAEPAUSBindingEntry@@ABVCCharString@@@Z
+NEQ	NEQ	00cb9840	a,b	strong	19	89	y	y	?LowerBound@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CEntityScriptEntry@@QAE@AB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CEntityScriptEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?find@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CEntityScriptEntry@@QAE@XZ
+NEQ	NEQ	00cbc850	a,b	strong	53	230	y	y	?_M_insert_overflow@CEntityScriptMap@@QAEXPAUCEntityScriptEntry@@ABU2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?push_back@CEntityScriptMap@@QAEXABUCEntityScriptEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	145	-	n	n	?Add@CEntityScriptMap@@QAEXAB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z

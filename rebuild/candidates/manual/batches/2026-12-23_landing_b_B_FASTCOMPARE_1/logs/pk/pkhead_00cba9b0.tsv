@@ -1,0 +1,8 @@
+# leaf ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@QBE_NABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCEntityScriptBindingBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCEntityScriptBindingBase@@@@QAEXPAVCEntityScriptBindingBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCEntityScriptBindingBase@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00cba700	b	pickany	80	80	n	n	??4?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAEAAU01@ABU01@@Z

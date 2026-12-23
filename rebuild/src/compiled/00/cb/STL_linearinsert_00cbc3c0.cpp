@@ -1,12 +1,12 @@
 // std::__linear_insert(CBindingPair* first, CBindingPair* last, CBindingPair val, CBindingLess comp) -- insert val at last into the sorted (name, entity script binding) run [first, last): to the front (after shifting the run up) when its name sorts first, else by the unguarded backward walk
-// Leaf: ??$__linear_insert@
+// Leaf: ??$__linear_insert@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBC3C0, 175 bytes (`ret 10h`).
 // TU: the scripting library's STLport 4.x instantiations (0x00CB6xxx-0x00CBDxxx); the game is built /Gr, so the
 //   algorithm templates are __fastcall (first two pointer arguments in ecx/edx, callee pops the rest).
-// Identity: STLport __linear_insert over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::operator< 0x009E6530); caller __insertion_sort
+// Identity: STLport __linear_insert over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::FastCompare 0x009E6530); caller __insertion_sort
 //   0x00CBCFAB. The manifest label "SoundPair_InsertInPriorityOrder" is propagated and wrong.
-// Callees: CCharString::operator< 0x009E6530, __copy_backward 0x00CBAE30, __unguarded_linear_insert 0x00CBA9B0,
+// Callees: CCharString::FastCompare 0x009E6530, __copy_backward 0x00CBAE30, __unguarded_linear_insert 0x00CBA9B0,
 //   pair operator= 0x00CBA700, CCharString copy/dtor, operator delete 0x00BFE9BC.
 // Shape: as 0x00CBB920 for the 12-byte element.
 #include "fable_compiler.h"
@@ -17,7 +17,7 @@ public:
     CCharString(const CCharString& other);                 // 0x0099EC30
     ~CCharString();                                        // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
+    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
 };
 #include "engine/CCountedPointer.h"
 class CEntityScriptBindingBase;
@@ -29,7 +29,7 @@ template <class _T1, class _T2> struct pair {
 }
 template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
 public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
+    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
 };
 typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
 typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;

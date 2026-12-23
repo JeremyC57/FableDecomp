@@ -1,0 +1,8 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14353 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: operator ??MSymbolString@@QBE_NABU0@@Z: 1 class-token rows, 0 define or spell it (preprocessed text)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 1 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??MSymbolString@@QBE_NABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

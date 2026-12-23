@@ -1,0 +1,3 @@
+# leaf ?FindScriptBinding@CScriptManager@@QBEJABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CScriptBindingMap@@QBEPBUSScriptBindingPair@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?Find@CScriptBindingMap@@QBEPBUSScriptBindingPair@@ABVCCharString@@@Z

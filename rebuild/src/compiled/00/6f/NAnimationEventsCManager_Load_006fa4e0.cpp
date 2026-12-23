@@ -7,6 +7,10 @@
 #define FABLE_RETAIL_CSYMBOLMAP
 #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
 #define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
 #define FABLE_RETAIL_CSTRINGPARSER
 #define FABLE_RETAIL_CSTRINGPARSER_PEEKNEXTITEM
 #define FABLE_RETAIL_CPARSEDITEM
@@ -34,13 +38,7 @@ namespace NBankFileManager { CWideString FABLE_FASTCALL GetHeaderDir(); }
 #endif
 bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
 {
-    typedef CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> > SymbolMap;
-    const SymbolMap& map = SLONGMap;
-    SymbolMap::const_iterator it = map.LowerBound(name);
-    SymbolMap::const_iterator last = map.end();
-    if (it != last && !name.FastCompare(it->first))
-        last = it;
-    it = last;
+    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
     if (it != SLONGMap.end()) {
         value = it->second.Val;
         return true;

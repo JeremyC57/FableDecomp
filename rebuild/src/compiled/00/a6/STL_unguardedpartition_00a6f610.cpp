@@ -1,23 +1,23 @@
 // std::__unguarded_partition(pair<CCharString,C3DHelperPoint>* first, pair<CCharString,C3DHelperPoint>* last, pair<CCharString,C3DHelperPoint> pivot, CCompareString<C3DHelperPoint> comp) -- quicksort partition of the helper-point map entries around a by-value pivot (name order); returns the cut
-// Leaf: ??$__unguarded_partition@
+// Leaf: ??$__unguarded_partition@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@0V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F610, 115 bytes (+13 int3), /Gr `__fastcall` (first in ecx, last in
 //   edx; the 20-byte pivot and the 4-byte comparator by value on the stack, `ret 18h`).
-// Callees: CCharString::operator<(const CCharString&) const 0x009E6530 (the CCompareString "less"),
+// Callees: CCharString::FastCompare(const CCharString&) const 0x009E6530 (the CCompareString "less"),
 //   std::swap<pair<CCharString,C3DHelperPoint> > 0x00A6E5E0 (same chunk, out of line), CCharString::~CCharString
 //   0x0099EAE0 (the by-value pivot).
 // Identity: the manifest's "QuickSort_Partition_Skeleton_Small" is descriptive. 20-byte pair<CCharString,
 //   C3DHelperPoint> entries of CPhysicsMesh::HelperPoints ordered by CCompareString.
 // Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last;
 //   if (!(first < last)) return first; iter_swap(first, last); ++first; }` -- the comparator inlined to the
-//   operator< call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
+//   FastCompare call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
 class CCharString {
 public:
     void* PStringData;
     CCharString(const CCharString& other);              // 0x0099EC30
     ~CCharString();                                     // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator<(const CCharString& other) const;   // 0x009E6530
+    bool FastCompare(const CCharString& other) const;   // 0x009E6530
 };
 
 #include "engine/C3DVector.h"
@@ -39,7 +39,7 @@ public:
 
 template <class V> class CCompareString {
 public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
+    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
 };
 
 namespace std {

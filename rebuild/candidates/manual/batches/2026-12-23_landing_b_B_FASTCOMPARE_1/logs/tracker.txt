@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	009e6910	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

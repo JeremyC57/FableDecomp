@@ -2,8 +2,8 @@
 // Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Identity (proven): STLport 4.6 __introsort_loop (stl/_algo.c) over the 12-byte pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >
-// (the / 12 is the 0x2AAAAAAB imul; 5 inline_recursion levels, threshold 16). Callees: the pair's CCharString::operator< 0x009E6530
-// (reloc_bindings `??MCCharString@@QBE_NABV0@@Z`) through CCompareString, CCharString copy ctor 0x0099EC30, the pair copy ctor 0x00CB9C50
+// (the / 12 is the 0x2AAAAAAB imul; 5 inline_recursion levels, threshold 16). Callees: the pair's CCharString::FastCompare 0x009E6530
+// (reloc_bindings `?FastCompare@CCharString@@QBE_NABV1@@Z`) through CCompareString, CCharString copy ctor 0x0099EC30, the pair copy ctor 0x00CB9C50
 // (manifest stand-in "CScriptGameResourceObjectScriptedThingBase"), __median 0x00CBA620 (landed std_median_00cba620.cpp: the same
 // pair/comparator), __unguarded_partition 0x00CBB860 (its swap is bound to pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >),
 // __partial_sort 0x00CBD0F0, and itself. Caller 0x00CBDDBD is the recursion; 0x00CBDFAD is the sort<> body (landed as
@@ -18,7 +18,7 @@ public:
     void* PStringData;
     CCharString(const CCharString& other);                 // 0x0099EC30
     ~CCharString();                                        // 0x0099EAE0
-    bool operator<(const CCharString& other) const;        // 0x009E6530
+    bool FastCompare(const CCharString& other) const;        // 0x009E6530
 };
 #include "engine/CCountedPointer.h"
 class CEntityScriptBindingBase;
@@ -30,7 +30,7 @@ template <class _T1, class _T2> struct pair {
 }
 template <class T> class CCompareString {
 public:
-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
+    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
 };
 typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CScriptBindingPair;
 typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CScriptBindingLess;

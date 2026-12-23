@@ -1,5 +1,5 @@
 // CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity) -- an entity with a script binding was activated: revive its existing active entity script, or create one through the binding filed under the entity's name, file it in EntityScripts and load it; then bump the entity's script count
-// Leaf: OnScriptedEntityActivated
+// Leaf: ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB8960, length 465 bytes (`ret 0Ch`, no EH frame).
@@ -7,7 +7,7 @@
 // OnScriptedEntityDeactivated 0x00CB88B0). The catalog label "CScriptBase::AttachNavigator" is a forge autoname.
 // Callees: the EntityScripts map's LowerBound(const unsigned __int64&) 0x00CB9840, the active script's bool setter
 // 0x00F359F0 (manifest "CTCPhysicsNavigator::EnableNavigator", a propagated byte-twin), CScriptBase::LoadEntityScript
-// 0x00CB7EE0, the binding map's LowerBound 0x00CBA190, CCharString::operator< 0x009E6530, the active-script vector's
+// 0x00CB7EE0, the binding map's LowerBound 0x00CBA190, CCharString::FastCompare 0x009E6530, the active-script vector's
 // _M_insert_overflow 0x00CBC850, SGI sort 0x00CBDEF0 (__fastcall, empty comparator by value), operator delete
 // 0x00BFE9BC; virtuals: CScriptThing::GetName (slot 1), SetToKillOnLevelUnload (slot 70), IncrementScriptCounter
 // (slot 72); the binding's slot 1 (creates the active script, counted pointer returned by hidden pointer); the
@@ -21,7 +21,7 @@
 #include "fable_compiler.h"
 class CCharString { public:
     char* m_pData;
-    bool operator<(const CCharString& other) const;   // 0x009E6530
+    bool FastCompare(const CCharString& other) const;   // 0x009E6530
 };
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CCountedPointer.h"
@@ -110,7 +110,7 @@ struct CBindingMap {
     {
         SBindingEntry* it = LowerBound(key);
         SBindingEntry* last = end();
-        return (it == last || key.operator<(it->first)) ? last : it;
+        return (it == last || key.FastCompare(it->first)) ? last : it;
     }
 };
 

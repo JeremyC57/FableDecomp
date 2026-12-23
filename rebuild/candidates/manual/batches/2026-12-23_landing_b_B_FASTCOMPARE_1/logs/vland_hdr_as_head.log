@@ -1,0 +1,97 @@
+addr       parity           behav  name
+009e5120   RELOCATION_MATCH PASS   GetSymbolSLONG
+009e6c20   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e6c20   RELOCATION_MATCH PASS   CSymbolInfo>>
+009e7b40   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e7b40   RELOCATION_MATCH PASS   __partial_sort
+00a6f0f0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6f0f0   RELOCATION_MATCH PASS   _Push_heap
+00a6f2f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6f2f0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6f2f0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a6f2f0   RELOCATION_MATCH PASS   LowerBound
+00a6f690   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6f690   RELOCATION_MATCH PASS   pair<CCharString, C3DDummyObject>, CCompareString<C3DDummyObject>>
+00a70f40   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a70f40   RELOCATION_MATCH PASS   __linear_insert
+00a72fa0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a72fa0   RELOCATION_MATCH PASS   __introsort_loop
+00cba190   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cba190   RELOCATION_MATCH PASS   LowerBound
+
+WINS: 9
+  009e5120 RELOCATION_MATCH CSymbolMap::?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z
+  009e6c20 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIABU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@ABU10@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  009e7b40 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@000V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  00a6f0f0 RELOCATION_MATCH _global::?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@@JJU1@V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a6f2f0 RELOCATION_MATCH CVectorMap::?LowerBound@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@std@@ABVCCharString@@@Z
+  00a6f690 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIABU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@00V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a70f40 RELOCATION_MATCH std::??$__linear_insert@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@0V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a72fa0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@HV?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@00HV?$CCompareString@VC3DHelperPoint@@@@@Z
+  00cba190 RELOCATION_MATCH CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+addr       parity           behav  name
+009e51c0   RELOCATION_MATCH PASS   SymbolExists
+009e6c80   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e6c80   RELOCATION_MATCH PASS   __unguarded_partition
+009e7d30   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e7d30   RELOCATION_MATCH PASS   CSymbolInfo>>
+00a6f1d0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6f1d0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6f1d0   RELOCATION_MATCH PASS   _Push_heap
+00a6f5b0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6f5b0   RELOCATION_MATCH PASS   pair<CCharString, C3DHelperPoint>, CCompareString<C3DHelperPoint>>
+00a6f6f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6f6f0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6f6f0   RELOCATION_MATCH PASS   __unguarded_partition
+00a72300   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a72300   RELOCATION_MATCH PASS   __partial_sort
+00a730e0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a730e0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a730e0   RELOCATION_MATCH PASS   __introsort_loop
+00cba1f0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cba1f0   RELOCATION_MATCH PASS   LowerBound
+
+WINS: 9
+  009e51c0 RELOCATION_MATCH CSymbolMap::?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z
+  009e6c80 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  009e7d30 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  00a6f1d0 RELOCATION_MATCH _global::?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a6f5b0 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIABU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@00V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a6f6f0 RELOCATION_MATCH std::??$__unguarded_partition@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIPAV?$pair@VCCharString@@VC3DDummyObject@@@0@PAV10@0V10@V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a72300 RELOCATION_MATCH std::??$__partial_sort@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@000V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a730e0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@HV?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00HV?$CCompareString@VC3DDummyObject@@@@@Z
+  00cba1f0 RELOCATION_MATCH CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+addr       parity           behav  name
+009e67c0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e67c0   RELOCATION_MATCH PASS   _Push_heap
+009e6db0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e6db0   RELOCATION_MATCH PASS   __adjust_heap
+00a6efd0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6efd0   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00a6f290   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6f290   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a6f290   RELOCATION_MATCH PASS   LowerBound
+00a6f610   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6f610   RELOCATION_MATCH PASS   __unguarded_partition
+00a6fb40   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6fb40   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6fb40   RELOCATION_MATCH PASS   _Adjust_heap
+00a72380   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a72380   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a72380   RELOCATION_MATCH PASS   __partial_sort
+00cb8960   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00cb8960   WARN SHARED_HEADER_AVAILABLE CActiveEntityScriptBase (engine/CActiveEntityScriptBase.h)
+00cb8960   WARN SHARED_HEADER_AVAILABLE CEntityScriptBindingBase (engine/CEntityScriptBindingBase.h)
+00cb8960   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00cb8960   WARN RELOC_NAME: ?SetKillRequested@CActiveEntityScriptBase@@QAEX_N@Z -> 00f359f0 labelled '_global::SetMember_byte0x28_00f359f0'
+00cb8960   RELOCATION_MATCH PASS   OnScriptedEntityActivated
+
+WINS: 8
+  009e67c0 RELOCATION_MATCH _global::?_Push_heap@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@JJU1@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  009e6db0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@HHU10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  00a6efd0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a6f290 RELOCATION_MATCH CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >::?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z
+  00a6f610 RELOCATION_MATCH std::??$__unguarded_partition@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@0V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a6fb40 RELOCATION_MATCH _global::?_Adjust_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a72380 RELOCATION_MATCH std::??$__partial_sort@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
+  00cb8960 RELOCATION_MATCH CScriptBase::?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z

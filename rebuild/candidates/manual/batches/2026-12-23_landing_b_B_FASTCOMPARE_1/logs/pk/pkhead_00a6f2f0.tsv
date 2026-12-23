@@ -1,0 +1,4 @@
+# leaf ?LowerBound@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@std@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@VC3DDummyObject@@@@QBE_NABU?$pair@VCCharString@@VC3DDummyObject@@@std@@ABVCCharString@@@Z

@@ -1,0 +1,13 @@
+??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@ABV0@@Z
+??0CEntityScriptEntry@@QAE@ABU0@@Z
+??0CEntityScriptEntry@@QAE@AB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z
+??0__false_type@@QAE@XZ
+??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+??1CEntityScriptEntry@@QAE@XZ
+?Add@CEntityScriptMap@@QAEXAB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z
+?Sort@CEntityScriptMap@@QAEXXZ
+?end@CBindingMap@@QAEPAUSBindingEntry@@XZ
+?end@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@XZ
+?find@CBindingMap@@QAEPAUSBindingEntry@@ABVCCharString@@@Z
+?find@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z
+?push_back@CEntityScriptMap@@QAEXABUCEntityScriptEntry@@@Z

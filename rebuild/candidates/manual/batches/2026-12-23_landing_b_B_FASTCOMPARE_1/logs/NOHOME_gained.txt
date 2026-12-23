@@ -1,0 +1,14 @@
+006fa4e0	??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABVCCharString@@0@Z	listed: unbooked, unreached
+006fa4e0	??R?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@QBE_NABK0@Z	listed: unbooked, unreached
+006fa4e0	?Find@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z	listed: unbooked, unreached
+006fa4e0	?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ	listed: unbooked, unreached
+009e5120	??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABVCCharString@@0@Z	listed: unbooked, unreached
+009e5120	?Find@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z	listed: unbooked, unreached
+009e5120	?begin@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ	listed: unbooked, unreached
+009e5120	?end@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ	listed: unbooked, unreached
+009e5120	?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ	listed: unbooked, unreached
+009e51c0	??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABVCCharString@@0@Z	listed: unbooked, unreached
+009e51c0	?Find@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z	listed: unbooked, unreached
+009e51c0	?begin@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ	listed: unbooked, unreached
+009e51c0	?end@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ	listed: unbooked, unreached
+009e51c0	?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ	listed: unbooked, unreached

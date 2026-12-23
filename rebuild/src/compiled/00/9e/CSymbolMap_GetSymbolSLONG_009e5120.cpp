@@ -5,53 +5,23 @@
 // CCharString&, long&) const) / SymbolExists (0x00B36B80, bool(const CCharString&) const); retail runs the same three bodies
 // 0x009E5120 (ret 4, value or 0) / 0x009E5170 (ret 8, stores the value through the second argument, al = 1/0) / 0x009E51C0.
 // Callees: CVectorMap::LowerBound @ 0x009E6910 (`__fastcall` on the map at +4, the iterator returned in eax),
-// CCharString::operator< @ 0x009E6530 (`key < entry.first`, `__fastcall` on the key).
+// CCharString::FastCompare @ 0x009E6530 (`key.FastCompare(entry.first)`, `__fastcall` on the key).
 // Shape: the inline map Find reads end() ONCE right after LowerBound (`mov esi,[esi+4]`) and keeps it as the
-// default result (`(it == last || key < it->first) ? last : it`); the caller re-reads end() from the member
+// default result (`(it == last || key.FastCompare(it->first)) ? last : it`); the caller re-reads end() from the member
 // (`cmp esi,[ebx+8]`), then `mov eax,[esi+0Ch]` (pair.second.Val) or the shared `xor eax,eax` tail, `ret 4`.
 // Model: PDB CSymbolMap (+4 SLONGMap), CSymbolInfo {GroupName, EntryName, Val}, retail 12-byte vector.
-class CCharStringData;
-class CCharString {                               // a class, as Ego_r.pdb mangles it (V)
-public:
-    CCharStringData* m_pStringData;
-    bool operator<(const CCharString& other) const;   // 0x009E6530 (the CCompareString "less")
-};
-
-struct CSymbolInfo {                               // PDB CSymbolMap::CSymbolInfo, 12 bytes
-    CCharString GroupName;                         // +0x00
-    CCharString EntryName;                         // +0x04
-    long        Val;                               // +0x08
-};
-
-struct SSymbolPair {                               // std::pair<CCharString, CSymbolInfo>, 16 bytes
-    CCharString first;                             // +0x00
-    CSymbolInfo second;                            // +0x04
-};
-
-// CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo>>: the retail 12-byte vector first.
-struct CSymbolVectorMap {
-    SSymbolPair* m_pFirst;                         // +0x00
-    SSymbolPair* m_pLast;                          // +0x04
-    SSymbolPair* m_pEnd;                           // +0x08
-    SSymbolPair* LowerBound(const CCharString& key) const;   // 0x009E6910
-    SSymbolPair* end() const { return m_pLast; }
-    SSymbolPair* Find(const CCharString& key) const
-    {
-        SSymbolPair* it = LowerBound(key);
-        SSymbolPair* last = end();
-        return (it == last || key.operator<(it->first)) ? last : it;
-    }
-};
-
-class CSymbolMap { public:
-    void*            _padding_;                    // +0x00
-    CSymbolVectorMap SLONGMap;                     // +0x04
-    long GetSymbolSLONG(const CCharString& name) const;
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
 long CSymbolMap::GetSymbolSLONG(const CCharString& name) const
 {
-    SSymbolPair* it = SLONGMap.Find(name);
+    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
     if (it != SLONGMap.end())
         return it->second.Val;
     return 0;

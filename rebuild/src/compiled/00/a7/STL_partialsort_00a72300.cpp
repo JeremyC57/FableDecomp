@@ -1,9 +1,9 @@
 // std::__partial_sort(pair<CCharString,C3DHelperPoint>* first, pair<CCharString,C3DHelperPoint>* middle, pair<CCharString,C3DHelperPoint>* last, pair<CCharString,C3DHelperPoint>*, CCompareString<C3DHelperPoint> comp) -- heap-select the smallest (middle - first) helper-point entries (name order) into [first, middle) and sort them
-// Leaf: ??$__partial_sort@
+// Leaf: ??$__partial_sort@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@000V?$CCompareString@VC3DHelperPoint@@@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72300, 126 bytes (+2 int3), /Gr `__fastcall` (first in ecx, middle
 //   in edx; last, the value-type tag pointer and the comparator on the stack, `ret 0Ch`).
-// Callees: std::__make_heap 0x00A70630, CCharString::operator< 0x009E6530 (the CCompareString comparator),
+// Callees: std::__make_heap 0x00A70630, CCharString::FastCompare 0x009E6530 (the CCompareString comparator),
 //   CCharString::CCharString(const CCharString&) 0x0099EC30 (the by-value copy for __pop_heap), std::__pop_heap
 //   0x00A701D0, std::sort_heap 0x00A719A0.
 // Identity: the manifest's "QuickPartition_Generic" is descriptive. 20-byte pair<CCharString, C3DHelperPoint> entries
@@ -17,7 +17,7 @@ public:
     void* PStringData;
     CCharString(const CCharString& other);              // 0x0099EC30
     ~CCharString();                                     // 0x0099EAE0
-    bool operator<(const CCharString& other) const;   // 0x009E6530
+    bool FastCompare(const CCharString& other) const;   // 0x009E6530
 };
 
 #include "engine/C3DVector.h"
@@ -39,7 +39,7 @@ public:
 
 template <class V> class CCompareString {
 public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
+    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
 };
 
 namespace std {

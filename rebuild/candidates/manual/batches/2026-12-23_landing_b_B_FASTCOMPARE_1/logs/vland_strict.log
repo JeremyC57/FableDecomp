@@ -1,0 +1,37 @@
+addr       parity           behav  name
+006fa4e0   RELOCATION_MATCH PASS   Load
+00cb7d60   RELOCATION_MATCH PASS   FindScriptBinding
+00cbac70   WARN STANDIN_LEAF ??$__push_heap@UElement@N00cbac70@@UCCompareString@2@@N00cbac70@@YIXPAUElement@0@HHU10@UCCompareString@0@@Z (catalog _Push_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std::_Push_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std::pair<class_CCharString,class_CCountedPointer<class_CEntityScriptBindingBase>_>,CCompareString<CCountedPointer<CEntityScriptBindingBase>_>_>; names another function)
+00cbac70   RELOCATION_MATCH PASS   pair<class_CCharString,class_CCountedPointer<class_CEntityScriptBindingBase>_>,CCompareString<CCountedPointer<CEntityScriptBindingBase>_>_>
+00cbd0f0   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 4
+  006fa4e0 RELOCATION_MATCH NAnimationEvents::CManager::?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z
+  00cb7d60 RELOCATION_MATCH CScriptManager::?FindScriptBinding@CScriptManager@@QBEJABVCCharString@@@Z
+  00cbac70 RELOCATION_MATCH _Push_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std::??$__push_heap@UElement@N00cbac70@@UCCompareString@2@@N00cbac70@@YIXPAUElement@0@HHU10@UCCompareString@0@@Z
+  00cbd0f0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@000V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+addr       parity           behav  name
+009e6fa0   WARN RELOC_NAME: ?MoveBackward@@YIPAUSymbolRecord@@PAU1@00AAUNonscalarTag@@H@Z -> 009e6410 labelled 'std::__copy_backward<struct_std::pair<class_CCharString,_class_CSymbolMap::CSymbolInfo>_*,_struct_std::pair<class_CCharString,_class_CSymbolMap::CSymbolInfo>_*,_int>'
+009e6fa0   WARN RELOC_NAME: ??0SymbolString@@QAE@ABU0@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+009e6fa0   WARN RELOC_NAME: ?UnguardedInsert@@YIXPAUSymbolRecord@@U1@UNonscalarTag@@@Z -> 009e66f0 labelled 'std::__unguarded_linear_insert'
+009e6fa0   WARN STANDIN_LEAF ?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z (catalog CGameScriptInterface::AddGossip; names another function)
+009e6fa0   RELOCATION_MATCH PASS   AddGossip
+00cba620   RELOCATION_MATCH PASS   pair<CCharString, CCountedPointer<CEntityScriptBindingBase>>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cbb860   RELOCATION_MATCH PASS   pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,...,CCompareString>
+00cbdad0   WARN RELOC_NAME: ??$__unguarded_partition@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@0U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z -> 00cbb860 labelled 'std::__unguarded_partition<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,...,CCompareString>'
+00cbdad0   RELOCATION_MATCH PASS   pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >,int,CCompareString<CCountedPointer<CEntityScriptBindingBase> > >
+
+WINS: 4
+  009e6fa0 RELOCATION_MATCH SymbolMapSort::?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z
+  00cba620 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@ABU10@00V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00cbb860 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@0U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00cbdad0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+addr       parity           behav  name
+00a6fa20   RELOCATION_MATCH PASS   AdjustHeap_string20_00a6fa20
+00cba9b0   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00cbc3c0   RELOCATION_MATCH PASS   __linear_insert
+
+WINS: 3
+  00a6fa20 RELOCATION_MATCH SGI::??$AdjustHeap@U?$Pair_00a6fa20@VCCharString@@UPayload_00a6fa20@@@@UCompare_00a6fa20@@@@YIXPAU?$Pair_00a6fa20@VCCharString@@UPayload_00a6fa20@@@@HHU0@UCompare_00a6fa20@@@Z
+  00cba9b0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00cbc3c0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z

@@ -1,0 +1,2 @@
+??MSymbolString@@QBE_NABU0@@Z	009e6530
+?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	009e6910

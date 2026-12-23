@@ -3229,7 +3229,6 @@ __imp__RemoveDirectoryW@4	0143fd54	009e4b70
 @FableBaseDtor_009e63f0@4	0099eae0	009e63f0
 @FableMemberDtor_009e63f0@4	0099eae0	009e63f0
 ??0SymbolString@@QAE@ABU0@@Z	0099ec30	009e6fa0
-??MSymbolString@@QBE_NABU0@@Z	009e6530	009e6fa0
 ?MoveBackward@@YIPAUSymbolRecord@@PAU1@00AAUNonscalarTag@@H@Z	009e6410	009e6fa0
 ?UnguardedInsert@@YIXPAUSymbolRecord@@U1@UNonscalarTag@@@Z	009e66f0	009e6fa0
 ?InsertionSort_009e7590@@YIXPAUSElement16@@0USCompare@@@Z	009e7590	009e7e40
@@ -7623,7 +7622,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ?UnloadNextResource@CResourceList@@QAE_NK@Z	009fc170	009fc210
 ?_M_fill_insert@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXPAVCGraphicInfoFrame@@IABV3@@Z	00a00f50	00a016f0
 ?erase@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@PAV3@0@Z	00a00ed0	00a016f0
-?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	009e6910	009e5120
 ?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e76f0	009e5290
 ??$iter_swap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0@Z	009e6480	009e6c80
 ??$__destroy_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0ABU__false_type@0@@Z	006fbcc0	009e72c0
@@ -11995,7 +11993,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z	00a86cd0	00a6c850
 ??$for_each@PAVC3DVector@@V?$CAddElements@VC3DVector@@@@@@YI?AV?$CAddElements@VC3DVector@@@@PAVC3DVector@@0V0@@Z	00a6ece0	00a6c890
 ?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f1d0	00a6fb40
-??MCCharString@@QBE_NABV0@@Z	009e6530	009e5120
+??MCCharString@@QBE_NABV0@@Z	009e6530	00428494
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0
 ?IntersectsWith@C2DLineF@@QBE_NABVC2DBoxF@@@Z	00a57bd0	00a76f30
