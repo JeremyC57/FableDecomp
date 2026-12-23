@@ -1,0 +1,3 @@
+Step 6b: the landed definers of the homes that become pick-any are identical, but two. Each is a copy that the row's object holds at HEAD already; the kit edits no shared header and no file these rows include, so it does not change them, and nothing in the object refers to the copy.
+012246e0 holds an 84-byte copy of 00b48be0 ??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z, the length of the home; one `lea` of the free-list loop stands three instructions later. Behaviour the same (emu_valid.py --mut, 90 runs, 10 of 10 mistakes found). Line in link_order.txt: home 41260, copy 55055, home first.
+0122ad00 holds the same copy as 012246e0. Behaviour the same. It is not in link_order.txt.

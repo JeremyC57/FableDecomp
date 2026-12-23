@@ -1,0 +1,40 @@
+[step 0] 19:44:15 +1s
+[step 0b] 19:44:32 +18s
+[step 0e] 19:44:34 +20s
+header snapshot: 77 staged sources / tests (0 new); HDR_AS_HEAD 39 rows
+[step 1] 19:44:36 +22s
+include_gate: 77 changed path(s), 12 includer line(s) (0 not carried, 0 flags_differ); 18 src/compiled include(s) checked in 104 file(s)
+placeholder_gate: 77 staged files, 0 new placeholder identifiers
+[step 1e] 19:44:48 +34s
+header policy: 77 staged sources / tests, 0 gained warnings, 34 notes (HDR_GATE.txt)
+[step 1b] 19:44:48 +34s
+catalog edits 3
+oracle edits 3
+rows: 0; owners: 52
+[step 2] 19:44:49 +35s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 3 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 19:44:52 +38s
+strict headers: 52 rows, 39 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 52 owners, 0 the regrade refuses
+[step 3] 19:44:55 +41s
+table lines 76 to apply; 0 adds already in the table
+{'delete': 38, 'add': 38} misses 0
+multi-target before 26 after 26 new []
+self_symbols lines added 12 replaced (in-place rows) 29
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 764, now 764; widened or new 0
+respelt selves 33; descriptive lines left on an old spelling 0
+no-home bookings added 1 (already present 0 )
+names with several addresses: 26 (HEAD 26)
+[step 3b] 19:44:56 +42s
+# residual binders: 0
+[step 8] 19:45:48 +94s
+moves 34 expected 34
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 19:46:04 +110s
+KIT_C_ENGNAMES_1_PRECHECK_PASS

@@ -1,0 +1,4 @@
+address	field	old	new
+00a97850	name	CCountedBufferPair_00a97850::~CCountedBufferPair_00a97850	N3DPrimitive::CTriangleList::~CTriangleList
+00b49660	name	CDynamicObjectHeap_56_16::Allocate	CDynamicObjectHeap<56,16>::Alloc
+00b8d0b0	name	_global::ReturnZero_ret8_00b8d0b0	CEngineOcclusionManager::GetResult
