@@ -2927,3 +2927,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0081d620	naming	claimed	B_MORPHSORT_1: push_back of the texture morph vector
 2026-12-23	B	00656a40,0049d380	naming	claimed	B_FILLN_1: fill_insert of C2DCoordI, CCamera copy constructor
 2026-12-23	B	0041ac20,009fe780,009ff220,00a69f70,00b2d330,00682810,00684610	naming	claimed	B_OWN_4: objects whose copies of ~CGraphicFrame / _M_create_node differ from the home
+2026-12-23	B	00a3b510	naming	claimed	B_DSHOW_2: CTextureRenderer constructor, its deleting destructor copy
