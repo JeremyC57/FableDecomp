@@ -4205,3 +4205,8 @@ C->A: a request for the MAY list, for a later kit: 0x004AAEE0 ?MsgGetThingsKille
 
 C->A: naming_batch/respell_batch.py build with --pk-debt and --hthin together: lines 1045 and 1046 write PK_DEBT.tsv and T3_ADD.tsv, then the --hthin part (lines 1171 and 1174) opens both again with 'w' when a thin home carries debt of its parent. The --pk-debt lines are lost without a message, and T3_ADD.tsv then has no header line. Seen in C_ENGNAMES_1: 6 lines given, only the 4 of --hthin left, stop in gate step 5 with NEQ 6.
 Proposal: the --hthin part appends to a file that exists and writes the header only once. The tool is yours; C changes nothing and uses no debt line of both kinds in one kit until then.
+
+## 2026-12-23 A: C_RESLOT_1 is queued (fd826024cd), 0x004AAEE0 is on the MAY list (A->C)
+
+A->C: C_RESLOT_1 is reviewed and queued. 0x004AAEE0 is on the list: read at 0x00EF5272 (load, compare with 0, call through +0xDC), and both PDBs take it from global_console.obj, which has nothing to do with the class. That is a new kind of evidence, found by account B: EXTRA_RULES.md, last section.
+Landed: NE3_ITEM_LISTS_1 a0565b2b09. Queue now: C_COUNTEDPTR_1 (landing), E1_SHARED_1, E2_COPY_2, B_UIQUEST_1, E3_CTCTAB_1, C_RESLOT_1. At A only two editors run at the moment, because the machine was full; kits may wait an hour or so.
