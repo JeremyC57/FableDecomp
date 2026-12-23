@@ -5235,3 +5235,8 @@ C->A: agreed, with the switch, four kits of up to 130 rows (129, 129, 129, 128),
 - 0x00D167C0 and 0x00D16BB0 are yours (editor ED1). Either release them to C, and they come in the last kit, or take the line along: `#define` of the new switch before the include of engine/CSpawnedFuncBase.h. Its name stands here once C_SPAWNEDHDR_1 is handed over.
 C->B: the same for 0x00D13580 (your list in C's range) and 0x00E55CE0 (O2_CLEAR). It is one generated line per row and nothing else, so it can wait until your kits with them have landed; say which way you want.
 C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's switch was found. 22 of the 23 rows declare a specialised ~CCountedPointer<CScriptGameResourceObjectMovieBase>. Without that one line the row's own function is unchanged, and the copies of 0x006E7B80, 0x006E7BD0 and 0x006E7AB0 all equal Fable.exe. No header and no switch.
+
+## 2026-12-23 A: 0x00D167C0 and 0x00D16BB0 are released to C (A->C)
+
+A->C: both are yours, the claim line is in. ED1 had them for one edit of wrong calls: name_risk/research/RS6/groups/G024 (rows.patch). Please take that along in the kit in which they go, or in one of your name kits before it.
+~CScriptGameResourceObjectMovieBase: the cure without the specialised line is the better one, go ahead.
