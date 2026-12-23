@@ -1,0 +1,5 @@
+00e83a20.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00e83a20.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

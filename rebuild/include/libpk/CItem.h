@@ -33,6 +33,17 @@
 #endif
 #include "engine/CString.h"
 #endif
+#ifdef FABLE_RETAIL_CITEM_LISTS
+#ifndef FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLES
+#endif
+#ifndef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23       // the opt-in of libpk/PKCTRMorphable.h
+#endif
+#define FABLE_RETAIL_PKCTRKEYEDLIST_DTOR_INLINE
+#include "libpk/PKCTRKeyedList.h"
+#include "libpk/PKCTRMorphable.h"
+#endif
 #include "libpk/PKCTRList.h"
 #ifdef FABLE_RETAIL_CNAMEDITEM_CTOR
 #include "engine/CString.h"
@@ -177,8 +188,8 @@ struct CItemDispatcher;
 
 #ifdef FABLE_RETAIL_CITEM_TABLES
 struct CItem {                                      // vtable 0x012B3420, 9 slots; every slot but 2 and 8 is pure in retail
-    virtual void* GetKey() = 0;                     // slots 0 and 1: each class answers the address of its key (+4) twice; read as the usual pair of
-    virtual const void* GetKey() const = 0;         //   overloads (best guess); VC7.1 puts the one declared last first
+    virtual const unsigned long& GetKey() const = 0;        // slot 0: the key the dispatcher's first list (0x012B1C40) sorts by; its comparators call this slot
+    virtual const unsigned long& GetHash() const = 0;       // slot 1: the key of the second list (0x012B1B78), where Find looks a name's hash up; every class answers its +4 to both
     virtual const CString& GetName();               // slot 2: 0x00C1EC60, the empty string; the named items answer the string they keep at +0x10
     virtual void Validate() = 0;                    // slot 3
     virtual unsigned long GetKeyType() = 0;         // slot 4
@@ -186,6 +197,10 @@ struct CItem {                                      // vtable 0x012B3420, 9 slot
     virtual void Attach(CItemDispatcher* dispatcher) = 0;   // slot 6
     virtual void Detach(CItemDispatcher* dispatcher) = 0;   // slot 7
     virtual ~CItem() { }                            // slot 8: 0x00C1ED90; the destructor alone 0x00C1ED80
+#ifdef FABLE_RETAIL_CITEM_LISTS
+    long ReleaseBank(class CStreamSoundBank* bank); // 0x00C1EC70: takes the bank's entries out of the table and answers how many there were
+    long Contains(CTableEntry* entry);              // 0x00C1ECF0
+#endif
 };
 #else
 struct CItem {                                      // the item root (empty inline destructor; its vtable store is dead)
@@ -201,6 +216,40 @@ struct CItem {                                      // the item root (empty inli
 };
 #endif
 
+#ifdef FABLE_RETAIL_CITEM_LISTS                     // kit NE3_ITEM_LISTS_1: the two lists over CItem with libpk's keyed list between, and the dispatcher that owns one of each
+// The table 0x012B1C40 keeps items by GetKey, 0x012B1B78 by GetHash; between each and PKCTRList<CItem> (0x012B1BC0) stands the keyed list: 0x012B1D50 and 0x012B1D98.
+typedef PKCTRKeyedList<CItem, unsigned long, &CItem::GetKey> CItemKeyedList;
+typedef PKCTRKeyedList<CItem, unsigned long, &CItem::GetHash> CItemHashedList;
+
+struct CItemKeyList : public CItemKeyedList {       // vtable 0x012B1C40, 16 bytes
+    CItemKeyList(long mode) : CItemKeyedList(&m_container), m_container(mode) { }      // 0x00C0A5C0
+    virtual ~CItemKeyList() { }                     // 0x00C09F30
+    PKCTRMorphable m_container;                     // +0x08
+};
+
+struct CItemList : public CItemHashedList {         // vtable 0x012B1B78, 16 bytes
+    CItemList(long mode) : CItemHashedList(&m_container), m_container(mode) { }        // 0x00C0A610
+    virtual ~CItemList() { }                        // 0x00C09B70
+    PKCTRMorphable m_container;                     // +0x08
+};
+
+struct CItemDispatcher {                            // 0x20 bytes, no table of its own
+    CItemDispatcher();                              // 0x00C0A6D0
+    ~CItemDispatcher();                             // 0x00C10320: detaches and deletes every item
+    void ValidateAllItems();                        // 0x00C102B0
+    void RunAllItems();                             // 0x00C10400
+    void ReleaseBank(class CStreamSoundBank* bank); // 0x00C104F0: takes a bank's entries out of every item and deletes the items this leaves empty
+    CItemKeyList m_items;                           // +0x00
+    CItemList m_names;                              // +0x10
+};
+
+struct CItemAction {                                // 8 bytes, the object RunAllItems builds for each item
+    CItemDispatcher* m_pDispatcher;                 // +0x00
+    CItem* m_pItem;                                 // +0x04
+    CItemAction(CItemDispatcher* dispatcher, CItem* item);      // 0x00C1EE00
+    void Run();                                     // 0x00C1F480
+};
+#else
 class CItemNameIndex : public PKCTRList<CItem> {   // the dispatcher's name-hash index (+0x10), a 16-byte concrete list
 public:
     virtual int IsEqual(const void* a, const void* b) const;
@@ -230,6 +279,7 @@ struct CItemDispatcher : public PKCTRList<CItem> { // the id-keyed item list (+0
     unsigned char m_impl[8];                        // +0x08 its embedded morphable container
     CItemNameIndex m_names;                         // +0x10 ... and the name-hash index
 };
+#endif // FABLE_RETAIL_CITEM_LISTS
 
 #ifdef FABLE_RETAIL_CITEM_TABLES
 struct CKeyedItem : public CItem {                  // vtable 0x012B3498, 0x10 bytes
@@ -237,8 +287,8 @@ struct CKeyedItem : public CItem {                  // vtable 0x012B3498, 0x10 b
 #ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
     CKeyedItem(CItemEmitVftable*) { }               // scaffolding, not retail
 #endif
-    virtual void* GetKey();                         // slot 1: 0x00C1F780
-    virtual const void* GetKey() const;             // slot 0: 0x00C1F770
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F770
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F780
     virtual void Validate();                        // slot 3
     virtual unsigned long GetKeyType();             // slot 4: 0x00C1F7A0
     virtual CItemTable* GetTable();                 // slot 5: 0x00C1F790
@@ -282,8 +332,8 @@ struct CHashedItem : public CItem {                 // vtable 0x012B3474, 0x10 b
 #ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
     CHashedItem(CItemEmitVftable*) { }              // scaffolding, not retail
 #endif
-    virtual void* GetKey();                         // slot 1: 0x00C1F6A0
-    virtual const void* GetKey() const;             // slot 0: 0x00C1F690
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F690
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F6A0
     virtual void Validate();                        // slot 3
     virtual unsigned long GetKeyType();             // slot 4: 0x00C1F6C0
     virtual CItemTable* GetTable();                 // slot 5: 0x00C1F6B0
@@ -363,8 +413,8 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable 
 // The nine item classes over the other three tables. Descriptive: the kind of key (long id, name hash, name) and the table class of the item. A named item
 // derives from the hashed one with the same table, so it keeps slots 0, 1, 5, 6 and 7. Slot 8, the deleting destructor, is not named here yet.
 struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 bytes; key kind 1
-    virtual void* GetKey();                                 // slot 1: 0x00C1F840
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1F830
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F830
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F840
     virtual void Validate();                                // slot 3: 0x00C1F870
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F860
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1F850
@@ -375,8 +425,8 @@ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 b
 };
 
 struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 bytes; key kind 1
-    virtual void* GetKey();                                 // slot 1: 0x00C1F900
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1F8F0
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F8F0
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F900
     virtual void Validate();                                // slot 3: 0x00C1F930
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F920
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1F910
@@ -387,8 +437,8 @@ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 b
 };
 
 struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 bytes; key kind 1
-    virtual void* GetKey();                                 // slot 1: 0x00C1F9C0
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1F9B0
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F9B0
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F9C0
     virtual void Validate();                                // slot 3: 0x00C1F9F0
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F9E0
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1F9D0
@@ -399,8 +449,8 @@ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 b
 };
 
 struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 bytes; key kind 2
-    virtual void* GetKey();                                 // slot 1: 0x00C1FA80
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1FA70
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FA70
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FA80
     virtual void Validate();                                // slot 3: 0x00C1FAB0
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FAA0
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1FA90
@@ -411,8 +461,8 @@ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 b
 };
 
 struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 bytes; key kind 2
-    virtual void* GetKey();                                 // slot 1: 0x00C1FB60
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1FB50
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FB50
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FB60
     virtual void Validate();                                // slot 3: 0x00C1FB90
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FB80
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1FB70
@@ -423,8 +473,8 @@ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 b
 };
 
 struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 bytes; key kind 2
-    virtual void* GetKey();                                 // slot 1: 0x00C1FC40
-    virtual const void* GetKey() const;                     // slot 0: 0x00C1FC30
+    virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FC30
+    virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FC40
     virtual void Validate();                                // slot 3: 0x00C1FC70
     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FC60
     virtual CItemTable* GetTable();                         // slot 5: 0x00C1FC50

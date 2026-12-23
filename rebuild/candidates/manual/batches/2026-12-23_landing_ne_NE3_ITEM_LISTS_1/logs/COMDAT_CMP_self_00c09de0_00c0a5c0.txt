@@ -1,0 +1,7 @@
+selection	2	2	same
+size	18	18	same
+value	0	0	same
+bytes	8bb1917e6a4611d5ccd785b303dae34738d0d3d6	8bb1917e6a4611d5ccd785b303dae34738d0d3d6	same
+relocs	1	1	same
+  reloc	+8	type 6	??_7?$PKCTRList@UCItem@@@@6B@
+IDENTICAL

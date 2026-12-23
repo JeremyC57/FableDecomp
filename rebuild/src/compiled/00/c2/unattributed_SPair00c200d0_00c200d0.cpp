@@ -27,7 +27,7 @@ struct CFirst : CItem {                    // 0x18 bytes: vptr, a pointer, the m
     void* m_4;
     CSingleRowTable m_member8;                    // +8
     // every item class answers the pure slots of CItem (table 0x012B3420); declared only
-    virtual void* GetKey(); virtual const void* GetKey() const; virtual void Validate(); virtual unsigned long GetKeyType();
+    virtual const unsigned long& GetKey() const; virtual const unsigned long& GetHash() const; virtual void Validate(); virtual unsigned long GetKeyType();
     virtual CItemTable* GetTable(); virtual void Attach(CItemDispatcher*); virtual void Detach(CItemDispatcher*);
 };
 

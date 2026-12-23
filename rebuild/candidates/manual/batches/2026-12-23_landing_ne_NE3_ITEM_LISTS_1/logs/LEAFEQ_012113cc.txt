@@ -1,0 +1,12 @@
+LEAFEQ_SITE 012113cc section 1 +0x24: ??1CTypedListBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c09b60; elsewhere ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 012113cc section 1 +0x3c: ??1CTypedListBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c09b60; elsewhere ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 2 of 2
+LEAFEQ_EH funclet: label $L800 in HEAD, $L1493 in new, at section 1 (.text$x) +0x18
+LEAFEQ_EH map line used: ??1CItemList@@QAE@XZ -> ??1CItemList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTypedListBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b1c40@@QAE@XZ -> ??1CItemKeyList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CVtable_012b1c40@@6B@ -> ??_7CItemKeyList@@6B@
+LEAFEQ_EH map line used: ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z -> ?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z -> __ehhandler$?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 25 in HEAD, 34 in new
+LEAFEQ PASS (--eh: leaf 427 bytes, 2 tied and 0 named sections, 166 bytes, 35 relocations, 6 map lines used)

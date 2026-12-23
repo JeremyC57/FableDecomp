@@ -1,0 +1,11 @@
+LEAFEQ_SITE 01210dc8 section 1 +0x4: ??1CRoot_00c0a6d0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c09b60; elsewhere ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L581 in HEAD, $L1220 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ -> ??0CItemDispatcher@@QAE@XZ
+LEAFEQ_EH map line used: ??1COuterContainer_00c0a6d0@@QAE@XZ -> ??1CItemKeyList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c0a6d0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CInnerContainer_00c0a6d0@@6B@ -> ??_7CItemList@@6B@
+LEAFEQ_EH map line used: ??_7COuterContainer_00c0a6d0@@6B@ -> ??_7CItemKeyList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ -> __ehhandler$??0CItemDispatcher@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 22 in new
+LEAFEQ PASS (--eh: leaf 115 bytes, 2 tied and 0 named sections, 86 bytes, 17 relocations, 6 map lines used)

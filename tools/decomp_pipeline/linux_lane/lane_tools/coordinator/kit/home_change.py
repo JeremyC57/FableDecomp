@@ -25,6 +25,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0042bec0', '009c5be0', '009f0080', '009f00f0',   # destructors that both PDBs flag as compiler-generated (EXTRA_RULES 2026-12-19, four conditions): no inline place needed
        '00401490', '0042dae0', '0041c830', '009fc5c0', '009e2540',   # kits B_CALLERNAMES_4, B_CALLERNAMES_10, B_SHARED_1
        '0073cf70', '0078df30', '007936c0', '00513bf0',   # flagged as compiler-generated in both PDBs: ~CIcicleData, two ~PerCreatureInfo (kit B_BANKTREES_1), CMapInfo::operator= (B_CALLERNAMES_6)
+       '007f9660', '007f9e70', '007f9480', '00789238',   # inline by the PDBs' object files (EXTRA_RULES, same section): the targeting comparators (kit B_TARGETSORT_1) and a CHitParameters constructor (B_SHAPES_1)
+       '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
        '00982db0',   # CThingFilter_IsCreatureType::operator(), inline at 0x00986E8A (kit E1_SHARED_1)

@@ -43,7 +43,7 @@ struct CContainer_00c09380 : CRoot_00c09380 {   // vtable 0x012B1C98, +4
 };
 
 struct CAudioParamBlock { unsigned char _body[4]; ~CAudioParamBlock(); };       // 0x00C0A9A0
-struct CPart3c_00c09380 { unsigned char _body[0x20]; ~CPart3c_00c09380(); };   // +0x3c, 0x00C10320
+#include "libpk/CItemList.h"      // CItemDispatcher, the member at +0x3c, destructor 0x00C10320 (kit NE3_ITEM_LISTS_1, 2026-12-23; was CPart3c_00c09380)
 struct IObject60_00c09380 { virtual ~IObject60_00c09380(); };   // slot 0 destroys
 struct IObject5c_00c09380 { virtual void v00(); virtual ~IObject5c_00c09380(); };   // slot 1 destroys
 
@@ -55,7 +55,7 @@ struct CSoundSystem : CActionBase_00c09380 {
     CContainer_00c09380 m_container;       // +4
     CAudioParamBlock* m_pParams;            // +0x34
     CSoundEventManager* m_pEventManager;    // +0x38
-    CPart3c_00c09380 m_3c;                 // +0x3c
+    CItemDispatcher m_3c;                 // +0x3c
     IObject5c_00c09380* m_p5c;             // +0x5c
     IObject60_00c09380* m_p60;             // +0x60
     long m_64;

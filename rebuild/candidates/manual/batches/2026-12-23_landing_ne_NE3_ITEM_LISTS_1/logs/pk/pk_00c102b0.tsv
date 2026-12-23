@@ -1,0 +1,13 @@
+# leaf ?ValidateAllItems@CItemDispatcher@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CItemVisitor@@UAE@XZ
+EQ	EQ	00c10740	b,c	pickany	31	31	n	y	??_GCItemVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItemVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CValidateKeyedItems@@QAE@XZ
+EQ	EQ	00c107a0	a2,b,c	pickany	7	7	n	y	??1CValidateKeyedItems@@UAE@XZ
+EQ	EQ	00c107e0	b,c	pickany	30	30	n	y	??_GCValidateKeyedItems@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CValidateHashedItems@@QAE@XZ
+EQ	EQ	00c107d0	a2,b,c	pickany	7	7	n	y	??1CValidateHashedItems@@UAE@XZ
+EQ	EQ	00c10800	b,c	pickany	30	30	n	y	??_GCValidateHashedItems@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1248
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1249
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ValidateAllItems@CItemDispatcher@@QAEXXZ

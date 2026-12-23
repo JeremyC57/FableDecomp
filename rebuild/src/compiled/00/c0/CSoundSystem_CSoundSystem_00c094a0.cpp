@@ -57,11 +57,7 @@ struct CSteeringTree : CSteeringContainerBase {
     virtual ~CSteeringTree();
     CTreeHeader Header;
 };
-struct CSteeringList {
-    CSteeringList();                // 0x00C0A6D0
-    ~CSteeringList();
-    char Pad[0x20];
-};
+#include "libpk/CItemList.h"      // CItemDispatcher, the member at +0x3c (kit NE3_ITEM_LISTS_1, 2026-12-23; was CSteeringList)
 struct CSBAgentsBase {};
 struct CSBAgents : CSBAgentsBase {
     CSBAgents(int count);               // 0x00C1B950
@@ -98,7 +94,7 @@ struct CSoundSystem : CSoundSystemBase {
     CSteeringTree       Tree;           // +0x04
     CAudioParamBlock*  Params;       // +0x34
     CSoundEventManager*    EventManager;         // +0x38
-    CSteeringList       List;           // +0x3c
+    CItemDispatcher     List;           // +0x3c
     CSBAgentsBase*      Agents;         // +0x5c
     void*               P60;            // +0x60
     void*               P64;            // +0x64

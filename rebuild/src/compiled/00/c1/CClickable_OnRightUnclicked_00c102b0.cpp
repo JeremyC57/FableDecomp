@@ -11,13 +11,12 @@
 //   those four rows are Option S thin rows of this one.
 #define FABLE_RETAIL_CITEMVISITOR_VALIDATE
 #include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
-#define FABLE_RETAIL_CITEMDISPATCHER_VALIDATEALLITEMS
-#include "libpk/CItem.h"
+#include "libpk/CItemList.h"       // CItemDispatcher and its two lists
 
 void CItemDispatcher::ValidateAllItems()
 {
     CValidateKeyedItems keyed;
-    ForEach(&keyed);
+    m_items.ForEach(&keyed);
     CValidateHashedItems hashed;
     m_names.ForEach(&hashed);
 }

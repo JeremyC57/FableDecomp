@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0A120 (PKCTRItemAdapter<CListItem>, the adapter of PKCTRList<CListItem>::ForEach): the visitor gets the item, not the entry
+// Behaviour test for 0x00C0A120 (PKCTRItemAdapter<CItem>, the adapter of PKCTRList<CItem>::ForEach): the visitor gets the item, not the entry
 #include <cstdio>
 #include <cstdlib>
 #include <new>

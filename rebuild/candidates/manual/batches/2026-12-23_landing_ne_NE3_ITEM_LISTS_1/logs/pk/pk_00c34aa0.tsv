@@ -1,0 +1,7 @@
+# leaf ??0CSingleRowTable@@QAE@XZ  source_a=yes  
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	n	??_GCItemTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItemTable@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L986
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSingleRowTable@@QAE@XZ
+EQ	EQ	00c34b00	b,c	pickany	30	30	n	y	??_GCSingleRowTable@@UAEPAXI@Z

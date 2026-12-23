@@ -1,0 +1,7 @@
+LEAFEQ_EH HOME_CHANGE 00c0a610 NODUPLICATES -> ANY (inline function of a shared header with a harness home; coordinator 2026-12-23, home_change.py MAY list)
+LEAFEQ_EH funclet: label $L430 in HEAD, $L1116 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CItemList@@QAE@J@Z -> ??0CItemList@@QAE@J@Z
+LEAFEQ_EH map line used: ??1CTypedListBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??0CItemList@@QAE@J@Z -> __ehhandler$??0CItemList@@QAE@J@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 15 in new
+LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 3 map lines used)

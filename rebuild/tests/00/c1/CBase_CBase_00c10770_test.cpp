@@ -5,7 +5,7 @@
 #include <new>
 static int g_frees;
 void __cdecl operator delete(void*) { ++g_frees; }
-void CCollectAllItems::Visit(CListItem*) { }
+void CCollectAllItems::Visit(CItem*) { }
 #define CHECK(x) if (!(x)) { std::printf("00c10770 FAIL: %s\n", #x); return 1; }
 int main()
 {

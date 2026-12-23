@@ -1,10 +1,10 @@
-// Behaviour test for 0x00C09DE0 PKCTRList<CListItem>::PKCTRList(impl): a concrete list built over a container keeps that container
+// Behaviour test for 0x00C09DE0 PKCTRList<CItem>::PKCTRList(impl): a concrete list built over a container keeps that container
 // as its implementation (+4) and dispatches through the list vtable (the comparator slots of the derived list, the forwarders of
-// PKCTRList<CListItem>). The libpk/PKCTRList.h members the vtable names are given test bodies here.
+// PKCTRList<CItem>). The libpk/PKCTRList.h members the vtable names are given test bodies here.
 #include <cstdio>
 #define FABLE_RETAIL_PKCTRLIST_DTOR
 #include "libpk/PKCTRList.h"
-struct CListItem { long Key; };
+struct CItem { long Key; };
 static int g_dtor = 0;
 template <class T> PKCTRList<T>::~PKCTRList() { ++g_dtor; }
 template <class T> void PKCTRList<T>::MorphToArray() { }
@@ -18,11 +18,11 @@ template <class T> T* PKCTRList<T>::GetLast() { return 0; }
 template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
 template <class T> void PKCTRList<T>::Reserve(long) { }
 template <class T> long PKCTRList<T>::GetCount() { return 0; }
-struct CTestList : PKCTRList<CListItem> {
-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CListItem>(impl) { }
+struct CTestList : PKCTRList<CItem> {
+    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CItem>(impl) { }
     PKCContainer_00c17b70* Impl() const { return m_pImpl; }
-    virtual int IsEqual(const void* a, const void* b) const { return ((const CListItem*)a)->Key == ((const CListItem*)b)->Key; }
-    virtual int IsLess(const void* a, const void* b) const { return ((const CListItem*)a)->Key < ((const CListItem*)b)->Key; }
+    virtual int IsEqual(const void* a, const void* b) const { return ((const CItem*)a)->Key == ((const CItem*)b)->Key; }
+    virtual int IsLess(const void* a, const void* b) const { return ((const CItem*)a)->Key < ((const CItem*)b)->Key; }
     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
     virtual int IsKeyLess(const void*, const void*) const { return 0; }
 };
@@ -32,7 +32,7 @@ int main()
     PKCContainer_00c17b70* impl = (PKCContainer_00c17b70*)(void*)&fails;   // only stored, never called
     CTestList* list = new CTestList(impl);
     if (list->Impl() != impl) { std::printf("FAIL impl\n"); ++fails; }
-    CListItem a = { 3 }, b = { 3 }, c = { 4 };
+    CItem a = { 3 }, b = { 3 }, c = { 4 };
     CTypedListBase* base = list;
     if (!base->IsEqual(&a, &b) || base->IsEqual(&a, &c) || !base->IsLess(&a, &c)) { std::printf("FAIL comparators\n"); ++fails; }
     delete base;

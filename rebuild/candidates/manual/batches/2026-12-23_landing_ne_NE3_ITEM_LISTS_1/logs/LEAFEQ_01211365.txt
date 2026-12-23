@@ -1,0 +1,13 @@
+LEAFEQ_SITE 01211365 section 1 +0x1f: ??1CRoot_00c10320@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c09b60; elsewhere ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L594 in HEAD, $L1149 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CContainerA_00c10320@@QAE@XZ -> ??1CItemKeyList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c10320@@QAE@XZ -> ??1CItemList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CNavButton_00c10320@@UAE@XZ -> ??1CItemDispatcher@@QAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c10320@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c10320@@6B@ -> ??_7CItemKeyList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c10320@@6B@ -> ??_7CItemList@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c10320@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CNavButton_00c10320@@UAE@XZ -> __ehhandler$??1CItemDispatcher@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 11 in new
+LEAFEQ PASS (--eh: leaf 217 bytes, 2 tied and 0 named sections, 105 bytes, 21 relocations, 8 map lines used)

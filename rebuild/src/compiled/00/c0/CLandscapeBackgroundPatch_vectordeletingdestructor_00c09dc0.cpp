@@ -1,9 +1,8 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c09b70(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c09b70();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CItemList::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C09B70 and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCItemList@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C09DC0, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B1B78.
+// Naming (kit NE3_ITEM_LISTS_1, 2026-12-23): the self was ?VecDel@T@@QAEPAXI@Z, a shared stand-in.
+// Option S thin row: the unit of 0x00C0A610 emits this function.
+#include "../src/compiled/00/c0/CItemList_CItemList_00c0a610.cpp"

@@ -5,8 +5,8 @@
 #include <new>
 static void* g_freed; static int g_frees, g_visits;
 void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
-void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
-void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
+void CValidateKeyedItems::Visit(CItem*) { ++g_visits; }
+void CValidateHashedItems::Visit(CItem*) { g_visits += 100; }
 #define CHECK(x) if (!(x)) { std::printf("00c107e0 FAIL: %s\n", #x); return 1; }
 typedef void* (__fastcall *SDeletingDestructor)(void* self, int, unsigned int flags);
 int main()

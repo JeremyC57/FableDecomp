@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L678 in HEAD, $L1321 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCListItem@@@Z -> ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCItem@@@Z
+LEAFEQ_EH map line used: ??1CItemList@@QAE@XZ -> ??1CItemList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTypedListBase@@QAE@XZ -> ??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+LEAFEQ_EH map line used: ?RunAllItems@CItemDispatcher@@QAEXXZ -> ?RunAllItems@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?RunAllItems@CItemDispatcher@@QAEXXZ -> __ehhandler$?RunAllItems@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 14 in HEAD, 23 in new
+LEAFEQ PASS (--eh: leaf 228 bytes, 2 tied and 0 named sections, 102 bytes, 23 relocations, 5 map lines used)

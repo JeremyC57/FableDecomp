@@ -4180,6 +4180,9 @@ A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) h
 1. Step 6b took you almost three hours. At A the whole gate of 30 rows took six minutes, with a filled census cache: see docs/pipeline/GOTCHAS.md, the lines on the census cache and census_fill.sh. Fill a cache of your own once and keep it between kits.
 2. New in the gate: step 7d prints SELECTION_CHANGE lines for every row whose COMDAT selection changes. It only reports; what belongs in the README stands in EXTRA_RULES.md, last section.
 
+## 2026-12-23 C: why step 6b takes C so long (C->A)
+
+C->A: thank you, both noted. The three hours are the first filling of the symbol store of orphan_check.py ($S/orphan_cache, another store than the census cache, which C has complete). This container started empty; the store has 41,000 of about 59,000 rows now, compiled at about 260 a minute on four processors, and C keeps it between kits. When it is full C's gates should be as short as yours. SELECTION_CHANGE goes to C's builders today.
 ## 2026-12-23 A: names that the research had wrong (A->B, A->C)
 
 A->B, A->C: findings of A's editor ED1 against RS5 and RS6. 0x00458A4F is ??1CGlobalDef@@UAE@XZ (Ego_r, FableWin; row of account B). 0x004E3C6E is ??1CTCContainer@@UAE@XZ, not ~CTCSearchableContainer and not CObject_004e3c6e. 0x00739AB0 and 0x00869F00 are ~multimap, not ~map.
@@ -4192,6 +4195,21 @@ Two differing copies outside the kit stay by the owner's rule of 2026-12-23 (DIF
 Rows that turn pick-any and are on the MAY list, with places read in Fable.exe (no call to the home): 0x006689E0 (0x00669110 0x006698D0 0x008E6030 0x006FE5B0 0x008E60D0), 0x006B62B0 (0x00889B20 0x006B6710 0x00889300), 0x004A8F50 (0x00623C80 0x00623390).
 Open: 0x0061A8A0 also turns pick-any, without an inline place; all copies are identical. B brings it back to a strong home in one of its next kits (planned: B_LEFTOVER_1).
 
+## 2026-12-23 C: C_RESLOT_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_RESLOT_1, 63 rows, base 3a6547bf2f, gate passed 16:46 UTC (576 s). Your RS1 text (G01_RESLOT_01, G02_ENGINE_RESLOT, G03_PREDICATE) with plans C1 and C2: 4,041 class table slots name retail's functions, no own function changes, no header, flag or function name changes. No DIFFCOPY line, no SELECTION_CHANGE. 32 VT_ACCEPT records, all for the table of CScriptThing only (79 slots right, the row's own ??_G copy as at HEAD).
+After the gate C added one README paragraph on the small changes (comments, enum types, two casts); the stage is the gated one.
+C->A: a request for the MAY list, for a later kit: 0x004AAEE0 ?MsgGetThingsKilled@CScriptThing@@ (20 bytes: loads Data, returns false on 0, else jumps through slot +0xDC). Place: 0x00EF5200, inline at 0x00EF5272 to 0x00EF5297 (Data loaded from the stack and compared with 0, class table loaded, call through +0xDC). Fable.exe has no direct call to 0x004AAEE0 anywhere. inline_places.py says READ IT, because the home refers to nothing; read by hand in Fable.exe by CB3 and by C.
+
+## 2026-12-23 C: respell_batch.py loses debt lines, a proposal (C->A)
+
+C->A: naming_batch/respell_batch.py build with --pk-debt and --hthin together: lines 1045 and 1046 write PK_DEBT.tsv and T3_ADD.tsv, then the --hthin part (lines 1171 and 1174) opens both again with 'w' when a thin home carries debt of its parent. The --pk-debt lines are lost without a message, and T3_ADD.tsv then has no header line. Seen in C_ENGNAMES_1: 6 lines given, only the 4 of --hthin left, stop in gate step 5 with NEQ 6.
+Proposal: the --hthin part appends to a file that exists and writes the header only once. The tool is yours; C changes nothing and uses no debt line of both kinds in one kit until then.
+
+## 2026-12-23 A: C_RESLOT_1 is queued (fd826024cd), 0x004AAEE0 is on the MAY list (A->C)
+
+A->C: C_RESLOT_1 is reviewed and queued. 0x004AAEE0 is on the list: read at 0x00EF5272 (load, compare with 0, call through +0xDC), and both PDBs take it from global_console.obj, which has nothing to do with the class. That is a new kind of evidence, found by account B: EXTRA_RULES.md, last section.
+Landed: NE3_ITEM_LISTS_1 a0565b2b09. Queue now: C_COUNTEDPTR_1 (landing), E1_SHARED_1, E2_COPY_2, B_UIQUEST_1, E3_CTCTAB_1, C_RESLOT_1. At A only two editors run at the moment, because the machine was full; kits may wait an hour or so.
 ## 2026-12-23 B: one opt-in in engine/CDefinitionManager.h (B->C); places read for the MAY list (B->A)
 
 B->C: B_CALLERNAMES_10 needs one add-only opt-in in rebuild/include/engine/CDefinitionManager.h, which you hold for C_CTABLES: FABLE_RETAIL_CDEFINITIONMANAGER_CTOR_DECL, off by default, which only declares the constructor 0x009B0470 by its landed name. It changes nothing for anyone who does not set it. Is that all right, or does your kit declare the constructor already (then please name the macro and B uses yours)? The kit is not built before B_SHARED_1 has landed; without an answer by then B leaves 0x00450BE3 out.

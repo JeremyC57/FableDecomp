@@ -1,0 +1,116 @@
+rc=145 LNK2005/LNK1169 lines=115
+00c09b60.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c098c0.obj
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+00c107a0.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+00c107d0.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+00c107e0.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+00c10800.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+01210a12.obj : error LNK2005: "public: void __thiscall CEventQueue_00c08940::Process(struct CEvent_00c08940 *)" (?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c08940.obj
+01210b7e.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b86.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b91.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b9c.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210bae.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bb6.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bbe.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bc9.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bd4.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bdc.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210be7.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bf2.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bfd.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210c08.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210c13.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210c80.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+01210ca0.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+01210cc0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CListItem>::ForEach(void *)" (?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z) already defined in 00c0a0a0.obj
+01210d60.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::CVtable_012b1c40(void *)" (??0CVtable_012b1c40@@QAE@PAX@Z) already defined in 00c0a5c0.obj
+01210d80.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+01210dc0.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0a6d0::CCombatAbilityStrafeDef_00c0a6d0(void)" (??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ) already defined in 00c0a6d0.obj
+01210dc8.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0a6d0::CCombatAbilityStrafeDef_00c0a6d0(void)" (??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ) already defined in 00c0a6d0.obj
+01210dd0.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0a6d0::CCombatAbilityStrafeDef_00c0a6d0(void)" (??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ) already defined in 00c0a6d0.obj
+01211091.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+01211099.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110a4.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110af.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110ba.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110c5.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110d0.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110db.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110e3.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110eb.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+012110f3.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0ece0::~CCombatAbilityStrafeDef_00c0ece0(void)" (??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ) already defined in 00c0ece0.obj
+01211105.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121110d.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211118.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211123.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121112b.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211136.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121113e.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211149.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211151.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+0121115c.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211164.obj : error LNK2005: "public: __thiscall CCombatAbilityStrafeDef_00c0edf0::CCombatAbilityStrafeDef_00c0edf0(struct COwner_00c0edf0 *)" (??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z) already defined in 00c0edf0.obj
+01211343.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+0121134b.obj : error LNK2005: "public: void __thiscall CItemDispatcher::ValidateAllItems(void)" (?ValidateAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c102b0.obj
+0121135d.obj : error LNK2005: "public: virtual __thiscall CNavButton_00c10320::~CNavButton_00c10320(void)" (??1CNavButton_00c10320@@UAE@XZ) already defined in 00c10320.obj
+01211365.obj : error LNK2005: "public: virtual __thiscall CNavButton_00c10320::~CNavButton_00c10320(void)" (??1CNavButton_00c10320@@UAE@XZ) already defined in 00c10320.obj
+01211370.obj : error LNK2005: "public: virtual __thiscall CNavButton_00c10320::~CNavButton_00c10320(void)" (??1CNavButton_00c10320@@UAE@XZ) already defined in 00c10320.obj
+01211378.obj : error LNK2005: "public: virtual __thiscall CNavButton_00c10320::~CNavButton_00c10320(void)" (??1CNavButton_00c10320@@UAE@XZ) already defined in 00c10320.obj
+0121138a.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+0121138a.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+0121138a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+01211392.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+01211392.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+01211392.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+0121139a.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+0121139a.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+0121139a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+012113a2.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113a2.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113a2.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+012113b4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113b4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113b4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113b4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113bc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113bc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113bc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113bc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113c4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113c4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113c4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113c4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113cc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113cc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113cc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113cc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113d4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113d4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113d4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113d4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113dc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113dc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113dc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113dc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113e4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113e4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113e4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113e4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113ec.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113ec.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113ec.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113ec.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012128a0.obj : error LNK2005: "public: __thiscall SPair_00c200d0::~SPair_00c200d0(void)" (??1SPair_00c200d0@@QAE@XZ) already defined in 00c200d0.obj
+012128a8.obj : error LNK2005: "public: __thiscall SPair_00c200d0::~SPair_00c200d0(void)" (??1SPair_00c200d0@@QAE@XZ) already defined in 00c200d0.obj
+01214330.obj : error LNK2005: "public: virtual __thiscall CSingleRowTable::~CSingleRowTable(void)" (??1CSingleRowTable@@UAE@XZ) already defined in 00c349c0.obj
+01214342.obj : error LNK2005: "public: __thiscall CSingleRowTable::CSingleRowTable(void)" (??0CSingleRowTable@@QAE@XZ) already defined in 00c34aa0.obj
+01214360.obj : error LNK2005: "public: virtual __thiscall CEntryList::~CEntryList(void)" (??1CEntryList@@UAE@XZ) already defined in 00c34b80.obj
+01214380.obj : error LNK2005: "public: virtual __thiscall CRowTable::~CRowTable(void)" (??1CRowTable@@UAE@XZ) already defined in 00c34e60.obj
+01214388.obj : error LNK2005: "public: virtual __thiscall CRowTable::~CRowTable(void)" (??1CRowTable@@UAE@XZ) already defined in 00c34e60.obj
+0121439d.obj : error LNK2005: "public: virtual long __thiscall CRowTable::Insert(unsigned long,struct CTableEntry *)" (?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z) already defined in 00c34f30.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_NE3_ITEM_LISTS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
