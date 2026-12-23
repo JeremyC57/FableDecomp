@@ -3786,3 +3786,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C08D40	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
 2026-12-23	C	rebuild/include/engine/C3DBoundingBox.h	naming	claimed	C_IPRIM_2: one add-only opt-in, ExpandToUnion (FableWin), off by default
 2026-12-23	B	rebuild/include/engine/CMessageEventDef.h	naming	claimed	plan K5: add-only opt-in FABLE_RETAIL_CMESSAGEEVENTDEF_GETDEF_NAME_SPEED_BODY
+2026-12-23	B	00832e60,00849140,009378f0,00958840,0097fea0,007be0f9,0081cd00	naming	claimed	plan K5: rows with differing copies of its GetDef homes
