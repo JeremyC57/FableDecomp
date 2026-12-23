@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+01229e20.obj : error LNK2005: "void __fastcall CreateCRC(void)" (?CreateCRC@@YIXXZ) already defined in 01229480.obj
+0122a460.obj : error LNK2005: "void __fastcall CreateCRC(void)" (?CreateCRC@@YIXXZ) already defined in 01229480.obj
+012164c0.obj : error LNK2005: "public: virtual void __thiscall PKRASlaveObject::PassToSlave(void *,class PKRASlaveObject *)" (?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z) already defined in 00c62e60.obj
+01216480.obj : error LNK2005: "public: __thiscall CTCInventoryItem_00c62bb0::~CTCInventoryItem_00c62bb0(void)" (??1CTCInventoryItem_00c62bb0@@QAE@XZ) already defined in 00c62bb0.obj
+01216492.obj : error LNK2005: "public: __thiscall CSBAgents_00c62c70::CSBAgents_00c62c70(void *,unsigned long,void *,void *,void *)" (??0CSBAgents_00c62c70@@QAE@PAXK000@Z) already defined in 00c62c70.obj
+0121649a.obj : error LNK2005: "public: __thiscall CSBAgents_00c62c70::CSBAgents_00c62c70(void *,unsigned long,void *,void *,void *)" (??0CSBAgents_00c62c70@@QAE@PAXK000@Z) already defined in 00c62c70.obj
+012164a2.obj : error LNK2005: "public: __thiscall CSBAgents_00c62c70::CSBAgents_00c62c70(void *,unsigned long,void *,void *,void *)" (??0CSBAgents_00c62c70@@QAE@PAXK000@Z) already defined in 00c62c70.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_gen_GEN_OPEN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

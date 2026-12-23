@@ -26,6 +26,11 @@
 #define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_C2DBOXF_INITIALISE
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHAADDITIVE_PASS22
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHAMULTIPLY_PASS22
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHABOOLEAN_PASS22
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHATEXT_PASS22
 #include <string.h>
 #include <stdlib.h>
 #include "engine/IDirect3DDevice9.h"
@@ -40,7 +45,23 @@
 #include "engine/CScopedVertexShaderConstantLayout.h"
 #include "engine/CRenderStateCaptureBlock.h"
 #include "engine/CVertexShaderConstantLayoutEmpty.h"
+#include "engine/CStateBlockFunctionSold.h"
+#include "engine/CStateBlockFunctionAlphaAdditive.h"
+#include "engine/CStateBlockFunctionAlphaMultiply.h"
+#include "engine/CStateBlockFunctionAlphaBoolean.h"
+#include "engine/CStateBlockFunctionAlphaText.h"
 static CVertexShaderConstantLayoutEmpty GVertexShaderConstantLayoutEmpty;
+// The table 0x01396510 and its five state functions 0x01396530 .. 0x01396540, one word (the class table) each, as the .data section holds
+// them: table first, objects behind it. Names of the objects: FableWin.pdb (`dynamic initializer for 'StateBlockFunctionSolid'' and so on).
+static CStateBlockFunctionSold StateBlockFunctionSolid;                      // 0x01396530
+static CStateBlockFunctionAlphaAdditive StateBlockFunctionAlphaAdditive;     // 0x01396534
+static CStateBlockFunctionAlphaMultiply StateBlockFunctionAlphaMultiply;     // 0x01396538
+static CStateBlockFunctionAlphaBoolean StateBlockFunctionAlphaBoolean;       // 0x0139653C
+static CStateBlockFunctionAlphaText StateBlockFunctionAlphaText;             // 0x01396540
+CStateBlockFunctionBase* CRenderManager2D::LibraryStateBlockFunctions[7] = {
+    0, &StateBlockFunctionSolid, &StateBlockFunctionAlphaAdditive, &StateBlockFunctionAlphaMultiply, &StateBlockFunctionAlphaBoolean,
+    &StateBlockFunctionAlphaText, 0
+};
 int __cdecl CompareQuickDrawTriDepth(const void* left, const void* right);       // 0x009D8C30
 int __cdecl CompareTriangleAverageDepth(const void* left, const void* right);    // 0x009D8CB0
 

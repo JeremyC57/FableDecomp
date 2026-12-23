@@ -1,0 +1,5 @@
+01216492.obj ??_7PKRASlaveObject_Local@@6B@ retail 012b938c slots 2 OK notes 0
+  BINDING_BY_KIT 012b938c: HEAD binds no such name; HEAD's names of this address: ??_7CSBAgents_00c62c70@@6B@, ??_7CTCInventoryItem_00c62bb0@@6B@
+  BOUND 012b938c from the landed bindings; stored by the instruction at 00c62bcd, 00c62cb1
+  0 OK 00c62df0 ??_EPKRASlaveObject_Local@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,7 @@
+009d9c80.obj ??_7CStateBlockFunctionAlphaAdditive@@6B@ retail 0129b988 slots 1 OK notes 0
+009d9c80.obj ??_7CStateBlockFunctionAlphaBoolean@@6B@ retail 0129b998 slots 1 OK notes 0
+009d9c80.obj ??_7CStateBlockFunctionAlphaMultiply@@6B@ retail 0129b990 slots 1 OK notes 0
+009d9c80.obj ??_7CStateBlockFunctionAlphaText@@6B@ retail 0129b9a0 slots 1 OK notes 0
+009d9c80.obj ??_7CStateBlockFunctionBase@@6B@ retail 0129b980 slots 1 OK notes 0
+009d9c80.obj ??_7CStateBlockFunctionSold@@6B@ retail 0129b9a8 slots 1 OK notes 0
+GATE2 OK

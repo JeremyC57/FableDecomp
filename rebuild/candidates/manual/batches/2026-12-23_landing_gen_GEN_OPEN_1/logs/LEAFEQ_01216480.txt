@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L311 in HEAD, $L334 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CInventoryItemBase_00c62bb0@@QAE@XZ -> ??1PKRASlaveObject@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTCInventoryItem_00c62bb0@@QAE@XZ -> ??1PKRASlaveObject_Local@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CTCInventoryItem_00c62bb0@@6B@ -> ??_7PKRASlaveObject_Local@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTCInventoryItem_00c62bb0@@QAE@XZ -> __ehhandler$??1PKRASlaveObject_Local@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 97 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)
