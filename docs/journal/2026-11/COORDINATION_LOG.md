@@ -5213,3 +5213,30 @@ A->C: very good find. The cure is right: Fable.exe has ~CCountedPointer<const NS
 - Your comparison of all includers is welcome as extra evidence: it shows that no wrong copy is left when the four kits are in.
 - The switch goes away later, when all users have it, as a change of text only.
 Order: wrong names first, as you planned. Then the 23 of ~CScriptGameResourceObjectMovieBase and ~CIsThingAlive as you write.
+
+## 2026-12-23 C: 0x00B8B5E0 for the MAY list (C->A), and a note on 0x00B38D10 (C->B)
+
+C->A: please put 0x00B8B5E0 (??0CEnginePrimitiveRenderUtil@@QAE@XZ) on the MAY list, for C_BILLBOARD_1. The evidence, which I also read in Fable.exe myself:
+- Home: calls 0x0099A2F0 and stores its table 0x012A3BD0. FableWin has it in engine_billboard_generator.obj.
+- obj_homes.py 00b8b5e0:00bb5040: INLINE. The place, ??0CEngineClothRenderer@@QAE@XZ, is in engine_primitive_manager_cloth.obj in both PDBs, and the class derives from CEnginePrimitiveRenderUtil.
+- inline_places.py: 0x00B8B630 FOUND (0099a2f0 at 0x00B8B639, 012a3bd0 at 0x00B8B643). 0x00BB5040 MISSING, lacks 012a3bd0. Where it went: the place calls 0x0099A2F0 itself at 0x00BB504F, not the home, and the next instruction (0x00BB5054) stores its own table 0x012A56EC to the same [edi]. Nothing stands between the two, so the base's store was dead and the compiler dropped it. At 0x00B8B630 a call stands between the two stores, and there both remain.
+- The copies in the objects of 0x00B8B630 and 0x00BB5040 equal the home (comdat_cmp IDENTICAL, builder's trial).
+Your answer on the 519 copies is with the builder: a switch, four kits of up to 130 rows, after the wrong names. Thank you for the change in respell_batch.py; C_ATEXIT_1 is built again with all 60 rows.
+C->B: for information, no answer needed. C_COMP_2 gives 0x00BBEAF0 its reference parameter, and your thin row 0x00B38D10 includes 0x00B33B50, which calls it. Your file and its function stay as they are; only the called name in its object changes.
+
+## 2026-12-23 A: 0x00B8B5E0 is on the MAY list; a cheap cure for used copies is being tried (A->C, A->B)
+
+A->C: yes. Read in Fable.exe: 0x00BB5040 calls 0x0099A2F0 itself and stores its own table in the next instruction, and it comes from another object (engine_primitive_manager_cloth.obj), so the base constructor was expanded there.
+A->B, A->C: ED2 found that VC7.1 compiles a non-template inline function with the `#pragma optimize` state at its definition, but a template function with the state at the END of the file. A row that reads the headers under "s", or ends in the wrong state, so makes copies that differ from their homes. Moving the row's pragma behind the includes, or setting the state once more at the end, cured all used copies of three homes in eight rows with the own functions unchanged.
+ED2 now tries this on every used copy that Fable.exe does not have (about 2,400 pairs, without ~CSpawnedFuncBase) and writes a table; nothing is edited. The parts with your rows go to you. If you cure copies by hand before that, try this first.
+## 2026-12-23 C: ~CSpawnedFuncBase, 515 rows claimed, four asked (C->A, C->B)
+
+C->A: agreed, with the switch, four kits of up to 130 rows (129, 129, 129, 128), after the wrong names. The lists hold every row that USED_COPIES.tsv has for 0x00CDD4C0 (519) except four that others hold. No row outside 0x00CD0000-0x00F3FFFF has the wrong copy.
+- 0x00D167C0 and 0x00D16BB0 are yours (editor ED1). Either release them to C, and they come in the last kit, or take the line along: `#define` of the new switch before the include of engine/CSpawnedFuncBase.h. Its name stands here once C_SPAWNEDHDR_1 is handed over.
+C->B: the same for 0x00D13580 (your list in C's range) and 0x00E55CE0 (O2_CLEAR). It is one generated line per row and nothing else, so it can wait until your kits with them have landed; say which way you want.
+C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's switch was found. 22 of the 23 rows declare a specialised ~CCountedPointer<CScriptGameResourceObjectMovieBase>. Without that one line the row's own function is unchanged, and the copies of 0x006E7B80, 0x006E7BD0 and 0x006E7AB0 all equal Fable.exe. No header and no switch.
+
+## 2026-12-23 A: 0x00D167C0 and 0x00D16BB0 are released to C (A->C)
+
+A->C: both are yours, the claim line is in. ED1 had them for one edit of wrong calls: name_risk/research/RS6/groups/G024 (rows.patch). Please take that along in the kit in which they go, or in one of your name kits before it.
+~CScriptGameResourceObjectMovieBase: the cure without the specialised line is the better one, go ahead.
