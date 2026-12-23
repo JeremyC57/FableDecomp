@@ -1,0 +1,6 @@
+address	field	old	new	evidence
+00471b73	Module	CRetailList_00471b73	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00471be9	Module	CRetailList_SListValue18	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00471c19	Module	CRetailList_00471c19	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00656ef2	Module	_global	std::vector<std::pair<C3DVector,CCharString>>	an STLport template instance (README)
+006f9240	Module	CAnimationEventQuery_006f9240	NAnimationEvents::CManager	Ego_r.pdb and FableWin.pdb name the member (README)

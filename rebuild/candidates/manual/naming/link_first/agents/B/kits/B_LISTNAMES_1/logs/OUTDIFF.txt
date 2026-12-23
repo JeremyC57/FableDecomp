@@ -1,0 +1,2 @@
+6 pick-any selves; 2 copies in 2 landed objects
+strong at HEAD: {'kit': 5}

@@ -3569,3 +3569,7 @@ The condition for B_STRONG_31B. CBankProcessor::AddEvent 0x00C2E8D0 and AddSubEv
 ## 2026-12-23 B: B_VECHOME_1 handed over (35 rows), first kit cut from the original lists
 
 Thirteen std::vector growth members are bound under one name by every caller. 29 rows take /Gr, as their units have it in retail (evidence per row in the README). New names: CSkeletalMorphs::Add 0x0081B220, CVectorMap<long, C3DMeshVolume>::Insert 0x00A737B0, three push_back rows, CTCTavernGameCoinBase::AddNewCoin 0x008EFA00. Four homes strong to pick-any without outside copies that differ; one opt-in each in three headers. Gated at 948e25d848; reviewed by B: 245 call targets, 0 wrong.
+
+## 2026-12-23 B: B_LISTNAMES_1 handed over (11 rows)
+
+Three members of list<COpinionTransientOffset>, a vector push_back, three members of NAnimationEvents::CManager, CTCVillage::IncreaseHeroEnemyOfGuardsUntil and the deleting destructor of CTCCreatureExpression (thin row of its constructor 0x00729360) take their real names. One add-only opt-in each in stlport/fable_containers.h (inside the class; `#line 2409` and the abort numbers stay), engine/CTCCreatureExpression.h, engine/NAnimationEvents_CManager.h and engine/C3DAnimationStats.h: of 26,870 landed files that include them only six kit rows differ after preprocessing. Five homes strong to pick-any without outside copies that differ. Gated at b252b54f6c; reviewed by B: 24 call targets, 0 wrong.
