@@ -1,0 +1,11 @@
+address	name	evidence
+006b7290	CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::push_back	FableWin.pdb CArray<CEnvironmentThemePriorityStack>::push_back (environment.obj); grows through 0x006B7130, landed under this element's vector
+0081b220	CSkeletalMorphs::Add	Ego_r.pdb / FableWin.pdb CSkeletalMorphs::Add(unsigned long, const CEntry&) (tc_hero_morph_def.obj); the key comes by value
+0086cc50	std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >::_M_insert_overflow	the vector of CRandomAppearanceMorph::SkeletalMorphs (Ego_r.pdb); called by AddSkeletalMorph 0x0086BB60
+0086d740	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::Insert	FableWin.pdb CVectorMap<long, CSkeletalMorph>::Insert; grows through 0x0086CC50
+009e1870	std::vector<CQuickDrawTriInfo>::push_back	Ego_r.pdb / FableWin.pdb vector<CQuickDrawTriInfo>::push_back (lib_render_manager_2d.obj); copies through the element's constructor 0x009DE890
+00a734d0	std::vector<std::pair<long, C3DMeshVolume> >::push_back	the vector of CPhysicsMesh::NavigationContainmentVolumes (Ego_r.pdb); grows through 0x00A72CC0, landed under it
+00a737b0	CVectorMap<long, C3DMeshVolume>::Insert	FableWin.pdb CVectorMap<long, C3DMeshVolume>::Insert; builds the pair, calls push_back 0x00A734D0 and sets Dirty at +0x0D
+00a82380	std::vector<std::pair<unsigned __int64, bool> >::_M_insert_overflow	the vector of CNavSwitchableLeafNode::UniqueIDsOpen (Ego_r.pdb); called by both constructors
+00a82480	std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >::_M_insert_overflow	the vector of CNavQuadTree::SwitchableNodes (Ego_r.pdb); called by LoadFromFile 0x00A7AF60
+00a837e0	CVectorMap<unsigned __int64, CANavQuadTreeNode*>::Insert	Ego_r.pdb CVectorMap<unsigned __int64, CANavQuadTreeNode*>::Insert; grows through 0x00A82480

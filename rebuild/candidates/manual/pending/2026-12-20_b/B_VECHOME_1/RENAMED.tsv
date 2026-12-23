@@ -1,0 +1,14 @@
+old_symbol	target
+??$_M_allocate_and_copy@PBV?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAV?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBV21@0@Z	00673f90
+?PushBack_CElement12_006b6840_006b7290@CRetailVector_CElement12_006b6840@@QAEXABUCElement12_006b6840@@@Z	006b7290
+?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@IABV3@@Z	0075bb00
+?Insert@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXKABVCEntry@CSkeletalMorphs@@@Z	0081b220
+?_M_insert_overflow@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z	0086cc50
+?_M_fill_insert@?$vector@UElement@N0086e5c0@@@N0086e5c0@@QAEXPAUElement@2@IABU32@@Z	0086e5c0
+?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z	008efa00
+?_M_insert_overflow@?$vector@UCQuickDrawTriInfo@QuickDraw@@@std@QuickDraw@@QAEXPAUCQuickDrawTriInfo@3@ABU43@ABU__false_type@3@I_N@Z	009e1750
+?PushBack_CElement60_009de890_009e1870@CRetailVector_CElement60_009de890@@QAEXABUCElement60_009de890@@@Z	009e1870
+?push_back@?$vector@V?$pair@JUSNamedChunk@@@std@@@std@@QAEXABV?$pair@JUSNamedChunk@@@2@@Z	00a734d0
+?AddKeyedChunk@C3DAnimFile@@QAEXABJABUSNamedChunk@@@Z	00a737b0
+?_M_insert_overflow@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAEXPAU?$pair@_K_N@2@ABU32@ABU__false_type@2@I_N@Z	00a82380
+?_M_insert_overflow@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@QAEXPAU?$pair@_KPAVCANavQuadTreeNode@@@2@ABU32@ABU__false_type@2@I_N@Z	00a82480

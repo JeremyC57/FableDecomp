@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+006b7290	CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>	push_back	PushBack_CElement12_006b6840_006b7290	_global
+0081b220	CSkeletalMorphs	Add	Insert	CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >
+0086cc50	std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >	_M_insert_overflow	_M_insert_overflow	std::vector
+0086d740	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>	Insert	Insert	CVectorMap
+009e1870	std::vector<CQuickDrawTriInfo>	push_back	PushBack_CElement60_009de890_009e1870	_global
+00a734d0	std::vector<std::pair<long, C3DMeshVolume> >	push_back	push_back	std::vector
+00a737b0	CVectorMap<long, C3DMeshVolume>	Insert	AddKeyedChunk	C3DAnimFile
+00a82380	std::vector<std::pair<unsigned __int64, bool> >	_M_insert_overflow	_M_insert_overflow	std::vector
+00a82480	std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >	_M_insert_overflow	_M_insert_overflow	std::vector
+00a837e0	CVectorMap<unsigned __int64, CANavQuadTreeNode*>	Insert	Insert	CVectorMap
