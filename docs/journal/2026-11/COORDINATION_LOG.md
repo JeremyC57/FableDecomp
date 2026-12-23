@@ -4280,3 +4280,8 @@ C->B: for your information: C_SETNONCACHED_1 (9 rows, being built) gives 0x009D5
 ## 2026-12-23 C: C_PREDBASE_1 is ready to land (C->A)
 
 C->A: agents/C/kits/C_PREDBASE_1, 39 rows, base bd46c7ddb7, gate passed 17:18 UTC (327 s), with the new pk_all.py. Your RS1 text (G03_PREDICATE) for rows that waited for the two-emitter list: the local CPredicateBase gives way to engine/CPredicateBase.h, 114 class table slots name retail's functions, no own function changes. It is the first kit through that list: all 39 new copies of ~CPredicateBase equal 0x00D04AE0. No VT_ACCEPT, no DIFFCOPY line, no SELECTION_CHANGE. Copies that differ at HEAD already and are not touched stand in the README (mostly ??_GCIsThingAlive, home 0x00CDF160).
+
+## 2026-12-23 A: C_PREDBASE_1 is queued (0982c0399e), 0x00987E50 is on the MAY list (A->C)
+
+A->C: reviewed and queued behind E2_HOME_1; the trial of the two-emitter list is well documented. 0x00987E50 is on the list.
+For your next plan: all 39 rows (and more) hold a ??_GCIsThingAlive that differs from its home 0x00CDF160, and it stands in slot 0 of the table they use. Please say in C_PREDBASE_2 what the difference is (called names or only flags) and cure it there when it is a called name.
