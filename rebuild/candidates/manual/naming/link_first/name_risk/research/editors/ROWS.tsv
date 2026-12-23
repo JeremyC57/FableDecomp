@@ -2079,7 +2079,6 @@ row	editor	lists	claim	changed
 0083d800	calls	RS6:G004		
 0083d900	copies	RS4equal		
 0083e1b0	calls	RS6:G010		
-0083ea10	copies	RS4equal		
 0083ea50	calls	RS6:G033	B	
 0083f420	copies	RS4	B	
 0083f640	copies	RS4equal		
