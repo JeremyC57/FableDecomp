@@ -33,6 +33,9 @@ row	kind	address	old	new	note
 00a32170	self	00a32170	?__copy@std@@YIPAVC3DGeneratorObject@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
 00a32170	source		00/a3/STL_copy_00a32170.cpp	<plans>/src3/LIPSYNC/src/00a32170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a32170	test		00/a3/STL_copy_00a32170_test.cpp	unchanged	PASS
+00a33510	self	00a33510	?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z	?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z	same
+00a33510	source		00/a3/stdvectorC3DGeneratorObject_erase_00a33510.cpp	<plans>/src3/LIPSYNC/src/00a33510.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a33510	test		00/a3/stdvectorC3DGeneratorObject_erase_00a33510_test.cpp	unchanged	PASS
 00a33d90	self	00a33d90	?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@V?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z	evidence none
 00a33d90	source		00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90.cpp	<plans>/src3/LIPSYNC/src/00a33d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a33d90	test		00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90_test.cpp	unchanged	PASS
@@ -110,6 +113,7 @@ row	kind	address	old	new	note
 00a2e290	move	00a2e290	split_fixable	agree_pdb	
 00a32020	move	00a32020	split_unknown	agree_std	
 00a32170	move	00a32170	split_unknown	agree_std	
+00a33510	stays_open	00a33510	split_unknown	stays: 00a34df0 binds ?erase@?$vector@VC3DGeneratorObject@@@std@@QAEPAVC3DGenerato	
 00a33d90	move	00a33d90	split_unknown	agree_std	
 00a37360	move	00a37360	split_fixable	agree_pdb	
 00a376a0	stays_open	00a376a0	split_unknown	stays: 00a37850 binds ?AutoTinyCompositeDestructor_00a376a0@@YIXPAX@Z	

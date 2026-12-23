@@ -3838,3 +3838,9 @@ In the gate now: C_COUNTEDPTR_1 (38 rows) and C_SCRIPTDTOR_1 (79 rows, trial of 
 ## 2026-12-23 A: C's first two kits are queued (A->C)
 
 A->C: C_CREATUREMODEHDR_1 and C_SCRIPTHDR_1 are reviewed and queued behind B_CAMERA_ANIMENTRY_1 (agents/C/SHIPPED.tsv). A compared all 107 slots of the two lists with the tables 0x01238C8C and 0x0127094C in Fable.exe: all right. Merge FullDecomp and check SHIPPED.tsv for the landing commits before you build rows that include these headers.
+
+## 2026-12-23 B: the true names of the thirteen rows that define Pair::Destroy (B->C)
+
+B->C: the table is in agents/B/plans/PLANS/K_PAIRDTOR.md, part 1: decorated name, class, layout and evidence for each row. Nine are destructors: 004a8fb0 CAtmosCopyInfo, 004af240 CQuestManager::CQuestCard, 004b65c0 NQuestManager::CRuntimeQuestPersistence::CPersistInfo, 004fad50 CThingAICreatureInit, 00525df0 CThingTypeInit, 00564890 CTCHeroOnlineScoreboard::CClanMember, 006f8fc0 CSymbolMap::CSymbolInfo, 00754b90 CEnginePrimitiveAttachmentInfo (found by layout), 00cb6000 std::pair<CCharString, CScriptInfo>. Four are std::_Destroy<T>(T*), the same bytes as ~T, so they must not take a ??1 name: 004abc00 (CAtmosCopyInfo), 004b83b0 (CQuestCard), 00566550 (CClanMember), 007699e0 (ParticleAndEndPoints).
+Each class has a type record of its own with a compiler-generated destructor in Ego_r.pdb and FableWin.pdb; B's coordinator read six of them again. ~T and _Destroy of one class are told apart by the order in the object (~T, ??_G, _Destroy) and by neighbours, not by bytes; the weakest pair is 004af240 against 004b65c0.
+Beside them stand eleven free rows and two of yours (00566530, 00cb6400) with private names; their names are in the same file. B takes only 0x004B86B0, which defines the name of 0x006FB460.

@@ -63,8 +63,8 @@ Rows (29), in groups that do not depend on each other (first the groups with a n
 - 0047200d `<plans>/src1/0047200d.cpp`: graded today RELOCATION_MATCH, no differing copy; the one landed caller of 00472033; binds ??1?$vector@W4EOpinionAttitudeType@@... instead of the local COpinionDeedReactionDef_Member_dtor; its own made-up self stays (not in the lists)
 
 **K1_1.13** closes 006c77e0 (1)
-- 006c5a50 `/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/B/state/STRONG/research/SR5/recipes/006c5a50.cpp`: graded today RELOCATION_MATCH, no differing copy; recipe also turns CTCHeroOpinionDeedLog_Retail into CTCHeroOpinionDeedLog
-- 006c5f80 `/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/B/state/STRONG/research/SR5/recipes/006c5f80.cpp`: graded today RELOCATION_MATCH, no differing copy; as 006c5a50
+- 006c5a50 `rebuild/candidates/manual/naming/link_first/agents/B/state/STRONG/research/SR5/recipes/006c5a50.cpp`: graded today RELOCATION_MATCH, no differing copy; recipe also turns CTCHeroOpinionDeedLog_Retail into CTCHeroOpinionDeedLog
+- 006c5f80 `rebuild/candidates/manual/naming/link_first/agents/B/state/STRONG/research/SR5/recipes/006c5f80.cpp`: graded today RELOCATION_MATCH, no differing copy; as 006c5a50
 
 **K1_1.14** closes 004855a3 (1) 004a9cf0 (1); sheet LIST_CLEAR: READY TO TRY (compile 004ad650 and 0047d78b; the other two are respells)
 - 0047d78b `<plans>/src1/0047d78b.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 004159b0 (unused); today's text plus the list edit; its unused copy of 004159b0 stands at HEAD unchanged
@@ -1091,54 +1091,120 @@ Rows (29), in groups that do not depend on each other (first the groups with a n
 - 0067c7e0 `<lane>/0067c7e0.cpp`: claim line says B/done, ask; source ready, not compiled today
 
 
-## K1_16 TREES, SIZES AND UI TREES: sheets HDR_SIZE_VECDTOR, HDR_UITREE and single rows; not compiled today
+## K1_16 TREES, SIZES AND UI TREES: READY TO BUILD (2026-12-23)
 
-**Note from SR29 (2026-12-23, asked for by main): 005f64dd is also a row of K1_18 (section K1_18, closes 005f847f).** Its one edit there is an `extern template` declaration of
-std::__copy<const CDefPointer<const CHeroAbilityDef>*, CDefPointer<const CHeroAbilityDef>*, int> (0x005F847F) before the first function; full text <plans>/src4/005f64dd.cpp, RELOCATION_MATCH.
-It belongs into K1_16's text of this row as well: whichever kit lands second keeps both edits.
-
-Closes 9 names: 005f8c1f 005b1a43 005b1a8d 005bbc4e 005f9f14 005fa3a5 005ba23a 005ba2a3 005955ab
+Closes 8 names: 005f8c1f 005b1a43 005b1a8d 005bbc4e 005f9f14 005fa3a5 005ba23a 005ba2a3
 
 Sheets: HDR_UITREE HDR_SIZE_VECDTOR
 
-1. HDR_SIZE_VECDTOR: homes 005bbc4e 005f9f14 005fa3a5 (priority 1) with 005f4c45 005f64dd 005b76d1 005b8743 00591b7f (its last line optimize("y", on) belongs
-to sheet ctxdef too).   2. HDR_UITREE: homes 005b1a43 005b1a8d; compare one copy first, perhaps no caller needs an edit.
-3. 005f8c1f: _M_create_node with the real element (sheet HDR_TREE).   4. 005955ab with 00599d5c (sheet FRONTEND_005955AB; waits if 00412330 still differs).
-5. 005ba23a 005ba2a3 (priority 3, sheet FINDIF_MESHINFO, both with a source).
-Headers: none.
+Drafts: ORIG_OPEN/src_K1_16/ (all 34 rows; the texts of the same rows in src1/ and src4/ are older). Lines: K1_16_lines.tsv. 34 rows.
+1. CTCInventoryAbilities, vector<CDefPointer<const CHeroAbilityDef> >: homes 005f9f14 (~vector) 005fa3a5 (push_back) 005f9f37 (_M_clear) 005fa10a (_M_insert_overflow) 005f9f5a and 005f83d7 (_M_allocate_and_copy)
+become explicit instances of the shared headers; callers 005f4c45 005f4b30 005f64dd 0064db2b. 005ee0e7 comes along as the last binder of the retired name of 005ee02e. 005f64dd carries K1_18's extern template line.
+2. map<EClothingSuitPart,bool>: 005bbc4e (operator[]), 005bbb7d (insert), 005bacec (_M_lower_bound). map<EUISpellCategory,..>: 005f8c1f (_M_create_node) with 005f915d 005f91e5.
+3. UI trees: homes 005b1a43 and 005b1a8d (_M_find) with 0059db82 0059e6bd 0059fafe 005aecc0 (first) and 0059d0b8 0059d1b1 0059d65a 0059d761 005a3734 005a8175 005af64e (second).
+4. find_if instances 005ba23a 005ba2a3 with 005b76d1 005b8743.
+Headers: engine/CTCInventoryTrade_ComponentMapFinds.h (new; ORIG_OPEN/newh/engine/); engine/CTCInventoryAbilities.h (add-only: patch src_K1_16/CTCInventoryAbilities_h.patch, made on B4's text of
+B_UIQUEST_1, opt-ins AVAILABLEDEFS_DECL, SETALLAVAILABLE_DECL, DEFVECTOR_COPIES). stlport/fable_map.h and engine/CTCInventoryTrade.h are not edited.
+SCAFFOLDING, name each in the README (rule 6; inline, so pick-any; body = the shared header's; copies IDENTICAL to the homes; failed forms stand in the comments):
+- header opt-in DEFVECTOR_COPIES (005f4b30 005f64dd): 005f9f14 005f9f37 005f79f7 005f7b30 005f7a1d;   - ComponentMapFinds.h (11 rows): 005b1a43 005b1a8d;
+- 005af64e: its own _M_find for 005b1a43, declared above and defined below its function, because the header's place changes its scheduling;
+- 005aecc0: sets the unit's mode back after the header's end.
+Local models (lmpre.sh): 0 new. Checked: every row compiled alone in an overlay with all texts: MATCH / RELOCATION_MATCH; all landed tests pass unchanged; the target of every call and data reference was
+compared with retail: no wrong name. Used differing copies: 60, each byte for byte as at HEAD (most in 005b76d1 005b8743 005af64e 005a3734 005a8175). Class tables: vtpre.sh OK, 2 rows.
+selpick.sh: 0 STOP, 2 LOOK: ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z, the wrong name that 005f9f14 and 005f9f37 drop; its copies in 00cd3d0b and 00cd325f are not referred to.
+Home from strong to pick-any: 005f9f14. Copies of its name in landed objects outside the kit: none, used or unused. (The homes of 005b1a43 005b1a8d 005ba23a 005ba2a3 are pick-any at HEAD already.)
+OUT: 00599d5c (005955ab). Its strong vector<CWideString> destructor (41 bytes, 00412130 has 49) would go, and then ten landed rows would run their own 30-byte copy: 0044c72b 00596cce 00597006 00598463
+00598a1c 00599e3f 005ad571 005cd6b7 005ce0e6 005d1f0c (selpick: 10 STOP). It needs a kit with these ten rows; its draft src_K1_16/00599d5c.cpp matches and its other copies equal retail.
+Residual binders (step 3b): none; the three hits of rb.py are text only (the same words in comments of other rows).
+closes.py: 8 addresses of OPEN.tsv have one name only after the kit: 005b1a43 005b1a8d 005ba23a 005ba2a3 005bbc4e 005f8c1f 005f9f14 005fa3a5; no address becomes split.
 
-Rows (19), in groups that do not depend on each other (first the groups with a name of priority 1):
+Rows (34), in groups that do not depend on each other (first the groups with a name of priority 1):
 
 **K1_16.1** closes 005bbc4e (2) 005f9f14 (2) 005fa3a5 (1); sheet HDR_SIZE_VECDTOR: READY TO TRY (compile the 5 homes and the edited binders); see also sheet VECCLEAR_2
-- 005bbc4e: text edit: replace the file body by the explicit instantiation of the shared header body (draft, NOT compiled): template bool & std::map<EClothingSuitPart, bool, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, bool> > >::operator[](EClothi
-- 005f9f14 `<lane>/005f9f14.cpp`: source ready, not compiled today
-- 005fa3a5: text edit: replace the file body by the explicit instantiation of the shared header body (draft, NOT compiled): template void std::vector<CDefPointer<CHeroAbilityDef const>, std::allocator<CDefPointer<CHeroAbilityDef const> > >::push_back(CDefPointer<CHeroAbilityDef cons
-- 005f4c45: text edit: [005fa3a5] respell the callee declaration to the new name
-- 00591b7f: text edit: [00594be8] EDIT: measured DIFFERENT (37 v 35 bytes), size code; make it declaration only; CLAIMED: B; also in kit or sheet ATEXIT_4 ctxdef
-- 005b76d1: text edit: [005bc080] EDIT: measured DIFFERENT (30 v 35 bytes), size code; make it declaration only; CLAIMED: A
-- 005b8743: text edit: [005bc080] EDIT: measured DIFFERENT (30 v 35 bytes), size code; make it declaration only; CLAIMED: A
-- 005f64dd: text edit: [005f9f14] EDIT: speed code against a size home, so the copy differs (inferred); make it declaration only
+- 005bbc4e `<plans>/src_K1_16/005bbc4e.cpp`: source ready, not compiled today
+- 005f9f14 `<plans>/src_K1_16/005f9f14.cpp`: source ready, not compiled today
+- 005fa3a5 `<plans>/src_K1_16/005fa3a5.cpp`: source ready, not compiled today
+- 005f4c45 `<plans>/src_K1_16/005f4c45.cpp`: source ready, not compiled today
+- 005b76d1 `<plans>/src_K1_16/005b76d1.cpp`: source ready, not compiled today
+- 005b8743 `<plans>/src_K1_16/005b8743.cpp`: source ready, not compiled today
+- 005f64dd `<plans>/src_K1_16/005f64dd.cpp`: source ready, not compiled today
 
 **K1_16.2** closes 005f8c1f (2); see also sheet HDR_TREE
-- 005f8c1f: text edit (sheet HDR_TREE): replace the file body by the explicit instantiation of the shared header body (draft, NOT compiled): template std::_Rb_tree_node<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *> > * std::_Rb_tree<CTCInventoryAbilities::EUISpell
+- 005f8c1f `<plans>/src_K1_16/005f8c1f.cpp`: source ready, not compiled today
 
-**K1_16.3** closes 005955ab (2); see also sheet FRONTEND_005955AB
-- 00599d5c: text edit (sheet FRONTEND_005955AB): owner; SR6 recipe, bytes match; not claimed
+**K1_16.3** closes 005b1a43 (2) 005b1a8d (2); sheet HDR_UITREE: READY TO TRY (compile the 2 homes and the edited binders)
+- 005b1a43 `<plans>/src_K1_16/005b1a43.cpp`: source ready, not compiled today
+- 005b1a8d `<plans>/src_K1_16/005b1a8d.cpp`: source ready, not compiled today
+- 005aecc0 `<plans>/src_K1_16/005aecc0.cpp`: source ready, not compiled today
 
-**K1_16.4** closes 005b1a43 (2) 005b1a8d (2); sheet HDR_UITREE: READY TO TRY (compile the 2 homes and the edited binders)
-- 005b1a43: text edit: replace the file body by the explicit instantiation of the shared header body (draft, NOT compiled): template std::_Rb_tree_node<std::pair<NUISystem::CComponent *const, NUISystem::CList *> > * std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CCompon
-- 005b1a8d: text edit: replace the file body by the explicit instantiation of the shared header body (draft, NOT compiled): template std::_Rb_tree_node<std::pair<NUISystem::CComponent *const, std::pair<CWideString, long> > > * std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISyst
-- 005aecc0: text edit: respell the callee only
-- 005a04f7: text edit: [004115a0] name of another sheet, do it in this edit (compare); size row: FABLE_RETAIL_CBASICSTRING_TEXT_EQ_OWNER_BODY + _COMPARE_BODY, size pragma below the include of fable_string.h, no other _TEXT_EQ_ macro; ALSO IN K1_13
-- 005a4cdd: text edit: [004115a0] name of another sheet, do it in this edit (compare)
-- 005a5b31: text edit: [004115a0] name of another sheet, do it in this edit (compare)
-- 005ac10e: text edit: [004115a0] name of another sheet, do it in this edit (compare); size row: FABLE_RETAIL_CBASICSTRING_TEXT_EQ_OWNER_BODY + _COMPARE_BODY, size pragma below the include of fable_string.h, no other _TEXT_EQ_ macro; ALSO IN K1_13
+**K1_16.4** closes 005ba23a (3); see also sheet FINDIF_MESHINFO
+- 005ba23a `<plans>/src_K1_16/005ba23a.cpp`: source ready, not compiled today
 
-**K1_16.5** closes 005ba23a (3); see also sheet FINDIF_MESHINFO
-- 005ba23a `<lane>/005ba23a.cpp`: source ready, not compiled today
+**K1_16.5** closes 005ba2a3 (3); see also sheet FINDIF_MESHINFO
+- 005ba2a3 `<plans>/src_K1_16/005ba2a3.cpp`: source ready, not compiled today
 
-**K1_16.6** closes 005ba2a3 (3); see also sheet FINDIF_MESHINFO
-- 005ba2a3 `<lane>/005ba2a3.cpp`: source ready, not compiled today
+**K1_16.6** closes no name of the list
+- 005f4b30 `<plans>/src_K1_16/005f4b30.cpp`: source ready, not compiled today
+
+**K1_16.7** closes no name of the list
+- 0064db2b `<plans>/src_K1_16/0064db2b.cpp`: source ready, not compiled today
+
+**K1_16.8** closes no name of the list
+- 005fa10a `<plans>/src_K1_16/005fa10a.cpp`: source ready, not compiled today
+
+**K1_16.9** closes no name of the list
+- 005f9f37 `<plans>/src_K1_16/005f9f37.cpp`: source ready, not compiled today
+
+**K1_16.10** closes no name of the list
+- 005f9f5a `<plans>/src_K1_16/005f9f5a.cpp`: source ready, not compiled today
+
+**K1_16.11** closes no name of the list
+- 005f83d7 `<plans>/src_K1_16/005f83d7.cpp`: source ready, not compiled today
+
+**K1_16.12** closes no name of the list
+- 005bbb7d `<plans>/src_K1_16/005bbb7d.cpp`: source ready, not compiled today
+
+**K1_16.13** closes no name of the list
+- 005bacec `<plans>/src_K1_16/005bacec.cpp`: source ready, not compiled today
+
+**K1_16.14** closes no name of the list
+- 005f915d `<plans>/src_K1_16/005f915d.cpp`: source ready, not compiled today
+
+**K1_16.15** closes no name of the list
+- 005f91e5 `<plans>/src_K1_16/005f91e5.cpp`: source ready, not compiled today
+
+**K1_16.16** closes no name of the list
+- 0059db82 `<plans>/src_K1_16/0059db82.cpp`: source ready, not compiled today
+
+**K1_16.17** closes no name of the list
+- 0059e6bd `<plans>/src_K1_16/0059e6bd.cpp`: source ready, not compiled today
+
+**K1_16.18** closes no name of the list
+- 0059fafe `<plans>/src_K1_16/0059fafe.cpp`: source ready, not compiled today
+
+**K1_16.19** closes no name of the list
+- 005af64e `<plans>/src_K1_16/005af64e.cpp`: source ready, not compiled today
+
+**K1_16.20** closes no name of the list
+- 0059d0b8 `<plans>/src_K1_16/0059d0b8.cpp`: source ready, not compiled today
+
+**K1_16.21** closes no name of the list
+- 0059d1b1 `<plans>/src_K1_16/0059d1b1.cpp`: source ready, not compiled today
+
+**K1_16.22** closes no name of the list
+- 0059d65a `<plans>/src_K1_16/0059d65a.cpp`: source ready, not compiled today
+
+**K1_16.23** closes no name of the list
+- 0059d761 `<plans>/src_K1_16/0059d761.cpp`: source ready, not compiled today
+
+**K1_16.24** closes no name of the list
+- 005a3734 `<plans>/src_K1_16/005a3734.cpp`: source ready, not compiled today
+
+**K1_16.25** closes no name of the list
+- 005a8175 `<plans>/src_K1_16/005a8175.cpp`: source ready, not compiled today
+
+**K1_16.26** closes no name of the list
+- 005ee0e7 `<plans>/src_K1_16/005ee0e7.cpp`: source ready, not compiled today
 
 
 ## K1_17 LIST DISPATCH, AI VECTORS, POINTER VECTORS: READY, 25 rows, no header edit; graded and tested 2026-12-23 (SR29)
@@ -1314,12 +1380,24 @@ Rows (16), in groups that do not depend on each other (first the groups with a n
 - 007b4980 `<plans>/src1/007b4980.cpp`: source ready, not compiled today
 
 
-## K1_22 NOT NOW: NOT NOW (priority 2)
+## K1_22 CALLERS OF TWO RIGHT HOMES: READY TO BUILD (2026-12-23), lands after B_CAMERA_ANIMENTRY_1
 
 Closes 2 names: 005e39e0 005bbc93
 
-005e3c60 and 005dd440 match only with a visible body of the callee in the same file; the true body calls _M_fill_insert out of line. A cure needs
-the visible chain resize, _M_fill_insert 005e32f0 and its helpers from stlport/fable_containers.h in both rows. Declaring it only makes the temporary escape. 005bbc93 (sheet UNINIT_2): its only wrong caller 00707b10 needs a visible speed body of 154 bytes, a used differing copy; declared only 526 v 526, with a size-mode body 606 v 526: out after two rounds.
+What it is: the callers of two right homes that kept a visible body of the callee under a stand-in name.
+1. 005e39e0 vector<pair<unsigned long,CAnimationEntry> >::resize(n, x): callers 005e3c60 and 005dd440. The visible body was needed because VC7.1 must see that no callee keeps the address of the default value; one
+declared-only function in the chain is enough to change the release. So the whole chain of the shared STLport header stands in both units, each body out of line: resize(n, x) 005e39e0, _M_fill_insert 005e32f0,
+_M_insert_overflow 005e31f0, __uninitialized_copy 005e16f0, __uninitialized_fill_n 005e1740, __copy 005e18b0, __copy_backward 005e0e70, fill 005e1820; every copy is equal to its home. 005dd440 now uses
+engine/CAnimationSet.h, CAnimationEntry.h and CMemoryDataInputStream.h and has no local model left.
+2. 005bbc93 __uninitialized_copy<const CEngineTextureMorph*,CEngineTextureMorph*>: caller 00707b10. SCAFFOLDING (rule 6, name it in the README): one inline specialization in size mode with the body of the shared header,
+the copy constructor 005bb9fa out of line; IDENTICAL to 005bbc93. Failed forms stand in the row's comment.
+Headers: none. Local models (lmpre.sh): 0 new. Order: 3 rows, each independent; after K1_3, which gives 005e31f0 its name. Drafts: ORIG_OPEN/src_K1_22/. Lines: K1_22_lines.tsv.
+Checked: each row compiled alone: RELOCATION_MATCH; all landed tests pass unchanged; the target of every call and data reference was compared with retail: no wrong name.
+Used differing copies: one, code bytes as at HEAD: 00707b10's copy of 005bbdf1 (vector<CEngineTextureMorph> copy constructor, 104 v 60 bytes); its one change is the callee's name, now the right one for 005bbc93.
+Curing it as well was tried in nine forms (declared only, size-mode specializations of the constructor and its base, forced-inline wrappers, defined below the function): each changes the row or makes the row's own
+call bind another name for 005bbdf1. The copy of 00709d60 (_M_insert_overflow), different at HEAD, is equal now.
+selpick.sh: 0 STOP, 0 LOOK. vtpre.sh: OK, no row has a class table. From strong to pick-any: 005e3c60 (its own row, resize(n)). Copies of its name in landed objects outside the kit: none, used or unused.
+Residual binders (step 3b): none. closes.py: 2 addresses of OPEN.tsv have one name only after the kit: 005bbc93 005e39e0; no address becomes split.
 
 Rows (3), in groups that do not depend on each other (first the groups with a name of priority 1):
 
@@ -1331,91 +1409,45 @@ Rows (3), in groups that do not depend on each other (first the groups with a na
 - 005dd440 `<plans>/src_K1_22/005dd440.cpp`: source ready, not compiled today
 
 
-## K1_18 LAST: READY, 17 rows, no header edit; graded and tested 2026-12-23 (SR29)
+## K1_18 LAST: SPELLINGS AND SINGLE COPIES: single homes, sheets COPYFILL, HDR_RANGE, THINGPTR_COPY, LISTBASE_C3DVECTOR, VEC_MEMBERS_27; not compiled today
 
-Closes 7 names: 005f847f 00475e92 004aa610 (HOT) 0052bd10 0059299d 00672210 00675850. 004e366b and 004cc220 need no edit: right at HEAD.
+Closes 9 names: 004e366b 00672210 005f847f 0052bd10 00675850 0059299d 004aa610 004cc220 00475e92
 
-1. 005f847f and 005f8c0a: __copy / __copy_ptrs with a const source. 005f64dd (/O1) held a copy of 74 bytes: `extern template`, the call stays. (K1_16 lists 005f64dd for 005f9f14: put both edits into one text.)
-2. 00475e92 resize<C2DVector>: shared text; caller 00475dfa takes FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY. New test text (real names).
-3. 004aa610 __copy<CIntelligentPointer<CThing>*>: shared text with CIntelligentPointer's operator=; callers 0061a2c0 0077d400; 004ac0f0 (vector::erase) had a copy that moved the pointer words instead of calling GetPItem / SetPItem (35 v 60 bytes, used): now equal.
-4. 00672210; 0052bd10 (caller 005248b0: `extern template`); 00675850 (00675980 and its include row 00675820: `extern template`); 0059299d, operator++ of map<long, long>'s iterator (006e75c0: `extern template`).
-Order: after K1_9 (B6's kit), because 00675980 has K1_9's text plus one `extern template`. Inside: 00675980 before its include row 00675820. Headers: none.
-Left as at HEAD: 0077d5b0 007f8860 0095ab50 00622a00 004a3740 hold an UNUSED differing copy of 004aa610 and a used one of 004ac0f0 (that name is not new).
+Independent rows, each closes one name. 005f847f with 005f8c0a first (priority 1): both are name-only (__copy and __copy_ptrs with a const source).
+00672210 0052bd10 00675850 0059299d (+ 006e75c0) 004aa610 (+ 0061a2c0) 004cc220 00475e92: the home takes its STLport name by explicit instantiation.
+004e366b needs no edit: nothing of ours binds a wrong name today; check its FACTS line once and close it.
+Headers: none.
+Risks: 005f64dd holds a differing copy of 005f847f (it is edited in K1_16). 004c8310 holds a differing copy of 004cc220.
 
-Rows (17):
+Rows (11), in groups that do not depend on each other (first the groups with a name of priority 1):
 
 **K1_18.1** closes 005f847f (1); see also sheet COPYFILL
-- 005f847f `<plans>/src4/005f847f.cpp`: MATCH; test PASS; new self ??$__copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1; no used differing copy beyond HEAD's
-- 005f8c0a `<plans>/src4/005f8c0a.cpp`: RELOCATION_MATCH; test PASS; new self ??$__copy_ptrs@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@; no used differing copy beyond HEAD's
+- 005f847f `<plans>/src1/005f847f.cpp`: source ready, not compiled today
+- 005f8c0a `<plans>/src1/005f8c0a.cpp`: source ready, not compiled today
 
 **K1_18.2** closes 004e366b (2); see also sheet RANGEDESTROY
 
 **K1_18.3** closes 004cc220 (2); see also sheet TREE_ERASE_4; see also sheet HDR_MISC; see also sheet LISTBASE_C3DVECTOR
 
 **K1_18.4** closes 00672210 (2); see also sheet COPYFILL
-- 00672210 `<plans>/src4/00672210.cpp`: MATCH; test PASS; new self ??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z; no used differing copy beyond HEAD's
+- 00672210 `<plans>/src1/00672210.cpp`: source ready, not compiled today
 
 **K1_18.5** closes 0052bd10 (2); see also sheet HDR_RANGE
-- 0052bd10 `<plans>/src4/0052bd10.cpp`: RELOCATION_MATCH; test PASS; new self ??$__copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@C; no used differing copy beyond HEAD's
+- 0052bd10 `<lane>/0052bd10.cpp`: source ready, not compiled today
 
 **K1_18.6** closes 00675850 (2); see also sheet HDR_RANGE
-- 00675850 `<plans>/src4/00675850.cpp`: RELOCATION_MATCH; test PASS; new self ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRan; no used differing copy beyond HEAD's
+- 00675850 `<plans>/src1/00675850.cpp`: source ready, not compiled today
 
 **K1_18.7** closes 00475e92 (2); see also sheet SR27_LEFT; see also sheet VEC_MEMBERS_27; see also sheet HDR_VECRESIZE
-- 00475e92 `<plans>/src4/00475e92.cpp`: RELOCATION_MATCH; test PASS (new text src4t/); new self ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z; no used differing copy beyond HEAD's
+- 00475e92 `<plans>/src1/00475e92.cpp`: source ready, not compiled today
 
 **K1_18.8** closes 0059299d (2); see also sheet TIMERS_ITERATOR_NEXT
-- 0059299d `<plans>/src4/0059299d.cpp`: RELOCATION_MATCH; test PASS; new self ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ; no used differing copy beyond HEAD's
-- 006e75c0 `<plans>/src4/006e75c0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
+- 0059299d `<lane>/0059299d.cpp`: source ready, not compiled today
+- 006e75c0 `<plans>/src1/006e75c0.cpp`: source ready, not compiled today
 
 **K1_18.9** closes 004aa610 (2); see also sheet THINGPTR_COPY
-- 004aa610 `<plans>/src4/004aa610.cpp`: RELOCATION_MATCH; test PASS; new self ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrand; no used differing copy beyond HEAD's
-- 0061a2c0 `<plans>/src4/0061a2c0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
+- 004aa610 `<lane>/004aa610.cpp`: source ready, not compiled today
+- 0061a2c0 `<plans>/src1/0061a2c0.cpp`: source ready, not compiled today
 
 **K1_18.10** closes no name of the list
-- 0121e010: NOT in this kit (see Out)
-
-**Added (outside rows whose copy or name goes with the kit)**
-- 0077d400 `<plans>/src4/0077d400.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 00475dfa `<plans>/src4/00475dfa.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 005f64dd `<plans>/src4/005f64dd.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 004ac0f0 `<plans>/src4/004ac0f0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 005248b0 `<plans>/src4/005248b0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 00675980 `<plans>/src4/00675980.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 00675820 `<plans>/src4/00675820.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-
-**Result.** Lines table: `<plans>/K1_18_lines.tsv` (17 self, 17 source, 17 test, 9 call, 1 flags, 5 stays_open, 11 move). Names that become equal to the original (11): 00440e00 00475e92 00475ed0 004aa610 0052bd10 0059299d 005f847f 005f8c0a 00672210 00675820 00675850. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
-
-
-## K1_H HEADER KIT: READY, 10 rows, 3 header edits (opt-ins only); graded and tested 2026-12-23 (SR29)
-
-Closes 5 names: 00401490 0041c830 0042b144 00437a30 00519230. 00436ac0 (HOT) closes when 008e60d0 (O2_5A) and K1_17 are in as well.
-
-Header edits, all behind new macros (without the macro no unit changes); the edited files stand in <lane>/include:
-1. engine/CScriptedMapBrush.h: FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME (0082e250, 004ff900).
-2. engine/CWorldMap.h: FABLE_RETAIL_CWORLDMAP_REGISTERSCRIPTEDMAPBRUSH (004ff900, 00820f80).
-3. engine/CTCActivationReceptorBase.h: FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER (007f7810).
-fable_string.h is NOT touched: 0041e6d3 includes it once itself under optimize("t"), so that its copy of GFStringsAreEqual equals 0x00401490.
-
-**0041e6d3 needs about 30 s to compile: give it a limit of 300 s.** Its copies of 0042b144 0042af3c 0042b040 0041c830 00401490 equal their homes now; the other used copies that differ are byte for byte as in the object of B4 of Dec 22.
-0082e250 takes its PDB name ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ (Ego_r and FableWin). Rows that still bind a stand-in for it: 0081e960 0081e9f0 00820c90 00820b80 (not HOT, later).
-0047547d: caller 00475453 still binds a private name; later.
-Order: 007f7810 before 0077b1c0; 0082e250 before 004ff900 before 00820f80.
-Out: 006d41f0 (matches only with two local models). 00567240 with 00567a40 (not HOT): they match only when CWideStringData::operator== in fable_string.h compares without its named reference (text var/567240_hdr.cpp in SR29/p4).
-
-Rows (10):
-
-**Added (outside rows whose copy or name goes with the kit)**
-- 0041e6d3 `<plans>/src4/0041e6d3.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 00401490 `<plans>/src4/00401490.cpp`: RELOCATION_MATCH; test PASS; new self ?GFStringsAreEqual@@YI_NPBG0@Z; no used differing copy beyond HEAD's
-- 0042b144 `<plans>/src4/0042b144.cpp`: RELOCATION_MATCH; test PASS; new self ??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z; no used differing copy beyond HEAD's
-- 0041c830 `<plans>/src4/0041c830.cpp`: MATCH; test PASS; new self ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z; no used differing copy beyond HEAD's
-- 00519230 `<plans>/src4/00519230.cpp`: RELOCATION_MATCH; test PASS; new self ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE; no used differing copy beyond HEAD's
-- 004ff900 `<plans>/src4/004ff900.cpp`: RELOCATION_MATCH; test PASS; new self ?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z; no used differing copy beyond HEAD's
-- 00820f80 `<plans>/src4/00820f80.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 007f7810 `<plans>/src4/007f7810.cpp`: RELOCATION_MATCH; test PASS; new self ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z; no used differing copy beyond HEAD's
-- 0077b1c0 `<plans>/src4/0077b1c0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
-- 0082e250 `<plans>/src4/0082e250.cpp`: MATCH; test PASS; new self ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ; no used differing copy beyond HEAD's
-
-**Result.** Lines table: `<plans>/K1_H_lines.tsv` (10 self, 10 source, 10 test, 8 call, 1 descriptive, 8 move, 3 stays_open). Names that become equal to the original (8): 00401490 0041c830 0042b144 00437a30 004ff900 00516af0 00519230 007f7810. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
-
+- 0121e010 `<plans>/src1/0121e010.cpp`: needs a claim; source ready, not compiled today; initializer of CTCBase::GlobalUpdateTCs: its object also holds the atexit destructor; one opt-in changed, so that this copy calls ~_List_base like the landed 01229260

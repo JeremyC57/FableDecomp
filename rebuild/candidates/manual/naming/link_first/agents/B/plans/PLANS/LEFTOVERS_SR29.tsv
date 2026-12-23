@@ -1,0 +1,7 @@
+row	from_plan	hot	reason
+00567240	K1_H	no	matches with real types only when CWideStringData::operator== in fable_string.h compares without its named reference (class body, header with 8,200 users); text <lane>/567240_hdr.cpp
+00567a40	K1_H	no	caller of 00567240, goes with it; draft src4/00567a40.cpp matches
+006d41f0	K1_H	no	matches only with two local models (CTextOf, CSymbolOf); draft src4/006d41f0.cpp
+00401400	K1_13	no	four size rows (01228ed8 0121a7ca 0121f86f 00cbfb7d) emit a 42-byte ??_I
+004115a0	K1_13	no	waits for 004fe630 (best draft 453 v 440 bytes); with it 004b9370 00516180
+00501d30	K1_13	no	waits for 00502170

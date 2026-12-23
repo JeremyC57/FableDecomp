@@ -36,26 +36,44 @@ row	kind	address	old	new	note
 00d823a0	self	00d823a0	(no line)	?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z	evidence Ego_r+FableWin
 00d823a0	source		00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0.cpp	<plans>/src2/00d823a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00d823a0	test		00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0_test.cpp	unchanged	PASS
+00d823a0	call	00cd3d2e	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00d823a0	call	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAUCCutsceneCastMap@@PAUCCutsceneFlagMap@@PAUCCutsceneArgMap@@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	evidence Ego_r+FableWin; is the self
 00d823a0	call	009aace0	?clear@CCutsceneArgMap@@QAEXXZ	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	evidence none; is the self
-00e2a900	self	00e2a900	?PlayCutscene@CQS_ScytheInfoScript@@QAEXVCCharString@@_N@Z	?PlayCutscene@CQS_ScytheInfoScript@@QAEXVCCharString@@_N@Z	same
+00d823a0	call	00cd344a	?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	evidence none; is the self
+00e2a900	self	00e2a900	?PlayCutscene@CQS_ScytheInfoScript@@QAEXVCCharString@@_N@Z	?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z	evidence Ego_r+FableWin
 00e2a900	source		00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp	<plans>/src2/00e2a900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00e2a900	test		00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900_test.cpp	unchanged	PASS
+00e2a900	call	00cd3d2e	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00e2a900	call	00cbfb7d	?RunScriptedCutscene@@YI_NABVCCharString@@AAUCCutsceneCastMap@@PAXAAUCCutsceneArgMap@@2_N@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	evidence Ego_r+FableWin; is the self
 00e2a900	call	009aace0	?clear@CCutsceneArgMap@@QAEXXZ	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	evidence none; is the self
+00e2a900	call	00cd3699	?clear@CCutsceneCastMap@@QAEXXZ	?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEXXZ	evidence none; self of target: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceOb
 00e3e720	self	00e3e720	?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z	?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z	same
 00e3e720	source		00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp	<plans>/src2/00e3e720.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00e3e720	test		00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720_test.cpp	unchanged	PASS
+00e3e720	call	00cd3d2e	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00e3e720	call	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAUCCutsceneCastMap@@PAUCCutsceneFlagMap@@PAUCCutsceneArgMap@@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	evidence Ego_r+FableWin; is the self
+00e3e720	call	00cdbfb0	??1CCutsceneCastMap@@QAE@XZ	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	evidence Ego_r+FableWin; is the self
 00e3e720	call	009aace0	?clear@CCutsceneArgMap@@QAEXXZ	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	evidence none; is the self
-00e80d60	self	00e80d60	?Run@Script@Row00e80d60@@QAEXVCCharString@@@Z	?Run@Script@Row00e80d60@@QAEXVCCharString@@@Z	same
+00e3e720	call	00cd344a	?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	evidence none; is the self
+00e80d60	self	00e80d60	?Run@Script@Row00e80d60@@QAEXVCCharString@@@Z	?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z	evidence Ego_r+FableWin
+00e80d60	flags		/O2 /Oy /W3	(default)	`// Flags:` line of the source
 00e80d60	source		00/e8/global_CTCCarryableInitialize_00e80d60.cpp	<plans>/src2/00e80d60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00e80d60	test		00/e8/global_CTCCarryableInitialize_00e80d60_test.cpp	unchanged	PASS
+00e80d60	call	0099ebf0	??0CCharString@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	evidence Ego_r+FableWin; is the self
+00e80d60	call	00cd3d2e	??ACCutsceneCastMap@Row00e80d60@@QAEAAUCScriptGameResourceObjectScriptedThingBase@1@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00e80d60	call	0099a3b0	?CopyBase@CScriptGameResourceObjectScriptedThingBase@Row00e80d60@@QAEXABU12@@Z	??4CBaseObject@@IAEAAV0@ABV0@@Z	evidence Ego_r+FableWin; self of target: none
+00e80d60	call	00cbfb7d	?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsceneCastMap@1@HPAUCCutsceneArgMap@1@HH@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	evidence Ego_r+FableWin; is the self
 00e80d60	call	009aace0	?clear@CCutsceneArgMap@Row00e80d60@@QAEXXZ	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	evidence none; is the self
+00e80d60	call	00cd344a	?_M_erase@CCutsceneCastMap@Row00e80d60@@QAEXPAU_Rb_tree_node@2@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	evidence none; is the self
 00ee2db0	self	00ee2db0	?PlayCutscene@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@@Z	?PlayCutscene@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@@Z	same
 00ee2db0	source		00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp	<plans>/src2/00ee2db0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00ee2db0	test		00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0_test.cpp	unchanged	PASS
+00ee2db0	call	00cd3d2e	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
 00ee2db0	call	009aace0	?clear@CCutsceneArgMap@@QAEXXZ	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	evidence none; is the self
+00ee2db0	call	00cd344a	?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	evidence none; is the self
 006755a0	self	006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	same
 006755a0	source		00/67/stdvector_vector_006755a0.cpp	<plans>/src2/006755a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-006755a0	test		00/67/stdvector_vector_006755a0_test.cpp	unchanged	not run
+006755a0	test		00/67/stdvector_vector_006755a0_test.cpp	unchanged	PASS
 0086d870	self	0086d870	?UninitCopy_PairVectorMapRecord_0086d870@@YIPAUSVectorMapRecord24@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z	evidence none
 0086d870	source		00/86/global_UninitCopyPairVectorMapRecord0086d870_0086d870.cpp	<plans>/src2/0086d870.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0086d870	test		00/86/global_UninitCopyPairVectorMapRecord0086d870_0086d870_test.cpp	unchanged	PASS
@@ -77,7 +95,7 @@ row	kind	address	old	new	note
 00800c60	source		00/80/global_FUN00800c60_00800c60.cpp	<plans>/src2/00800c60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00800c60	test		00/80/global_FUN00800c60_00800c60_test.cpp	unchanged	PASS
 00800c60	call	008001f0	?__copy@@YIPAUSElement9@@PAU1@00ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
-00673e10	stays_open	00673e10	split_fixable	stays: 00674a80 binds ??0CCharString@N_00673e10@@QAE@ABU01@@Z 00674ce0 binds ??0CEntryVector@@QAE@ABU0@@Z 00674fa0 binds ??0CTextureMorphVector@FableCopy_00674fa0@@QAE@ABU01@@Z	
+00673e10	stays_open	00673e10	split_fixable	stays: 00674a80 binds ??0CCharString@N_00673e10@@QAE@ABU01@@Z 00674ce0 binds ??0CEntryVector@@QAE@ABU0@@Z	
 00675530	move	00675530	split_unknown	agree_std	
 006755a0	stays_open	006755a0	split_pdb_multi	stays: 00675820 binds ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	
 008001f0	move	008001f0	split_unknown	agree_std	
@@ -86,10 +104,17 @@ row	kind	address	old	new	note
 0086d8c0	move	0086d8c0	split_unknown	agree_std	
 0086e3b0	move	0086e3b0	split_unknown	agree_std	
 0086e880	stays_open	0086e880	split_unknown	stays: 0086bde0 binds ?push_back@SEntryVector@@QAEXABUSEntry@@@Z	
+0099a3b0	move	0099a3b0	split_fixable	agree_pdb	
+0099ebf0	stays_open	0099ebf0	split_fixable	stays: 006ac910 binds ??0CCharString@@QAE@PBDH@Z 006e11f0 binds ??0CCharString@X_006e11f0@@QAE@PBDH@Z 00438570 binds ??0InitGuard@@QAE@PAHH@Z	
 009aace0	move	009aace0	split_unknown	agree_std	
 009ebd90	move	009ebd90	split_unknown	agree_pdb	
 009ef900	move	009ef900	split_unknown	agree_std	
 00b2aa50	move	00b2aa50	split_unknown	agree_pdb	
 00b31c70	move	00b31c70	rtti_identified	agree_pdb	
-00e2a900	stays_open	00e2a900	split_fixable	stays: 00e2a320 binds ?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString	
-00e80d60	stays_open	00e80d60	split_fixable	stays: 00e81b40 binds ?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript	
+00cbfb7d	move	00cbfb7d	split_fixable	agree_pdb	
+00cd344a	stays_open	00cd344a	split_unknown	stays: 00f01480 binds ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z 00e1cd40 binds ?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	
+00cd3699	stays_open	00cd3699	split_unknown	stays: 00cbfb7d binds ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC own self binds ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC	
+00cd3d2e	move	00cd3d2e	split_fixable	agree_pdb	
+00cdbfb0	stays_open	00cdbfb0	split_fixable	stays: 00d45060 binds ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScri 00e12f20 binds ??1CCutsceneCastMap@@QAE@XZ 00ddd030 binds ?Destroy@CCutsceneCastMap@@QAEXXZ	
+00e2a900	move	00e2a900	split_fixable	agree_pdb	
+00e80d60	move	00e80d60	split_fixable	agree_pdb	
