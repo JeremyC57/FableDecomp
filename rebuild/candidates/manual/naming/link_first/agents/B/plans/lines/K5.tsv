@@ -74,6 +74,7 @@ row	kind	address	old	new	note
 008ccc10	self	008ccc10	??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	evidence Ego_r+FableWin
 008ccc10	source		00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp	<plans>/src_K5/008ccc10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 008ccc10	test		00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10_test.cpp	unchanged	PASS
+008ccc10	call	00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	evidence Ego_r+FableWin; is the self
 008ccd70	self	008ccd70	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ	same
 008ccd70	source		00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp	<plans>/src_K5/008ccd70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 008ccd70	test		00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70_test.cpp	unchanged	PASS
@@ -166,6 +167,10 @@ row	kind	address	old	new	note
 009d5970	test		00/9d/CBankFileAsyncEntry_SetupRead_009d5970_test.cpp	unchanged	PASS
 009d5970	call	009cbf60	?ReadData@CBankFileAsync@@QAEXKPAXK@Z	?ReadData@CBankFile@@IBEXKPAXK@Z	evidence Ego_r+FableWin; is the self
 009d5970	call	009cbb90	?Align@CBankFileAsync@@QBEKK@Z	?Align@CBankFile@@QBEKK@Z	evidence Ego_r+FableWin; is the self
+009d5b60	self	009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	same
+009d5b60	source		00/9d/CBankFileAsyncData_WaitUntilFinished_009d5b60.cpp	<plans>/src_K5/009d5b60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5b60	test		00/9d/CBankFileAsyncData_WaitUntilFinished_009d5b60_test.cpp	unchanged	PASS
+009d5b60	call	0098f370	?WaitForRead@CThreadedFile@@QAEXK@Z	?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z	evidence Ego_r+FableWin; is the self
 009d6100	self	009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	same
 009d6100	source		00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100.cpp	<plans>/src_K5/009d6100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 009d6100	test		00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100_test.cpp	unchanged	PASS
@@ -197,6 +202,9 @@ row	kind	address	old	new	note
 009fc690	self	009fc690	??1CResourceBank@@UAE@XZ	??1CResourceBank@@UAE@XZ	same
 009fc690	source		00/9f/CResourceBank_CResourceBank_009fc690.cpp	<plans>/src_K5/009fc690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 009fc690	test		00/9f/CResourceBank_CResourceBank_009fc690_test.cpp	unchanged	PASS
+009fc700	self	009fc700	(no line)	??_GCResourceList@@UAEPAXI@Z	evidence Ego_r
+009fc700	source		00/9f/CResourceList_scalardeletingdestructor_009fc700.cpp	<plans>/src_K5/009fc700.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009fc700	test		00/9f/CResourceList_scalardeletingdestructor_009fc700_test.cpp	unchanged	PASS
 00a00460	self	00a00460	??$__copy_backward_ptrs@VCGraphicInfo@@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z	??$__copy_backward_ptrs@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z	evidence none
 00a00460	source		00/a0/std_copybackwardptrs_00a00460.cpp	<plans>/src_K5/00a00460.cpp	HEAD grade MATCH; new grade MATCH
 00a00460	test		00/a0/std_copybackwardptrs_00a00460_test.cpp	unchanged	PASS
@@ -251,14 +259,16 @@ row	kind	address	old	new	note
 009ce5e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009d5630	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009d5970	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009d5b60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009d6100	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009e4470	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009ee7b0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
 009eebb0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
 009eef20	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
 009f1040	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-009fc5c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009fc700=
+009fc5c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009fc690	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009fc700	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009fc570? 009fc5f0? 009fc750?
 00a00460	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00a01290	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00a669e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
@@ -288,6 +298,7 @@ row	kind	address	old	new	note
 0098eff0	binding	0098eff0	?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ		goes
 0098f0e0	binding	0098f0e0	?SetPriority@Consumer@@QAEXPAUInner@@H@Z		goes
 0098f1e0	binding	0098f1e0	?Invoke_0098f1e0@AutoTinyThunkTarget@@QAEXXZ		goes
+0098f370	binding	0098f370	?WaitForRead@CThreadedFile@@QAEXK@Z		goes
 0099f2e0	binding	0099f2e0	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z		goes
 009bf5e0	binding	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ		STAYS, binders 00b88ed0
 009c3330	binding	009c3330	?FreeBuffer@CFileInstaller@@QAEXPAUCBufferChunk@@@Z		goes
@@ -339,7 +350,7 @@ row	kind	address	old	new	note
 0098eff0	move	0098eff0	split_fixable	agree_pdb	
 0098f0e0	move	0098f0e0	split_unknown	agree_pdb	
 0098f1e0	move	0098f1e0	split_fixable	agree_pdb	
-0098f370	stays_open	0098f370	split_unknown	stays: 009d5b60 binds ?WaitForRead@CThreadedFile@@QAEXK@Z	
+0098f370	move	0098f370	split_unknown	agree_pdb	
 0099f2e0	move	0099f2e0	split_fixable	agree_pdb	
 009b4a20	move	009b4a20	split_fixable	agree_pdb	
 009b5160	move	009b5160	split_unknown	agree_std	
@@ -363,6 +374,7 @@ row	kind	address	old	new	note
 009f1040	move	009f1040	split_unknown	agree_std	
 009fc5c0	stays_open	009fc5c0	split_fixable	stays: 009b02e0 binds ??1CResourceList@@QAE@XZ	
 009fc690	stays_open	009fc690	split_fixable	stays: 00af1600 binds ??1CBankSecondaryBase@@UAE@XZ	
+009fc700	stays_open	009fc700	agree_pdb	stays: 009fc570 binds ??_ECResourceList@@UAEPAXI@Z	
 00a00460	move	00a00460	split_unknown	agree_std	
 00a669e0	stays_open	00a669e0	split_unknown	stays: 00ab6240 binds ?ProcessMaintainedEventsFromEvent@CKeyboardDX@@QAEXPBVCInput	
 012971ec	move	012971ec	split_unknown	agree_pdb	

@@ -2,7 +2,7 @@ row	kind	address	old	new	note
 00a98ab0	self	00a98ab0	(no line)	?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
 00a98ab0	source		00/a9/C3DAnimFileRootChunk_CreateNewInstance_00a98ab0.cpp	<plans>/src3/CHUNKEDFILE/src/00a98ab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a98ab0	test		00/a9/C3DAnimFileRootChunk_CreateNewInstance_00a98ab0_test.cpp	unchanged	PASS
-00a9a2e0	self	00a9a2e0	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	same
+00a9a2e0	self	00a9a2e0	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	??_GC3DAnimFileRootChunk@@UAEPAXI@Z	evidence FableWin
 00a9a2e0	source		00/a9/C3DAnimFileRootChunk_scalardeletingdestructor_00a9a2e0.cpp	<plans>/src3/CHUNKEDFILE/src/00a9a2e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a9a2e0	test		00/a9/C3DAnimFileRootChunk_scalardeletingdestructor_00a9a2e0_test.cpp	unchanged	PASS
 00a9a2e0	call	00aa8490	?Dtor@C3DAnimFileRootChunk@@QAEXXZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
@@ -13,7 +13,7 @@ row	kind	address	old	new	note
 00a9c960	source		00/a9/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00a9c960.cpp	<plans>/src3/CHUNKEDFILE/src/00a9c960.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a9c960	test		00/a9/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00a9c960_test.cpp	unchanged	PASS
 00a9c960	call	00aa8490	??1FirstPart@@QAE@XZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
-00a9ce20	self	00a9ce20	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	same
+00a9ce20	self	00a9ce20	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	??_GC3DMeshFileRootChunk@@UAEPAXI@Z	evidence Ego_d
 00a9ce20	source		00/a9/C3DMeshFileRootChunk_scalardeletingdestructor_00a9ce20.cpp	<plans>/src3/CHUNKEDFILE/src/00a9ce20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a9ce20	test		00/a9/C3DMeshFileRootChunk_scalardeletingdestructor_00a9ce20_test.cpp	unchanged	PASS
 00a9ce20	call	00aa8490	?Dtor@C3DMeshFileRootChunk@@QAEXXZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
@@ -35,6 +35,11 @@ row	kind	address	old	new	note
 00aa76d0	test		00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa76d0_test.cpp	unchanged	PASS
 00aa76d0	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
 00aa76d0	call	0129e4b8	??_7CChunkedFileRawDataChunk_Retail@@6B@	??_7CChunkedFileRawDataChunk@@6B@	evidence Ego_d; self of target: none
+00aa7710	self	00aa7710	(no line)	??1CChunkedFileRawDataChunk@@UAE@XZ	evidence Ego_r+FableWin
+00aa7710	flags		none	/GS	`// Flags:` line of the source
+00aa7710	option_s		-	../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp	thin row
+00aa7710	source		00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa7710.cpp	<plans>/src3/CHUNKEDFILE/src/00aa7710.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa7710	test		00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa7710_test.cpp	unchanged	PASS
 00aa7850	self	00aa7850	?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
 00aa7850	source		00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850.cpp	<plans>/src3/CHUNKEDFILE/src/00aa7850.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00aa7850	test		00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850_test.cpp	unchanged	PASS
@@ -67,9 +72,9 @@ row	kind	address	old	new	note
 00abfbb0	source		00/ab/C3DMeshFileMaterialListChunk_CreateNewInstance_00abfbb0.cpp	<plans>/src3/CHUNKEDFILE/src/00abfbb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00abfbb0	test		00/ab/C3DMeshFileMaterialListChunk_CreateNewInstance_00abfbb0_test.cpp	unchanged	PASS
 00a9c960	descriptive	00a9c960		?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z	no PDB line found by ev(); see note in KITS3.md
-00a9a2e0	move	00a9a2e0	rtti_identified	agree_unverified	
+00a9a2e0	move	00a9a2e0	rtti_identified	agree_pdb	
 00a9c960	move	00a9c960	agree_unverified	agree_descriptive	
-00a9ce20	move	00a9ce20	rtti_identified	agree_unverified	
+00a9ce20	move	00a9ce20	rtti_identified	agree_pdb	
 00aa7590	move	00aa7590	split_fixable	agree_pdb	
 00aa75c0	stays_open	00aa75c0	split_fixable	stays: 00aa7370 binds ??1CChunkedFileChunk@@QAE@XZ	
 00aa76d0	move	00aa76d0	standin	agree_pdb	

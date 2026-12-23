@@ -1,0 +1,412 @@
+row	kind	address	old	new	note
+005be119	self	005be119	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	same
+005be119	source		00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp	<plans>/src_K5_IPTR/005be119.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005be119	test		00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119_test.cpp	unchanged	PASS
+005be119	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0065935e	self	0065935e	?OnHeroSlept@CTCVillage@@QAEXXZ	?OnHeroSlept@CTCVillage@@QAEXXZ	same
+0065935e	source		00/65/CTCVillage_OnHeroSlept_0065935e.cpp	<plans>/src_K5_IPTR/0065935e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065935e	test		00/65/CTCVillage_OnHeroSlept_0065935e_test.cpp	unchanged	PASS
+0065935e	call	00a01b50	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0065f152	self	0065f152	??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z	??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z	same
+0065f152	source		00/65/HasGuardProperty_operator_0065f152.cpp	<plans>/src_K5_IPTR/0065f152.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065f152	test		00/65/HasGuardProperty_operator_0065f152_test.cpp	unchanged	PASS
+0065f152	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006a31d0	self	006a31d0	(no line)	??$__uninitialized_copy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABU__false_type@0@@Z	evidence none
+006a31d0	source		00/6a/std_uninitializedcopy_006a31d0.cpp	<plans>/src_K5_IPTR/006a31d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006a31d0	test		00/6a/std_uninitializedcopy_006a31d0_test.cpp	unchanged	PASS
+006a31d0	call	00a01b10	??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006a31d0	call	01238c6c	??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+006a31d0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QBEPAVCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006a31d0	call	00a01b90	?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+006a3300	self	006a3300	?_Adjust_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	evidence none
+006a3300	source		00/6a/global_Adjustheap_006a3300.cpp	<plans>/src_K5_IPTR/006a3300.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006a3300	test		00/6a/global_Adjustheap_006a3300_test.cpp	unchanged	PASS
+006a3300	call	00a01b50	?GetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QBEPAVCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006a3300	call	00a01b90	?SetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QAEXPAVCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+006a3300	call	00a01b10	??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006a3300	call	01238c6c	??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+006a3300	call	006a2e20	?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	??$__push_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	evidence none; is the self
+006a3300	call	00a01c10	??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+006c17b0	self	006c17b0	(no line)	?SetOwnedByPlayer@CTCBuyableHouse@@QAEX_N@Z	evidence Ego_r+FableWin
+006c17b0	source		00/6c/CTCBuyableHouse_SetOwnedByPlayer_006c17b0.cpp	<plans>/src_K5_IPTR/006c17b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c17b0	test		00/6c/CTCBuyableHouse_SetOwnedByPlayer_006c17b0_test.cpp	unchanged	PASS
+006c17b0	call	00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006e1080	self	006e1080	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	same
+006e1080	source		00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp	<plans>/src_K5_IPTR/006e1080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e1080	test		00/6e/CTCDParticleEmitter_SetPEmitter_006e1080_test.cpp	unchanged	PASS
+006e1080	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006e1080	call	0125a26c	??_7CIntelligentPointerEmitter@@6B@	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@	evidence Ego_d; is the self
+006e4bd0	self	006e4bd0	?_Construct@N006e4bd0@@YIXPAUCActiveDialogueInfo@1@ABU21@@Z	?_Construct@N006e4bd0@@YIXPAUCActiveDialogueInfo@1@ABU21@@Z	same
+006e4bd0	source		00/6e/std_Construct_006e4bd0.cpp	<plans>/src_K5_IPTR/006e4bd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e4bd0	test		00/6e/std_Construct_006e4bd0_test.cpp	unchanged	PASS
+006e4bd0	call	00a01b10	??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006e4bd0	call	01238c6c	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+006e4bd0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@N006e4bd0@@QBEPAUCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006e4bd0	call	00a01b90	?SetPItem@CBaseIntelligentPointer@N006e4bd0@@QAEXPAUCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+007004b0	self	007004b0	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	same
+007004b0	source		00/70/COpinionReactionManager_COpinionReactionManager_007004b0.cpp	<plans>/src_K5_IPTR/007004b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007004b0	test		00/70/COpinionReactionManager_COpinionReactionManager_007004b0_test.cpp	unchanged	PASS
+007004b0	call	00a01b10	??0CBaseIntelligentPointerReal@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+007004b0	call	01238c6c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+007004b0	call	01264bac	??_7CIntelligentPointerConstCreature@@6B@	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	evidence Ego_d; is the self
+00748d80	self	00748d80	??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@N00748d80@@PAU12@UCDeadDangerThing@2@@N00748d80@@YIPAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@0@PAU10@00UCDeadDangerThing@0@@Z	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0x8b52c324@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0x8b52c324@@@Z	evidence none
+00748d80	source		00/74/std_removecopyif_00748d80.cpp	<plans>/src_K5_IPTR/00748d80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00748d80	test		00/74/std_removecopyif_00748d80_test.cpp	unchanged	PASS
+00748d80	call	00a01b50	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00748d80	call	00a01b90	?SetPItem@CBaseIntelligentPointer@N00748d80@@QAEXPBUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00771660	self	00771660	(no line)	?OnCreate@CTCOpinionSource@@UAEXXZ	evidence Ego_r+FableWin
+00771660	source		00/77/CTCOpinionSource_OnCreate_00771660.cpp	<plans>/src_K5_IPTR/00771660.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00771660	test		00/77/CTCOpinionSource_OnCreate_00771660_test.cpp	unchanged	PASS
+00771660	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00809d60	self	00809d60	??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00809d60@@PAU123@U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@3@@N00809d60@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@0@@Z	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x0c22c50f@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x0c22c50f@@@@@Z	evidence none
+00809d60	source		00/80/std_removecopyif_00809d60.cpp	<plans>/src_K5_IPTR/00809d60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00809d60	test		00/80/std_removecopyif_00809d60_test.cpp	unchanged	PASS
+00809d60	call	006a7380	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	evidence Ego_r+FableWin; is the self
+00809d60	call	00a01b50	?GetPItem@CBaseIntelligentPointer@N00809d60@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00809d60	call	007f4fc0	?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	evidence Ego_r+FableWin; is the self
+00809d60	call	00a01b90	?SetPItem@CBaseIntelligentPointer@N00809d60@@QAEXPAUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0082c5e0	self	0082c5e0	?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z	?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z	same
+0082c5e0	source		00/82/std_Construct_0082c5e0.cpp	<plans>/src_K5_IPTR/0082c5e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0082c5e0	test		00/82/std_Construct_0082c5e0_test.cpp	unchanged	PASS
+0082c5e0	call	00a01b10	??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0082c5e0	call	01237f1c	??_7CThingConstPointer@N0082c5e0@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; is the self
+0082c5e0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@N0082c5e0@@QBEPAUCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0082c5e0	call	00a01b90	?SetPItem@CBaseIntelligentPointer@N0082c5e0@@QAEXPAUCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00852c40	self	00852c40	?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@QAEXXZ	?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@QAEXXZ	same
+00852c40	source		00/85/NCameraModesCScriptModuleThingLookAtUpperBody_Update_00852c40.cpp	<plans>/src_K5_IPTR/00852c40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00852c40	test		00/85/NCameraModesCScriptModuleThingLookAtUpperBody_Update_00852c40_test.cpp	unchanged	PASS
+00852c40	call	00a01b50	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00852fd0	self	00852fd0	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	same
+00852fd0	source		00/85/NCameraModesCScriptModuleFOVZoomStayRelative_Update_00852fd0.cpp	<plans>/src_K5_IPTR/00852fd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00852fd0	test		00/85/NCameraModesCScriptModuleFOVZoomStayRelative_Update_00852fd0_test.cpp	unchanged	PASS
+00852fd0	call	00a01b50	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00853580	self	00853580	?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ	?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ	same
+00853580	source		00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp	<plans>/src_K5_IPTR/00853580.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00853580	test		00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580_test.cpp	unchanged	PASS
+00853580	call	00a01b50	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00859d80	self	00859d80	?FrameUpdate@CCombatActionBase@@UAEXXZ	?FrameUpdate@CCombatActionBase@@UAEXXZ	same
+00859d80	source		00/85/CCombatActionBase_FrameUpdate_00859d80.cpp	<plans>/src_K5_IPTR/00859d80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00859d80	test		00/85/CCombatActionBase_FrameUpdate_00859d80_test.cpp	unchanged	PASS
+00859d80	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00866d80	self	00866d80	?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	same
+00866d80	source		00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_FrameUpdate_00866d80.cpp	<plans>/src_K5_IPTR/00866d80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00866d80	test		00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_FrameUpdate_00866d80_test.cpp	unchanged	PASS
+00866d80	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008b7350	self	008b7350	?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ	?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ	same
+008b7350	source		00/8b/CCreatureActionFodderPrimaryAttack_Initialise_008b7350.cpp	<plans>/src_K5_IPTR/008b7350.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008b7350	test		00/8b/CCreatureActionFodderPrimaryAttack_Initialise_008b7350_test.cpp	unchanged	PASS
+008b7350	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008c0900	self	008c0900	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	same
+008c0900	source		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900.cpp	<plans>/src_K5_IPTR/008c0900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c0900	test		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900_test.cpp	unchanged	PASS
+008c0900	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008c0900	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+008d0200	self	008d0200	(no line)	?UpdateThingAttachment@CGameScriptThing@@UAEXXZ	evidence Ego_r+FableWin
+008d0200	source		00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp	<plans>/src_K5_IPTR/008d0200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d0200	test		00/8d/CGameScriptThing_UpdateThingAttachment_008d0200_test.cpp	unchanged	PASS
+008d0200	call	00a01b50	?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d06c0	self	008d06c0	?IsUsable@CGameScriptThing@@UBE_NXZ	?IsUsable@CGameScriptThing@@UBE_NXZ	same
+008d06c0	source		00/8d/CGameScriptThing_IsUsable_008d06c0.cpp	<plans>/src_K5_IPTR/008d06c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d06c0	test		00/8d/CGameScriptThing_IsUsable_008d06c0_test.cpp	unchanged	PASS
+008d06c0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d0960	self	008d0960	?SetFriendsWithEverythingFlag@CGameScriptThing@@UAEX_N@Z	?SetFriendsWithEverythingFlag@CGameScriptThing@@UAEX_N@Z	same
+008d0960	source		00/8d/CGameScriptThing_SetFriendsWithEverythingFlag_008d0960.cpp	<plans>/src_K5_IPTR/008d0960.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d0960	test		00/8d/CGameScriptThing_SetFriendsWithEverythingFlag_008d0960_test.cpp	unchanged	PASS
+008d0960	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d09d0	self	008d09d0	?GetActivationTriggerStatus@CGameScriptThing@@UBE_NXZ	?GetActivationTriggerStatus@CGameScriptThing@@UBE_NXZ	same
+008d09d0	source		00/8d/CGameScriptThing_GetActivationTriggerStatus_008d09d0.cpp	<plans>/src_K5_IPTR/008d09d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d09d0	test		00/8d/CGameScriptThing_GetActivationTriggerStatus_008d09d0_test.cpp	unchanged	PASS
+008d09d0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d0a40	self	008d0a40	?SetActivationTriggerStatus@CGameScriptThing@@UAEX_N@Z	?SetActivationTriggerStatus@CGameScriptThing@@UAEX_N@Z	same
+008d0a40	source		00/8d/CGameScriptThing_SetActivationTriggerStatus_008d0a40.cpp	<plans>/src_K5_IPTR/008d0a40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d0a40	test		00/8d/CGameScriptThing_SetActivationTriggerStatus_008d0a40_test.cpp	unchanged	PASS
+008d0a40	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d0ac0	self	008d0ac0	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	same
+008d0ac0	source		00/8d/CGameScriptThing_GetCurrentScriptPriority_008d0ac0.cpp	<plans>/src_K5_IPTR/008d0ac0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d0ac0	test		00/8d/CGameScriptThing_GetCurrentScriptPriority_008d0ac0_test.cpp	unchanged	PASS
+008d0ac0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d0b30	self	008d0b30	?IsSneaking@CGameScriptThing@@UBE_NXZ	?IsSneaking@CGameScriptThing@@UBE_NXZ	same
+008d0b30	source		00/8d/CGameScriptThing_IsSneaking_008d0b30.cpp	<plans>/src_K5_IPTR/008d0b30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d0b30	test		00/8d/CGameScriptThing_IsSneaking_008d0b30_test.cpp	unchanged	PASS
+008d0b30	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d46a0	self	008d46a0	(no line)	?IsEqualTo@CGameScriptThing@@UBE_NABVCScriptThing@@@Z	evidence Ego_r+FableWin
+008d46a0	source		00/8d/CGameScriptThing_IsEqualTo_008d46a0.cpp	<plans>/src_K5_IPTR/008d46a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d46a0	test		00/8d/CGameScriptThing_IsEqualTo_008d46a0_test.cpp	unchanged	PASS
+008d46a0	call	00a01b50	?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d79a0	self	008d79a0	?OnDeactivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	same
+008d79a0	source		00/8d/NCreatureModeCModeScreamerSuperAttack_OnDeactivate_008d79a0.cpp	<plans>/src_K5_IPTR/008d79a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008d79a0	test		00/8d/NCreatureModeCModeScreamerSuperAttack_OnDeactivate_008d79a0_test.cpp	unchanged	PASS
+008d79a0	call	00861d00	?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ	?OnDeactivate@CModeStandBase@@UAEXXZ	evidence Ego_r+FableWin; is the self
+008d79a0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d79a0	call	004c9b80	?Kill@CThing@NCreatureMode@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z	evidence Ego_r+FableWin; is the self
+008da690	self	008da690	?OnDeactivate@ModeScreamer@@QAEXXZ	?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	evidence Ego_r+FableWin
+008da690	source		00/8d/CModeScreamerAggressive_OnDeactivate_008da690.cpp	<plans>/src_K5_IPTR/008da690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008da690	test		00/8d/CModeScreamerAggressive_OnDeactivate_008da690_test.cpp	unchanged	PASS
+008da690	call	00a01b10	??0BaseIntelligentPointer@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+008da690	call	01238c6c	??_7IntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+008da690	call	00a01c10	??1BaseIntelligentPointer@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+008da690	call	00861d00	?StandDeactivate@ModeScreamer@@QAEXXZ	?OnDeactivate@CModeStandBase@@UAEXXZ	evidence Ego_r+FableWin; is the self
+008da890	self	008da890	?FrameUpdate@ModeDrained@@QAEXXZ	?FrameUpdate@CModeDrained@NCreatureMode@@UAEXXZ	evidence Ego_r+FableWin
+008da890	source		00/8d/CModeDrained_FrameUpdate_008da890.cpp	<plans>/src_K5_IPTR/008da890.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008da890	test		00/8d/CModeDrained_FrameUpdate_008da890_test.cpp	unchanged	PASS
+008da890	call	0073ac50	?BaseFrameUpdate@ModeDrained@@QAEXXZ	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	evidence Ego_r+FableWin; is the self
+008da890	call	0073a6e0	?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	evidence Ego_r+FableWin; is the self
+008da890	call	00a01b10	??0BaseIntelligentPointer@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+008da890	call	01238c6c	??_7IntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+008da890	call	00a01c10	??1BaseIntelligentPointer@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+008df310	self	008df310	(no line)	?OnDeactivate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	evidence Ego_r+FableWin
+008df310	source		00/8d/NCreatureModeCModeJackOfBladesFlash_OnDeactivate_008df310.cpp	<plans>/src_K5_IPTR/008df310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008df310	test		00/8d/NCreatureModeCModeJackOfBladesFlash_OnDeactivate_008df310_test.cpp	unchanged	PASS
+008df310	call	00a01b50	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008df310	call	004c9b80	?Kill@CThing@NCreatureMode@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z	evidence Ego_r+FableWin; is the self
+008f3100	self	008f3100	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	same
+008f3100	source		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100.cpp	<plans>/src_K5_IPTR/008f3100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f3100	test		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100_test.cpp	unchanged	PASS
+008f3100	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008f3100	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+0090cb80	self	0090cb80	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	same
+0090cb80	source		00/90/CAIStateGroupMinionGossip_IsStillValid_0090cb80.cpp	<plans>/src_K5_IPTR/0090cb80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0090cb80	test		00/90/CAIStateGroupMinionGossip_IsStillValid_0090cb80_test.cpp	unchanged	PASS
+0090cb80	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0090fb60	self	0090fb60	?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z	?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z	same
+0090fb60	source		00/90/CAIStateGroupMinionSitAtInn_GetSeat_0090fb60.cpp	<plans>/src_K5_IPTR/0090fb60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0090fb60	test		00/90/CAIStateGroupMinionSitAtInn_GetSeat_0090fb60_test.cpp	unchanged	PASS
+0090fb60	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0090fb60	call	0125a858	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingObject@@@@6B@	evidence Ego_d; is the self
+0090fb60	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0090fb60	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0090fb60	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00930e20	self	00930e20	?OnReplace@CAIStateGroup_MinionReactToCriminal@@UAEXXZ	?OnReplace@CAIStateGroup_MinionReactToCriminal@@UAEXXZ	same
+00930e20	source		00/93/CAIStateGroupMinionReactToCriminal_OnReplace_00930e20.cpp	<plans>/src_K5_IPTR/00930e20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00930e20	test		00/93/CAIStateGroupMinionReactToCriminal_OnReplace_00930e20_test.cpp	unchanged	PASS
+00930e20	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00937d20	self	00937d20	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	same
+00937d20	source		00/93/CAIStateGroupMinionReactToUnconsciousPerson_IsRunnable_00937d20.cpp	<plans>/src_K5_IPTR/00937d20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00937d20	test		00/93/CAIStateGroupMinionReactToUnconsciousPerson_IsRunnable_00937d20_test.cpp	unchanged	PASS
+00937d20	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00937d20	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+00937d20	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00937d20	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00937d20	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00937f70	self	00937f70	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ	same
+00937f70	source		00/93/CAIStateGroupMinionReactToEnemy_IsRunnable_00937f70.cpp	<plans>/src_K5_IPTR/00937f70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00937f70	test		00/93/CAIStateGroupMinionReactToEnemy_IsRunnable_00937f70_test.cpp	unchanged	PASS
+00937f70	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00937f70	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+00937f70	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00937f70	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00937f70	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0093e8c0	self	0093e8c0	(no line)	?IsRunnable@CAIStateGroup_VillageTaskTorch@@UAE_NXZ	evidence Ego_r+FableWin
+0093e8c0	source		00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp	<plans>/src_K5_IPTR/0093e8c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0093e8c0	test		00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0_test.cpp	unchanged	PASS
+0093e8c0	call	0128b088	??_7CTaskPointer@@6B@	??_7?$CIntelligentPointer@VCVillageTaskTorch@@@@6B@	evidence Ego_d; is the self
+0093e8c0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0094bdf0	self	0094bdf0	(no line)	?IsStillValid@CAIStateGroup_MinionHawkingFromStall@@UBE_NXZ	evidence Ego_r+FableWin
+0094bdf0	source		00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0.cpp	<plans>/src_K5_IPTR/0094bdf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0094bdf0	test		00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0_test.cpp	unchanged	PASS
+0094bdf0	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0094c900	self	0094c900	?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ	?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ	same
+0094c900	source		00/94/CAIStateGroupGameMaster_IsRunnable_0094c900.cpp	<plans>/src_K5_IPTR/0094c900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0094c900	test		00/94/CAIStateGroupGameMaster_IsRunnable_0094c900_test.cpp	unchanged	PASS
+0094c900	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0094c900	call	01244344	??_7CBuildingPointer@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	evidence Ego_d; is the self
+0094e6b0	self	0094e6b0	?IsRunnable@CAIStateGroup_EarthTroll@@MAE_NXZ	?IsRunnable@CAIStateGroup_EarthTroll@@MAE_NXZ	same
+0094e6b0	source		00/94/CAIStateGroupEarthTroll_IsRunnable_0094e6b0.cpp	<plans>/src_K5_IPTR/0094e6b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0094e6b0	test		00/94/CAIStateGroupEarthTroll_IsRunnable_0094e6b0_test.cpp	unchanged	PASS
+0094e6b0	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0094e6b0	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+0094e6b0	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0094e6b0	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0094e6b0	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00954220	self	00954220	(no line)	?IsStillRunnable@CAIStateGroup_MazeRangedCombat@@IAE_NXZ	evidence Ego_r+FableWin
+00954220	source		00/95/CAIStateGroupMazeRangedCombat_IsStillRunnable_00954220.cpp	<plans>/src_K5_IPTR/00954220.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00954220	test		00/95/CAIStateGroupMazeRangedCombat_IsStillRunnable_00954220_test.cpp	unchanged	PASS
+00954220	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00956b00	self	00956b00	?IsRunnable@CAIStateGroup_BriarRose@@MAE_NXZ	?IsRunnable@CAIStateGroup_BriarRose@@MAE_NXZ	same
+00956b00	source		00/95/CAIStateGroupBriarRose_IsRunnable_00956b00.cpp	<plans>/src_K5_IPTR/00956b00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00956b00	test		00/95/CAIStateGroupBriarRose_IsRunnable_00956b00_test.cpp	unchanged	PASS
+00956b00	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00956b00	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+00956b00	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00956b00	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00956b00	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+009575c0	self	009575c0	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	same
+009575c0	source		00/95/CAIStateGroupMinionBehaviourGreetCreature_IsRunnable_009575c0.cpp	<plans>/src_K5_IPTR/009575c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009575c0	test		00/95/CAIStateGroupMinionBehaviourGreetCreature_IsRunnable_009575c0_test.cpp	unchanged	PASS
+009575c0	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009575c0	call	01237f1c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; is the self
+009575c0	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+009575c0	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+009575c0	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0095e350	self	0095e350	?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ	?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ	same
+0095e350	source		00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp	<plans>/src_K5_IPTR/0095e350.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0095e350	test		00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350_test.cpp	unchanged	PASS
+0095e350	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0095e350	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0095e350	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+0095e350	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0095e350	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00967180	self	00967180	?GetJug@CAIStateGroup_TavernServer@@QAE_NXZ	?GetJug@CAIStateGroup_TavernServer@@QAE_NXZ	same
+00967180	source		00/96/CAIStateGroupTavernServer_GetJug_00967180.cpp	<plans>/src_K5_IPTR/00967180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00967180	test		00/96/CAIStateGroupTavernServer_GetJug_00967180_test.cpp	unchanged	PASS
+00967180	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00967180	call	007b9f60	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z	?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z	evidence Ego_r+FableWin; is the self
+00967180	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+00967180	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0096e540	self	0096e540	?IsRunnable@CAIStateGroup_SummonerSummon@@UAE_NXZ	?IsRunnable@CAIStateGroup_SummonerSummon@@UAE_NXZ	same
+0096e540	source		00/96/CAIStateGroupSummonerSummon_IsRunnable_0096e540.cpp	<plans>/src_K5_IPTR/0096e540.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0096e540	test		00/96/CAIStateGroupSummonerSummon_IsRunnable_0096e540_test.cpp	unchanged	PASS
+0096e540	call	004a96f0	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	evidence Ego_r+FableWin; is the self
+0096e540	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0096e540	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0096e540	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0096f180	self	0096f180	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ	same
+0096f180	source		00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp	<plans>/src_K5_IPTR/0096f180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0096f180	test		00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180_test.cpp	unchanged	PASS
+0096f180	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0096f180	call	01237f1c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; is the self
+0096f180	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+0096f180	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0096f180	call	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0097b780	self	0097b780	?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ	?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ	same
+0097b780	source		00/97/CAIStateGroupScorpionKing_Cleanup_0097b780.cpp	<plans>/src_K5_IPTR/0097b780.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0097b780	test		00/97/CAIStateGroupScorpionKing_Cleanup_0097b780_test.cpp	unchanged	PASS
+0097b780	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+005be119	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0065935e	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0065f152	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006a31d0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 006a3a70? 006a3cd0?
+006a3300	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006c17b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006e1080	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006e4bd0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007004b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00748d80	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00771660	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00809d60	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0082c5e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00852c40	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00852fd0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00853580	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00859d80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00866d80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008b7350	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008c0900	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d0200	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d06c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d0960	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d09d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d0a40	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d0ac0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d0b30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d46a0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008d79a0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008da690	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008da890	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008df310	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008f3100	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0090cb80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0090fb60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00930e20	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00937d20	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00937f70	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0093e8c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0094bdf0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0094c900	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0094e6b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00954220	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00956b00	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009575c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0095e350	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00967180	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0096e540	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0096f180	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0097b780	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004a96f0	binding	004a96f0	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z		STAYS, binders 00961e80
+004c9b80	binding	004c9b80	?Kill@CThing@NCreatureMode@@QAEX_N@Z		goes
+006a2e20	binding	006a2e20	?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z		goes
+006a7380	binding	006a7380	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z		goes
+0073a6e0	binding	0073a6e0	?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ		goes
+0073ac50	binding	0073ac50	?BaseFrameUpdate@ModeDrained@@QAEXXZ		goes
+007b9f60	binding	007b9f60	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z		goes
+007f4fc0	binding	007f4fc0	?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ		goes
+00861d00	binding	00861d00	?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ		goes
+00861d00	binding	00861d00	?StandDeactivate@ModeScreamer@@QAEXXZ		goes
+00a01b10	binding	00a01b10	??0BaseIntelligentPointer@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ		goes
+00a01b10	binding	00a01b10	??0CBaseIntelligentPointerReal@@QAE@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QBEPAVCBaseObject@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QBEPAVCThing@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@N006e4bd0@@QBEPAUCBaseObject@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@N00809d60@@QBEPAUCThing@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@N0082c5e0@@QBEPAUCBaseObject@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ		goes
+00a01b50	binding	00a01b50	?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QAEXPAVCBaseObject@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@N006e4bd0@@QAEXPAUCBaseObject@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@N00748d80@@QAEXPBUCThing@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@N00809d60@@QAEXPAUCThing@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@N0082c5e0@@QAEXPAUCBaseObject@2@@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z		goes
+00a01c10	binding	00a01c10	??1BaseIntelligentPointer@@UAE@XZ		goes
+00a01c10	binding	00a01c10	??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ		goes
+00a01c10	binding	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ		goes
+01237f1c	binding	01237f1c	??_7CIntelligentPointerThing@@6B@		goes
+01237f1c	binding	01237f1c	??_7CThingConstPointer@N0082c5e0@@6B@		goes
+01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@		goes
+01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@		goes
+01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@		goes
+01238c6c	binding	01238c6c	??_7CIntelligentPointer@@6B@		STAYS, binders 006f8560
+01238c6c	binding	01238c6c	??_7CIntelligentPointerThing@@6B@		STAYS, binders 007c25a0
+01238c6c	binding	01238c6c	??_7IntelligentThingPointer@@6B@		goes
+0123e7d8	binding	0123e7d8	??_7CIntelligentPointerThing@@6B@		goes
+01244344	binding	01244344	??_7CBuildingPointer@@6B@		STAYS, binders 00830360
+0125a26c	binding	0125a26c	??_7CIntelligentPointerEmitter@@6B@		STAYS, binders 006dff30
+0125a858	binding	0125a858	??_7CIntelligentPointerThing@@6B@		goes
+01264bac	binding	01264bac	??_7CIntelligentPointerConstCreature@@6B@		goes
+0128b088	binding	0128b088	??_7CTaskPointer@@6B@		goes
+004a96f0	stays_open	004a96f0	split_fixable	stays: 004dabbc binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 00961e80 binds ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z 004db3db binds ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z 004db15e binds ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z	
+004c9b80	stays_open	004c9b80	split_fixable	stays: 006e11f0 binds ?Kill@CThing@X_006e11f0@@QAEX_N@Z	
+005be119	stays_open	005be119	split_fixable	stays: 0059b6e8 binds ?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@U	
+006a2e20	move	006a2e20	split_unknown	agree_std	
+006a31d0	move	006a31d0	split_unknown	agree_std	
+006a3300	move	006a3300	split_unknown	agree_std	
+006a7380	move	006a7380	split_fixable	agree_pdb	
+006e4bd0	move	006e4bd0	standin	agree_unverified	
+0073a6e0	stays_open	0073a6e0	split_fixable	stays: 006e3180 binds ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ 0080e400 binds ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCre 00789e60 binds ?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ 006a8d30 binds ?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	
+0073ac50	stays_open	0073ac50	split_fixable	stays: 008d9530 binds ?BaseFrameUpdate@CModeBerserk@@QAEXXZ 008e0d20 binds ?FrameUpdate@CModeBase@@QAEXXZ 008d6620 binds ?FrameUpdate@CModeBase@@UAEXXZ 008db460 binds ?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ	
+00748d80	move	00748d80	split_unknown	agree_std	
+007b9f60	move	007b9f60	split_fixable	agree_pdb	
+007f4fc0	move	007f4fc0	split_fixable	agree_pdb	
+00809d60	move	00809d60	split_unknown	agree_std	
+0082c5e0	move	0082c5e0	standin	agree_unverified	
+00861d00	stays_open	00861d00	split_fixable	stays: 008d6a10 binds ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	
+008da690	move	008da690	agree_unverified	agree_pdb	
+008da890	move	008da890	agree_unverified	agree_pdb	
+00a01b10	stays_open	00a01b10	split_fixable	stays: 006a3180 binds ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 006a3180 binds ?GetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QBEPAV 006a3220 binds ?GetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QBEPAV 00807b70 binds ?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@ 00699090 binds ?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	
+00a01b90	stays_open	00a01b90	split_fixable	stays: 008110a0 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 00883180 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z 00807b70 binds ?SetPItem@CBaseIntelligentPointer@N00807b70@@QAEXPAUCThing@2	
+00a01c10	stays_open	00a01c10	split_fixable	stays: 004dcd2b binds ??1CIntelligentPointer@@QAE@XZ 006dd6c0 binds ??1CMember_00a01c10@@QAE@XZ 00782f60 binds ??1CValue_00a01c10@@QAE@XZ 0043f700 binds ?Dtor_00a01c10@T@@QAEXXZ	
+01237f1c	stays_open	01237f1c	split_fixable	stays: 00857e40 binds ??_7CConstIntelligentPointer@@6B@ 005ed440 binds ??_7CIntelligentPointer@@6B@ 0065ee66 binds ??_7CIntelligentPointerConstThing@@6B@ 009009ea binds ??_7CIntelligentPointerOfThing@@6B@	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 007c6760 binds ??_7CCreatureIntelligentPointer@@6B@ 006f8560 binds ??_7CIntelligentPointer@@6B@ 0096f770 binds ??_7CIntelligentPointerCreature@@6B@ 00954690 binds ??_7CIntelligentPointerTarget@@6B@	
+0123e7d8	stays_open	0123e7d8	split_fixable	stays: 00666090 binds ??_7CCreaturePointer@@6B@ 0079fe90 binds ??_7CIntelligentPointer@@6B@ 00793d20 binds ??_7CIntelligentPointerConstThing@@6B@ 009352c0 binds ??_7CIntelligentPointerCreature@@6B@	
+01244344	stays_open	01244344	split_fixable	stays: 00830360 binds ??_7CBuildingPointer@@6B@ 00843790 binds ??_7CIntelligentPointerBuilding@@6B@ 009432c0 binds ??_7CIntelligentPointerThing@@6B@	
+0125a26c	stays_open	0125a26c	split_fixable	stays: 006dff30 binds ??_7CIntelligentPointerEmitter@@6B@	
+0125a858	stays_open	0125a858	split_fixable	stays: 00719d50 binds ??_7CIntelligentPointer@@6B@ 00967a20 binds ??_7CIntelligentPointerObject@@6B@ 0093ae80 binds ??_7CIntelligentPointerThingObject@@6B@	
+01264bac	stays_open	01264bac	split_fixable	stays: 00812890 binds ??_7CIntelligentPointer@@6B@	
+0128b088	move	0128b088	split_fixable	agree_pdb	

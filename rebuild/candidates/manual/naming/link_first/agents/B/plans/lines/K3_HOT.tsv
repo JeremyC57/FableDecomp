@@ -94,6 +94,9 @@ row	kind	address	old	new	note
 00a987b0	source		00/a9/N3DPrimitiveCVertexShaderInputAnimated_scalardeletingdestructor_00a987b0.cpp	<plans>/src3/HOT/src/00a987b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a987b0	test		00/a9/N3DPrimitiveCVertexShaderInputAnimated_scalardeletingdestructor_00a987b0_test.cpp	unchanged	PASS
 00a987b0	call	00a5e900	??$__destroy_aux@PAUCStreamInfo@@@std@@YIXPAUCStreamInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00ab3b10	self	00ab3b10	??0CVertexShaderInput@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	same
+00ab3b10	source		00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10.cpp	<plans>/src3/HOT/src/00ab3b10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab3b10	test		00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10_test.cpp	unchanged	PASS
 00ab3b40	self	00ab3b40	(no line)	?AddStream@CVertexShaderInput@@QAEXKABVCVertexStreamFormat@@_N@Z	evidence Ego_r+FableWin
 00ab3b40	source		00/ab/CVertexShaderInput_AddStream_00ab3b40.cpp	<plans>/src3/HOT/src/00ab3b40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00ab3b40	test		00/ab/CVertexShaderInput_AddStream_00ab3b40_test.cpp	unchanged	PASS

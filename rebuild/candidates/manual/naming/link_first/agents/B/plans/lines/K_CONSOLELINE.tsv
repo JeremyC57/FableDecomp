@@ -1,0 +1,29 @@
+row	kind	address	old	new	note
+009ee180	self	009ee180	?_Cons_val@FableCons_009ee180@@YIXPAUCConsoleCommandLine@1@ABU21@@Z	??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z	evidence none (STLport form)
+009ee180	source		00/9e/global_Consval_009ee180.cpp	<plans>/src4/009ee180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ee180	test		00/9e/global_Consval_009ee180_test.cpp	unchanged	PASS
+009ee180	call	0129c400	??_7CConsoleCommandLine@FableCons_009ee180@@6B@	??_7CConsoleCommandLine@@6B@	evidence Ego_d; self of target: none
+009ee180	call	0099ec30	??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009ee390	self	009ee390	?CConsoleCommandLine_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCConsoleCommandLine@@UAEPAXI@Z	evidence Ego_r+FableWin
+009ee390	source		00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390.cpp	<plans>/src4/009ee390.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ee390	test		00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390_test.cpp	unchanged	PASS
+009ea2b0	self	009ea2b0	??0CConsoleCommandLine@@QAE@XZ	??0CConsoleCommandLine@@QAE@XZ	same
+009ea2b0	source		00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0.cpp	<plans>/src4/009ea2b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ea2b0	test		00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0_test.cpp	unchanged	PASS
+009ea2e0	self	009ea2e0	??0CConsoleCommandLine@@QAE@ABV0@@Z	??0CConsoleCommandLine@@QAE@ABV0@@Z	same
+009ea2e0	source		00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0.cpp	<plans>/src4/009ea2e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ea2e0	test		00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0_test.cpp	unchanged	PASS
+009eea10	self	009eea10	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	same
+009eea10	source		00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp	<plans>/src4/009eea10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009eea10	test		00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp	unchanged	PASS
+009ecd80	self	009ecd80	??0CConsole@@QAE@XZ	??0CConsole@@QAE@XZ	same
+009ecd80	source		00/9e/CConsole_CConsole_009ecd80.cpp	<plans>/src4/009ecd80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ecd80	test		00/9e/CConsole_CConsole_009ecd80_test.cpp	unchanged	PASS
+009eeb00	self	009eeb00	?insert@?$list@VCConsoleCommandLine@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@@2@U32@ABVCConsoleCommandLine@@@Z	?insert@?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@U?$_Nonconst_traits@VCConsoleCommandLine@@@std@@@2@U32@ABVCConsoleCommandLine@@@Z	evidence none (STLport form)
+009eeb00	source		00/9e/STLlistCConsoleCommandLine_insert_009eeb00.cpp	<plans>/src4/009eeb00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009eeb00	test		00/9e/STLlistCConsoleCommandLine_insert_009eeb00_test.cpp	unchanged	PASS
+0099ec30	stays_open	0099ec30	split_fixable	stays: 007696a0 binds ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z 00786d60 binds ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z 009edfe0 binds ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	
+009ee180	move	009ee180	standin	agree_std	
+009ee390	move	009ee390	rtti_identified	agree_pdb	
+009eeb00	move	009eeb00	split_unknown	agree_std	
+0129c400	move	0129c400	split_fixable	agree_pdb	
