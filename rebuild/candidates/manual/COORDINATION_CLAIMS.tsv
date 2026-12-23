@@ -2906,3 +2906,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00744fb0	naming	claimed	B_OWN_3: calls a differing inline copy of 006a81f0
 2026-12-23	B	rebuild/include/engine/CThingNoiseFilters.h	naming	claimed	B_OWN_3: add-only opt-in FABLE_RETAIL_CTHINGFILTER_NOISECAMEFROMTHING_DECL
 2026-12-23	B	0041c150,0041c700,rebuild/include/engine/CGraphicFrame.h,rebuild/include/engine/CTCCreatureOpinionOfHero.h	naming	released	not needed for B_OWN_3
+2026-12-23	B	00cab770,00cac300	naming	claimed	B_DSHOW_2: refer to QueryPinInfo under its old name
