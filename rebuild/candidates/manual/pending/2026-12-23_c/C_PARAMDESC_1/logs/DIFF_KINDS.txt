@@ -1,0 +1,23 @@
+# C_PARAMDESC_1: every changed line against 605d3a0ba5: 2 source files, 19 lines. X is the class the row declares.
+# lines	files	pattern
+1	1	+ #include "../src/compiled/00/b1/NParticleEngineCParticleUpdateParamDescunsignedlongunsignedlong_CParticleUpdateParamDesc_00b15950.cpp"
+1	1	+ (empty line)
+1	1	- #include "engine/CBaseClass.h"
+1	1	- virtual ~X();
+1	1	- }
+
+# lines that fit no pattern, in full: 14
+006e1ad0	- // Leaf: ?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z
+006e1ad0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+006e1ad0	- struct CParticleUpdateParamDesc : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+006e1ad0	- void __cdecl operator delete(void* p);
+006e1ad0	- void* CParticleUpdateParamDesc::ScalarDeletingDestructor(unsigned flags) {
+006e1ad0	-     CBaseClass::~CBaseClass();             // 0x0099A2E0
+006e1ad0	-     if (flags & 1) ::operator delete(this);
+006e1ad0	-     return this;
+006e1ad0	+ // NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+006e1ad0	+ // Leaf: ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+006e1ad0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E1AD0, 30 bytes. Callees: ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
+006e1ad0	+ // Identity: slot 0 (the only slot) of the class table 0x0125FEE4 in Fable.exe, whose type descriptor is .?AV?$CParticleUpdateParamDesc@KK@NParticleEngine@@; the name is in FableWin.pdb (0x01D6D870).
+006e1ad0	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00B15950 emits it.
+00b15950	+     // ~CParticleUpdateParamDesc is implicit: retail's 0x006E1AD0 calls ~CBaseClass itself
