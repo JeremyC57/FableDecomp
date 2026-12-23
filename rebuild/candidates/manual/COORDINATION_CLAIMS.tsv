@@ -3738,6 +3738,7 @@ date	account	item	kind	status	note
 2026-12-23	B	00970500,00970530,009703d0,00f381f0	naming	claimed	plans K5 (summoner charge states) and K3_7 (00f381f0)
 2026-12-23	B	rebuild/include/engine/CAnimateThing.h	naming	claimed	plan K_PAIRDTOR: ClearQueues becomes ClearCombinationAnims (both PDBs)
 2026-12-23	C	rebuild/include/engine/CGraphicFrame.h	naming	claimed	C_COMP_2: add-only opt-in for 0x00B2B820 (released by B on 2026-12-23)
+2026-12-23	C	00b9c6f0	naming	claimed	C_IPRIM: one more row of the engine internal primitives' class tables
 2026-12-23	A	0x00C14B50	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x00C14BC0	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x00C148C0	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
@@ -3760,3 +3761,27 @@ date	account	item	kind	status	note
 2026-12-23	A	0x012119AF	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x012119C1	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	B	0070b8a0,008df3a0,0065eef1,0065ee66	naming	claimed	plans K_PAIRDTOR and K_VILLAGETASK
+2026-12-23	C	00ba7ff0	naming	claimed	C_IPRIM: landed thin row that includes 0x00BEBC50; its object changes with that row
+2026-12-23	C	00bb9960,00bc2100,00bc5320	naming	claimed	C_IPRIM: landed thin rows of three particle rows of the kit; they carry the same unused copy and its note
+2026-12-23	C	rebuild/include/engine/CQ_AwakeningTheOracleScript.h,rebuild/include/engine/CQ_EndGameFocalSitesScript.h,rebuild/include/engine/CQ_HangingTreeGoodScript.h,rebuild/include/engine/CQ_HobbeCaveScript.h,rebuild/include/engine/CQ_MinionClifftopChaseScript.h,rebuild/include/engine/CQ_NewOakValeIntroScript.h,rebuild/include/engine/CQ_OakValeBanditRaidScript.h,rebuild/include/engine/CQ_PrisonEscapeRescueMotherScript.h,rebuild/include/engine/CQ_TraderConflictGoodScript.h,rebuild/include/engine/CQ_TraderEscortScript.h,rebuild/include/engine/CQ_UndeadRisingScript.h,rebuild/include/engine/CQ_WizardBattleScript.h,rebuild/include/engine/CV_BanditTollScript.h,rebuild/include/engine/CV_BodyGuardScript.h,rebuild/include/engine/CV_FishermanScript.h,rebuild/include/engine/CV_FisticuffsClubScript.h,rebuild/include/engine/CV_HiddenBootyScript.h,rebuild/include/engine/CV_KnotholeGladeGatesScript.h,rebuild/include/engine/CV_MazeResearchScript.h,rebuild/include/engine/CV_MurderTwistFinalScript.h,rebuild/include/engine/CV_MayorsInvitationScript.h,rebuild/include/engine/CV_ParanoidWhispersScript.h,rebuild/include/engine/CV_SickChildScript.h,rebuild/include/engine/CPersonalScript_EmptyScript.h	naming	claimed	C_SCRIPTNAMES_1: script headers take the PDB's nested entity classes as add-only opt-ins, off by default (RS1, G00_NAMES)
+2026-12-23	C	00bebe90,rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h	naming	claimed	C_IPRIM_2: true name CEngineInternalPrimitiveMorphInfo::SetHiddenMaterials, and its add-only declaration in the shared header
+2026-12-23	B	00948880,00698430,0096f770,007fbe50	naming	claimed	B_ATEXIT_1 (00948880, comment line only) and callers of NCameraModes::CTools::IsLineOfSight (O2_12)
+2026-12-23	B	009702d0	naming	claimed	plan K5: constructor of the summoner charge state
+2026-12-23	B	0065eeff,0065ef86,00860c00	naming	claimed	small plan: class table of CVillageTaskPickCrops
+2026-12-23	B	004abb90,004c6790,004ac190,00708dd0,004adc70,006c3560,005284e0,006ae460,005537b0,00553ba0,005680b0,00568890,0056d810,0056dc80,005e8e10,005e8f90,00615250,006166e0,006199d0,00619c10,00623a40,006240c0,0067af20,0067b1c0,0067af90,0067b220,0067b000,0067b280,00739510,007397c0,007560c0,007563e0,00769f70,0076a620,00776ef0,007774a0,008832c0,00883c20,009ef320,00a61210,00a61400,006096e0,00cff9a0,00d39330,00d7c470,00e55ce0	naming	claimed	correction kit O2_CLEAR: order of equal clear() bodies (rule of 2026-12-23)
+2026-12-23	B	rebuild/include/engine/CPersonalScript_GlobalThingsScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CQ_MinionCampScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CTCInventoryExperience.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CTCInventoryMap.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CV_ArcheryCompetitionScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CV_BookCollectingScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	rebuild/include/engine/CV_TravellingHeroesScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	00c16ce0,00c16d90,00c16f00,00c17400,00c174a0,00c17640	naming	released	to A for NE4: the class becomes CStreamSoundBank; no open edit of B
+2026-12-23	A	0x00C16CE0	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C16D90	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C16F00	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C17400	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C174A0	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C17640	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	A	0x00C08D40	naming	claimed	NE4: one name for the sound bank class with table 0x012B25A8 (CStreamSoundBank kit)
+2026-12-23	C	rebuild/include/engine/C3DBoundingBox.h	naming	claimed	C_IPRIM_2: one add-only opt-in, ExpandToUnion (FableWin), off by default
