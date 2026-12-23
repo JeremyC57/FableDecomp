@@ -496,7 +496,7 @@ vtemit() { local e o pa src fl; mkdir -p $L/vtem; for e in "$@"; do [ -f $L/vtem
     if diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $L/vthead_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null; then
     echo "$a (owner) same verdict as its HEAD object" >> $L/VT_owner_same.txt; v="GATE2 OK"; sed -i "\$s/.*/$a GATE2 OK (owner: HEAD verdict unchanged)/" $L/VT.txt
     # (owner, 2026-12-22) a landed row also passes when its result only got better: vtbetter.py, table by table; a table that left the object needs its line in VT_GONE.tsv
-    elif vtemit $(python3 $LC/vtbetter.py --emitters $a $NR/VT_GONE.tsv); python3 $LC/vtbetter.py $a $L/vthead_$a.txt $L/vt_$a.txt $NR/VT_GONE.tsv $L/vtem > $L/VTBETTER_$a.txt 2>&1; then
+    elif vtemit $(python3 $LC/vtbetter.py --emitters $a $NR/VT_GONE.tsv); VTB_HEAD_OBJ=$L/own_head/$a.obj python3 $LC/vtbetter.py $a $L/vthead_$a.txt $L/vt_$a.txt $NR/VT_GONE.tsv $L/vtem > $L/VTBETTER_$a.txt 2>&1; then
       cat $L/VTBETTER_$a.txt; v="GATE2 OK"; sed -i "\$s/.*/$a GATE2 OK (owner: better than HEAD, VTBETTER_$a.txt)/" $L/VT.txt
     else cat $L/VTBETTER_$a.txt; grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 owner $a differs from its HEAD verdict"; fi; fi   # (advisor kits) a differing owner verdict may still be the one VT_ACCEPT records
   if [ "$v" != "GATE2 OK" ]; then grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 $a: $v"

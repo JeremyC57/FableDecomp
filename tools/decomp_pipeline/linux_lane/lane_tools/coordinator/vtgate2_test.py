@@ -105,10 +105,10 @@ try:
     # 4. vtbetter
     def tab(s,st,va='01000000',k=2,bl=()): return '%s'%s+(' retail %s slots %d %s notes 0'%(va,k,st) if st in ('OK','BAD') else ' '+st)+''.join('\n  '+x for x in bl)
     def out(*t): return '\n'.join(list(t)+['GATE2 '+('OK' if all(' OK notes' in x.split('\n')[0] for x in t) else 'BAD')])+'\n'
-    def better(h,w,gone=(),em={},raw=None):
+    def better(h,w,gone=(),em={},raw=None,addr='00400000',ho='',hb=None):
         d=T+'/b%d'%n; os.makedirs(d); open(d+'/h','w').write(h); open(d+'/n','w').write(raw or w); open(d+'/VT_GONE.tsv','w').write('address\thead_table\temitter\temitter_table\n'+''.join('\t'.join(g)+'\n' for g in gone))
         for k,v in em.items(): open(d+'/vt_%s.txt'%k,'w').write(v)
-        p=subprocess.run([sys.executable,'-B',HERE+'/vtbetter.py','00400000',d+'/h',d+'/n',d+'/VT_GONE.tsv',d],capture_output=True,text=True,env=dict(os.environ,VTG_HEAD_BINDINGS=HEADT)); return p.returncode,p.stdout+p.stderr
+        p=subprocess.run([sys.executable,'-B',HERE+'/vtbetter.py',addr,d+'/h',d+'/n',d+'/VT_GONE.tsv',d],capture_output=True,text=True,env=dict(os.environ,VTG_HEAD_BINDINGS=hb or HEADT,VTB_HEAD_OBJ=ho)); return p.returncode,p.stdout+p.stderr
     P,Q='??_7P@@6B@','??_7Q@@6B@'; l1,l2='0 BAD 00401000 a want b','1 BAD 00401010 c want d'; pb=tab(P,'BAD',bl=[l1,l2]); po=tab(P,'OK'); qb=tab(Q,'BAD','01000100',bl=[l1]); qo=tab(Q,'OK','01000100')
     c,r=better(out(pb,qb),out(po,qb)); chk('one table cured, the other word for word HEAD\'s: passes, counts printed',c==0 and 'CURED' in r and 'HEAD 2 of 2, now 2 of 2' in r,r)
     c,r=better(out(pb),out(tab(P,'BAD',bl=[l1]))); chk('MISTAKE only less wrong',c==1 and 'STILL_WRONG' in r,r)
@@ -128,5 +128,23 @@ try:
     c,r=better(out(pb,qb),out(po,qb),G,{'00500000':out(po)}); chk('MISTAKE a VT_GONE line for a table still there',c==1 and 'still emitted' in r,r)
     c,r=better(out(pb,qb),'',raw='Traceback (most recent call last):\n'); chk('MISTAKE no verdict in the output',c!=0,r)
     c,r=better(out(pb),'',raw=pb+'\nGATE2 OK\n'); chk('MISTAKE a verdict that does not follow from its tables',c!=0,r)
+    # 5. one stand-in name that HEAD binds to several tables: retail's own store decides which one the row had
+    IP='??_7ManyTables@@6B@'; FA=0x0084b010
+    raw=b''.join(struct.pack('<I',dw(FA+4*i)) for i in range(64)); at=[m.start()+2 for m in re.finditer(rb'\xc7[\x00-\x07]',raw) if 0x01220000<=struct.unpack_from('<I',raw,m.start()+2)[0]<0x01300000]; assert at; k0=at[0]; T1=struct.unpack_from('<I',raw,k0)[0]
+    hb=T+'/hb5.tsv'; open(hb,'w').write('%s\t%08x\t%08x\n%s\t01000300\t00401000\n'%(IP,T1,FA,IP))
+    def fobj(places,code=raw):
+        """an object with one function: retail's bytes, an address field for the table at each place"""
+        d=bytearray(code)
+        for x in places: d[x:x+4]=b'\0\0\0\0'
+        syms=[(b'?F@@YAXXZ',1),(IP.encode(),0)]; pos=60+len(d); rel=b''.join(struct.pack('<IIH',x,1,6) for x in places); st=b''; sb=b''
+        for s,sec in syms: sb+=struct.pack('<IIIhHBB',0,4+len(st),0,sec,0,2,0); st+=s+b'\0'
+        f=T+'/f%d.obj'%n; open(f,'wb').write(struct.pack('<HHIIIHH',0x14c,1,0,pos+len(rel),2,0,0)+struct.pack('<8sIIIIIIHHI',b'.text',0,0,len(d),60,pos,0,len(rel)//10,0,0x60501020)+bytes(d)+rel+sb+struct.pack('<I',4+len(st))+st); return f
+    H5=out(tab(IP,'retail vftable not found'),qb); FS='%08x'%FA; G5=[(FS,IP,'00500000',P)]; right={'00500000':out(tab(P,'OK','%08x'%T1))}; other={'00500000':out(tab(P,'OK','01000300'))}
+    c,r=better(H5,out(qb),G5,right,addr=FS,hb=hb); chk('MISTAKE several bound tables and no object to decide',c==1 and 'HEAD has it at' in r,r)
+    c,r=better(H5,out(qb),G5,right,addr=FS,hb=hb,ho=fobj([k0])); chk('several bound tables, retail\'s store names the emitter\'s: passes',c==0 and 'BY_USE' in r and 'GONE_OK' in r,r)
+    c,r=better(H5,out(qb),G5,other,addr=FS,hb=hb,ho=fobj([k0])); chk('MISTAKE the emitter has another of the bound tables',c==1 and '01000300' in r,r)
+    c,r=better(H5,out(qb),G5,right,addr=FS,hb=hb,ho=fobj([])); chk('MISTAKE the row does not use the table',c==1 and 'BY_USE' not in r,r)
+    c,r=better(H5,out(qb),G5,right,addr=FS,hb=hb,ho=fobj([k0],raw[:20]+b'\x55'+raw[21:] if not k0<=20<k0+4 else b'\x55'+raw[1:])); chk('MISTAKE the object is not this row\'s function',c==1 and 'BY_USE' not in r,r)
+    c,r=better(H5,out(qb),G5,right,addr=FS,hb=hb,ho=fobj([k0,(k0+40)%240])); chk('MISTAKE two uses, two addresses',c==1 and 'BY_USE' not in r,r)
 finally: shutil.rmtree(T,ignore_errors=True)
 print('VTGATE2_TEST %d cases, %d failed'%(n,bad)); sys.exit(1 if bad else 0)
