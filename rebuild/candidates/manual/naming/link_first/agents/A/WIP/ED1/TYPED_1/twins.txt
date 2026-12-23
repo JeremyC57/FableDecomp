@@ -1,0 +1,58 @@
+## 0047c880 51 bytes, calls 0047c6a0
+   * 0047c880 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+     0047cae0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0047cae0 51 bytes, calls 0047c6a0
+     0047c880 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+   * 0047cae0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 004c3620 51 bytes, calls 004c2950
+   * 004c3620 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 004c4cd0 51 bytes, calls 004c4490
+   * 004c4cd0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00528340 51 bytes, calls 00527860
+   * 00528340 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+     00528b40 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00528b40 51 bytes, calls 00527860
+     00528340 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+   * 00528b40 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0052de50 51 bytes, calls 0052dca0
+   * 0052de50 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+     0052dfd0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0052dfd0 51 bytes, calls 0052dca0
+     0052de50 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+   * 0052dfd0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0056dfe0 51 bytes, calls 0056de50
+   * 0056dfe0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00630b20 51 bytes, calls 00630a10
+   * 00630b20 ?CTCCarryable_OnKill@@YIXPAVCT | callers: ['00632830 ??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETable']
+## 00638e50 51 bytes, calls 004a9cb0
+     004ab570 ?clear_004ab570@@YIXPAVCTCCarr | callers: []
+   * 00638e50 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00674790 51 bytes, calls 0043020a
+   * 00674790 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0067b160 51 bytes, calls 004507fb
+   * 0067b160 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0067b2e0 51 bytes, calls 004da360
+   * 0067b2e0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 006daec0 51 bytes, calls 004da27f
+   * 006daec0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 006f4cc0 51 bytes, calls 006f4c20
+   * 006f4cc0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00783d90 51 bytes, calls 00782fe0
+   * 00783d90 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+     00783e20 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 00783e20 51 bytes, calls 00782fe0
+     00783d90 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+   * 00783e20 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 007ace20 51 bytes, calls 007acc50
+   * 007ace20 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+     007adaf0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: ['007ae3d0 ??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCha']
+## 007adaf0 51 bytes, calls 007acc50
+     007ace20 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+   * 007adaf0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: ['007ae3d0 ??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCha']
+## 00801570 51 bytes, calls 004da468
+   * 00801570 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 008015b0 51 bytes, calls 004da43b
+   * 008015b0 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []
+## 0082f310 51 bytes, calls 00824830
+     00824e40 ?clear@?$_Rb_tree@_K_KU?$_Iden | callers: []
+   * 0082f310 ?CTCCarryable_OnKill@@YIXPAVCT | callers: []

@@ -1,0 +1,16 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0073a5d0	RS3 F_CModeBase	name	self	row_edit	??1CModeDragonBase@NCreatureMode@@UAE@XZ	0073a5d0	-
+0073ea00	RS3 F_CModeBase	name	self	row_edit	??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z	0073ea00	-
+0073eac0	RS3 F_CModeBase	name	self	row_edit	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z	0073eac0	-
+0073eac0	RS3 F_CModeBase	name	caller	row_edit	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z	00740820,00861e00,0073fdb0,008d7de0,008d9220,008d92c0,008d7cd0,00741fe0,007437c0,007438a0,008e1150,00741db0,008ddfb0	-
+00740820	RS3 F_CModeBase	name	self	row_edit	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z	00740820	-
+00740820	RS3 F_CModeBase	name	caller	row_edit	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z	00742a40	-
+00742a40	RS3 F_CModeBase	name	self	row_edit	?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742a40	-
+00742fd0	RS3 F_CModeBase	name	self	row_edit	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ	00742fd0	-
+00743000	RS3 F_CModeBase	name	self	row_edit	??1CModeDragonFlying@NCreatureMode@@UAE@XZ	00743000	-
+00743780	RS3 F_CModeBase	name	self	row_edit	??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z	00743780	-
+008d70a0	RS3 F_CModeBase	name	self	row_edit	?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008d70a0	-
+008ddfb0	RS3 F_CModeBase	name	self	row_edit	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	008ddfb0	-
+00867010	RS3 F_CModeBase	table	self	row_edit	?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	00867010	-
+008d7ca0	RS3 F_CModeBase	table	self	row_edit	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z	008d7ca0	-
+008e72d0	RS3 F_CModeBase	table	self	row_edit	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z	008e72d0	-

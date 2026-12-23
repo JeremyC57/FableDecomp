@@ -37,3 +37,4 @@ A ??_G copy that changes in a reached table: if the landed row at its address ha
 - From ED1: 0x004E3C6E is ~CTCContainer and waits for your CTCContainerRewardHero.h; 0x008FCF30 is CAIStateGroupBase::UpdateMain, 0x008FCF50 ClearTerminateFlag, both need a line in your AI state header. The leaf classes CTCCameraPointFixedDolly, -Track, -FixedPoint and -Scripted have no shared header; one with their type constants would let four rows drop their local class.
 - Waiting for the machine: you get a message.
 - 0x00750E20 (CTCExplodingObject::OnDie) went to account B, kit B_HOTNAMES_1.
+- E3_CTCTAB_1 landed 9d67ad3633.

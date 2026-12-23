@@ -1,0 +1,37 @@
+address	name	evidence
+0047c880	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x0047C6A0
+0047cae0	std::map::clear	descriptive (STLport instance): callee 0x0047C6A0
+004d2600	CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude > >::Sort	FableWin.pdb
+0056dfe0	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x0056DE50
+005e3cb0	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase >, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase > > >::Sort	FableWin.pdb
+00681420	CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long > >::Sort	FableWin.pdb
+0076c180	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >::Sort	FableWin.pdb
+0076c360	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >::Update	FableWin.pdb
+0076c380	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Sort	FableWin.pdb
+0076c6b0	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Update	FableWin.pdb
+00783d90	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x00782FE0
+00783e20	std::map::clear	descriptive (STLport instance): callee 0x00782FE0
+0086e090	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph > >::Update	FableWin.pdb
+0093e870	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskTorch>	FableWin.pdb
+0093edb0	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskPatrol>	FableWin.pdb
+0093fa90	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskSecuritySweep>	FableWin.pdb
+009405a0	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskPickCrops>	FableWin.pdb
+009407e0	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskHorn>	FableWin.pdb
+00943aa0	CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskCarryCrate>	FableWin.pdb
+0048d6e0	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntr; callee 0x0047C6A0
+0048d770	std::map::~map	FableWin.pdb player.obj: std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry, std::allocator<CHeroLogBook::CHeroLogBookEntry> >, std::less<C; callee 0x0047C6A0
+004ac4e0	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<void*, std::pair<void* const, CBulletTimeManager::CBulletTimeInfo>, std::_Select1st<std::pair<void* const, CBulletTimeManager::CBulletTimeInfo> >,; callee 0x004AA650
+004ad1d0	std::map::~map	FableWin.pdb world.obj: std::map<void*, CBulletTimeManager::CBulletTimeInfo, std::less<void*>, std::allocator<std::pair<void* const, CBulletTimeManager::CBulletTimeInfo> > >; callee 0x004AA650
+0056e450	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<long, std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> > >, std::_Select1st<std::pair<long const, ; callee 0x0056DE50
+0056e4e0	std::map::~map	FableWin.pdb tc_boast_ui.obj: std::map<long, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> >, std::less<long>, std::allocator<std::pair<long const, std::vector<N; callee 0x0056DE50
+005e2980	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<CCharString, std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase> >, std::_Select1st<std::pair<CCharString const, CIVCountedPointer<; callee 0x005E1F30
+005e30c0	std::map::~map	FableWin.pdb animation_set.obj: std::map<CCharString, CIVCountedPointer<CAnimComponentBase>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CIVCountedPointer<CAnimComponen; callee 0x005E1F30
+006f4df0	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CCombatantInfo>, std::_Select1st<std::pair<unsigned __int64 const, CCombatantInfo> >, std::les; callee 0x006F4C20
+006f5040	std::map::~map	FableWin.pdb combat_manager.obj: std::map<unsigned __int64, CCombatantInfo, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CCombatantInfo> > >; callee 0x006F4C20
+00783e60	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing> >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentP; callee 0x00782FE0
+00783ff0	std::map::~map	FableWin.pdb tc_boasting_crowd_control.obj: std::map<unsigned __int64, CIntelligentPointer<CThing>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing; callee 0x00782FE0
+00825830	std::_Rb_tree::~_Rb_tree	descriptive (STLport instance): std::_Rb_tree<unsigned __int64, unsigned __int64, std::_Identity<unsigned __int64>, std::less<unsigned __int64>, std::allocator<unsigned __int64> >; callee 0x00824830
+00825f20	std::set::~set	FableWin.pdb edit_control_centre.obj: std::set<unsigned __int64, std::less<unsigned __int64>, std::allocator<unsigned __int64> >; callee 0x00824830
+0047c6a0	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
+0056de50	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
+00782fe0	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
