@@ -68,7 +68,7 @@ C_PMAN_1	c98334b0cc	landed f47bd9f460
 C_CAFILE_1	a967d9befa	handed over
 C_IPRIM_2	e896682802	handed over
 C_CAFILE_1	34de44311a	landed e30c0b7ab0
-C_IPRIM_2	70e1e050ab	queued
+C_IPRIM_2	70e1e050ab	landed b2503defe5
 C_SCRIPTTAB_04	426c4e4bf5	handed over
 C_SCRIPTTAB_04	bdfd7bbcb0	queued
 C_BASEDTOR_2	0afa991b7f	handed over
@@ -78,3 +78,4 @@ C_PARAMDESC_1	d4b38f0998	queued
 C_ATEXIT_1	c747c831ab	handed over
 C_ATEXIT_1	6891254c82	queued
 C_SCRIPTTAB_05	288073908e	handed over
+C_SCRIPTTAB_05	c1f7ced693	queued
