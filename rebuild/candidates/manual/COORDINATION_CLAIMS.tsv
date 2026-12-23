@@ -3676,3 +3676,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0070d510,0073cf70,0073dec0,0078df30,007936c0	naming	claimed	plan K_PAIRDTOR: true names of rows that share Pair::Destroy
 2026-12-23	B	00a38fe0,00a39010,009e5c30,009e5c60,004b86b0	naming	claimed	B_SHARED_1 (CVectorMap Sort / Update copies) and plan K_PAIRDTOR (004b86b0)
 2026-12-23	B	00cd378d,00cdd0d0,00d35020,00f0d600,0092e950,00450bff,00450be3	naming	claimed	plans K3_7 (SR30) and O2_12 (SR28): rows with copies or callers of their homes
+2026-12-23	B	005bf91a,005bf969,005c18c6,005c08e6	naming	claimed	B_SHARED_1: copies of ??_GCItem@NInventory
