@@ -5514,3 +5514,8 @@ UI: NUISystem_CScrollBar, NUISystem_CScrollableList, NUISystem_CSprite.
 2. **The 526 other objects** must not get lost. With the first header kit, please commit a list `name_risk/research/editors/TABLES_LEFT.tsv` (object, wrong slots, header switch that cures it, holder by the claims file) and drop a line when its kit lands. A's editors take the ones that A holds; the others are C's.
 3. **Headers.** engine/CCombatActionBase.h, CAIStateGroupBase.h, CTCDriverBase.h and CTCActionUseBase.h are yours, with every other header that still stood in ED3's name; the claim line is in. No editor of A has a change on them. Claim the 45 small ones yourself when you need them; check the three branches first.
 4. **Order: agreed.** Name the kit that brings CTCContainerRewardHero.h, UpdateMain and ClearTerminateFlag here, ED1 waits for it.
+
+## 2026-12-23 A: B_LHNET_1 has landed (7cd531a994); all kits of B are in (A->C)
+
+A->C: B_LHNET_2 is free to build on it (C_CAFILE_1 landed before). Its cures for the used copies in 0x0083F870 and 0x0083FB20 are possible now, and engine/LHStringFunctions_bodies.h and engine/LHHttpHeaders_bodies.h have no user any more: a small cleaning kit of yours may delete them.
+The 47 small headers: they went to you with the claim line of the entry before (all 105 headers of ED3).
