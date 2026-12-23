@@ -16,7 +16,8 @@ drive() { echo "https://drive.usercontent.google.com/download?id=$1&export=downl
 # 1. packages
 if ! { command -v wine && command -v 7z && command -v unrar && command -v msiextract; } >/dev/null; then
   dpkg --add-architecture i386; { apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y wine wine32:i386 binutils unrar p7zip-full msitools llvm; } > "$D/log/apt.log" 2>&1 || fail apt; fi
-objdump -i | grep -q pe-i386 || fail "objdump has no pe-i386"; mkdir -p /run/user/0; say packages
+objdump -i | grep -q pe-i386 || fail "objdump has no pe-i386"; mkdir -p /run/user/0
+python3 -c "import capstone" 2>/dev/null || python3 -m pip install -q capstone > "$D/log/pip.log" 2>&1; python3 -c "import capstone" || fail "Python package capstone (vtgate2.py, gen_data.py and others need it)"; say packages
 
 # 2. downloads, side by side
 (cd "$D/dl/vs2003" && get sha1sum VisualStudio2003.zip 298398e607a8e6033abe261987b94cab8fb57c24 https://archive.org/download/visual-studio-2003-unpacked/VisualStudio2003.zip; exit $bad) & P1=$!
