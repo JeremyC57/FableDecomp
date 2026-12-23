@@ -25,3 +25,5 @@ owner	old	new	target
 01211596	?AddObserver@CObservable@@QAEXPAX@Z	?SetFadeInTime@CFader@@QAEXM@Z	00c25e20
 012115a8	?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	?SetFadeOutTime@CFader@@QAEXM@Z	00c25e50
 0121175d	?Rebuild@CSoundEventManager@@QAEXXZ	?UpdateReverb@CSoundEventManager@@QAEXXZ	00c12040
+00c25e20	?SetFadeInTime@CFader@@QAEXM@Z	?SetFadeInTime@CFader@@QAEXM@Z	00c25e20
+00c25e50	?SetFadeOutTime@CFader@@QAEXM@Z	?SetFadeOutTime@CFader@@QAEXM@Z	00c25e50

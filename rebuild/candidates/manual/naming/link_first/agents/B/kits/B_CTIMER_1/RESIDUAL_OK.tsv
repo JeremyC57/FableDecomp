@@ -1,0 +1,4 @@
+symbol	reason
+?Main@CNecropolisGate@@QAEXXZ	respell_batch: the text census greps `CNecropolisGate::Main`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00D00050
+?Main@CHobbeLeader@@QAEXXZ	respell_batch: the text census greps `CHobbeLeader::Main`, which also matches 4 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00D8FA30
+?Main@CKGG_SurpriseBalverine@@QAEXXZ	respell_batch: the text census greps `CKGG_SurpriseBalverine::Main`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00EA0B10

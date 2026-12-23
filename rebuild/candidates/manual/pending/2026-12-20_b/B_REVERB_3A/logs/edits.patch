@@ -1,0 +1,2979 @@
+diff --git a/rebuild/include/engine/CFloatEcho.h b/rebuild/include/engine/CFloatEcho.h
+index dee7a79d84..4d476dfe76 100644
+--- a/rebuild/include/engine/CFloatEcho.h
++++ b/rebuild/include/engine/CFloatEcho.h
+@@ -6,7 +6,13 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatEcho : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69720 and the destructor 0x00C69740, inline as in the SDK 2.10 header.
++ CFloatEcho() {}
++ virtual ~CFloatEcho() {}
++#else
+  virtual ~CFloatEcho();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATECHO_CLEAR
+  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatEcho@@QAEXXZ (CODAApi.lib COMDAT: clears
+  // its cyclic buffer), expanded by the release CFloatReverbDspEngine::Clear 0x00C69B60.
+diff --git a/rebuild/include/engine/CFloatFilter.h b/rebuild/include/engine/CFloatFilter.h
+index a0f5a71c15..6ce9151d2b 100644
+--- a/rebuild/include/engine/CFloatFilter.h
++++ b/rebuild/include/engine/CFloatFilter.h
+@@ -5,9 +5,17 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatFilter : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69660 and the destructor 0x00C69680, inline as in the SDK 2.10 header.
++ CFloatFilter() {}
++ virtual ~CFloatFilter() {}
++#else
+  virtual ~CFloatFilter();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+  CFloatFilter();
++#endif
+  void Create();
+  void Clear();
+  float* GetFilterHistory(){return m_fHistoryData;}
+diff --git a/rebuild/include/engine/CFloatLongReverb.h b/rebuild/include/engine/CFloatLongReverb.h
+index 2e4ee1ef25..de9e5f1eea 100644
+--- a/rebuild/include/engine/CFloatLongReverb.h
++++ b/rebuild/include/engine/CFloatLongReverb.h
+@@ -14,7 +14,12 @@ private:
+  int m_iMyFaderTokenMin; // +0x94
+  int m_iMyFaderTokenMax; // +0x98
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C75980, out of line in FloatLongReverb.obj; no destructor is declared (retail 0x00C6A340, virtual through the base class).
++ CFloatLongReverb();
++#else
+  virtual ~CFloatLongReverb();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATLONGREVERB_CLEAR
+  // Retail opt-in (NF105, q11544): SDK 2.10 CodeView public ?Clear@CFloatLongReverb@@QAEXXZ (native 0x00C75670; the release
+  // CFloatReverbDspEngine::Clear 0x00C69B60 calls it at REL32 +0xe0).
+diff --git a/rebuild/include/engine/CFloatLongReverbModule.h b/rebuild/include/engine/CFloatLongReverbModule.h
+index 679435dca9..c5dc5c4703 100644
+--- a/rebuild/include/engine/CFloatLongReverbModule.h
++++ b/rebuild/include/engine/CFloatLongReverbModule.h
+@@ -11,7 +11,9 @@ private:
+  CFloatFilter m_Filter; // +0x10
+  int m_iMyFaderToken; // +0x24
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C75530 and the destructor 0x00C69990 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatLongReverbModule();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATLONGREVERBMODULE_TOKEN
+  // Retail opt-in (NF109, q11604): SDK 2.10 CodeView public inline ?Token@CFloatLongReverbModule@@QBEHXZ (the CODAApiDbg.lib fading
+  // CFloatLongReverb::Process calls it out of line; the release 0x00C75AB0 expands the m_iMyFaderToken load).
+diff --git a/rebuild/include/engine/CFloatPitch.h b/rebuild/include/engine/CFloatPitch.h
+index 60768780ee..767006da1d 100644
+--- a/rebuild/include/engine/CFloatPitch.h
++++ b/rebuild/include/engine/CFloatPitch.h
+@@ -6,7 +6,13 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatPitch : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C697A0 and the destructor 0x00C697C0, inline as in the SDK 2.10 header.
++ CFloatPitch() {}
++ virtual ~CFloatPitch() {}
++#else
+  virtual ~CFloatPitch();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATPITCH_CLEAR
+  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatPitch@@QAEXXZ (CODAApi.lib COMDAT: clears
+  // its cyclic buffer), expanded by the release CFloatReverbDspEngine::Clear 0x00C69B60.
+diff --git a/rebuild/include/engine/CFloatReflection.h b/rebuild/include/engine/CFloatReflection.h
+index 67a36810d6..5d0d54b2ee 100644
+--- a/rebuild/include/engine/CFloatReflection.h
++++ b/rebuild/include/engine/CFloatReflection.h
+@@ -9,7 +9,9 @@ private:
+  CFloatCyclicBuffer m_Buffer; // +0x4
+  int m_iMyFaderToken; // +0x10
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C69880 and the destructor 0x00C698A0 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatReflection();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATREFLECTION_PROCESS
+  // Retail opt-in (NF102, q11550): SDK 2.10 CodeView public
+  // ?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z (native 0x00C75FF0).
+diff --git a/rebuild/include/engine/CFloatReverbConstants.h b/rebuild/include/engine/CFloatReverbConstants.h
+index e6269596fb..5acd422132 100644
+--- a/rebuild/include/engine/CFloatReverbConstants.h
++++ b/rebuild/include/engine/CFloatReverbConstants.h
+@@ -7,7 +7,12 @@
+ class CFloatReverbConstants : public CReverbConstants {
+ public:
+  CFloatShortReverbConstants m_ShortRvbConstants[4]; // +0x1c
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69840; the destructor 0x00C69870 is compiler-generated (SDK 2.10 type record).
++ CFloatReverbConstants() {}
++#else
+  virtual ~CFloatReverbConstants();
++#endif
+ };
+ #if defined(_MSC_VER) && defined(_M_IX86)
+ typedef char CFloatReverbConstantsSizePass22[(sizeof(CFloatReverbConstants)==44)?1:-1];
+diff --git a/rebuild/include/engine/CFloatReverbDspEngine.h b/rebuild/include/engine/CFloatReverbDspEngine.h
+index 153d152fef..b888d284be 100644
+--- a/rebuild/include/engine/CFloatReverbDspEngine.h
++++ b/rebuild/include/engine/CFloatReverbDspEngine.h
+@@ -14,6 +14,11 @@
+ #include "engine/CReverbDspEngine.h"
+ class CFloatReverbDspEngine : public CReverbDspEngine {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
++ // Retail opt-in: SDK 2.10 members of FloatReverbDspEngine.obj, constructor 0x00C6A650 and Destroy 0x00C6A3D0.
++ CFloatReverbDspEngine();
++ void Destroy();
++#endif
+  virtual ~CFloatReverbDspEngine();
+  bool Create(CFloatReverbConstants *);
+  virtual void Clear();
+diff --git a/rebuild/include/engine/CFloatShortReverb.h b/rebuild/include/engine/CFloatShortReverb.h
+index cc7b095f26..360998f607 100644
+--- a/rebuild/include/engine/CFloatShortReverb.h
++++ b/rebuild/include/engine/CFloatShortReverb.h
+@@ -11,7 +11,9 @@ private:
+  int m_iMyFaderTokenMin; // +0xa8
+  int m_iMyFaderTokenMax; // +0xac
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C6A280 and the destructor 0x00C6A2E0 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatShortReverb();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATSHORTREVERB_PROCESS
+  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public
+  // ?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z (native 0x00C75CE0).
+diff --git a/rebuild/include/engine/CFloatShortReverbModule.h b/rebuild/include/engine/CFloatShortReverbModule.h
+index 5486362079..2d044cad9c 100644
+--- a/rebuild/include/engine/CFloatShortReverbModule.h
++++ b/rebuild/include/engine/CFloatShortReverbModule.h
+@@ -11,7 +11,9 @@ private:
+  CFloatCyclicBuffer m_Buffer; // +0x18
+  int m_iMyFaderToken; // +0x24
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C698D0 and the destructor 0x00C69930 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatShortReverbModule();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATSHORTREVERBMODULE_PROCESSINPUT
+  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public members the release CFloatShortReverb::Process 0x00C75CE0 uses (CODAApi.lib
+  // FloatShortReverb.obj REL32: +0x5e GetFeedbackData 0x00C89B40, +0xe5 MixInputs 0x00C89B60, +0x14d ProcessInput 0x00C89750,
+diff --git a/rebuild/include/engine/CReverbDspEngine.h b/rebuild/include/engine/CReverbDspEngine.h
+index 6e939ed38f..9c8856862f 100644
+--- a/rebuild/include/engine/CReverbDspEngine.h
++++ b/rebuild/include/engine/CReverbDspEngine.h
+@@ -5,11 +5,20 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CReverbDspEngine : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ // Retail opt-in: SDK 2.10 members of ReverbDspEngine.obj, constructor 0x00C77440, CreateParameterBuffers 0x00C775E0,
++ // DestroyParameterBuffers 0x00C77470, StartFading 0x00C77410, StopFading 0x00C77430.
++ CReverbDspEngine();
++#endif
+  virtual ~CReverbDspEngine();
+  virtual void Commit(void *,bool);
+  virtual bool Process(void *,bool,void * *,unsigned int);
+  virtual void Clear();
+ protected:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ bool CreateParameterBuffers();
++ void DestroyParameterBuffers();
++#endif
+  virtual bool ProcessReverb(void *,bool,void * *,unsigned int) = 0;
+  void * m_pvParams; // +0x4
+  void * m_pvParamsNew; // +0x8
+@@ -20,6 +29,10 @@ protected:
+  int m_iSamplesToFade; // +0x1c
+  unsigned int m_uiNumComponents; // +0x20
+ private:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ void StartFading();
++ void StopFading();
++#endif
+  bool m_bIncomingParameters; // +0x24
+ };
+ #if defined(_MSC_VER) && defined(_M_IX86)
+diff --git a/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c69880.cpp b/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c69880.cpp
+index 4cebd3616b..c7957a571e 100644
+--- a/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c69880.cpp
++++ b/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c69880.cpp
+@@ -1,26 +1,8 @@
+-// CCombFilter::CCombFilter() -- constructor of one of the libpk reverb's comb filters: the CReverbDspProcessor base (0x00C74420), then the comb vtable 0x012B9588
+-// Leaf: ??0CCombFilter@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69880, 18 bytes (+ int3 padding), thiscall, returns `this`.
+-// Retail bytes:  push esi ; mov esi,ecx ; call CReverbDspProcessor::CReverbDspProcessor ; mov dword ptr [esi],012B9588h ; mov eax,esi ; pop esi ; ret
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - the reverb constructor 0x00C6A650 passes this with the comb destructor 0x00C698A0 to `__ehvec_ctor` for its four
+-//     0x14-byte combs at +0x1f8 (0x00C6A70B): the CCombFilter m_combs[4] of the landed CReverbProcessor ProcessCombs row
+-//     0x00C69FB0 (mode +0x10; Blend 0x00C76120 / Process 0x00C75FF0);
+-//   - 0x012B9588's only slot is the scalar deleting destructor 0x00C699F0 around 0x00C698A0.
+-//   The landed C3DAnimationUtil::C3DAnimationUtil name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CCombFilter : public CReverbDspProcessor { // vtable 0x012B9588, 0x14 bytes
+-public:
+-    CCombFilter();
+-    unsigned char _pad04[0x0c];
+-    long          m_mode;                               // +0x10 blend mode (landed ProcessCombs)
+-};
+-
+-CCombFilter::CCombFilter()
+-{
+-}
++// CFloatReflection::CFloatReflection() -- constructor
++// Leaf: ??0CFloatReflection@@QAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69880; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Compiler-generated: the type record of CFloatReflection in CODAApiDbg.lib, FloatReverbEngine.obj, lists CFloatReflection() as compiler-generated; retail agrees: the body calls the base constructor and stores the class table, nothing else.
++// Allowed for this row by name: EXTRA_RULES, "Five reverb rows by name" (owner, 2026-12-22).
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c698a0.cpp b/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c698a0.cpp
+index ad985a1ba9..2b5ce92ec8 100644
+--- a/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c698a0.cpp
++++ b/rebuild/src/compiled/00/c6/CCombFilter_CCombFilter_00c698a0.cpp
+@@ -1,36 +1,6 @@
+-// CCombFilter::~CCombFilter() -- the compiler-generated destructor of a libpk reverb comb filter: nothing of its own, so only the CReverbDspProcessor base (0x00C74450), reached by a tail jump
+-// Leaf: ??1CCombFilter@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C698A0, 5 bytes (`jmp 0x00C74450`, + int3 padding).
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family):
+-//   - the scalar deleting destructor 0x00C699F0 (the only slot of the comb vtable 0x012B9588, stored by the comb
+-//     constructor 0x00C69880) calls this;
+-//   - the reverb constructor 0x00C6A650 and destructor 0x00C6A780 (agent443's CReverbProcessor, vtable 0x012B9594) pass it
+-//     to the `eh vector` iterators as the element destructor of their four combs at +0x1f8 (element 0x14 bytes);
+-//   - its combs are the ones the landed ProcessCombs 0x00C69FB0 walks (blend mode +0x10).
+-//   The landed CTCHeroStats::CTCHeroStats is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: no store of 0x012B9588 because the destructor is IMPLICIT (a compiler-generated destructor does not reset the
+-//   vptr). The array holder below is a TU device: destroying an array member makes the compiler pass the element
+-//   destructor's address to the vector destructor iterator, which emits this COMDAT out of line (retail: the reverb's
+-//   own +0x1f8 array).
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CCombFilter : public CReverbDspProcessor {                 // vtable 0x012B9588, 0x14 bytes (destructor compiler-generated)
+-public:
+-    CCombFilter();                                      // 0x00C69880
+-    unsigned char _pad04[0x0c];
+-    long          m_mode;                               // +0x10 blend mode
+-};
+-
+-class CReverbCombs {                                    // the reverb's four comb filters (CReverbProcessor +0x1f8)
+-public:
+-    ~CReverbCombs();
+-    CCombFilter m_combs[4];
+-};
+-
+-CReverbCombs::~CReverbCombs()
+-{
+-}
++// CFloatReflection::~CFloatReflection() -- destructor
++// Leaf: ??1CFloatReflection@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C698A0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69660.cpp b/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69660.cpp
+index 5e498df04c..fc91807b6c 100644
+--- a/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69660.cpp
++++ b/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69660.cpp
+@@ -1,25 +1,6 @@
+-// CDspGain::CDspGain() -- constructor of the libpk reverb's gain stage: the CReverbDspProcessor base (0x00C74420: create the shared DSP kernel table on first use, else take a reference), then the CDspGain vtable 0x012B9578
+-// Leaf: ??0CDspGain@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69660, 18 bytes (+ int3 padding), thiscall, returns `this`.
+-// Retail bytes:  push esi ; mov esi,ecx ; call CReverbDspProcessor::CReverbDspProcessor ; mov dword ptr [esi],012B9578h ; mov eax,esi ; pop esi ; ret
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC69660 = CDspGain ctor"):
+-//   - 0x00C74420 is agent444's landed CReverbDspProcessor::CReverbDspProcessor; 0x012B9578 is the vtable of the 0x14-byte gain members at
+-//     +0x6c / +0x80 of the reverb (vtable 0x012B9594) whose destructor 0x00C6A780 tears them down, and the object
+-//     agent444's CDspGain::Apply 0x00C74CE0 / Reset 0x00C744E0 work on;
+-//   - the reverb constructor 0x00C6A650 builds those members with the same two stores inline.
+-//   The landed C3DAnimationUtil name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain();
+-    float m_gain[4];                                    // +0x04 running gains (left for Reset 0x00C744E0)
+-};
+-
+-CDspGain::CDspGain()
+-{
+-}
++// CFloatFilter::CFloatFilter() -- constructor
++// Leaf: ??0CFloatFilter@@QAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69660; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69680.cpp b/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69680.cpp
+index 7c6bd79894..8e9c32fe8d 100644
+--- a/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69680.cpp
++++ b/rebuild/src/compiled/00/c6/CDspGain_CDspGain_00c69680.cpp
+@@ -1,27 +1,6 @@
+-// CDspGain::~CDspGain() -- destructor of the libpk reverb gain stage: its vtable (0x012B9578), then the CReverbDspProcessor base destructor (0x00C74450, a tail jump)
+-// Leaf: ??1CDspGain@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69680, 11 bytes (+ int3 padding), thiscall.
+-// Retail bytes:  mov dword ptr [ecx],012B9578h ; jmp CReverbDspProcessor::~CReverbDspProcessor
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - 0x012B9578 is the CDspGain vtable (the CDspGain::CDspGain rename 0x00C69660; agent444's landed Apply 0x00C74CE0):
+-//     its scalar deleting destructor 0x00C696A0 calls this, and the CReverbDiffuser constructor 0x00C75980 passes this
+-//     with the CDspGain constructor to `__ehvec_ctor` for its three gains (0x00C759A2); the reverb part constructors'
+-//     unwind funclets (0x012165C9..) call it too.
+-//   The landed CChunkedFileChunk::~CChunkedFileChunk name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-// Shape: a user-defined empty destructor (virtual through CReverbDspProcessor): the vtable store, then the out-of-line base
+-//   destructor as a tail jump.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor { // vtable 0x012B9578, 0x14 bytes
+-public:
+-    ~CDspGain();
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-CDspGain::~CDspGain()
+-{
+-}
++// CFloatFilter::~CFloatFilter() -- destructor
++// Leaf: ??1CFloatFilter@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69680; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CDspGain_scalardeletingdestructor_00c696a0.cpp b/rebuild/src/compiled/00/c6/CDspGain_scalardeletingdestructor_00c696a0.cpp
+index 28206adc40..911fc05867 100644
+--- a/rebuild/src/compiled/00/c6/CDspGain_scalardeletingdestructor_00c696a0.cpp
++++ b/rebuild/src/compiled/00/c6/CDspGain_scalardeletingdestructor_00c696a0.cpp
+@@ -1,27 +1,6 @@
+-// CDspGain::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C69680), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCDspGain@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C696A0, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "0xC69660 = CDspGain ctor"): the only slot of the CDspGain
+-//   vtable 0x012B9578 (stored by CDspGain::CDspGain 0x00C69660); it calls CDspGain::~CDspGain 0x00C69680. The DSP parts
+-//   have no class allocator (the CRT's 0x00BFE9BC, as the other reverb parts' deleting destructors 0x00C69780 /
+-//   0x00C69800 / 0x00C699F0). The landed CLandscapeBackgroundPatch vector deleting destructor is a propagated label over
+-//   a `T::VecDel` placeholder; descriptive names (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+-//   destructor stays an out-of-line call.
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CDspGain : public CDspObject {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain();                                        // 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-CDspGain* Create_CDspGain()
+-{
+-    return new CDspGain;
+-}
++// CFloatFilter::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatFilter@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C696A0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
+index b58db6189e..33301c51d7 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c698a0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c698a0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CFloatReflection::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatReflection@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C699F0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
+index 3b76b4c7f3..6e2bab8c66 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
+@@ -1,9 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c69930(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c69930();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CFloatShortReverbModule::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatShortReverbModule@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69A10; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp
+index ab1ca81faa..d95b1a6f38 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c6a2e0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c6a2e0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CFloatShortReverb::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatShortReverb@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A3B0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69720.cpp b/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69720.cpp
+index 38809dd6ea..8a88617d69 100644
+--- a/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69720.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69720.cpp
+@@ -1,25 +1,6 @@
+-// CReverbDelay::CReverbDelay() -- constructor of the libpk reverb's late delay: the CReverbDspProcessor base (0x00C74420), then the CReverbDelay vtable 0x012B957C
+-// Leaf: ??0CReverbDelay@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69720, 18 bytes (+ int3 padding), thiscall, returns `this`.
+-// Retail bytes:  push esi ; mov esi,ecx ; call CReverbDspProcessor::CReverbDspProcessor ; mov dword ptr [esi],012B957Ch ; mov eax,esi ; pop esi ; ret
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - 0x012B957C is the vtable of the landed CReverbDelay rows (agent444's CReverbDelay::Process 0x00C76B60, 0x14 bytes):
+-//     its only slot is the scalar deleting destructor 0x00C69780 around the destructor 0x00C69740;
+-//   - the reverb constructor 0x00C6A650 builds its +0x248 late delay with the same two stores inline (this out-of-line
+-//     copy has no remaining caller).
+-//   The landed C3DAnimationUtil::C3DAnimationUtil name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CReverbDelay : public CReverbDspProcessor { // vtable 0x012B957C, 0x14 bytes
+-public:
+-    CReverbDelay();
+-    unsigned char _body[0x10];                          // +0x04 delay ring and read offset (agent444 layout)
+-};
+-
+-CReverbDelay::CReverbDelay()
+-{
+-}
++// CFloatEcho::CFloatEcho() -- constructor
++// Leaf: ??0CFloatEcho@@QAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69720; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69740.cpp b/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69740.cpp
+index f917d1f79f..cd1b80626c 100644
+--- a/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69740.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbDelay_CReverbDelay_00c69740.cpp
+@@ -1,26 +1,6 @@
+-// CReverbDelay::~CReverbDelay() -- destructor of the libpk reverb's late delay: its vtable (0x012B957C), then the CReverbDspProcessor base destructor (0x00C74450, a tail jump)
+-// Leaf: ??1CReverbDelay@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69740, 11 bytes (+ int3 padding), thiscall.
+-// Retail bytes:  mov dword ptr [ecx],012B957Ch ; jmp CReverbDspProcessor::~CReverbDspProcessor
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - 0x012B957C is the vtable of the landed CReverbDelay rows (agent444's CReverbDelay::Process 0x00C76B60): its only slot,
+-//     the scalar deleting destructor 0x00C69780, calls this; the reverb constructor's unwind funclets 0x01216627 /
+-//     0x012166B7 destroy the +0x248 late delay with it; the reverb destructor 0x00C6A780 inlines the same two steps.
+-//   The landed CChunkedFileChunk::~CChunkedFileChunk name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-// Shape: a user-defined empty destructor (virtual through CReverbDspProcessor): the vtable store, then the out-of-line base
+-//   destructor as a tail jump.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CReverbDelay : public CReverbDspProcessor { // vtable 0x012B957C, 0x14 bytes
+-public:
+-    ~CReverbDelay();
+-    unsigned char _body[0x10];                          // +0x04 delay ring and read offset (agent444 layout)
+-};
+-
+-CReverbDelay::~CReverbDelay()
+-{
+-}
++// CFloatEcho::~CFloatEcho() -- destructor
++// Leaf: ??1CFloatEcho@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69740; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbDelay_scalardeletingdestructor_00c69780.cpp b/rebuild/src/compiled/00/c6/CReverbDelay_scalardeletingdestructor_00c69780.cpp
+index bd43a10b22..f451cd915d 100644
+--- a/rebuild/src/compiled/00/c6/CReverbDelay_scalardeletingdestructor_00c69780.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbDelay_scalardeletingdestructor_00c69780.cpp
+@@ -1,28 +1,6 @@
+-// CReverbDelay::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C69740), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCReverbDelay@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69780, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family): the only slot of the CReverbDelay vtable 0x012B957C (stored by CReverbDelay::CReverbDelay 0x00C69720); it calls
+-//   CReverbDelay::~CReverbDelay 0x00C69740 (which re-stores 0x012B957C before CDspObject::~CDspObject 0x00C74450). The
+-//   reverb (vtable 0x012B9594) holds one at +0x248.
+-//   The reverb parts have no class allocator (the CRT's 0x00BFE9BC, as CDspGain's 0x00C696A0). The landed
+-//   CLandscapeBackgroundPatch vector deleting destructor is a propagated label over a placeholder; descriptive names
+-//   (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+-//   destructor stays an out-of-line call.
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CReverbDelay : public CDspObject {                // vtable 0x012B957C, 0x14 bytes
+-public:
+-    CReverbDelay() { }                                  // out of line at 0x00C69720
+-    ~CReverbDelay();                                    // 0x00C69740
+-    unsigned char _body[0x10];                          // +0x04 delay ring and read offset
+-};
+-
+-CReverbDelay* Create_CReverbDelay()
+-{
+-    return new CReverbDelay;
+-}
++// CFloatEcho::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatEcho@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69780; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp b/rebuild/src/compiled/00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp
+index a657d767f7..86d4f477b2 100644
+--- a/rebuild/src/compiled/00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp
+@@ -1,40 +1,6 @@
+-// CReverbDiffuserStage::~CReverbDiffuserStage() -- the compiler-generated destructor of a reverb diffuser stage: its CDspGain member at +0x10 (inline: the gain vtable 0x012B9578, then CReverbDspProcessor::~CReverbDspProcessor 0x00C74450; EH state 0), then the CReverbDspProcessor base (0x00C74450)
+-// Leaf: ??1CReverbDiffuserStage@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatLongReverbModule::~CFloatLongReverbModule() -- destructor
++// Leaf: ??1CFloatLongReverbModule@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69990, 82 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC6A650/0xC6A780/0xC69930/0xC69990 (CTCKraken) ... are the libpk
+-//   reverb (vtable 0x12B9594)"):
+-//   - the scalar deleting destructor 0x00C75590 (slot 0 of the CReverbDiffuserStage vtable 0x012BF07C, stored by the
+-//     constructor 0x00C75530) calls this; the diffuser constructor 0x00C75980 passes it to `__ehvec_ctor` as the element
+-//     destructor of its two stages at +0x40 (with the stage constructor 0x00C75530), its destructor 0x00C6A340 likewise;
+-//   - the body destroys exactly the member the constructor builds: the CDspGain at +0x10.
+-//   The landed unattributed CTCKraken (a `novtable` model) is a propagated label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: no vtable store of 0x012BF07C because the destructor is IMPLICIT (a compiler-generated destructor does not reset
+-//   the vptr); the factory below emits the vtable and with it the `??_G` that references this COMDAT.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbDiffuserStage : public CReverbDspProcessor {        // vtable 0x012BF07C, 0x28 bytes
+-public:
+-    CReverbDiffuserStage() { }                          // out of line at 0x00C75530
+-    float*       m_data;                                // +0x04 delay memory (from the reverb's pool)
+-    unsigned int m_size;                                // +0x08
+-    unsigned int m_pos;                                 // +0x0c
+-    CDspGain     m_gain;                                // +0x10
+-    unsigned int m_index;                               // +0x24 line index
+-};
+-
+-CReverbDiffuserStage* Create_CReverbDiffuserStage()
+-{
+-    return new CReverbDiffuserStage;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69990; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp b/rebuild/src/compiled/00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp
+index 64befaf18f..6d71db1d06 100644
+--- a/rebuild/src/compiled/00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp
+@@ -1,50 +1,6 @@
+-// CReverbDiffuser::~CReverbDiffuser() -- the compiler-generated destructor of the libpk reverb's diffuser: its two CReverbDiffuserStages (`__ehvec_dtor`, +0x40, element 0x28 bytes, ~CReverbDiffuserStage 0x00C69990; EH state 1), its three CDspGains (+4, element 0x14 bytes, ~CDspGain 0x00C69680; state 0), then the CReverbDspProcessor base (0x00C74450)
+-// Leaf: ??1CReverbDiffuser@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatLongReverb::~CFloatLongReverb() -- destructor
++// Leaf: ??1CFloatLongReverb@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A340, 110 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0x12BF080 = CReverbDiffuser"):
+-//   - agent444's CReverbDiffuser scalar deleting destructor 0x00C75A00 (slot 0 of 0x012BF080, stored by the constructor
+-//     0x00C75980) calls this, and the reverb destructor 0x00C6A780 calls it for its +0x144 member;
+-//   - the body destroys exactly the arrays the constructor 0x00C75980 builds, in reverse order.
+-//   The landed unattributed CKrakenData is a propagated label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: no store of 0x012BF080 because the destructor is IMPLICIT (a compiler-generated destructor does not reset the
+-//   vptr); the class is not `novtable`. The inline constructor and the factory below emit the vtable and `??_G`.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbDiffuserStage : public CReverbDspProcessor {        // vtable 0x012BF07C, 0x28 bytes
+-public:
+-    CReverbDiffuserStage();                             // 0x00C75530
+-    float*       m_data;                                // +0x04
+-    unsigned int m_size;                                // +0x08
+-    unsigned int m_pos;                                 // +0x0c
+-    CDspGain     m_gain;                                // +0x10
+-    unsigned int m_index;                               // +0x24
+-};
+-
+-struct CReverbConfig;
+-
+-class CReverbDiffuser : public CReverbDspProcessor {             // vtable 0x012BF080, 0x9c bytes (destructor compiler-generated)
+-public:
+-    CReverbDiffuser() : m_pConfig(0) { }                // out of line at 0x00C75980
+-    CDspGain             m_gains[3];                    // +0x04
+-    CReverbDiffuserStage m_stages[2];                   // +0x40
+-    CReverbConfig*       m_pConfig;                     // +0x90
+-    unsigned int         m_firstIndex;                  // +0x94
+-    unsigned int         m_endIndex;                    // +0x98
+-};
+-
+-CReverbDiffuser* Create_CReverbDiffuser()
+-{
+-    return new CReverbDiffuser;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A340; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp b/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp
+index b4c5764652..bec1ce96bf 100644
+--- a/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp
+@@ -1,38 +1,8 @@
+-// CReverbFilterTap::CReverbFilterTap() -- EH-framed constructor of one filtered tap of the libpk reverb's tap bank: the CReverbDspProcessor base (0x00C74420, EH state 0), the tap vtable 0x012B958C, then its CDspGain member at +4 (inline: a second CReverbDspProcessor construction and the gain vtable 0x012B9578)
+-// Leaf: ??0CReverbFilterTap@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatShortReverbModule::CFloatShortReverbModule() -- constructor
++// Leaf: ??0CFloatShortReverbModule@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C698D0, 84 bytes, thiscall, returns `this`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC698D0/0xC75530 = CReverbFilterTap/CReverbDiffuserStage ctors"):
+-//   - 0x012B958C is the vtable of agent444's CReverbFilterTap (the four 0x28-byte taps at +4 of CReverbTapBank, vtable
+-//     0x012B9590: agent444's landed CReverbTapBank::Allocate 0x00C75C30 / Reset 0x00C75CA0 / Process 0x00C75E90): slot 0
+-//     is the scalar deleting destructor 0x00C69A10 around the destructor 0x00C69930;
+-//   - the tap bank's constructor 0x00C6A280 passes this to `__ehvec_ctor` with that destructor (0x00C6A2A3 / 0x00C6A2A8);
+-//   - 0x00C74420 is agent444's landed CReverbDspProcessor::CReverbDspProcessor; the +4 member is a CDspGain (vtable 0x012B9578, its
+-//     out-of-line constructor 0x00C69660 is the same two stores).
+-//   The landed CAIStateGroupBehaviour name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbFilterTap : public CReverbDspProcessor {            // vtable 0x012B958C, 0x28 bytes
+-public:
+-    CReverbFilterTap();                                 // 0x00C698D0
+-    CDspGain     m_gain;                                // +0x04
+-    float*       m_data;                                // +0x18 delay memory (from the reverb's pool)
+-    unsigned int m_size;                                // +0x1c
+-    unsigned int m_pos;                                 // +0x20
+-    unsigned int m_index;                               // +0x24 line index
+-};
+-
+-CReverbFilterTap::CReverbFilterTap()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C698D0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Compiler-generated: the type record of CFloatShortReverbModule in CODAApiDbg.lib, FloatReverbEngine.obj, lists CFloatShortReverbModule() as compiler-generated; retail agrees: the body constructs the base and the filter and stores the class table, nothing else.
++// Allowed for this row by name: EXTRA_RULES, "Five reverb rows by name" (owner, 2026-12-22).
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp b/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp
+index 57247df024..cb92c349c5 100644
+--- a/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp
+@@ -1,42 +1,6 @@
+-// CReverbFilterTap::~CReverbFilterTap() -- the compiler-generated destructor of a reverb filtered tap: its CDspGain member at +4 (inline: the gain vtable 0x012B9578, then CReverbDspProcessor::~CReverbDspProcessor 0x00C74450; EH state 0), then the CReverbDspProcessor base (0x00C74450)
+-// Leaf: ??1CReverbFilterTap@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatShortReverbModule::~CFloatShortReverbModule() -- destructor
++// Leaf: ??1CFloatShortReverbModule@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69930, 82 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC6A650/0xC6A780/0xC69930/0xC69990 (CTCKraken) ... are the libpk
+-//   reverb (vtable 0x12B9594)"):
+-//   - the scalar deleting destructor 0x00C69A10 (slot 0 of the CReverbFilterTap vtable 0x012B958C, stored by the
+-//     constructor 0x00C698D0) calls this; the tap bank's constructor 0x00C6A280 and destructor 0x00C6A2E0 pass it to the
+-//     `eh vector` iterators as the element destructor of the four taps;
+-//   - the body destroys exactly the member the constructor builds: the CDspGain at +4 (agent444's layout: gain +4, delay
+-//     memory +0x18, size +0x1c, position +0x20, line index +0x24).
+-//   The landed unattributed CTCKraken (a `novtable` model) is a propagated label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: no vtable store of 0x012B958C because the destructor is IMPLICIT (a compiler-generated destructor does not reset
+-//   the vptr) -- the class is not `novtable`, its constructor stores the vtable. CDspGain's destructor is a user-declared
+-//   inline one (it stores 0x012B9578). The factory below emits the vtable and with it the `??_G` that references this COMDAT.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbFilterTap : public CReverbDspProcessor {            // vtable 0x012B958C, 0x28 bytes
+-public:
+-    CReverbFilterTap() { }                              // out of line at 0x00C698D0
+-    CDspGain     m_gain;                                // +0x04
+-    float*       m_data;                                // +0x18 delay memory (from the reverb's pool)
+-    unsigned int m_size;                                // +0x1c
+-    unsigned int m_pos;                                 // +0x20
+-    unsigned int m_index;                               // +0x24 line index
+-};
+-
+-CReverbFilterTap* Create_CReverbFilterTap()
+-{
+-    return new CReverbFilterTap;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69930; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0.cpp b/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0.cpp
+index 91e35f87f9..7362c46014 100644
+--- a/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0.cpp
+@@ -1,25 +1,6 @@
+-// CReverbPreDelay::CReverbPreDelay() -- constructor of the libpk reverb's pre-delay: the CReverbDspProcessor base (0x00C74420), then the CReverbPreDelay vtable 0x012B9580
+-// Leaf: ??0CReverbPreDelay@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C697A0, 18 bytes (+ int3 padding), thiscall, returns `this`.
+-// Retail bytes:  push esi ; mov esi,ecx ; call CReverbDspProcessor::CReverbDspProcessor ; mov dword ptr [esi],012B9580h ; mov eax,esi ; pop esi ; ret
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - 0x012B9580 is agent444's CReverbPreDelay vtable (its Allocate 0x00C76DD0, parked); its only slot is the scalar deleting
+-//     destructor 0x00C69800 around the destructor 0x00C697C0;
+-//   - the reverb constructor 0x00C6A650 builds its +0x1e0 pre-delay with the same two stores inline (this out-of-line copy
+-//     has no remaining caller).
+-//   The landed C3DAnimationUtil::C3DAnimationUtil name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CReverbPreDelay : public CReverbDspProcessor { // vtable 0x012B9580, 0x18 bytes
+-public:
+-    CReverbPreDelay();
+-    unsigned char _body[0x14];                          // +0x04
+-};
+-
+-CReverbPreDelay::CReverbPreDelay()
+-{
+-}
++// CFloatPitch::CFloatPitch() -- constructor
++// Leaf: ??0CFloatPitch@@QAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C697A0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0.cpp b/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0.cpp
+index b99cc59d41..d5b704ee6d 100644
+--- a/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0.cpp
+@@ -1,26 +1,6 @@
+-// CReverbPreDelay::~CReverbPreDelay() -- destructor of the libpk reverb's pre-delay: its vtable (0x012B9580), then the CReverbDspProcessor base destructor (0x00C74450, a tail jump)
+-// Leaf: ??1CReverbPreDelay@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C697C0, 11 bytes (+ int3 padding), thiscall.
+-// Retail bytes:  mov dword ptr [ecx],012B9580h ; jmp CReverbDspProcessor::~CReverbDspProcessor
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "the libpk reverb (vtable 0x12B9594)" parts):
+-//   - 0x012B9580 is agent444's CReverbPreDelay vtable: its only slot, the scalar deleting destructor 0x00C69800, calls this;
+-//     the reverb constructor's unwind funclets 0x01216601 / 0x01216691 destroy the +0x1e0 pre-delay with it; the reverb
+-//     destructor 0x00C6A780 inlines the same two steps.
+-//   The landed CChunkedFileChunk::~CChunkedFileChunk name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI), agent444's classes.
+-// Shape: a user-defined empty destructor (virtual through CReverbDspProcessor): the vtable store, then the out-of-line base
+-//   destructor as a tail jump.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CReverbPreDelay : public CReverbDspProcessor { // vtable 0x012B9580, 0x18 bytes
+-public:
+-    ~CReverbPreDelay();
+-    unsigned char _body[0x14];                          // +0x04
+-};
+-
+-CReverbPreDelay::~CReverbPreDelay()
+-{
+-}
++// CFloatPitch::~CFloatPitch() -- destructor
++// Leaf: ??1CFloatPitch@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C697C0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800.cpp b/rebuild/src/compiled/00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800.cpp
+index 545c1812cf..d0695dd3a5 100644
+--- a/rebuild/src/compiled/00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800.cpp
+@@ -1,27 +1,6 @@
+-// CReverbPreDelay::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C697C0), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCReverbPreDelay@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69800, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family): the only slot of the CReverbPreDelay vtable 0x012B9580 (stored by CReverbPreDelay::CReverbPreDelay 0x00C697A0);
+-//   it calls CReverbPreDelay::~CReverbPreDelay 0x00C697C0. The reverb (vtable 0x012B9594) holds one at +0x1e0.
+-//   The reverb parts have no class allocator (the CRT's 0x00BFE9BC, as CDspGain's 0x00C696A0). The landed
+-//   CLandscapeBackgroundPatch vector deleting destructor is a propagated label over a placeholder; descriptive names
+-//   (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+-//   destructor stays an out-of-line call.
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CReverbPreDelay : public CDspObject {             // vtable 0x012B9580, 0x18 bytes
+-public:
+-    CReverbPreDelay() { }                               // out of line at 0x00C697A0
+-    ~CReverbPreDelay();                                 // 0x00C697C0
+-    unsigned char _body[0x14];                          // +0x04
+-};
+-
+-CReverbPreDelay* Create_CReverbPreDelay()
+-{
+-    return new CReverbPreDelay;
+-}
++// CFloatPitch::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatPitch@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69800; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp b/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp
+index 6778b7c01a..2d30310877 100644
+--- a/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp
+@@ -1,149 +1,80 @@
+-// CReverbProcessor::CReverbProcessor() -- EH-framed constructor of the libpk software reverb (vtable 0x012B9594): the settings-block base (0x00C77440, state 0), the 2-channel / 48 kHz format member (+0x28, state 1), input and output gains (+0x6c / +0x80), the tap bank (+0x94, 0x00C6A280), the diffuser (+0x144, 0x00C75980), the pre-delay (+0x1e0), four comb filters (+0x1f8, `__ehvec_ctor` 0x00C69880 / 0x00C698A0), the late delay (+0x248) and the stereo delay line (+0x25c, 0x00C75410); no pooled memory, not ready; settings blocks of 0x234 bytes
+-// Leaf: ??0CReverbProcessor@@QAE@XZ
+-// Vendor naming (NF109, q11607): the +0x25c member is the shared-header GameCODA 2.10 CFloatDiffuser (CodeView CFloatReverbDspEngine::m_diffuser; was the local
+-//   CStereoDelayLine / CDelayLine stand-ins): binds ??0CFloatDiffuser@@QAE@XZ 0x00C75410 (SDK CodeView spellings; see those rows).
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatReverbDspEngine -- GameCODA's floating point reverb: its construction and destruction with those of its parts (SDK 2.10 FloatReverbDspEngine.obj)
++// Leaf: ??0CFloatReverbDspEngine@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A650, 304 bytes, thiscall, returns `this`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC6A650/0xC6A780/0xC69930/0xC69990 (CTCKraken) and 0xC75440 ... are
+-//   the libpk reverb (vtable 0x12B9594)"):
+-//   - 0x012B9594 is agent443's CReverbProcessor table: slot 4 (0x012B95A4) is CReverbProcessor::Process 0x00C6A5D0, the
+-//     only caller of the landed ProcessCombs 0x00C69FB0 (combs +0x1f8, shared ring +0x54, input channels +0x2c) /
+-//     ProcessStage94 0x00C6A180 / ProcessStage144 0x00C6A200; slot 0 is the scalar deleting destructor 0x00C6A9F0;
+-//   - the members are agent444's reverb parts, identified by their vtables and constructors: CDspGain 0x012B9578 (ctor
+-//     0x00C69660), CReverbTapBank 0x012B9590 (0x00C6A280), CReverbDiffuser 0x012BF080 (0x00C75980), CReverbPreDelay
+-//     0x012B9580, CReverbDelay 0x012B957C (landed CReverbDelay::Process 0x00C76B60), CStereoDelayLine 0x012BF078
+-//     (0x00C75410); the four 0x14-byte combs (vtable 0x012B9588) are the CCombFilters of the landed ProcessCombs row;
+-//   - the base 0x00C77440 (vtable 0x012BF0C8, the landed CVtable_012bf0c8) is the DSP effects' settings-block base;
+-//     the +0x10 store is its block size; the +0x28 member is the CVtable_012b9584 format of the landed CSoundOutput row
+-//     0x00C6AFC0, which builds this reverb at +0x28c of its owner.
+-//   The CTCKraken name is propagated (no audio in the Kraken boss); descriptive names (libpk: no PDB/RTTI).
+-// Shape: the format member's root stores its vtable 0x012B89C4 in its inline constructor, then the derived store
+-//   overwrites it: VC7.1 drops the dead root store, as for every inlined root constructor here. The gains, pre-delay and
+-//   late delay are inline (CReverbDspProcessor::CReverbDspProcessor plus the vtable store); the trailing members are an initialiser list
+-//   and the block size a body assignment.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A650 (304 bytes, EH-framed; this row). The same translation unit gives, in retail's order:
++//   CFloatFilter 0x00C69660 constructor, 0x00C69680 destructor, 0x00C696A0 deleting destructor
++//   CFloatEcho 0x00C69720, 0x00C69740, 0x00C69780; CFloatPitch 0x00C697A0, 0x00C697C0, 0x00C69800
++//   CFloatReverbConstants 0x00C69840, 0x00C69870, 0x00C698B0; CFloatReflection 0x00C69880, 0x00C698A0, 0x00C699F0
++//   CFloatShortReverbModule 0x00C698D0, 0x00C69930, 0x00C69A10; CFloatLongReverbModule destructor 0x00C69990
++//   CFloatShortReverb 0x00C6A280, 0x00C6A2E0, 0x00C6A3B0; CFloatLongReverb destructor 0x00C6A340
++//   CFloatReverbDspEngine Destroy 0x00C6A3D0, destructor 0x00C6A780, Create 0x00C6A8B0, deleting destructor 0x00C6A9F0
++//   (the unit's other members have rows of their own: 0x00C69A70, 0x00C69B60, 0x00C69C60, 0x00C69FB0, 0x00C6A080, 0x00C6A180, 0x00C6A200, 0x00C6A460, 0x00C6A5D0).
++// Names, layout: GameCODA SDK 2.10 (CODAApi.lib symbols, CODAApiDbg.lib type records).
+ #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+ #define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
++#define FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++#define FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++#define FABLE_RETAIL_CREVERBCONSTANTS_INLINE_CTOR
+ #define FABLE_RETAIL_CFLOATDIFFUSER_CTOR
+-#include "engine/CFloatDiffuser.h"
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CCodaObjectBase {                                       // the libpk root: its allocator hooks
+-public:
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
+-};
++#define FABLE_RETAIL_CFLOATDIFFUSER_RELEASE
++#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
++#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CREATECOMPONENTS
++#include "engine/CFloatReverbDspEngine.h"
++#include "engine/CFloatReverbParameters.h"
++#include "engine/CodaMemory.h"
+ 
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    void ReleaseBlock();                                // 0x00C77470: free the settings blocks (+4), clear +4/+8/+0xc
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by slot 1 (0x00C774A0)
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    unsigned char _pad15[0x24 - 0x15];
+-    bool          m_dirty;                              // +0x24 pending settings to commit
+-};
+-
+-class CSoundFormatBase {                                // vtable 0x012B89C4 (scalar deleting destructor 0x00C53AE0)
+-public:
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
++void CFloatReverbDspEngine::Destroy()                   // 0x00C6A3D0
++{
++    m_bCreated = false;
++    if (m_pvData) {
++        CodaFree(m_pvData);
++        m_pvData = 0;
+     }
+-    virtual ~CSoundFormatBase() { }
+-    long m_channels;                                    // +0x04
+-    long m_sampleRate;                                  // +0x08
+-    long m_0c, m_10, m_14, m_18;                        // +0x0c..+0x18
+-};
+-
+-class CVtable_012b9584 : public CSoundFormatBase {      // vtable 0x012B9584 (destructor out of line at 0x00C69870), 0x1c bytes
+-public:
+-    CVtable_012b9584() { }
+-    ~CVtable_012b9584() { }
+-};
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04
+-};
+-
+-class CReverbTapBank {                                  // vtable 0x012B9590, 0xb0 bytes
+-public:
+-    CReverbTapBank();                                   // 0x00C6A280
+-    ~CReverbTapBank();                                  // 0x00C6A2E0
+-    unsigned char _body[0xb0];
+-};
+-
+-class CReverbDiffuser {                                 // vtable 0x012BF080, 0x9c bytes
+-public:
+-    CReverbDiffuser();                                  // 0x00C75980
+-    ~CReverbDiffuser();                                 // 0x00C6A340
+-    unsigned char _body[0x9c];
+-};
+-
+-class CReverbPreDelay : public CReverbDspProcessor {             // vtable 0x012B9580, 0x18 bytes
+-public:
+-    CReverbPreDelay() { }
+-    ~CReverbPreDelay() { }                              // out of line at 0x00C697C0
+-    unsigned char _body[0x14];
+-};
+-
+-class CCombFilter : public CReverbDspProcessor {                 // vtable 0x012B9588, 0x14 bytes (destructor compiler-generated: 0x00C698A0)
+-public:
+-    CCombFilter();                                      // 0x00C69880
+-    unsigned char _pad04[0x0c];
+-    long          m_mode;                               // +0x10
+-};
+-
+-class CReverbDelay : public CReverbDspProcessor {                // vtable 0x012B957C, 0x14 bytes
+-public:
+-    CReverbDelay() { }
+-    ~CReverbDelay() { }                                 // out of line at 0x00C69740
+-    unsigned char _body[0x10];
+-};
++    DestroyParameterBuffers();
++    m_diffuser.Release();
++}
+ 
+-struct SReverbRing {                                    // the comb filters' shared delay ring
+-    float*        m_data;
+-    unsigned long m_length;
+-    unsigned long m_position;
+-};
++CFloatReverbDspEngine::CFloatReverbDspEngine()          // 0x00C6A650
++    : m_pvData(0), m_pvStaticData(0), m_bOldInputValid(false), m_bCreated(false)
++{
++    m_uiSizeOfParams = sizeof(CFloatReverbParameters);
++}
+ 
+-class CReverbProcessor : public CVtable_012bf0c8 {      // vtable 0x012B9594, 0x298 bytes
+-public:
+-    CReverbProcessor();
+-    virtual ~CReverbProcessor();
+-    CVtable_012b9584 m_format;                          // +0x028 2 channels, 48000 Hz
+-    unsigned char    _pad44[0x54 - 0x44];
+-    SReverbRing      m_combLine;                        // +0x054
+-    unsigned char    _pad60[0x6c - 0x60];
+-    CDspGain         m_inputGain;                       // +0x06c
+-    CDspGain         m_outputGain;                      // +0x080
+-    CReverbTapBank   m_taps;                            // +0x094
+-    CReverbDiffuser  m_diffuser;                        // +0x144
+-    CReverbPreDelay  m_preDelay;                        // +0x1e0
+-    CCombFilter      m_combs[4];                        // +0x1f8
+-    CReverbDelay     m_delay;                           // +0x248
+-    CFloatDiffuser   m_stereoDelay;                     // +0x25c (CodeView m_diffuser; that name is the +0x144 stand-in here)
+-    void*            m_pMemory;                         // +0x280 pooled delay memory
+-    unsigned long    m_memoryBytes;                     // +0x284
+-    unsigned long    m_288;                             // +0x288
+-    bool             m_bWasActive;                      // +0x28c
+-    unsigned long    m_290;                             // +0x290
+-    bool             m_bReady;                          // +0x294
+-};
++CFloatReverbDspEngine::~CFloatReverbDspEngine()         // 0x00C6A780
++{
++    Destroy();
++}
+ 
+-CReverbProcessor::CReverbProcessor()
+-    : m_pMemory(0), m_memoryBytes(0), m_bWasActive(false), m_bReady(false)
++bool CFloatReverbDspEngine::Create(CFloatReverbConstants* constants)   // 0x00C6A8B0
+ {
+-    m_settingsSize = 0x234;
++    if (m_iDSP_ResourceCount > 0
++        && constants->m_uiSamplesPerSecond == m_ReverbConstants.m_uiSamplesPerSecond
++        && constants->m_uiNumOutputs == m_ReverbConstants.m_uiNumOutputs
++        && constants->m_uiMaxReflectionsInputSamples == m_ReverbConstants.m_uiMaxReflectionsInputSamples
++        && constants->m_uiMaxShortReverbInputSamples == m_ReverbConstants.m_uiMaxShortReverbInputSamples
++        && constants->m_uiMaxLongReverbInputSamples == m_ReverbConstants.m_uiMaxLongReverbInputSamples
++        && constants->m_uiMaxModulationSamples == m_ReverbConstants.m_uiMaxModulationSamples)
++        return true;
++
++    m_bCreated = false;
++    m_diffuser.Release();
++    if (m_pvData) {
++        CodaFree(m_pvData);
++        m_pvData = 0;
++    }
++    m_ReverbConstants = *constants;
++    m_pDSP->Type();
++    if (!CreateParameterBuffers())
++        return false;
++    int size = 0;
++    CreateComponents(constants, 0, &size);
++    m_pvData = CodaMalloc(size + 15);
++    if (!m_pvData)
++        return false;
++    m_pvStaticData = (void*)(((unsigned int)m_pvData + 15) & ~15);
++    CreateComponents(constants, m_pvStaticData, &size);
++    m_uiNumComponents = m_iFaderToken;
++    m_iFaderToken = -1;
++    m_bCreated = true;
++    return true;
+ }
+diff --git a/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a780.cpp b/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a780.cpp
+index 25d83d053e..dc4df28dac 100644
+--- a/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a780.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a780.cpp
+@@ -1,150 +1,6 @@
+-// CReverbProcessor::~CReverbProcessor() -- EH-framed destructor of the libpk software reverb: not ready any more (+0x294), the pooled delay memory (+0x280) freed through the library allocator (0x00C3C370), the settings blocks released (0x00C77470), the stereo delay line detached (0x00C75000), then the members in reverse order (states 8..0) and the settings-block base (0x00C775A0)
+-// Leaf: ??1CReverbProcessor@@UAE@XZ
+-// Vendor naming (NF109, q11607): the +0x25c member is the shared-header GameCODA 2.10 CFloatDiffuser (CodeView CFloatReverbDspEngine::m_diffuser; was the local
+-//   CStereoDelayLine / CDelayLine stand-ins): binds ?Release@CFloatDiffuser@@QAEXXZ 0x00C75000 and ??1CFloatDiffuser@@UAE@XZ 0x00C75440 (SDK CodeView spellings; see those rows).
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatReverbDspEngine::~CFloatReverbDspEngine() -- destructor
++// Leaf: ??1CFloatReverbDspEngine@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A780, 294 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC6A650/0xC6A780/0xC69930/0xC69990 (CTCKraken) and 0xC75440 ... are
+-//   the libpk reverb (vtable 0x12B9594)"):
+-//   - it stores the CReverbProcessor vtable 0x012B9594 (agent443: slot 4 Process 0x00C6A5D0) and is called by the scalar
+-//     deleting destructor 0x00C6A9F0 (slot 0);
+-//   - it tears down what the constructor 0x00C6A650 builds: CStereoDelayLine::~CStereoDelayLine 0x00C75440, the late
+-//     delay (vtable 0x012B957C), the comb filters (`__ehvec_dtor` with their destructor 0x00C698A0), the pre-delay
+-//     (0x012B9580), the diffuser (0x00C6A340), the tap bank (0x00C6A2E0), both gains (0x012B9578) and the format member
+-//     (0x012B89C4) before the base destructor 0x00C775A0;
+-//   - the leading sequence is the reverb's Shutdown 0x00C6A3D0 (same four steps), and +0x294 is the ready byte Process
+-//     0x00C6A5D0 tests.
+-//   The CTCKraken / CTCInventoryClothing names are propagated; descriptive names (libpk: no PDB/RTTI).
+-// Shape: the inline member destructors store their vtables before the out-of-line CReverbDspProcessor destructor; the format
+-//   member's own (derived) store is dropped as dead before its root's inline store of 0x012B89C4.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#define FABLE_RETAIL_CFLOATDIFFUSER_RELEASE
+-#include "engine/CFloatDiffuser.h"
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CCodaObjectBase {                                       // the libpk root: its allocator hooks
+-public:
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
+-};
+-
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    void ReleaseBlock();                                // 0x00C77470: free the settings blocks (+4), clear +4/+8/+0xc
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by slot 1 (0x00C774A0)
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    unsigned char _pad15[0x24 - 0x15];
+-    bool          m_dirty;                              // +0x24 pending settings to commit
+-};
+-
+-class CSoundFormatBase {                                // vtable 0x012B89C4 (scalar deleting destructor 0x00C53AE0)
+-public:
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
+-    }
+-    virtual ~CSoundFormatBase() { }
+-    long m_channels;                                    // +0x04
+-    long m_sampleRate;                                  // +0x08
+-    long m_0c, m_10, m_14, m_18;                        // +0x0c..+0x18
+-};
+-
+-class CVtable_012b9584 : public CSoundFormatBase {      // vtable 0x012B9584 (destructor out of line at 0x00C69870), 0x1c bytes
+-public:
+-    CVtable_012b9584() { }
+-    ~CVtable_012b9584() { }
+-};
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04
+-};
+-
+-class CReverbTapBank {                                  // vtable 0x012B9590, 0xb0 bytes
+-public:
+-    CReverbTapBank();                                   // 0x00C6A280
+-    ~CReverbTapBank();                                  // 0x00C6A2E0
+-    unsigned char _body[0xb0];
+-};
+-
+-class CReverbDiffuser {                                 // vtable 0x012BF080, 0x9c bytes
+-public:
+-    CReverbDiffuser();                                  // 0x00C75980
+-    ~CReverbDiffuser();                                 // 0x00C6A340
+-    unsigned char _body[0x9c];
+-};
+-
+-class CReverbPreDelay : public CReverbDspProcessor {             // vtable 0x012B9580, 0x18 bytes
+-public:
+-    CReverbPreDelay() { }
+-    ~CReverbPreDelay() { }                              // out of line at 0x00C697C0
+-    unsigned char _body[0x14];
+-};
+-
+-class CCombFilter : public CReverbDspProcessor {                 // vtable 0x012B9588, 0x14 bytes (destructor compiler-generated: 0x00C698A0)
+-public:
+-    CCombFilter();                                      // 0x00C69880
+-    unsigned char _pad04[0x0c];
+-    long          m_mode;                               // +0x10
+-};
+-
+-class CReverbDelay : public CReverbDspProcessor {                // vtable 0x012B957C, 0x14 bytes
+-public:
+-    CReverbDelay() { }
+-    ~CReverbDelay() { }                                 // out of line at 0x00C69740
+-    unsigned char _body[0x10];
+-};
+-
+-struct SReverbRing {                                    // the comb filters' shared delay ring
+-    float*        m_data;
+-    unsigned long m_length;
+-    unsigned long m_position;
+-};
+-
+-class CReverbProcessor : public CVtable_012bf0c8 {      // vtable 0x012B9594, 0x298 bytes
+-public:
+-    CReverbProcessor();
+-    virtual ~CReverbProcessor();
+-    CVtable_012b9584 m_format;                          // +0x028 2 channels, 48000 Hz
+-    unsigned char    _pad44[0x54 - 0x44];
+-    SReverbRing      m_combLine;                        // +0x054
+-    unsigned char    _pad60[0x6c - 0x60];
+-    CDspGain         m_inputGain;                       // +0x06c
+-    CDspGain         m_outputGain;                      // +0x080
+-    CReverbTapBank   m_taps;                            // +0x094
+-    CReverbDiffuser  m_diffuser;                        // +0x144
+-    CReverbPreDelay  m_preDelay;                        // +0x1e0
+-    CCombFilter      m_combs[4];                        // +0x1f8
+-    CReverbDelay     m_delay;                           // +0x248
+-    CFloatDiffuser   m_stereoDelay;                     // +0x25c (CodeView m_diffuser; that name is the +0x144 stand-in here)
+-    void*            m_pMemory;                         // +0x280 pooled delay memory
+-    unsigned long    m_memoryBytes;                     // +0x284
+-    unsigned long    m_288;                             // +0x288
+-    bool             m_bWasActive;                      // +0x28c
+-    unsigned long    m_290;                             // +0x290
+-    bool             m_bReady;                          // +0x294
+-};
+-
+-CReverbProcessor::~CReverbProcessor()
+-{
+-    m_bReady = false;
+-    if (m_pMemory) {
+-        CodaFree(m_pMemory);
+-        m_pMemory = 0;
+-    }
+-    ReleaseBlock();
+-    m_stereoDelay.Release();
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A780; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbProcessor_Shutdown_00c6a3d0.cpp b/rebuild/src/compiled/00/c6/CReverbProcessor_Shutdown_00c6a3d0.cpp
+index 8474dfd5fd..b75b08c3c9 100644
+--- a/rebuild/src/compiled/00/c6/CReverbProcessor_Shutdown_00c6a3d0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbProcessor_Shutdown_00c6a3d0.cpp
+@@ -1,146 +1,6 @@
+-// CReverbProcessor::Shutdown() -- release the libpk software reverb's resources: not ready any more (+0x294), the pooled delay memory (+0x280) freed through the library allocator (0x00C3C370) and forgotten, the settings blocks released (0x00C77470), the stereo delay line detached from its memory (0x00C75000)
+-// Leaf: ?Shutdown@CReverbProcessor@@QAEXXZ
+-// Vendor naming (NF109, q11607): the +0x25c member is the shared-header GameCODA 2.10 CFloatDiffuser (CodeView CFloatReverbDspEngine::m_diffuser; was the local
+-//   CStereoDelayLine / CDelayLine stand-ins): binds ?Release@CFloatDiffuser@@QAEXXZ 0x00C75000 (SDK CodeView spellings; see those rows).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A3D0, 58 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444 "0xC6A650/0xC6A780 (CTCKraken) ... are the libpk reverb
+-//   (vtable 0x12B9594)"):
+-//   - the four steps are the leading statements of CReverbProcessor::~CReverbProcessor 0x00C6A780 on the same members
+-//     (ready byte +0x294 that Process 0x00C6A5D0 tests, memory +0x280, the settings-block base's ReleaseBlock, the
+-//     CStereoDelayLine at +0x25c);
+-//   - callers 0x00C53B06 (a jump), 0x00C54179 and 0x00C6AEBE (inside 0x00C6AE90, the destructor of the object the landed
+-//     0x00C6AFC0 constructor builds, whose reverb member sits at +0x28c) stop the reverb without destroying it.
+-//   The landed CTCKraken_00c6a780::Shutdown is a propagated class name; descriptive names (libpk: no PDB/RTTI).
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATDIFFUSER_RELEASE
+-#include "engine/CFloatDiffuser.h"
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CCodaObjectBase {                                       // the libpk root: its allocator hooks
+-public:
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
+-};
+-
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420 (shared kernel table: create or add a reference)
+-    virtual ~CDspObject();                              // 0x00C74450 (drop the reference)
+-};
+-
+-class CVtable_012bf0c8 : public CDspObject {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    void ReleaseBlock();                                // 0x00C77470: free the settings blocks (+4), clear +4/+8/+0xc
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by slot 1 (0x00C774A0)
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    unsigned char _pad15[0x24 - 0x15];
+-    bool          m_dirty;                              // +0x24 pending settings to commit
+-};
+-
+-class CSoundFormatBase {                                // vtable 0x012B89C4 (scalar deleting destructor 0x00C53AE0)
+-public:
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
+-    }
+-    virtual ~CSoundFormatBase() { }
+-    long m_channels;                                    // +0x04
+-    long m_sampleRate;                                  // +0x08
+-    long m_0c, m_10, m_14, m_18;                        // +0x0c..+0x18
+-};
+-
+-class CVtable_012b9584 : public CSoundFormatBase {      // vtable 0x012B9584 (destructor out of line at 0x00C69870), 0x1c bytes
+-public:
+-    CVtable_012b9584() { }
+-    ~CVtable_012b9584() { }
+-};
+-
+-class CDspGain : public CDspObject {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04
+-};
+-
+-class CReverbTapBank {                                  // vtable 0x012B9590, 0xb0 bytes
+-public:
+-    CReverbTapBank();                                   // 0x00C6A280
+-    ~CReverbTapBank();                                  // 0x00C6A2E0
+-    unsigned char _body[0xb0];
+-};
+-
+-class CReverbDiffuser {                                 // vtable 0x012BF080, 0x9c bytes
+-public:
+-    CReverbDiffuser();                                  // 0x00C75980
+-    ~CReverbDiffuser();                                 // 0x00C6A340
+-    unsigned char _body[0x9c];
+-};
+-
+-class CReverbPreDelay : public CDspObject {             // vtable 0x012B9580, 0x18 bytes
+-public:
+-    CReverbPreDelay() { }
+-    ~CReverbPreDelay() { }                              // out of line at 0x00C697C0
+-    unsigned char _body[0x14];
+-};
+-
+-class CCombFilter : public CDspObject {                 // vtable 0x012B9588, 0x14 bytes (destructor compiler-generated: 0x00C698A0)
+-public:
+-    CCombFilter();                                      // 0x00C69880
+-    unsigned char _pad04[0x0c];
+-    long          m_mode;                               // +0x10
+-};
+-
+-class CReverbDelay : public CDspObject {                // vtable 0x012B957C, 0x14 bytes
+-public:
+-    CReverbDelay() { }
+-    ~CReverbDelay() { }                                 // out of line at 0x00C69740
+-    unsigned char _body[0x10];
+-};
+-
+-struct SReverbRing {                                    // the comb filters' shared delay ring
+-    float*        m_data;
+-    unsigned long m_length;
+-    unsigned long m_position;
+-};
+-
+-class CReverbProcessor : public CVtable_012bf0c8 {      // vtable 0x012B9594, 0x298 bytes
+-public:
+-    CReverbProcessor();
+-    virtual ~CReverbProcessor();                        // 0x00C6A780
+-    void Shutdown();
+-    CVtable_012b9584 m_format;                          // +0x028 2 channels, 48000 Hz
+-    unsigned char    _pad44[0x54 - 0x44];
+-    SReverbRing      m_combLine;                        // +0x054
+-    unsigned char    _pad60[0x6c - 0x60];
+-    CDspGain         m_inputGain;                       // +0x06c
+-    CDspGain         m_outputGain;                      // +0x080
+-    CReverbTapBank   m_taps;                            // +0x094
+-    CReverbDiffuser  m_diffuser;                        // +0x144
+-    CReverbPreDelay  m_preDelay;                        // +0x1e0
+-    CCombFilter      m_combs[4];                        // +0x1f8
+-    CReverbDelay     m_delay;                           // +0x248
+-    CFloatDiffuser   m_stereoDelay;                     // +0x25c (CodeView m_diffuser; that name is the +0x144 stand-in here)
+-    void*            m_pMemory;                         // +0x280 pooled delay memory
+-    unsigned long    m_memoryBytes;                     // +0x284
+-    unsigned long    m_288;                             // +0x288
+-    bool             m_bWasActive;                      // +0x28c
+-    unsigned long    m_290;                             // +0x290
+-    bool             m_bReady;                          // +0x294
+-};
+-
+-void CReverbProcessor::Shutdown()
+-{
+-    m_bReady = false;
+-    if (m_pMemory) {
+-        CodaFree(m_pMemory);
+-        m_pMemory = 0;
+-    }
+-    ReleaseBlock();
+-    m_stereoDelay.Release();
+-}
++// CFloatReverbDspEngine::Destroy() -- free the buffers and release the diffuser
++// Leaf: ?Destroy@CFloatReverbDspEngine@@QAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A3D0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0.cpp b/rebuild/src/compiled/00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0.cpp
+index 0898c2eea6..72e8d482de 100644
+--- a/rebuild/src/compiled/00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0.cpp
+@@ -1,41 +1,6 @@
+-// CReverbProcessor::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C6A780), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCReverbProcessor@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A9F0, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family): slot 0 of agent443's CReverbProcessor vtable 0x012B9594 (stored by CReverbProcessor::CReverbProcessor 0x00C6A650;
+-//   slot 4 is CReverbProcessor::Process 0x00C6A5D0); it calls CReverbProcessor::~CReverbProcessor 0x00C6A780 (FINDINGS
+-//   chunk 444).
+-//   The reverb parts have no class allocator (the CRT's 0x00BFE9BC, as CDspGain's 0x00C696A0). The landed
+-//   CLandscapeBackgroundPatch vector deleting destructor is a propagated label over a placeholder; descriptive names
+-//   (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+-//   destructor stays an out-of-line call.
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CVtable_012bf0c8 : public CDspObject {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    virtual void v01();                                 // 0x00C774A0
+-    virtual void v02();                                 // 0x00C774F0
+-    virtual void v03();                                 // 0x00C77590
+-    virtual bool Process(const float* in, bool active, const float* const* sends, unsigned long frames) = 0;
+-    unsigned char _body04[0x24];
+-};
+-
+-class CReverbProcessor : public CVtable_012bf0c8 {      // vtable 0x012B9594, 0x298 bytes
+-public:
+-    CReverbProcessor() { }                              // out of line at 0x00C6A650
+-    virtual ~CReverbProcessor();                        // 0x00C6A780
+-    virtual void v03();                                 // 0x00C69B60
+-    virtual bool Process(const float* in, bool active, const float* const* sends, unsigned long frames);   // 0x00C6A5D0
+-    unsigned char _body28[0x298 - 0x28];                // members: see CReverbProcessor::CReverbProcessor 0x00C6A650
+-};
+-
+-CReverbProcessor* Create_CReverbProcessor()
+-{
+-    return new CReverbProcessor;
+-}
++// CFloatReverbDspEngine::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatReverbDspEngine@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A9F0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp b/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp
+index f943dbf101..02c06baffe 100644
+--- a/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp
+@@ -1,49 +1,8 @@
+-// CReverbTapBank::CReverbTapBank() -- EH-framed constructor of the libpk reverb's filtered-tap bank: the CReverbDspProcessor base (0x00C74420), the bank vtable 0x012B9590 (EH state 0), then its four CReverbFilterTaps at +4 through `__ehvec_ctor` (element 0x28 bytes, CReverbFilterTap::CReverbFilterTap 0x00C698D0 / ~CReverbFilterTap 0x00C69930)
+-// Leaf: ??0CReverbTapBank@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatShortReverb::CFloatShortReverb() -- constructor
++// Leaf: ??0CFloatShortReverb@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A280, 88 bytes, thiscall, returns `this`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family):
+-//   - 0x012B9590's only slot is the scalar deleting destructor 0x00C6A3B0 around the destructor 0x00C6A2E0, which destroys
+-//     the same four 0x28-byte elements with the same element destructor 0x00C69930;
+-//   - the element constructor and destructor are CReverbFilterTap's (vtable 0x012B958C: CDspGain +4, delay memory +0x18,
+-//     size +0x1c, position +0x20, line index +0x24);
+-//   - the only caller is the reverb constructor 0x00C6A650 (agent443's CReverbProcessor, vtable 0x012B9594), for its
+-//     +0x94 member.
+-//   The landed unattributed CArenaRoundDef is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: the base runs first, then the vtable store with EH state 0 (the base's destructor), then the array; the tail
+-//   words (+0xa4..+0xac) are set later by the reverb's setup, not here.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbFilterTap : public CReverbDspProcessor {            // vtable 0x012B958C, 0x28 bytes
+-public:
+-    CReverbFilterTap();                                 // 0x00C698D0
+-    CDspGain     m_gain;                                // +0x04
+-    float*       m_data;                                // +0x18
+-    unsigned int m_size;                                // +0x1c
+-    unsigned int m_pos;                                 // +0x20
+-    unsigned int m_index;                               // +0x24
+-};
+-
+-class CReverbTapBank : public CReverbDspProcessor {              // vtable 0x012B9590, 0xb0 bytes (destructor compiler-generated)
+-public:
+-    CReverbTapBank();
+-    CReverbFilterTap m_taps[4];                         // +0x04
+-    unsigned int     m_channels;                        // +0xa4
+-    unsigned int     m_firstIndex;                      // +0xa8
+-    unsigned int     m_endIndex;                        // +0xac
+-};
+-
+-CReverbTapBank::CReverbTapBank()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A280; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Compiler-generated: the type record of CFloatShortReverb in CODAApiDbg.lib, FloatReverbEngine.obj, lists CFloatShortReverb() as compiler-generated; retail agrees: the body constructs the base and the modules and stores the class table, nothing else.
++// Allowed for this row by name: EXTRA_RULES, "Five reverb rows by name" (owner, 2026-12-22).
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp b/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp
+index 208eafa062..373606e0eb 100644
+--- a/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp
++++ b/rebuild/src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp
+@@ -1,48 +1,6 @@
+-// CReverbTapBank::~CReverbTapBank() -- the compiler-generated destructor of the libpk reverb's filtered-tap bank: its four CReverbFilterTaps (`__ehvec_dtor`, element 0x28 bytes, ~CReverbFilterTap 0x00C69930; EH state 0), then the CReverbDspProcessor base (0x00C74450)
+-// Leaf: ??1CReverbTapBank@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatShortReverb::~CFloatShortReverb() -- destructor
++// Leaf: ??1CFloatShortReverb@@UAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6A2E0, 87 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family):
+-//   - the scalar deleting destructor 0x00C6A3B0 (the only slot of the bank vtable 0x012B9590, stored by the constructor
+-//     0x00C6A280) calls this, and the reverb destructor 0x00C6A780 calls it for its +0x94 member;
+-//   - the body destroys exactly the array the constructor 0x00C6A280 builds (+4, four 0x28-byte CReverbFilterTaps).
+-//   The landed unattributed CKrakenAttacks is a propagated label; descriptive names (libpk: no PDB/RTTI).
+-// Shape: no store of 0x012B9590 because the destructor is IMPLICIT (a compiler-generated destructor does not reset the
+-//   vptr); the class is not `novtable`, its constructor stores the vtable. The inline constructor and the factory below
+-//   emit the vtable and with it the `??_G` that references this COMDAT.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbFilterTap : public CReverbDspProcessor {            // vtable 0x012B958C, 0x28 bytes
+-public:
+-    CReverbFilterTap();                                 // 0x00C698D0
+-    CDspGain     m_gain;                                // +0x04
+-    float*       m_data;                                // +0x18
+-    unsigned int m_size;                                // +0x1c
+-    unsigned int m_pos;                                 // +0x20
+-    unsigned int m_index;                               // +0x24
+-};
+-
+-class CReverbTapBank : public CReverbDspProcessor {              // vtable 0x012B9590, 0xb0 bytes (destructor compiler-generated)
+-public:
+-    CReverbTapBank() { }                                // out of line at 0x00C6A280
+-    CReverbFilterTap m_taps[4];                         // +0x04
+-    unsigned int     m_channels;                        // +0xa4
+-    unsigned int     m_firstIndex;                      // +0xa8
+-    unsigned int     m_endIndex;                        // +0xac
+-};
+-
+-CReverbTapBank* Create_CReverbTapBank()
+-{
+-    return new CReverbTapBank;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A2E0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CSoundOutput00c6afc0_CSoundOutput00c6afc0_00c6afc0.cpp b/rebuild/src/compiled/00/c6/CSoundOutput00c6afc0_CSoundOutput00c6afc0_00c6afc0.cpp
+index 778caf52e9..e0f5c88815 100644
+--- a/rebuild/src/compiled/00/c6/CSoundOutput00c6afc0_CSoundOutput00c6afc0_00c6afc0.cpp
++++ b/rebuild/src/compiled/00/c6/CSoundOutput00c6afc0_CSoundOutput00c6afc0_00c6afc0.cpp
+@@ -1,56 +1,34 @@
+-// CSoundOutput00c6afc0::CSoundOutput00c6afc0() -- builds the polymorphic format member at +0x234 (2 channels, 48000 Hz, four zero words), the 0x2c-byte record at +0x260 and the stream object at +0x28c, then clears the two trailing words
++// CSoundOutput00c6afc0::CSoundOutput00c6afc0() -- builds the reverb constants at +0x234, the parameter translator at +0x260 and the DSP engine at +0x28c, and clears the two sample counts
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6AFC0, length 143 bytes.
+-// Leaf: ??0CSoundOutput00c6afc0
+-// Vendor naming wave V1 (one address, one name): 0x00C6A650 ??0CReverbProcessor@@QAE@XZ (was ??0CSoundStream00c6a650@@QAE@XZ)
++// Leaf: ??0CSoundOutput00c6afc0@@QAE@XZ
+ // Flags: /EHsc
+-// Label: the manifest's "C3DMeshMaterial::C3DMeshMaterial" is propagated. The body lives in a no-RTTI module
+-// (vtable 0x012B9584 has no complete-object locator, named CVtable_012b9584 here); its only caller is the
+-// constructor at 0x00C54090, which builds this object as its member at +0x2f8. Names are descriptive.
+-// Callees: 0x00C77770 the record constructor (`[this+28h] = 0`, propagated label CGameEventPackage::Clear),
+-// 0x00C6A650 the stream constructor (its own EH frame; vtable 0x012B9594, the same 2-channel / 48 kHz pair
+-// at +0x2c/+0x30).
+-// Shape: the words stored before the vtable store belong to a `__declspec(novtable)` root with an inline
+-// constructor (rate first, then channels, then the zero words -- body order); the EH state 0 after the vtable
+-// store is the format member's destructor; the record and the stream add no further state (the record has a
+-// trivial destructor and nothing can throw after the stream). The trailing words are plain zero initialisers.
+-struct __declspec(novtable) CSoundFormatBase {
+-    virtual void v00();
+-    long m_channels;                                // +0x04
+-    long m_sampleRate;                              // +0x08
+-    long m_0c, m_10, m_14, m_18;                    // +0x0c..+0x18
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
+-    }
+-};
+-struct CVtable_012b9584 : CSoundFormatBase {        // 0x1c bytes
+-    virtual void v00();
+-    CVtable_012b9584() {}
+-    ~CVtable_012b9584() {}
+-};
++// Members: GameCODA SDK 2.10 (CODAApiDbg.lib type records), the shared headers. The bytes are those of the SDK's CFloatReverbEngine constructor; the class still has its
++//   descriptive name here.
++#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
++#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
++#define FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++#define FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++#define FABLE_RETAIL_CREVERBCONSTANTS_INLINE_CTOR
++#define FABLE_RETAIL_CFLOATDIFFUSER_CTOR
++#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
++#include "engine/CFloatReverbDspEngine.h"
++
+ struct CSoundRecord00c77770 {                       // 0x2c bytes
+     CSoundRecord00c77770();                         // 0x00C77770
+     unsigned char _body[0x2c];
+ };
+-struct CReverbProcessor {                       // 0x298 bytes
+-    CReverbProcessor();                         // 0x00C6A650
+-    unsigned char _body[0x298];
+-};
+ 
+ struct CSoundOutput00c6afc0 {
+-    unsigned char        _pad000[0x234];
+-    CVtable_012b9584     m_format;                  // +0x234
+-    unsigned char        _pad250[0x10];
+-    CSoundRecord00c77770 m_record;                  // +0x260
+-    CReverbProcessor m_stream;                  // +0x28c
+-    long                 m_524;                     // +0x524
+-    long                 m_528;                     // +0x528
++    unsigned char         _pad000[0x234];
++    CFloatReverbConstants m_constants;              // +0x234
++    CSoundRecord00c77770  m_record;                 // +0x260
++    CFloatReverbDspEngine m_engine;                 // +0x28c
++    long                  m_524;                    // +0x524
++    long                  m_528;                    // +0x528
+     CSoundOutput00c6afc0();
+ };
+ 
+ CSoundOutput00c6afc0::CSoundOutput00c6afc0()
+     : m_524(0), m_528(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b9584_CVtable012b9584_00c69870.cpp b/rebuild/src/compiled/00/c6/CVtable012b9584_CVtable012b9584_00c69870.cpp
+index 07743dd789..d1c00332a2 100644
+--- a/rebuild/src/compiled/00/c6/CVtable012b9584_CVtable012b9584_00c69870.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b9584_CVtable012b9584_00c69870.cpp
+@@ -1,37 +1,8 @@
+-// CVtable_012b9584::~CVtable_012b9584() -- destructor of the 0x1c-byte sound-format record the libpk reverb (+0x28) and the sound output (+0x234) embed: nothing of its own, so only the inline CSoundFormatBase destructor runs (vtable 0x012B89C4)
+-// Leaf: ??1CVtable_012b9584@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69870, 7 bytes (`mov dword ptr [ecx], 0x012B89C4 ; ret`, + int3 padding).
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family):
+-//   - the scalar deleting destructor 0x00C698B0 (the only slot of vtable 0x012B9584) calls it, and four EH unwind funclets
+-//     (0x012165BE, 0x0121664E, 0x012166E9, 0x01216719) jump to it; the reverb constructor 0x00C6A650 and the landed
+-//     CSoundOutput constructor 0x00C6AFC0 store 0x012B9584 into their format members (+0x28 / +0x234) after an inline
+-//     CSoundFormatBase (2 channels, 48000 Hz, four zero words);
+-//   - 0x012B89C4 is a one-slot vtable (scalar deleting destructor 0x00C53AE0, which itself re-stores 0x012B89C4): the
+-//     base has a virtual inline destructor, so the derived destructor is virtual (`UAE`).
+-//   The landed CBase::CBase (`??0` leaf over a `T` placeholder) is a propagated label; the module has no RTTI, so the
+-//   landed placeholder class name CVtable_012b9584 (CSoundOutput row) is kept, with CSoundFormatBase for its base.
+-// Shape: the derived destructor's own store of 0x012B9584 is dead (the inline base destructor overwrites it at once) and
+-//   VC7.1 drops it -- the base is not `novtable` (its constructor and deleting destructor store 0x012B89C4).
+-class CSoundFormatBase {                                // vtable 0x012B89C4 (scalar deleting destructor 0x00C53AE0)
+-public:
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
+-    }
+-    virtual ~CSoundFormatBase() { }
+-    long m_channels;                                    // +0x04
+-    long m_sampleRate;                                  // +0x08
+-    long m_0c, m_10, m_14, m_18;                        // +0x0c..+0x18
+-};
+-
+-class CVtable_012b9584 : public CSoundFormatBase {      // vtable 0x012B9584, 0x1c bytes
+-public:
+-    CVtable_012b9584() { }
+-    ~CVtable_012b9584();
+-};
+-
+-CVtable_012b9584::~CVtable_012b9584()
+-{
+-}
++// CFloatReverbConstants::~CFloatReverbConstants() -- destructor
++// Leaf: ??1CFloatReverbConstants@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69870; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Compiler-generated: the type record of CFloatReverbConstants in CODAApiDbg.lib, FloatReverbEngine.obj, lists ~CFloatReverbConstants as compiler-generated; retail agrees: the body stores only the base class table 0x012B89C4, as the compiler's own destructor does here.
++// Allowed for this row by name: EXTRA_RULES, "Five reverb rows by name" (owner, 2026-12-22).
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0.cpp b/rebuild/src/compiled/00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0.cpp
+index e3ff0b71f3..0a89a31ff1 100644
+--- a/rebuild/src/compiled/00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0.cpp
+@@ -1,36 +1,6 @@
+-// CVtable_012b9584::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C69870), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCVtable_012b9584@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C698B0, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 444, the libpk reverb family): the only slot of vtable 0x012B9584 (stored by the reverb constructor 0x00C6A650 for its +0x28 format member and by
+-//   the landed CSoundOutput constructor 0x00C6AFC0 for its +0x234 one); it calls the destructor 0x00C69870, which
+-//   leaves the CSoundFormatBase vtable 0x012B89C4 (that class's own scalar deleting destructor is 0x00C53AE0). The
+-//   module has no RTTI, so the landed placeholder name CVtable_012b9584 (CSoundOutput row) is kept.
+-//   The reverb parts have no class allocator (the CRT's 0x00BFE9BC, as CDspGain's 0x00C696A0). The landed
+-//   CLandscapeBackgroundPatch vector deleting destructor is a propagated label over a placeholder; descriptive names
+-//   (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+-//   destructor stays an out-of-line call.
+-class CSoundFormatBase {                                // vtable 0x012B89C4 (scalar deleting destructor 0x00C53AE0)
+-public:
+-    CSoundFormatBase()
+-    {
+-        m_sampleRate = 48000;
+-        m_channels = 2;
+-        m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0;
+-    }
+-    virtual ~CSoundFormatBase() { }
+-    long m_channels;                                    // +0x04
+-    long m_sampleRate;                                  // +0x08
+-    long m_0c, m_10, m_14, m_18;                        // +0x0c..+0x18
+-};
+-
+-class CVtable_012b9584 : public CSoundFormatBase {      // vtable 0x012B9584, 0x1c bytes
+-public:
+-    CVtable_012b9584() { }
+-    ~CVtable_012b9584();                                // 0x00C69870
+-};
+-
+-CVtable_012b9584* Create_CVtable_012b9584()
+-{
+-    return new CVtable_012b9584;
+-}
++// CFloatReverbConstants::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatReverbConstants@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C698B0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp b/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
+index 44ef790511..2d7fc2f2ee 100644
+--- a/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
++++ b/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
+@@ -1,36 +1,6 @@
+-// Leaf: ?Configure@BufferState@@QAE_NPBUConfiguration@@@Z
+-// 00c6a8b0 catalog BeginScript/CQ_GuildTrainingSkillScript is generated, unverified.
+-// Vendor naming wave V1 (one address, one name): 0x00C75000 ?Detach@CStereoDelayLine@@QAEXXZ (was ?Reset@ResetState@@QAEXXZ); superseded by NF109 below
+-// Vendor naming (NF109, q11607): the +0x25c member is the shared-header GameCODA 2.10 CFloatDiffuser (CodeView CFloatReverbDspEngine::m_diffuser; was the local
+-//   CStereoDelayLine / CDelayLine stand-ins): binds ?Release@CFloatDiffuser@@QAEXXZ 0x00C75000 (SDK CodeView spellings; see those rows).
+-// Inferred BufferState::Configure: compare cached6 configuration words, reset scratch,
+-// release old allocation, copy10 words, query output size, allocate16-aligned storage,
+-// build it and mark ready. All names are descriptive; no recovered owner/header available.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATDIFFUSER_RELEASE
+-#include "engine/CFloatDiffuser.h"
+-struct Configuration {unsigned long Ignored,A,B,C,D,E,F,G,H,I,J;};
+-struct Backend {virtual void Begin()=0;};
+-extern Backend* Backend_0143ccdc;extern int CacheEnabled_0143cce0;
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-void* __cdecl AllocateStorage(unsigned long); //00c3c360
+-struct BufferState {
+- unsigned char BeforeCurrent[0x18];int Current;unsigned char BeforeSaved[4];int Saved;
+- unsigned char BeforeConfig[8];unsigned long A,B,C,D,E,F,G,H,I,J;
+- unsigned char BeforeReset[0x25c-0x54];CFloatDiffuser Scratch;void* Allocation;void* Aligned;
+- unsigned char BeforeReady[0x294-0x288];bool Ready;
+- bool ReallocateStateBuffers(); //00c775e0; inferred name: reallocates3 equal zeroed byte buffers
+- void Build(const Configuration*,void*,unsigned long*); //00c6a460
+- bool Configure(const Configuration*);
+-};
+-bool BufferState::Configure(const Configuration* in){
+- if(CacheEnabled_0143cce0>0&&in->B==B&&in->A==A&&in->C==C&&in->D==D&&in->E==E&&in->F==F)return true;
+- Ready=false;Scratch.Release();if(Allocation){CodaFree(Allocation);Allocation=0;}
+- A=in->A;B=in->B;C=in->C;D=in->D;E=in->E;F=in->F;G=in->G;H=in->H;I=in->I;J=in->J;
+- Backend_0143ccdc->Begin();
+- if(!ReallocateStateBuffers())return false;
+- unsigned long size=0;Build(in,0,&size);Allocation=AllocateStorage(size+15);
+- if(!Allocation)return false;
+- Aligned=(void*)(((unsigned long)Allocation+15)&~15UL);Build(in,Aligned,&size);
+- Saved=Current;Current=-1;Ready=true;return true;
+-}
+\ No newline at end of file
++// CFloatReverbDspEngine::Create(CFloatReverbConstants*) -- allocate the buffers for new constants
++// Leaf: ?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6A8B0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
++// Option S member of 00c6a650. Build and link only one production object.
++#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp
+index d1fcaa1ccb..a7c14e53f2 100644
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c69990(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c69990(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CFloatLongReverbModule::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatLongReverbModule@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C75590; name: GameCODA SDK 2.10 CODAApi.lib FloatLongReverb.obj.
++// Option S member of 00c75980. Build and link only one production object.
++#include "../src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
+index 5a76a33674..058e09072c 100644
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
+@@ -1,9 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c775a0(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c775a0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CReverbDspEngine::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCReverbDspEngine@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77650; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp b/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
+index c1afc0b1d8..aaf70a63d0 100644
+--- a/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
++++ b/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
+@@ -1,41 +1,6 @@
+-// CMixerStream::AllocatePlanes() -- (re)allocate the stream's three equal byte planes as one zeroed block of 3 * planeSize bytes; false when the allocation fails
+-// Leaf: ?AllocatePlanes@CMixerStream@@QAE_NXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C775E0, length 109 bytes (+ int3 padding), plain `ret`, bool in al.
+-// Callees: the libpk allocator wrappers MixerAlloc 0x00C3C360 / CodaFree 0x00C3C370 (__cdecl, `add esp,4`; both
+-// forward to hooks at 0x0139C97C / 0x0139C980). Caller: the software mixer's stream setup at 0x00C6A96F (`mov
+-// ecx,esi`), which tests al and bails out on false.
+-// Library: libpk software mixer (no PDB/RTTI); class and member names are descriptive. The manifest's
+-// "CTCHeroStats_NotifyObservers" is a guess with no relation to the body.
+-// Shape: the old block is freed and all three plane pointers cleared before the new allocation; the result is
+-// stored before its null test (`mov [esi+4],edi` between `test` and `jne`); the size is re-read once after the call
+-// for both plane offsets and the memset intrinsic (`rep stosd` + `rep stosb` on edi = the block).
+-#include <string.h>
+-
+-void* __cdecl MixerAlloc(unsigned long size);      // 0x00C3C360
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-
+-struct CMixerStream {
+-    unsigned char _unk00[4];
+-    unsigned char* m_pPlaneA;                      // +0x04 owns the block
+-    unsigned char* m_pPlaneB;                      // +0x08 = A + planeSize
+-    unsigned char* m_pPlaneC;                      // +0x0c = A + 2 * planeSize
+-    unsigned long m_planeSize;                     // +0x10 bytes per plane
+-    bool AllocatePlanes();
+-};
+-
+-bool CMixerStream::AllocatePlanes()
+-{
+-    if (m_pPlaneA != 0) {
+-        CodaFree(m_pPlaneA);
+-        m_pPlaneA = 0;
+-        m_pPlaneB = 0;
+-        m_pPlaneC = 0;
+-    }
+-    m_pPlaneA = (unsigned char*)MixerAlloc(m_planeSize * 3);
+-    if (m_pPlaneA == 0)
+-        return false;
+-    m_pPlaneB = m_pPlaneA + m_planeSize;
+-    m_pPlaneC = m_pPlaneA + m_planeSize * 2;
+-    memset(m_pPlaneA, 0, m_planeSize * 3);
+-    return true;
+-}
+\ No newline at end of file
++// CReverbDspEngine::CreateParameterBuffers() -- allocate and clear the three parameter blocks
++// Leaf: ?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C775E0; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp b/rebuild/src/compiled/00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp
+index 19f719a92a..9c5bde12ac 100644
+--- a/rebuild/src/compiled/00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp
++++ b/rebuild/src/compiled/00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp
+@@ -1,36 +1,8 @@
+-// CReverbDiffuserStage::CReverbDiffuserStage() -- EH-framed constructor of one all-pass stage of the libpk reverb's diffuser: the CReverbDspProcessor base (0x00C74420, EH state 0), the stage vtable 0x012BF07C, then its CDspGain member at +0x10 (inline: a second CReverbDspProcessor construction and the gain vtable 0x012B9578)
+-// Leaf: ??0CReverbDiffuserStage@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatLongReverbModule::CFloatLongReverbModule() -- constructor
++// Leaf: ??0CFloatLongReverbModule@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C75530, 84 bytes, thiscall, returns `this`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC698D0/0xC75530 = CReverbFilterTap/CReverbDiffuserStage ctors"):
+-//   - the diffuser constructor 0x00C75980 passes this with the destructor 0x00C69990 to `__ehvec_ctor` for its two 0x28-byte
+-//     stages at +0x40; agent444's landed CReverbDiffuser::Reset 0x00C75670 / Process 0x00C75A20 work on the same stages
+-//     (delay memory +4, size +8, position +0xc, CDspGain +0x10, line index +0x24);
+-//   - 0x012BF07C's only slot is the scalar deleting destructor 0x00C75590 (around 0x00C69990).
+-//   The landed CAIStateGroupBehaviour name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbDiffuserStage : public CReverbDspProcessor {        // vtable 0x012BF07C, 0x28 bytes
+-public:
+-    CReverbDiffuserStage();                             // 0x00C75530
+-    float*       m_data;                                // +0x04 delay memory (from the reverb's pool)
+-    unsigned int m_size;                                // +0x08
+-    unsigned int m_pos;                                 // +0x0c
+-    CDspGain     m_gain;                                // +0x10
+-    unsigned int m_index;                               // +0x24 line index
+-};
+-
+-CReverbDiffuserStage::CReverbDiffuserStage()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C75530; name: GameCODA SDK 2.10 CODAApi.lib FloatLongReverb.obj.
++// Compiler-generated: the type record of CFloatLongReverbModule in CODAApiDbg.lib, FloatReverbEngine.obj, lists CFloatLongReverbModule() as compiler-generated; retail agrees: the body constructs the base and the filter and stores the class table, nothing else.
++// Allowed for this row by name: EXTRA_RULES, "Five reverb rows by name" (owner, 2026-12-22).
++// Option S member of 00c75980. Build and link only one production object.
++#include "../src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp b/rebuild/src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp
+index c00590cf43..994174eccf 100644
+--- a/rebuild/src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp
++++ b/rebuild/src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp
+@@ -1,53 +1,15 @@
+-// CReverbDiffuser::CReverbDiffuser() -- EH-framed constructor of the libpk reverb's diffuser: the CReverbDspProcessor base (0x00C74420, EH state 0), the diffuser vtable 0x012BF080, three CDspGains at +4 (`__ehvec_ctor`: 0x00C69660 / 0x00C69680, state 1), two CReverbDiffuserStages at +0x40 (`__ehvec_ctor`: 0x00C75530 / 0x00C69990), and no configuration yet (+0x90 = 0)
+-// Leaf: ??0CReverbDiffuser@@QAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
++// CFloatLongReverb::CFloatLongReverb() -- constructor of GameCODA's long reverb: three filters and two delay modules (SDK 2.10 FloatLongReverb.obj)
++// Leaf: ??0CFloatLongReverb@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C75980, 127 bytes, thiscall, returns `this`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC75980 = CReverbDiffuser ctor"):
+-//   - 0x012BF080 is agent444's CReverbDiffuser vtable (slot 0: scalar deleting destructor 0x00C75A00 around the
+-//     destructor 0x00C6A340, freeing with the CRT's 0x00BFE9BC); agent444's landed Reset 0x00C75670 / Process 0x00C75A20
+-//     use the three gains at +4 and the two stages at +0x40, and the configuration pointer +0x90;
+-//   - its caller is the reverb constructor 0x00C6A650 (vtable 0x012B9594), for the +0x144 member that Reset 0x00C69C3F
+-//     resets;
+-//   - the element constructors and destructors are CDspGain's (0x00C69660 / 0x00C69680) and CReverbDiffuserStage's
+-//     (0x00C75530 / 0x00C69990).
+-//   The landed WaypointData name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C75980 (127 bytes, EH-framed; this row). The same translation unit gives the CFloatLongReverbModule constructor 0x00C75530 and
++//   deleting destructor 0x00C75590, and the CFloatLongReverb deleting destructor 0x00C75A00.
++// Names, layout: GameCODA SDK 2.10 (CODAApi.lib symbols, CODAApiDbg.lib type records).
+ #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+ #define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
++#define FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++#include "engine/CFloatLongReverb.h"
+ 
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbDiffuserStage : public CReverbDspProcessor {        // vtable 0x012BF07C, 0x28 bytes
+-public:
+-    CReverbDiffuserStage();                             // 0x00C75530
+-    float*       m_data;                                // +0x04 delay memory (from the reverb's pool)
+-    unsigned int m_size;                                // +0x08
+-    unsigned int m_pos;                                 // +0x0c
+-    CDspGain     m_gain;                                // +0x10
+-    unsigned int m_index;                               // +0x24 line index
+-};
+-
+-struct CReverbConfig;
+-
+-class CReverbDiffuser : public CReverbDspProcessor {             // vtable 0x012BF080, 0x9c bytes
+-public:
+-    CReverbDiffuser();
+-    ~CReverbDiffuser();                                 // 0x00C6A340
+-    CDspGain             m_gains[3];                    // +0x04
+-    CReverbDiffuserStage m_stages[2];                   // +0x40
+-    CReverbConfig*       m_pConfig;                     // +0x90
+-    unsigned int         m_firstIndex;                  // +0x94
+-    unsigned int         m_endIndex;                    // +0x98
+-};
+-
+-CReverbDiffuser::CReverbDiffuser()
+-    : m_pConfig(0)
++CFloatLongReverb::CFloatLongReverb()
++    : m_pRvbConstants(0)
+ {
+ }
+diff --git a/rebuild/src/compiled/00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00.cpp b/rebuild/src/compiled/00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00.cpp
+index e3c7e60b31..515f3fb35c 100644
+--- a/rebuild/src/compiled/00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00.cpp
++++ b/rebuild/src/compiled/00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00.cpp
+@@ -1,49 +1,6 @@
+-// CReverbDiffuser::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C6A340), then the CRT's operator delete (0x00BFE9BC) when bit 0 of the flags is set; returns `this`
+-// Leaf: ??_GCReverbDiffuser@@UAEPAXI@Z
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C75A00, 28 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0x12BF080 = CReverbDiffuser"): slot 0 of agent444's CReverbDiffuser
+-//   vtable 0x012BF080 (stored by CReverbDiffuser::CReverbDiffuser 0x00C75980); it calls the compiler-generated
+-//   CReverbDiffuser::~CReverbDiffuser 0x00C6A340. The reverb parts have no class allocator (the CRT's 0x00BFE9BC, as
+-//   CDspGain's 0x00C696A0). The landed CLandscapeBackgroundPatch vector deleting destructor is a propagated label over a
+-//   placeholder; descriptive names (libpk: no PDB/RTTI).
+-// Shape: the compiler-generated `??_G`, emitted with the vtable by the inline constructor and the factory below; the
+-//   implicit destructor (two `eh vector` loops) stays an out-of-line call.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
+-public:
+-    CDspGain() { }                                      // out of line at 0x00C69660
+-    ~CDspGain() { }                                     // out of line at 0x00C69680
+-    float m_gain[4];                                    // +0x04 running gains
+-};
+-
+-class CReverbDiffuserStage : public CReverbDspProcessor {        // vtable 0x012BF07C, 0x28 bytes
+-public:
+-    CReverbDiffuserStage();                             // 0x00C75530
+-    float*       m_data;                                // +0x04
+-    unsigned int m_size;                                // +0x08
+-    unsigned int m_pos;                                 // +0x0c
+-    CDspGain     m_gain;                                // +0x10
+-    unsigned int m_index;                               // +0x24
+-};
+-
+-struct CReverbConfig;
+-
+-class CReverbDiffuser : public CReverbDspProcessor {             // vtable 0x012BF080, 0x9c bytes (destructor compiler-generated)
+-public:
+-    CReverbDiffuser() : m_pConfig(0) { }                // out of line at 0x00C75980
+-    CDspGain             m_gains[3];                    // +0x04
+-    CReverbDiffuserStage m_stages[2];                   // +0x40
+-    CReverbConfig*       m_pConfig;                     // +0x90
+-    unsigned int         m_firstIndex;                  // +0x94
+-    unsigned int         m_endIndex;                    // +0x98
+-};
+-
+-CReverbDiffuser* Create_CReverbDiffuser()
+-{
+-    return new CReverbDiffuser;
+-}
++// CFloatLongReverb::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
++// Leaf: ??_GCFloatLongReverb@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C75A00; name: GameCODA SDK 2.10 CODAApi.lib FloatLongReverb.obj.
++// Option S member of 00c75980. Build and link only one production object.
++#include "../src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp
+index d795df5280..b6258c83f1 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp
+@@ -1,33 +1,99 @@
+-// CVtable_012bf0c8::CVtable_012bf0c8() -- base constructor (vtable 0x012BF050, lazy global init @ 0x00C74420), then six members cleared in the body before the derived vtable store
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C77440, length 48 bytes.
+-// Callees: base constructor @ 0x00C74420 (manifest label "CRefCountedObject_AddRef" is wrong: it stores vtable 0x012BF050 and
+-// initialises a global on first use). Vtable 0x012BF0C8 has no RTTI locator (a no-RTTI module), hence the CVtable_<va> name;
+-// manifest label "CGameJoystickManager::CGameJoystickManager" is propagated.
+-// Shape: stores +0x10, +0x04, +0x08, +0x0c, byte +0x14, byte +0x24 in that order (not offset order) = body assignments in
+-// source order; all before the vtable store.
+-// Leaf: ??0CVtable_012bf0c8@@QAE@XZ
+-// Naming wave 31 (family libpk): DECISIONS_W30 D7: class key `class` for CVtable_012bf0c8 (was struct); bare Leaf "??0CVtable_012bf0c8" -> the emitted symbol
++// CReverbDspEngine -- GameCODA's base of the reverb engines: three parameter blocks (current, new, incoming) and the fade between them (SDK 2.10 ReverbDspEngine.obj)
++// Leaf: ??0CReverbDspEngine@@QAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1). One translation unit in the order of the SDK object: StartFading 0x00C77410, StopFading 0x00C77430, the constructor 0x00C77440
++//   (this row, 38 bytes), DestroyParameterBuffers 0x00C77470, Commit 0x00C774A0, Process 0x00C774F0, Clear 0x00C77590, the destructor 0x00C775A0,
++//   CreateParameterBuffers 0x00C775E0, the scalar deleting destructor 0x00C77650. Class table 0x012BF0C8.
++// Names: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj; the bodies have the SDK's bytes with the relocations masked, except the deleting destructor, which
++//   calls the destructor here and has it expanded in the SDK build.
+ #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+ #define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor { public:
+-    long m_first;                                   // +0x04
+-    long m_second;                                  // +0x08
+-    long m_third;                                   // +0x0c
+-    long m_count;                                   // +0x10
+-    bool m_active;                                  // +0x14
+-    unsigned char _pad15[0xf];                      // +0x15
+-    bool m_dirty;                                   // +0x24
+-    CVtable_012bf0c8();
+-};
+-
+-CVtable_012bf0c8::CVtable_012bf0c8()
+-{
+-    m_count = 0;
+-    m_first = 0;
+-    m_second = 0;
+-    m_third = 0;
+-    m_active = false;
+-    m_dirty = false;
++#define FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++#include <string.h>
++#include "engine/CReverbDspEngine.h"
++#include "engine/CodaMemory.h"
++
++void CReverbDspEngine::StartFading()                    // 0x00C77410
++{
++    m_iFaderToken = 0;
++    m_bIsFading = true;
++    m_iSamplesToFade = 0x200;
++}
++
++void CReverbDspEngine::StopFading()                     // 0x00C77430
++{
++    m_iFaderToken = -1;
++    m_bIsFading = false;
++    m_iSamplesToFade = -1;
++}
++
++CReverbDspEngine::CReverbDspEngine()                    // 0x00C77440
++{
++    m_uiSizeOfParams = 0;
++    m_pvParams = 0;
++    m_pvParamsNew = 0;
++    m_pvParamsIncoming = 0;
++    m_bIsFading = false;
++    m_bIncomingParameters = false;
++}
++
++void CReverbDspEngine::DestroyParameterBuffers()        // 0x00C77470
++{
++    if (m_pvParams) {
++        CodaFree(m_pvParams);
++        m_pvParams = 0;
++        m_pvParamsNew = 0;
++        m_pvParamsIncoming = 0;
++    }
++}
++
++void CReverbDspEngine::Commit(void* params, bool immediate)   // 0x00C774A0
++{
++    if (immediate) {
++        memcpy(m_pvParams, params, m_uiSizeOfParams);
++    } else {
++        memcpy(m_pvParamsIncoming, params, m_uiSizeOfParams);
++        m_bIncomingParameters = true;
++    }
++}
++
++bool CReverbDspEngine::Process(void* input, bool active, void** outputs, unsigned int count)   // 0x00C774F0
++{
++    if (m_bIncomingParameters && !m_bIsFading) {
++        memcpy(m_pvParamsNew, m_pvParamsIncoming, m_uiSizeOfParams);
++        m_bIncomingParameters = false;
++        StartFading();
++    }
++    bool result = ProcessReverb(input, active, outputs, count);
++    if (m_bIsFading) {
++        m_iSamplesToFade -= count;
++        if (m_iSamplesToFade <= 0) {
++            if (++m_iFaderToken == (int)m_uiNumComponents)
++                StopFading();
++            else
++                m_iSamplesToFade = 0x200;
++        }
++    }
++    return result;
++}
++
++void CReverbDspEngine::Clear()                          // 0x00C77590
++{
++}
++
++CReverbDspEngine::~CReverbDspEngine()                   // 0x00C775A0
++{
++    DestroyParameterBuffers();
++}
++
++bool CReverbDspEngine::CreateParameterBuffers()         // 0x00C775E0
++{
++    DestroyParameterBuffers();
++    m_pvParams = CodaMalloc(m_uiSizeOfParams * 3);
++    if (!m_pvParams)
++        return false;
++    m_pvParamsNew = (unsigned char*)m_pvParams + m_uiSizeOfParams;
++    m_pvParamsIncoming = (unsigned char*)m_pvParams + m_uiSizeOfParams * 2;
++    memset(m_pvParams, 0, m_uiSizeOfParams * 3);
++    return true;
+ }
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0.cpp
+index ef04876ed2..e5cea28758 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0.cpp
+@@ -1,62 +1,6 @@
+-// CVtable_012bf0c8::~CVtable_012bf0c8() -- destructor of the libpk DSP effects' settings-block base: release the settings blocks (ReleaseBlock inlined), then ~CReverbDspProcessor
+-// Leaf: ??1CVtable_012bf0c8@@UAE@XZ
+-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
+-//   CODAApi.lib, ReverbDspModule.obj)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C775A0, 54 bytes, thiscall, tail `jmp ~CReverbDspProcessor`.
+-// Identity: it stores vtable 0x012BF0C8 first (no RTTI: libpk), the vtable the landed ctor 0x00C77440 stores; its callers are
+-//   that vtable's slot-0 `??_G` 0x00C77650, the landed ~CReverbProcessor 0x00C6A780 (its base-class tail) and two EH unwind
+-//   funclets (0x012165B3 / 0x01216643) of derived constructors. The landed CReverbProcessor / CommitAndProcess sources declare
+-//   it `virtual ~CVtable_012bf0c8();  // 0x00C775A0`; libpk has no PDB, so the class keeps the landed vtable name
+-//   (descriptive). The catalog label "CTCInventoryItem::OnDie" is propagated.
+-// Callees: CCodaObjectBase::operator delete 0x00C3C370 (the libpk free hook, ??3CCodaObjectBase@@SAXPAX@Z), CReverbDspProcessor::~CReverbDspProcessor
+-//   0x00C74450 (vtable 0x012BF050; the shared-table release).
+-// Shape: user destructor `{ ReleaseBlock(); }` with ReleaseBlock a plain member defined above it in the same file: VC7.1 expands
+-//   it here (0x00C77470 is its out-of-line copy, which this TU's COMDAT also grades RELOCATION_MATCH), scheduling the vptr store
+-//   between the member test and its branch.
+-// Layout: the landed CommitAndProcess 0x00C774F0 model (+0x04 settings, +0x08 target, +0x0C pending, +0x10 size, +0x14 blending,
+-//   +0x18 step, +0x1C countdown, +0x20 step count, +0x24 dirty).
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CCodaObjectBase {                                       // the libpk root: its allocator hooks
+-public:
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
+-};
+-
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();
+-    virtual void SetSettings(const void* settings, bool immediate);   // slot 1: 0x00C774A0
+-    virtual bool CommitAndProcess_00c774f0(const float* dry, bool active, const float* const* inputs, unsigned long count);   // slot 2
+-    virtual void v03();                                 // slot 3 (0x00C77590)
+-    virtual bool Process(const float* dry, bool active, const float* const* inputs, unsigned long count) = 0;   // slot 4
+-    void ReleaseBlock();                                // 0x00C77470
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by SetSettings
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    long          m_blendStep;                          // +0x18
+-    long          m_blendCountdown;                     // +0x1c
+-    long          m_blendSteps;                         // +0x20
+-    bool          m_dirty;                              // +0x24
+-};
+-
+-void CVtable_012bf0c8::ReleaseBlock()
+-{
+-    if (m_pSettings) {
+-        CodaFree(m_pSettings);
+-        m_pSettings = 0;
+-        m_pTargetSettings = 0;
+-        m_pPendingSettings = 0;
+-    }
+-}
+-
+-CVtable_012bf0c8::~CVtable_012bf0c8()
+-{
+-    ReleaseBlock();
+-}
++// CReverbDspEngine::~CReverbDspEngine() -- destructor
++// Leaf: ??1CReverbDspEngine@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C775A0; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0.cpp
+index 6f053cc1a4..28c31f6f55 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0.cpp
+@@ -1,61 +1,6 @@
+-// CVtable_012bf0c8::CommitAndProcess_00c774f0(const float* dry, bool active, const float* const* inputs, unsigned long count) -- vtable slot 2 of the DSP effects' settings-block base: when settings are pending and no blend is running, copy the pending block over the target block and start a blend (step 0, countdown 0x200 samples); run the effect's per-block Process (slot 4); while blending, count the block's samples off the countdown and at zero advance the blend step, ending the blend (step and countdown -1) after the last step; returns Process's result
+-// Leaf: ?CommitAndProcess_00c774f0@CVtable_012bf0c8@@UAE_NPBM_NPBQBMK@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C774F0, 160 bytes, thiscall `ret 10h` (`this` in ebp; Process's bool stays in al).
+-// Identity: slot 2 of the settings-block base vtable 0x012BF0C8 (xref 0x012BF0D0) and, inherited, of the reverb's CReverbProcessor
+-//   vtable 0x012B9594 (xref 0x012B959C), the "commit-and-process" slot the landed CReverbProcessor::Process 0x00C6A5D0 documents;
+-//   slot 4 is that pure per-block Process(dry, active, inputs, count). libpk has no PDB/RTTI: the class keeps the landed vtable
+-//   name, the method name is descriptive. Catalogued as gap-scan sub_00c774f0.
+-// Layout: the landed CVtable_012bf0c8 model (0x00C774A0 SetSettings): target settings +0x08, pending +0x0C, size +0x10, blending
+-//   +0x14, dirty +0x24; plus the blend step +0x18, countdown +0x1C and step count +0x20 used here.
+-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+-#pragma intrinsic(memcpy)
+-
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CVtable_012bf0c8 : public CDspObject {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    virtual void SetSettings(const void* settings, bool immediate);   // slot 1: 0x00C774A0
+-    virtual bool CommitAndProcess_00c774f0(const float* dry, bool active, const float* const* inputs, unsigned long count);   // slot 2
+-    virtual void v03();                                 // slot 3 (0x00C77590; reverb 0x00C69B60)
+-    virtual bool Process(const float* dry, bool active, const float* const* inputs, unsigned long count) = 0;   // slot 4
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by SetSettings
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    long          m_blendStep;                          // +0x18
+-    long          m_blendCountdown;                     // +0x1c samples left in this step
+-    long          m_blendSteps;                         // +0x20
+-    bool          m_dirty;                              // +0x24 pending settings to commit
+-};
+-
+-bool CVtable_012bf0c8::CommitAndProcess_00c774f0(const float* dry, bool active, const float* const* inputs, unsigned long count)
+-{
+-    if (m_dirty && !m_blending) {
+-        memcpy(m_pTargetSettings, m_pPendingSettings, m_settingsSize);
+-        m_dirty = false;
+-        m_blendStep = 0;
+-        m_blending = true;
+-        m_blendCountdown = 0x200;
+-    }
+-    bool result = Process(dry, active, inputs, count);
+-    if (m_blending) {
+-        m_blendCountdown -= count;
+-        if (m_blendCountdown <= 0) {
+-            if (++m_blendStep == m_blendSteps) {
+-                m_blendStep = -1;
+-                m_blending = false;
+-                m_blendCountdown = -1;
+-            } else {
+-                m_blendCountdown = 0x200;
+-            }
+-        }
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// CReverbDspEngine::Process(void*, bool, void**, unsigned int) -- run ProcessReverb and advance the fade
++// Leaf: ?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C774F0; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_ReleaseBlock_00c77470.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_ReleaseBlock_00c77470.cpp
+index 056ace280f..a48cbe0df0 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_ReleaseBlock_00c77470.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_ReleaseBlock_00c77470.cpp
+@@ -1,62 +1,6 @@
+-// CVtable_012bf0c8::ReleaseBlock() -- free the libpk DSP effect's settings blocks through the library allocator and forget all three block pointers
+-// Leaf: ?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77470, 42 bytes (int3 padding before at 0x00C7746A..F after the ctor 0x00C77440, and
+-//   0x00C7749A..F after it), thiscall, `if (+4) { free(+4); +4 = +8 = +0xC = 0; }`, plain `ret`.
+-// Identity (descriptive; libpk has no PDB and no RTTI, so the landed reverb-family spelling is kept): the out-of-line copy of the
+-//   settings-block base's ReleaseBlock -- (1) its callers are CReverbProcessor::Shutdown 0x00C6A3D0 and ~CReverbProcessor
+-//   0x00C6A780 (mid-body calls on `this`, the CVtable_012bf0c8 base at offset 0), (2) ~CVtable_012bf0c8 0x00C775A0 expands the same
+-//   body inline right after its vptr store (chunk 699, whose TU COMDAT of this function graded RELOCATION_MATCH against this row),
+-//   (3) it sits in that class's TU between the ctor 0x00C77440 and slot 1 SetSettings 0x00C774A0, and touches exactly the three
+-//   settings pointers CommitAndProcess 0x00C774F0 / SetSettings use. Not a destructor (no vtable store) and not
+-//   CLandscapeBackgroundPatch::ClearTextures (the forge label is propagated; no engine class is involved).
+-// Callee: CCodaObjectBase::operator delete 0x00C3C370 (`push [esp+4] ; call [0x0139C980]`, the libpk free hook; the spelling the landed
+-//   ~CVtable_012bf0c8 0x00C775A0 binds after naming wave 31, descriptive).
+-// Shape: a plain non-inline member defined in the class's file (VC7.1 inlines it into the dtor on its own, chunk 699); this
+-//   source is that file's class block: ctor/virtuals declared, ReleaseBlock and the user dtor `{ ReleaseBlock(); }` defined.
+-// Layout: the landed CommitAndProcess 0x00C774F0 / ~CVtable_012bf0c8 0x00C775A0 model (+0x04 settings, +0x08 target, +0x0C pending,
+-//   +0x10 size, +0x14 blending, +0x18 step, +0x1C countdown, +0x20 step count, +0x24 dirty; 0x28 bytes).
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CCodaObjectBase {                                       // the libpk root: its allocator hooks
+-public:
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
+-};
+-
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();
+-    virtual void SetSettings(const void* settings, bool immediate);   // slot 1: 0x00C774A0
+-    virtual bool CommitAndProcess_00c774f0(const float* dry, bool active, const float* const* inputs, unsigned long count);   // slot 2
+-    virtual void v03();                                 // slot 3 (0x00C77590)
+-    virtual bool Process(const float* dry, bool active, const float* const* inputs, unsigned long count) = 0;   // slot 4
+-    void ReleaseBlock();                                // 0x00C77470
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by SetSettings
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    long          m_blendStep;                          // +0x18
+-    long          m_blendCountdown;                     // +0x1c
+-    long          m_blendSteps;                         // +0x20
+-    bool          m_dirty;                              // +0x24
+-};
+-
+-void CVtable_012bf0c8::ReleaseBlock()
+-{
+-    if (m_pSettings) {
+-        CodaFree(m_pSettings);
+-        m_pSettings = 0;
+-        m_pTargetSettings = 0;
+-        m_pPendingSettings = 0;
+-    }
+-}
+-
+-CVtable_012bf0c8::~CVtable_012bf0c8()
+-{
+-    ReleaseBlock();
+-}
+\ No newline at end of file
++// CReverbDspEngine::DestroyParameterBuffers() -- free the three parameter blocks
++// Leaf: ?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77470; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_SetSettings_00c774a0.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_SetSettings_00c774a0.cpp
+index f139f73a55..3df1606cbf 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_SetSettings_00c774a0.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_SetSettings_00c774a0.cpp
+@@ -1,40 +1,6 @@
+-// CVtable_012bf0c8::SetSettings(const void* settings, bool immediate) -- copy a DSP effect's settings block in: straight into the current block when immediate, else into the pending block and flag it for the next commit
+-// Leaf: ?SetSettings@CVtable_012bf0c8@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C774A0, 67 bytes, thiscall, ret 8. No callees (memcpy is the
+-//   rep movsd / rep movsb intrinsic).
+-// Identity: slot 1 of the settings-block base vtable 0x012BF0C8 (xref 0x012BF0CC) and, inherited, of the reverb's
+-//   CReverbProcessor vtable 0x012B9594 (xref 0x012B9598); the landed CReverbProcessor ctor 0x00C6A650 models the base:
+-//   current settings +4, target +8, pending +0xc ("queued by slot 1 (0x00C774A0)"), block size +0x10, dirty flag +0x24.
+-//   libpk has no PDB/RTTI: the class keeps the landed vtable name, the method name is descriptive.
+-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+-#pragma intrinsic(memcpy)
+-
+-class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
+-public:
+-    CDspObject();                                       // 0x00C74420
+-    virtual ~CDspObject();                              // 0x00C74450
+-};
+-
+-class CVtable_012bf0c8 : public CDspObject {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();                        // 0x00C775A0
+-    virtual void SetSettings(const void* settings, bool immediate);   // slot 1
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued here
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    unsigned char _pad15[0x24 - 0x15];
+-    bool          m_dirty;                              // +0x24 pending settings to commit
+-};
+-
+-void CVtable_012bf0c8::SetSettings(const void* settings, bool immediate)
+-{
+-    if (immediate) {
+-        memcpy(m_pSettings, settings, m_settingsSize);
+-    } else {
+-        memcpy(m_pPendingSettings, settings, m_settingsSize);
+-        m_dirty = true;
+-    }
+-}
+\ No newline at end of file
++// CReverbDspEngine::Commit(void*, bool) -- take new parameters, at once or by a fade
++// Leaf: ?Commit@CReverbDspEngine@@UAEXPAX_N@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C774A0; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_StartBlend_00c77410.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_StartBlend_00c77410.cpp
+index a04eb63e77..e451ed86c2 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_StartBlend_00c77410.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_StartBlend_00c77410.cpp
+@@ -1,34 +1,6 @@
+-// CVtable_012bf0c8::StartBlend() -- start a settings blend: step 0, blending, countdown 0x200 samples
+-// Leaf: ?StartBlend@CVtable_012bf0c8@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77410, 19 bytes, thiscall `ret`: `mov [ecx+18h],0 ; mov byte ptr [ecx+14h],1 ; mov [ecx+1Ch],200h`.
+-// Identity: no reference (an out-of-line copy of an inline member) in the settings-block base's TU, right before its constructor
+-//   0x00C77440 (StartBlend 0x00C77410, StopBlend 0x00C77430, then the ctor, ReleaseBlock 0x00C77470, SetSettings 0x00C774A0,
+-//   CommitAndProcess 0x00C774F0). The body is the blend start CommitAndProcess 0x00C774F0 expands when it copies a pending block over the target (`m_blendStep = 0; m_blending = true; m_blendCountdown = 0x200;`, same three stores in the same order); the fields are the landed CVtable_012bf0c8 model's (blending +0x14,
+-//   blend step +0x18, countdown +0x1C). libpk has no PDB/RTTI: the class keeps the landed vtable name, the method is descriptive.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();
+-    void StartBlend();                                  // 0x00C77410
+-    void StopBlend();                                   // 0x00C77430
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by SetSettings
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    long          m_blendStep;                          // +0x18
+-    long          m_blendCountdown;                     // +0x1c
+-    long          m_blendSteps;                         // +0x20
+-    bool          m_dirty;                              // +0x24
+-};
+-
+-void CVtable_012bf0c8::StartBlend()
+-{
+-    m_blendStep = 0;
+-    m_blending = true;
+-    m_blendCountdown = 0x200;
+-}
+\ No newline at end of file
++// CReverbDspEngine::StartFading() -- start the fade to the new parameters
++// Leaf: ?StartFading@CReverbDspEngine@@AAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77410; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/CVtable012bf0c8_StopBlend_00c77430.cpp b/rebuild/src/compiled/00/c7/CVtable012bf0c8_StopBlend_00c77430.cpp
+index 53d849b685..c7b193d80b 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012bf0c8_StopBlend_00c77430.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012bf0c8_StopBlend_00c77430.cpp
+@@ -1,34 +1,6 @@
+-// CVtable_012bf0c8::StopBlend() -- end the settings blend: step -1, not blending, countdown -1
+-// Leaf: ?StopBlend@CVtable_012bf0c8@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77430, 14 bytes, thiscall `ret`: `or eax,-1 ; mov [ecx+18h],eax ; mov byte ptr [ecx+14h],0 ; mov [ecx+1Ch],eax`.
+-// Identity: no reference (an out-of-line copy of an inline member) in the settings-block base's TU, right before its constructor
+-//   0x00C77440 (StartBlend 0x00C77410, StopBlend 0x00C77430, then the ctor, ReleaseBlock 0x00C77470, SetSettings 0x00C774A0,
+-//   CommitAndProcess 0x00C774F0). The body is the blend end CommitAndProcess 0x00C774F0 expands after the last step (`m_blendStep = -1; m_blending = false; m_blendCountdown = -1;`, same stores in the same order); the fields are the landed CVtable_012bf0c8 model's (blending +0x14,
+-//   blend step +0x18, countdown +0x1C). libpk has no PDB/RTTI: the class keeps the landed vtable name, the method is descriptive.
+-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+-
+-class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+-public:
+-    CVtable_012bf0c8();                                 // 0x00C77440
+-    virtual ~CVtable_012bf0c8();
+-    void StartBlend();                                  // 0x00C77410
+-    void StopBlend();                                   // 0x00C77430
+-    void*         m_pSettings;                          // +0x04 current settings
+-    void*         m_pTargetSettings;                    // +0x08 settings being blended to
+-    void*         m_pPendingSettings;                   // +0x0c settings queued by SetSettings
+-    unsigned long m_settingsSize;                       // +0x10 bytes per settings block
+-    bool          m_blending;                           // +0x14
+-    long          m_blendStep;                          // +0x18
+-    long          m_blendCountdown;                     // +0x1c
+-    long          m_blendSteps;                         // +0x20
+-    bool          m_dirty;                              // +0x24
+-};
+-
+-void CVtable_012bf0c8::StopBlend()
+-{
+-    m_blendStep = -1;
+-    m_blending = false;
+-    m_blendCountdown = -1;
+-}
+\ No newline at end of file
++// CReverbDspEngine::StopFading() -- end the fade
++// Leaf: ?StopFading@CReverbDspEngine@@AAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77430; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c77590_00c77590.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c77590_00c77590.cpp
+index d7b60c7191..afaae4c7da 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c77590_00c77590.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c77590_00c77590.cpp
+@@ -1,9 +1,6 @@
+-// Leaf: ?DoNothing_00c77590@T@@QAEXXZ
+-// Name: DoNothing_00c77590 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c77590(); };
+-void T::DoNothing_00c77590() {}
+\ No newline at end of file
++// CReverbDspEngine::Clear() -- empty
++// Leaf: ?Clear@CReverbDspEngine@@UAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77590; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
++// Option S member of 00c77440. Build and link only one production object.
++#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012164e0_012164e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012164e0_012164e0.cpp
+index 3f9089c7e8..ccd052d5d8 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012164e0_012164e0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012164e0_012164e0.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x012164E0 of the reverb part constructor 0x00C698D0 (parent @ 0x00C698D0); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x012164E0 of CFloatShortReverbModule::CFloatShortReverbModule() (parent @ 0x00C698D0); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012164E0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216500_01216500.cpp b/rebuild/src/compiled/01/21/global_Unwind01216500_01216500.cpp
+index 5dafd86b72..09a13a4c49 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216500_01216500.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216500_01216500.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216500 of the reverb part destructor 0x00C69930 (parent @ 0x00C69930); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216500 of CFloatShortReverbModule::~CFloatShortReverbModule() (parent @ 0x00C69930); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216500, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216520_01216520.cpp b/rebuild/src/compiled/01/21/global_Unwind01216520_01216520.cpp
+index b600fd9167..fc6f97803d 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216520_01216520.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216520_01216520.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216520 of the reverb part destructor 0x00C69990 (parent @ 0x00C69990); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216520 of CFloatLongReverbModule::~CFloatLongReverbModule() (parent @ 0x00C69990); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216520, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216540_01216540.cpp b/rebuild/src/compiled/01/21/global_Unwind01216540_01216540.cpp
+index a644c40656..e4b6f8ee5c 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216540_01216540.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216540_01216540.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216540 of the reverb part constructor 0x00C6A280 (parent @ 0x00C6A280); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216540 of CFloatShortReverb::CFloatShortReverb() (parent @ 0x00C6A280); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216540, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216560_01216560.cpp b/rebuild/src/compiled/01/21/global_Unwind01216560_01216560.cpp
+index c09acaa4fe..6deb6a7f68 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216560_01216560.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216560_01216560.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216560 of the reverb part destructor 0x00C6A2E0 (parent @ 0x00C6A2E0); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216560 of CFloatShortReverb::~CFloatShortReverb() (parent @ 0x00C6A2E0); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216560, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216580_01216580.cpp b/rebuild/src/compiled/01/21/global_Unwind01216580_01216580.cpp
+index ee3f191b98..8dea1c8c07 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216580_01216580.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216580_01216580.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216580 of the reverb part destructor 0x00C6A340 (parent @ 0x00C6A340); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216580 of CFloatLongReverb::~CFloatLongReverb() (parent @ 0x00C6A340); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216580, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216588_01216588.cpp b/rebuild/src/compiled/01/21/global_Unwind01216588_01216588.cpp
+index cc4e5660cf..9d7c5008f5 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216588_01216588.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216588_01216588.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216588 of _unattributed::unattributed_CKrakenData00c6a340dtor_00c6a340 (parent @ 0x00C6A340): VC7.1 emits the
++// EH unwind funclet @ 0x01216588 of CFloatLongReverb::~CFloatLongReverb() (parent @ 0x00C6A340): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 22 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165b0_012165b0.cpp b/rebuild/src/compiled/01/21/global_Unwind012165b0_012165b0.cpp
+index 620011c353..15cd5b0afa 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165b0_012165b0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165b0_012165b0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165B0 of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165B0 of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165b8_012165b8.cpp b/rebuild/src/compiled/01/21/global_Unwind012165b8_012165b8.cpp
+index b7759a8759..6ae88f9f98 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165b8_012165b8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165b8_012165b8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165B8 of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165B8 of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165c3_012165c3.cpp b/rebuild/src/compiled/01/21/global_Unwind012165c3_012165c3.cpp
+index 9e6cac60de..39f7c10e58 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165c3_012165c3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165c3_012165c3.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165C3 of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165C3 of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165ce_012165ce.cpp b/rebuild/src/compiled/01/21/global_Unwind012165ce_012165ce.cpp
+index 27296fbcb3..79485b08af 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165ce_012165ce.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165ce_012165ce.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165CE of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165CE of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165dc_012165dc.cpp b/rebuild/src/compiled/01/21/global_Unwind012165dc_012165dc.cpp
+index 30ee4d6696..dc4250ecae 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165dc_012165dc.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165dc_012165dc.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165DC of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165DC of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x2c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165ea_012165ea.cpp b/rebuild/src/compiled/01/21/global_Unwind012165ea_012165ea.cpp
+index 071400e4d2..2afa97588e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165ea_012165ea.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165ea_012165ea.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165EA of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165EA of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x3a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012165f8_012165f8.cpp b/rebuild/src/compiled/01/21/global_Unwind012165f8_012165f8.cpp
+index 0d0180a3d6..d0c1c69ee7 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012165f8_012165f8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012165f8_012165f8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012165F8 of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x012165F8 of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x48 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216606_01216606.cpp b/rebuild/src/compiled/01/21/global_Unwind01216606_01216606.cpp
+index bfffe144f6..c9ebe599e2 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216606_01216606.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216606_01216606.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216606 of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x01216606 of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 24 bytes at +0x56 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121661e_0121661e.cpp b/rebuild/src/compiled/01/21/global_Unwind0121661e_0121661e.cpp
+index 70372d9f39..586f37aabf 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121661e_0121661e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121661e_0121661e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121661E of CTCKraken::CTCKraken_CTCKraken00c6a650ctor_00c6a650 (parent @ 0x00C6A650): VC7.1 emits the
++// EH unwind funclet @ 0x0121661E of CFloatReverbDspEngine::CFloatReverbDspEngine() (parent @ 0x00C6A650): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x6e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216640_01216640.cpp b/rebuild/src/compiled/01/21/global_Unwind01216640_01216640.cpp
+index 54e55f6a92..47557c32a5 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216640_01216640.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216640_01216640.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216640 of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x01216640 of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216648_01216648.cpp b/rebuild/src/compiled/01/21/global_Unwind01216648_01216648.cpp
+index c39592b3ab..de679b93c8 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216648_01216648.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216648_01216648.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216648 of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x01216648 of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216653_01216653.cpp b/rebuild/src/compiled/01/21/global_Unwind01216653_01216653.cpp
+index dc15f9e3f8..72085afcca 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216653_01216653.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216653_01216653.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216653 of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x01216653 of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121665e_0121665e.cpp b/rebuild/src/compiled/01/21/global_Unwind0121665e_0121665e.cpp
+index bf9cbba1bf..f1e65a6811 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121665e_0121665e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121665e_0121665e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121665E of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x0121665E of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121666c_0121666c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121666c_0121666c.cpp
+index 77a2309aa6..dc37d2f401 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121666c_0121666c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121666c_0121666c.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121666C of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x0121666C of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x2c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121667a_0121667a.cpp b/rebuild/src/compiled/01/21/global_Unwind0121667a_0121667a.cpp
+index 36747cd485..d40ec46bde 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121667a_0121667a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121667a_0121667a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121667A of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x0121667A of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x3a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216688_01216688.cpp b/rebuild/src/compiled/01/21/global_Unwind01216688_01216688.cpp
+index 5bf8f38d0c..18ce488269 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216688_01216688.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216688_01216688.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216688 of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x01216688 of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x48 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216696_01216696.cpp b/rebuild/src/compiled/01/21/global_Unwind01216696_01216696.cpp
+index b645ddfcb0..e218916967 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216696_01216696.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216696_01216696.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216696 of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x01216696 of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 24 bytes at +0x56 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012166ae_012166ae.cpp b/rebuild/src/compiled/01/21/global_Unwind012166ae_012166ae.cpp
+index 793d7c107b..343f15a8a4 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012166ae_012166ae.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012166ae_012166ae.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012166AE of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x012166AE of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x6e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012166bc_012166bc.cpp b/rebuild/src/compiled/01/21/global_Unwind012166bc_012166bc.cpp
+index ed5c451eca..667012c585 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012166bc_012166bc.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012166bc_012166bc.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012166BC of CTCKraken::CTCKraken_CTCKraken00c6a780dtor_00c6a780 (parent @ 0x00C6A780): VC7.1 emits the
++// EH unwind funclet @ 0x012166BC of CFloatReverbDspEngine::~CFloatReverbDspEngine() (parent @ 0x00C6A780): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x7c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012167f0_012167f0.cpp b/rebuild/src/compiled/01/21/global_Unwind012167f0_012167f0.cpp
+index 8ef928e130..4fef6bf97b 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012167f0_012167f0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012167f0_012167f0.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x012167F0 of the reverb part constructor 0x00C75530 (parent @ 0x00C75530); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x012167F0 of CFloatLongReverbModule::CFloatLongReverbModule() (parent @ 0x00C75530); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012167F0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216810_01216810.cpp b/rebuild/src/compiled/01/21/global_Unwind01216810_01216810.cpp
+index cf9c321b33..fe2f916df0 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216810_01216810.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216810_01216810.cpp
+@@ -1,9 +1,8 @@
+-// EH unwind funclet @ 0x01216810 of the reverb part constructor 0x00C75980 (parent @ 0x00C75980); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
++// EH unwind funclet @ 0x01216810 of CFloatLongReverb::CFloatLongReverb() (parent @ 0x00C75980); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216810, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216818_01216818.cpp b/rebuild/src/compiled/01/21/global_Unwind01216818_01216818.cpp
+index 1ca9300796..9dc2962cbd 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216818_01216818.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216818_01216818.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216818 of WaypointData::WaypointData_WaypointDatactor_00c75980 (parent @ 0x00C75980): VC7.1 emits the
++// EH unwind funclet @ 0x01216818 of CFloatLongReverb::CFloatLongReverb() (parent @ 0x00C75980): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 22 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

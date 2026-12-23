@@ -1,0 +1,14 @@
+address	field	old	new
+0041c150	Module	_global	CGraphicFrame
+0041c700	Module	_global	CGraphicFrame
+00471c79	Module	_global	std::list<COpinionTransientOffset>
+00471c9a	Module	CNearestBuildingWithProperty	COpinionTransientOffset
+00485125	Module	CTavernTableDef	std::pair<const CWideString,bool>
+004853bd	Module	CTavernTableDef	std::pair<const CWideString,bool>
+005813a0	Module	CTCCameraPointScripted	std
+00581266	Module	_Umove<std	std
+006404b0	Module	CTCInventoryAbilities	CEngineManager
+006405b0	Module	std::list<CUnprovenElement_006405b0*>	std::list<CIEngine*>
+00656d0b	Module	CGameEvent	std::deque<std::pair<CCharString,long> >
+00809210	Module	CThingFilter_NoiseCameFromThing	CThingFilter_ShotFiredByThing
+00c8ea70	CompilerFlags	-	/O2 /Oy /W3 /GS

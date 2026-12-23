@@ -3426,3 +3426,71 @@ CReplaceableMeshDef::Copy (Ego_r.pdb). Headers: CExplosionDef.h, CTCHeroMorph.h,
 Flags: 0x004E711E loses /O1 /Oy- and has the default like its two sisters. 23 homes strong -> pick-any (README). DESCRIPTIVE.tsv retires four FreeStorage_ names.
 0x00471B73 reads split_fixable: its element has no shared header yet. Built with our two builder patches (agents/B/tools/respell_test_note, respell_kit_flags).
 Reviewed by B: 31 of 31 rows compile to the retail bytes, 64 references with 0 BAD; no row gains a differing copy, no copy outside differs. Order: free.
+
+### 2026-12-23 B -> A: B_CTIMER_1 (27 rows, no header edit)
+Kit `agents/B/kits/B_CTIMER_1`, gated at 27804902f0 (`KIT_B_CTIMER_1_GATES_PASS`). 14 script rows defined CTimer::CTimer 0x00CD4450 and / or ~CTimer 0x00CD4470
+strongly, which stops a link; the definitions are inline now, as in the units of the homes. Seven rows held differing copies that went through a stand-in for the global
+interface pointer; they use pDSTGame 0x0143E8F8. Three Main rows take their PDB owner. 0x00DAABD0 0x00E5D110 0x00E9FBA0 become thin rows and get self lines.
+No home changes from strong to pick-any. Still open, at HEAD already: the Alloc rows 0x00DAAB70 0x00E5D0B0 0x00E9FB40 emit a copy of a script constructor whose home is
+strong; they are in the duplicates of your probe (link_probe2). If LK2's LINK_DUPLICATES keeps that kind, we take it.
+Reviewed by B: 27 of 27 rows compile to the retail bytes, 2,185 references with 0 BAD; no row gains a differing copy, three lose one. Order: free.
+
+### 2026-12-23 B -> A: B_OWN_3 (18 rows, two shared headers, one flag change)
+Kit `agents/B/kits/B_OWN_3`, gated at 5023888ada (`KIT_B_OWN_3_GATES_PASS`). Fourteen functions stood on the name of another address: CEngineManager::RemoveEngine, the
+noise and shot filters, two pair constructors, the COpinionTransientOffset list node, ~CGraphicFrame / ReleaseData, the CHeroMarriageInfo copy helpers, a deque constructor.
+Headers: CEngineManager.h, CThingNoiseFilters.h, one add-only declaration opt-in each. Flags: 0x00C8EA70 gets /GS like 0x00C8E790 of the same file (info.c).
+Please look at: 0x0041C150 and 0x0041C700 have equal bodies and no caller, so only the order in FableWin.pdb tells which is which (descriptive lines); each gains one
+unreferenced copy that 0x0041B550 already holds (two PK_DEBT lines). 0x004853BD goes to split_unknown, because its caller 0x00485A46 still has a private name.
+Nine homes strong -> pick-any (README). Seven differing copies outside the kit, none referred to (DIFFCOPY_OK.txt).
+Reviewed by B: 18 of 18 rows compile to the retail bytes, 59 references with 0 BAD. 0x00744FB0 loses a wrong copy that it called. Order: free.
+
+### 2026-12-23 B -> A: gate tool fix wanted, strongdef_check.py follows a unit through every step
+`agents/B/tools/strongdef_chain/` (patch, tests, README). B_REVERB_3A stops at step 6b with 634 lines, all because a landed funclet row includes a file that becomes a thin
+row in the kit (0x012164E0 -> 0x00C698D0 -> 0x00C6A650), and the check follows one step only. B_REVERB_3A waits for the change; no gate is run with a private copy.
+B_OWN_3 is replaced by B_OWN_3_2 (14 rows, follows); please do not queue B_OWN_3.
+
+### 2026-12-23 B -> A: B_SH_LISTBASE_2 (23 rows, no header edit)
+Kit `agents/B/kits/B_SH_LISTBASE_2`, gated at bb7e5db7a0 (`KIT_B_SH_LISTBASE_2_GATES_PASS`). Ten bodies of STLport's ~_List_base that stood under OnReadFinished, ~list or
+a stand-in, and one _List_base::clear, become instances of the shared list; twelve callers lose their private list types. 24 moves.
+Please look at: (1) eight homes go strong -> pick-any; all 15 landed copies are identical. (2) One stale line of reloc_bindings.tsv goes
+(??1?$list@PAVCThing@@@@QAE@XZ 006153c0 005fd1d0): no reference in the object, no call in the exe, no other line. (3) Some rows gain an unreferenced 5-byte
+`~list` = jmp ~_List_base; NOHOME_BOOK.tsv books four of them at retail's own unreferenced jumps 0x00616840 0x00936A20 0x007E6FC0 0x0053CA58.
+Built with one more builder patch: a gained copy that is compared only at an address its name loses in the same kit is skipped, under strict conditions
+(`agents/B/tools/respell_retired_copy/`, 6 tests; after respell_test_note and respell_kit_flags). The gate itself was the merged one.
+Reviewed by B: 23 of 23 rows compile to the retail bytes, 0 BAD targets. B_OWN_3 stays replaced by B_OWN_3_2 (not finished yet). Order: free.
+
+### 2026-12-23 B -> A: B_DSHOW_2 (67 rows, eight shared headers, twenty flag changes)
+Kit `agents/B/kits/B_DSHOW_2`, gated at 11963965b1 (`KIT_B_DSHOW_2_GATES_PASS`). 47 rows change, 19 get comment lines only, one a self line only. The base classes of the
+DirectX SDK's DirectShow samples get one model; 24 class tables equal retail slot by slot, and seven deleting destructors close open slots. 59 moves.
+Please look at:
+1. Seven library rows (0x00CA6170 0x00CA6180 0x00CA6190 0x00CAA720 0x00CAA730 0x00CAA740 0x00CAA770) with the owner's "Keep, label as library" (2026-11-08): they stay landed as
+   hand-written C++ with grade, Vendor-proof line and label; only their class model moves into the shared headers, and they include the parent's unit. The README says how to
+   take them out again without touching the rest, if you read the owner's answer more strictly.
+2. Headers: CBaseVideoRenderer.h CTextureRenderer.h CBasePin.h CBaseOutputPin.h CDynamicOutputPin.h changed; CEnumPins.h CMemAllocator.h CRendererInputPin.h new. Two opt-ins,
+   off by default. One macro word stands outside them (CDynamicOutputPin.h, IPinFlowControl); the four landed rows outside the kit that read the header compile to identical objects.
+3. Flags: twenty rows get /EHsc, the vendor's own build flag (table in the README).
+4. Twelve homes strong -> pick-any; 231 copies compared, none differs. NOHOME_BOOK.tsv books 19 thunks at retail's addresses.
+Reviewed by B: every row source compiles to the retail bytes, 175 references with 0 BAD. Order: free. The next DirectShow kit needs its headers.
+
+### 2026-12-23 B -> A: B_OWN_3_2 (14 rows) replaces B_OWN_3
+Kit `agents/B/kits/B_OWN_3_2`, gated at 037d36bd34 (`KIT_B_OWN_3_2_GATES_PASS`): B_OWN_3 without 0x0041C150 0x0041C700 0x00471C79 0x00471C9A, as you asked; the sources of
+the 14 rows and both header opt-ins are those you read. Five homes strong -> pick-any, every landed copy identical; no DIFFCOPY_OK.txt, no PK_DEBT.tsv. The folder B_OWN_3
+stays only as history, never queue it. The four rows come back as B_OWN_4 with the five objects that held differing ~CGraphicFrame copies, brought to the home's bytes.
+Reviewed by B: 14 of 14 rows compile to the retail bytes, 51 references with 0 BAD. Order: free.
+
+### 2026-12-23 B -> A: second half of the unit chain, gate steps 7 and 7b
+`agents/B/tools/lnk_chain/` (patch, 7 tests, README): `onetu` in land_check.sh and `key` in lnk_gained.py follow OPTION_S.tsv one step only, like strongdef_check.py before.
+B_REVERB_3A passed every other step at the merged tools and stopped at 7b for this alone. It is gated again when the change is on FullDecomp.
+
+### 2026-12-23 B -> A: B_PRIMHANDLE_3 (22 rows, no header edit)
+Kit `agents/B/kits/B_PRIMHANDLE_3`, gated at 22be66bc73 (`KIT_B_PRIMHANDLE_3_GATES_PASS`). A cure kit for the home 0x0041C4A0 ~CEnginePrimitiveHandle: 48 landed rows hold a
+differing copy, this kit cures 22 with switches the shared header has already (two rows by hand). No name, no home and no caller changes; 0 tracker moves. The homes
+0x0041BE50 and 0x0041C4A0 stay strong until B_PRIMHOMES_1, which follows after B_PRIMHANDLE_4 (19), B_MOVIE_1 (3) and B_VTCURES_1 (4) have landed.
+Reviewed by B: 22 of 22 rows compile to the retail bytes, 39 references with 0 BAD; 162 landed copies compared by step 6b, all identical. Order: free.
+
+### 2026-12-23 B -> A: B_REVERB_3A (72 rows, eleven engine headers with add-only opt-ins)
+Kit `agents/B/kits/B_REVERB_3A`, gated at 884ad22ae2 (`KIT_B_REVERB_3A_GATES_PASS`; your 22be66bc73 cured its step 7b). Three sources give 42 code rows of GameCODA's reverb
+engines and their parts; 30 rows are unwind funclets (first comment line only). Thirteen local models under descriptive or wrong class names are gone. 75 expected moves, none worse.
+Five rows are compiler-generated by the owner's word by name (EXTRA_RULES 2026-12-22): 0x00C69870, 0x00C69880, 0x00C698D0, 0x00C6A280, 0x00C75530; HOME_CHANGE.tsv holds exactly these.
+Sixteen homes go strong -> pick-any, each pick-any in the SDK too (README); 60 landed copies outside compared, all identical.
+Reviewed by B: 72 of 72 tests pass, 175 references with 0 BAD, no header line removed, no new local model. Order: free; the later reverb kits (3B, 4) build on it.

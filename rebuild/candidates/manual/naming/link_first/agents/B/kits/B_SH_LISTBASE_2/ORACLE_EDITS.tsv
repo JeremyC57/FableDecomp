@@ -1,0 +1,12 @@
+address	field	old	new
+0053c9bc	name	std::list<NUISystem::CList*>::~list	std::_List_base<NUISystem::CList*>::~_List_base
+006153c0	name	_global::StdList_Clear_006153c0	std::_List_base<CThingMarker*>::~_List_base
+00936910	name	std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>::~list	std::_List_base<CThingDeadCreature*>::~_List_base
+00a16cb0	name	std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>::~list	std::_List_base<std::pair<long,CNavigatorBase const*>>::~_List_base
+0065f1fa	name	_global::StdList_Dtor_0065f1fa	std::_List_base<CIntelligentPointer<CThingObject>>::~_List_base
+0065f300	name	_global::StdList_Dtor_0065f300	std::_List_base<CIntelligentPointer<CThingMarker>>::~_List_base
+00660611	name	_global::StdList_Dtor_00660611	std::_List_base<CCountedPointer<CVillageTaskHorn>>::~_List_base
+005bb5ae	name	_global::StdList_Dtor_005bb5ae	std::_List_base<CDefPointer<CAppearanceModifierDef const>>::~_List_base
+005f8908	name	_global::StdList_Dtor_005f8908	std::_List_base<EHeroAbility>::~_List_base
+005f8197	name	_global::StdList_Clear_005f8197	std::_List_base<EHeroAbility>::clear
+00a17570	name	std::list<CNavQuadTreeMap,std::allocator<CNavQuadTreeMap>>::~list	std::_List_base<CNavQuadTreeMap>::~_List_base

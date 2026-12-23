@@ -1,0 +1,110 @@
+action	symbol	target	witness	note
+delete	??0CCombFilter@@QAE@XZ	00c69880	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69880,00c6a650,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e)
+delete	??0CDspGain@@QAE@XZ	00c69660	00c75980	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69660,00c75980,01216810,01216818)
+delete	??0CReverbDiffuser@@QAE@XZ	00c75980	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a650,00c75980,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216810,01216818)
+delete	??0CReverbDiffuserStage@@QAE@XZ	00c75530	00c75980	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c75530,00c75980,012167f0,01216810,01216818)
+delete	??0CReverbFilterTap@@QAE@XZ	00c698d0	00c6a280	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c698d0,00c6a280,012164e0,01216540)
+delete	??0CReverbProcessor@@QAE@XZ	00c6a650	00c6afc0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a650,00c6afc0,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216710)
+delete	??0CReverbTapBank@@QAE@XZ	00c6a280	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a280,00c6a650,01216540,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e)
+delete	??0CVtable_012bf0c8@@QAE@XZ	00c77440	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a650,00c77440,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e)
+delete	??1CCombFilter@@UAE@XZ	00c698a0	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c698a0,00c6a650,00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CDspGain@@UAE@XZ	00c69680	00c6a340	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69680,00c696a0,00c6a340,00c75980,01216580,01216588,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc,01216810,01216818)
+delete	??1CReverbDelay@@UAE@XZ	00c69740	00c69780	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69740,00c69780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CReverbDiffuser@@QAE@XZ	00c6a340	00c6a780	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CReverbDiffuser@@UAE@XZ	00c6a340	00c75a00	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a340,00c75a00,01216580,01216588)
+delete	??1CReverbDiffuserStage@@UAE@XZ	00c69990	00c6a340	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69990,00c6a340,00c75980,01216520,01216580,01216588,01216810,01216818)
+delete	??1CReverbFilterTap@@UAE@XZ	00c69930	00c6a280	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69930,00c6a280,00c6a2e0,01216500,01216540,01216560)
+delete	??1CReverbPreDelay@@UAE@XZ	00c697c0	00c69800	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c697c0,00c69800,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CReverbProcessor@@UAE@XZ	00c6a780	00c6a9f0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a780,00c6a9f0,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CReverbTapBank@@QAE@XZ	00c6a2e0	00c6a780	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CVtable_012b9584@@UAE@XZ	00c69870	00c698b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69870,00c698b0,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??1CVtable_012bf0c8@@UAE@XZ	00c775a0	00c6a780	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a780,00c775a0,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??_7CCombFilter@@6B@	012b9588	00c69880	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69880)
+delete	??_7CDspGain@@6B@	012b9578	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69660,00c69680,00c698d0,00c69930,00c69990,00c6a650,00c6a780,00c75530,012164e0,01216500,01216520,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc,012167f0)
+delete	??_7CReverbDelay@@6B@	012b957c	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69720,00c69740,00c6a650,00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??_7CReverbDiffuser@@6B@	012bf080	00c75980	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c75980,01216810,01216818)
+delete	??_7CReverbDiffuserStage@@6B@	012bf07c	00c75530	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c75530,012167f0)
+delete	??_7CReverbFilterTap@@6B@	012b958c	00c698d0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c698d0,012164e0)
+delete	??_7CReverbPreDelay@@6B@	012b9580	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c697a0,00c697c0,00c6a650,00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??_7CReverbProcessor@@6B@	012b9594	00c6a650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a650,00c6a780,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??_7CReverbTapBank@@6B@	012b9590	00c6a280	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a280,01216540)
+delete	??_7CSoundFormatBase@@6B@	012b89c4	00c6a780	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69870,00c6a780,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	??_7CVtable_012b9584@@6B@	012b9584	00c6afc0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a650,00c6afc0,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216710)
+delete	??_7CVtable_012bf0c8@@6B@	012bf0c8	00c77440	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c77440,00c775a0)
+delete	?AllocateStorage@@YAPAXK@Z	00c3c360	00c6a8b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?Backend_0143ccdc@@3PAUBackend@@A	0143ccdc	00c6a8b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?Build@BufferState@@QAEXPBUConfiguration@@PAXPAK@Z	00c6a460	00c6a8b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?CLandscapeBackgroundPatch_dtor_00c698a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c698a0	00c699f0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c699f0)
+delete	?CLandscapeBackgroundPatch_dtor_00c69990@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c69990	00c75590	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c75590)
+delete	?CLandscapeBackgroundPatch_dtor_00c6a2e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6a2e0	00c6a3b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a3b0)
+delete	?CacheEnabled_0143cce0@@3HA	0143cce0	00c6a8b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?DoNothing_00c77590@T@@QAEXXZ	00c77590	00c77590	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c77590)
+delete	?Dtor_00c69930@T@@QAEXXZ	00c69930	00c69a10	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c69a10)
+delete	?Dtor_00c775a0@T@@QAEXXZ	00c775a0	00c77650	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c77650)
+delete	?MixerAlloc@@YAPAXK@Z	00c3c360	00c775e0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c775e0)
+delete	?ReallocateStateBuffers@BufferState@@QAE_NXZ	00c775e0	00c6a8b0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ	00c77470	00c6a3d0	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c6a3d0,00c6a780,00c77470,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,012166bc)
+delete	?StartBlend@CVtable_012bf0c8@@QAEXXZ	00c77410	00c77410	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c77410)
+delete	?StopBlend@CVtable_012bf0c8@@QAEXXZ	00c77430	00c77430	respell_batch B_REVERB_3A: every binder of this spelling is respelt (00c77430)
+add	??0CFloatFilter@@QAE@XZ	00c69660	00c69660	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69660
+add	??_7CFloatFilter@@6B@	012b9578	00c69660	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69660
+add	??1CFloatFilter@@UAE@XZ	00c69680	00c69680	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69680
+add	??_GCFloatFilter@@UAEPAXI@Z	00c696a0	00c696a0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c696a0
+add	??0CFloatEcho@@QAE@XZ	00c69720	00c69720	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69720
+add	??_7CFloatEcho@@6B@	012b957c	00c69720	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69720
+add	??1CFloatEcho@@UAE@XZ	00c69740	00c69740	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69740
+add	??_GCFloatEcho@@UAEPAXI@Z	00c69780	00c69780	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69780
+add	??0CFloatPitch@@QAE@XZ	00c697a0	00c697a0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c697a0
+add	??_7CFloatPitch@@6B@	012b9580	00c697a0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c697a0
+add	??1CFloatPitch@@UAE@XZ	00c697c0	00c697c0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c697c0
+add	??_GCFloatPitch@@UAEPAXI@Z	00c69800	00c69800	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69800
+add	??1CFloatReverbConstants@@UAE@XZ	00c69870	00c69870	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69870
+add	??0CFloatReflection@@QAE@XZ	00c69880	00c69880	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69880
+add	??_7CFloatReflection@@6B@	012b9588	00c69880	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69880
+add	??1CFloatReflection@@UAE@XZ	00c698a0	00c698a0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c698a0
+add	??_GCFloatReverbConstants@@UAEPAXI@Z	00c698b0	00c698b0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c698b0
+add	??0CFloatShortReverbModule@@QAE@XZ	00c698d0	00c698d0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c698d0
+add	??_7CFloatShortReverbModule@@6B@	012b958c	00c698d0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c698d0
+add	__ehhandler$??0CFloatShortReverbModule@@QAE@XZ	012164e8	00c698d0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c698d0
+add	??1CFloatShortReverbModule@@UAE@XZ	00c69930	00c69930	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69930
+add	__ehhandler$??1CFloatShortReverbModule@@UAE@XZ	01216508	00c69930	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69930
+add	??1CFloatLongReverbModule@@UAE@XZ	00c69990	00c69990	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69990
+add	__ehhandler$??1CFloatLongReverbModule@@UAE@XZ	01216528	00c69990	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69990
+add	??_GCFloatReflection@@UAEPAXI@Z	00c699f0	00c699f0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c699f0
+add	??_GCFloatShortReverbModule@@UAEPAXI@Z	00c69a10	00c69a10	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c69a10
+add	??0CFloatShortReverb@@QAE@XZ	00c6a280	00c6a280	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a280
+add	??_7CFloatShortReverb@@6B@	012b9590	00c6a280	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a280
+add	__ehhandler$??0CFloatShortReverb@@QAE@XZ	01216548	00c6a280	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a280
+add	??1CFloatShortReverb@@UAE@XZ	00c6a2e0	00c6a2e0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a2e0
+add	__ehhandler$??1CFloatShortReverb@@UAE@XZ	01216568	00c6a2e0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a2e0
+add	??1CFloatLongReverb@@UAE@XZ	00c6a340	00c6a340	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a340
+add	__ehhandler$??1CFloatLongReverb@@UAE@XZ	0121659e	00c6a340	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a340
+add	??_GCFloatShortReverb@@UAEPAXI@Z	00c6a3b0	00c6a3b0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a3b0
+add	?Destroy@CFloatReverbDspEngine@@QAEXXZ	00c6a3d0	00c6a3d0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a3d0
+add	?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ	00c77470	00c6a3d0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a3d0
+add	??0CFloatReverbDspEngine@@QAE@XZ	00c6a650	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	??0CReverbDspEngine@@QAE@XZ	00c77440	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	??_7CFloatReverbDspEngine@@6B@	012b9594	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	??_7CFloatReverbConstants@@6B@	012b9584	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	??0CFloatLongReverb@@QAE@XZ	00c75980	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	__ehhandler$??0CFloatReverbDspEngine@@QAE@XZ	0121662c	00c6a650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a650
+add	??1CFloatReverbDspEngine@@UAE@XZ	00c6a780	00c6a780	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a780
+add	??1CReverbDspEngine@@UAE@XZ	00c775a0	00c6a780	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a780
+add	__ehhandler$??1CFloatReverbDspEngine@@UAE@XZ	012166ca	00c6a780	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a780
+add	?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ	00c775e0	00c6a8b0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a8b0
+add	?CreateComponents@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@PAXPAH@Z	00c6a460	00c6a8b0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a8b0
+add	??_GCFloatReverbDspEngine@@UAEPAXI@Z	00c6a9f0	00c6a9f0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c6a9f0
+add	??0CFloatLongReverbModule@@QAE@XZ	00c75530	00c75530	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75530
+add	??_7CFloatLongReverbModule@@6B@	012bf07c	00c75530	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75530
+add	__ehhandler$??0CFloatLongReverbModule@@QAE@XZ	012167f8	00c75530	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75530
+add	??_GCFloatLongReverbModule@@UAEPAXI@Z	00c75590	00c75590	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75590
+add	??_7CFloatLongReverb@@6B@	012bf080	00c75980	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75980
+add	__ehhandler$??0CFloatLongReverb@@QAE@XZ	0121682e	00c75980	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75980
+add	??_GCFloatLongReverb@@UAEPAXI@Z	00c75a00	00c75a00	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c75a00
+add	?StartFading@CReverbDspEngine@@AAEXXZ	00c77410	00c77410	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c77410
+add	?StopFading@CReverbDspEngine@@AAEXXZ	00c77430	00c77430	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c77430
+add	??_7CReverbDspEngine@@6B@	012bf0c8	00c77440	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c77440
+add	?Commit@CReverbDspEngine@@UAEXPAX_N@Z	00c774a0	00c774a0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c774a0
+add	?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z	00c774f0	00c774f0	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c774f0
+add	?Clear@CReverbDspEngine@@UAEXXZ	00c77590	00c77590	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c77590
+add	??_GCReverbDspEngine@@UAEPAXI@Z	00c77650	00c77650	respell_batch B_REVERB_3A: the PDB spelling, bound by 00c77650

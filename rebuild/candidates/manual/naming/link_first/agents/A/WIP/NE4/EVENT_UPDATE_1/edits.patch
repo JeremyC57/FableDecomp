@@ -72,6 +72,20 @@ index 168bd89914..42310c3953 100644
  #ifdef FABLE_RETAIL_CFADER_CTOR_DTOR
      // R-NFB20-2 (b) opt-in (run sndown, rows 0x00C11D00 / 0x00C13470 / 0x00C25E90): the landed ctor ??0CFader@@QAE@M@Z 0x00C26010 that
      // CSoundEventManager's ctor 0x00C11D00 runs on its +0x7D8 fader, and the out-of-line empty destructor 0x00C25E90 (a lone `ret`) that
+diff --git a/rebuild/include/libpk/CSoundEventGroup.h b/rebuild/include/libpk/CSoundEventGroup.h
+index db32f5f080..f0304a8342 100644
+--- a/rebuild/include/libpk/CSoundEventGroup.h
++++ b/rebuild/include/libpk/CSoundEventGroup.h
+@@ -27,6 +27,9 @@ struct CPhysicalPlayer : CEventPlayer {
+ struct CPhysicalPlayer {
+ #endif
+     void Play(CSoundEventManager*,SPlayDesc*,CSoundEvent*,SSamplePlaybackPosition*,float,float);
++#ifdef FABLE_RETAIL_CPHYSICALPLAYER_UPDATEMANAGERTIME
++    void UpdateManagerTime(CSoundEventManager* manager);   // 0x00C271E0 (opt-in, row 0x00C27540; declaration only)
++#endif
+ };
+ #endif
+ struct CSoundChannel;
 diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
 index c99d1f1df2..fe2ea1ffda 100644
 --- a/rebuild/include/libpk/CSoundEventManager.h
@@ -608,11 +622,155 @@ index 76fc03dbb6..23bc64802b 100644
      SetFadeInTime(250.0f);
  }
 \ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CFader_SetFadeInTime_00c25e20.cpp b/rebuild/src/compiled/00/c2/CFader_SetFadeInTime_00c25e20.cpp
+index a408ec4f13..9e4411defd 100644
+--- a/rebuild/src/compiled/00/c2/CFader_SetFadeInTime_00c25e20.cpp
++++ b/rebuild/src/compiled/00/c2/CFader_SetFadeInTime_00c25e20.cpp
+@@ -1,57 +1,9 @@
+-// CFader::SetFadeInTime(float time) -- the per-update fade-in step: the whole range at once when the time is shorter than one update period, else period / time
+-// Leaf: SetFadeInTime
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E20, 35 bytes (`ret 4`). Descriptive names (no PDB covers the libpk audio
+-//   library): the manifest's "Thiscall_ScaleArrayElement_0x11" is propagated. Callers: the fader constructor
+-//   0x00C26010 (250) and the panel's forwarder 0x00C117B0 (the fader is the panel's +0x7D8 member).
+-// Shape: `fld time ; fcomp [this] ; test ah,5 ; jp` is `time < m_timeStep`; the 1.0f arm is an immediate store with its
+-//   own `ret 4`, the other arm `m_timeStep / time` (`fld [ecx] ; fdiv [esp+4]`).
+-struct CRampedParam {                           // 0x34-byte ramped audio parameter (chunk 431 model)
+-    float m_value;                              // +0x00 current value
+-    float m_target;                             // +0x04 target value
+-    float m_targetRate;                         // +0x08 rate on arrival
+-    float m_rate;                               // +0x0c current rate
+-    float m_10;                                 // +0x10
+-    float m_time;                               // +0x14 elapsed ramp time
+-    float m_duration;                           // +0x18 ramp duration
+-    float m_coef[5];                            // +0x1c Taylor coefficients of the ramp
+-    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
+-    void  Update(float timeStep);               // 0x00C0B7B0
+-    void  SetTarget(float target, float rate, float time);   // 0x00C0B570
+-    float GetValue() const;                     // out-of-line copy 0x00C0B730
+-};
+-
+-static const float kPi = 3.14159265f;           // 0x0128F604
+-static const float kTwoPi = 6.28318531f;        // 0x0128F608
+-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
+-
+-inline float CRampedParam::GetValue() const
+-{
+-    float value = m_value;
+-    if (m_bAngle) {
+-        if (value >= kPi)
+-            value -= kTwoPi;
+-        else if (value < kMinusPi)
+-            value += kTwoPi;
+-    }
+-    return value;
+-}
+-
+-struct CFader {                                 // 0x50-byte fader (the panel holds one at +0x7D8)
+-    float        m_timeStep;                    // +0x00 update period
+-    float        m_level;                       // +0x04 fade level 0..1
+-    CRampedParam m_param;                       // +0x08
+-    float        m_silentTime;                  // +0x3C time spent at a zero output
+-    float        m_maxRate;                     // +0x40
+-    float        m_fadeInStep;                  // +0x44 level gained per update while fading in
+-    float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
+-    long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
+-    void SetFadeInTime(float time);
+-};
+-
+-void CFader::SetFadeInTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeInStep = 1.0f;
+-    else
+-        m_fadeInStep = m_timeStep / time;
+-}
+\ No newline at end of file
++// CFader::SetFadeInTime(float time) -- the per-update fade-in step (+0x44): the whole range at once when the time is shorter than one update period, else period / time
++// Leaf: ?SetFadeInTime@CFader@@QAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E20, 35 bytes (`ret 4`)
++// Callers: the constructor 0x00C26010 (250) and CSoundEventManager::SetReverbFadeUpTimeMS 0x00C11780.
++// Descriptive name (libpk has no PDB or RTTI); basis in rebuild/oracles/descriptive_names.tsv. CFader here is the libpk fader of libpk/CFader.h, not the
++//   script class of that name in the PDBs.
++// Shape: the function stands in one source file with the constructor 0x00C26010. The constructor calls the three setters without loading ecx again, and VC7.1 does
++//   that only when their bodies stand strongly in the same file; a declaration or a pick-any copy adds the reloads. So the row takes it from that file (Option S).
++#include "../src/compiled/00/c2/CFader_CFader_00c26010.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CFader_SetFadeOutTime_00c25e50.cpp b/rebuild/src/compiled/00/c2/CFader_SetFadeOutTime_00c25e50.cpp
+index 1f1a218247..b89ef591a2 100644
+--- a/rebuild/src/compiled/00/c2/CFader_SetFadeOutTime_00c25e50.cpp
++++ b/rebuild/src/compiled/00/c2/CFader_SetFadeOutTime_00c25e50.cpp
+@@ -1,57 +1,9 @@
+-// CFader::SetFadeOutTime(float time) -- the per-update fade-out step: the whole range at once when the time is shorter than one update period, else period / time
+-// Leaf: SetFadeOutTime
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E50, 35 bytes (`ret 4`). Descriptive names (no PDB covers the libpk audio
+-//   library): the manifest's "Thiscall_ScaleArrayElement_0x12" is propagated. Callers: the fader constructor
+-//   0x00C26010 (250) and the panel's forwarder 0x00C11820. The twin of SetFadeInTime 0x00C25E20 (+0x48 for +0x44).
+-// Shape: `fld time ; fcomp [this] ; test ah,5 ; jp` is `time < m_timeStep`; the 1.0f arm is an immediate store with its
+-//   own `ret 4`, the other arm `m_timeStep / time`.
+-struct CRampedParam {                           // 0x34-byte ramped audio parameter (chunk 431 model)
+-    float m_value;                              // +0x00 current value
+-    float m_target;                             // +0x04 target value
+-    float m_targetRate;                         // +0x08 rate on arrival
+-    float m_rate;                               // +0x0c current rate
+-    float m_10;                                 // +0x10
+-    float m_time;                               // +0x14 elapsed ramp time
+-    float m_duration;                           // +0x18 ramp duration
+-    float m_coef[5];                            // +0x1c Taylor coefficients of the ramp
+-    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
+-    void  Update(float timeStep);               // 0x00C0B7B0
+-    void  SetTarget(float target, float rate, float time);   // 0x00C0B570
+-    float GetValue() const;                     // out-of-line copy 0x00C0B730
+-};
+-
+-static const float kPi = 3.14159265f;           // 0x0128F604
+-static const float kTwoPi = 6.28318531f;        // 0x0128F608
+-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
+-
+-inline float CRampedParam::GetValue() const
+-{
+-    float value = m_value;
+-    if (m_bAngle) {
+-        if (value >= kPi)
+-            value -= kTwoPi;
+-        else if (value < kMinusPi)
+-            value += kTwoPi;
+-    }
+-    return value;
+-}
+-
+-struct CFader {                                 // 0x50-byte fader (the panel holds one at +0x7D8)
+-    float        m_timeStep;                    // +0x00 update period
+-    float        m_level;                       // +0x04 fade level 0..1
+-    CRampedParam m_param;                       // +0x08
+-    float        m_silentTime;                  // +0x3C time spent at a zero output
+-    float        m_maxRate;                     // +0x40
+-    float        m_fadeInStep;                  // +0x44 level gained per update while fading in
+-    float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
+-    long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
+-    void SetFadeOutTime(float time);
+-};
+-
+-void CFader::SetFadeOutTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeOutStep = 1.0f;
+-    else
+-        m_fadeOutStep = m_timeStep / time;
+-}
+\ No newline at end of file
++// CFader::SetFadeOutTime(float time) -- the per-update fade-out step (+0x48): the whole range at once when the time is shorter than one update period, else period / time
++// Leaf: ?SetFadeOutTime@CFader@@QAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E50, 35 bytes (`ret 4`)
++// Callers: the constructor 0x00C26010 (250) and CSoundEventManager::SetReverbFadeDownTimeMS 0x00C117F0. The twin of SetFadeInTime 0x00C25E20.
++// Descriptive name (libpk has no PDB or RTTI); basis in rebuild/oracles/descriptive_names.tsv. CFader here is the libpk fader of libpk/CFader.h, not the
++//   script class of that name in the PDBs.
++// Shape: the function stands in one source file with the constructor 0x00C26010. The constructor calls the three setters without loading ecx again, and VC7.1 does
++//   that only when their bodies stand strongly in the same file; a declaration or a pick-any copy adds the reloads. So the row takes it from that file (Option S).
++#include "../src/compiled/00/c2/CFader_CFader_00c26010.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp b/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
-index bdf92b5cd0..485741c9c7 100644
+index bdf92b5cd0..d74bf1f399 100644
 --- a/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
 +++ b/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
-@@ -1,38 +1,14 @@
+@@ -1,38 +1,10 @@
 -// CFader::SetMaxRate(float rate) -- stores the fader's maximum rate at +0x40
 -// Leaf: ?SetMaxRate@CFader@@QAEXM@Z
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25E80, 10 bytes: mov eax,[esp+4] ; mov [ecx+40h],eax ; ret 4
@@ -634,16 +792,7 @@ index bdf92b5cd0..485741c9c7 100644
 -    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
 -    void  SetTarget(float target, float rate, float time);   // 0x00C0B570
 -};
-+// CFader::SetTailWaitTime(float time) -- sets how long the output has to stay silent before the tail is over (+0x40)
-+// Leaf: ?SetTailWaitTime@CFader@@QAEXM@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E80, 10 bytes: mov eax,[esp+4] ; mov [ecx+40h],eax ; ret 4
-+// Evidence: CSoundEventManager::SetReverbTailWaitTimeMS 0x00C11710 (LHA::CEngine slot 32 in Ego_r and FableWin) hands its argument to it, and IsTailOver
-+//   0x00C25DE0 compares the value with the silent time. The constructor 0x00C26010 sets 250. The former name SetMaxRate had no such basis.
-+// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
-+// CFader here is the libpk fader of libpk/CFader.h, not the script class of that name in the PDBs.
-+#define FABLE_RETAIL_CFADER_STEPS
-+#include "libpk/CFader.h"
- 
+-
 -struct CFader {                                 // 0x50-byte fader (the sound-event manager holds one at +0x7D8)
 -    float        m_timeStep;                    // +0x00 update period
 -    float        m_level;                       // +0x04 fade level 0..1
@@ -657,11 +806,19 @@ index bdf92b5cd0..485741c9c7 100644
 -};
 -
 -void CFader::SetMaxRate(float rate)
-+void CFader::SetTailWaitTime(float time)
- {
+-{
 -    m_maxRate = rate;
-+    m_tailWaitTime = time;
- }
+-}
++// CFader::SetTailWaitTime(float time) -- sets how long the output has to stay silent before the tail is over (+0x40)
++// Leaf: ?SetTailWaitTime@CFader@@QAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E80, 10 bytes: mov eax,[esp+4] ; mov [ecx+40h],eax ; ret 4
++// Evidence: CSoundEventManager::SetReverbTailWaitTimeMS 0x00C11710 (LHA::CEngine slot 32 in Ego_r and FableWin) hands its argument to it, and IsTailOver
++//   0x00C25DE0 compares the value with the silent time. The constructor 0x00C26010 sets 250. The former name SetMaxRate had no such basis.
++// Descriptive name (libpk has no PDB or RTTI); basis in rebuild/oracles/descriptive_names.tsv. CFader here is the libpk fader of libpk/CFader.h, not the
++//   script class of that name in the PDBs.
++// Shape: the function stands in one source file with the constructor 0x00C26010. The constructor calls the three setters without loading ecx again, and VC7.1 does
++//   that only when their bodies stand strongly in the same file; a declaration or a pick-any copy adds the reloads. So the row takes it from that file (Option S).
++#include "../src/compiled/00/c2/CFader_CFader_00c26010.cpp"
 diff --git a/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp b/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp
 index 494bf2741b..478fb8b555 100644
 --- a/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp
@@ -692,7 +849,7 @@ index 494bf2741b..478fb8b555 100644
 +    return m_silentTime >= m_tailWaitTime;
 +}
 diff --git a/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp b/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
-index fa2de907be..58f904e347 100644
+index fa2de907be..2bd0151799 100644
 --- a/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
 +++ b/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
 @@ -1,11 +1,18 @@
@@ -717,10 +874,10 @@ index fa2de907be..58f904e347 100644
 +// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
 +#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
 +#include "libpk/CCodaPlayback.h"
-+struct CSoundEventManager;
-+struct CPhysicalPlayer {
-+    void UpdateManagerTime(CSoundEventManager* manager);   // 0x00C271E0
-+};
++#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++#define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
++#define FABLE_RETAIL_CPHYSICALPLAYER_UPDATEMANAGERTIME
++#include "libpk/CSoundEventGroup.h"
 +
 +void CCodaPlayback::UpdateReverbLevel(CSoundEventManager* manager)
 +{
@@ -1201,17 +1358,125 @@ index 2eb9e3b316..a3fb4b7e72 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/tests/00/c2/CFader_SetFadeInTime_00c25e20_test.cpp b/rebuild/tests/00/c2/CFader_SetFadeInTime_00c25e20_test.cpp
+index 26b1f17d5e..7203d7dc5a 100644
+--- a/rebuild/tests/00/c2/CFader_SetFadeInTime_00c25e20_test.cpp
++++ b/rebuild/tests/00/c2/CFader_SetFadeInTime_00c25e20_test.cpp
+@@ -1,33 +1,20 @@
+-// behaviour test for 0x00C25E20 CFader::SetFadeInTime: step = period / time, or the whole range when time < period
++// CFader::SetFadeInTime: step = period / time, or the whole range when the time is shorter than the period; nothing else changes.
++#include "../src/compiled/00/c2/CFader_SetFadeInTime_00c25e20.cpp"
+ #include <cstdio>
+-
+-struct CFader {
+-    float m_timeStep, m_level;
+-    char  m_param[0x34];
+-    float m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep;
+-    int   m_state;
+-    void SetFadeInTime(float time);
+-};
+-
+-void CFader::SetFadeInTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeInStep = 1.0f;
+-    else
+-        m_fadeInStep = m_timeStep / time;
+-}
+-
++#include <cstring>
++void CFader::SetValue(float, float) { }                 // 0x00C25FF0, only the constructor of the same file calls it
++CFader::~CFader() { }                                   // 0x00C25E90, for the locals below
+ static bool Near(float a, float b) { float d = a - b; return d < 1e-5f && d > -1e-5f; }
+-
++#define CHECK(x) if (!(x)) { std::printf("00c25e20_TEST FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CFader f;
+-    f.m_timeStep = 10.0f; f.m_fadeOutStep = -7.0f;
+-    f.SetFadeInTime(250.0f); bool ok = Near(f.m_fadeInStep, 0.04f);
+-    f.SetFadeInTime(10.0f);  ok = ok && Near(f.m_fadeInStep, 1.0f);
+-    f.SetFadeInTime(5.0f);   ok = ok && f.m_fadeInStep == 1.0f;
+-    f.SetFadeInTime(40.0f);  ok = ok && Near(f.m_fadeInStep, 0.25f) && f.m_fadeOutStep == -7.0f;
+-    if (!ok || sizeof(CFader) != 0x50) { std::printf("00c25e20_TEST FAIL\n"); return 1; }
++    CFader f(1.0f), g(1.0f); std::memset(&f, 0, sizeof(f)); f.m_timeStep = 10.0f; std::memcpy(&g, &f, sizeof(f));
++    f.SetFadeInTime(250.0f); CHECK(Near(f.m_fadeInStep, 0.04f));
++    f.SetFadeInTime(10.0f);  CHECK(Near(f.m_fadeInStep, 1.0f));
++    f.SetFadeInTime(5.0f);   CHECK(f.m_fadeInStep == 1.0f);
++    f.SetFadeInTime(40.0f);  CHECK(Near(f.m_fadeInStep, 0.25f) && f.m_fadeOutStep == 0.0f);
++    CHECK(*reinterpret_cast<float*>(reinterpret_cast<char*>(&f) + 0x44) == f.m_fadeInStep);
++    f.m_fadeInStep = 0.0f; CHECK(std::memcmp(&f, &g, sizeof(f)) == 0);
+     std::printf("00c25e20_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CFader_SetFadeOutTime_00c25e50_test.cpp b/rebuild/tests/00/c2/CFader_SetFadeOutTime_00c25e50_test.cpp
+index 4f9300b43a..617076b009 100644
+--- a/rebuild/tests/00/c2/CFader_SetFadeOutTime_00c25e50_test.cpp
++++ b/rebuild/tests/00/c2/CFader_SetFadeOutTime_00c25e50_test.cpp
+@@ -1,33 +1,20 @@
+-// behaviour test for 0x00C25E50 CFader::SetFadeOutTime: step = period / time, or the whole range when time < period
++// CFader::SetFadeOutTime: step = period / time, or the whole range when the time is shorter than the period; nothing else changes.
++#include "../src/compiled/00/c2/CFader_SetFadeOutTime_00c25e50.cpp"
+ #include <cstdio>
+-
+-struct CFader {
+-    float m_timeStep, m_level;
+-    char  m_param[0x34];
+-    float m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep;
+-    int   m_state;
+-    void SetFadeOutTime(float time);
+-};
+-
+-void CFader::SetFadeOutTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeOutStep = 1.0f;
+-    else
+-        m_fadeOutStep = m_timeStep / time;
+-}
+-
++#include <cstring>
++void CFader::SetValue(float, float) { }                 // 0x00C25FF0, only the constructor of the same file calls it
++CFader::~CFader() { }                                   // 0x00C25E90, for the locals below
+ static bool Near(float a, float b) { float d = a - b; return d < 1e-5f && d > -1e-5f; }
+-
++#define CHECK(x) if (!(x)) { std::printf("00c25e50_TEST FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CFader f;
+-    f.m_timeStep = 10.0f; f.m_fadeInStep = -7.0f;
+-    f.SetFadeOutTime(250.0f); bool ok = Near(f.m_fadeOutStep, 0.04f);
+-    f.SetFadeOutTime(10.0f);  ok = ok && Near(f.m_fadeOutStep, 1.0f);
+-    f.SetFadeOutTime(5.0f);   ok = ok && f.m_fadeOutStep == 1.0f;
+-    f.SetFadeOutTime(40.0f);  ok = ok && Near(f.m_fadeOutStep, 0.25f) && f.m_fadeInStep == -7.0f;
+-    if (!ok || sizeof(CFader) != 0x50) { std::printf("00c25e50_TEST FAIL\n"); return 1; }
++    CFader f(1.0f), g(1.0f); std::memset(&f, 0, sizeof(f)); f.m_timeStep = 10.0f; std::memcpy(&g, &f, sizeof(f));
++    f.SetFadeOutTime(250.0f); CHECK(Near(f.m_fadeOutStep, 0.04f));
++    f.SetFadeOutTime(10.0f);  CHECK(Near(f.m_fadeOutStep, 1.0f));
++    f.SetFadeOutTime(5.0f);   CHECK(f.m_fadeOutStep == 1.0f);
++    f.SetFadeOutTime(40.0f);  CHECK(Near(f.m_fadeOutStep, 0.25f) && f.m_fadeInStep == 0.0f);
++    CHECK(*reinterpret_cast<float*>(reinterpret_cast<char*>(&f) + 0x48) == f.m_fadeOutStep);
++    f.m_fadeOutStep = 0.0f; CHECK(std::memcmp(&f, &g, sizeof(f)) == 0);
+     std::printf("00c25e50_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
 diff --git a/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp b/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
-index 309c7a453c..3d331edcc3 100644
+index 309c7a453c..93599bf215 100644
 --- a/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
 +++ b/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
-@@ -1,12 +1,14 @@
-+// SetTailWaitTime stores the time at +0x40 and nothing else.
+@@ -1,12 +1,16 @@
++// CFader::SetTailWaitTime stores the time at +0x40 and nothing else.
 +#include "../src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp"
  #include <cstdio>
 -struct CFader { float m_timeStep, m_level; unsigned char m_param[0x34]; float m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep; long m_state;
 -    void SetMaxRate(float rate) { m_maxRate = rate; } };
 +#include <cstring>
++void CFader::SetValue(float, float) { }                 // 0x00C25FF0, only the constructor of the same file calls it
++CFader::~CFader() { }                                   // 0x00C25E90, for the locals below
 +#define CHECK(x) if (!(x)) { std::printf("00c25e80_TEST FAIL: %s\n", #x); return 1; }
  int main()
  {
@@ -1219,7 +1484,7 @@ index 309c7a453c..3d331edcc3 100644
 -    f.SetMaxRate(250.0f);
 -    bool ok = sizeof(CFader) == 0x50 && (char*)&f.m_maxRate - (char*)&f == 0x40 && f.m_maxRate == 250.0f && f.m_silentTime == 7.0f && f.m_fadeInStep == 9.0f;
 -    if (!ok) { std::printf("00c25e80_TEST FAIL\n"); return 1; }
-+    CFader f, g; std::memset(&f, 0, sizeof(f)); g = f;
++    CFader f(1.0f), g(1.0f); std::memset(&f, 0, sizeof(f)); std::memcpy(&g, &f, sizeof(f));
 +    f.SetTailWaitTime(125.0f);
 +    CHECK(f.m_tailWaitTime == 125.0f && *reinterpret_cast<float*>(reinterpret_cast<char*>(&f) + 0x40) == 125.0f);
 +    f.m_tailWaitTime = 0.0f; CHECK(std::memcmp(&f, &g, sizeof(f)) == 0);

@@ -13,3 +13,5 @@
 from NE3.txt: 00c62e60 00c4cab0 00c3df10 00c52980 00c1c230
 free: 012164c0 00c336f0 00c3dcd0 00c43570 00c43890 00c43980 00c43a10 00c43b30 00c54f30 00c59820 00c3f110 00c418c0 00c448a0 00c43910 00c449c0 00c43390 00c448d0 00c5b250 00c71f10 00c720c0 00c72130 00c72200 00c72800 00c33600 00c33670 00c336a0 00c33810 00c33820 00c33dc0 00c35980 00c35990 00c35a10 00c35ec0 00c3cd00 00c44360 00c44460 00c1c110 00c1bed0 00c271f0 00c27a60 00c49650 00c49820, and the funclet rows of these
 held by B (long claim line of 2026-12-22): 00c33590 (needs CODA.m_pSal), 00c1c700 (its caller)
+00c3d310 00c3d3e0 00c3d610 00c3d660 00c40410 00c3ce50 (CODA kit: selves of the CCodaContext / CCodaListener members that the API rows call; no claim anywhere)
+00c62e20	GEN_OPEN_1	held by NE3.txt; its table model refers to the name the kit retires

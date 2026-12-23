@@ -2,7 +2,7 @@
 +++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
 @@ -600,7 +600,7 @@
      if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
-       LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
+       LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv $DA"; fi
      # NUMBER_SYMBOL.tsv (address, offset, number, symbol): a retail address the row's code holds as a number becomes a named symbol (kit/number_symbol.py); no EH funclet row
 -    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; LEQ="$LEQ $NS"; fi
 +    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; [ -z "$NS" ] || [ ! -f $L/vt_$a.txt ] || NS="$NS --class-table $L/vt_$a.txt"; LEQ="$LEQ $NS"; fi   # step 6 wrote vt_<addr>.txt for the row's object
@@ -164,7 +164,7 @@
      print('%s: %d of %d lines used' % (FILE, k, len(L))); return 1 if bad else 0
 --- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
 +++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
-@@ -270,6 +270,14 @@
+@@ -274,6 +274,14 @@
      """(HEAD's reloc_bindings.tsv, the same with pairs (name, address) of this build so far), written into d: the table after the kit as the gate reads the real one"""
      h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
      open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return h, n
@@ -179,7 +179,7 @@
  def number_adds(num, ok, tabset, tch):
      """the TABLE_CHANGES.tsv add lines for the symbols of NUMBER_SYMBOL.tsv (kit/number_symbol.py) that no table line and no change of this kit binds there yet,
      anonymous-namespace hashes aside. num: {row: its lines}; ok: the proven rows; tabset: (symbol, address) at HEAD"""
-@@ -741,9 +749,11 @@
+@@ -764,9 +772,11 @@
          r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
          head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace'); nopt = []
          if o in num:

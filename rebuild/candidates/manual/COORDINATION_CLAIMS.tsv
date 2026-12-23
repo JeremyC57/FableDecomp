@@ -2920,3 +2920,27 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CDynamicOutputPin.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
 2026-12-23	B	005ec8a0,008f1cd0,007d09c0,007d49e0	naming	claimed	B_IPTR_1: CTCTavernGame constructor and its callers
 2026-12-23	B	0041be50,005bb9e4,0041c4a0	naming	claimed	B_REPMESH_1: CEnginePrimitiveHandle homes
+2026-12-23	B	0121a6ac	naming	claimed	B_SH_LISTBASE_2: initializer of CList::GPreviousSelected
+2026-12-23	B	0046420b,00465a57,00466f54,00467445,004699c9,0046b81d,0046ccfc,00479875,0047a6e7,004e887d,004ea0e3,004eb5bb,00513a00,00b28f60,00b82cc0,00b95f60,008b2140,008b2580,008b3180,005ba7f9,005b43a2,0040e130,0040f470,0059ab7c,00656fab,0085de40,0085e570,00c29580,005c2aa9,0081bda0,0081c490,0081e030,00819940,0081a8b0,0081e150,0081b300,0081b2a0,00819670	naming	claimed	B_FILLN_1 / B_MORPHSORT_1: fill_n, combat actions, clothing, vector members, morph sort
+2026-12-23	B	rebuild/include/engine/CTCHeroMorph.h	naming	claimed	B_MORPHSORT_1: add-only opt-in, declaration of CTextureMorphs::TransferBinaryIn (after B_VECCLEAR_3)
+2026-12-23	B	005bb32e	naming	claimed	B_PRIMHOMES_1: STLport __default_constructed_aux of CEnginePrimitiveHandle
+2026-12-23	B	0081d620	naming	claimed	B_MORPHSORT_1: push_back of the texture morph vector
+2026-12-23	B	00656a40,0049d380	naming	claimed	B_FILLN_1: fill_insert of C2DCoordI, CCamera copy constructor
+2026-12-23	B	0041ac20,009fe780,009ff220,00a69f70,00b2d330,00682810,00684610	naming	claimed	B_OWN_4: objects whose copies of ~CGraphicFrame / _M_create_node differ from the home
+2026-12-23	B	00a3b510	naming	claimed	B_DSHOW_2: CTextureRenderer constructor, its deleting destructor copy
+2026-12-23	B	0041c090	naming	claimed	B_OWN_4: CGraphicFrameData::Release, home beside ~CGraphicFrame
+2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	claimed	B_OWN_4: add-only opt-in FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE
+2026-12-23	B	00682810,00684610	naming	released	not edited in B_OWN_4
+2026-12-23	B	0041c680,0041c690,0041c6a0,0041c6b0,0041c6c0,0041c6d0,0041c6e0,0041c6f0,00443f90,00543b40,00543c70,0054ec50,0054ec60,0054ec70,00550010,00550020,00550c10,00550c20,005bb37d,005ed940,007464a0,00485d30,006414a0,00641ae0,00641c30,00727d00,00731ea0,0077b350,0077ba40,0077bec0,0077c4d0,0079d360,007a6760,007e15c0,0121f590,0121f5c0,01229fc0,0122a010,005814e5	naming	claimed	B_PRIMHANDLE_3 / _4: rows with a differing copy of ~CEnginePrimitiveHandle
+2026-12-23	B	00e54310	naming	claimed	B_SCRIPT_SLOTS_1: Alloc of CV_BookCollectingScript, thin row
+2026-12-23	B	00b3acd0,00bae160	naming	claimed	B_PRIMHANDLE_4: last two rows with a differing ~CEnginePrimitiveHandle (A released them)
+2026-12-23	B	0046fee9,0046ffd0,0057713f,00579ef5,00579f8a,00769420,00769ac0,00769c70,0076aae0,0076aec0,0076be30,0076c000,00abea40,00ac41d0	naming	claimed	B_RESIZE_1: vector resize, erase and particle sort instances
+2026-12-23	B	rebuild/include/engine/CAppearanceModifierGraphics.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of TransferBinaryIn
+2026-12-23	B	rebuild/include/engine/C3DGroup2.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of Resize
+2026-12-23	B	rebuild/include/engine/CEngineInternalPrimitiveSprite.h	naming	claimed	B_PRIMHANDLE_4: add-only opt-in FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
+2026-12-23	B	00bfaae0	naming	claimed	B_PRIMHOMES_1: ~CLocalDetailPrimitiveRepeatedMesh
+2026-12-23	B	00476123,00477dea,00478be4,004ed07d,004f9d32,0051be20,00a97a50,004eda6c,00476024,00477cd2,00478ae5,004ecf6e,004ed04d,004ed953,004eda32,004f9c07,00507c30,00507650,004fde50,005022f0,00502460,00506f30	naming	claimed	B_RESIZE_2: vector resize homes, their callers, CMapInfo group
+2026-12-23	B	rebuild/include/engine/CMapInfo.h	naming	claimed	B_RESIZE_2: two add-only opt-ins (constructor body, copy declarations)
+2026-12-23	B	00476212	naming	claimed	B_RESIZE_2: callee of 00476123, full spelling (A released it)
+2026-12-23	B	0046eb9e,00470bf0,004edd13,0052a960,00674030,00710980,00755350,0081c160,009e3330,00ae5a30,00ae6a70,00b43e10,00411db0,0047c140,0052b9d0,00720f40,00759290,008f6bb0,0098d240,0046916b,00469012,00469149	naming	claimed	B_VECGROW_1: STLport vector growth homes
+2026-12-23	B	00454586,0045bbc5,00460bec,00460e66,00460fc6,00461136,0047204b,004e3047,004e6088,004e70cf,004e7279,004e741d	naming	claimed	B_VECCOPY_1: _M_allocate_and_copy homes

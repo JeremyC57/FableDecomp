@@ -1,0 +1,1292 @@
+diff --git a/rebuild/include/libpk/CAudioResources.h b/rebuild/include/libpk/CAudioResources.h
+index 614d063877..6b3956da72 100644
+--- a/rebuild/include/libpk/CAudioResources.h
++++ b/rebuild/include/libpk/CAudioResources.h
+@@ -2,6 +2,9 @@
+ #define FABLE_LIBPK_CAUDIORESOURCES_H
+ #include "rebuild_abi.h"
+ struct CSoundEventManager;
++#ifdef FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
++namespace LHA { class CReverbParameters; }
++#endif
+ 
+ // CSoundEventManager constructs this 0x1c-byte object at 00C11E7A and stores
+ // it at +0x7BC. Timer dispatch uses the single slot at 012B3290.
+@@ -26,6 +29,9 @@ struct CAudioResources {
+     // the unreferenced ??_GCAudioResources@@QAEPAXI@Z 0x00C135B0 is the pick-any copy that delete emits. Declaration only.
+     ~CAudioResources();                                     // 00C1C230
+ #endif
++#ifdef FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
++    void SetReverbParameters(const LHA::CReverbParameters& parameters);   // 00C1C210
++#endif
+ #ifdef FABLE_RETAIL_CAUDIORESOURCES_SETHEADROOMBITS
+     // R-NFB20-2 (b) opt-in (run ares, rows 0x00C1BED0 / 0x00C10B30; F-NFB20-1): the headroom forwarder that
+     // CSoundEventManager::SetHeadroomBits 0x00C10B30 (LHA::CEngine slot 0) calls on the +0x7BC resources; `this` is dead, the bits
+diff --git a/rebuild/include/libpk/CCodaPlayback.h b/rebuild/include/libpk/CCodaPlayback.h
+index 407a83bc63..80d5571b1e 100644
+--- a/rebuild/include/libpk/CCodaPlayback.h
++++ b/rebuild/include/libpk/CCodaPlayback.h
+@@ -54,6 +54,9 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
+     void Update();                                                         // 0x00C276B0
+     void Detach(struct CSoundEventManager* manager);                       // 0x00C27A60
+ #endif
++#ifdef FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
++    void UpdateReverbLevel(struct CSoundEventManager* manager);            // 0x00C27540 (EVENT_UPDATE_1; descriptive, declaration only)
++#endif
+ #ifdef FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
+     class CString GetStatus();                                             // 0x00C27760, the CODA state of the source as text
+ #endif
+diff --git a/rebuild/include/libpk/CFader.h b/rebuild/include/libpk/CFader.h
+index 168bd89914..42310c3953 100644
+--- a/rebuild/include/libpk/CFader.h
++++ b/rebuild/include/libpk/CFader.h
+@@ -1,7 +1,7 @@
+ #ifndef FABLE_LIBPK_CFADER_H
+ #define FABLE_LIBPK_CFADER_H
+ // CFader -- libpk's 0x50-byte fader: a ramped parameter plus a fade level and fade-in / fade-out state (landed rows 0x00C25E20..
+-//   0x00C26010: CFader::CFader 0x00C26010, SetFadeInTime 0x00C25E20, SetFadeOutTime 0x00C25E50, SetMaxRate 0x00C25E80,
++//   0x00C26010: CFader::CFader 0x00C26010, SetFadeInTime 0x00C25E20, SetFadeOutTime 0x00C25E50, SetTailWaitTime 0x00C25E80,
+ //   GetOutput 0x00C25F00, Update 0x00C25F40, SetValue 0x00C25FF0). Descriptive member names (libpk has no PDB or RTTI); the
+ //   layout is the one those rows model. CSoundEventManager holds one at +0x7D8 (constructed by 0x00C11D00, destroyed by 0x00C13470).
+ #include "rebuild_abi.h"
+@@ -68,11 +68,21 @@ struct CFader {
+     float        m_level;                       // +0x04 fade level 0..1
+     CRampedParam m_param;                       // +0x08
+     float        m_silentTime;                  // +0x3C time spent at a zero output
+-    float        m_maxRate;                     // +0x40
++    float        m_tailWaitTime;                // +0x40 how long the output has to stay silent before the tail is over (SetReverbTailWaitTimeMS)
+     float        m_fadeInStep;                  // +0x44 level gained per update while fading in
+     float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
+     long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
+     float GetOutput() const;                    // 0x00C25F00
++#ifdef FABLE_RETAIL_CFADER_STEPS
++    // Opt-in (EVENT_UPDATE_1, 2026-12-23): the steps of the sound-event manager's reverb fader. Descriptive names (libpk has no PDB or RTTI; this is
++    // not the script class CFader of the PDBs), after the LHA::CEngine slots that set the times. Declarations only.
++    void SetFadeInTime(float time);             // 0x00C25E20
++    void SetFadeOutTime(float time);            // 0x00C25E50
++    void SetTailWaitTime(float time);           // 0x00C25E80
++    void Update();                              // 0x00C25F40
++    bool IsTailOver();                          // 0x00C25DE0
++    void FadeIn();                              // 0x00C25E00
++#endif
+ #ifdef FABLE_RETAIL_CFADER_CTOR_DTOR
+     // R-NFB20-2 (b) opt-in (run sndown, rows 0x00C11D00 / 0x00C13470 / 0x00C25E90): the landed ctor ??0CFader@@QAE@M@Z 0x00C26010 that
+     // CSoundEventManager's ctor 0x00C11D00 runs on its +0x7D8 fader, and the out-of-line empty destructor 0x00C25E90 (a lone `ret`) that
+diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
+index c99d1f1df2..fe2ea1ffda 100644
+--- a/rebuild/include/libpk/CSoundEventManager.h
++++ b/rebuild/include/libpk/CSoundEventManager.h
+@@ -23,6 +23,11 @@ class CSoundSample;
+ // RTTI). This branch names no other libpk class: the event set and the fader are storage, and a row that needs them casts to its own
+ // view. The members are the ones the slot bodies read or write, at the offsets of the R-NFB20-2 (b) layout below.
+ // Rows that construct or destroy the manager do not define this macro.
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++#define FABLE_RETAIL_LHA_CENGINE_INTERFACE
++#define FABLE_RETAIL_CFADER_STEPS
++#include "libpk/CFader.h"
++#endif
+ #include "engine/LHA_CEngine.h"
+ #include "engine/LHA_CEventPlayOptions.h"
+ #include "engine/LHA_CBank.h"
+@@ -78,9 +83,18 @@ struct CSoundEventManager {                              // vtable 0x012B2748
+  unsigned long Member7c8;                                // +0x7C8 (SetRolloffCurve sets bits 1 and 2)
+  LHA::CEventParamsCallback* EventParamsCallback;         // +0x7CC (SetEventParamsCallback)
+  float Width, Height;                                    // +0x7D0
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++ // Opt-in (EVENT_UPDATE_1, 2026-12-23): the reverb members with their types, and the reverb step of Update 0x00C12880. Descriptive names.
++ CFader m_fader;                                         // +0x7D8
++ bool ReverbParametersChanged;                           // +0x828 (SetReverbParameters)
++ LHA::CReverbParameters ReverbParameters;                // +0x82C
++ void UpdateReverb();                                    // 0x00C12040
++ void UpdatePlaybackReverbLevels();                      // 0x00C12000
++#else
+  unsigned char FaderStorage[0x50];                       // +0x7D8 the fader (libpk/CFader.h)
+  bool ReverbParametersChanged;                           // +0x828 (SetReverbParameters)
+  long ReverbParameters[21];                              // +0x82C (SetReverbParameters copies 84 bytes)
++#endif
+  long Member880;                                         // +0x880
+  bool InterruptBehaviourIncorporatesPriority;            // +0x884
+  bool HemisphereMirroringEnabled;                        // +0x885
+@@ -89,7 +103,11 @@ struct CSoundEventManager {                              // vtable 0x012B2748
+ };
+ FABLE_STATIC_ASSERT_AT(66, offsetof(CSoundEventManager,EventSetStorage)==0x2c);
+ FABLE_STATIC_ASSERT_AT(67, offsetof(CSoundEventManager,Resources)==0x7bc);
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++FABLE_STATIC_ASSERT_AT(68, offsetof(CSoundEventManager,m_fader)==0x7d8);
++#else
+ FABLE_STATIC_ASSERT_AT(68, offsetof(CSoundEventManager,FaderStorage)==0x7d8);
++#endif
+ FABLE_STATIC_ASSERT_AT(69, offsetof(CSoundEventManager,ReverbParameters)==0x82c);
+ FABLE_STATIC_ASSERT_AT(70, offsetof(CSoundEventManager,CodaMonitorAllowedPostStopTailDurationMS)==0x888);
+ FABLE_STATIC_ASSERT_AT(71, sizeof(CSoundEventManager)==0x890);
+@@ -346,6 +364,9 @@ struct CSoundEventManager {
+  void UpdatePlaybacks();                                              // 0x00C11F50
+  void AssignPendingItems();                                           // 0x00C10CD0
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++ void UpdatePlaybackReverbLevels();                                   // 0x00C12000 (EVENT_UPDATE_1; descriptive, declaration only)
++#endif
+ };
+ #else
+ struct CSoundEventManager {
+diff --git a/rebuild/src/compiled/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp b/rebuild/src/compiled/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp
+index 0d1bc223dc..5b1398a5bc 100644
+--- a/rebuild/src/compiled/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp
++++ b/rebuild/src/compiled/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp
+@@ -1,35 +1,23 @@
+-// CEntryOwner_00c12000::ApplyEntries() -- for every entry of the checked array at +0x224 (count at +0x228): if the entry's +4 pointer is set, apply the entry to this
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C12000, length 61 bytes.
+-// Callees: CCheckedArray::Get(unsigned long) @ 0x00C13700 (bounds-checked element access, EH-framed);
+-// CEntry::Apply(owner) @ 0x00C27540 (an incremental-link jump thunk to 0x00C271E0).
+-// The manifest label (C3DMesh2::CalculateTextureChangeFlags) is propagated and does not fit
+-// (C3DMesh2 is 0xf4 bytes); the callee labels are propagated too. The array object's address
+-// is formed once outside the loop (`lea ebx,[edi+0x224]`) and its count re-read each pass.
+-struct CEntryOwner_00c12000;
++// CSoundEventManager::UpdatePlaybackReverbLevels() -- calls UpdateReverbLevel for every playback of the pool that has an event
++// Leaf: ?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C12000, 61 bytes. One caller, CSoundEventManager::UpdateReverb 0x00C12040.
++// Evidence: +0x224 is the CCodaPlayback pool of the manager's event set (count +0x228, accessor 0x00C13700, element +4 the event), the one
++//   CSoundEventManager::UpdatePlaybacks 0x00C11F50 goes over; the call for each playback, 0x00C27540, reads the reverb fader's output.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++// Shape: the pool's address is formed once outside the loop and its count is read again in each pass.
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
++#define FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
++#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
++#include "libpk/CSoundEventManager.h"
++#include "libpk/CCodaPlayback.h"
+ 
+-struct CEntry {
+-    void* m_vptr;
+-    void* m_pTarget;                       // +4
+-    void Apply(CEntryOwner_00c12000* owner);   // 0x00C27540
+-};
+-
+-struct CCheckedArray {
+-    CEntry* m_pData;                       // +0
+-    unsigned long m_count;                 // +4
+-    CEntry* Get(unsigned long index);      // 0x00C13700
+-};
+-
+-struct CEntryOwner_00c12000 {
+-    unsigned char _pad[0x224];
+-    CCheckedArray m_entries;               // +0x224
+-    void ApplyEntries();
+-};
+-
+-void CEntryOwner_00c12000::ApplyEntries()
++void CSoundEventManager::UpdatePlaybackReverbLevels()
+ {
+-    for (unsigned long i = 0; i < m_entries.m_count; ++i) {
+-        CEntry* entry = m_entries.Get(i);
+-        if (entry->m_pTarget)
+-            entry->Apply(this);
++    for (unsigned long i = 0; i < m_events.Playbacks.m_count; ++i) {
++        CCodaPlayback* playback = m_events.Playbacks.Get(i);
++        if (playback->PEvent)
++            playback->UpdateReverbLevel(this);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
+index 4b4fb7765d..0effcb4fab 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
+@@ -42,7 +42,7 @@ struct CSoundEventManager {
+     unsigned char _pad3[8];
+     unsigned long m_flags;                 // +0x7c8
+     void AssignPendingItems();             // 0x00C10CD0
+-    void Rebuild();                        // 0x00C12040
++    void UpdateReverb();                   // 0x00C12040
+     void Update();
+ };
+ 
+@@ -56,6 +56,6 @@ void CSoundEventManager::Update()
+     }
+     m_flags = 0;
+     AssignPendingItems();
+-    Rebuild();
++    UpdateReverb();
+     Resources->Update();
+ }
+diff --git a/rebuild/src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp b/rebuild/src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp
+index 5c4471a0fe..d9c26f03a1 100644
+--- a/rebuild/src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp
++++ b/rebuild/src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp
+@@ -1,42 +1,24 @@
+-// CV_BordelloScript::HeroWorksInBrothel() -- per-update step: tick the embedded timer (+0x7d8), update the child list, and when a request is pending (+0x828) and the timer has elapsed, hand the request record (+0x82c) to the handler at +0x7bc, clear the request and reset the timer
+-// Retail: Fable.exe @ 0x00C12040, 82 bytes (+ int3 padding). Called once (0x00C12901).
+-// Callees: the embedded timer's update @ 0x00C25F40, elapsed test @ 0x00C25DE0 (bool) and reset @ 0x00C25E00 (the last
+-// statement, a tail jump); this class's child update @ 0x00C12000 (walks the list at +0x224); the handler's
+-// request call @ 0x00C1C210.
+-// Label note: "CV_BordelloScript::HeroWorksInBrothel" and the callee labels are propagated (the body lives in an
+-// engine module at 0x00C1xxxx); the members are modelled descriptively.
+-// Shape: `&m_timer` is held in edi for all three timer calls, `this` in esi; `if (a && b)` gives two `je` to the
+-// shared plain return; the byte clear is scheduled between the `pop edi` and the tail jump.
+-struct CRequestTimer {
+-    void Update();                                       // 0x00C25F40
+-    bool HasElapsed();                                   // 0x00C25DE0
+-    void Reset();                                        // 0x00C25E00
+-};
++// CSoundEventManager::UpdateReverb() -- ticks the reverb fader and passes its level to the playbacks; new parameters go to the audio resources only once
++//   the old reverb's tail is over, and then the fader fades in again
++// Leaf: ?UpdateReverb@CSoundEventManager@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C12040, 82 bytes. One caller, CSoundEventManager::Update 0x00C12880 (0x00C12901).
++// Evidence: `this` is the manager of 0x00C12880; +0x7D8 is its fader, and SetReverbParameters 0x00C11860 (LHA::CEngine slot 35) fills +0x82C, sets +0x828
++//   and starts the fade out. The former name CV_BordelloScript::HeroWorksInBrothel was a propagated label.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++// Shape: `&m_fader` is held in edi for all three fader calls, `this` in esi; the last statement is a tail jump.
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
++#define FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
++#include "libpk/CSoundEventManager.h"
++#include "libpk/CAudioResources.h"
+ 
+-struct CRequestHandler {
+-    void Handle(void* request);                          // 0x00C1C210
+-};
+-
+-struct CV_BordelloScript {
+-    unsigned char _pad000[0x7bc];
+-    CRequestHandler* m_pHandler;                         // +0x7bc
+-    unsigned char _pad7c0[0x7d8 - 0x7c0];
+-    CRequestTimer m_timer;                               // +0x7d8
+-    unsigned char _pad7d9[0x828 - 0x7d9];
+-    bool m_requestPending;                               // +0x828
+-    unsigned char _pad829[3];
+-    unsigned char m_request[4];                          // +0x82c
+-    void UpdateChildren();                               // 0x00C12000
+-    void HeroWorksInBrothel();
+-};
+-
+-void CV_BordelloScript::HeroWorksInBrothel()
++void CSoundEventManager::UpdateReverb()
+ {
+-    m_timer.Update();
+-    UpdateChildren();
+-    if (m_requestPending && m_timer.HasElapsed()) {
+-        m_pHandler->Handle(m_request);
+-        m_requestPending = false;
+-        m_timer.Reset();
++    m_fader.Update();
++    UpdatePlaybackReverbLevels();
++    if (ReverbParametersChanged && m_fader.IsTailOver()) {
++        Resources->SetReverbParameters(ReverbParameters);
++        ReverbParametersChanged = false;
++        m_fader.FadeIn();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/E2_E2_00c1c210.cpp b/rebuild/src/compiled/00/c1/E2_E2_00c1c210.cpp
+index 5ae920231c..41c7003fb6 100644
+--- a/rebuild/src/compiled/00/c1/E2_E2_00c1c210.cpp
++++ b/rebuild/src/compiled/00/c1/E2_E2_00c1c210.cpp
+@@ -1,3 +1,12 @@
+-struct C00c1c210 { int x; void M(int p0); };
+-// Leaf: ?M@C00c1c210@@QAEXH@Z
+-void C00c1c210::M(int p0){ }
+\ No newline at end of file
++// CAudioResources::SetReverbParameters(const LHA::CReverbParameters&) -- does nothing in the release build
++// Leaf: ?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1C210, 3 bytes: ret 4
++// Evidence: two callers, both with the audio resources as `this`: CSoundEventManager::UpdateReverb 0x00C12040 passes the manager's reverb parameters (+0x82C),
++//   CAudioResources::Init 0x00C1C220 passes the default block 0x012B3238.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++#define FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
++#include "libpk/CAudioResources.h"
++
++void CAudioResources::SetReverbParameters(const LHA::CReverbParameters&)
++{
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp
+index bc05113935..d57c71799c 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp
+@@ -1,42 +1,20 @@
++// CSoundEventManager::SetReverbTailWaitTimeMS(float) -- under the module lock 0x0143BB14, hands the time to the reverb fader at +0x7D8 (CFader::SetTailWaitTime 0x00C25E80)
+ // Leaf: ?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z
+ // Flags: /EHsc
+ // Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C11710 is slot 32 (+128) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+ //   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void SetReverbTailWaitTimeMS(float)` at vftable offset 128; the retail `ret N` agrees.
+-//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+-//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
++//   The class is the libpk descriptive owner (no PDB or RTTI).
+ // Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
+-// CParticleProgram_00c11710::AddConstraintRepeat(void*) -- under a scoped lock over the global @ 0x0143BB14 (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0), the observable member at +0x7d8 adds the observer (@ 0x00C25E80); EH-framed
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11710, oracle length 100 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[observer] ; push eax ; lea ecx,[esi+0x7d8] ; mov dword ptr [esp+18h],0 ; call AddObserver ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// Observer registration under the global observer lock: an 8-byte scoped lock is built over the
+-// global lock object @ 0x0143BB14 (EH state 0 while it lives), the observable member at
+-// +0x7d8 adds the observer out of line (@ 0x00C25E80), and the lock is destroyed (state -1).
+-// Built under /EHsc (the `__ehhandler` is not compared; the funclet lands through the funclet
+-// pass). The manifest label is propagated; the class is named by address. One of 3
+-// bodies of this shape.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+-
+-struct CObservable {
+-    long m_a;
+-    void AddObserver_00c25e80(void* observer);      // 0x00C25E80
+-};
+-
+-struct CParticleProgram_00c11710 {
+-    unsigned char _pad[0x7d8];
+-    CObservable m_observable;              // +0x7d8
+-};
+-
+ void CSoundEventManager::SetReverbTailWaitTimeMS(float timeMS)
+ {
+-    CParticleProgram_00c11710* self = reinterpret_cast<CParticleProgram_00c11710*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    self->m_observable.AddObserver_00c25e80(*reinterpret_cast<void**>(&timeMS));   // the fader at +0x7D8; the landed callee view takes the same stack word
++    m_fader.SetTailWaitTime(timeMS);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp
+index 68e2bfaa06..865b35b259 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp
+@@ -1,42 +1,20 @@
++// CSoundEventManager::SetReverbFadeUpTimeMS(float) -- under the module lock 0x0143BB14, hands the time to the reverb fader at +0x7D8 (CFader::SetFadeInTime 0x00C25E20)
+ // Leaf: ?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z
+ // Flags: /EHsc
+ // Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C11780 is slot 33 (+132) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+ //   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void SetReverbFadeUpTimeMS(float)` at vftable offset 132; the retail `ret N` agrees.
+-//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+-//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
++//   The class is the libpk descriptive owner (no PDB or RTTI).
+ // Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
+-// CParticleProgram_00c11780::AddConstraintRepeat(void*) -- under a scoped lock over the global @ 0x0143BB14 (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0), the observable member at +0x7d8 adds the observer (@ 0x00C25E20); EH-framed
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11780, oracle length 100 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[observer] ; push eax ; lea ecx,[esi+0x7d8] ; mov dword ptr [esp+18h],0 ; call AddObserver ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// Observer registration under the global observer lock: an 8-byte scoped lock is built over the
+-// global lock object @ 0x0143BB14 (EH state 0 while it lives), the observable member at
+-// +0x7d8 adds the observer out of line (@ 0x00C25E20), and the lock is destroyed (state -1).
+-// Built under /EHsc (the `__ehhandler` is not compared; the funclet lands through the funclet
+-// pass). The manifest label is propagated; the class is named by address. One of 3
+-// bodies of this shape.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+-
+-struct CObservable {
+-    long m_a;
+-    void AddObserver(void* observer);      // 0x00C25E20
+-};
+-
+-struct CParticleProgram_00c11780 {
+-    unsigned char _pad[0x7d8];
+-    CObservable m_observable;              // +0x7d8
+-};
+-
+ void CSoundEventManager::SetReverbFadeUpTimeMS(float timeMS)
+ {
+-    CParticleProgram_00c11780* self = reinterpret_cast<CParticleProgram_00c11780*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    self->m_observable.AddObserver(*reinterpret_cast<void**>(&timeMS));   // the fader at +0x7D8; the landed callee view takes the same stack word
++    m_fader.SetFadeInTime(timeMS);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp
+index 128a2ecb1b..6590686048 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp
+@@ -1,42 +1,20 @@
++// CSoundEventManager::SetReverbFadeDownTimeMS(float) -- under the module lock 0x0143BB14, hands the time to the reverb fader at +0x7D8 (CFader::SetFadeOutTime 0x00C25E50)
+ // Leaf: ?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z
+ // Flags: /EHsc
+ // Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C117F0 is slot 34 (+136) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+ //   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void SetReverbFadeDownTimeMS(float)` at vftable offset 136; the retail `ret N` agrees.
+-//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+-//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
++//   The class is the libpk descriptive owner (no PDB or RTTI).
+ // Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
+-// CParticleProgram_00c117f0::AddConstraintRepeat(void*) -- under a scoped lock over the global @ 0x0143BB14 (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0), the observable member at +0x7d8 adds the observer (@ 0x00C25E50); EH-framed
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C117F0, oracle length 100 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[observer] ; push eax ; lea ecx,[esi+0x7d8] ; mov dword ptr [esp+18h],0 ; call AddObserver ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
+-// Observer registration under the global observer lock: an 8-byte scoped lock is built over the
+-// global lock object @ 0x0143BB14 (EH state 0 while it lives), the observable member at
+-// +0x7d8 adds the observer out of line (@ 0x00C25E50), and the lock is destroyed (state -1).
+-// Built under /EHsc (the `__ehhandler` is not compared; the funclet lands through the funclet
+-// pass). The manifest label is propagated; the class is named by address. One of 3
+-// bodies of this shape.
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
++#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+ 
+-
+-struct CObservable {
+-    long m_a;
+-    void AddObserver_00c25e50(void* observer);      // 0x00C25E50
+-};
+-
+-struct CParticleProgram_00c117f0 {
+-    unsigned char _pad[0x7d8];
+-    CObservable m_observable;              // +0x7d8
+-};
+-
+ void CSoundEventManager::SetReverbFadeDownTimeMS(float timeMS)
+ {
+-    CParticleProgram_00c117f0* self = reinterpret_cast<CParticleProgram_00c117f0*>(this);   // the landed layout view of this row
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    self->m_observable.AddObserver_00c25e50(*reinterpret_cast<void**>(&timeMS));   // the fader at +0x7D8; the landed callee view takes the same stack word
++    m_fader.SetFadeOutTime(timeMS);
+ }
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CallWith00c1c220_00c1c220.cpp b/rebuild/src/compiled/00/c1/unattributed_CallWith00c1c220_00c1c220.cpp
+index 638f7adb4f..76d5e3100d 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CallWith00c1c220_00c1c220.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CallWith00c1c220_00c1c220.cpp
+@@ -1,18 +1,21 @@
+-// CClass_00c1c220::CallWith_00c1c220() -- calls the member method @ 0x00C1C210 with the constant 19608120
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1C220, oracle length 11 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  push 0x12b3238 ; call 0xc1c210 ; ret 
+-// Tiny-body shape `CallWith` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_00c1c220 {
+-    void Method(long value);               // 0x00C1C210
+-    void CallWith_00c1c220();
+-};
++// CAudioResources::Init() -- sets the default reverb parameters
++// Leaf: ?Init@CAudioResources@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1C220, 11 bytes: push 0x012B3238 ; call 0x00C1C210 ; ret
++// Name: the one libpk/CAudioResources.h declares and the constructor 0x00C1C700 calls (descriptive, libpk has no PDB or RTTI).
++// 0x012B3238: 84 bytes in .rdata in front of the class table 0x012B3290, one LHA::CReverbParameters (float Parameters[21] in FableWin and Ego_r). HEAD had
++//   the address as a plain number.
++#define FABLE_RETAIL_LHA_CENGINE_INTERFACE
++#define FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
++#include "engine/LHA_CEngine.h"
++#include "libpk/CAudioResources.h"
+ 
+-void CClass_00c1c220::CallWith_00c1c220()
++static const LHA::CReverbParameters DefaultReverbParameters = { {        // 0x012B3238
++    -10000.0f, -10000.0f, -10000.0f, 0.1f, 0.1f, 0.1f, -10000.0f,
++    0.0f, -10000.0f, 0.0f, 0.1f, 0.0f, 0.0f, 0.075f,
++    0.0f, 0.04f, 0.0f, 100.0f, 20.0f, 0.0f, 0.0f,
++} };
++
++void CAudioResources::Init()
+ {
+-    Method(19608120);
+-}
+\ No newline at end of file
++    SetReverbParameters(DefaultReverbParameters);
++}
+diff --git a/rebuild/src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp b/rebuild/src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp
+index 67fd47e539..49a991589e 100644
+--- a/rebuild/src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp
++++ b/rebuild/src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp
+@@ -1,13 +1,15 @@
++// CFader::FadeIn() -- starts to fade in, unless the fader does so already or is at its full level
++// Leaf: ?FadeIn@CFader@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E00, 21 bytes. One reference, the tail jump of 0x00C12040, on the manager's reverb fader.
++// Evidence: state 1 is the one in which CFader::Update 0x00C25F40 raises the level by the fade-in step, 3 is full; the twin 0x00C25EA0 starts the fade out.
++//   The former name FreeBuffer(CBankFileAsyncData*) belongs to 0x009D5410.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++// CFader here is the libpk fader of libpk/CFader.h, not the script class of that name in the PDBs.
++#define FABLE_RETAIL_CFADER_STEPS
++#include "libpk/CFader.h"
+ 
+-class CBankFileAsyncData { public:
+-    char pad[0x4c];
+-    int state;
+-};
+-
+-void __fastcall FreeBuffer(CBankFileAsyncData* self)
++void CFader::FadeIn()
+ {
+-    int s = self->state;
+-    if (s != 3 && s != 1) {
+-        self->state = 1;
+-    }
+-}
+\ No newline at end of file
++    if (m_state != 3 && m_state != 1)
++        m_state = 1;
++}
+diff --git a/rebuild/src/compiled/00/c2/CFader_CFader_00c26010.cpp b/rebuild/src/compiled/00/c2/CFader_CFader_00c26010.cpp
+index 76fc03dbb6..23bc64802b 100644
+--- a/rebuild/src/compiled/00/c2/CFader_CFader_00c26010.cpp
++++ b/rebuild/src/compiled/00/c2/CFader_CFader_00c26010.cpp
+@@ -1,45 +1,20 @@
+-// CFader::CFader(float timeStep) -- set the update period, start silent (level 0, state 2) with an unwrapped parameter, then reset the parameter to 0 and give the max rate and both fade times their 250 default
++// CFader::CFader(float timeStep) -- set the update period, start silent (level 0, state 2) with an unwrapped parameter, then reset the parameter to 0 and give the tail wait time and both fade times their 250 default
+ // Leaf: ??0CFader@@QAE@M@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C26010, 72 bytes (`ret 4`, returns this). Descriptive names (no PDB covers the
+ //   libpk audio library): the manifest's "CWideString_ConstructFromResourceId" is propagated. The fader is the
+ //   0x50-byte member the panel keeps at +0x7D8.
+ // Callees: CFader::SetValue @ 0x00C25FF0 (`m_param.SetTarget(value, 0, time)`, landed as "ConstructString"),
+-//   SetMaxRate @ 0x00C25E80 (landed as "AddExclusiveObserver"), SetFadeOutTime @ 0x00C25E50, SetFadeInTime @ 0x00C25E20.
++//   SetTailWaitTime @ 0x00C25E80, SetFadeOutTime @ 0x00C25E50, SetFadeInTime @ 0x00C25E20.
+ // Shape: the member stores follow declaration order (+0, +4, the parameter's angle flag +0x38, +0x3C, +0x4C) with the
+ //   two zero pushes for SetValue scheduled between them. SetValue gets ecx untouched; after it ecx is reloaded once
+ //   (`mov ecx, esi`) and the three 250 setters are called back to back WITHOUT a reload: VC7.1 knows those three
+ //   bodies preserve ecx because they are compiled earlier in the same TU (retail's TU holds them at 0x00C25E20..
+ //   0x00C25E80), so they sit above the constructor under `auto_inline(off)`.
+-struct CRampedParam {                           // 0x34-byte ramped audio parameter (chunk 431 model)
+-    float m_value;                              // +0x00 current value
+-    float m_target;                             // +0x04 target value
+-    float m_targetRate;                         // +0x08 rate on arrival
+-    float m_rate;                               // +0x0c current rate
+-    float m_10;                                 // +0x10
+-    float m_time;                               // +0x14 elapsed ramp time
+-    float m_duration;                           // +0x18 ramp duration
+-    float m_coef[5];                            // +0x1c Taylor coefficients of the ramp
+-    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
+-    CRampedParam() : m_bAngle(false) {}
+-    void  Update(float timeStep);               // 0x00C0B7B0
+-    void  SetTarget(float target, float rate, float time);   // 0x00C0B570
+-};
+-
+-struct CFader {                                 // 0x50-byte fader (the panel holds one at +0x7D8)
+-    float        m_timeStep;                    // +0x00 update period
+-    float        m_level;                       // +0x04 fade level 0..1
+-    CRampedParam m_param;                       // +0x08
+-    float        m_silentTime;                  // +0x3C time spent at a zero output
+-    float        m_maxRate;                     // +0x40
+-    float        m_fadeInStep;                  // +0x44 level gained per update while fading in
+-    float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
+-    long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
+-    explicit CFader(float timeStep);
+-    void SetFadeInTime(float time);             // 0x00C25E20
+-    void SetFadeOutTime(float time);            // 0x00C25E50
+-    void SetMaxRate(float rate);                // 0x00C25E80
+-    void SetValue(float value, float time);     // 0x00C25FF0
+-};
++#define FABLE_RETAIL_CRAMPEDPARAM_DEFAULT_CTOR
++#define FABLE_RETAIL_CFADER_STEPS
++#define FABLE_RETAIL_CFADER_CTOR_DTOR
++#define FABLE_RETAIL_CFADER_SETVALUE_DECL
++#include "libpk/CFader.h"
+ 
+ #pragma auto_inline(off)
+ // Same-TU bodies (retail 0x00C25E20 / 0x00C25E50 / 0x00C25E80): compiled above the constructor so VC7.1 knows they
+@@ -60,9 +35,9 @@ void CFader::SetFadeOutTime(float time)
+         m_fadeOutStep = m_timeStep / time;
+ }
+ 
+-void CFader::SetMaxRate(float rate)
++void CFader::SetTailWaitTime(float time)
+ {
+-    m_maxRate = rate;
++    m_tailWaitTime = time;
+ }
+ #pragma auto_inline(on)
+ 
+@@ -70,7 +45,7 @@ CFader::CFader(float timeStep)
+     : m_timeStep(timeStep), m_level(0.0f), m_silentTime(0.0f), m_state(2)
+ {
+     SetValue(0.0f, 0.0f);
+-    SetMaxRate(250.0f);
++    SetTailWaitTime(250.0f);
+     SetFadeOutTime(250.0f);
+     SetFadeInTime(250.0f);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp b/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
+index bdf92b5cd0..485741c9c7 100644
+--- a/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
++++ b/rebuild/src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp
+@@ -1,38 +1,14 @@
+-// CFader::SetMaxRate(float rate) -- stores the fader's maximum rate at +0x40
+-// Leaf: ?SetMaxRate@CFader@@QAEXM@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25E80, 10 bytes: mov eax,[esp+4] ; mov [ecx+40h],eax ; ret 4
+-// Naming (sweep1, 2026-10-25): was landed as the global module "AddExclusiveObserver" over a C_00c25e80::M stand-in
+-//   (catalog _global::SetMember_dword0x40_00c25e80, manifest CObservable::AddExclusiveObserver, propagated; its "// Leaf:
+-//   AddExclusiveObserver" named no symbol of its object); descriptive (no PDB covers the libpk library). The landed
+-//   CFader::CFader 0x00C26010 calls it (0x00C26039, SetMaxRate(250.0f)) and holds this very body as its same-TU
+-//   `void CFader::SetMaxRate(float rate) { m_maxRate = rate; }` (FINDINGS chunk 435, agent435 NOTES); the other caller
+-//   0x00C1174C runs it on the sound-event manager's +0x7D8 fader.
+-struct CRampedParam {                           // 0x34-byte ramped audio parameter (chunk 431 model)
+-    float m_value;                              // +0x00 current value
+-    float m_target;                             // +0x04 target value
+-    float m_targetRate;                         // +0x08 rate on arrival
+-    float m_rate;                               // +0x0c current rate
+-    float m_10;                                 // +0x10
+-    float m_time;                               // +0x14 elapsed ramp time
+-    float m_duration;                           // +0x18 ramp duration
+-    float m_coef[5];                            // +0x1c Taylor coefficients of the ramp
+-    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
+-    void  SetTarget(float target, float rate, float time);   // 0x00C0B570
+-};
++// CFader::SetTailWaitTime(float time) -- sets how long the output has to stay silent before the tail is over (+0x40)
++// Leaf: ?SetTailWaitTime@CFader@@QAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25E80, 10 bytes: mov eax,[esp+4] ; mov [ecx+40h],eax ; ret 4
++// Evidence: CSoundEventManager::SetReverbTailWaitTimeMS 0x00C11710 (LHA::CEngine slot 32 in Ego_r and FableWin) hands its argument to it, and IsTailOver
++//   0x00C25DE0 compares the value with the silent time. The constructor 0x00C26010 sets 250. The former name SetMaxRate had no such basis.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++// CFader here is the libpk fader of libpk/CFader.h, not the script class of that name in the PDBs.
++#define FABLE_RETAIL_CFADER_STEPS
++#include "libpk/CFader.h"
+ 
+-struct CFader {                                 // 0x50-byte fader (the sound-event manager holds one at +0x7D8)
+-    float        m_timeStep;                    // +0x00 update period
+-    float        m_level;                       // +0x04 fade level 0..1
+-    CRampedParam m_param;                       // +0x08
+-    float        m_silentTime;                  // +0x3C time spent at a zero output
+-    float        m_maxRate;                     // +0x40
+-    float        m_fadeInStep;                  // +0x44 level gained per update while fading in
+-    float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
+-    long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
+-    void SetMaxRate(float rate);
+-};
+-
+-void CFader::SetMaxRate(float rate)
++void CFader::SetTailWaitTime(float time)
+ {
+-    m_maxRate = rate;
++    m_tailWaitTime = time;
+ }
+diff --git a/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp b/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp
+index 494bf2741b..478fb8b555 100644
+--- a/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?CTCOnHeroPush_IsAngry@@YI_NPAVCTCOnHeroPush@@@Z
+-class CTCOnHeroPush { public:
+-  char pad[0x3c];
+-  float f3c;
+-  float f40;
+-};
+-bool __fastcall CTCOnHeroPush_IsAngry(CTCOnHeroPush* self) {
+-  return self->f3c >= self->f40;
+-}
+\ No newline at end of file
++// CFader::IsTailOver() -- true once the output has been silent for the tail wait time
++// Leaf: ?IsTailOver@CFader@@QAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25DE0, 22 bytes. One caller, 0x00C12040, on the sound-event manager's reverb fader.
++// Evidence: +0x3C is the time CFader::Update 0x00C25F40 adds up while the output is zero; +0x40 is what CSoundEventManager::SetReverbTailWaitTimeMS
++//   0x00C11710 (LHA::CEngine slot 32) stores. The former name CTCOnHeroPush::IsAngry was a propagated label.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++// CFader here is the libpk fader of libpk/CFader.h, not the script class of that name in the PDBs.
++#define FABLE_RETAIL_CFADER_STEPS
++#include "libpk/CFader.h"
++
++bool CFader::IsTailOver()
++{
++    return m_silentTime >= m_tailWaitTime;
++}
+diff --git a/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp b/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
+index fa2de907be..58f904e347 100644
+--- a/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
++++ b/rebuild/src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp
+@@ -1,11 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _ForwardCall_00c27540
+-// Name: ForwardCall_00c27540 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardCall) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self _Forward was a shared catalog label, also
+-//   defined at 0x004453E0, 0x00472033, 0x004AE2F0, 0x004DA6F7, 0x0051D2D0, 0x00558B00 and 35 more. Callers resolve through the alias table: they keep their spelling (?Apply@CEntry@@QAEXPAUCEntryOwner_00c12000@@@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: -.
+-extern "C" void ForwardTarget_00c271e0();
+-extern "C" void ForwardCall_00c27540() { ForwardTarget_00c271e0(); }
+\ No newline at end of file
++// CCodaPlayback::UpdateReverbLevel(CSoundEventManager* manager) -- jumps to the function that reads the manager's reverb fader
++// Leaf: ?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C27540, 5 bytes: jmp 0x00C271E0. One caller, CSoundEventManager::UpdatePlaybackReverbLevels 0x00C12000, for
++//   each element of the CCodaPlayback pool, with the manager as the argument.
++// Same class: CPhysicalPlayer, the landed class name of 0x00C271E0 and 0x00C271F0, and CCodaPlayback are one class (class table 0x012B4034); a later
++//   kit merges the two names. The cast below is only between the two names.
++// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
++#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
++#include "libpk/CCodaPlayback.h"
++struct CSoundEventManager;
++struct CPhysicalPlayer {
++    void UpdateManagerTime(CSoundEventManager* manager);   // 0x00C271E0
++};
++
++void CCodaPlayback::UpdateReverbLevel(CSoundEventManager* manager)
++{
++    reinterpret_cast<CPhysicalPlayer*>(this)->UpdateManagerTime(manager);
++}
+diff --git a/rebuild/tests/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000_test.cpp b/rebuild/tests/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000_test.cpp
+index 388d89ecc1..f1e859e3e3 100644
+--- a/rebuild/tests/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000_test.cpp
++++ b/rebuild/tests/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000_test.cpp
+@@ -1,14 +1,27 @@
++// UpdatePlaybackReverbLevels: every playback with an event, in order, with the manager; the count is read again in each pass.
++#include "../src/compiled/00/c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp"
+ #include <cstdio>
+-struct CEntryOwner; static int g_applied = 0; static CEntryOwner* g_owner = 0;
+-struct CEntry { void* m_vptr; void* m_pTarget; void Apply(CEntryOwner* o) { ++g_applied; g_owner = o; } };
+-struct CCheckedArray { CEntry* m_pData; unsigned long m_count; CEntry* Get(unsigned long i) { return &m_pData[i]; } };
+-struct CEntryOwner { unsigned char _pad[0x224]; CCheckedArray m_entries;
+-    void ApplyEntries() { for (unsigned long i = 0; i < m_entries.m_count; ++i) { CEntry* e = m_entries.Get(i); if (e->m_pTarget) e->Apply(this); } } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c12000_TEST FAIL: %s\n", #x); return 1; }
++static double room[sizeof(CSoundEventManager) / 8 + 1], slots[4][8];
++static CSoundEventManager* const manager = reinterpret_cast<CSoundEventManager*>(room);
++static CCodaPlayback* Slot(int i) { return reinterpret_cast<CCodaPlayback*>(slots[i]); }
++static int calls, order[4], wrong, shrink = -1;
++template <> CCodaPlayback* PKCFrallocStatic<CCodaPlayback>::Get(unsigned long i) { if (this != &manager->m_events.Playbacks || i > 3) ++wrong; return Slot(i); }
++void CCodaPlayback::UpdateReverbLevel(CSoundEventManager* m)
++{
++    if (m != manager) ++wrong;
++    for (int i = 0; i < 4; ++i) if (this == Slot(i)) order[calls++] = i;
++    if (calls == shrink) manager->m_events.Playbacks.m_count = 1;
++}
+ int main()
+ {
+-    CEntry e[3]; e[0].m_pTarget = (void*)1; e[1].m_pTarget = 0; e[2].m_pTarget = (void*)1;
+-    CEntryOwner o; o.m_entries.m_pData = e; o.m_entries.m_count = 3;
+-    o.ApplyEntries();
+-    if (g_applied != 2 || g_owner != &o) { std::printf("00c12000_TEST FAIL\n"); return 1; }
+-    std::printf("00c12000_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    CSoundEvent* event = reinterpret_cast<CSoundEvent*>(&calls);
++    CHECK(reinterpret_cast<char*>(&manager->m_events.Playbacks) == reinterpret_cast<char*>(room) + 0x224);
++    manager->UpdatePlaybackReverbLevels(); CHECK(calls == 0 && wrong == 0);
++    manager->m_events.Playbacks.m_count = 4; Slot(0)->PEvent = event; Slot(2)->PEvent = event; Slot(3)->PEvent = event;
++    manager->UpdatePlaybackReverbLevels(); CHECK(calls == 3 && order[0] == 0 && order[1] == 2 && order[2] == 3 && wrong == 0);
++    calls = 0; shrink = 1; manager->UpdatePlaybackReverbLevels(); CHECK(calls == 1 && wrong == 0);
++    std::printf("00c12000_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CSoundEventManager_Update_00c12880_test.cpp b/rebuild/tests/00/c1/CSoundEventManager_Update_00c12880_test.cpp
+index 45c5816f9b..bf631d7812 100644
+--- a/rebuild/tests/00/c1/CSoundEventManager_Update_00c12880_test.cpp
++++ b/rebuild/tests/00/c1/CSoundEventManager_Update_00c12880_test.cpp
+@@ -1,13 +1,29 @@
++// Update: under the module lock, every active event with the flags, then the flags are cleared, pending items, reverb and audio resources, in this order.
++#include "../src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp"
+ #include <cstdio>
+-#include <new>
+-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
+-struct X; static int g_ap = 0, g_rf = 0, g_rb = 0, g_fin = 0; static unsigned long g_fl = 0; struct En { long bound; long IsBound() { return bound; } void Apply(X* i, unsigned long f) { ++g_ap; g_fl = f; } }; static En g_e[3]; struct Ar { long a; unsigned long c; En* Get(unsigned long i) { return &g_e[i]; } unsigned long GetCount() const { return c; } }; struct Ow { void Finish() { ++g_fin; } };
+-struct X { unsigned char p[0x5c]; Ar ar; unsigned char q[0x758]; Ow* o; unsigned char r[8]; unsigned long fl; void Refresh() { ++g_rf; } void Rebuild() { ++g_rb; } void Reset() { L l(&g_g); for (unsigned long i = 0; i < ar.GetCount(); ++i) { En* e = ar.Get(i); if (e->IsBound()) e->Apply(this, fl); } fl = 0; Refresh(); Rebuild(); o->Finish(); } };
+-static bool Check() { g_e[0].bound = 1; g_e[1].bound = 0; g_e[2].bound = 1; Ow o; X* x = new X; x->o = &o; x->ar.c = 3; x->fl = 9; x->Reset(); bool ok = g_ap == 2 && g_fl == 9 && x->fl == 0 && g_rf == 1 && g_rb == 1 && g_fin == 1 && g_l == 0; delete x; return ok; }
+-
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c12880_TEST FAIL: %s\n", #x); return 1; }
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++static CSoundEventManager* manager; static CSoundEvent* events; static CAudioResources* resources;
++static char steps[16]; static int n, held, wrong; static unsigned long flags;
++static void Step(char c) { steps[n++] = c; steps[n] = 0; if (held != 1) ++wrong; }
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
++PKCProtectionInstance::~PKCProtectionInstance() { --held; }
++CSoundEvent* CSoundEventPool::Get(unsigned long i) { if (this != &manager->m_events) ++wrong; return events + i; }
++long CSoundEvent::IsActive() { return this != events + 1; }
++void CSoundEvent::Update(CSoundEventManager* m, unsigned long f) { if (m != manager) ++wrong; flags = f; Step(static_cast<char>('0' + (this - events))); }
++void CSoundEventManager::AssignPendingItems() { if (m_flags != 0) ++wrong; Step('a'); }
++void CSoundEventManager::UpdateReverb() { if (this != manager) ++wrong; Step('r'); }
++void CAudioResources::Update() { if (this != resources) ++wrong; Step('s'); }
+ int main()
+ {
+-    if (!Check()) { std::printf("00c12880_TEST FAIL\n"); return 1; }
++    static double room[sizeof(CSoundEventManager) / 8 + 1], three[3], other[4];
++    manager = reinterpret_cast<CSoundEventManager*>(room); events = reinterpret_cast<CSoundEvent*>(three); resources = reinterpret_cast<CAudioResources*>(other);
++    manager->Resources = resources; manager->m_events.m_count = 3; manager->m_flags = 6;
++    manager->Update();
++    CHECK(std::strcmp(steps, "02ars") == 0 && flags == 6 && manager->m_flags == 0 && held == 0 && wrong == 0);
+     std::printf("00c12880_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040_test.cpp b/rebuild/tests/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040_test.cpp
+index 6b7e7cf7f8..a61e1b16e5 100644
+--- a/rebuild/tests/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040_test.cpp
++++ b/rebuild/tests/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040_test.cpp
+@@ -1,54 +1,26 @@
+-// Behaviour test for the update step at 0x00C12040 (catalog: CV_BordelloScript::HeroWorksInBrothel).
++// UpdateReverb: fader and playbacks every time; new parameters only when they changed and the tail is over, then the flag is cleared and the fader fades in.
++#include "../src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp"
+ #include <cstdio>
+-
+-static int g_log[8];
+-static int g_n = 0;
+-
+-struct CRequestTimer {
+-    bool m_elapsed;
+-    void Update() { g_log[g_n++] = 1; }
+-    bool HasElapsed() { g_log[g_n++] = 2; return m_elapsed; }
+-    void Reset() { g_log[g_n++] = 3; m_elapsed = false; }
+-};
+-
+-struct CRequestHandler {
+-    void* m_last;
+-    void Handle(void* request) { g_log[g_n++] = 4; m_last = request; }
+-};
+-
+-struct CV_BordelloScript {
+-    CRequestHandler* m_pHandler;
+-    CRequestTimer m_timer;
+-    bool m_requestPending;
+-    unsigned char m_request[4];
+-    void UpdateChildren() { g_log[g_n++] = 5; }
+-    void HeroWorksInBrothel();
+-};
+-
+-void CV_BordelloScript::HeroWorksInBrothel()
+-{
+-    m_timer.Update();
+-    UpdateChildren();
+-    if (m_requestPending && m_timer.HasElapsed()) {
+-        m_pHandler->Handle(m_request);
+-        m_requestPending = false;
+-        m_timer.Reset();
+-    }
+-}
+-
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c12040_TEST FAIL: %s\n", #x); return 1; }
++static double room[sizeof(CSoundEventManager) / 8 + 1]; static CSoundEventManager* const manager = reinterpret_cast<CSoundEventManager*>(room);
++static char steps[16]; static int n; static bool over; static const void* given; static void* target; static int wrong;
++static void Step(char c) { steps[n++] = c; steps[n] = 0; }
++static void Fader(CFader* f, char c) { if (f != &manager->m_fader) ++wrong; Step(c); }
++void CFader::Update() { Fader(this, 'u'); }
++bool CFader::IsTailOver() { Fader(this, 't'); return over; }
++void CFader::FadeIn() { Fader(this, 'f'); if (manager->ReverbParametersChanged) ++wrong; }
++void CSoundEventManager::UpdatePlaybackReverbLevels() { if (this != manager) ++wrong; Step('p'); }
++void CAudioResources::SetReverbParameters(const LHA::CReverbParameters& p) { target = this; given = &p; Step('s'); if (!manager->ReverbParametersChanged) ++wrong; }
++static bool Run(const char* expected) { n = 0; steps[0] = 0; manager->UpdateReverb(); return std::strcmp(steps, expected) == 0; }
+ int main()
+ {
+-    CRequestHandler h; h.m_last = 0;
+-    CV_BordelloScript s; s.m_pHandler = &h; s.m_timer.m_elapsed = false; s.m_requestPending = false;
+-    s.HeroWorksInBrothel();
+-    if (g_n != 2 || g_log[0] != 1 || g_log[1] != 5) { std::printf("00c12040_TEST FAIL\n"); return 1; }
+-    g_n = 0; s.m_requestPending = true; s.HeroWorksInBrothel();
+-    if (g_n != 3 || g_log[2] != 2 || !s.m_requestPending) { std::printf("00c12040_TEST FAIL\n"); return 1; }
+-    g_n = 0; s.m_timer.m_elapsed = true; s.HeroWorksInBrothel();
+-    if (g_n != 5 || g_log[3] != 4 || g_log[4] != 3 || s.m_requestPending || h.m_last != s.m_request || s.m_timer.m_elapsed) {
+-        std::printf("00c12040_TEST FAIL\n");
+-        return 1;
+-    }
++    static double other[4]; manager->Resources = reinterpret_cast<CAudioResources*>(other);
++    over = true; CHECK(Run("up"));
++    manager->ReverbParametersChanged = true; over = false; CHECK(Run("upt") && manager->ReverbParametersChanged);
++    over = true; CHECK(Run("uptsf") && !manager->ReverbParametersChanged);
++    CHECK(target == other && given == reinterpret_cast<char*>(room) + 0x82c && wrong == 0);
++    CHECK(Run("up"));
+     std::printf("00c12040_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/E2_E2_00c1c210_test.cpp b/rebuild/tests/00/c1/E2_E2_00c1c210_test.cpp
+index 6c5268e7a8..65d5339d4f 100644
+--- a/rebuild/tests/00/c1/E2_E2_00c1c210_test.cpp
++++ b/rebuild/tests/00/c1/E2_E2_00c1c210_test.cpp
+@@ -1,2 +1,16 @@
+-#include <stdio.h>
+-int main(){ printf("OK_00c1c210"); return 0; }
+\ No newline at end of file
++// SetReverbParameters does nothing in the release build: neither the resources nor the parameters change.
++#include "../src/compiled/00/c1/E2_E2_00c1c210.cpp"
++#include <cstdio>
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c1c210_TEST FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static unsigned char room[0x1c], block[84]; int i;
++    for (i = 0; i < 0x1c; ++i) room[i] = static_cast<unsigned char>(i + 1);
++    for (i = 0; i < 84; ++i) block[i] = static_cast<unsigned char>(200 - i);
++    reinterpret_cast<CAudioResources*>(room)->SetReverbParameters(*reinterpret_cast<const LHA::CReverbParameters*>(block));
++    for (i = 0; i < 0x1c; ++i) CHECK(room[i] == i + 1);
++    for (i = 0; i < 84; ++i) CHECK(block[i] == 200 - i);
++    std::printf("OK_00c1c210\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710_test.cpp b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710_test.cpp
+index 057845bf23..63b95d14ad 100644
+--- a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710_test.cpp
+@@ -1,12 +1,22 @@
++// SetReverbTailWaitTimeMS: under the module lock, the fader at +0x7D8 gets the time through SetTailWaitTime.
++#include "../src/compiled/00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp"
+ #include <cstdio>
+-static int g_l = 0, g_a = 0; struct G {}; static G g_g;
+-struct L { G* t; long s; L(G* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } }; struct O { long a; void A(void*) { ++g_a; } };
+-struct X { unsigned char p[2008]; O o; void F(void* v) { L l(&g_g); o.A(v); } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c11710_TEST FAIL: %s\n", #x); return 1; }
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++static int held, calls, wrong; static float time; static CFader* fader;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
++PKCProtectionInstance::~PKCProtectionInstance() { --held; }
++void CFader::SetTailWaitTime(float t) { ++calls; time = t; fader = this; if (held != 1) ++wrong; }
+ int main()
+ {
+-    X* x = new X; x->F(0); if (g_a != 1 || g_l != 0) { std::printf("00c11710_TEST FAIL\n"); return 1; }
+-    delete x;
+-
++    static double room[sizeof(CSoundEventManager) / 8 + 1];
++    CSoundEventManager* m = reinterpret_cast<CSoundEventManager*>(room);
++    m->CSoundEventManager::SetReverbTailWaitTimeMS(125.0f);
++    CHECK(calls == 1 && time == 125.0f && held == 0 && wrong == 0);
++    CHECK(reinterpret_cast<char*>(fader) == reinterpret_cast<char*>(room) + 0x7d8);
+     std::printf("00c11710_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780_test.cpp b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780_test.cpp
+index cf587e98e7..9709adb81d 100644
+--- a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780_test.cpp
+@@ -1,12 +1,22 @@
++// SetReverbFadeUpTimeMS: under the module lock, the fader at +0x7D8 gets the time through SetFadeInTime.
++#include "../src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp"
+ #include <cstdio>
+-static int g_l = 0, g_a = 0; struct G {}; static G g_g;
+-struct L { G* t; long s; L(G* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } }; struct O { long a; void A(void*) { ++g_a; } };
+-struct X { unsigned char p[2008]; O o; void F(void* v) { L l(&g_g); o.A(v); } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c11780_TEST FAIL: %s\n", #x); return 1; }
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++static int held, calls, wrong; static float time; static CFader* fader;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
++PKCProtectionInstance::~PKCProtectionInstance() { --held; }
++void CFader::SetFadeInTime(float t) { ++calls; time = t; fader = this; if (held != 1) ++wrong; }
+ int main()
+ {
+-    X* x = new X; x->F(0); if (g_a != 1 || g_l != 0) { std::printf("00c11780_TEST FAIL\n"); return 1; }
+-    delete x;
+-
++    static double room[sizeof(CSoundEventManager) / 8 + 1];
++    CSoundEventManager* m = reinterpret_cast<CSoundEventManager*>(room);
++    m->CSoundEventManager::SetReverbFadeUpTimeMS(125.0f);
++    CHECK(calls == 1 && time == 125.0f && held == 0 && wrong == 0);
++    CHECK(reinterpret_cast<char*>(fader) == reinterpret_cast<char*>(room) + 0x7d8);
+     std::printf("00c11780_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0_test.cpp b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0_test.cpp
+index 910d7e12d9..3fc2b1d52f 100644
+--- a/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0_test.cpp
+@@ -1,12 +1,22 @@
++// SetReverbFadeDownTimeMS: under the module lock, the fader at +0x7D8 gets the time through SetFadeOutTime.
++#include "../src/compiled/00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp"
+ #include <cstdio>
+-static int g_l = 0, g_a = 0; struct G {}; static G g_g;
+-struct L { G* t; long s; L(G* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } }; struct O { long a; void A(void*) { ++g_a; } };
+-struct X { unsigned char p[2008]; O o; void F(void* v) { L l(&g_g); o.A(v); } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c117f0_TEST FAIL: %s\n", #x); return 1; }
++PKCCriticalSection::PKCCriticalSection() { }
++PKCCriticalSection::~PKCCriticalSection() { }
++PKCCriticalSection g_lock_0143bb14;
++static int held, calls, wrong; static float time; static CFader* fader;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
++PKCProtectionInstance::~PKCProtectionInstance() { --held; }
++void CFader::SetFadeOutTime(float t) { ++calls; time = t; fader = this; if (held != 1) ++wrong; }
+ int main()
+ {
+-    X* x = new X; x->F(0); if (g_a != 1 || g_l != 0) { std::printf("00c117f0_TEST FAIL\n"); return 1; }
+-    delete x;
+-
++    static double room[sizeof(CSoundEventManager) / 8 + 1];
++    CSoundEventManager* m = reinterpret_cast<CSoundEventManager*>(room);
++    m->CSoundEventManager::SetReverbFadeDownTimeMS(125.0f);
++    CHECK(calls == 1 && time == 125.0f && held == 0 && wrong == 0);
++    CHECK(reinterpret_cast<char*>(fader) == reinterpret_cast<char*>(room) + 0x7d8);
+     std::printf("00c117f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_CallWith00c1c220_00c1c220_test.cpp b/rebuild/tests/00/c1/unattributed_CallWith00c1c220_00c1c220_test.cpp
+index 230b0b5921..891e79d99d 100644
+--- a/rebuild/tests/00/c1/unattributed_CallWith00c1c220_00c1c220_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_CallWith00c1c220_00c1c220_test.cpp
+@@ -1,9 +1,17 @@
++// Init sets the default reverb parameters, the 21 values of the block at 0x012B3238, on this object.
++#include "../src/compiled/00/c1/unattributed_CallWith00c1c220_00c1c220.cpp"
+ #include <cstdio>
+-static long g_v = -1; struct X { void M(long v) { g_v = v; } void F() { M(19608120); } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c1c220_TEST FAIL: %s\n", #x); return 1; }
++static int calls; static void* object; static LHA::CReverbParameters seen;
++void CAudioResources::SetReverbParameters(const LHA::CReverbParameters& p) { ++calls; object = this; seen = p; }
+ int main()
+ {
+-    X x; x.F(); if (g_v != 19608120) { std::printf("00c1c220_TEST FAIL\n"); return 1; }
+-
++    static double room[4]; int i;
++    static const float expected[21] = { -10000, -10000, -10000, 0.1f, 0.1f, 0.1f, -10000, 0, -10000, 0, 0.1f, 0, 0, 0.075f, 0, 0.04f, 0, 100, 20, 0, 0 };
++    reinterpret_cast<CAudioResources*>(room)->Init();
++    CHECK(calls == 1 && object == room && sizeof(seen) == 84);
++    for (i = 0; i < 21; ++i) CHECK(seen.Parameters[i] == expected[i]);
+     std::printf("00c1c220_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00_test.cpp b/rebuild/tests/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00_test.cpp
+index e68c137988..5cba9d1481 100644
+--- a/rebuild/tests/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00_test.cpp
++++ b/rebuild/tests/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00_test.cpp
+@@ -1,43 +1,16 @@
+-
+-#include <stdio.h>
+-
+-class CBankFileAsyncData { public:
+-    char pad[0x4c];
+-    int state;
+-};
+-
+-static void FreeBuffer_model(CBankFileAsyncData* self)
+-{
+-    int s = self->state;
+-    if (s != 3 && s != 1) {
+-        self->state = 1;
+-    }
+-}
+-
++// FadeIn: from fading out (0) and silent (2) to fading in (1); fading in and full (3) stay; the level is not touched.
++#include "../src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp"
++#include <cstdio>
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c25e00_TEST FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CBankFileAsyncData d;
+-    int fails = 0;
+-
+-    d.state = 3; FreeBuffer_model(&d);
+-    if (d.state != 3) fails++;
+-
+-    d.state = 1; FreeBuffer_model(&d);
+-    if (d.state != 1) fails++;
+-
+-    d.state = 0; FreeBuffer_model(&d);
+-    if (d.state != 1) fails++;
+-
+-    d.state = 2; FreeBuffer_model(&d);
+-    if (d.state != 1) fails++;
+-
+-    d.state = 99; FreeBuffer_model(&d);
+-    if (d.state != 1) fails++;
+-
+-    if (fails == 0) {
+-        printf("OK_00c25e00\n");
+-        return 0;
+-    }
+-    printf("FAIL %d\n", fails);
+-    return 1;
+-}
+\ No newline at end of file
++    CFader f; std::memset(&f, 0, sizeof(f)); f.m_level = 0.5f;
++    f.m_state = 0; f.FadeIn(); CHECK(f.m_state == 1);
++    f.m_state = 2; f.FadeIn(); CHECK(f.m_state == 1);
++    f.FadeIn(); CHECK(f.m_state == 1);
++    f.m_state = 3; f.FadeIn(); CHECK(f.m_state == 3);
++    CHECK(f.m_level == 0.5f);
++    std::printf("OK_00c25e00\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c2/CFader_CFader_00c26010_test.cpp b/rebuild/tests/00/c2/CFader_CFader_00c26010_test.cpp
+index 2eb9e3b316..a3fb4b7e72 100644
+--- a/rebuild/tests/00/c2/CFader_CFader_00c26010_test.cpp
++++ b/rebuild/tests/00/c2/CFader_CFader_00c26010_test.cpp
+@@ -1,68 +1,20 @@
+-// behaviour test for 0x00C26010 CFader::CFader: period stored, silent start, parameter reset to 0, 250 defaults
++// The constructor: silent, level 0, value 0 at once, tail wait time and both fade times 250.
++#include "../src/compiled/00/c2/CFader_CFader_00c26010.cpp"
+ #include <cstdio>
+-
+-static float g_target = -1.0f, g_rate = -1.0f, g_time = -1.0f;
+-
+-struct CRampedParam {
+-    float m_value, m_target, m_targetRate, m_rate, m_10, m_time, m_duration, m_coef[5];
+-    bool  m_bAngle;
+-    CRampedParam() : m_bAngle(false) {}
+-    void SetTarget(float target, float rate, float time) { g_target = target; g_rate = rate; g_time = time; m_value = target; }
+-};
+-
+-struct CFader {
+-    float        m_timeStep, m_level;
+-    CRampedParam m_param;
+-    float        m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep;
+-    int          m_state;
+-    explicit CFader(float timeStep);
+-    void SetFadeInTime(float time);
+-    void SetFadeOutTime(float time);
+-    void SetMaxRate(float rate);
+-    void SetValue(float value, float time) { m_param.SetTarget(value, 0.0f, time); }
+-};
+-
+-void CFader::SetFadeInTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeInStep = 1.0f;
+-    else
+-        m_fadeInStep = m_timeStep / time;
+-}
+-
+-void CFader::SetFadeOutTime(float time)
+-{
+-    if (time < m_timeStep)
+-        m_fadeOutStep = 1.0f;
+-    else
+-        m_fadeOutStep = m_timeStep / time;
+-}
+-
+-void CFader::SetMaxRate(float rate)
+-{
+-    m_maxRate = rate;
+-}
+-
+-CFader::CFader(float timeStep)
+-    : m_timeStep(timeStep), m_level(0.0f), m_silentTime(0.0f), m_state(2)
+-{
+-    SetValue(0.0f, 0.0f);
+-    SetMaxRate(250.0f);
+-    SetFadeOutTime(250.0f);
+-    SetFadeInTime(250.0f);
+-}
+-
+-static bool Near(float a, float b) { float d = a - b; return d < 1e-5f && d > -1e-5f; }
+-
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c26010_TEST FAIL: %s\n", #x); return 1; }
++static int calls; static float value = -1.0f, valueTime = -1.0f; static CFader* who;
++void CFader::SetValue(float v, float t) { ++calls; value = v; valueTime = t; who = this; }
++CFader::~CFader() { }
++static bool Near(float a, float b) { return a - b < 1e-6f && b - a < 1e-6f; }
+ int main()
+ {
+     CFader f(10.0f);
+-    bool ok = f.m_timeStep == 10.0f && f.m_level == 0.0f && !f.m_param.m_bAngle && f.m_silentTime == 0.0f
+-           && f.m_state == 2 && f.m_maxRate == 250.0f && Near(f.m_fadeInStep, 0.04f) && Near(f.m_fadeOutStep, 0.04f)
+-           && g_target == 0.0f && g_rate == 0.0f && g_time == 0.0f;
+-    CFader g(500.0f);                                   // period longer than the default fade: one-step fades
+-    ok = ok && g.m_fadeInStep == 1.0f && g.m_fadeOutStep == 1.0f;
+-    if (!ok || sizeof(CFader) != 0x50) { std::printf("00c26010_TEST FAIL\n"); return 1; }
++    CHECK(calls == 1 && who == &f && value == 0.0f && valueTime == 0.0f);
++    CHECK(f.m_timeStep == 10.0f && f.m_level == 0.0f && f.m_silentTime == 0.0f && f.m_state == 2 && !f.m_param.m_bAngle);
++    CHECK(f.m_tailWaitTime == 250.0f && Near(f.m_fadeInStep, 0.04f) && Near(f.m_fadeOutStep, 0.04f));
++    CFader slow(500.0f);   // a step longer than the fade time: one step does it
++    CHECK(slow.m_fadeInStep == 1.0f && slow.m_fadeOutStep == 1.0f);
+     std::printf("00c26010_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp b/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
+index 309c7a453c..3d331edcc3 100644
+--- a/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
++++ b/rebuild/tests/00/c2/CFader_SetMaxRate_00c25e80_test.cpp
+@@ -1,12 +1,14 @@
++// SetTailWaitTime stores the time at +0x40 and nothing else.
++#include "../src/compiled/00/c2/CFader_SetMaxRate_00c25e80.cpp"
+ #include <cstdio>
+-struct CFader { float m_timeStep, m_level; unsigned char m_param[0x34]; float m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep; long m_state;
+-    void SetMaxRate(float rate) { m_maxRate = rate; } };
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c25e80_TEST FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CFader f; f.m_maxRate = 0.0f; f.m_silentTime = 7.0f; f.m_fadeInStep = 9.0f;
+-    f.SetMaxRate(250.0f);
+-    bool ok = sizeof(CFader) == 0x50 && (char*)&f.m_maxRate - (char*)&f == 0x40 && f.m_maxRate == 250.0f && f.m_silentTime == 7.0f && f.m_fadeInStep == 9.0f;
+-    if (!ok) { std::printf("00c25e80_TEST FAIL\n"); return 1; }
++    CFader f, g; std::memset(&f, 0, sizeof(f)); g = f;
++    f.SetTailWaitTime(125.0f);
++    CHECK(f.m_tailWaitTime == 125.0f && *reinterpret_cast<float*>(reinterpret_cast<char*>(&f) + 0x40) == 125.0f);
++    f.m_tailWaitTime = 0.0f; CHECK(std::memcmp(&f, &g, sizeof(f)) == 0);
+     std::printf("00c25e80_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/c2/CTCOnHeroPush_IsAngry_00c25de0_test.cpp b/rebuild/tests/00/c2/CTCOnHeroPush_IsAngry_00c25de0_test.cpp
+index 4d51756b88..52ab716f65 100644
+--- a/rebuild/tests/00/c2/CTCOnHeroPush_IsAngry_00c25de0_test.cpp
++++ b/rebuild/tests/00/c2/CTCOnHeroPush_IsAngry_00c25de0_test.cpp
+@@ -1,19 +1,17 @@
++// IsTailOver: silent time against tail wait time, equal counts as over; the fader is not changed.
++#include "../src/compiled/00/c2/CTCOnHeroPush_IsAngry_00c25de0.cpp"
+ #include <cstdio>
+-class CTCOnHeroPush { public:
+-  char pad[0x3c];
+-  float f3c;
+-  float f40;
+-};
+-static bool IsAngry_model(CTCOnHeroPush* self) {
+-  return self->f3c >= self->f40;
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c25de0_TEST FAIL: %s\n", #x); return 1; }
++int main()
++{
++    CFader f; std::memset(&f, 0, sizeof(f));
++    f.m_tailWaitTime = 250.0f;
++    f.m_silentTime = 249.0f; CHECK(!f.IsTailOver());
++    f.m_silentTime = 250.0f; CHECK(f.IsTailOver());
++    f.m_silentTime = 300.0f; CHECK(f.IsTailOver());
++    f.m_tailWaitTime = 301.0f; CHECK(!f.IsTailOver());
++    CHECK(f.m_silentTime == 300.0f && f.m_state == 0);
++    std::printf("OK_00c25de0\n");
++    return 0;
+ }
+-int main() {
+-  CTCOnHeroPush a; a.f3c = 5.0f; a.f40 = 3.0f;
+-  CTCOnHeroPush b; b.f3c = 1.0f; b.f40 = 2.0f;
+-  CTCOnHeroPush c; c.f3c = 4.0f; c.f40 = 4.0f;
+-  if (!IsAngry_model(&a)) { printf("FAIL a\n"); return 1; }
+-  if (IsAngry_model(&b)) { printf("FAIL b\n"); return 1; }
+-  if (!IsAngry_model(&c)) { printf("FAIL c\n"); return 1; }
+-  printf("OK_00c25de0\n");
+-  return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540_test.cpp b/rebuild/tests/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540_test.cpp
+index 373f1df0e4..59fd813fed 100644
+--- a/rebuild/tests/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540_test.cpp
++++ b/rebuild/tests/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540_test.cpp
+@@ -1,2 +1,16 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c27540\n"); return 0; }
+\ No newline at end of file
++// UpdateReverbLevel hands the same object and the manager on, once.
++#include "../src/compiled/00/c2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c27540.cpp"
++#include <cstdio>
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00c27540_TEST FAIL: %s\n", #x); return 1; }
++static int calls; static void* object; static CSoundEventManager* seen;
++void CPhysicalPlayer::UpdateManagerTime(CSoundEventManager* manager) { ++calls; object = this; seen = manager; }
++int main()
++{
++    static double room[8]; int m = 0;
++    CSoundEventManager* manager = reinterpret_cast<CSoundEventManager*>(&m);
++    reinterpret_cast<CCodaPlayback*>(room)->UpdateReverbLevel(manager);
++    CHECK(calls == 1 && object == room && seen == manager);
++    std::printf("PASS_00c27540\n");
++    return 0;
++}

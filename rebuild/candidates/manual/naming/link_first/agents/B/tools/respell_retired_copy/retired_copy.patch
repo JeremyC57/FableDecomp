@@ -1,0 +1,242 @@
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 01:57:26.543306209 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 01:57:26.545371909 +0000
+@@ -71,6 +71,10 @@
+      its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
+      decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
+      pair keeps the refusal: there P is an external reference;
++  5. pk_all --leaf: a pick-any copy that differs from its home and is new in the row reverts it. One case is no debt (account B, 2026-12-23): pk_all
++     reads the copy at an address that its name has only from lines this kit takes away. The copy is skipped when the row respells the name there,
++     every row that gives the name that address respells it in this kit, and nothing refers to the copy but its own .debug$F (retired_copy). The
++     build stops when one of those rows does not prove or the table keeps the line (retired_open), and lists the copies in README.md;
+ A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
+ 
+ Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
+@@ -322,7 +326,7 @@
+     decl = collections.defaultdict(set); a._decl = []; decl_skip = []; a._dapplied = set(); a._dnote = {}; a._dkind = {}; a._gthin = []; a._gcmp = {}; a._gleaf = {}
+     decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
+     gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
+-    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []
++    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []; a._retc = []
+     if a.pk_debt:
+         rows_, err = read_pkd(a.pk_debt)
+         if err: sys.exit('--pk-debt: ' + err)
+@@ -754,6 +758,12 @@
+         # own retail address is a new row of the kit, which the shared gate's step 5 grades with the kit's SELF_SYMBOLS applied
+         mvd = {x for x, p, ln in mp if moved(x)}
+         gained = [g for g in gained if g[1] not in mvd]
++        rwhy = {}; keepr = []   # (account B, 2026-12-23) a copy read at an address its name has only until this kit lands
++        for g in gained:
++            need, why = retired_copy(o, g[1], g[0], mp, no, B, wit, P_, rows, L, hand)
++            if why: keepr.append(g); rwhy[g] = why
++            else: a._retc.append((o, g[1], g[0], need))
++        gained = keepr
+         if gained and PKD:   # --pk-debt (coordinator ruling 2026-12-18): an unreferenced copy identical to a landed emitter's is booked debt
+             keepg = []
+             for g in gained:
+@@ -764,8 +774,9 @@
+                 else: a._pkdebt.append((o, g[1], e, g[0]))
+             gained = keepg
+         if gained:
+-            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]
++            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
+             pw = a._pkwhy.get((o, gained[0][1]))
++            print('%s: the copy of %s counts, compared at %s: %s' % (o, gained[0][1][:90], gained[0][0], rwhy.get(gained[0], '-')))
+             revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
+         ok.append(o)
+         for x, p, ln in mp:
+@@ -814,6 +825,8 @@
+             left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
+     lost = handover_open(a._vac, ok)
+     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
++    lost = retired_open(a._retc, ok)
++    if lost: sys.exit('a skipped copy keeps its old address: ' + '; '.join(lost[:5]))
+     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
+                       % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
+     # lines of rows the agent never edited
+@@ -892,6 +905,8 @@
+     tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+     lost = handover_open(a._vac, ok, tabset, tch)
+     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
++    lost = retired_open(getattr(a, '_retc', []), ok, tabset, tch)
++    if lost: sys.exit('a skipped copy keeps its old address: ' + '; '.join(lost[:5]))
+     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
+     W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
+     pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]   # --pk-debt: the booked copies of rows that proved
+@@ -967,6 +982,10 @@
+     if not os.path.exists(rd):
+         open(rd, 'w').write('# Kit %s (respell_batch.py)\n\nRows proven: %d; lines left: %d (LEFT.tsv); predicted moves: %d; tracker check: %s.\n'
+                             % (kid, len(ok), n_l, len(moves_pred), chk))
++    retc = [d for d in getattr(a, '_retc', []) if d[0] in ok]
++    for d in retc: print('skipped copy: ' + retired_text(d))
++    if retc and '**Copies.**' not in open(rd, encoding='utf-8').read():
++        with open(rd, 'a') as f: f.write('\n**Copies.**\n' + ''.join('- ' + retired_text(d) + '\n' for d in retc))
+     if getattr(a, '_decl', None):   # --decl: the proven copies (by copy row AND symbol: a skipped symbol of a proven row is not one) with their checks
+         import decl_check as DC
+         oks = set(ok); dk = [r for r in a._decl if r['copy'].lower() in oks and (r['copy'].lower(), r['symbol']) in a._dapplied]
+@@ -1176,6 +1195,62 @@
+         if need and all(gives(w, t) for w in need): out[t] = need
+     return out
+ 
++def self_contained(obj, sym):
++    """'' when SYM is one pick-any COMDAT of the object and nothing outside its section and the sections associated with it (.debug$F, .debug$S) leads
++    into that section, else the reason. Counted: a relocation to any symbol of the section (SYM, a label, the section symbol), a weak external whose
++    default lies there, a second external name in it, and a linker directive that names SYM."""
++    sys.path.insert(0, CO); sys.path.insert(0, KT)
++    from objeq_rename import coff
++    from lmap import assoc
++    secs, syms = coff(obj); asc = assoc(obj); d = open(obj, 'rb').read(); psym = int.from_bytes(d[8:12], 'little')
++    home = [s['sec'] for s in syms.values() if s['name'] == sym and s['sec'] > 0 and s['cls'] == 2]
++    if len(home) != 1: return 'the object does not define the copy once'
++    home = home[0]; sel = 0; into = {i for i, s in syms.items() if s['sec'] == home}
++    for i in into:
++        s = syms[i]
++        if s['cls'] == 3 and s['naux'] == 1 and s['value'] == 0 and s['typ'] == 0: sel = d[psym + 18 * (i + 1) + 14] or sel
++        if s['cls'] == 2 and s['name'] != sym: return 'its section holds a second name, ' + s['name'][:80]
++    if sel != 2: return 'the copy is not a pick-any COMDAT (selection %d)' % sel
++    into |= {i for i, s in syms.items() if s['name'] == sym}
++    def tied(k):
++        seen = set()
++        while k in asc and k not in seen:
++            seen.add(k); k = asc[k]
++            if k == home: return True
++        return False
++    for k, sec in enumerate(secs, 1):
++        if k != home and not tied(k) and any(si in into for _, si, _ in sec['rel']): return 'section %d (%s) refers to the copy' % (k, sec['name'])
++        if sec['name'] == '.drectve' and sym.encode('latin1') in sec['raw']: return 'a linker directive names the copy'
++    for i, s in syms.items():
++        if s['cls'] == 105 and s['naux'] and int.from_bytes(d[psym + 18 * (i + 1):psym + 18 * (i + 1) + 4], 'little') in into: return 'the weak external %s stands for the copy' % s['name'][:80]
++    return ''
++
++def retired_copy(o, sym, t, mp, obj, B, wit, P_, rows, L, hand):
++    """(account B, 2026-12-23; first case ~list<CThingMarker *> in 0x005FBD90) The pick-any copy SYM of row o differs from the function at T, the address
++    pk_all reads for its name. (the rows that have to prove, '') when the name loses T in this kit and nothing uses the copy: (1) the row respells
++    SYM at T; (2) every row that gives (SYM, T) at HEAD, by census, by table witness or as T's own self, respells it in this kit (handed_over);
++    (3) nothing refers to the copy (self_contained). Else (None, the reason). retired_open checks the table lines after the proofs."""
++    if not any(x == sym and p != sym and ln.get('target') == t and not ln.get('maponly') for x, p, ln in mp): return None, 'this row does not respell the name at that address'
++    need = handed_over(sym, {t}, B, wit, P_, rows, L, hand).get(t)
++    if not need: return None, 'a row that this kit does not respell gives the name that address too'
++    why = self_contained(obj, sym)
++    return (None, why) if why else (need, '')
++
++def retired_open(retc, ok, tabset=None, tch=()):
++    """The skipped copies (row, name, T, rows) of the proven rows whose name keeps T after all: a row that gives it did not prove, or (TABSET given)
++    the table keeps the line (name, T) because the kit has no delete for it. Any reason stops the build."""
++    ok = set(ok); out = []
++    for o, s, t, need in retc:
++        if o not in ok: continue
++        miss = sorted(set(need) - ok)
++        if miss: out.append('%s of row %s at %s: %s did not prove' % (s[:60], o, t, ','.join(miss)))
++        elif tabset is not None and (s, t) in tabset and not any(c[0] == 'delete' and c[1] == s and c[2] == t for c in tch):
++            out.append('%s of row %s at %s: the table line stays' % (s[:60], o, t))
++    return out
++
++def retired_text(d):
++    return '0x%s keeps an unused pick-any copy of `%s`. It differs from 0x%s, the address the name had until this kit; nothing refers to the copy, and this kit takes the name from that address.' % (d[0].upper(), d[1], d[2].upper())
++
+ def static_self(o, x, p, ln, hself, syms):
+     """(account B, 2026-12-22; first case 0x00C5C130, sal_levelToGain, which 0x00C54AE0 has too) True when the pair (x, p) is row o's own self at HEAD
+     (HSELF, at the row's own address) and every symbol named p in the row's new object (SYMS, objsyms) is a file static with a body: storage class 3
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_retired_copy.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_retired_copy.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_retired_copy.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_retired_copy.py	2026-12-23 01:57:26.545456778 +0000
+@@ -0,0 +1,99 @@
++#!/usr/bin/env python3
++"""test_retired_copy.py: unit tests of the skipped copies of respell_batch.py step 5 (account B, 2026-12-23; first case ~list<CThingMarker *> in
++0x005FBD90: the row calls ~_List_base now and keeps an unused `jmp ~_List_base` copy of ~list, a name the kit takes from 0x006153C0):
++  R1  every condition holds: the copy is skipped, and the rows that have to prove are returned
++  R2  one other row, a table witness or the target's own self still gives the name that address: refused
++  R3  code, data, a label in the copy, an alias, a second name or a linker directive leads to the copy: refused; so is a copy that is not pick-any
++  R4  the row does not respell the name, respells it at another address, or has a map-only line for it: refused
++  R5  retired_open: a giver that did not prove, or a table line without a delete, stops the build
++  R6  the wiring in build() and assemble() (static checks)
++Synthetic COFF objects; no compiler. Run: python3 test_retired_copy.py [-v]"""
++import atexit, collections, os, shutil, struct, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(HERE)
++sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(LT)))))   # the repo root: respell_batch keys its tool paths on cwd
++import respell_batch as RB   # noqa: E402
++TMP = tempfile.mkdtemp(prefix='retired_copy_test_'); atexit.register(shutil.rmtree, TMP, True)
++OLD = '??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ'
++NEW = '??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ'
++LEAF = '?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ'; ROW, HOME, OTHER = '005fbd90', '006153c0', '005fd1d0'
++
++def obj(name, secs, extra=(), weak=()):
++    """i386 COFF. secs: dict(name, raw, sel, assoc, rel=[symbol name or ('sec', number)], defs=[(name, value, class)]); extra: undefined externals; weak: (name, default)"""
++    strtab = bytearray(b'\0\0\0\0'); recs = []; idx = {}
++    def nm(s):
++        b = s.encode('latin1')
++        if len(b) <= 8: return b.ljust(8, b'\0')
++        o = len(strtab); strtab.extend(b + b'\0'); return b'\0\0\0\0' + struct.pack('<I', o)
++    def put(key, rec, aux=b''): idx[key] = len(recs); recs.append(rec); recs.extend([aux] if aux else [])
++    for i, s in enumerate(secs, 1):
++        aux = struct.pack('<IHHIHBB', len(s['raw']), len(s.get('rel', [])), 0, 0, s.get('assoc') or 0, s.get('sel', 5 if s.get('assoc') else 2), 0).ljust(18, b'\0')
++        put(('sec', i), nm(s['name']) + struct.pack('<IhHBB', 0, i, 0, 3, 1), aux)
++        for n, v, c in s.get('defs', []): put(n, nm(n) + struct.pack('<IhHBB', v, i, 0x20 if c == 2 else 0, c, 0))
++    for n in list(extra) + sorted({r for s in secs for r in s.get('rel', []) if isinstance(r, str)}):
++        if n not in idx: put(n, nm(n) + struct.pack('<IhHBB', 0, 0, 0x20, 2, 0))
++    for n, dflt in weak: put(n, nm(n) + struct.pack('<IhHBB', 0, 0, 0x20, 105, 1), struct.pack('<II', idx[dflt], 3).ljust(18, b'\0'))
++    off = 20 + 40 * len(secs); raws = b''.join(s['raw'] for s in secs); ro = off + len(raws); rp = off; heads = b''; rels = b''
++    for s in secs:
++        rl = b''.join(struct.pack('<IIH', 4 * k, idx[r], 20) for k, r in enumerate(s.get('rel', [])))
++        heads += s['name'].encode().ljust(8, b'\0') + struct.pack('<IIIIIIHHI', 0, 0, len(s['raw']), rp if s['raw'] else 0, ro + len(rels) if rl else 0, 0, len(s.get('rel', [])), 0, 0x60501020)
++        rp += len(s['raw']); rels += rl
++    strtab[0:4] = struct.pack('<I', len(strtab)); p = os.path.join(TMP, name)
++    open(p, 'wb').write(struct.pack('<HHIIIHH', 0x14c, len(secs), 0, ro + len(rels), len(recs), 0, 0) + heads + raws + rels + b''.join(recs) + bytes(strtab)); return p
++
++def tu(name, leaf_rel=(NEW,), copy_defs=((OLD, 0, 2),), sel=2, more=(), weak=()):
++    return obj(name, [dict(name='.text', raw=b'\x90' * 16, rel=list(leaf_rel), defs=[(LEAF, 0, 2)]),
++                      dict(name='.text', raw=b'\xe9\0\0\0\0\0\0\0', sel=sel, rel=[NEW], defs=list(copy_defs)),
++                      dict(name='.debug$F', raw=b'\0' * 16, assoc=2, rel=[OLD])] + list(more), weak=weak)
++
++def ask(mp=None, B=None, wit=None, P_=None, rows=(ROW, HOME), L=(), hand=None, o=None):
++    line = lambda **k: dict(dict(owner=ROW, target=HOME, X=OLD, P=NEW, self='n'), **k)
++    mp = [(OLD, NEW, line())] if mp is None else mp
++    return RB.retired_copy(ROW, OLD, HOME, mp, o or tu('good.obj'), collections.defaultdict(set, B or {(OLD, HOME): {ROW}}), wit or {(OLD, HOME): ROW}, P_ or {},
++                           list(rows), list(L), hand or {ROW: [(OLD, NEW, HOME)]})
++
++class RetiredCopy(unittest.TestCase):
++    def test_R1_all_hold(self):
++        self.assertEqual(ask(), ({ROW}, ''))
++        kit = [dict(owner=ROW, X=OLD, P=NEW, target=HOME), dict(owner=OTHER, X=OLD, P=NEW, target=HOME)]   # KIT.tsv lines, two givers, both in the kit
++        self.assertEqual(ask(B={(OLD, HOME): {ROW, OTHER}}, rows=(ROW, HOME, OTHER), L=kit, hand={}), ({ROW, OTHER}, ''))
++        self.assertEqual(ask(P_={HOME + '#self': OLD}, hand={ROW: [(OLD, NEW, HOME)], HOME: [(OLD, NEW, HOME)]}), ({ROW, HOME}, ''))
++    def test_R2_other_giver(self):
++        why = 'a row that this kit does not respell'
++        self.assertIn(why, ask(B={(OLD, HOME): {ROW, OTHER}})[1])                              # a binder outside the kit
++        self.assertIn(why, ask(B={(OLD, HOME): {ROW, OTHER}}, rows=(ROW, HOME, OTHER))[1])      # in the kit, but without a line for the name
++        self.assertIn(why, ask(wit={(OLD, HOME): OTHER})[1])                                   # the table's witness only
++        self.assertIn(why, ask(P_={HOME + '#self': OLD})[1])                                   # the function there keeps the name as its own
++    def test_R3_referenced(self):
++        self.assertIn('section 1', ask(o=tu('code.obj', leaf_rel=(NEW, OLD)))[1])
++        self.assertIn('.rdata', ask(o=tu('data.obj', more=[dict(name='.rdata', raw=b'\0' * 8, rel=[OLD])]))[1])
++        self.assertIn('section 1', ask(o=tu('secsym.obj', leaf_rel=(NEW, ('sec', 2))))[1])
++        self.assertIn('section 1', ask(o=tu('label.obj', leaf_rel=(NEW, '$L77'), copy_defs=((OLD, 0, 2), ('$L77', 4, 3))))[1])
++        self.assertIn('weak external', ask(o=tu('weak.obj', weak=[('?alias@@YAXXZ', OLD)]))[1])
++        self.assertIn('second name', ask(o=tu('two.obj', copy_defs=((OLD, 0, 2), ('?twin@@YAXXZ', 0, 2))))[1])
++        self.assertIn('linker directive', ask(o=tu('drectve.obj', more=[dict(name='.drectve', raw=b'-include:' + OLD.encode(), sel=0)]))[1])
++        self.assertIn('not a pick-any', ask(o=tu('strong.obj', sel=1))[1])
++        self.assertIn('does not define', ask(o=tu('none.obj', copy_defs=()))[1])
++    def test_R4_not_respelled(self):
++        why = 'this row does not respell'; ln = dict(owner=ROW, target=HOME, X=OLD, P=NEW, self='n')
++        self.assertIn(why, ask(mp=[])[1])
++        self.assertIn(why, ask(mp=[('?other@@YAXXZ', NEW, dict(ln, X='?other@@YAXXZ'))])[1])
++        self.assertIn(why, ask(mp=[(OLD, OLD, dict(ln, P=OLD))])[1])
++        self.assertIn(why, ask(mp=[(OLD, NEW, dict(ln, target='004cc220'))])[1])
++        self.assertIn(why, ask(mp=[(OLD, NEW, dict(ln, target='', maponly='y'))])[1])
++    def test_R5_open(self):
++        c = [(ROW, OLD, HOME, {ROW, OTHER})]; tab = {(OLD, HOME)}; dele = [('delete', OLD, HOME, ROW, '')]
++        self.assertEqual(RB.retired_open(c, [ROW, OTHER]), []); self.assertIn(OTHER, RB.retired_open(c, [ROW])[0])
++        self.assertEqual(RB.retired_open(c, [OTHER]), [])                                      # the copy's own row went back: nothing was skipped
++        self.assertEqual(RB.retired_open(c, [ROW, OTHER], tab, dele), []); self.assertIn('table line', RB.retired_open(c, [ROW, OTHER], tab, [])[0])
++        self.assertIn('table line', RB.retired_open(c, [ROW, OTHER], tab, [('rewitness', OLD, HOME, OTHER, '')])[0])
++        self.assertIn('table line', RB.retired_open(c, [ROW, OTHER], tab, [('delete', OLD, '004cc220', ROW, '')])[0])
++    def test_R6_wiring(self):
++        t = open(os.path.join(HERE, 'respell_batch.py'), encoding='utf-8').read()
++        self.assertEqual(t.count('retired_copy(o, g[1], g[0], mp, no, B, wit, P_, rows, L, hand)'), 1)
++        self.assertEqual(t.count('lost = retired_open('), 2); self.assertLess(t.index('need, why = retired_copy('), t.index('if gained and PKD:'))
++        self.assertIn("print('skipped copy: ' + retired_text(d))", t); self.assertIn("'\\n**Copies.**\\n'", t)
++        self.assertIn(OLD, RB.retired_text((ROW, OLD, HOME, {ROW})))
++
++if __name__ == '__main__':
++    unittest.main()

@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+00485125	std::pair<const CWideString,bool>	pair	operator=	CTavernTableDef
+004853bd	std::pair<const CWideString,bool>	pair	operator=	CTavernTableDef
+005813a0	std	copy	copy<CHeroMarriageInfo*,std::back_insert_iterator<std::list<CHeroMarriageInfo> > >	std
+00581266	std	__copy_aux	_Umove<std::pair<unsigned_short,unsigned_short>*>	std::vector<std::pair<unsigned_short,unsigned_short>,std::allocator<std::pair<unsigned_short,unsigned_short>_>_>
+005810da	std	__copy	__copy<const CHeroMarriageInfo*, back_insert_iterator, int>	std
+006404b0	CEngineManager	RemoveEngine	AddLearnedExpression	CTCInventoryAbilities
+006405b0	std::list<CIEngine*>	remove	list<CTCBase*::remove	_global
+00656d0b	std::deque<std::pair<CCharString,long> >	deque	AddUBYTE	CGameEvent
+00809210	CThingFilter_ShotFiredByThing	operator()	operator()	CThingFilter_NoiseCameFromThing

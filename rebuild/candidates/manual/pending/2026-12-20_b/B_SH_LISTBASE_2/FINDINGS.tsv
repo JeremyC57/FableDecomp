@@ -1,0 +1,7 @@
+address	source	move	note
+00558aa0	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the last stand-in binding goes; the name has a descriptive line); listed in EXPECTED_MOVES
+005bb5ae	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the last stand-in name goes; the name has a descriptive line); listed in EXPECTED_MOVES
+005f8197	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the last stand-in name goes; the name has a descriptive line); listed in EXPECTED_MOVES
+005f8908	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the last stand-in name goes; the name has a descriptive line); listed in EXPECTED_MOVES
+006153c0	tracker	split_fixable->agree_std	measured by the build tracker check (the self and the caller take the list base destructor, and the stale line of 0x005FD1D0 goes); listed in EXPECTED_MOVES
+007e6dc0	tracker	split_fixable->agree_descriptive	measured by the build tracker check (the last stand-in binding goes; the name has a descriptive line); listed in EXPECTED_MOVES

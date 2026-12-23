@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+delete	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	0053c9bc	01228e44	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0053c9bc,0121a6ac,01228e44)
+rewitness	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	004cc220	004c8310	respell_batch: 0x004C8310 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	00936910	00936c70	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00936910,00936c70)
+delete	??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	006153c0	005fbd90	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (005fbd90)
+delete	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ	00a16cb0	00a175a0	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00a16cb0,00a175a0)
+delete	??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	00a17570	00a175a0	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00a175a0)
+delete	??1?$list@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ	007e6dc0	007e7030	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (007e7030)
+delete	??1CBuildingPointerList@@QAE@XZ	0065f1c8	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CCrateTaskList@@QAE@XZ	0066066d	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CCropTaskList@@QAE@XZ	0066063f	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CHornTaskList@@QAE@XZ	00660611	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CKeyList_00558b30@NUISystem@@QAE@XZ	00558aa0	00558b30	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00558b30)
+delete	??1CList_0048ca60@@QAE@XZ	0048ca60	006fe780	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (006fe780)
+delete	??1CMarkerPointerList@@QAE@XZ	0065f300	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CObjectPointerList@@QAE@XZ	0065f1fa	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CPatrolTaskList@@QAE@XZ	00660628	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CSecuritySweepTaskList@@QAE@XZ	00660656	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CTorchTaskList@@QAE@XZ	006605fa	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CTrackNodePointerList@@QAE@XZ	0065f22c	0065b598	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065b598)
+delete	??1CTransientOffsetList@@QAE@XZ	00450dab	006866f0	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (006866f0)
+delete	??1CVectorList@@QAE@XZ	0048ca60	008faa80	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (008faa80)
+delete	?clear@list_T_00a17570@std@@QAEXXZ	00a17390	00a17570	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00a17570)
+delete	@CActiveFile_OnReadHelper@4	005bb190	005bb5ae	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (005bb5ae)
+delete	@CActiveFile_PreRead_005f8197@4	005f8197	005f8908	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (005f8908)
+delete	@Helper_65f1fa@4	0065e503	0065f1fa	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065f1fa)
+delete	@Helper_65f300@4	0065e567	0065f300	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (0065f300)
+delete	@Helper_660611@4	0065fe69	00660611	respell_batch B_SH_LISTBASE_2: every binder of this spelling is respelt (00660611)
+add	??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	0053c9bc	0053c9bc	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0053c9bc
+add	?clear@?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAEXXZ	005bb190	005bb5ae	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 005bb5ae
+add	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	005f8197	005f8197	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 005f8197
+add	??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	006153c0	005fbd90	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 005fbd90
+add	??1?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ	0065f1fa	0065b598	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065b598
+add	??1?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@XZ	0065f300	0065b598	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065b598
+add	??1?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@XZ	00660611	0065b598	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065b598
+add	??1?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@XZ	0066066d	0065b598	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065b598
+add	?clear@?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXXZ	0065e503	0065f1fa	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065f1fa
+add	?clear@?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXXZ	0065e567	0065f300	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 0065f300
+add	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ	0065fe69	00660611	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 00660611
+add	??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	00936910	00936910	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 00936910
+add	??1?$_List_base@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ	00a16cb0	00a16cb0	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 00a16cb0
+add	??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	00a17570	00a17570	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 00a17570
+add	?clear@?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEXXZ	00a17390	00a17570	respell_batch B_SH_LISTBASE_2: the PDB spelling, bound by 00a17570
+delete	??1?$list@PAVCThing@@@@QAE@XZ	006153c0	005fd1d0	stale line: the landed row 0x005FD1D0 does not reference the name, and retail 0x005FD1D0 does not call 0x006153C0

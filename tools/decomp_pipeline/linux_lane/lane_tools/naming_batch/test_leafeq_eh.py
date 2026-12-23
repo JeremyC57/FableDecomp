@@ -6,6 +6,7 @@
      unit, a wrong parent, a wrong leaf)
   H  HOME_CHANGE.tsv (kit/home_change.py): the stated selection change of a parent, in leafeq.py --eh and in land_check's own check
   S  LEAFEQ_SITE.tsv (kit/leafeq_site.py): one relocation in the funclets of the row's parent whose old name stands for two retail functions
+  A  --data-addend: a parent whose data relocation changes name and addend together (R-B2-1), in the parent's own section only
   P  respell_batch.funclet_plan and the text of step 3; land_check.sh step 7d hands every row to funclet_row.py
 No compiler. Run: python3 test_leafeq_eh.py [-v]"""
 import atexit, contextlib, copy, io, os, shutil, struct, subprocess, sys, tempfile, unittest
@@ -127,6 +128,25 @@ class Lines(unittest.TestCase):
     def test_a_real_constant_line_is_no_rename(self): r = self.eh([self.B, self.M], self.pl('__real@3f800000', '__real@40000000', '1c'), self.pl('__real@3f800000', '__real@40400000', '20')); self.assertEqual(r[0], 0, r[1])
     def test_a_mapped_name_that_still_differs(self):
         n = unit(); n[0][4]['rel'][1] = (12, '??1Other@@UAE@XZ', 20); r = self.eh([self.B, self.M], new=n); self.assertEqual(r[0], 1); self.assertNotIn('no map line', r[1]); self.assertIn('relocations differ', r[1])
+class DataAddend(unittest.TestCase):
+    X, Y = '?g_pfnReport@@3P6GXJ@ZA', '?CODA@@3VCCodaContext@@A'
+    def obj(self, o, name, add, sec=0, at=8):
+        s, y = o; k = sec + (3 if len(s) > 5 else 0); s[k]['raw'] = s[k]['raw'][:at] + struct.pack('<I', add) + s[k]['raw'][at + 4:]
+        s[k]['rel'] = [(q, name, 6) if q == at else (q, x, t) for q, x, t in s[k]['rel']]; y.append((name, 0, 0, 2, 0)); return s, y
+    def eh(self, new=None, head=None, pair=None, bind=None, lines=1, opt=1):
+        d = tempfile.mkdtemp(dir=TMP); open(d + '/LEAFEQ.tsv', 'w').write('address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n' + ('00c3dcd0\t%s\t%s\t%s\t%s\n' % (OLD[0], NEW[0], OLD[1], NEW[1]) if lines else ''))
+        p = mapfile('pairs', [pair or (self.X, self.Y)]); b = os.path.join(TMP, 'bind'); open(b, 'w').write('symbol\ttarget\twitness\n' + ''.join('%s\t%s\tw\n' % q for q in bind or [(self.X, '0143bbd4'), (self.Y, '0143bb58'), (self.Y, '0143bb58')]))
+        return run(new or self.obj(unit(), self.Y, 0x7c), head=head or self.obj(parent(*OLD), self.X, 0), opts=['--eh', '--funclet', '0x8', '--parent', d, '00c3dcd0'] + (['--data-addend', p, b] if opt else []))
+    def test_accepted(self):
+        r = self.eh(); self.assertEqual(r[0], 0, r[1]); self.assertIn('LEAFEQ_DATA_ADDEND +0x8 %s 0x0143BBD4+0 == %s 0x0143BB58+124 = 0x0143BBD4' % (self.X, self.Y), r[1])
+    def test_not_used_when_nothing_changes(self): r = self.eh(new=unit(), head=parent(*OLD)); self.assertEqual(r[0], 0, r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1])
+    def test_refused(self):
+        w = {'without the option': dict(opt=0), 'the parent has no line': dict(lines=0), 'another byte': dict(new=self.obj(unit(), self.Y, 0x78)), 'the pair is not listed': dict(pair=(self.X, '?Other@@3HA')),
+             'two addresses': dict(bind=[(self.X, '0143bbd4'), (self.X, '0143bbd8'), (self.Y, '0143bb58')]), 'no address': dict(bind=[(self.Y, '0143bb58')])}
+        for k, a in w.items():
+            r = self.eh(**a); self.assertEqual(r[0], 1, k + r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1]); self.assertIn('section 0 (.text)', r[1])
+    def test_another_byte_of_the_parent(self): n = self.obj(unit(), self.Y, 0x7c); n[0][3]['raw'] = b'\x6b' + n[0][3]['raw'][1:]; r = self.eh(new=n); self.assertEqual(r[0], 1, r[1]); self.assertIn('section 0 (.text): bytes differ', r[1])
+    def test_never_in_a_funclet(self): r = self.eh(new=self.obj(unit(), self.Y, 0x7c, 1, 4), head=self.obj(parent(*OLD), self.X, 0, 1, 4)); self.assertEqual(r[0], 1, r[1]); self.assertIn('section 1 (.text$x)', r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1])
 R1, R2, RULE = '00c698d0', '00c6a280', 'EXTRA_RULES 2026-12-22, five reverb rows'
 class HomeChange(unittest.TestCase):
     def kit(self, *lines, rows=(R1, R2), head='address\tfrom\tto\trule'):

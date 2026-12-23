@@ -1,0 +1,3 @@
+source	address	unit	reason
+B_OWN_3	0x004194B5	pick-any debt (copy)	unreferenced pick-any NEQ copy ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ gained by row 0x0041C150 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0041B550's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
+B_OWN_3	0x004194B5	pick-any debt (copy)	unreferenced pick-any NEQ copy ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ gained by row 0x0041C700 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0041B550's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

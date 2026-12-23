@@ -25,3 +25,5 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c25e20	NE4	binder	binder	hand_port	?SetFadeInTime@CFader@@QAEXM@Z	01211596	
 00c25e50	NE4	binder	binder	hand_port	?SetFadeOutTime@CFader@@QAEXM@Z	012115a8	
 00c12040	NE4	binder	binder	hand_port	?UpdateReverb@CSoundEventManager@@QAEXXZ	0121175d	
+00c25e20	NE4	self	self	hand_port	?SetFadeInTime@CFader@@QAEXM@Z	00c25e20	
+00c25e50	NE4	self	self	hand_port	?SetFadeOutTime@CFader@@QAEXM@Z	00c25e50	

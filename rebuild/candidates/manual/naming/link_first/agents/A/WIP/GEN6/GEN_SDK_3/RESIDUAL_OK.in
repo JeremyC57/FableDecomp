@@ -1,0 +1,4 @@
+?g_audioSystem@@3VCAudioSystem@@A	the text census finds the old name only in a `was ...` comment of 0x00C43D30 and 0x00C43E20; the object census (cache pairs at HEAD) shows no row outside the kit that binds it
+?g_voiceCaps@@3PAUSVoiceCaps@@A	the text census finds the old name only in a `was ...` comment of 0x00C43D30; the object census (cache pairs at HEAD) shows no row outside the kit that binds it
+?g_pVoiceManager@@3PAVCVoiceManager@@A	the text census finds the old name only in a `was ...` comment of 0x00C436C0 and 0x00C43E20; the object census (cache pairs at HEAD) shows no row outside the kit that binds it
+?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	the text census finds the old name in the row's own test, a model that stands alone and binds no landed symbol; the object census (cache pairs at HEAD) shows no row outside the kit that binds it

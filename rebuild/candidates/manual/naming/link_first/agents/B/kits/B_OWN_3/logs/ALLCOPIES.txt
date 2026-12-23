@@ -1,0 +1,5 @@
+compared 15 IDENTICAL 11 other 4 (defined functions without a landed home: 97 )
+   ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ 004194b5 0041c150 size 5 53 DIFF; bytes 1c6805f0905b4f0651666bbd7d1c393e82239b4c 6cc2c27502143; relocs 1 1 DIFF; DIFFERENT
+   ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ 004194b5 0041c700 size 5 53 DIFF; bytes 1c6805f0905b4f0651666bbd7d1c393e82239b4c 6cc2c27502143; relocs 1 1 DIFF; DIFFERENT
+   ?Release@CGraphicFrameData@@QAEXXZ 0041c090 0041c150 selection 1 2 DIFF; DIFFERENT
+   ?Release@CGraphicFrameData@@QAEXXZ 0041c090 0041c700 selection 1 2 DIFF; DIFFERENT

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""leafeq.py --eh --funclet HEX [--parent KIT ADDRESS] [--site ROW EXE HEAD_BINDINGS NEW_BINDINGS] <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the proof of an EH funclet row whose parent function moves into
+"""leafeq.py --eh --funclet HEX [--parent KIT ADDRESS] [--site ROW EXE HEAD_BINDINGS NEW_BINDINGS] [--data-addend PAIRS BINDINGS] <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the proof of an EH funclet row whose parent function moves into
 a unit with other functions, so that the whole-object comparison does not apply (land_check step 7d; funclet_row.py says which rows may use it).
 The leaf is the parent function. The funclet's bytes stand in a .text$x section tied to it, which the plain leafeq does not read. Compared, HEAD
 against new, under the map (whole names, applied at once, ?A0x hashes normalised as in objeq_rename):
@@ -15,7 +15,10 @@ The map is RENAME.tsv (the row's own LEAFEQ.tsv lines) together with the parent'
 parent's address. Two different new names for one old name are a FAIL, and so is a renamed name that neither gives; it is named in the output.
 `__ehhandler$<leaf>` follows the leaf's rename. Every map line used is printed, and the number of other functions in both objects: this proof says
 nothing about those. --site (after --parent): one relocation in the parent's funclets may differ from the map where the kit's LEAFEQ_SITE.tsv says so
-(leafeq_site.py); ROW is the funclet row, the two tables are reloc_bindings.tsv at HEAD and after the kit. No option of the plain leafeq goes with --eh. PASS / FAIL on the last line, no bytes printed."""
+(leafeq_site.py); ROW is the funclet row, the two tables are reloc_bindings.tsv at HEAD and after the kit. --data-addend (after --parent and --site): a parent whose
+data relocations change name and addend together is compared by the plain leafeq --data-addend (its own LEAFEQ.tsv line, R-B2-1). Its section is compared here
+again, so the same accept holds here, by the same rule, for the parent's own section and only when LEAFEQ.tsv has the parent's line; never in a funclet or a
+table. The parent's own step 7d run has to pass in the same gate (a parent that fails stops the gate). Each accept prints a `LEAFEQ_DATA_ADDEND` line, so the gate asks for the unchanged step-4 grade. No other option of the plain leafeq goes with --eh. PASS / FAIL on the last line, no bytes printed."""
 import os, struct, sys
 import home_change as HC
 from objeq_rename import coff, N
@@ -40,6 +43,25 @@ def rename_map(path, parent, hl, nl):
         o, w = N(q[0]), N(q[1])
         if m.setdefault(o, w) != w: bad.append('two new names for %s: %s and %s' % (o, m[o], w))
     m.setdefault('__ehhandler$' + hl, '__ehhandler$' + nl); return m, bad
+def data_addend(kit, files, x, y):
+    """accept the changed data addends of the parent's own section x (HEAD, names mapped) against y (new): (raw of HEAD, raw of new, relocations of HEAD,
+    printed lines), or None. The rule is leafeq.py's: the pair stands in PAIRS.tsv, DIR32 / DIR32NB at one offset, one retail address for each name and one
+    retail byte for name + addend, and nothing else differs."""
+    f = os.path.join(kit[0], 'LEAFEQ.tsv')
+    if not os.path.exists(f) or kit[1] not in [l.split('\t')[0] for l in open(f, encoding='utf-8').read().splitlines()[1:]]: return None
+    pairs = {(N(q[0]), N(q[1])) for q in (l.split('\t') for l in open(files[0], encoding='utf-8').read().splitlines()) if len(q) > 1 and q[0] != 'old' and not q[0].startswith('#')}
+    tgt = {}
+    for q in (l.split('\t') for l in open(files[1], encoding='utf-8', errors='replace').read().splitlines()[1:]):
+        if len(q) > 1 and q[0] != 'symbol': tgt.setdefault(N(q[0]), set()).add(int(q[1], 16))
+    if len(x[4]) != len(y[4]) or x[:3] != y[:3]: return None
+    a, b, rel, out = bytearray(x[3]), bytearray(y[3]), [], []
+    for (o, t, p), (o2, t2, q) in zip(x[4], y[4]):
+        if (o, t, p) == (o2, t2, q): rel.append((o, t, p)); continue
+        if o != o2 or t != t2 or t not in (6, 7) or (p, q) not in pairs or len(tgt.get(p, ())) != 1 or len(tgt.get(q, ())) != 1: return None
+        ra, rb = min(tgt[p]), min(tgt[q]); u, v = (int.from_bytes(z[o:o + 4], 'little', signed=True) for z in (a, b))
+        if ra + u != rb + v: return None
+        out.append('LEAFEQ_DATA_ADDEND +0x%x %s 0x%08X+%d == %s 0x%08X+%d = 0x%08X' % (o, p, ra, u, q, rb, v, ra + u)); a[o:o + 4] = b[o:o + 4] = bytes(4); rel.append((o, t, q))
+    return (bytes(a), bytes(b), rel, out) if out and a == b else None
 class Side:
     def __init__(self, path, leaf, m, used):
         self.bad = []; self.m = m; self.used = used; secs, syms = coff(path); self.secs, self.syms = secs, syms; df = defs(path)
@@ -77,6 +99,8 @@ def main(argv):
     if kit: argv = argv[:3] + argv[6:]
     site = argv[4:8] if kit and argv[3:4] == ['--site'] else None
     if site: argv = argv[:3] + argv[8:]
+    adds = argv[4:6] if kit and argv[3:4] == ['--data-addend'] else None
+    if adds: argv = argv[:3] + argv[6:]
     if len(argv) not in (7, 8) or argv[0] != '--eh' or argv[1] != '--funclet' or any(x.startswith('--') for x in argv[3:]): print(__doc__); return 2
     off = int(argv[2], 16); h, n, hl, nl = argv[3], argv[4], N(argv[5]), N(argv[6]); used = set()
     m, bad = rename_map(argv[7] if len(argv) == 8 else '', kit, hl, nl); a, b = Side(h, hl, m, used), Side(n, nl, {}, set()); bad += ['HEAD: ' + x for x in a.bad] + ['new: ' + x for x in b.bad]
@@ -91,6 +115,10 @@ def main(argv):
             ok, out, w = sites(kit[0], *site, a, b, off, m); bad += w
             for x in out: print(x)
             for k, o in ok: a.body[k][4][:] = [(o_, t, ok[k, o] if o_ == o else p) for o_, t, p in a.body[k][4]]
+        r = data_addend(kit, adds, a.body[0], b.body[0]) if adds else None
+        if r:   # the parent's own section only
+            a.body[0], b.body[0] = a.body[0][:3] + (r[0], r[2]), b.body[0][:3] + (r[1], b.body[0][4])
+            for x in r[3]: print(x)
         if len(a.tied) != len(b.tied): bad.append('tied sections: %d v %d' % (len(a.tied), len(b.tied)))
         elif len(a.ks) != len(b.ks): bad.append('sections a label names outside the group: %d v %d' % (len(a.ks) - len(a.tied) - 1, len(b.ks) - len(b.tied) - 1))
         for i, (x, y) in enumerate(zip(a.body, b.body)):

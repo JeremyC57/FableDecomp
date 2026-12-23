@@ -1,2 +1,24 @@
 0122a460	?CreateCRC@@YIXXZ	_$E2	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0
 009d9c80	?DrawBufferedPolys@CRenderManager2D@@QAEXXZ	?DrawBufferedPolys@CRenderManager2D@@QAEXXZ
+00c62e60	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	__ehhandler$?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	__ehhandler$?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	-
+00c4cab0	?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z	?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z	?g_slaveClass_0139ca38@@3UCSlaveClass_00c4c8b0@@A	?g_RASlaveCallback@@3VPKRASlaveCallback@@A	0139ca38
+012164c0	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+00c4c8b0	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	?g_slaveClass_0139ca38@@3UCSlaveClass_00c4c8b0@@A	?g_RASlaveCallback@@3VPKRASlaveCallback@@A	0139ca38
+00c4c8b0	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	??0CSBAgents_00c4c8b0@@QAE@PAUCMasterObject_00c4c8b0@@KPAX11@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	00c62c70
+00c4c8b0	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	?GetBuffer@CSBAgents_00c4c8b0@@QAEPAXXZ	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	00c62c20
+00c62e10	??1T@@QAE@XZ	??1PKRASlaveObject@@UAE@XZ	??_7T@@6B@	??_7PKRASlaveObject@@6B@	012b93d4
+00c62e20	??0PKRASlaveObject@@QAE@PAX@Z	??0PKRASlaveObject@@QAE@PAX@Z
+00c62e40	?OnComplete@PKRASlaveObject@@UAEX_NJ@Z	?OnComplete@PKRASlaveObject@@UAEX_NJ@Z
+00c62f30	?VecDel@T@@QAEPAXI@Z	??_GPKRASlaveObject@@UAEPAXI@Z	?Dtor_00c62e10@T@@QAEXXZ	??1PKRASlaveObject@@UAE@XZ	00c62e10
+00c62c20	?M@C_00c62c20@@QAEKXZ	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
+00c62c30	?OnComplete@CVtable_012b938c@@UAEX_NJ@Z	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+00c62bb0	??1CTCInventoryItem_00c62bb0@@QAE@XZ	??1PKRASlaveObject_Local@@UAE@XZ	__ehhandler$??1CTCInventoryItem_00c62bb0@@QAE@XZ	__ehhandler$??1PKRASlaveObject_Local@@UAE@XZ	-
+00c62bb0	??1CTCInventoryItem_00c62bb0@@QAE@XZ	??1PKRASlaveObject_Local@@UAE@XZ	??_7CTCInventoryItem_00c62bb0@@6B@	??_7PKRASlaveObject_Local@@6B@	012b938c
+00c62bb0	??1CTCInventoryItem_00c62bb0@@QAE@XZ	??1PKRASlaveObject_Local@@UAE@XZ	??1CInventoryItemBase_00c62bb0@@QAE@XZ	??1PKRASlaveObject@@UAE@XZ	00c62e10
+00c62c70	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	__ehhandler$??0CSBAgents_00c62c70@@QAE@PAXK000@Z	__ehhandler$??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	-
+00c62c70	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	??_7CSBAgents_00c62c70@@6B@	??_7PKRASlaveObject_Local@@6B@	012b938c
+00c62df0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKRASlaveObject_Local@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c62bb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1PKRASlaveObject_Local@@UAE@XZ	00c62bb0
+01216480	??1CTCInventoryItem_00c62bb0@@QAE@XZ	??1PKRASlaveObject_Local@@UAE@XZ	??1CInventoryItemBase_00c62bb0@@QAE@XZ	??1PKRASlaveObject@@UAE@XZ	00c62e10
+01216492	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+0121649a	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+012164a2	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z

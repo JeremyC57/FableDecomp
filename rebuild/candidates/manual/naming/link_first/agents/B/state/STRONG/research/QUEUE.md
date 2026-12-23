@@ -244,3 +244,18 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - Open: names of 0041c150 0041c700 (~CGraphicFrame / ReleaseData, only PDB order; 12+ landed copies).
 - 05:50 UTC (23rd): B_DSHOW_2 gate stopped at 3d: +00cab770 00cac300 claimed (local struct PIN_INFO -> _PinInfo), 62 rows. BUILD NOTE for all: run kit/orphan_check.py before the gate, the pre-check leaves 3d out.
 - 06:00 UTC (23rd): B6 retired_copy patch read + tests pass: allowed for the small kit 005fbd90 00936c70 00936910 (name B_LISTDTOR_3). To A after that gate.
+- 06:15 UTC (23rd): B_DSHOW_2 66 rows. B_OWN_3 25 rows (+0041c150 0041c700 thin on 0041b550). Wrong types for a kit: 00619620 (ECategory), 0048d5c0 (kc2 has it), 00c49100, 00c1f5a0/00c1f5f0 (~CFirst x3). Funclet names in the census can be wrong (first equal bytes).
+- 06:45 UTC (23rd): B_CALLTARGETS_2 (kc2) 19 rows, +00619620 00619890 00619470 (ECategory).
+- 02:30 UTC real time (23rd): B_CALLTARGETS_1 + B_VECCLEAR_3 shipped (8 kits wait at A). B_IPTR_1 17 rows + 5 headers claimed (B7); COpinionDeedReactionDef.h shared with VECCLEAR_3. B_DSHOW_2 rebuilds.
+- 02:20 UTC (23rd), A: landing runs, order LINKREPAIR_2 (in gate) FASTCOMPARE_1 REVERB_2 REFPAIRS_1 TREE_BOUNDS_1 DELDTOR_4 CALLTARGETS_1 VECCLEAR_3. LK2 open list ~05:30 UTC. Later: 00918230 009182d0 00927c00 take the shared ~CAIStateGroup_Gaze class when touched (with 00918f30 00918f70 00918f90).
+- 02:35 UTC (23rd): B_OWN_3 now 18 rows; REPEATEDMESH part out (00b31fe0 00b32f70 00b991d0 00b9ab30 00bf9bc0 00bf9cc0 00bfaba0 + 4 headers, match): homes 0041be50 005bb9e4 0041c4a0 (CEnginePrimitiveHandle ctor/dtor) are strong; needs pick-any homes -> kit B_REPMESH_1. B7 has a strong-home pre-check.
+- 02:45 UTC (23rd): B_REPMESH_1 moves from B7 to B6 as B_PRIMHOMES_1: homes 0041be50 005bb9e4 0041c4a0 + B_LOCALDETAIL_DTOR (7) + REPEATEDMESH (7, B7 drafts) in one kit, after B_SH_LISTBASE_2.
+- 02:40 UTC real (23rd): LANDED LINKREPAIR_2 FASTCOMPARE_1 REVERB_2. B_CTIMER_1 shipped. B7 order: OWN_3 gate, REVERB_3A, STRONG_31B, MOVIE_1, IPTR_1; CHARLESS_1 after TREE_BOUNDS_1.
+- 02:45 UTC real (23rd): B_SH_LISTBASE_2 28 rows (+0121a6ac). After IPTR_1: B_FILLN_1 (29 rows) and B_MORPHSORT_1 (SORT_MORPHENTRY 9 rows + CTCHeroMorph.h; both need VECCLEAR_3 landed for 00479875 / the header). 0046324a stays with VECCLEAR_3.
+- 02:52 UTC real (23rd): B_PRIMHOMES_1 18 rows (+005bb32e): 005bb9e4/005bb32e = __default_constructed(_aux)<CEnginePrimitiveHandle>, not ctors. B_SH_LISTBASE_2 26 rows; LATER kit: 0090b7d0 0090aa40 + 0090b160 (~list<LSocket*>). Container restart 02:36, all resumed.
+- 02:58 UTC real (23rd): B_MORPHSORT_1 10 rows (+0081d620). B_OWN_3 in gate since 02:50, REVERB_3A builds.
+- 03:05 UTC real (23rd): B_OWN_3 shipped (7 wait). B_FILLN_1 30 rows (+00656a40 0049d380, 0085e570 open: register order). Later: 00485a46 private pair name (binds 004853bd).
+- 03:05 UTC real (23rd): A sent B_OWN_3 back: rebuild 14 rows as B_OWN_3_2 (without 0041c150 0041c700 00471c79 00471c9a); B_OWN_4 = those four + 0041ac20 009fe780 009ff220 00a69f70 00b2d330 00682810 00684610 (claimed).
+- 03:15 UTC real (23rd): B_DSHOW_2 67 rows (+00a3b510). outdiff check: 12 prepared kits clean; SCRIPT_SLOTS_1 (00e57a80) and STLHOMES_1 (0043027a 004da6c8 00655a2e) have differing copies. B_CHARLESS_1 waits for A: 32 unreferenced differing copies of operator<.
+- 03:10 UTC real (23rd): A ACCEPTED the unreferenced copies for new row 0042a990 (B_CHARLESS_1), 4 conditions (sizes+identical to HEAD, catalog positions, sheet of the 33 rows COPIES_TO_CURE.tsv, later kit cures a copy it refers to). NEW pick-any rows are not under the scope limit.
+- 03:15 UTC (23rd): new sheet CHARLESS_COPIES (33 rows to cure later; 7 cheap, 26 need the string header port).

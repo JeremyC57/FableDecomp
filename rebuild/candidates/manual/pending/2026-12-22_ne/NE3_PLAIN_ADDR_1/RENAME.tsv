@@ -1,0 +1,4 @@
+old	new	address	note
+?CGameScriptInterface_GetActiveGossipCategories@@YIHXZ	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc40	the self (respell_batch)
+?CGameScriptInterface_GetIsGossipForPlayer@@YIHXZ	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc50	the self (respell_batch)
+??0CDefStringTable@@QAE@XZ	??0CDefStringTable@@QAE@XZ	012240a0	the call / reference to 0x009D4DB0 (respell_batch)

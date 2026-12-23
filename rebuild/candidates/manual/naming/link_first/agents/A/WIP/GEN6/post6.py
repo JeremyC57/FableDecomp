@@ -10,6 +10,9 @@ for a in sorted(hrows):
         if d==hb: continue
         dst=out+'/stage/'+p; os.makedirs(os.path.dirname(dst),exist_ok=True); open(dst,'wb').write(d)
         F.write('\t'.join([p,sha(d),str(d.count(b'\n')+(0 if d.endswith(b'\n') else 1)),'stage/'+p,'replace',sha(hb)])+'\n'); print('test staged',p)
+for f in (open(K+'/newfiles.txt').read().split() if os.path.exists(K+'/newfiles.txt') else []):
+    d=open(K+'/new/'+f,'rb').read(); dst=out+'/stage/'+f; os.makedirs(os.path.dirname(dst),exist_ok=True); open(dst,'wb').write(d)
+    F.write('\t'.join([f,sha(d),str(d.count(b'\n')+(0 if d.endswith(b'\n') else 1)),'stage/'+f,'new',''])+'\n'); print('new file staged',f)
 F.close()
 P=json.load(open(K+'/_work/head_pairs.json'))['pairs']; B=collections.defaultdict(set)
 for r,v in P.items():
@@ -21,7 +24,7 @@ for q in rd(K+'/HAND.tsv')[1:]:
     if len(q)>3 and len(q[3])==8: gone[(q[1],q[3])].add(q[0])
 adds=[]
 for q in own:
-    if len(q)>5 and q[5]: gone[(q[3],q[5])].add(q[0]); adds.append((q[4],q[5],q[0]))
+    if len(q)>5 and len(q[5])==8: gone[(q[3],q[5])].add(q[0]); adds.append((q[4],q[5],q[0]))
     if q[1]!=q[2]: gone[(q[1],q[0])].add(q[0]); adds.append((q[2],q[0],q[0]))
 T=rd(out+'/TABLE_CHANGES.tsv')[1:]; have={tuple(q[:3]) for q in T}; new=[]; LFT=[]
 for (s,t),rows in sorted(gone.items()):
@@ -44,10 +47,10 @@ if fu:
     def edit(f,g):
         p=out+'/'+f; l=open(p).read().splitlines() if os.path.exists(p) else []; open(p,'w').write(''.join(x+'\n' for x in g(l)))
     edit('OWNERS.tsv',lambda l:[x.split('\t')[0]+'\t'+fu[x.split('\t')[0]][2] if x.split('\t')[0] in fu else x for x in l])
-    edit('SELF_SYMBOLS.tsv',lambda l:[x for x in l if x.split('\t')[0] not in fu]+['%s\t%s\tRELOCATION_MATCH\tUnwind@%s'%(a,q[2],a) for a,q in sorted(fu.items())])
+    edit('SELF_SYMBOLS.tsv',lambda l:[x for x in l if x.split('\t')[0] not in fu]+['%s\t%s\tRELOCATION_MATCH\tUnwind@%s'%(a,q[2],a) for a,q in sorted(fu.items()) if q[1]!=q[2]])
     edit('RENAMED.tsv',lambda l:[x for x in l if x.split('\t')[-1] not in fu]); print('unwind rows',sorted(fu))
 open(out+'/TABLE_CHANGES.tsv','w').write('action\tsymbol\ttarget\twitness\tnote\n'+''.join('\t'.join(q)+'\n' for q in T)); print(len(new),'table lines by hand'); [print('  KEPT',x) for x in LFT]
-for f,h in (('DESCRIPTIVE','action\taddress\tsymbol\tbasis\tnote'),('NOHOME_BOOK','symbol\tshape\tsource\tnote'),('SELF_MULTI_OK','symbol\taddress\treason'),('VT_ACCEPT','address\tverdict')):
+for f,h in (('DESCRIPTIVE','action\taddress\tsymbol\tbasis\tnote'),('NOHOME_BOOK','symbol\tshape\tsource\tnote'),('SELF_MULTI_OK','symbol\taddress\treason'),('VT_ACCEPT','address\tverdict'),('RESIDUAL_OK','symbol\treason'),('CATALOG_EDITS','address\tfield\told\tnew')):
     s=K+'/%s.in'%f
     if os.path.exists(s):
         d=out+'/%s.tsv'%f

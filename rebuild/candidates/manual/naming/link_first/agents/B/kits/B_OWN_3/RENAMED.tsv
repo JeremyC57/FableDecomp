@@ -1,0 +1,15 @@
+old_symbol	target
+?UnInitialise@CGraphicFrame@@QAEXXZ	0041c150
+?UnInitialise@CGraphicFrame@@QAEXXZ	0041c700
+?Alloc@@YGPAVCScriptDataBase@@J@Z	00471c79
+??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	00471c9a
+??4CTavernTableDef@@QAEAAV0@ABV0@@Z	00485125
+??4CTavernTableDef@@QAEAAV0@ABV0@@Z	004853bd
+??$__copy@PBVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@0@PBVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	005810da
+?pair_unsigned_short_unsigned_short_x_@Vec@@QAEPAUPr@@PAU2@00@Z	00581266
+?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	005813a0
+?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	006404b0
+?remove@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAEXABQAVCUnprovenElement_006405b0@@@Z	006405b0
+?AddUBYTE@CGameEvent@@QAEPAV1@XZ	00656d0b
+??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	006a81f0
+??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	00809210

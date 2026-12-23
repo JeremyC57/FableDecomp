@@ -99,7 +99,10 @@ for x, kv in ent.items():
     if code and len(code) == 1 and THIN.match(code[0]) and THIN.match(code[0]).group(1) in bysrc: unitof[x] = bysrc[THIN.match(code[0]).group(1)]
 for t_, p_ in par.items(): unitof[t_] = p_
 for k_, v_ in leafself.items(): selfof.setdefault(k_, set()).update(v_)   # rows with no graded self line (0x008C3510 / 0x008F00F0 had none)
-U = lambda x: unitof.get(x, x)
+def U(x):   # the row whose object holds x, through every step (account B, 2026-12-23): a funclet row includes its parent's file, and the parent can be a thin row itself
+    seen = {x}
+    while x in unitof and unitof[x] not in seen: x = unitof[x]; seen.add(x)
+    return x
 AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)
 cache = {}
 def other_defs(x):

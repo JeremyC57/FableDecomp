@@ -1,0 +1,36 @@
+diff -Nru a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py	2026-12-23 03:18:53.782883109 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py	2026-12-23 03:18:53.795148068 +0000
+@@ -99,7 +99,10 @@
+     if code and len(code) == 1 and THIN.match(code[0]) and THIN.match(code[0]).group(1) in bysrc: unitof[x] = bysrc[THIN.match(code[0]).group(1)]
+ for t_, p_ in par.items(): unitof[t_] = p_
+ for k_, v_ in leafself.items(): selfof.setdefault(k_, set()).update(v_)   # rows with no graded self line (0x008C3510 / 0x008F00F0 had none)
+-U = lambda x: unitof.get(x, x)
++def U(x):   # the row whose object holds x, through every step (account B, 2026-12-23): a funclet row includes its parent's file, and the parent can be a thin row itself
++    seen = {x}
++    while x in unitof and unitof[x] not in seen: x = unitof[x]; seen.add(x)
++    return x
+ AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)
+ cache = {}
+ def other_defs(x):
+diff -Nru a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_strongdef_chain.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_strongdef_chain.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_strongdef_chain.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_strongdef_chain.py	2026-12-23 03:18:53.800087067 +0000
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++"""strongdef_check: U(x) follows a chain of thin rows to the unit that is compiled (first case 0x012164E0 -> 0x00C698D0 -> 0x00C6A650, kit B_REVERB_3A).
++Reads the function out of the script, because the script runs on import. No compiler. Run: python3 test_strongdef_chain.py"""
++import os, re, unittest
++SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'strongdef_check.py'), encoding='utf-8').read()
++def U(unitof):
++    g = {'unitof': unitof}; exec(re.search(r'^def U\(x\):.*?^    return x$', SRC, re.M | re.S).group(0), g); return g['U']
++class T(unittest.TestCase):
++    def test_own_unit(self): self.assertEqual(U({})('00c6a650'), '00c6a650')
++    def test_one_step(self): self.assertEqual(U({'00c698d0': '00c6a650'})('00c698d0'), '00c6a650')
++    def test_chain(self):
++        u = U({'012164e0': '00c698d0', '00c698d0': '00c6a650'}); self.assertEqual(u('012164e0'), '00c6a650'); self.assertEqual(u('012164e0'), u('00c698d0'))
++    def test_other_unit_stays_apart(self):
++        u = U({'012164e0': '00c698d0', '00c698d0': '00c6a650', '00aaaaaa': '00bbbbbb'}); self.assertNotEqual(u('012164e0'), u('00aaaaaa'))
++    def test_self_and_cycle_end(self):
++        self.assertEqual(U({'a': 'a'})('a'), 'a'); self.assertIn(U({'a': 'b', 'b': 'a'})('a'), ('a', 'b'))
++if __name__ == '__main__': unittest.main()

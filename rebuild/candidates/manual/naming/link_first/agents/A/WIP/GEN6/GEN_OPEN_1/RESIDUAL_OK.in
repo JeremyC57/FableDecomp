@@ -1,0 +1,4 @@
+?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	the text census greps the class and member words, which also stand in 0x00C62E20 (the constructor of PKRASlaveObject); the object census (cache pairs at HEAD) shows no row outside the kit that binds this spelling
+??1T@@QAE@XZ	Many landed rows have a destructor of a local class T; each names its own address. The object census (cache pairs at HEAD) shows no row outside the kit that binds this spelling at 0x00C62E10
+?VecDel@T@@QAEPAXI@Z	Many landed rows have a member VecDel of a local class T; each names its own address. The object census (cache pairs at HEAD) shows no row outside the kit that binds this spelling at 0x00C62F30
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	Many landed rows have a stand-in of this spelling; each names its own address. The object census (cache pairs at HEAD) shows no row outside the kit that binds this spelling at 0x00C62DF0

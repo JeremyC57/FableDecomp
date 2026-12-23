@@ -1,0 +1,34 @@
+row	size	reason	referred to	catalog position
+00490be0	40	shared fable_string.h; the row is size-optimised with a frame pointer, so the body ends in a call, not in the home's tail jump. Cure tried: operator< declared only in the shared header, one line; follows in B_FINDSYMBOL_1	yes, by its std::less and _M_find copies	54662
+00cbfb7d	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Tried: declared only gives another insert_unique copy, speed mode gives a wrong row (74834 v 74778 bytes); no cure yet	yes, by its std::less and _M_find copies	56197
+0042aab3	37	own local class CCharString with its own operator<; the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	36829
+0042bd4a	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46741
+0042c940	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46742
+0042cc98	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46744
+0042cf69	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46745
+0042d45d	37	own local class CCharString with its own operator<; the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	40855
+004316cf	48	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	40861
+004636cf	52	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	40788
+0047547d	49	own local class CCharString with its own operator<, whose base compare is written out in the row (it calls 0x00411570); the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	40836
+004754c6	49	own local class CCharString with its own operator<, whose base compare is written out in the row (it calls 0x00411570); the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	40837
+00475d07	49	own local class CCharString with its own operator<, whose base compare is written out in the row (it calls 0x00411570); the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	42665
+00475d50	49	own local class CCharString with its own operator<, whose base compare is written out in the row (it calls 0x00411570); the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	42666
+004dd80b	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Cure to try: operator< declared only	no	44164
+004dd875	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Cure to try: operator< declared only	no	40418
+004dfc42	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	40452
+004dfcea	37	own local class CCharString with its own operator<; the row is size-optimised. Cure to try: the shared fable_string.h with operator< declared only	no	43268
+004dfdbb	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Cure to try: operator< declared only	no	40059
+004e1c8a	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Cure to try: operator< declared only	no	40960
+004e6e9e	37	shared fable_string.h; the row is size-optimised, so the body ends in a call, not in the home's tail jump. Cure to try: operator< declared only	no	40966
+005807fa	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46885
+00580b59	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	46886
+005812df	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	41144
+007203a0	39	own local class CCharString with its own operator<; speed-optimised, same size as the home, other bytes. Cure to try: the shared fable_string.h with operator< declared only	no	44785
+009ab2f0	39	own local class CCharString with its own operator<; speed-optimised, same size as the home, other bytes. Cure to try: the shared fable_string.h with operator< declared only	no	48217
+009d40b0	39	own local class CCharString with its own operator<; speed-optimised, same size as the home, other bytes. Cure to try: the shared fable_string.h with operator< declared only	no	48239
+00a2dc90	39	own local class CCharString with its own operator<; speed-optimised, same size as the home, other bytes. Cure to try: the shared fable_string.h with operator< declared only	no	48257
+00cd2f60	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	47251
+00cd3282	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	47252
+00cd38fc	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	47254
+00cd3ab6	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	47255
+00cd3d2e	40	own local class CCharString with its own operator<; the row is size-optimised with a frame pointer. Cure to try: the shared fable_string.h with operator< declared only	no	44050

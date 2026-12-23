@@ -1,0 +1,4 @@
+Step 6b (gate log, logs/): 72 landed copies of the kit's names outside the kit were compiled and compared with their homes; 65 are identical. The other 7 are in the objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x0041C150 ??1CGraphicFrame@@QAE@XZ (94 bytes, catalog position 28736): 0x0041AC20 (84 bytes, position 38417), 0x009FE780 (5 bytes, position 57093), 0x009FF220 (84 bytes, position 55936), 0x00A69F70 (5 bytes, position 57348), 0x00B2D330 (5 bytes, position 56141). Nothing in these objects refers to the copy.
+- home 0x00471C79 ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_L (33 bytes, catalog position 9175): 0x00682810 (60 bytes, position 56423), 0x00684610 (60 bytes, position 54597). Nothing in these objects refers to the copy.
+Link order: every home comes before these copies in catalog order.
