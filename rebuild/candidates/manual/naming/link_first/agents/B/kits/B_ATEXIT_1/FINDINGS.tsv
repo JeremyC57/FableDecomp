@@ -1,0 +1,20 @@
+address	source	move	note
+00aeef40	tracker	split_fixable->split_pdb_multi	measured by the build tracker check (the kit binds the PDB name AddParticleSystem; the self is still CGuiVarTransferStruct::Add); listed in EXPECTED_MOVES
+00af58d0	tracker	split_unknown->split_fixable	measured by the build tracker check (0x00AED1E0 still binds another name); listed in EXPECTED_MOVES
+00af6f90	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the home has a descriptive line); listed in EXPECTED_MOVES
+012288d0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01228f14	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+012294f0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229510	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229530	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229990	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229ab0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229e40	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229e60	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+01229ef0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+0122a660	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+0122aa80	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+0122aab0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+0122aaf0	tracker	split_unknown->standin	measured by the build tracker check (the per-unit compiler name _$E2, as every landed exit destructor of this form); listed in EXPECTED_MOVES
+013c5a88	tracker	split_fixable->agree_pdb	measured by the build tracker check (both binders take the name of the datum); listed in EXPECTED_MOVES
+013d2d48	tracker	split_unknown->split_fixable	measured by the build tracker check (a row outside the kit binds an older name); listed in EXPECTED_MOVES

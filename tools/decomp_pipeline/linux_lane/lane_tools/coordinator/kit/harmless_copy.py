@@ -18,7 +18,9 @@ only answers for a copy that is gained already. Every condition is measured on t
     (Option S thin row, funclet row) has no object of its own in the link; the line of the row whose source it includes counts (order_link.py, owner()).
  d) the hash is that of the copy in OBJ: its bytes, the names its address fields hold, and everything it reaches inside the object (helpers, texts, unwind data).
  e) refused as before: a strong definition on either side; a copy pk_all does not read as NEQ at this home and no other address; a home that is no catalog row or whose
-    object does not define the name with retail's bytes; a copy nothing refers to (that is PK_DEBT's case); a README without a line "Cures tried for 0x<ROW> 0x<HOME>: ...".
+    object does not define the name with retail's bytes; a README without a line "Cures tried for 0x<ROW> 0x<HOME>: ...".
+    A copy that nothing in its object refers to needs the same proof (2026-12-23, editor ED1; the owner allows unused copies). PK_DEBT.tsv stays the shorter way where a
+    landed row already emits the identical copy.
 What it cannot check: whether the numbers of the proof are true (the emulator is not part of the gate; the reviewer runs emu_valid.py again), and whether the kit could
 have declared the function instead (it reads only that the README names what was tried)."""
 import glob, hashlib, os, re, struct, subprocess, sys
@@ -52,16 +54,6 @@ class Obj:
         if not s.sec[sc - 1][9] & 0x1000 or s.sel.get(sc) != 2: return None, 'the definition is not pick-any (strong or another selection)'
         if v or not s.sec[sc - 1][9] & 0x20: return None, 'the symbol does not stand at the start of its own code section'
         return sc, None
-    def own(s, k):
-        """the sections associated with section k, through chains"""
-        out = {k}
-        while True:
-            m = {a for a, b in s.asc.items() if b in out} - out
-            if not m: return out
-            out |= m
-    def referred(s, k):
-        mine = s.own(k)
-        return any(s.sym.get(i, ('', 0, 0, 0, 0))[2] == k for j in range(1, len(s.sec) + 1) if j not in mine and not s.name(j).startswith('.debug') for _, i, _ in s.rel(j))
 
 def copy_hash(o, k):
     """sha1 over the copy's section and every section of the object it reaches, in the order they are reached: bytes, flags, selection, and for each address field its
@@ -201,7 +193,6 @@ def check(kit, row, home, sym, obj, pktext, home_obj, root, order=None):
     hk, why = Obj(home_obj).find(sym)
     if hk is None: return 'e) the home: ' + why
     if not leaf_ok(root, home_obj, home, pk_all(root, home_obj, home, sym), sym): return "e) the home row's object does not define the name with retail's bytes"
-    if not o.referred(k): return 'e) nothing refers to the copy: that is a case for PK_DEBT.tsv, not for this rule'
     t = '\n'.join(open(p, encoding='utf-8', errors='replace').read() for p in sorted(glob.glob(os.path.join(kit, 'README*'))))
     if not re.search(r'^.{0,4}Cures tried for 0x%s 0x%s: \S.{10,}' % (row, home), t, re.M | re.I): return 'e) the README has no line "Cures tried for 0x%s 0x%s: ..."' % (row.upper(), home.upper())
     return ''

@@ -1,0 +1,2502 @@
+diff --git a/rebuild/include/engine/CEngineOcclusionManager.h b/rebuild/include/engine/CEngineOcclusionManager.h
+index 72b929424b..12dc87d537 100644
+--- a/rebuild/include/engine/CEngineOcclusionManager.h
++++ b/rebuild/include/engine/CEngineOcclusionManager.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEOCCLUSIONMANAGER_H
+ #define FABLE_ENGINE_CENGINEOCCLUSIONMANAGER_H
+ #ifdef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+@@ -26,7 +35,17 @@ class CEngineInit;
+ #ifdef FABLE_RETAIL_WATER_OCCLUSION_ORIGINAL_CHAIN_PASS22
+ class CMatrix3x4;
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
++class CEngineComponentParams;
++#endif
+ class CEngineOcclusionManager : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
++public:
++    virtual ~CEngineOcclusionManager();                                                                                      // slot 0 0x00B8F930
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B8DBE0
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 0x00B8DF50
++private:
++#endif
+ public:
+     CEngineOcclusionManager();                 // 0x00B8D780 ??0CEngineOcclusionManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+@@ -84,8 +103,12 @@ public:
+         return (unsigned long)-1;
+     }
+ #endif
++#ifndef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
+     virtual void FrameStart(const CEngineComponentParams& params);   // 0x00B8DBE0
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
+     virtual void FrameEnd(const CEngineComponentParams& params);     // 0x00B8DF50
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_BUILDUNITBOX_PASS26
+     // Both PDBs: private BuildUnitBox; original02dc6ba0 and native00b8d0d0.
+diff --git a/rebuild/include/engine/CEnginePrimitiveAttachmentManager.h b/rebuild/include/engine/CEnginePrimitiveAttachmentManager.h
+index 8928c76a5b..c3ffd3dc99 100644
+--- a/rebuild/include/engine/CEnginePrimitiveAttachmentManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveAttachmentManager.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEATTACHMENTMANAGER_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEATTACHMENTMANAGER_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+@@ -42,7 +51,15 @@ public:
+ };
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++class CEngineComponentParams;
++#endif
+ class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B3A110
++private:
++#endif
+ public:
+ #if defined(FABLE_RETAIL_ENGINE_LOADSCENE_PASS30) && !defined(FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE)
+     void UpdateSceneForPreload();
+@@ -53,13 +70,20 @@ public:
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE
+     void UpdatePrimitives(const CArray<CEngineCamera*>&,float);
+     void UpdateSceneForPreload();
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
+     virtual void FrameStart(const CEngineComponentParams&);
++#endif
+     typedef std::list<CEngineInternalAttachedPrimitiveInfo> TAttachedPrimitiveList;
+ #endif
+     CEnginePrimitiveAttachmentManager();       // 0x00B39F30 ??0CEnginePrimitiveAttachmentManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_DTOR_INLINE
++    // Opt-in (row 0x00B39F30): the empty body in the class, as the deleting destructor 0x00B3ADC0 has it expanded (needs FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26 and FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST); off by default.
++    FABLE_FORCEINLINE virtual ~CEnginePrimitiveAttachmentManager() { }
++#else
+     virtual ~CEnginePrimitiveAttachmentManager();   // 0x00B39F70
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE
+     bool IsVisible(const C3DBoundingSphere&,float,const CArray<CEngineCamera*>&)const;
+diff --git a/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h b/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
+index 421af84a47..05851e818d 100644
+--- a/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
+@@ -14,7 +23,16 @@
+ #include "engine/C3DVector.h"
+ #endif
+ class CEngineInit;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++class CEngineComponentParams;
++#endif
+ class CEnginePrimitiveOcclusionManager : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B2F7C0
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 0x00B2F730
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
+     void StartNewScene();
+@@ -49,7 +67,9 @@ private:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x00B2F730: ?FrameEnd@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
+     virtual void FrameEnd(const class CEngineComponentParams&);
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CEngineResourceManager.h b/rebuild/include/engine/CEngineResourceManager.h
+index 41f44ee2a6..e599518e04 100644
+--- a/rebuild/include/engine/CEngineResourceManager.h
++++ b/rebuild/include/engine/CEngineResourceManager.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_EXTERNALTEXTURES
+ class CXboxBufferMemoryPool;
+ #endif
+@@ -65,7 +74,21 @@ enum EMeshBankNo;                                            // MS forward enum
+ #endif
+ class CEngineInit;
+ class CEngineMemoryInit;
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++#endif
+ class CEngineResourceManager : public CEngineComponent, public CAsyncLoadingProcessCallback {
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++public:
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7
++private:
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11
++    virtual bool OnRestoreDefaultPoolResources();                                                                            // slot 12
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
+     void ChangeScene();
+@@ -249,7 +272,9 @@ private:
+     // NF172 opt-in (row 0x00B3AFF0, vtable 0x012A1B3C slot 12): Ego_r.pdb 0x009D9640 / FableWin.pdb 0x02DD2A20
+     // ?OnRestoreDefaultPoolResources@CEngineResourceManager@@EAE_NXZ (private override of CEngineComponent::OnRestoreDefaultPoolResources),
+     // `add ecx,3190h ; jmp 0x00F36D30` = the scratch manager's EndShutdown. Declaration only.
++#ifndef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+     virtual bool OnRestoreDefaultPoolResources();                        // 0x00B3AFF0
++#endif
+ #endif
+     void BuildAlphaStippleTexture(long,CArray<unsigned char>&);
+ #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_STIPPLE
+diff --git a/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h b/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h
+index 8a313337bb..7e8d4fb0b3 100644
+--- a/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h
++++ b/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_MEMBERS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESCREENEFFECTDISPLACEMENTRENDERER_H
+ #define FABLE_ENGINE_CENGINESCREENEFFECTDISPLACEMENTRENDERER_H
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+@@ -33,7 +45,21 @@ class CTexture;
+ #ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
+ #include "engine/C2DBoxI.h"
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++class CCharString;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
++#endif
+ class CEngineScreenEffectDisplacementRenderer : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++public:
++    virtual ~CEngineScreenEffectDisplacementRenderer();                                                                      // slot 0 0x00B89050
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B88ED0
++    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B88F80
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B86970
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B86B00
++private:
++#endif
+ public:
+     CEngineScreenEffectDisplacementRenderer(const CEngineInit&); // 0x00B86C00 ??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+ #ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
+@@ -43,8 +69,10 @@ public:
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SETEFFECTQUALITY
+     // NF57 opt-in (row 0x00B86B00): Ego_r.pdb 0x00A2D680 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectDisplacementRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
+     // retail vtable 0x012A3A94 slot 13, the first slot after CEngineComponent's thirteen. No layout change.
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_FINISHSTENCIL
+     // NF56 opt-in (row 0x00B86BB0): Ego_r.pdb 0x00A2D730 / FableWin.pdb 0x02DBA380
+     // ?FinishDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ (public), out of line at 0x00B86BB0; its body
+@@ -69,6 +97,11 @@ private:
+     // ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ (private; donor order SetupShadowHWAsDepthBuffer 0x00A2D550,
+     // CaptureBackBuffer 0x00A2D560 = retail 0x00B86A00, 0x00B86A10). Declaration only, no layout change.
+     void CaptureBackBuffer();                                // 0x00B86A10
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
++    // Opt-in (rows 0x00B88BC0 / 0x00B88ED0): Ego_r.pdb / FableWin.pdb ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
++    // (private; the debug view, called by Render right after ApplyDisplacement). Declaration only, no layout change.
++    void ShowDisplacementTexture();                          // 0x00B88BC0
+ #endif
+     CTexture*       BackBufferCopyTexture;                   // +0x0c
+     CTexture*       DisplacementTexture;                     // +0x10
+@@ -116,7 +149,9 @@ private:
+     // its base CEngineComponent chain declares at the same slot (no new slot).
+     // 0x00B86970 vtable 0x012A3A94 slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectDisplacementRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+     virtual void OnReleaseDefaultPoolResources();                     // 0x00B86970
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h b/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h
+index a751d2780d..9a089a44af 100644
+--- a/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h
++++ b/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESCREENEFFECTGLOWRENDERER_H
+ #define FABLE_ENGINE_CENGINESCREENEFFECTGLOWRENDERER_H
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
+@@ -25,15 +37,31 @@ class CEngineInit;
+ #include "engine/CPixelShader.h"
+ #include "engine/CTVertexColTex1.h"
+ class CTexture;
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
++class CCharString;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
++#endif
+ class CEngineScreenEffectGlowRenderer : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
++public:
++    virtual ~CEngineScreenEffectGlowRenderer();                                                                              // slot 0 0x00B61A20
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B619B0
++    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B619F0
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B5EC60
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B5EE00
++private:
++#endif
+ public:
+     CEngineScreenEffectGlowRenderer(const CEngineInit&); // 0x00B5F090 ??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z
+     virtual unsigned long PeekSceneFilterFlags() const;
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETEFFECTQUALITY
+     // NF57 opt-in (q10422, row 0x00B5EE00): Ego_r.pdb 0x00A118D0 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectGlowRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
+     // retail vtable 0x012A27CC slot 13, the first slot after CEngineComponent's thirteen (0x00B5EE00). No layout change.
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+ #endif
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_APPLYGLOW
+     // Both donor PDBs give the private ApplyGlow at retail 0x00B60F70.
+@@ -83,7 +111,9 @@ private:
+     // its base CEngineComponent chain declares at the same slot (no new slot).
+     // 0x00B5EC60 vtable 0x012A27CC slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectGlowRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+     virtual void OnReleaseDefaultPoolResources();                     // 0x00B5EC60
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CEngineScreenEffectRadialBlurRenderer.h b/rebuild/include/engine/CEngineScreenEffectRadialBlurRenderer.h
+index 73ad91ea4b..06eb762946 100644
+--- a/rebuild/include/engine/CEngineScreenEffectRadialBlurRenderer.h
++++ b/rebuild/include/engine/CEngineScreenEffectRadialBlurRenderer.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
++#endif
++#ifndef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_MEMBERS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESCREENEFFECTRADIALBLURRENDERER_H
+ #define FABLE_ENGINE_CENGINESCREENEFFECTRADIALBLURRENDERER_H
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
+@@ -28,7 +40,21 @@ class CEngineInit;
+ #include "engine/C2DVector.h"
+ #include "engine/C3DVector.h"
+ class CTexture;
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
++class CCharString;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
++#endif
+ class CEngineScreenEffectRadialBlurRenderer : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
++public:
++    virtual ~CEngineScreenEffectRadialBlurRenderer();                                                                        // slot 0 0x00B5EB00
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B5EA30
++    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B5EAD0
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B5BD00
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B5BFD0
++private:
++#endif
+ public:
+     class CParameters {                                      // 0x28 bytes (Ego_r.pdb)
+     public:
+@@ -53,13 +79,17 @@ public:
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_SETEFFECTQUALITY
+     // NF57 opt-in (row 0x00B5BFD0): Ego_r.pdb 0x00A0E040 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectRadialBlurRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
+     // retail vtable 0x012A2658 slot 13, the first slot after CEngineComponent's thirteen. No layout change.
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_RENDER
+     // NF172 opt-in (row 0x00B5EA30): Ego_r.pdb / FableWin.pdb ?Render@CEngineScreenEffectRadialBlurRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+     // (the CEngineComponent::Render override) and the private helpers it calls, ?CaptureEnvironmentParameters@...@@AAEXXZ (0x00B5BD70) and
+     // ?UpdateWorldPositionTracking@...@@AAE_NXZ (0x00B5C120). Declarations only.
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+     virtual void Render(const class CEngineComponentRenderParams& params);   // 0x00B5EA30
++#endif
+ private:
+     void CaptureEnvironmentParameters();                     // 0x00B5BD70
+     bool UpdateWorldPositionTracking();                      // 0x00B5C120
+@@ -107,7 +137,9 @@ private:
+     // its base CEngineComponent chain declares at the same slot (no new slot).
+     // 0x00B5BD00 vtable 0x012A2658 slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectRadialBlurRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+     virtual void OnReleaseDefaultPoolResources();                     // 0x00B5BD00
++#endif
+ private:
+ #endif
+ #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_GETCONSOLEENABLEFUNCTIONNAME_DECL
+@@ -115,7 +147,9 @@ private:
+     // ?GetConsoleEnableFunctionName@CEngineScreenEffectRadialBlurRenderer@@UAE?AVCCharString@@XZ, the CEngineComponent override the retail
+     // RTTI vftable placement names at 0x00B5EAD0. Declaration only.
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+     virtual CCharString GetConsoleEnableFunctionName();               // 0x00B5EAD0
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CEngineSimulationManager.h b/rebuild/include/engine/CEngineSimulationManager.h
+index efa868d989..f8970da647 100644
+--- a/rebuild/include/engine/CEngineSimulationManager.h
++++ b/rebuild/include/engine/CEngineSimulationManager.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESIMULATIONMANAGER
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESIMULATIONMANAGER_H
+ #define FABLE_ENGINE_CENGINESIMULATIONMANAGER_H
+ #ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER
+@@ -19,7 +28,19 @@ class CEngineInit;
+ #include "engine/CEnginePrimitiveSimulationInfo.h"
+ class CEngineComponentParams;
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
++class CEngineComponentParams;
++#endif
+ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
++public:
++    virtual ~CEngineSimulationManager();                                                                                     // slot 0
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7 of the CEngineComponent table 0x00B80790
++    virtual void PausedWorldFrameUpdate();                                                                                   // slot 8 of the CEngineComponent table 0x00B80840
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B81820
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B819E0
++private:
++#endif
+ public:
+     CEngineSimulationManager();                // 0x00B81BC0 ??0CEngineSimulationManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+@@ -28,7 +49,9 @@ public:
+     // the three lists are retail STLport lists, one head-node pointer each; CPerlinNoise kept opaque) and the FrameStart override
+     // ?FrameStart@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z (Ego_r / FableWin; a CEngineComponent virtual, so `this`
+     // is the +4 subobject: retail reads the lists at [ecx+0Ch] = object +0x10). No layout change (sizeof stays 0x1078).
++#ifndef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
+     virtual void FrameStart(const CEngineComponentParams& params);
++#endif
+ private:
+     std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
+     std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14
+diff --git a/rebuild/include/engine/CEngineSkyRenderer.h b/rebuild/include/engine/CEngineSkyRenderer.h
+index fa72c64aa7..686f6df935 100644
+--- a/rebuild/include/engine/CEngineSkyRenderer.h
++++ b/rebuild/include/engine/CEngineSkyRenderer.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESKYRENDERER
++#define FABLE_RETAIL_CENGINESKYRENDERER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESKYRENDERER_H
+ #define FABLE_ENGINE_CENGINESKYRENDERER_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -51,17 +60,36 @@ class CRGBColour;
+ #ifdef FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30
+ class C3DVector;
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++#endif
+ class CEngineSkyRenderer : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B61DB0
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);                                                    // slot 3 0x00B63800
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B662F0
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7 0x00B62440
++    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B66DC0
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_SKY_WORLDFRAME_PASS29
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual void WorldFrameUpdate(bool time_for_full_update);
++#endif
+ #endif
+     CEngineSkyRenderer(const CEngineInit& init);                         // 0x00B625E0
+     virtual ~CEngineSkyRenderer();                                       // slot 0  0x00B621A0
+     virtual unsigned long PeekSceneFilterFlags() const;                  // slot 10 ?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ (Ego_r / FableWin; chunk 731)
+ #ifdef FABLE_RETAIL_CENGINESKYRENDERER_LOADNEWSCENE
+     // Ego_r 0x00A17120 and FableWin 0x02D410F0. Retail scene-load override at 0x00B63800.
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual bool LoadNewScene(const class CEngineComponentLoadNewSceneParams& load_params);
++#endif
+ #endif
+     float              CloudHeightOffset;                                // +0x0c
+     float              CloudTextureOffset;                               // +0x10
+@@ -158,8 +186,10 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x00B61DB0: ?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual void FrameStart(const class CEngineComponentParams&);
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(120, sizeof(CEngineSkyRenderer) == 0x194);
+ FABLE_STATIC_ASSERT_AT(121, offsetof(CEngineSkyRenderer, StarFieldVertexBuffer) == 0x24);
+diff --git a/rebuild/include/engine/CEngineSurfaceCompositionManager.h b/rebuild/include/engine/CEngineSurfaceCompositionManager.h
+index 0e7a70ca2a..78d4a8e192 100644
+--- a/rebuild/include/engine/CEngineSurfaceCompositionManager.h
++++ b/rebuild/include/engine/CEngineSurfaceCompositionManager.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#ifndef FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST
++#endif
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESURFACECOMPOSITIONMANAGER_H
+ #define FABLE_ENGINE_CENGINESURFACECOMPOSITIONMANAGER_H
+ #ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+@@ -49,7 +61,18 @@ template <class T> class CArray;
+ #include "engine/CGraphicDataBank.h"
+ #endif
+ class CEngineInit;
++#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++#endif
+ class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++public:
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B2B820
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);                                                    // slot 3 of the CEngineComponent table 0x00B2AEE0
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 of the CEngineComponent table 0x00B2AD60
++private:
++#endif
+ public:
+     CEngineSurfaceCompositionManager();        // 0x00B2CB40 ??0CEngineSurfaceCompositionManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+@@ -136,8 +159,10 @@ private:
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+     // row 0x00B2AD60: ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+     virtual void OnReleaseDefaultPoolResources();
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CEngineSurfaceCompositionManager) == 0x10dc);
+ #else // generated flattened Ego_r layout (the landed default, unchanged)
+diff --git a/rebuild/include/engine/CPixelShader.h b/rebuild/include/engine/CPixelShader.h
+index d574b704ca..d294e0b33b 100644
+--- a/rebuild/include/engine/CPixelShader.h
++++ b/rebuild/include/engine/CPixelShader.h
+@@ -55,7 +55,9 @@ public:
+         if (Data)
+             Data->Release();
+     }
++#ifndef FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE   // retail's slot 1 is CShaderBase's 0x00987CF0; the override exists in the debug PDB only
+     virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ
++#endif
+     IDirect3DPixelShader9* GetD3DPixelShader() const;                    // ?GetD3DPixelShader@CPixelShader@@QBEPAUIDirect3DPixelShader9@@XZ
+     bool IsInitialised() const;                                          // ?IsInitialised@CPixelShader@@QBE_NXZ
+ #ifdef FABLE_RETAIL_PIXEL_SHADER_UNINITIALISE_PASS33
+diff --git a/rebuild/include/engine/CVertexShader.h b/rebuild/include/engine/CVertexShader.h
+index 07296d044b..31130ee3f5 100644
+--- a/rebuild/include/engine/CVertexShader.h
++++ b/rebuild/include/engine/CVertexShader.h
+@@ -54,7 +54,9 @@ public:
+         if (Data)
+             Data->Release();
+     }
++#ifndef FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE   // retail's slot 1 is CShaderBase's 0x00987CF0; the override exists in the debug PDB only
+     virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ
++#endif
+     IDirect3DVertexShader9* GetD3DVertexShader() const;                  // ?GetD3DVertexShader@CVertexShader@@QBEPAUIDirect3DVertexShader9@@XZ
+ private:
+     virtual unsigned long CountReferences();                             // slot 2  0x009BE210 ?CountReferences@CVertexShader@@EAEKXZ
+diff --git a/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp b/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp
+index 4c7f88ab90..0addcc548b 100644
+--- a/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp
++++ b/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp
+@@ -1,4 +1,5 @@
+-// _global::GetName_Unknown() -- returns "(Unknown)" as a CCharString
++// CShaderBase::GetDebugName() const -- returns "(Unknown)" as a CCharString
++// Leaf: ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00987CF0, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+ //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+@@ -6,15 +7,13 @@
+ // Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "(Unknown)" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+ // A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+-// name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++// @ 0x0099EBF0 and its address is returned in eax; `this` is unused.
++// Name: slot 1 of the vftables of CShaderBase 0x0129A030, CPixelShader 0x0129A054 and CVertexShader 0x0129B3D0 (RTTI); Ego_r.pdb and FableWin.pdb
++// ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ. Was ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ.
+ #include "fable_string.h"
++#include "engine/CShaderBase.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_Unknown();
+-};
+-
+-CCharString global_Methods::GetName_Unknown()
++CCharString CShaderBase::GetDebugName() const
+ {
+     return CCharString("(Unknown)", -1);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp
+index b958d29d5d..f789528294 100644
+--- a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp
++++ b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp
+@@ -8,6 +8,9 @@
+ // FableWin 0x02DC4B70: base ctor, vptr, C3DVector() for both vectors, then the body in this order: InvalidateOcclusion,
+ //   NewSceneFlag, PrimitiveOccludeDelay, LastCameraDirection = C3DVector(1,0,0) (frame temporary, implicit operator=),
+ //   LastCameraPosition.Clear() (?Clear@C3DVector@@QAEXXZ: retail's Z/Y/X zero stores), MaxCameraAngleStep, MaxCameraPositionStep.
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SET
+ #define FABLE_RETAIL_C3DVECTOR_CLEAR
+diff --git a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_FrameStart_00b2f7c0.cpp b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_FrameStart_00b2f7c0.cpp
+index 514cf9baca..8dc54cf8c0 100644
+--- a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_FrameStart_00b2f7c0.cpp
++++ b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_FrameStart_00b2f7c0.cpp
+@@ -1,31 +1,28 @@
+-// CEnginePrimitiveOcclusionManager::FrameStart -- invalidate occlusion on a new scene or excessive camera translation/turn, then remember current camera position/direction. Retail00b2f7c0 complete230bytes ret4,10int3 padding. Actual shared manager/camera headers; reinterpret flattened C3DVector members via native threefloat view. CameraDesc WorldPosition+40 (camera+54),LookVector+1b4. Angle threshold uses doubleturn-to-radian pool0124f2b8 and intrinsiccos.
++// CEnginePrimitiveOcclusionManager::FrameStart -- invalidate occlusion on a new scene or excessive camera translation/turn, then remember current camera position/direction. Retail00b2f7c0 complete230bytes ret4,10int3 padding. A member of the shared retail class since 2026-12-23 (slot 1 of vftable 0x012A124C; Ego_r.pdb and FableWin.pdb). CameraDesc WorldPosition+40 (camera+54),LookVector+1b4. Angle threshold uses doubleturn-to-radian pool0124f2b8 and intrinsiccos.
+ #include <math.h>
+-#ifdef _MSC_VER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SET
++#define FABLE_RETAIL_CENGINECAMERA_POSITION
++#define FABLE_RETAIL_CENGINECAMERADESC_STRUCT
++#define FABLE_RETAIL_CENGINECAMERA_LOOKFOV
++#define FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_C3DVECTOR
+ #include "engine/CEnginePrimitiveOcclusionManager.h"
+ #include "engine/CEngineCamera.h"
+-#else
+-class CEnginePrimitiveOcclusionManager { public:unsigned long PrimitiveOccludeDelay;long ShowVisibilityInfo;float LastCameraDirection_X,LastCameraDirection_Y,LastCameraDirection_Z;float LastCameraPosition_X,LastCameraPosition_Y,LastCameraPosition_Z;float MaxCameraAngleStep,MaxCameraPositionStep;bool InvalidateOcclusion,NewSceneFlag;};
+-class CEngineCamera { public:unsigned char CameraDesc[0x6c];float LookVector_X,LookVector_Y,LookVector_Z;};
+-#endif
+-struct CCameraVector {
+- float X,Y,Z;
+- CCameraVector(float x,float y,float z):X(x),Y(y),Z(z){}
+- CCameraVector(const CCameraVector& o):X(o.X),Y(o.Y),Z(o.Z){}
+- CCameraVector operator-(const CCameraVector& o)const{return CCameraVector(X-o.X,Y-o.Y,Z-o.Z);}
+- float Length()const{return (float)sqrt(X*X+Y*Y+Z*Z);}
+- float Dot(const CCameraVector& o)const{return X*o.X+Y*o.Y+Z*o.Z;}
+-};
+-struct CCameraDescriptionView {unsigned char Window[0x10];unsigned char RotationMatrix[0x30];CCameraVector WorldPosition;};
+ namespace NEngineInternal { extern CEngineCamera* GPCamera; } //01436ea0
+-class CEngineComponentParams;
+-struct CEnginePrimitiveOcclusionManager_Methods:CEnginePrimitiveOcclusionManager {void FrameStart(const CEngineComponentParams&);};
+-void CEnginePrimitiveOcclusionManager_Methods::FrameStart(const CEngineComponentParams&)
++
++void CEnginePrimitiveOcclusionManager::FrameStart(const CEngineComponentParams&)
+ {
+- InvalidateOcclusion=false;
+- CCameraVector position=reinterpret_cast<const CCameraDescriptionView*>(NEngineInternal::GPCamera->CameraDesc)->WorldPosition;
+- CCameraVector direction=reinterpret_cast<const CCameraVector&>(NEngineInternal::GPCamera->LookVector_X);
+- if(NewSceneFlag){NewSceneFlag=false;InvalidateOcclusion=true;}
+- else if((position-reinterpret_cast<const CCameraVector&>(LastCameraPosition_X)).Length()>MaxCameraPositionStep || direction.Dot(reinterpret_cast<const CCameraVector&>(LastCameraDirection_X))<cos(MaxCameraAngleStep*(double)6.2831855f))InvalidateOcclusion=true;
+- reinterpret_cast<CCameraVector&>(LastCameraPosition_X)=position;
+- reinterpret_cast<CCameraVector&>(LastCameraDirection_X)=direction;
++    InvalidateOcclusion = false;
++    C3DVector position = NEngineInternal::GPCamera->PeekCameraPos();
++    C3DVector direction = NEngineInternal::GPCamera->PeekLookVector();
++    if (NewSceneFlag) {
++        NewSceneFlag = false;
++        InvalidateOcclusion = true;
++    } else if ((position - LastCameraPosition).GetMagnitude() > MaxCameraPositionStep
++               || direction.Dot(LastCameraDirection) < cos(MaxCameraAngleStep * (double)6.2831855f)) {
++        InvalidateOcclusion = true;
++    }
++    LastCameraPosition = position;
++    LastCameraDirection = direction;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_LoadNewScene_00b2aee0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_LoadNewScene_00b2aee0.cpp
+index 7a5a79a46a..21a4e11ce4 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_LoadNewScene_00b2aee0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_LoadNewScene_00b2aee0.cpp
+@@ -1,12 +1,12 @@
+-// Leaf: ?LoadNewScene@CEngineSurfaceCompositionManager_Methods@@QAEDH@Z
+-#include "engine/CEngineSurfaceCompositionManager.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CGraphicDataBank {
+-public:
+-    void ChangeScene();   // 0x009FD0C0
+-};
+-struct Sub; 
+-struct CEngineSurfaceCompositionManager_Methods : CEngineSurfaceCompositionManager {
+-    char LoadNewScene(int params);
+-};
+-char CEngineSurfaceCompositionManager_Methods::LoadNewScene(int params){ ((CGraphicDataBank*)((Sub*)((char*)this+0x31c)))->ChangeScene(); return 0; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z); evidence: RTTI vtable slot + PDB name set.
++// CEngineSurfaceCompositionManager::LoadNewScene(const CEngineComponentLoadNewSceneParams&) -- tells the bank of completed surfaces that the scene changes
++// Leaf: ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2AEE0, 16 bytes; `this` is the CEngineComponent subobject (+0x7C). Slot 3 of vftable 0x012A1200; Ego_r.pdb and FableWin.pdb.
++//   Was ?LoadNewScene@CEngineSurfaceCompositionManager_Methods@@QAEDH@Z.
++#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_BANKS
++#include "engine/CEngineSurfaceCompositionManager.h"
++bool CEngineSurfaceCompositionManager::LoadNewScene(const CEngineComponentLoadNewSceneParams&)
++{
++    CompletedBankFile.ChangeScene();
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp
+index 17aee42299..d813b0b4f4 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp
+@@ -11,51 +11,15 @@
+ // constructor: the sentinel pointer cleared (`mov dword ptr [esi+10h],0`), a 0x14-byte node malloc'd
+ // (next, prev, 12-byte value), its next/prev pointed at itself and only then published -- the node is
+ // built in a local and the member assigned last.
+-#include <stdlib.h>
+-
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-protected:
+-    CBaseClassNonCopyable();                     // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ (protected)
+-public:
+-};
+-
+-class CEngineComponent { public:                       // vtable 0x012A2544
+-    virtual void v00();
+-    long GlobalPointerAddress;                                   // +0x04
+-    bool m_enabled;                             // +0x08
+-    bool KeepAlive;                                   // +0x09
+-    CEngineComponent();                         // 0x00B59710
+-};
+-
+-class CEngineInternalAttachedPrimitiveInfo { public:
+-    long m_words[3];
+-};
+-
+-template <class T>
+-struct CRetailSTLportList {                     // STLport list: the sentinel node pointer only
+-    struct SNode {
+-        SNode* next;
+-        SNode* prev;
+-        T      value;
+-    };
+-    SNode* m_node;
+-    CRetailSTLportList()
+-    {
+-        m_node = 0;
+-        SNode* node = (SNode*)malloc(sizeof(SNode));
+-        node->next = node;
+-        node->prev = node;
+-        m_node = node;
+-    }
+-};
+-
+-class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent { public:
+-    CRetailSTLportList<CEngineInternalAttachedPrimitiveInfo> AttachedPrimitives;   // +0x10
+-    virtual void v01();
+-    CEnginePrimitiveAttachmentManager();
+-};
++#include "fable_compiler.h"
++#define FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26        // ~list with its clear and free expanded, as in the deleting destructor 0x00B3ADC0
++#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST                 // and no second body in ~_List_base
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
++#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_DTOR_INLINE
++#include "engine/CEnginePrimitiveAttachmentManager.h"
+ 
+ CEnginePrimitiveAttachmentManager::CEnginePrimitiveAttachmentManager()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp
+index b92bc9186e..18910fe355 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp
+@@ -11,6 +11,9 @@
+ // Callees: std::_List_base<CEngineInternalAttachedPrimitiveInfo, std::allocator<...> >::clear 0x00B3A760, free 0x00BFEA14,
+ //   ??1CEngineComponent@@UAE@XZ 0x00B59730, ??1CBaseClassNonCopyable@@MAE@XZ 0x0099A300.
+ // Header: engine/CEnginePrimitiveAttachmentManager.h (FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST, new).
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
+ #include "engine/CEnginePrimitiveAttachmentManager.h"
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
+index 42fff8c0c4..b2e64989e1 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
+@@ -19,12 +19,7 @@
+ //   call binds the 0x00B3A760 self Leaf ?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@...@std@@QAEXXZ (was the stand-in
+ //   ?clear@CAttachedPrimitiveList@@QAEXXZ); the row-local CBaseClassNonCopyable / CEngineComponent / CAttachedPrimitiveList /
+ //   CEnginePrimitiveAttachmentManager models are gone.
+-// Fidelity: same-TU definition of ~CEnginePrimitiveAttachmentManager (0x00B39F70, the landed row's body) as at HEAD: retail expands the
+-//   destructor into this ??_G, so its body is visible here; the strong ??1 copy was already defined by the HEAD row.
+-#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+-#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
+-#include "engine/CEnginePrimitiveAttachmentManager.h"
+-
+-CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager()
+-{
+-}
++// Option S thin row: the row of the destructor 0x00B39F70, ??1CEnginePrimitiveAttachmentManager@@UAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp"
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
+index d1a7b41ec0..d7fd101186 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
+@@ -3,76 +3,11 @@
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3AAD0, 3+5 bytes: `sub ecx,0x4 ; jmp 0x00B3ADC0`. Compiler-generated adjustor thunk.
+ // Identity (two sources): (1) slot 0 of the CEngineComponent (+4) vtable 0x012A1A78 (RTTI complete-object locator offset 0x4, class
+-//   .?AVCEnginePrimitiveAttachmentManager@@; the catalog's "vfunc_0"); (2) its jump target 0x00B3ADC0 is slot 0 of the primary vtable 0x012A1A80, the class's
++//   .?AVCEnginePrimitiveAttachmentManager@@; the catalog's "vfunc_0"); (2) its jump target 0x00B3ADC0 is slot 0 of the primary vtable 0x012A1AB0, the class's
+ //   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+ //   thunk name (??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z); objdump -t of this object shows the leaf.
+-// TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+-//   source reuses the landed definer CEnginePrimitiveAttachmentManager::`scalar deleting destructor' 0x00B3ADC0 (landed, verbatim) as that TU;
+-//   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
+ // Callees: ??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z 0x00B3ADC0 (bound as its ??_E alias).
+-// ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+-// CEnginePrimitiveAttachmentManager::`scalar deleting destructor'(unsigned int flags) -- the inlined destructor (both vtables reset, the AttachedPrimitives list cleared and its sentinel freed, then the CEngineComponent and CBase base destructors) and the flag-tested operator delete
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3ADC0, 83 bytes. __fastcall, `ret 4`, returns this.
+-// Identity: slot 0 of CEnginePrimitiveAttachmentManager's primary vtable 0x012A1AB0 (rebuild/manifest/rtti-vtables.tsv;
+-//   the CEngineComponent-in-manager vtable 0x012A1A78 is the second store); FableWin.pdb names
+-//   `??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z` / `??1CEnginePrimitiveAttachmentManager@@UAE@XZ`. The catalog
+-//   label "CGuiControlTreePane_Destructor" is propagated.
+-// Callees: list<CEngineInternalAttachedPrimitiveInfo>::clear() 0x00B3A760 (STLport _List_base::clear: each node's
+-//   element destroyed through its virtual destructor, node freed, sentinel relinked; its catalog label
+-//   "CGuiControlTreePane::SortTreeRecursively" is propagated), free 0x00BFEA14 (the sentinel), CEngineComponent::
+-//   ~CEngineComponent 0x00B59730 (the +4 base), CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (the +0 base), operator delete 0x00BFE9BC.
+-// Layout: Ego_r.pdb CEnginePrimitiveAttachmentManager (28 bytes there: 16 bytes of bases, then the 12-byte Dinkumware
+-//   list) -- retail: CBase (vptr only) +0x00, CEngineComponent (Ego_r 12 bytes: vptr, GlobalPointerAddress,
+-//   RenderEnabled, KeepAlive) +0x04, the 4-byte STLport list AttachedPrimitives +0x10. Bases modelled locally (real
+-//   virtual destructors are needed for the vtable stores; the generated headers model vptrs as data).
+-// Shape: STLport `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }` with the allocator's
+-//   `if (p != 0) free(p)` (the landed list<CAnimSet> ??_G 0x0070B9B0 model), then the bases in reverse order.
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                   // 0x0099A300
+-};
+-
+-class CEngineComponent {
+-public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
+-    void**        GlobalPointerAddress;                 // +0x04
+-    bool          RenderEnabled;                        // +0x08
+-    unsigned char KeepAlive;                            // +0x09
+-};
+-
+-class CEngineInternalAttachedPrimitiveInfo;
+-struct SAttachedPrimitiveNode;                          // STLport _List_node<CEngineInternalAttachedPrimitiveInfo>
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-}
+-
+-class CAttachedPrimitiveList {                          // list<CEngineInternalAttachedPrimitiveInfo> (retail 4 bytes)
+-public:
+-    std::_STLP_alloc_proxy<SAttachedPrimitiveNode*, SAttachedPrimitiveNode, std::allocator<SAttachedPrimitiveNode> > _M_node;
+-    void clear();                                       // 0x00B3A760
+-    ~CAttachedPrimitiveList()
+-    {
+-        clear();
+-        _M_node.deallocate(_M_node._M_data, 1);
+-    }
+-};
+-
+-class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent {
+-public:
+-    CAttachedPrimitiveList AttachedPrimitives;          // +0x10
+-    virtual ~CEnginePrimitiveAttachmentManager();
+-};
+-
+-CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager()
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the row of the destructor 0x00B39F70, ??1CEnginePrimitiveAttachmentManager@@UAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp"
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3b8e0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3b8e0.cpp
+index 09af692fb4..3ced46f5d7 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3b8e0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3b8e0.cpp
+@@ -8,6 +8,11 @@ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+ #include "engine/CBaseClassNonCopyable.h"              // ~CBaseClass 0x0099A2E0; ~CBaseClassNonCopyable 0x0099A300 (protected virtual, PDB MAE; naming wave 23)
+ #include "engine/CCountedPointer.h"
+ #include "engine/CArray.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CTexture { public:                                // 8 bytes
+     void*         Texture;
+     unsigned long Flags;
+@@ -64,15 +69,32 @@ class CShaderConstantRange : public CBaseClass { public:
+     unsigned long Start;
+     unsigned long Count;
+ };
+-class CVertexShaderConstantLayout { public:
++#include "engine/CBaseClass.h"
++class CVertexShaderConstantLayout : public CBaseClass {
++public:
++    virtual CCharString PeekName() const;
++private:
++ public:
+     unsigned char _pad04[0x148];
+     virtual ~CVertexShaderConstantLayout();             // 0x0098D710
+ };
+ class CEngineVSConstantLayoutBasic : public CVertexShaderConstantLayout { public: };
+-class CEngineVSConstantLayoutLights : public CVertexShaderConstantLayout { public: };
+-class CEngineVSConstantLayoutLightsBones : public CVertexShaderConstantLayout { public: };
+-class CEngineVSConstantLayoutParticles : public CVertexShaderConstantLayout { public: };
+-class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout { public:
++class CEngineVSConstantLayoutLights : public CEngineVSConstantLayoutBasic { public: };
++class CEngineVSConstantLayoutLightsBones : public CEngineVSConstantLayoutLights {
++public:
++    virtual CCharString PeekName() const;
++private:
++ public: };
++class CEngineVSConstantLayoutParticles : public CEngineVSConstantLayoutLights {
++public:
++    virtual CCharString PeekName() const;
++private:
++ public: };
++class CEngineVSConstantLayoutRepeatedMesh : public CEngineVSConstantLayoutBasic {
++public:
++    virtual CCharString PeekName() const;
++private:
++ public:
+     CShaderConstantRange LightingResults;               // +0x14c
+     CShaderConstantRange MainLightLightingResults;      // +0x158
+     CShaderConstantRange ObjectMatricies;               // +0x164
+@@ -115,10 +137,24 @@ class CEngineComponent { public:
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+ };
+ class CAsyncLoadingProcessCallback { public:
+     virtual void ProcessLoading() = 0;
++
+ };
+ class CAsyncLoadingMemoryPool { public:
+     static void __fastcall RemoveLoadingCallback(CAsyncLoadingProcessCallback* callback);   // 0x00A14930
+@@ -168,8 +204,15 @@ public:
+     CEngineVSConstantLayoutParticles                VSConstantLayoutParticles;      // +0x3044
+     CGPUScratchBufferTextureManager                 GPUScratchBufferTextureManager; // +0x3190
+     CExternalTextureMap                             ExternalTexturesAllocatedFromEnginePools; // +0x31d4
+-
+     virtual ~CEngineResourceManager();
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual unsigned long PeekSceneFilterFlags() const;
++private:
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++public:
+     virtual void ProcessLoading();
+ private:
+     void UninitialiseShaders();                         // 0x00B3B0C0 (private in FableWin.pdb: AAE)
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp
+index 5b9e505c23..1a0a85b878 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp
+@@ -1,13 +1,12 @@
+-// CFrontendGameComponent::ChangeTextureColourDepth @ 0x00495610.
++// CEngineResourceManager::FrameEnd(const CEngineComponentParams&) -- the engine component's end of frame: the overload without arguments, 0x00B3B870
++// Leaf: ?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B3EC90, 8 bytes. Slot 2 of vftable 0x012A1B3C; Ego_r.pdb and FableWin.pdb.
++//   Was ?ChangeTextureColourDepth@CFrontendGameComponent_00495610@@QAEXJ@Z (the name of a function with the same bytes, 0x00495610).
++#define FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER_FRAMEEND
++#include "engine/CEngineResourceManager.h"
+ 
+-class CFrontendGameComponent_00495610
++void CEngineResourceManager::FrameEnd(const CEngineComponentParams&)
+ {
+-public:
+-    bool InitGraphics_00b3b870();
+-    void ChangeTextureColourDepth(long);
+-};
+-
+-void CFrontendGameComponent_00495610::ChangeTextureColourDepth(long)
+-{
+-    InitGraphics_00b3b870();
++    FrameEnd();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_scalardeletingdestructor_00b3eca0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_scalardeletingdestructor_00b3eca0.cpp
+index 7773e81c06..9a1de7a1bf 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_scalardeletingdestructor_00b3eca0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_scalardeletingdestructor_00b3eca0.cpp
+@@ -6,6 +6,9 @@
+ // Name (NF529, 2026-11-30, NF525 PORT_SCREEN port_onto_header candidate): Ego_d carved names ??_GCEngineResourceManager@@UAEPAXI@Z; Ego_r.pdb + FableWin.pdb ??_ECEngineResourceManager@@UAEPAXI@Z, the vftable slot spelling.
+ //   Was ?CEngineResourceManager_scalar_deleting_destructor@@YIPAXPAVCEngineResourceManager@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
+ //   header class (engine/CEngineResourceManager.h under the existing opt-in(s) FABLE_RETAIL_CENGINERESOURCEMANAGER, defined row-side (R522-1); no header edit).
++#ifndef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #include "engine/CEngineResourceManager.h"
+ namespace {
+diff --git a/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp b/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
+index 01fc9435be..a10a22d808 100644
+--- a/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
++++ b/rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4aaa0.cpp
+@@ -25,6 +25,11 @@ class CEnginePrimitiveManager2DSprites;
+ class CEnginePrimitive2DViewportManager;
+ class CEnginePrimitiveManager2DParticleGroup;
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CCPPointerInfo { public:
+     unsigned int RefCount;
+     void (FABLE_FASTCALL *DeleteFunc)(void*);
+@@ -51,7 +56,6 @@ template<class T> class CCountedPointer { public:
+     }
+ };
+ 
+-
+ namespace std {
+ struct __false_type {};
+ template <class _ForwardIterator>
+@@ -74,6 +78,19 @@ struct CManagerPointerArray {
+ 
+ class CEngineComponent { public:
+     virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;
+     bool RenderEnabled;
+     unsigned char KeepAlive;
+@@ -89,8 +106,13 @@ class CEnginePrimitiveRenderer2D : public CEngineComponent { public:
+     CCountedPointer<CEnginePrimitiveManager2DParticleGroup> Particle2DManager; // +0x38
+     CEngineInternalPrimitiveBase* First2DPrim;                  // native +0x40
+     CEngineInternalPrimitiveBase* First2DDisplacementPrim;       // native +0x44
+-
+     virtual ~CEnginePrimitiveRenderer2D();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+ };
+ 
+ #ifdef _MSC_VER
+diff --git a/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b42e70.cpp b/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b42e70.cpp
+index 3e825ded3e..5f8cd062b0 100644
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b42e70.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b42e70.cpp
+@@ -22,6 +22,11 @@ class CIDrawWorldMap;
+ class CEngineMap;
+ class CWideStringData;
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CWideString {
+ public:
+     ~CWideString();                                         // 0x0099B510
+@@ -115,7 +120,20 @@ template <class T> class CArray : public std::vector<T, std::allocator<T> > { };
+ 
+ class CEngineComponent {
+ public:
+-    virtual ~CEngineComponent();                            // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;                            // +0x04
+     bool RenderEnabled;                                     // +0x08
+     unsigned char KeepAlive;                                // +0x09
+@@ -136,6 +154,9 @@ enum STATIC_MAP_BUILD_STATUS { STATIC_MAP_BUILD_NONE = 0 };
+ class CEngineWorldMap : public CEngineComponent {          // vtable 0x012A1F50
+ public:
+     virtual ~CEngineWorldMap();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     void CloseStaticMapFile();                              // 0x00B40000
+ private:
+     void DeleteMap();                                       // 0x00B42C70
+diff --git a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp
+index 7882954414..93d317e4cf 100644
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp
+@@ -25,7 +25,11 @@ void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+ 
+ #include "engine/CArray.h"
+ 
+-
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CLocalDetailCacheMap { public:
+     ~CLocalDetailCacheMap();                                // 0x00BDED60
+ };
+@@ -44,7 +48,20 @@ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
+ 
+ class CEngineComponent {                                    // engine/CEngineComponent.h offsets, 0x0C bytes
+ public:
+-    virtual ~CEngineComponent();                            // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                     // +0x04
+     bool          RenderEnabled;                            // +0x08
+     unsigned char KeepAlive;                                // +0x09
+@@ -54,6 +71,10 @@ class CLocalDetailObjectCollectionType;
+ class CEngineLocalDetailGenerator : public CEngineComponent {   // vtable 0x012A2588
+ public:
+     virtual ~CEngineLocalDetailGenerator();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     CArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;   // +0x0C
+ };
+ 
+diff --git a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp
+index 750af1ca02..d81d7dbc33 100644
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp
+@@ -5,14 +5,7 @@
+ // Callees: CEngineLocalDetailGenerator::~CEngineLocalDetailGenerator 0x00B59BE0 (??1CEngineLocalDetailGenerator@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the free __fastcall CEngineLocalDetailGenerator_scalar_deleting_destructor
+ //   calling CEngineLocalDetailGenerator_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineLocalDetailGenerator {
+-public:
+-    CEngineLocalDetailGenerator(bool);   // ??0CEngineLocalDetailGenerator@@QAE@_N@Z
+-    virtual ~CEngineLocalDetailGenerator();             // 0x00B59BE0 (??1CEngineLocalDetailGenerator@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineLocalDetailGenerator@@QAE@_N@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineLocalDetailGenerator::CEngineLocalDetailGenerator(bool) { }
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. The row of the destructor, 0x00B59BE0
++//   ??1CEngineLocalDetailGenerator@@UAE@XZ, does, and has retail's bytes for this function; it is included below with no code of its own
++//   (thin row). The row defined the class's constructor with an empty body before, a second and different body beside the landed constructor.
++#include "../src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
+index 7967bd0bba..1ea64a83e0 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp
+@@ -12,6 +12,7 @@
+ // Shape: own vtable store, the inline page free (`test ; jl`), then each member destructor inlined in reverse order: its own
+ // vtable store, the null-tested `dec [data+N] ; jne ; call [vt]` release, the CShaderBase vtable store; the base destructor
+ // is tail-called. The destructor is non-virtual in the model so the TU emits no `??_G` (the vtable comes from v00).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "fable_compiler.h"
+ // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+ // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
+@@ -25,6 +26,10 @@
+ #include "engine/CGPUScratchBufferTextureManager.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
+ struct CPixelShaderData {
+     virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
+     void* m_pShader;                               // +0x04
+@@ -38,9 +43,16 @@ struct CVertexShaderData {
+ 
+ class CShaderBase { public:                               // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+     CPixelShaderData* Data;                        // +0x04
++    
+     FABLE_FORCEINLINE virtual ~CPixelShader()
+     {
+         CPixelShaderData* data = Data;
+@@ -49,9 +61,14 @@ class CPixelShader : public CShaderBase { public:                // vtable 0x012
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+     CVertexShaderData* Data;                       // +0x04
++    
+     FABLE_FORCEINLINE virtual ~CVertexShader()
+     {
+         CVertexShaderData* data = Data;
+@@ -60,6 +77,10 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ // NF44 (round 6): CEngineComponent is the shared engine/CEngineComponent.h class (pulled in by CEngineResourceManager.h); was a local model.
+@@ -86,13 +107,19 @@ class CEngineScreenEffectGlowRenderer : public CEngineComponent { public:   // v
+     CPixelShader  PixelShaderApplyGlow;            // +0x64
+     CVertexShader VertexShaderShowDebug;           // +0x6c
+     CPixelShader  PixelShaderShowDebug;            // +0x74
+-    virtual void v00();
++    virtual ~CEngineScreenEffectGlowRenderer();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
++
+     void FreeTexturePage()
+     {
+         if (DynamicTexturePageHandle >= 0)
+             NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager().FreeMemoryPage(DynamicTexturePageHandle);
+     }
+-    ~CEngineScreenEffectGlowRenderer();
++    
+ };
+ 
+ CEngineScreenEffectGlowRenderer::~CEngineScreenEffectGlowRenderer()
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
+index 24357b12b9..56b1a2a3f2 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5f090.cpp
+@@ -18,6 +18,10 @@
+ // Shape: one statement per vertex field, quad by quad (positions, then UVs; the first quad has no UVs), the 16 diffuse colours as one
+ //   `for (i < 4)` loop over the four full-screen quads (VC7.1 unrolls it; the -1 register is the CCharString length too), the
+ //   thresholds and intensities as chained assignments (retail stores B, G, R).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
++#define FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
++#endif
+ #define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
+ #define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
+ #define FABLE_RETAIL_CENGINECOMPONENT
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
+index 68bffe9d55..119fb97700 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp
+@@ -19,6 +19,10 @@
+ // Shader models as the landed 0x00BABB50 / 0x00BAD040 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 : CShaderBase
+ // 0x0129A030, 8 bytes each; Ego_r has no ??1 for any of the three, so their user dtors are inline). The shader data objects are
+ // intrusively counted (ReferenceCount +0x10 / +0x08) with a virtual deleting dtor.
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
+ struct CVertexShaderData {
+     virtual ~CVertexShaderData();                  // slot 0
+     void*         VertexDeclaration;               // +0x04
+@@ -35,21 +39,36 @@ struct CPixelShaderData {
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                       // +0x04
+ };
+ class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+     CPixelShader();                                // 0x00A5EC00
+     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CPixelShaderData* Data;                        // +0x04
+ };
+ // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+ // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
+ // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
+ // spellings); were the address-named CEngineGlobal_01436e98 / g_pEngine_01436e98 and local scratch-manager stand-ins.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE
+@@ -64,6 +83,12 @@ class CEngineScreenEffectRadialBlurRenderer : public CEngineComponent {
+ public:
+     CEngineScreenEffectRadialBlurRenderer(const CEngineInit&);
+     virtual ~CEngineScreenEffectRadialBlurRenderer();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
++
+     CTexture*     BlurTexture256_1;                // +0x0c
+     CTexture*     BlurTexture256_2;                // +0x10
+     long          BlurTextureHandle256_1;          // +0x14
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
+index 3b3bfe2b6d..dea7955737 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c460.cpp
+@@ -21,6 +21,10 @@
+ //   (InitFlags +0x60). InitialiseTextures 0x00B5BF10 now binds the private PDB spelling, and the last call 0x00B5BBC0 is Ego_r.pdb
+ //   0x00A0DD80 / FableWin.pdb 0x02D1C070 ?SetDefaultParams@CEngineScreenEffectRadialBlurRenderer@@QAEXXZ (its body stores the
+ //   CurrentParameters defaults; was the unproven ResetParameters).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
++#define FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
++#endif
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_scalardeletingdestructor_00b5eb00.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_scalardeletingdestructor_00b5eb00.cpp
+index 0a042e7a17..ac07562f4e 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_scalardeletingdestructor_00b5eb00.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_scalardeletingdestructor_00b5eb00.cpp
+@@ -5,16 +5,7 @@
+ // Callees: CEngineScreenEffectRadialBlurRenderer::~CEngineScreenEffectRadialBlurRenderer 0x00B5C050 (??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the CEngineScreenEffectRadialBlurRenderer::ScalarDeletingDestructor (member stand-in)
+ //   calling CEngineScreenEffectRadialBlurRenderer::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineInit;
+-
+-class CEngineScreenEffectRadialBlurRenderer {
+-public:
+-    CEngineScreenEffectRadialBlurRenderer(const CEngineInit&);   // ??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z
+-    virtual ~CEngineScreenEffectRadialBlurRenderer();   // 0x00B5C050 (??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineScreenEffectRadialBlurRenderer::CEngineScreenEffectRadialBlurRenderer(const CEngineInit&) { }
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. The row of the destructor, 0x00B5C050
++//   ??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ, does, and has retail's bytes for this function; it is included below with no code of its own
++//   (thin row). The row defined the class's constructor with an empty body before, a second and different body beside the landed constructor.
++#include "../src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
+index 20d410376c..f773899e03 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp
+@@ -16,11 +16,17 @@
+ //   restated over CEngineComponent (Ego_r.pdb 0xc: GlobalPointerAddress, RenderEnabled, KeepAlive) with the real member classes;
+ //   engine/CEngineComponent.h is the flattened form too (Header debt in NOTES.md). CEngineWeatherSettings (0x558, Ego_r.pdb) and
+ //   the trailing settings members after MistVolumeTexture take no part in the destructor and stay opaque.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include <stddef.h>
+ #include "engine/CBaseClassNonCopyable.h"            // CBaseClass() 0x0099A2D0 / ~CBaseClass 0x0099A2E0, ~CBaseClassNonCopyable 0x0099A300
+ // Layout: engine/CVertexShader.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CMovableResource.h flatten the base
+ //   chains (no CShaderBase / CMovableResource / CVertexBufferBase bases, no inline destructors), so the shader and buffer members are
+ //   restated here with their RTTI chains and the inline destructors retail expands (the landed 0x00BBA480 / 0x00B52250 models).
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CVertexShaderData { public:                          // Ego_r.pdb, 0x14: ReferenceCount +0x10
+     virtual ~CVertexShaderData();                          // slot 0 (private in Ego_r: ??1CVertexShaderData@@EAE@XZ)
+     void*       VertexDeclaration;                         // IDirect3DVertexDeclaration9*
+@@ -39,15 +45,29 @@ class CPixelShaderData { public:                           // Ego_r.pdb, 0x14: R
+ };
+ class CShaderBase { public:                                // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public:         // vtable 0x0129B3D0, 8 bytes
+     CVertexShader();                                       // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                               // +0x04
+ };
+ class CPixelShader : public CShaderBase { public:          // vtable 0x0129A054, 8 bytes
+     CPixelShader();                                        // 0x00A5EC00
+     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CPixelShaderData* Data;                                // +0x04
+ };
+ struct IDirect3DVertexBuffer9;
+@@ -56,7 +76,12 @@ class CVertexCompressionParams { public:
+     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+ };
+-class CVertexBufferBase : public CBaseClassNonCopyable { public:   // 0x34 bytes, implicit destructor (no vtable store)
++class CVertexBufferBase : public CBaseClassNonCopyable {
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
++    virtual void DoUnlock() = 0;
++    virtual bool DoIsBusy() const = 0;
++    virtual unsigned long DoSizeof() const = 0;
++ public:   // 0x34 bytes, implicit destructor (no vtable store)
+     IDirect3DVertexBuffer9*  PVertexBuffer;                // +0x04
+     unsigned long            Length;                       // +0x08
+     long                     Type;                         // +0x0c EVertexType
+@@ -66,14 +91,27 @@ class CVertexBufferBase : public CBaseClassNonCopyable { public:   // 0x34 bytes
+ class CVertexBufferWin32 : public CVertexBufferBase { public:      // vtable 0x0129BA20
+     CVertexBufferWin32();
+     virtual ~CVertexBufferWin32() { Uninitialise(); }
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
++
+     void Uninitialise();                                   // 0x00A63200 (?Uninitialise@CVertexBufferWin32@@QAEXXZ)
+ };
+ class CMovableResource { public:                           // vtable 0x0129B860 (only FableWin has an out-of-line ??1)
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ class CIndexBuffer : public CMovableResource { public:     // vtable 0x0129EF2C, 0x14 bytes
+     CIndexBuffer();                                        // 0x00AC1EC0
+     virtual ~CIndexBuffer() { Uninitialise(); }
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Uninitialise();                                   // 0x00AC1EE0 (?Uninitialise@CIndexBuffer@@QAEXXZ)
+     IDirect3DIndexBuffer9* PD3DIndexBuffer;                // +0x04
+     unsigned long          ByteLength;                     // +0x08
+@@ -83,7 +121,20 @@ class CIndexBuffer : public CMovableResource { public:     // vtable 0x0129EF2C,
+ class CEngineComponentParams;
+ class CEngineComponent { public:                           // Ego_r.pdb 0xc; no RTTI base
+     CEngineComponent();                                    // 0x00B59710
+-    virtual ~CEngineComponent();                           // slot 0, 0x00B59730 (??1CEngineComponent@@UAE@XZ)
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;                           // +0x04
+     bool   RenderEnabled;                                  // +0x08
+     unsigned char KeepAlive;                               // +0x09
+@@ -97,7 +148,12 @@ class CVolumeTexture;
+ class CEngineWeatherRenderer : public CEngineComponent { public:   // vtable 0x012A2434, 0x1328 bytes
+     CEngineWeatherRenderer();                              // 0x00B52250 (landed)
+     virtual ~CEngineWeatherRenderer();
+-    virtual void FrameStart(const CEngineComponentParams&);          // slot 1 0x00B53F60
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    
+     CVertexBufferWin32     RainVertexBuffer;                         // +0x0c
+     CIndexBuffer           RainIndexBuffer;                          // +0x40
+     CVertexBufferWin32     SnowVertexBuffer;                         // +0x54
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
+index 341ea393ab..3fd80ce1d5 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp
+@@ -25,6 +25,10 @@
+ //   there at 0x00B2637B); L"Data\\Misc\\star_chart.tga" 0x012A29A4, L"Data\\Misc\\stars.dat" 0x012A297C.
+ // Layout: shared headers only -- engine/CEngineInit.h (retail has no DebugString, InitFlags +0x60) and engine/CEnvironmentDef.h
+ //   (FABLE_RETAIL_CENVIRONMENTDEF_PARENT: CloudSpeedMultiplier +0x118 .. CloudHeightOffset +0x128).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
++#define FABLE_RETAIL_VT_CENGINESKYRENDERER
++#endif
+ #define FABLE_RETAIL_CENGINESKYRENDERER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_Render_00b662f0.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_Render_00b662f0.cpp
+index 3bb0069e93..9bf0285978 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_Render_00b662f0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_Render_00b662f0.cpp
+@@ -1,12 +1,15 @@
+ // CEngineSkyRenderer::Render(const CEngineComponentRenderParams& params) -- render the sky inside a render-state capture block: clear state +0x2944 and set +0x2a0c; the sun-flare layer (0x400000) only renders the flare; otherwise swap the engine camera to a sky camera (origin, near 100, far 10000, its own z-buffer range), set +0x2868, draw the sky, restore the camera and issue the (empty in retail) debug sphere at the sun's far-plane position
+-// Leaf: Render
++// Leaf: ?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B662F0, length 752 bytes, `ret 4`.
+ // Callees: RenderSunFlare 0x00B64550, CEngineCameraDesc copy constructor 0x00B4AF50 (out of line), CEngineCamera::SetCameraState
+-//   (const CEngineCameraDesc*, bool, bool) 0x00B30B50 on the camera @ 0x01436EA0, RenderSky(float, const C3DVector*, bool) 0x00B66190,
++//   (const CEngineCameraDesc*, bool, bool) 0x00B30B50 on the camera @ 0x01436EA0, RenderSky(float, const C3DVector&, bool) 0x00B66190,
+ //   the renderer's debug sphere 0x00B8D040 (an empty `ret 0x10` in retail) on 0x01436E5C, RestoreCaptureBlock 0x00A05840.
+ // Layout: engine/CEngineSkyRenderer.h; CEngineCameraDesc / CEngineCamera / CEngineLightingManager members from the PDB
+ //   (struct_layouts_egor.tsv): CameraDesc at camera +0x14, SunVector at lighting manager +0x18.
++#define FABLE_RETAIL_VT_CENGINESKYRENDERER
++#define FABLE_RETAIL_CENGINESKYRENDERER_ENVMAP
++#define FABLE_RETAIL_CENGINESKYRENDERER_RENDERSUNFLARE
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore / CRenderStateManager at
+@@ -68,13 +71,7 @@ class CEngineComponentRenderParams { public:
+     unsigned long           RenderLayerFlags;            // +0x08
+ };
+ 
+-struct CEngineSkyRenderer_Methods : CEngineSkyRenderer {
+-    void RenderSunFlare();                                                       // 0x00B64550
+-    void RenderSky(float interpolate, const C3DVector* cameraPos, bool reflection);   // 0x00B66190
+-    void Render(const CEngineComponentRenderParams& params);
+-};
+-
+-void CEngineSkyRenderer_Methods::Render(const CEngineComponentRenderParams& params)
++void CEngineSkyRenderer::Render(const CEngineComponentRenderParams& params)
+ {
+     CRenderStateScopedCaptureBlock capture_block;
+     NEngineInternal::GPRenderManager->SetFogEnable(false);
+@@ -94,7 +91,7 @@ void CEngineSkyRenderer_Methods::Render(const CEngineComponentRenderParams& para
+         skyDesc.WorldPosition.Z = 0.0f;
+         NEngineInternal::GPCamera->SetCameraState(skyDesc, false, true);
+         NEngineInternal::GPRenderManager->SetZBufferEnable(true);
+-        RenderSky(interpolate, &NEngineInternal::GPCamera->CameraDesc.WorldPosition, false);
++        RenderSky(interpolate, NEngineInternal::GPCamera->CameraDesc.WorldPosition, false);
+         NEngineInternal::GPCamera->SetCameraState(savedDesc, false, true);
+         C3DVector sun = NEngineInternal::GPLightingManager->SunVector;
+         float distance = NEngineInternal::GPCamera->CameraDesc.FarZPlane * 0.099f;
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
+index d6114171b2..32b2cb6f91 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp
+@@ -16,9 +16,15 @@
+ // Shape: the user destructor body is an inline shader Release() (null-tested release, then `Data = 0`); member destructors
+ //   follow inline in reverse order; the map's destroy takes an empty allocator temporary in the top byte of the `push ecx`
+ //   slot; POD arrays only free their storage; the base destructor is called (the frame word blocks the tail jump).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "fable_compiler.h"
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ public:
+     protected:
+@@ -39,9 +45,16 @@ struct CVertexShaderData {
+ 
+ class CShaderBase { public:                               // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+     CPixelShaderData* Data;                        // +0x04
++    
+     FABLE_FORCEINLINE virtual ~CPixelShader()
+     {
+         CPixelShaderData* data = Data;
+@@ -50,6 +63,10 @@ class CPixelShader : public CShaderBase { public:                // vtable 0x012
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+     CVertexShaderData* Data;                       // +0x04
+@@ -62,6 +79,7 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
+         }
+         Data = 0;
+     }
++    
+     FABLE_FORCEINLINE virtual ~CVertexShader()
+     {
+         CVertexShaderData* data = Data;
+@@ -70,17 +88,30 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ class CVertexBufferWin32 : public CBaseClassNonCopyable { public:   // vtable 0x0129BA20, 0x34 bytes
+     unsigned char _body[0x30];
+     void Uninitialise();                           // 0x00A63200
+     FABLE_FORCEINLINE virtual ~CVertexBufferWin32() { Uninitialise(); }
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
+ };
+ 
+ class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v00();
+-    ~CMovableResource() { }                        // inline: the vtable store
++    virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ struct IDirect3DIndexBuffer9;
+ class CIndexBuffer : public CMovableResource { public:           // vtable 0x0129EF2C, 0x14 bytes
+@@ -89,7 +120,10 @@ class CIndexBuffer : public CMovableResource { public:           // vtable 0x012
+     long                   PrimitiveType;          // +0x0c
+     void*                  PAllocatedBuffer;       // +0x10
+     void Uninitialise();                           // 0x00AC1EE0
++    
+     FABLE_FORCEINLINE virtual ~CIndexBuffer() { Uninitialise(); }
++    virtual void RelocateData(long, void*, void*, long);
++
+ };
+ 
+ template <class T> struct CPODArray {              // CArray<T> / vector<T> of a trivial T, 12 bytes
+@@ -117,9 +151,22 @@ template <class T> class CArray { public:                 // vector<T> of a non-
+ #include "engine/CCountedPointer.h"
+ 
+ class CEngineComponent { public:
+-    virtual void v00();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** m_ppOwnerLink;                          // +0x04
+-    virtual ~CEngineComponent();                           // 0x00B59730
++    
+ };
+ 
+ struct COccluderFlareEntry { unsigned long Handle; unsigned long Result; };
+@@ -136,8 +183,11 @@ class CEngineOcclusionManager : public CEngineComponent { public:   // vtable 0x
+     CIndexBuffer                     UnitBoxIB;                   // +0x2409c
+     CVertexShader                    OcclusionBoxVShader;         // +0x240b0
+     CPixelShader                     OcclusionBoxPixelShader;     // +0x240b8
+-    virtual void v00();
+-    ~CEngineOcclusionManager();
++    virtual ~CEngineOcclusionManager();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++    
+ };
+ 
+ CEngineOcclusionManager::~CEngineOcclusionManager()
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp
+index 375b57f4b9..94c3c80370 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp
+@@ -1,56 +1,26 @@
+-// CEngineOcclusionManager::FrameStart(const CEngineComponentParams&) -- swaps current/previous occlusion vectors, clears current queues, and advances frame; retail 0x00B8DBE0 length 0xE1. Helpers: vector<28>::resize 0x00B8F780 and vector<pair<unsigned long,unsigned long>>::resize 0x009B8350. Shared manager header is included; retail treats the opaque collections as adjacent 12-byte begin/end/capacity triples, matching helper expectations despite the generated 16-byte CArray labels.
+-#include <algorithm>
+-#if defined(_MSC_VER)
++// CEngineOcclusionManager::FrameStart(const CEngineComponentParams&) -- swaps current/previous occlusion vectors, clears current queues, and advances frame; retail 0x00B8DBE0 length 0xE1. Helpers: vector<28>::resize 0x00B8F780 and vector<pair<unsigned long,unsigned long>>::resize 0x009B8350. A member of the shared retail class since 2026-12-23 (slot 1 of vftable 0x012A3CD0; Ego_r.pdb and FableWin.pdb).
++#define FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_PASS22_FLAREBUFFER
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CPIXELSHADER
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_CINDEXBUFFER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#include "stlport/fable_containers.h"
+ #include "engine/CEngineOcclusionManager.h"
+-typedef unsigned long RetailWord;
+-#else
+-struct COccluderEntry;
+-typedef unsigned int RetailWord;
+-class CEngineOcclusionManager { public:
+-    COccluderEntry *Entries; COccluderEntry *PrevFrameEntries;
+-    RetailWord EntriesSize, PrevFrameEntriesSize, CurrentFrame;
+-    unsigned char _pad[0x24024 - 2 * sizeof(void *) - 3 * sizeof(RetailWord)];
+-    unsigned char _collections[0x80];
+-};
+-#endif
+-class CEngineComponentParams;
+-struct SOccluderBehaviour { unsigned char bytes[0x1c]; };
+-struct SHandlePair { unsigned char bytes[8]; };
+-struct COccluderVector {
+-    RetailWord begin;
+-    RetailWord end;
+-    RetailWord capacity;
+-    void resize(RetailWord, const SOccluderBehaviour&); // vector<28>::resize, 0x00B8F780
+-};
+-struct CHandleMapVector {
+-    RetailWord begin;
+-    RetailWord end;
+-    RetailWord capacity;
+-    void resize(RetailWord); // vector<pair<unsigned long,unsigned long>>::resize, 0x009B8350
+-};
+-struct CEngineOcclusionManager_FrameStart : CEngineOcclusionManager {
+-    void FrameStart(const CEngineComponentParams&);
+-};
+-static void swap3(RetailWord *a, RetailWord *b)
+-{
+-    RetailWord t = a[0]; a[0] = b[0]; b[0] = t;
+-    t = a[1]; a[1] = b[1]; b[1] = t;
+-    t = a[2]; a[2] = b[2]; b[2] = t;
+-}
+-void CEngineOcclusionManager_FrameStart::FrameStart(const CEngineComponentParams&)
++
++void CEngineOcclusionManager::FrameStart(const CEngineComponentParams&)
+ {
+     std::swap(Entries, PrevFrameEntries);
+     PrevFrameEntriesSize = EntriesSize;
+     EntriesSize = 0;
+-    unsigned char *base = reinterpret_cast<unsigned char *>(this);
+-    RetailWord *a = reinterpret_cast<RetailWord *>(base + 0x24024);
+-    RetailWord *b = reinterpret_cast<RetailWord *>(base + 0x24030);
+-    std::swap(a[0], b[0]); std::swap(a[1], b[1]); std::swap(a[2], b[2]);
+-    a = reinterpret_cast<RetailWord *>(base + 0x2403c);
+-    b = reinterpret_cast<RetailWord *>(base + 0x24048);
+-    std::swap(a[0], b[0]); std::swap(a[1], b[1]); std::swap(a[2], b[2]);
++    FlareTests.swap(PrevFrameFlareTests);
++    HandleMapper.swap(PrevFrameHandleMapper);
+     ++CurrentFrame;
+-    SOccluderBehaviour unusedFillValue;
+-    reinterpret_cast<COccluderVector *>(base + 0x24024)->resize(0, unusedFillValue);
+-    reinterpret_cast<CHandleMapVector *>(base + 0x2403c)->resize(0);
+-}
+\ No newline at end of file
++    FlareTests.resize(0, COccluderFlareEntry());
++    HandleMapper.resize(0);
++}
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp
+index 4012967a7f..681f4f134c 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp
+@@ -10,6 +10,11 @@
+ // Shape: the two base constructors, then the slot array cleared by a counted loop, which VC7.1 turns into `rep stosd` (memset puts
+ //   the `xor eax,eax` before the `lea edi`).
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable : public CBaseClass {
+ protected:
+     CBaseClassNonCopyable();                         // 0x0099A2F0
+@@ -18,7 +23,20 @@ protected:
+ class CEngineComponent {
+ public:
+     CEngineComponent();                              // 0x00B59710
+-    virtual ~CEngineComponent();                     // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;                     // +0x04
+     bool RenderEnabled;                              // +0x08
+     bool KeepAlive;                                  // +0x09
+@@ -26,6 +44,9 @@ public:
+ class CEnginePrimitiveManager;
+ 
+ class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
++public:
++    virtual unsigned long PeekSceneFilterFlags() const;
++private:
+ public:
+     CEnginePrimitiveTypeInfo();
+     CEnginePrimitiveManager* PrimitiveManagers[47];  // +0x10
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_scalardeletingdestructor_00b8fb60.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_scalardeletingdestructor_00b8fb60.cpp
+index 5bcfe0aaed..59d712f997 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_scalardeletingdestructor_00b8fb60.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_scalardeletingdestructor_00b8fb60.cpp
+@@ -10,31 +10,7 @@
+ // Shape: no user destructor (no vptr store); the second base's destructor runs on `this ? this+0x0C : 0` (retail's null-
+ //   tested adjust); bases are destroyed in reverse order. The vtable (and this ??_G) is emitted by the class's real
+ //   constructor, the byte-exact 0x00B8FAA0 body.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                         // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-class CEngineComponent {
+-public:
+-    CEngineComponent();                              // 0x00B59710
+-    virtual ~CEngineComponent();                     // 0x00B59730
+-    void** GlobalPointerAddress;                     // +0x04
+-    bool RenderEnabled;                              // +0x08
+-    bool KeepAlive;                                  // +0x09
+-};
+-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+-class CEnginePrimitiveManager;
+-
+-class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
+-public:
+-    CEnginePrimitiveTypeInfo();
+-    CEnginePrimitiveManager* PrimitiveManagers[47];  // +0x10
+-};
+-
+-CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo()
+-{
+-    for (long i = 0; i < 47; ++i)
+-        PrimitiveManagers[i] = 0;
+-}
+\ No newline at end of file
++// Option S thin row: the row of the constructor 0x00B8FAA0, ??0CEnginePrimitiveTypeInfo@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+index e10db77d06..13fa58f723 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ??1CEngineScreenEffectDisplacementRenderer
+ // Owner evidence: vtable 0x012A3A94 slot0 is the deleting destructor 0x00B89050; slots 11 and 13 name this class's resource callbacks.
+ // Actual donor headers are included under *_PDB aliases. The retail view below uses the header's real member names and the PDB's 0x1ac extent; it expands the opaque 0x24 CRenderTarget as CBase plus two standalone CSurface members. CSurface is its own polymorphic COM-surface wrapper (vtable 0x0122F84C), not a CBase subclass: its genuine destructor calls Uninitialise, which releases PD3DSurface and clears the surface state. Genuine virtual destructors on the owner, component, CRenderTarget base, surfaces, and shader hierarchy let VC7.1 emit native destructor-phase vptr stores; shader-data deletion uses their RTTI-verified slot-0 destructors.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
+@@ -26,12 +27,37 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
+ class CShaderBase { public:
+-    virtual ~CShaderBase(); // native shared shader-base vtable is 0x0129A030
++    virtual ~CShaderBase();
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ 
+ class CEngineComponent { public:
+     virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;
+     bool RenderEnabled;
+     unsigned char KeepAlive;
+@@ -71,11 +97,19 @@ struct CPixelShaderData {
+ class CVertexShader : public CShaderBase { public:
+     CVertexShaderData* Data;
+     virtual ~CVertexShader();
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ class CPixelShader : public CShaderBase { public:
+     CPixelShaderData* Data;
+     virtual ~CPixelShader();
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ struct CRenderStateCaptureBlockRetail {
+@@ -97,7 +131,6 @@ class CEngineInit; // No quarantined header exists; the exact PDB constructor si
+ #include "engine/CGPUScratchBufferTextureManager.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+-
+ extern CRenderStateManagerCaptureView* g_pRenderStateManager_013cb508; // 0x013CB508
+ extern void FABLE_FASTCALL RestoreCaptureBlockAtGlobal(CRenderStateManagerCaptureView* manager); // 0x00A05840
+ 
+@@ -134,6 +167,12 @@ class CEngineScreenEffectDisplacementRenderer : public CEngineComponent { public
+ 
+     CEngineScreenEffectDisplacementRenderer(const CEngineInit& init); // PDB 0x02DB90D0
+     virtual ~CEngineScreenEffectDisplacementRenderer();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
++
+ };
+ 
+ #ifdef _MSC_VER
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp
+index bfca343643..f4c13f206a 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp
+@@ -1,15 +1,17 @@
+ // CEngineScreenEffectDisplacementRenderer::Render(const CEngineComponentRenderParams&) -- during the two post-processing passes: when displacement content was drawn this frame, copy the back buffer, apply the displacement and show it, then release this frame's dynamic textures
+-// Leaf: Render
++// Leaf: ?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B88ED0, length 123 bytes; virtual
+ // `?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z` (`ret 4`).
+ // Callees: CDisplayManager::CopyBackBufferToTexture @ 0x009BF5E0 (global @ 0x01436E1C), ApplyDisplacement @ 0x00B87870,
+ // ShowDisplacementTexture @ 0x00B88BC0, the texture pool release @ 0x00F36F00 (engine global @ 0x01436E98 + 0x3190).
+ // Layout: engine/CEngineScreenEffectDisplacementRenderer.h -- BackBufferCopyTexture +0x0c, DisplacementTexture +0x10,
+-// DisplacementTextureHandle +0x14, HasContent +0x1c; the enabled flag is the retail-only byte at +0x08 (the header's
+-// `_pad_0x08`); the render pass id is the params' second word. The method is attached through a derived shell.
++// DisplacementTextureHandle +0x14, HasContent +0x1c; the enabled flag is CEngineComponent's
++// RenderEnabled +0x08; the render pass id is the params' second word.
+ // Shape: the pass test is `pass == 0x20000000 || pass == 0x10000`; the tail is the inlined ReleaseDynamicTextures (landed
+ // out of line @ 0x00B86A30: pool formed first, `if (BackBufferCopyTexture) BackBufferCopyTexture = 0;`, then the
+ // displacement texture released and cleared).
++#define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
+ #include "engine/CEngineScreenEffectDisplacementRenderer.h"
+ 
+ class CEngineComponentRenderParams { public:
+@@ -34,25 +36,9 @@ namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x0
+ #include "engine/CGPUScratchBufferTextureManager.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+-struct CEngineScreenEffectDisplacementRenderer_Render : CEngineScreenEffectDisplacementRenderer {
+-    void ApplyDisplacement();                      // 0x00B87870
+-    void ShowDisplacementTexture();                // 0x00B88BC0
+-    void ReleaseDynamicTextures()
+-    {
+-        CGPUScratchBufferTextureManager* pool = &NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+-        if (BackBufferCopyTexture)
+-            BackBufferCopyTexture = 0;
+-        if (DisplacementTexture) {
+-            pool->EndTextureUse(DisplacementTextureHandle);
+-            DisplacementTexture = 0;
+-        }
+-    }
+-    void Render(const CEngineComponentRenderParams& params);
+-};
+-
+-void CEngineScreenEffectDisplacementRenderer_Render::Render(const CEngineComponentRenderParams& params)
++void CEngineScreenEffectDisplacementRenderer::Render(const CEngineComponentRenderParams& params)
+ {
+-    if (_pad_0x08[0]) {
++    if (PeekRenderEnabled()) {
+         unsigned long pass = params.m_pass;
+         if (pass == 0x20000000 || pass == 0x10000) {
+             if (HasContent) {
+@@ -61,7 +47,13 @@ void CEngineScreenEffectDisplacementRenderer_Render::Render(const CEngineCompone
+                 ShowDisplacementTexture();
+                 HasContent = false;
+             }
+-            ReleaseDynamicTextures();
++            CGPUScratchBufferTextureManager* pool = &NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
++            if (BackBufferCopyTexture)
++                BackBufferCopyTexture = 0;
++            if (DisplacementTexture) {
++                pool->EndTextureUse(DisplacementTextureHandle);
++                DisplacementTexture = 0;
++            }
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
+index df0cbacfbb..b10d0b002c 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
+@@ -5,7 +5,7 @@
+ //   ?Enable/DisableVertexShaders@CShaderRenderManager@@QAEXXZ (0x00987FE0 / 0x009880E0), ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z
+ //   (0x00988140) and ?SingletonInstance@CShaderRenderManager@@0V1@A (0x013BC470, through the inline Get()).
+ // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
+-// Leaf: ShowDisplacementTexture
++// Leaf: ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B88BC0, length 784 bytes (body 0x308 + int3 padding), plain `ret`.
+ // Twin of ShowGlowTexture 0x00B61690 (same TU family): the same callees (EnableVertexShaders 0x00987FE0 / DisableVertexShaders
+ //   0x009880E0 / EnablePixelShaders 0x00988110 / DisablePixelShaders 0x00988190 on the static shader manager @ 0x013BC470,
+@@ -30,6 +30,8 @@
+ #include "engine/CRenderManager.h"
+ #include "engine/CRenderStateCaptureBlock.h"
+ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
++#define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
+ #include "engine/CEngineScreenEffectDisplacementRenderer.h"
+ 
+ class CTexture;
+@@ -39,17 +41,13 @@ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager;
+ 
+ extern const unsigned short g_QuadIndices_0139ab0c[6]; // 0x0139AB0C
+ 
+-struct CEngineScreenEffectDisplacementRenderer_Methods : CEngineScreenEffectDisplacementRenderer {
+-    void ShowDisplacementTexture();
+-};
+-
+-void CEngineScreenEffectDisplacementRenderer_Methods::ShowDisplacementTexture()
++void CEngineScreenEffectDisplacementRenderer::ShowDisplacementTexture()
+ {
+     if (EnableDisplacementTextureView) {
+         CRenderStateScopedCaptureBlock capture;
+         CScopedShadersEnable shaders(true, true);
+-        NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)ScreenCopyVertexShader, false);
+-        NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(CPixelShader*)ScreenCopyPixelShader);
++        NEngineInternal::GPShaderRenderManager->ApplyVertexShader(ScreenCopyVertexShader, false);
++        NEngineInternal::GPShaderRenderManager->ApplyPixelShader(ScreenCopyPixelShader);
+         NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
+         NEngineInternal::GPRenderManager->SetZBufferEnable(false);
+         NEngineInternal::GPRenderManager->SetPolyCullMode(POLY_CULL_NONE);
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp
+index 2cdde16d77..74dd71428e 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp
+@@ -17,13 +17,31 @@
+ //   dead X/Y stores after them).
+ extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();   // 0x0099A300
+     CBaseClassNonCopyable();                                       // 0x0099A2F0
+ };
+ class CEngineComponent { public:                          // 0x0c bytes
+-    virtual void v01();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void* m_pOwner;
+     long  m_8;
+     CEngineComponent();                            // 0x00B59710
+@@ -75,7 +93,13 @@ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineCom
+     unsigned long FullUpdateOnlyStepsPending;      // +0x106c
+     unsigned long AlwaysUpdateStepsPending;        // +0x1070
+     unsigned long PausedStepsPending;              // +0x1074
+-    virtual void v01();
++    virtual ~CEngineSimulationManager();
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     CEngineSimulationManager();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81cf0.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81cf0.cpp
+index 16490646dc..f7c65739dd 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81cf0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81cf0.cpp
+@@ -14,15 +14,33 @@
+ // first base's as the tail jump.
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+ };
+ class CEngineComponent { public:                          // 0x0c bytes
+-    virtual void v01();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void* m_pOwner;
+     long  m_8;
+-    virtual ~CEngineComponent();                           // 0x00B59730
++    
+ };
+ 
+ class CEnginePrimitiveSimulationInfo;
+@@ -44,8 +62,13 @@ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineCom
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > PausedSimulationInfoList;           // +0x18
+-    virtual void v01();
+-    ~CEngineSimulationManager();
++    virtual ~CEngineSimulationManager();
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++    
+ };
+ 
+ CEngineSimulationManager::~CEngineSimulationManager()
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameEnd_00b819e0.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameEnd_00b819e0.cpp
+index 98d32d669b..8f0a7a2f73 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameEnd_00b819e0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameEnd_00b819e0.cpp
+@@ -1,16 +1,33 @@
+ // CEngineSimulationManager::FrameEnd -- erase uniquely held simulation records from all three update lists.
+-// Retail00b819e0,226bytes; free BFEA14. Native STLport circular lists are one pointer at0c/10/14; donor lists12bytes at10/1c/28.
++// Retail00b819e0,226bytes; free BFEA14. A member of the shared retail class since 2026-12-23 (slot 2 of vftable 0x012A394C;
++// Ego_r.pdb and FableWin.pdb); `this` is the CEngineComponent subobject (+4). Was a local class SimulationListsNative. RemoveUnused is a descriptive name:
++// retail has the loop expanded three times.
+ #include "fable_compiler.h"
+-#ifdef _MSC_VER
++#define FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_STLP_LIST
+ #include "engine/CEngineSimulationManager.h"
+-#include "engine/CIVCountedPointeeBase.h"
+-#endif
+-#include <stdlib.h>
+-struct SimulationInfoNative {virtual void Placeholder();virtual void Release();unsigned long IVRefCount;};
+-struct SimPointer {SimulationInfoNative* Item;~SimPointer(){SimulationInfoNative* item=Item;if(item){if(--item->IVRefCount==0)item->Release();Item=0;}}};
+-struct SimNode {SimNode* Next;SimNode* Prev;SimPointer Value;};
+-struct SimList {SimNode* Head;
+- FABLE_FORCEINLINE void RemoveUnused(){for(SimNode* p=Head->Next;p!=Head;){SimNode* next=p->Next;if(p->Value.Item && p->Value.Item->IVRefCount==1){SimNode* prev=p->Prev;prev->Next=next;next->Prev=prev;p->Value.~SimPointer();free(p);}p=next;}}
+-};
+-struct SimulationListsNative {unsigned char ComponentBase[0xc];SimList FullUpdateOnlySimulationInfoList,AlwaysUpdateSimulationInfoList,PausedSimulationInfoList;void FrameEnd(const void*);};
+-void SimulationListsNative::FrameEnd(const void*){FullUpdateOnlySimulationInfoList.RemoveUnused();AlwaysUpdateSimulationInfoList.RemoveUnused();PausedSimulationInfoList.RemoveUnused();}
+\ No newline at end of file
++
++typedef std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > CSimulationInfoList;
++
++static FABLE_FORCEINLINE void RemoveUnused(CSimulationInfoList& list)
++{
++    CSimulationInfoList::iterator itr = list.begin();
++    while (itr != list.end()) {
++        CSimulationInfoList::iterator next = itr;
++        ++next;
++        if ((*itr).GetRefCount() == 1)
++            list.erase(itr);
++        itr = next;
++    }
++}
++
++void CEngineSimulationManager::FrameEnd(const CEngineComponentParams&)
++{
++    RemoveUnused(FullUpdateOnlySimulationInfoList);
++    RemoveUnused(AlwaysUpdateSimulationInfoList);
++    RemoveUnused(PausedSimulationInfoList);
++}
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp
+index 1d9e7f5d8b..732dd9cb50 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp
+@@ -1,10 +1,11 @@
+ // CEngineSimulationManager::WorldFrameUpdate -- refresh wind and advance simulation counters.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail00b80790,172bytes. Slots1 of provider198 and environment yield wind14/strength20.
+-// Shared PDB header retained for identity; native STLport list size4 vs donor12 shifts wind/counters -0x1c.
+-#ifdef _MSC_VER
++// A member of the shared retail class since 2026-12-23 (slot 7 of vftable 0x012A394C; Ego_r.pdb and FableWin.pdb); `this` is the CEngineComponent
++// subobject (+4). Was a local class SimulationManagerNative.
++#define FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
+ #include "engine/CEngineSimulationManager.h"
+-#endif
+ #include "engine/C3DVector.h"
+ 
+ // NF46 (round 7): the 0x01436E8C global is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
+@@ -20,16 +21,7 @@
+ #include "engine/CIDrawEnvironment.h"
+ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
+ 
+-struct SimulationManagerNative {
+-    unsigned char _pad[0x104c];                     // vptr at +0x00
+-    C3DVector     WindVector;                      // +0x1050
+-    unsigned char _pad105c[0xc];
+-    unsigned long FullUpdateOnlyStepsPending;
+-    unsigned long AlwaysUpdateStepsPending;              // +0x1070
+-    virtual void WorldFrameUpdate(bool full);
+-};
+-
+-void SimulationManagerNative::WorldFrameUpdate(bool full)
++void CEngineSimulationManager::WorldFrameUpdate(bool full)
+ {
+     C3DVector direction = NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams().ThemeWindDirection;
+     WindVector = direction * NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams().ThemeWindSpeed;
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_scalardeletingdestructor_00b83fa0.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_scalardeletingdestructor_00b83fa0.cpp
+index 6f4863e80b..d227069054 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_scalardeletingdestructor_00b83fa0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_scalardeletingdestructor_00b83fa0.cpp
+@@ -1,14 +1,11 @@
+-class CEngineSimulationManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineSimulationManager_dtor(CEngineSimulationManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineSimulationManager_scalar_deleting_destructor(CEngineSimulationManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEngineSimulationManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CEngineSimulationManager::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineSimulationManager, then
++//   operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCEngineSimulationManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B83FA0, 30 bytes, thiscall, `ret 4`; vftable 0x012A3984 slot 0 and nowhere else.
++// Identity: retail RTTI .?AVCEngineSimulationManager@@ of the vftable; the class name is in Ego_r.pdb and FableWin.pdb. It calls
++//   ~CEngineSimulationManager 0x00B81CF0; the +4 subobject table 0x012A394C reaches it through the adjustor thunk 0x00B83D20.
++//   Was ?CEngineSimulationManager_scalar_deleting_destructor@@YIPAXPAVCEngineSimulationManager@@HI@Z.
++// TU: VC7.1 emits ??_GCEngineSimulationManager@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B81CF0
++//   ??1CEngineSimulationManager@@UAE@XZ stores both vftables,
++//   so this function is produced by that translation unit, included below with no code of its own (thin row).
++#include "../src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81cf0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp
+index 325d2fb287..c45ecc1992 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp
+@@ -26,15 +26,33 @@
+ // first base's as the tail jump.
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+ };
+ class CEngineComponent { public:                          // 0x0c bytes
+-    virtual void v01();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void* m_pOwner;
+     long  m_8;
+-    virtual ~CEngineComponent();                           // 0x00B59730
++    
+ };
+ 
+ class CEnginePrimitiveSimulationInfo;
+@@ -56,8 +74,13 @@ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineCom
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > PausedSimulationInfoList;           // +0x18
+-    virtual void v01();
+-    ~CEngineSimulationManager();
++    virtual ~CEngineSimulationManager();
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++    
+ };
+ 
+ CEngineSimulationManager::~CEngineSimulationManager()
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_vectordeletingdestructor_00b8fb50.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_vectordeletingdestructor_00b8fb50.cpp
+index 5f0115f95b..da4b9f1c4e 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_vectordeletingdestructor_00b8fb50.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_vectordeletingdestructor_00b8fb50.cpp
+@@ -3,50 +3,11 @@
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B8FB50, 3+5 bytes: `sub ecx,0xc ; jmp 0x00B8FB60`. Compiler-generated adjustor thunk.
+ // Identity (two sources): (1) slot 0 of the CBaseClassNonCopyable (+0xC) vtable 0x012A3D4C (RTTI complete-object locator offset 0xc, class
+-//   .?AVCEnginePrimitiveTypeInfo@@; the catalog's "vfunc_0"); (2) its jump target 0x00B8FB60 is slot 0 of the primary vtable 0x012A3D58, the class's
++//   .?AVCEnginePrimitiveTypeInfo@@; the catalog's "vfunc_0"); (2) its jump target 0x00B8FB60 is slot 0 of the primary vtable 0x012A3D14, the class's
+ //   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+ //   thunk name (??_ECEnginePrimitiveTypeInfo@@WM@AEPAXI@Z); objdump -t of this object shows the leaf.
+-// TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+-//   source reuses the landed definer CEnginePrimitiveTypeInfo::`scalar deleting destructor' 0x00B8FB60 (landed, verbatim) as that TU;
+-//   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_scalardeletingdestructor_00b8fb60.cpp
+ // Callees: ??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z 0x00B8FB60 (bound as its ??_E alias).
+-// ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+-// CEnginePrimitiveTypeInfo::`scalar deleting destructor'(unsigned int) -- the implicit destructor (~CBaseClassNonCopyable on the base at +0x0C, then ~CEngineComponent), then free the object on flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8FB60, 48 bytes, thiscall, `ret 4`.
+-// Identity (proven): slot 0 of the primary vtable 0x012A3D14 (RTTI .?AVCEnginePrimitiveTypeInfo@@); Ego_r.pdb
+-//   ??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z (donor right after RegisterPrimitiveManager). The catalog label
+-//   "CEngineSubPrimitiveText `scalar_deleting_destructor'" is propagated (wrong class). Slot 0 of the secondary table
+-//   0x012A3D4C is 0x00B8FB50, its this-adjusting thunk.
+-// Callees: CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (protected virtual, Ego_r.pdb MAE), CEngineComponent::~CEngineComponent
+-//   0x00B59730, operator delete 0x00BFE9BC.
+-// Shape: no user destructor (no vptr store); the second base's destructor runs on `this ? this+0x0C : 0` (retail's null-
+-//   tested adjust); bases are destroyed in reverse order. The vtable (and this ??_G) is emitted by the class's real
+-//   constructor, the byte-exact 0x00B8FAA0 body.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                         // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-class CEngineComponent {
+-public:
+-    CEngineComponent();                              // 0x00B59710
+-    virtual ~CEngineComponent();                     // 0x00B59730
+-    void** GlobalPointerAddress;                     // +0x04
+-    bool RenderEnabled;                              // +0x08
+-    bool KeepAlive;                                  // +0x09
+-};
+-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+-class CEnginePrimitiveManager;
+-
+-class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
+-public:
+-    CEnginePrimitiveTypeInfo();
+-    CEnginePrimitiveManager* PrimitiveManagers[47];  // +0x10
+-};
+-
+-CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo()
+-{
+-    for (long i = 0; i < 47; ++i)
+-        PrimitiveManagers[i] = 0;
+-}
+\ No newline at end of file
++// Option S thin row: the row of the constructor 0x00B8FAA0, ??0CEnginePrimitiveTypeInfo@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp"

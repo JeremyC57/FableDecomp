@@ -1,0 +1,3 @@
+7 pick-any selves; 8 copies in 7 landed objects
+DIFF kit 00af7cc0 home at HEAD strong | 1 copies, 1 differ: 00af4e10(size 30 40 DIFF) | ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
+strong at HEAD: {'kit': 5}

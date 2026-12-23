@@ -18,3 +18,7 @@ C_SCRIPTTAB_02	3237376442	queued
 C_RESLOT_2	7b4e7134ab	handed over
 C_RESLOT_2	f88b1a17a2	queued
 C_SORTFAM_1	7b60635dcf	handed over
+C_SORTFAM_1	7b60635dcf	back from A for two rows, version 2 follows
+C_COUNTEDPTR_2	08e2524366	landed 7ca46a62dc
+C_COMP_1	7c917a2cac	handed over
+C_COMP_1	6a0be1083a	queued

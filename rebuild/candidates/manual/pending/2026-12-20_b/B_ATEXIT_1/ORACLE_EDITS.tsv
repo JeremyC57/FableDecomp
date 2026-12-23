@@ -1,0 +1,40 @@
+address	field	old	new
+01219eb0	name	_static_init::g_CStatic_012288d0_012288d0	`dynamic initializer for 'CUserProfileManager::PClass''
+0121f3f0	name	_static_init::g_list_013baef8	`dynamic initializer for 'CTCAvoidRegionExit::ExitMarkers''
+0121f410	name	_static_init::g_list_013baefc	`dynamic initializer for 'CTCAvoidRegionExit::EntranceMarkers''
+0121f490	name	_static_init::g_list_013baf14	`dynamic initializer for 'CTCAISummon::AllSummonedCreatures''
+01224310	name	_static_init::g_CStatic_0122aa80_0122aa80	`dynamic initializer for 'CSuspendableProcessMicrothread::ProcessStack''
+0121e3e0	name	_static_init::g_CStatic_012294f0_012294f0	`dynamic initializer for 'NSpeechGainManager::LayerCount''
+0121e3f0	name	_static_init::g_list_013baba0	`dynamic initializer for 'NSpeechGainManager::ActiveDialogue''
+0121e410	name	_static_init::g_CStatic_01229530_01229530	`dynamic initializer for 'NSpeechGainManager::LayerResponseTimes''
+0121a8b5	name	_static_init::g_CStatic_01228f14_01228f14	`dynamic initializer for 'CTCInventory::ContextSensitivePreferredItems''
+0121ec80	name	_static_init::g_CStatic_01229990_01229990	`dynamic initializer for 'NTCScriptedControl::CActionTalkBase::DefaultCameraTags''
+0121ee20	name	_static_init::g_CStatic_01229ab0_01229ab0	`dynamic initializer for 'CTCShapeManager::RegisteredInstantiations''
+01223ef0	name	_static_init::g_CStatic_0122a660_0122a660	`dynamic initializer for 'GFontPixelLookupTable''
+012243c0	name	_static_init::g_CStatic_0122aab0_0122aab0	`dynamic initializer for 'CPhysicsMesh::SingleInstanceCollisionSet''
+01224420	name	_static_init::g_CStatic_0122aaf0_0122aaf0	`dynamic initializer for 'CIPhysicsFacesSegmentBase::LastSearchIndex''
+012288d0	name	_global::Release_013b7d4c	`dynamic atexit destructor for 'CUserProfileManager::PClass''
+01229e40	name	CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	`dynamic atexit destructor for 'CTCAvoidRegionExit::ExitMarkers''
+01229e60	name	CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	`dynamic atexit destructor for 'CTCAvoidRegionExit::EntranceMarkers''
+01229ef0	name	CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	`dynamic atexit destructor for 'CTCAISummon::AllSummonedCreatures''
+0122aa80	name	_global::FreeGlobal_0x13d2828_0122aa80	`dynamic atexit destructor for 'CSuspendableProcessMicrothread::ProcessStack''
+012294f0	name	_global::FreeGlobal_0x13bab94_012294f0	`dynamic atexit destructor for 'NSpeechGainManager::LayerCount''
+01229510	name	CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	`dynamic atexit destructor for 'NSpeechGainManager::ActiveDialogue''
+01229530	name	_global::FreeGlobal_0x13baba4_01229530	`dynamic atexit destructor for 'NSpeechGainManager::LayerResponseTimes''
+01228f14	name	_global::FreeGlobal_0x13b8b40_01228f14	`dynamic atexit destructor for 'CTCInventory::ContextSensitivePreferredItems''
+01229990	name	_global::FreeGlobal_0x13bad18_01229990	`dynamic atexit destructor for 'NTCScriptedControl::CActionTalkBase::DefaultCameraTags''
+01229ab0	name	_global::FreeGlobal_0x13bad80_01229ab0	`dynamic atexit destructor for 'CTCShapeManager::RegisteredInstantiations''
+0122a660	name	_global::FreeGlobal_0x13c5a88_0122a660	`dynamic atexit destructor for 'GFontPixelLookupTable''
+0122aab0	name	_global::FreeGlobal_0x13d2d1c_0122aab0	`dynamic atexit destructor for 'CPhysicsMesh::SingleInstanceCollisionSet''
+0122aaf0	name	_global::FreeGlobal_0x13d2d48_0122aaf0	`dynamic atexit destructor for 'CIPhysicsFacesSegmentBase::LastSearchIndex''
+00aed1b0	name	NParticleEngine::CParticleEmitter::HasAllocatedDecals	NParticleEngine::CParticleEmitter::HasAllocatedParticles
+00aee180	name	CParticleEmitter::GetPParticleSystemFromName	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+00aee1e0	name	CParticleEmitter::GetPParticleSystemFromName	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+00aeefe0	name	CParticleEmitter::DatabaseCopy	NParticleEngine::CParticleEmitter::DatabaseCopy
+00af0650	name	CParticleEmitter::DatabaseClone	NParticleEngine::CParticleEmitter::DatabaseClone
+00af0d00	name	_global::Move_CountedPointer_00af0d00	std::__copy<CCountedPointer<NParticleEngine::CParticleSystem> *, CCountedPointer<NParticleEngine::CParticleSystem> *, int>
+00af6e10	name	_global::CopyBackward_PairPSCTypeComponentInstance_00af6e10	std::__copy_backward<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> *, std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> *, int>
+00af7210	name	std::vector<CConversation,std::allocator<CConversation>_>::~vector<CConversation,std::allocator<CConversation>_>	CArray<CEnginePrimitiveHandle>::~CArray<CEnginePrimitiveHandle>
+00af5690	name	CParticleSystem::DeleteDecal	NParticleEngine::CParticleSystem::DeleteDecal
+00af58a0	name	CParticleSystem::ClearAllParticles	NParticleEngine::CParticleSystem::ClearAllParticles
+00af58d0	name	CParticleSystem::ClearAllDecals	NParticleEngine::CParticleSystem::ClearAllDecals
