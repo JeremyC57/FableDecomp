@@ -1,0 +1,4 @@
+includer	00675820	rebuild/src/compiled/00/67/global_UninitCopyCElement120067523000675820_00675820.cpp	../src/compiled/00/67/stdvector_operator_00675980.cpp	rebuild/src/compiled/00/67/stdvector_operator_00675980.cpp	carried
+includer	006a2370	rebuild/src/compiled/00/6a/CTCCarrying_OnSetInLimbo_006a2370.cpp	../src/compiled/00/6a/CTCCarrying_GetAllCarriedThings_006a2220.cpp	rebuild/src/compiled/00/6a/CTCCarrying_GetAllCarriedThings_006a2220.cpp	carried
+includer	006a23e0	rebuild/src/compiled/00/6a/global_COptimisedPrimitiveRemapMorphs_006a23e0.cpp	../src/compiled/00/6a/CTCCarrying_GetAllCarriedThings_006a2220.cpp	rebuild/src/compiled/00/6a/CTCCarrying_GetAllCarriedThings_006a2220.cpp	carried
+include_gate: 72 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 144 file(s)

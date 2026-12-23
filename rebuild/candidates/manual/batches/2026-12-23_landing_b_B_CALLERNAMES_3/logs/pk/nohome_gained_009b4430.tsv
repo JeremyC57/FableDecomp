@@ -1,0 +1,10 @@
+??$_Destroy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@std@@YAXPAPAVCInstantiatedDefInfo@CDefinitionManager@@0@Z
+??$__copy_backward_ptrs@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+??$__copy_ptrs@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+??$__uninitialized_copy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+??$advance@PAPAVCInstantiatedDefInfo@CDefinitionManager@@I@std@@YAXAAPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+??$copy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00@Z
+??$distance@PAPAVCInstantiatedDefInfo@CDefinitionManager@@I@std@@YAXABQAPAVCInstantiatedDefInfo@CDefinitionManager@@0AAI@Z
+?allocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@IPBX@Z
+?deallocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+?size@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ

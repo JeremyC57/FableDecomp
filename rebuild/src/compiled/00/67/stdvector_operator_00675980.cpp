@@ -1,5 +1,5 @@
 // std::vector::operator=(const vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >& x) -- STLport copy assignment of the body-part mesh tables: reallocate and copy when x outgrows the capacity, else assign over the live prefix and destroy or copy-construct the rest
-// Leaf: ??4?$vector@
+// Leaf: ??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00675980, 312 bytes (310 without padding), thiscall `ret 4`, returns `*this`.
 //   Caller: CRandomAppearanceMorph::operator= 0x00675B60 (landed; BodyParts +0x00, a CArray<CArray<CBodyPartMesh> >).
 // Callees (out of line in this TU): vector::_M_allocate_and_copy(n, first, last) 0x006758B0 (thiscall),
@@ -109,12 +109,8 @@ public:
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
     protected:
-    __declspec(noinline) pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
-    {                                                                                // 0x006758B0
-        pointer __result = this->_M_end_of_storage.allocate(__n);
-        __uninitialized_copy(__first, __last, __result, _IsPODType());
-        return __result;
-    }
+    template <class _ForwardIter>
+    pointer _M_allocate_and_copy(size_type __n, _ForwardIter __first, _ForwardIter __last);     // 0x006758B0
     public:
     protected:
     void _M_clear()

@@ -1,0 +1,16 @@
+# leaf ??$_M_range_insert@PBQAUCInstantiatedDefInfo@@@?$vector@PAUCInstantiatedDefInfo@@V?$allocator@PAUCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAUCInstantiatedDefInfo@@PBQAU2@1ABUforward_iterator_tag@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAUCInstantiatedDefInfo@@V?$allocator@PAUCInstantiatedDefInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAUCInstantiatedDefInfo@@@std@@QAEPAPAUCInstantiatedDefInfo@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAUCInstantiatedDefInfo@@@std@@QAEXPAPAUCInstantiatedDefInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$distance@PBQAUCInstantiatedDefInfo@@I@std@@YAXABQBQAUCInstantiatedDefInfo@@0AAI@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAPAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PAPAU1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PAPAU1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$advance@PBQAUCInstantiatedDefInfo@@I@std@@YAXAAPBQAUCInstantiatedDefInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAUCInstantiatedDefInfo@@@std@@YAXPAPAUCInstantiatedDefInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$copy@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@@Z

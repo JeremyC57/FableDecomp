@@ -12,29 +12,18 @@
 // Layout: retail NHeroInformationScreens::CManager with 12-byte STLport vectors, as the landed 0x0066EA85 / 0x0066E941
 // (Ego_r.pdb names; its 16-byte vectors put every member after Screens 4..12 bytes higher). engine/CManager.h is the
 // unrelated NUISystem manager.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_FILL_NOINLINE        // the fill constructor 0x0066ECBE, visible and out of line
+#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27   // allocate expanded in 0x0066EC8A
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+namespace NHeroInformationScreens { class CBase; }
 class CWorld;
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 namespace NHeroInformationScreens {
 class CBase;
-struct CAllocator { CAllocator() { } };
-template <class T> class CVector {
-public:
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    T* _M_end_of_storage;                                // +0x08
-    CVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    explicit CVector(unsigned int n, const T& value = T(), const CAllocator& a = CAllocator());   // 0x0066ECBE for const CBase*
-};
-// Same-TU stand-in for vector<const CBase*>(n, const T&, const allocator&) 0x0066ECBE (body is not the retail one): the
-// fill value is only read, so its address no longer escapes and VC7.1 homes the null temporary in the dead `world` slot.
-void FillPointers_0066ECBE(void* vector, unsigned int n, const void* value);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) CVector<T>::CVector(unsigned int n, const T& value, const CAllocator& a)
-{
-    FillPointers_0066ECBE(this, n, value);
-}
-#pragma auto_inline(on)
 class CFadeInFadeOutBase {
 public:
     CFadeInFadeOutBase();                                // 0x00436560
@@ -45,9 +34,9 @@ public:
     CManager(CWorld& world);
     void InitialiseScrollBarIndices(long count);         // 0x0066EA85
     CWorld*               World;                         // +0x00
-    CVector<const CBase*> Screens;                       // +0x04
-    CVector<const CBase*> InventoryScreens;              // +0x10
-    CVector<long>         ScrollBarIndices;              // +0x1c
+    std::vector<const CBase*> Screens;                       // +0x04
+    std::vector<const CBase*> InventoryScreens;              // +0x10
+    std::vector<long>         ScrollBarIndices;              // +0x1c
     long                  CurrentScreen;                 // +0x28
     long                  LastScreen;                    // +0x2c
     long                  HighlightedScreen;             // +0x30
@@ -57,7 +46,7 @@ public:
 enum { NUM_HERO_INFORMATION_SCREENS = 11 };
 CManager::CManager(CWorld& world)
     : World(&world),
-      Screens(NUM_HERO_INFORMATION_SCREENS),
+      Screens(NUM_HERO_INFORMATION_SCREENS, 0),
       CurrentScreen(0),
       LastScreen(0),
       HighlightedScreen(0),
@@ -66,3 +55,4 @@ CManager::CManager(CWorld& world)
     InitialiseScrollBarIndices(5);
 }
 }
+#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with. Fidelity: scaffolding, not retail (R-NF409-2: only template instances change, not the function)

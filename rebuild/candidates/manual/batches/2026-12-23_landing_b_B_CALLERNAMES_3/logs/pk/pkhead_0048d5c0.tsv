@@ -1,0 +1,12 @@
+# leaf ??$CopyFlaggedThings@U?$_List_iterator@PAVCThing@@@std@@V?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@2@@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@U?$_List_iterator@PAVCThing@@@1@0V01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCThing@@@std@@QBEAAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCThing@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@PAVCThing@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??E?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@H@Z
+NEQ	NEQ	0048d0d0	a	pickany	171	216	y	y	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCThing@@@std@@QAEXABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$?4PAVCThing@@@?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z

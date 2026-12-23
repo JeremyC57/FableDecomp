@@ -1,0 +1,5 @@
+# leaf ??$__copy_ptrs@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	004936ba	a,b,c	pickany	41	41	y	y	??$__copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@H@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ

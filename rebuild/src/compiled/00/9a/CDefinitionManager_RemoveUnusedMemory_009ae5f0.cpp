@@ -26,20 +26,14 @@ template <class T> class CArray { public:                 // retail 12 bytes
 class CSymbolMap { public:
     void DeallocateUnusedMemory();                 // 0x009E5350 (Ego_r.pdb / FableWin.pdb)
 };
-struct CSubDefInfo { unsigned long a, b; };        // CDefClassBase::CSubDefInfo
-struct SSubDefEntry { unsigned long Key; CSubDefInfo Info; };   // pair<unsigned long, CSubDefInfo>, 12 bytes
+#include "stlport/fable_containers.h"   // std::pair
 class CDefClassBase { public:
+    class CSubDefInfo { public: long DefIndex, OriginalParentDefIndex; };
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual CArray<SSubDefEntry>* GetSubDefInfo();   // slot 24 (+0x60)
-};
-struct CInstantiatedDefInfo {
-    long ClassName;                                // +0x00
-    long InstantiationName;                        // +0x04
-    unsigned long ClassIndex;                      // +0x08
-    CDefClassBase* PDef;                           // +0x0c
+    virtual CArray<std::pair<unsigned long, CSubDefInfo> >* GetSubDefInfo();   // slot 24 (+0x60)
 };
 struct CDefClassInfo {
     void* Name;                                    // +0x00
@@ -56,6 +50,12 @@ struct SDefClassVector {
 
 class CDefinitionManager {
 public:
+    class CInstantiatedDefInfo { public:
+        long ClassName;                            // +0x00
+        long InstantiationName;                    // +0x04
+        unsigned long ClassIndex;                  // +0x08
+        CDefClassBase* PDef;                       // +0x0c
+    };
     unsigned char _pad0[0x60];
     CSymbolMap* PDefinitionSymbolMap;              // +0x60 CCountedPointer<CSymbolMap>::Data
     unsigned char _pad1[0x14];

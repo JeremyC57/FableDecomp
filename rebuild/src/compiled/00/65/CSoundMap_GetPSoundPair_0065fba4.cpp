@@ -15,7 +15,6 @@
 // call. The `!=` test order gives retail's `je` to the null return.
 // Opt: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 
 class CCharString {
@@ -31,18 +30,20 @@ public:
 };
 class CDefString { public: long Index; };
 
+namespace std {
 template <class A, class B> struct pair {
     A first;
     B second;
 };
+}
 template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const pair<K, V>& entry, const K& key) const { return entry.first < key; }
-    bool operator()(const K& key, const pair<K, V>& entry) const { return key < entry.first; }
+    bool operator()(const std::pair<K, V>& entry, const K& key) const { return entry.first < key; }
+    bool operator()(const K& key, const std::pair<K, V>& entry) const { return key < entry.first; }
 };
 
 template <class K, class V, class C> class CVectorMap {
 public:
-    typedef pair<K, V> value_type;
+    typedef std::pair<K, V> value_type;
     typedef const value_type* const_iterator;
     value_type* First;                                     // +0x00
     value_type* Last;                                      // +0x04
@@ -59,9 +60,10 @@ public:
     }
 };
 
-#pragma auto_inline(off)
+typedef CVectorMap<unsigned long, CSoundPair, CKeyPairCompareLess<unsigned long, CSoundPair> > CSoundPairMap;
+// The const LowerBound 0x0065E412, visible and out of line; VC7.1 compiles it at the end of the unit.
 template <class K, class V, class C>
-typename CVectorMap<K, V, C>::const_iterator CVectorMap<K, V, C>::LowerBound(const K& key) const
+__declspec(noinline) typename CVectorMap<K, V, C>::const_iterator CVectorMap<K, V, C>::LowerBound(const K& key) const
 {
     int count = Last - First;
     const value_type* first = First;
@@ -80,8 +82,7 @@ typename CVectorMap<K, V, C>::const_iterator CVectorMap<K, V, C>::LowerBound(con
     }
     return first;
 }
-#pragma auto_inline(on)
-
+#pragma optimize("y", off)
 class CSoundMap {
 public:
     CVectorMap<unsigned long, CSoundPair, CKeyPairCompareLess<unsigned long, CSoundPair> > SoundMap;      // +0x00
@@ -97,3 +98,4 @@ const CSoundPair* CSoundMap::GetPSoundPair(const CCharString& name) const
         return &it->second;
     return 0;
 }
+#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with. Fidelity: scaffolding, not retail (R-NF409-2: only template instances change, not the function)

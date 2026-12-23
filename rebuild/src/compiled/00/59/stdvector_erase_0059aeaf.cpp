@@ -13,14 +13,8 @@
 //   random_access_iterator_tag(), (ptrdiff_t*)0)`; __copy is a same-TU noinline body (retail's sits a few hundred bytes
 //   earlier in the same TU).
 // Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
-#pragma optimize("s", on)
-#pragma optimize("y", off)
 #include <stddef.h>
-class CDateAndTime {                                // 28 bytes (Ego_r.pdb)
-public:
-    long Year;
-    unsigned long Month, Day, Hour, Minute, Second, Millisecond;
-};
+#include "engine/CDateAndTime.h"               // 28 bytes (Ego_r.pdb)
 namespace std {
 struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
@@ -58,6 +52,11 @@ inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_
     return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
 }
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+// __copy is a speed body like its home 0x0040E350; erase itself is size-optimised.
+// The instance is only declared: a local one would be compiled at the end of the unit in size mode and differ from the home
+extern template CDateAndTime* __fastcall __copy<CDateAndTime*, CDateAndTime*, ptrdiff_t>(CDateAndTime*, CDateAndTime*, CDateAndTime*, const random_access_iterator_tag&, ptrdiff_t*);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 template <class _Tp, class _Alloc = allocator<_Tp> >
 class vector : protected _Vector_base<_Tp, _Alloc> {
 public:

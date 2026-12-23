@@ -10,6 +10,7 @@
 //   CSubtitleRenderer::CEmbeddedGraphic, 16 bytes, EmbeddedGraphics +0xB8). Identity: the one call at 0x0049243A (ProcessEmbeddedGraphicTags
 //   0x00492381, already bound) pushes onto this+0xB8; the body is STLport push_back exactly (the third argument is the __false_type tag).
 // Model: explicit instantiation emits the member as its own COMDAT, as retail kept every used inline member.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // growth 0x00493FF8
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE

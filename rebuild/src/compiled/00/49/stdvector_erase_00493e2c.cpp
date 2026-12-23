@@ -38,6 +38,15 @@ _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __las
     return __result;
 }
 #pragma auto_inline(on)
+#pragma optimize("", on)
+#pragma optimize("s", on)
+// Fidelity: scaffolding, not retail: the copy of 0x004936BA compiled at /O2 beside this /Os function; the body is that of stlport/fable_containers.h.
+// Tried and failed: extern template (37 bytes, other registers), every shared opt-in for the helper and an explicit instance (the copy takes this file's /Os state).
+template <> inline __declspec(noinline) CSubtitleRenderer::CEmbeddedGraphic* __fastcall __copy<CSubtitleRenderer::CEmbeddedGraphic*, CSubtitleRenderer::CEmbeddedGraphic*, int>(CSubtitleRenderer::CEmbeddedGraphic* first, CSubtitleRenderer::CEmbeddedGraphic* last, CSubtitleRenderer::CEmbeddedGraphic* result, const random_access_iterator_tag&, int*)
+{
+    for(int n=last-first;n>0;--n) { *result=*first;++first;++result; } return result;
+}
+#pragma optimize("y", off)
 
 template <class _InputIter, class _OutputIter>
 inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)

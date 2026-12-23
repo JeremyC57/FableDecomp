@@ -1,0 +1,6 @@
+# leaf ?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??R?$CKeyPairCompareLess@KVCSoundPair@@@@QBE_NABKABU?$pair@KVCSoundPair@@@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??R?$CKeyPairCompareLess@KVCSoundPair@@@@QBE_NABU?$pair@KVCSoundPair@@@@ABK@Z
+NEQ	NEQ	0065e412	a	pickany	74	71	y	y	?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Find@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@ABK@Z

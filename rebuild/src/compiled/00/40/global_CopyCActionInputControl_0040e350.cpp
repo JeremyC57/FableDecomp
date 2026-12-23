@@ -1,5 +1,5 @@
 // _global::Copy_CActionInputControl(const CActionInputControl* first, const CActionInputControl* last, CActionInputControl* result, const random_access_iterator_tag&, int*) -- STLport __copy<CActionInputControl*>: counted forward assignment of 28-byte elements, returns the advanced result
-// Leaf: Copy_CActionInputControl
+// Leaf: ??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0040E350, 72 bytes (+8 int3 pad). No callees.
 //
 // Retail bytes:  push ebx ; mov ebx,ecx ; sub edx,ebx ; mov ecx,edx ; mov eax,0x92492493 ; imul ecx ;
@@ -16,28 +16,7 @@
 // is a later Dinkumware build where this helper is `std::_Copy_impl`). Ego_r.pdb CActionInputControl
 // (0x1C): GameAction +0, ControllerType +4, KeyboardKey +8, XboxButton +0xC, MouseButton +0x10,
 // ControlDirection C2DVector +0x14.
-class C2DVector { public:
-    float X;                                      // +0
-    float Y;                                      // +4
-};
-
-class CActionInputControl { public:
-    long GameAction;                              // +0x00 EGameAction
-    long ControllerType;                          // +0x04 EControllerType
-    long KeyboardKey;                             // +0x08 EInputKey
-    long XboxButton;                              // +0x0C EXboxControllerButton
-    long MouseButton;                             // +0x10 EMouseButtonControl
-    C2DVector ControlDirection;                   // +0x14
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-CActionInputControl* __fastcall Copy_CActionInputControl(const CActionInputControl* first, const CActionInputControl* last, CActionInputControl* result, const random_access_iterator_tag& category, int* distance)
-{
-    for (int n = int(last - first); n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/CDateAndTime.h"
+template CDateAndTime* __fastcall std::__copy<CDateAndTime*, CDateAndTime*, int>(CDateAndTime*, CDateAndTime*, CDateAndTime*, const std::random_access_iterator_tag&, int*);

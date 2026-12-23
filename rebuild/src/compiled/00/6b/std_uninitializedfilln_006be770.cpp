@@ -1,47 +1,14 @@
-// std::__uninitialized_fill_n(pair<long, CMusicManager::CRegisteredMusicEntry>* first, unsigned int n, const pair<..>& x, const __false_type&) -- copy-construct n copies of a registered music entry into raw storage at first and return first + n
-// Leaf: __uninitialized_fill_n
+// std::__uninitialized_fill_n for std::pair<long, CMusicManager::CRegisteredMusicEntry> -- STLport 4.6
+// Leaf: ??$__uninitialized_fill_n@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@IU12@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@IABU10@ABU__false_type@0@@Z
 // Retail: Fable.exe @ 0x006BE770, 99 bytes, `ret 8`: __fastcall (first ecx -> ebx, n edx -- kept in the `push ecx` frame
-// word -- x and the empty tag by reference on the stack), returning the end pointer in eax. Only call site 0x006BF26F.
-// Types (Ego_r.pdb): CMusicManager::CRegisteredMusicEntry (20 bytes) = SrcFileName CWideString +0, DstFileName
-//   CWideString +4, Gain +8, Offset +0xC, CacheToHD bool +0x10; the pair is 24 bytes (first long +0, second +4).
 // Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720 (twice).
-// Shape: STLport's pair copy constructor ("VC++ needs this") over the entry's implicit memberwise copy constructor
-// (CWideString declares one): the key, the two string copy calls, Gain, Offset and the flag byte. That nesting keeps the
-// second induction register at second.DstFileName + 4 (`lea esi,[ebx+0Ch]`, GOTCHAS 00769000/00720310); with every
-// register taken, n counts down in its frame word.
-#include <new>
-class CWideString { public:
-    void* m_pStringData;                        // +0x00
-    CWideString(const CWideString& other);      // 0x0099B720
-};
-class CMusicManager { public:
-    class CRegisteredMusicEntry { public:              // 20 bytes
-        CWideString SrcFileName;                // +0x00
-        CWideString DstFileName;                // +0x04
-        float       Gain;                       // +0x08
-        float       Offset;                     // +0x0C
-        bool        CacheToHD;                  // +0x10
-    };
-};
-namespace std {
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}
-};
-}
-typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
-
-struct __false_type { __false_type() {} };
-namespace std {
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
-{
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) T(x);
-    return cur;
-}
-template CMusicEntryPair* __fastcall __uninitialized_fill_n(CMusicEntryPair*, unsigned int, const CMusicEntryPair&, const __false_type&);
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CMusicManager.h"
+template std::pair<long, CMusicManager::CRegisteredMusicEntry>* __fastcall std::__uninitialized_fill_n<std::pair<long, CMusicManager::CRegisteredMusicEntry>*, unsigned int, std::pair<long, CMusicManager::CRegisteredMusicEntry> >(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, unsigned int, const std::pair<long, CMusicManager::CRegisteredMusicEntry>&, const std::__false_type&);

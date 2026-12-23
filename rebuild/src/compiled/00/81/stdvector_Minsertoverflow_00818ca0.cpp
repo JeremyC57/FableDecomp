@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(pair<NHitLocations::CHitLocation,long>* position, const pair<NHitLocations::CHitLocation,long>& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport vector growth for the (hit location, index) list: allocate old_size + max(old_size, fill_len), copy the head, construct the fill_len copies of x, copy the tail unless inserting at the end, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@IAEXPAU?$pair@VCHitLocation@NHitLocations@@J@2@ABU32@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00818CA0, 288 bytes, thiscall `ret 14h`.
 // Identity: the only caller is push_back 0x00818DC0 (manifest: vector<pair<NHitLocations::CHitLocation,long>>::push_back,
 //   whose inline copy is the same 28-byte memberwise copy as the fill_len == 1 arm here). The catalog's
@@ -36,6 +36,7 @@ public:
 namespace NHitLocations {
 class CHitLocation {                                 // Ego_r.pdb, 24 bytes
 public:
+    ~CHitLocation();                                          // 0x00710900
     CThing*                           POwnerThing;           // +0x00
     CDefPointer<const CHitLocationDef> PDef;                 // +0x04
     CDefPointer<const CArmourDef>      PArmourDef;           // +0x08
@@ -97,6 +98,10 @@ template <class _T1, class _T2> struct pair {
     _T2 second;
     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
 };
+
+#pragma optimize("s", on)
+extern template void __fastcall __destroy_aux<pair<NHitLocations::CHitLocation, long>*>(pair<NHitLocations::CHitLocation, long>*, pair<NHitLocations::CHitLocation, long>*, const __false_type&);
+#pragma optimize("", on)
 
 template <class _Tp> class allocator {
 public:

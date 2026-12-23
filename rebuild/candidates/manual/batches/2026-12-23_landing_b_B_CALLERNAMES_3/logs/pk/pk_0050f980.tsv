@@ -1,0 +1,4 @@
+# leaf ??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ  source_a=yes  
+EQ	EQ	0050d5b0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAFile@@@@QAEXXZ
+EQ	EQ	0050d700	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCLevelFiles@?A0x91847ec1@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z

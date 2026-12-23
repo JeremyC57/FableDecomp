@@ -35,8 +35,6 @@ private:
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for T = CThing
 public:
     CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
 };
 template <class T>
 inline bool operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b) { return a.GetPItem() == b.GetPItem(); }
@@ -46,7 +44,7 @@ struct input_iterator_tag { };
 struct forward_iterator_tag : public input_iterator_tag { };
 struct bidirectional_iterator_tag : public forward_iterator_tag { };
 
-template <class _Tp> class _Nonconst_traits { };
+template <class _Tp> struct _Nonconst_traits { };
 
 class _List_node_base {
 public:
@@ -65,7 +63,7 @@ public:
     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
 };
-template <class _Tp, class _Traits> class _List_iterator : public _List_iterator_base {
+template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
 public:
     _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
     _List_iterator(const _List_iterator& __x) : _List_iterator_base(__x._M_node) { }

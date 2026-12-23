@@ -1,0 +1,11 @@
+# leaf ??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_trivial@K@std@@YAXPAK0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@K@std@@YAXPAK0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefClassInfo@CDefinitionManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??_G?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$_Destroy@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YAXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@@Z

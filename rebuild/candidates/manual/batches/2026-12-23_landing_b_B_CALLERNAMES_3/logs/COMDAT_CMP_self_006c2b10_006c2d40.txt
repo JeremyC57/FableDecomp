@@ -1,0 +1,7 @@
+selection	2	2	same
+size	71	71	same
+value	0	0	same
+bytes	c27983d815cad62ccf6f39276dabc7aca0502cdd	c27983d815cad62ccf6f39276dabc7aca0502cdd	same
+relocs	1	1	same
+  reloc	+2a	type 20	??4CLevelFiles@CObject@CLevelLoader@@QAEAAV012@ABV012@@Z
+IDENTICAL

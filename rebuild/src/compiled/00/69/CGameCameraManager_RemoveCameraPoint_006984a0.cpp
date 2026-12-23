@@ -42,7 +42,7 @@ struct input_iterator_tag { input_iterator_tag() { } };
 struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
 struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
 
-template <class _Tp> class _Nonconst_traits { };
+template <class _Tp> struct _Nonconst_traits { };
 
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
@@ -63,7 +63,7 @@ public:
     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
 };
-template <class _Tp, class _Traits> class _List_iterator : public _List_iterator_base {
+template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
 public:
     _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
     _List_iterator(const _List_iterator& __x) : _List_iterator_base(__x._M_node) { }

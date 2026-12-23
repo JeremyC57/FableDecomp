@@ -1,5 +1,5 @@
 // std::vector::erase(iterator first, iterator last) -- (vector<CSubtitleRenderer::CEmbeddedHighlight >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy the vacated tail through the out-of-line __destroy_aux, set finish to the copy's end, return first
-// Leaf: ?erase@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@
+// Leaf: ?erase@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV34@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004940AC, 55 bytes (size-optimised TU, frame pointer, odd entry), thiscall, `ret 8`, returns first.
 // Identity: std::vector<CSubtitleRenderer::CEmbeddedHighlight >::erase(iterator, iterator) -- proven; evidence: its callers are CSubtitleRenderer::ProcessEmbeddedHighlightTags 0x00491AD2, which erases [begin, end) of the vector at +0xC4 = Ego_r.pdb CSubtitleRenderer::EmbeddedHighlights (vector<CSubtitleRenderer::CEmbeddedHighlight>; the larger STLport deque and the smaller vectors cancel at that offset), and the clear() 0x004941B5; the 0x14-byte element is the PDB CEmbeddedHighlight {CWideString Text; long CharIndex; C2DVector Offset; bool Split} (operator= 0x004936EC: CWideString::operator= 0x0099B7D0, three dwords, one byte; the destroy loop runs ~CWideString at +0); the PDB name sets hold vector<CSubtitleRenderer::CEmbeddedHighlight>::erase
 //   Family G072 (seven byte-identical bodies, one COMDAT per T: retail has no ICF). Catalogue label "Std_Vector_Insert_CopyHighlights" is propagated/behavioural.
@@ -81,6 +81,15 @@ __declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _Fo
         _Destroy(&*__first);
 }
 #pragma auto_inline(on)
+#pragma optimize("", on)
+// Fidelity: scaffolding, not retail: the copy of 0x00440BA0 compiled at /O2 beside this /Os function; the body is that of stlport/fable_containers.h.
+// Tried and failed: extern template (55 bytes, other registers), every shared opt-in for the helper and an explicit instance (the copy takes this file's /Os state).
+template <> inline __declspec(noinline) void __fastcall __destroy_aux<CSubtitleRenderer::CEmbeddedHighlight*>(CSubtitleRenderer::CEmbeddedHighlight* first, CSubtitleRenderer::CEmbeddedHighlight* last, const __false_type&)
+{
+    for(;first!=last;++first) _Destroy(&*first);
+}
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template <class _Tp> FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
 

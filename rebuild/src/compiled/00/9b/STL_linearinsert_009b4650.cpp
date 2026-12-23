@@ -1,5 +1,5 @@
-// std::__linear_insert(pair<unsigned long, SValue8>* first, pair<unsigned long, SValue8>* last, pair<unsigned long, SValue8> val, CKeyPairCompareLess<unsigned long, SValue8> comp) -- STLport insertion-sort step over 12-byte map entries: a new minimum shifts the prefix up one slot, anything else goes through the unguarded insert
-// Leaf: ??$__linear_insert@
+// std::__linear_insert(pair<unsigned long, CDefClassBase::CSubDefInfo>* first, pair<unsigned long, CDefClassBase::CSubDefInfo>* last, pair<unsigned long, CDefClassBase::CSubDefInfo> val, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> comp) -- STLport insertion-sort step over 12-byte map entries: a new minimum shifts the prefix up one slot, anything else goes through the unguarded insert
+// Leaf: ??$__linear_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009B4650, 91 bytes, `ret 10h`: `__fastcall` (/Gr algorithm TU: first in ecx, last in
 // edx, the 12-byte value and the empty comparator on the stack). Catalog name "StdVector_InsertElement_Sort"
 // (descriptive). No static xrefs (reached from an __insertion_sort through a computed call or folded away).
@@ -46,15 +46,13 @@ void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __l
 }
 }
 
-struct SValue8 {                                // 8-byte mapped value (two words)
-    long a;                                     // +0x00
-    long b;                                     // +0x04
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"   // CDefClassBase::CSubDefInfo, 8 bytes
 
 template <class K, class V> class CKeyPairCompareLess { public:
     bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
 };
 
-typedef std::pair<unsigned long, SValue8> SEntry12;
-template void __fastcall std::__linear_insert<SEntry12*, SEntry12, CKeyPairCompareLess<unsigned long, SValue8> >(
-    SEntry12* __first, SEntry12* __last, SEntry12 __val, CKeyPairCompareLess<unsigned long, SValue8> __comp);
+typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> SEntry12;
+template void __fastcall std::__linear_insert<SEntry12*, SEntry12, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >(
+    SEntry12* __first, SEntry12* __last, SEntry12 __val, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> __comp);

@@ -1,0 +1,7 @@
+# leaf ?erase@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	004936ba	a,b,c	pickany	42	41	y	y	??$__copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@H@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YAPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@0@Z

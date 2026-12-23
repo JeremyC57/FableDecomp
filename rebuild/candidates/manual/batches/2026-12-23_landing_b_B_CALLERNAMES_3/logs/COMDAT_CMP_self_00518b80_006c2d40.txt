@@ -1,0 +1,7 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	22ccadd76f5b416debcf27f503e92d0b9665c593	22ccadd76f5b416debcf27f503e92d0b9665c593	same
+relocs	1	1	same
+  reloc	+13	type 20	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
+IDENTICAL

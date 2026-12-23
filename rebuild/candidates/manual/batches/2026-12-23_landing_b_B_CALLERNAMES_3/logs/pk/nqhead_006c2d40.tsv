@@ -1,0 +1,4 @@
+0050d5b0	?ReleaseData@?$CCountedPointer@VCAFile@@@@QAEXXZ
+00518b80	?_Destroy@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z
+005196a0	?_M_clear@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEXXZ
+006c2b10	??$copy@U__false_type@std@@@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PAV123@00ABU__false_type@0@H@Z
