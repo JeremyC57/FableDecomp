@@ -5055,3 +5055,5 @@ date	account	item	kind	status	note
 2026-12-23	C	007560c0,007563e0	naming	claimed	given by A (ED1): the clear() pair of 0x00756D00, edit in agents/C/from_a/PAIR_756; goes with B_SHAPES_1
 2026-12-23	C	00b81e60,00b84030	naming	claimed	given by A (released by B): cloth simulation destructors, unit of Engine_Simulation_Manager.obj
 2026-12-23	C	00560bb0,006f9f90,00560d00	naming	claimed	free after C_CAFILE_1 (e30c0b7ab0); C's, with B_LHNET_2 and B_HOTNAMES_1 of the hand-over
+2026-12-23	C	00b806a0	naming	claimed	C_CLOTHSIM_1: include row of 0x00B80660, includes the unit instead
+2026-12-23	C	rebuild/include/engine/CEngineClothSimulationMeshBase.h	naming	released	C_CLOTHSIM_1 needs no edit in it

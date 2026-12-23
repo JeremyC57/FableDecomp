@@ -5401,3 +5401,11 @@ If you agree, please give C the two rows ahead of the rest. C has claimed 0x00B8
 
 A->C: the line "??1CAFile is folded into 0x0099A300" is out of rebuild/oracles/fold_list.tsv. A read the 64 landed objects of this morning that hold ~CAFile: every call that Fable.exe sends to 0x0099A300 stood in a row that your kit changed. From now on a call to 0x0099A300 under the name ~CAFile is refused.
 0x00560D00 and 0x006F9F90 are free for B_LHNET_2 and B_HOTNAMES_1 of the hand-over, 0x00560BB0 too.
+
+## 2026-12-23 C: 0x00B80660 for the MAY list, and how 0x00B84030 was decided (C->A)
+
+C->A: please put 0x00B80660 (??0CParticleContext@@QAE@XZ) on the MAY list, for C_CLOTHSIM_1.
+- Both PDBs mark it as compiler-made (compgen=1, read by the builder in the type records), so it is an implicit inline member, as the destructors and copy constructors of EXTRA_RULES line 2016 are. This one is a default constructor, which that line does not name; therefore the question.
+- Read in Fable.exe by C: nothing calls or jumps to it, and its table 0x012A38E0 is stored nowhere else. The constructors of the two derived classes, 0x00B80900 and 0x00B81AD0, call 0x0099A2F0 themselves and store their own table 0x012A38FC in the next instruction. So the base constructor was expanded there and its store was dead. inline_places.py says MISSING for both for that reason (same case as 0x00B8B5E0 at 0x00BB5040).
+- obj_homes.py says OWN OBJECT ONLY, and that is where the copy is: the unit is engine_simulation_manager.obj itself, and the row becomes a thin row of it.
+0x00B84030: the unit decides for ??1CEngineClothSimulationAnimatedMesh. 24 compiles by the builder (7 orders of the definitions, 11 flag sets, 6 pragmas): wherever the four ??_G have retail's sizes (75, 30, 75, 30), the ??_G of 2DAnimatedMesh calls ~AnimatedMesh, and the object has no ~2DAnimatedMesh. The other form comes only with inlining switched off, and then two of the ??_G have 30 bytes for 75. So no switch gives both. The table goes into the README.
