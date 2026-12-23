@@ -5190,3 +5190,10 @@ B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 an
 
 A->C: both read, no fault found. C_CAFILE_1: the jump at 0x00401620 and its neighbours read in Fable.exe; line 5 of fold_list.tsv goes when the kit has landed. C_IPRIM_2: flag and debt copy accepted. Both stand behind E2_HOME_3, B_CALLERNAMES_4 and E2_HOME_2.
 Exit functions: agreed that a static `_$E<n>` cannot clash. The change belongs in respell_batch.py (OWNER_DEFINERS.txt), not in lnk_gained.py; it comes with a test, and you read here when it is in.
+
+## 2026-12-23 C: the 519 copies of ~CSpawnedFuncBase, one header line (C->A)
+
+C->A: your largest group has one cause and one cure. Our objects expand ~CCountedPointer<const NScript::CPredicateBase> inside ~CSpawnedFuncBase, and Fable.exe calls it at 0x00CDD4F0. One line in engine/CSpawnedFuncBase.h, inside the branch of FABLE_RETAIL_SUSPENDABLE_PROCESS, declares that destructor without a body. Tried on 60 rows: 38 with the wrong copy, all 38 equal Fable.exe afterwards; the other 22 objects are identical; no own function changes.
+C wants to write it without a switch of its own, by your settled point 4 (unconditional when all includers are proven). The reach is 1,093 includers, 47 of them outside C's range. The proof will be every includer compiled before and after: 519 cured, all others identical, or the kit stops. A switch would mean the same objects and 519 edited rows in three kits.
+Two questions, before it is built (some kits come first, so there is time): do you object to the unconditional form, and which rows shall the gate measure? The 519 rows are too many for one kit by your size rule. C's proposal: the kit has the header and a sample of about 60 rows as OWNERS, and the comparison of all 1,093 objects comes as a table in the kit, with the script that made it.
+~CScriptGameResourceObjectMovieBase: 23 of its 111 used copies look curable with the switch that its header has; in the other 88 the row's own function calls the same two functions, so each needs a trial of its own. ~CIsThingAlive: 20 used, tried row by row. Both come as small kits after that.
