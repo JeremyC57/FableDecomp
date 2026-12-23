@@ -6,11 +6,11 @@ class CBankFile { public:
     virtual void v00() {}
     unsigned char _body[0x118 - 4];
     CBankFile() { ++g_baseCalls; }
-    void SetIsStaticMap(bool b) { g_setArg = b ? 1 : 0; }
+    void SetNonCached(bool b) { g_setArg = b ? 1 : 0; }
 };
 class CStaticMapBankFile : public CBankFile { public:
     virtual void v00() {}
-    CStaticMapBankFile() { SetIsStaticMap(true); }
+    CStaticMapBankFile() { SetNonCached(true); }
 };
 int main()
 {

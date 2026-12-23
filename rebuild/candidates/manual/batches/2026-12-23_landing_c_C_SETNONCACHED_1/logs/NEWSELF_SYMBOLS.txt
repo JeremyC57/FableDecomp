@@ -1,0 +1,8 @@
+??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z
+??_GCEngineWorldMap@@UAEPAXI@Z
+??_GCStaticMapBankFile@@UAEPAXI@Z
+?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z
+?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ
+?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+?SetNonCached@CBankFileAsync@@QAEX_N@Z

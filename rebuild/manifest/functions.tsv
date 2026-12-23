@@ -34688,7 +34688,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009d5140	ScalarDeletingDestructor	CFailedAllocationHandler	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 009d51d0	OpenReadWrite	CBankFileAsync	__thiscall	void	4	CBankFileAsync *,CCharString const &,ulong,ulong	1	yes	accepted									
 009d5200	OpenFileReadWrite	CBankFileAsync	__thiscall	void	4	CBankFileAsync *,CWideString *,ulong,ulong	1	yes	accepted									
-009d5230	Nop_ret4_009d5230	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\E2_E2_009d5230.cpp
+009d5230	SetNonCached	CBankFileAsync	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\E2_E2_009d5230.cpp
 009d5240	SetEnableFailureHandling	CBankFileAsync	__fastcall	void	1	bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\CBankFileAsync_SetEnableFailureHandling_009d5240.cpp
 009d5260	CBankFileAsyncEntry	CBankFileAsyncEntry	__thiscall	undefined	3	CBankFileAsyncEntry *,CBankFileAsync *,ulong	0	yes	accepted									
 009d52b0	ReadDataNonAsync	CBankFileAsyncEntry	__thiscall	void	4	CEditTransactionBase *,C2DCoordI *,ulong,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\CEditTransactionBase_ActionSetEngineTheme_009d52b0.cpp

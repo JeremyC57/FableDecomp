@@ -1,0 +1,44 @@
+addr       parity           behav  name
+009fd4e0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009fd4e0   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009fd4e0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+009fd4e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009fd4e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBankInit (engine/CGraphicDataBankInit.h)
+009fd4e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009fd4e0   RELOCATION_MATCH PASS   Initialise
+00b2b820   RELOCATION_MATCH PASS   FrameEnd
+00b43320   WARN STANDIN_LEAF ??_GCStaticMapBankFile@@UAEPAXI@Z (catalog CStaticMapBankFile::`scalar_deleting_destructor'; names another function)
+00b43320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  009fd4e0 RELOCATION_MATCH CGraphicDataBank::?Initialise@CGraphicDataBank@@QAEXABVCGraphicDataBankInit@@@Z
+  00b2b820 RELOCATION_MATCH CEngineSurfaceCompositionManager::?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z
+  00b43320 RELOCATION_MATCH CStaticMapBankFile::??_GCStaticMapBankFile@@UAEPAXI@Z
+addr       parity           behav  name
+00a27030   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXLoader (engine/C3DMeshFileXLoader.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DAnimFileXLoader (engine/C3DAnimFileXLoader.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DQuadricBasedMeshOptimiser (engine/C3DQuadricBasedMeshOptimiser.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CMeshBankStateBlock (engine/CMeshBankStateBlock.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a27030   WARN RELOC_NAME: ?AddExclusiveObserver@C3DAnimationManager@@QAEXPAVCMeshDataBank@@@Z -> 00a9d730 labelled '_global::SetMember_dword0x4_00a9d730'
+00a27030   RELOCATION_MATCH PASS   CMeshDataBank
+00b3ecc0   RELOCATION_MATCH PASS   CStaticMapBankFile
+00b44440   WARN STANDIN_LEAF ??_GCEngineWorldMap@@UAEPAXI@Z (catalog CEngineWorldMap::`scalar_deleting_destructor'; names another function)
+00b44440   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00a27030 RELOCATION_MATCH CMeshDataBank::??0CMeshDataBank@@QAE@XZ
+  00b3ecc0 RELOCATION_MATCH CStaticMapBankFile::??0CStaticMapBankFile@@QAE@XZ
+  00b44440 RELOCATION_MATCH CEngineWorldMap::??_GCEngineWorldMap@@UAEPAXI@Z
+addr       parity           behav  name
+00a42b80   RELOCATION_MATCH PASS   CLipSyncDataBank
+00b423f0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b423f0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b423f0   RELOCATION_MATCH PASS   CEngineWorldMap
+
+WINS: 2
+  00a42b80 RELOCATION_MATCH CLipSyncDataBank::??0CLipSyncDataBank@@QAE@XZ
+  00b423f0 RELOCATION_MATCH CEngineWorldMap::??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z

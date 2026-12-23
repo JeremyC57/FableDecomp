@@ -244,7 +244,13 @@ FABLE_STATIC_ASSERT_AT(95, sizeof(CGraphicDataBank::CGraphicHeader)==28);
 #include "engine/CArray.h"
 class CGraphicDataBankInit;
 class CGraphicInfo;
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
+// Opt-in (kit C_SETNONCACHED_1, row 0x00B2CB40): the first base typed as retail's CBankFileAsync (RTTI above, 0x164 bytes), so that the row reaches
+// ?SetNonCached@CBankFileAsync@@QAEX_N@Z 0x009D5230. Same size and offsets. Needs the retail engine/CBankFileAsync.h class first.
+class CGraphicDataBank : public CBankFileAsync {
+#else
 class CGraphicDataBank : public CBankFile {
+#endif
 public:
     enum ETextureType {TEXTURE_TYPE_OPAQUE=0,TEXTURE_TYPE_ALPHA=1,TEXTURE_TYPE_BOOLEAN_ALPHA=2,TEXTURE_TYPE_INTERPOLATED_ALPHA=3,TEXTURE_TYPE_BUMP=4,TEXTURE_TYPE_BUMP_ALPHA=5,TEXTURE_TYPE_UNCOMPRESSED_OPAQUE=6,TEXTURE_TYPE_UNCOMPRESSED_ALPHA=7,TEXTURE_TYPE_UNCOMPRESSED_BUMP=8,TEXTURE_TYPE_UNCOMPRESSED_BUMP_ALPHA=9,TEXTURE_TYPE_SIGNED=10,TEXTURE_TYPE_COUNT=11};
     // The nested PDB header record (28 bytes; the FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS model): TransparencyType +0x10.
@@ -263,6 +269,12 @@ public:
 #endif
     };
     CGraphicDataBank();                                      // 0x009FEA20
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
+    virtual ~CGraphicDataBank();                             // both PDBs, declared only
+protected:
+    virtual unsigned long GetDataFormatVersion();            // both PDBs; the CBankFile pure virtual
+public:
+#endif
     void Initialise(const CGraphicDataBankInit& init);       // 0x009FD4E0
     void ChangeScene();                                      // 0x009FD0C0
     void FrameEnd();                                         // 0x009FD660 ?FrameEnd@CGraphicDataBank@@QAEXXZ (calls CResourceBank::FrameEnd 0x009FC430 on +0x164)
@@ -271,7 +283,11 @@ public:
     // : 0` over the 0x2C-byte records at +0x1E0); defined in engine/CGraphicInfo.h (needs the complete CGraphicInfo).
     const CGraphicInfo* PeekGraphic(unsigned long index) const;
 private:
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
+    unsigned char Unmodeled_0x164[0x1e0 - 0x164];            // CResourceBank +0x164 (not modelled)
+#else
     unsigned char Unmodeled_0x110[0x1e0 - 0x110];            // CBankFileAsync +0x110.., CResourceBank +0x164 (not modelled)
+#endif
     CArray<CGraphicInfo> GraphicList;                        // +0x1E0
     unsigned char Unmodeled_0x1ec[0x288 - 0x1ec];            // GraphicFrameBuffer .. TextureManager (not modelled)
     CPixelFormat  PixelFormats[11];                          // +0x288

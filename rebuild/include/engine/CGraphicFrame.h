@@ -47,6 +47,9 @@ public:
 #else
     CTexture* GetTexture() const { return PTexture.Data; }
 #endif
+#ifdef FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
+    unsigned long Sizeof() const;                            // 0x009FCBF0 (see CGraphicFrame::Sizeof below)
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICFRAMEDATA_TEXTUREQUADUVS
     CTextureQuadUVs GetTextureQuadUVs() const;               // 0x009FC810
     unsigned long GetWidth() const { return Width; }
@@ -115,6 +118,11 @@ FABLE_STATIC_ASSERT_AT(60, sizeof(CGraphicFrameData)==0x1b);   // (60: the name 
 
 class CGraphicFrame {
 public:
+#if defined(FABLE_RETAIL_CGRAPHICFRAME_SIZEOF) && defined(FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE)
+    // Opt-in (row 0x00B2B820): FableWin.pdb ?Sizeof@CGraphicFrame@@QBEKXZ (one PDB, inline in retail: 0x00B2B862..0x00B2B871) over
+    // Ego_r.pdb / FableWin.pdb ?Sizeof@CGraphicFrameData@@QBEKXZ (out of line at 0x009FCBF0). No layout change.
+    unsigned long Sizeof() const { return FrameData ? FrameData->Sizeof() + sizeof(CGraphicFrame) : sizeof(CGraphicFrame); }
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
 #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
     bool IsAlpha() const { return FrameData->Alpha != 0; }

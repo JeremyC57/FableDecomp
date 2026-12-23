@@ -1,53 +1,17 @@
-// Byte-exact reconstruction of
-// CLipSyncDataBank::PrepareDataForInclusion @ 0x00a42940
-//
-// Disasm shows the interesting work is a CCountedPointer<CBankStateBlock>
-// release: the pointer arrives by value on the stack (last param), and the
-// body decrements its embedded refcount; on reaching zero it invokes the
-// virtual destructor via [esi+4] (ecx=[esi+8]) then frees the block via a
-// dedicated deallocator at 0x00bfe9bc. ret 0x1c pops 28 bytes of args.
+// CLipSyncDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&,
+//   CDataOutputStream&) -- this bank adds no data here; only the by-value counted pointer is released
+// Leaf: ?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A42940, `ret 1Ch`.
+// Identity: slot 16 of CLipSyncDataBank's vftable 0x0129D3D4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+//   Was the free function CLipSyncDataBank_PrepareDataForInclusion.
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
+#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+#define FABLE_RETAIL_LIPSYNC_BANK_CLOSE
+#define FABLE_RETAIL_LIPSYNC_BANK_DTOR               // the class's own virtual functions
+#include "engine/CLipSyncDataBank.h"
 
-#include "engine/CLipSyncDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
-class CWorldMap;
-struct CArrayCCharString;
-class CDataOutputStream;
-
-// The refcounted control block. Layout implied by the disasm:
-//   +0x00 : long refCount           (dec [esi])
-//   +0x04 : void (__fastcall *dtor)(void* this)   (call [esi+4])
-//   +0x08 : void* object            (mov ecx,[esi+8])
-struct CBankStateBlockRef {
-    long  refCount;
-    void  (__fastcall *dtor)(void* bank);
-    void* object;
-};
-
-// The dedicated deallocator (operator delete-ish) at 0x00bfe9bc.
-void operator delete(void*);
-
-
-// __fastcall member modelled as __fastcall(self, edxDummy, args...).
-// Params (28 bytes = 7 dwords):
-//   this(ecx) , dummy(edx) , map, key, /*counted ptr by value*/ ref,
-//   dataOut, /*extra 3 dwords consumed by the CArray/CCountedPointer
-//   pass-by-value ABI so ret 0x1c balances*/.
-//
-// Only the counted-pointer argument is touched: it sits at [esp+0x18] on
-// entry (after the single push esi), i.e. the 5th dword argument.
-void __fastcall CLipSyncDataBank_PrepareDataForInclusion(
-        CLipSyncDataBank* bank, int edxDummy,
-        CWorldMap* map, long key,
-        CDataOutputStream* d3, int a4,
-        CBankStateBlockRef* ref,
-        int a6, int a7)
+void CLipSyncDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
 {
-    (void)bank; (void)edxDummy; (void)map; (void)key;
-    (void)d3; (void)a4; (void)a6; (void)a7;
-
-    if (ref) {
-        if (--ref->refCount == 0) {
-            ref->dtor(ref->object);
-            operator delete(ref);
-        }
-    }
 }
