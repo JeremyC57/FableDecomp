@@ -2887,3 +2887,5 @@ date	account	item	kind	status	note
 2026-12-23	B	00bdf6d0	naming	claimed	released by A on 2026-12-23 (off GEN5): slot 4 of 0x012A7DB0 takes the header name, for the CLocalDetailPrimitive destructor kit
 2026-12-23	B	00bdfd60	naming	claimed	B_LOCALDETAIL_DTOR: slot 0 of 0x012A7E04
 2026-12-23	B	006fa4e0	naming	claimed	B_FASTCOMPARE_1: its copy of LowerBound 009e6910 compares by text and stands first
+2026-12-23	B	009e5170,006fa4e0	naming	claimed	B_FINDSYMBOL_1: one FindSymbol body, strong to pick-any (after B_FASTCOMPARE_1)
+2026-12-23	B	rebuild/include/engine/CSymbolMap.h	naming	claimed	B_FINDSYMBOL_1: add-only opt-in FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
