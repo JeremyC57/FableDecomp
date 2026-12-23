@@ -1,0 +1,30 @@
+action	symbol	target	witness	note
+delete	?Find@CAnimationTable_00c199a0@@QAEPAUIAnimationSet_00c199a0@@PAX@Z	00c196a0	00c199a0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c199a0)
+delete	?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z	00c196a0	00c133d0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c133d0,012117f8)
+delete	?Find@CClothingSuitMap_00c19ad0@@QAEPAUCEntry_00c19ad0@@PAX@Z	00c196a0	00c19ad0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19ad0)
+delete	?Find@CClothingSuitMap_00c19b70@@QAEPAUCEntry_00c19b70@@PAX@Z	00c196a0	00c19b70	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19b70)
+delete	?Find@CClothingSuitMap_00c19c10@@QAEPAUCEntry_00c19c10@@PAX@Z	00c196a0	00c19c10	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19c10)
+delete	?Find@CClothingSuitMap_00c19d90@@QAEPAUCNode_00c19d90@@PAX@Z	00c19680	00c19d90	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19d90)
+delete	?Find@CClothingSuitPartMap_00c19cb0@@QAEPAUCNode_00c19cb0@@PAX@Z	00c19680	00c19cb0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19cb0)
+delete	?Find@CClothingSuitPartMap_00c19d20@@QAEPAUCNode_00c19d20@@PAX@Z	00c19680	00c19d20	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c19d20)
+delete	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	00c196a0	00c11ac0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c11ac0,00c196a0)
+delete	?FindByAltId@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z	00c10120	00c196a0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c196a0)
+delete	?FindById@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z	00c10140	00c196a0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c196a0)
+delete	?FindByName@CScope_00c196a0@@QAEPAUCObject_00c196a0@@ABVCString@@J@Z	00c101d0	00c196a0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c196a0)
+delete	?GetAllItems@CTCInventoryBase@NInventory@@QAEXAAUCItemVector@@@Z	005bf482	005bf77d	respell_batch B_STRONG_31B: every binder of this spelling is respelt (005bf77d)
+delete	?GetItemThings@CItemCalls@@QAEXPAX@Z	005bf03c	005bf2c6	respell_batch B_STRONG_31B: every binder of this spelling is respelt (005bf2c6)
+delete	?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z	00c19680	00c196a0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c196a0)
+delete	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	00c13310	00c13310	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c13310,00c133d0,012117e6,012117f8)
+delete	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	00c131c0	00c131c0	respell_batch B_STRONG_31B: every binder of this spelling is respelt (00c131c0,00c13310,012117d4,012117e6)
+delete	?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z	005947b6	005bf03c	respell_batch B_STRONG_31B: every binder of this spelling is respelt (005bf03c)
+add	?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	005bf03c	005bf03c	respell_batch B_STRONG_31B: the PDB spelling, bound by 005bf03c
+add	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0	00c11ac0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c11ac0
+add	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0	00c131c0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c131c0
+add	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	012117dc	00c131c0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c131c0
+add	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310	00c13310	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c13310
+add	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	012117ee	00c13310	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c13310
+add	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	00c133d0	00c133d0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c133d0
+add	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	01211800	00c133d0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c133d0
+add	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19680	00c19680	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c19680
+add	?FindByHash@CNamedSet@@QAEPAVCNamedEntry@@K@Z	00c10120	00c196a0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c196a0
+add	__ehhandler$?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	01212108	00c196a0	respell_batch B_STRONG_31B: the PDB spelling, bound by 00c196a0

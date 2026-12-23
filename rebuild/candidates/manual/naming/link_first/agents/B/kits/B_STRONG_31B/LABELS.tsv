@@ -1,0 +1,8 @@
+address	name	evidence
+005bf03c	NInventory::CItem::GetItemThings	Ego_r.pdb and FableWin.pdb (0x006225D9 / 0x0236006F)
+005bf2c6	NInventory::CCategory::GetAllItemsInCategory	Ego_r.pdb and FableWin.pdb (0x006225FD / 0x02363D71)
+00c19680	CObjectMap::GetScope	picks the bank of the key, else the default bank of the owner; the parameter is LHA::CET::Bank
+00c196a0	CObjectMap::Find	finds a named entry by the name, hash or id of the key; class as the landed helper 0x00C19680 spells it
+00c131c0	CSoundEventManager::PlaySoundList	plays every sound of a sound list; the entry type is the class that CObjectMap::Find 0x00C196A0 returns
+00c13310	CSoundEventManager::PlaySoundList	converts the event play options and calls the first overload 0x00C131C0; the entry type is the class that CObjectMap::Find 0x00C196A0 returns
+00c133d0	CSoundEventManager::PlayEvent	slot 16 of the class table 0x012B2748 (word 0x012B2788), counted in Fable.exe; the landed neighbours 0x00C12E50 (slot 14), 0x00C12D50 (slot 15) and 0x00C11AC0 (slot 17) fix the count; LHA::CEngine::PlayEvent(const CET&, const CEventPlayOptions&) has slot 16 in the type records of Ego_r.pdb and FableWin.pdb

@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+005bf03c	NInventory::CItem	GetItemThings	GetItemThings	CItem
+005bf2c6	NInventory::CCategory	GetAllItemsInCategory	GetAllItemsInCategory	CCategory
+00c196a0	CObjectMap	Find	Find	CObjectMap_00c196a0
+00c131c0	CSoundEventManager	PlaySoundList	PlaySoundList	CSoundSystem_00c131c0
+00c13310	CSoundEventManager	PlaySoundList	CNavigationLayer_LoadAndInitialize	_global
+00c133d0	CSoundEventManager	PlayEvent	Navigation_LoadAndInitializeLayer	_global

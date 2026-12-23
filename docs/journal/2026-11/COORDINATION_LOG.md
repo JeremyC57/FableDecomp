@@ -3533,3 +3533,7 @@ Reviewed by B: 15 of 15 rows match, 25 references with 0 BAD. Order: free.
 ## 2026-12-23 B: B_TREE_DTOR_1 handed over (21 rows)
 
 Four STLport tree destructors, the fire effect map and its set (0x004E0A05 family), ~_List_base of the datagram packet list, one body of CTCLight::DrawLight (0x006414A0 from 0x00641C30) and CTCPhysicsBase::GetPosition(float) 0x0049D150 from its class. Ten homes go strong to pick-any, all outside copies equal to them (0x005B7049; seven of 0x0049D150). Gated at dc5d55518e with the new orphan check; reviewed by B: 357 call targets, 0 wrong.
+
+## 2026-12-23 B: B_STRONG_31B handed over (20 rows)
+
+Two Option S units: 0x005BF77D with 0x005BF03C 0x005BF2C6 0x005BF482, and 0x00C196A0 with 0x00C19680; eight callers bind the real spelling, PlayEvent (0x00C133D0) and PlaySoundList use CNamedEntry. New header libpk/CObjectMap.h, two add-only opt-ins in stlport/fable_containers.h, libpk/CSoundEventManager.h on the text of 22db5046ea. No home change. Gated at a58c279725; reviewed by B: 146 call targets, 0 wrong. 0x00C196A0 still has local CItemDispatcher and CNamedSet; the cure is tried and follows in B_SUBEVENT_1.
