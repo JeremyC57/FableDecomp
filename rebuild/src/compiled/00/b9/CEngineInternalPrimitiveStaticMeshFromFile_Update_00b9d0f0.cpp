@@ -1,7 +1,10 @@
-// Leaf: ?Update@CEngineInternalPrimitiveStaticMeshFromFile_Methods@@QAEXHH@Z
-#include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CEngineInternalPrimitiveStaticMeshFromFile_Methods : CEngineInternalPrimitiveStaticMeshFromFile {
-    void Update(int primitive, int b);
-};
-void CEngineInternalPrimitiveStaticMeshFromFile_Methods::Update(int primitive, int b) { this->fc = b; }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z); evidence: RTTI vtable slot + PDB name set.
+// CEngineInternalPrimitiveStaticMeshFromFile::Update(const CEnginePrimitive&, unsigned long flags) -- only stores the flags
+// Leaf: ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D0F0.
+// Identity: slot 5 of CEngineInternalPrimitiveStaticMeshFromFile's vftable 0x012A4374 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE
+#include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"
+void CEngineInternalPrimitiveStaticMeshFromFile::Update(const CEnginePrimitive&, unsigned long flags)
+{
+    EnginePrimitiveFlags = flags;
+}

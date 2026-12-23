@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00b9d090   MATCH            PASS   SetObjectTransform
+00b9e290   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00bc5ff0   MATCH            PASS   GetBoundingBoxWorldSpace
+00bcf930   RELOCATION_MATCH PASS   GetTransformFrameEnd
+00bd2d50   RELOCATION_MATCH PASS   Update
+
+WINS: 5
+  00b9d090 MATCH CEngineInternalPrimitive2DStaticMesh::?SetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCMatrix3x4@@@Z
+  00b9e290 RELOCATION_MATCH CEngineInternalPrimitive2DStaticMesh::?GetBoundingBoxTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+  00bc5ff0 MATCH CEngineInternalPrimitiveGroup::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup@@UAE_NAAVC3DBoundingBox@@@Z
+  00bcf930 RELOCATION_MATCH CEngineInternalPrimitive2DAnimatedMesh::?GetTransformFrameEnd@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
+  00bd2d50 RELOCATION_MATCH CEngineInternalPrimitive2DMorphedAnimatedMesh::?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
+addr       parity           behav  name
+00b9d0b0   MATCH            PASS   GetTransformFrameStart
+00b9e570   RELOCATION_MATCH PASS   Update
+00bcea10   RELOCATION_MATCH PASS   GetTransformFrameEnd
+00bcfde0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00bcfde0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00bcfde0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00bcfde0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00bcfde0   WARN RELOC_NAME: ??0SimulationPointer@@QAE@PAVCEngineSimulationBase@@@Z -> 00ba7cf0 labelled '_unattributed::CCountedPointer_00ba7cf0'
+00bcfde0   RELOCATION_MATCH PASS   InitialiseSimulation
+00be25f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00b9d0b0 MATCH CEngineInternalPrimitive2DStaticMesh::?GetTransformFrameStart@CEngineInternalPrimitive2DStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
+  00b9e570 RELOCATION_MATCH CEngineInternalPrimitiveMorphedStaticMesh::?Update@CEngineInternalPrimitiveMorphedStaticMesh@@UAEXABVCEnginePrimitive@@K@Z
+  00bcea10 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?GetTransformFrameEnd@CEngineInternalPrimitiveAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
+  00bcfde0 RELOCATION_MATCH CEngineInternalPrimitive2DAnimatedMesh::?InitialiseSimulation@CEngineInternalPrimitive2DAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
+  00be25f0 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z
+addr       parity           behav  name
+00b9d0d0   MATCH            PASS   GetTransformFrameEnd
+00bacba0   RELOCATION_MATCH PASS   GetBoundingBoxWorldSpace
+00bcf760   RELOCATION_MATCH PASS   GetTransformFrameStart
+00bd2b70   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00b9d0d0 MATCH CEngineInternalPrimitive2DStaticMesh::?GetTransformFrameEnd@CEngineInternalPrimitive2DStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
+  00bacba0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVC3DBoundingBox@@@Z
+  00bcf760 RELOCATION_MATCH CEngineInternalPrimitive2DAnimatedMesh::?GetTransformFrameStart@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
+  00bd2b70 RELOCATION_MATCH CEngineInternalPrimitiveMorphedAnimatedMesh::?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z

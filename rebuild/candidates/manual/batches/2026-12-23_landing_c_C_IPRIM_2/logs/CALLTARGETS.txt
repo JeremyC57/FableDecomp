@@ -1,0 +1,4 @@
+stand-in 00bcfde0 -> 00ba7cf0 ??0SimulationPointer@@QAE@PAVCEngineSimulationBase@@@Z | home self ??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulatio
+stand-in 00bcfde0 -> 00b82330 ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXIABUSimulationPoint | home self ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABUCCountedPointer
+stand-in 00bcfde0 -> 00b817d0 ?AddSimulationInfo@CEngineSimulationManager_Methods@@QAEXABUSimulation | home self ?AddSimulationInfo@CEngineSimulationManager@@QAEXABV?$CIVCountedPointe
+CALLTARGETS C_IPRIM_2: 70 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

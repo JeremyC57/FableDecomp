@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090_test.cpp: 1 declarations added to the local model of CEngineInternalPrimitive2DStaticMesh, which has a shared header
+NOTE	rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0_test.cpp: 1 declarations added to the local model of CEngineInternalPrimitive2DStaticMesh, which has a shared header
+NOTE	rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionGroup (engine/CEngineInternalPrimitiveOcclusionGroup.h)

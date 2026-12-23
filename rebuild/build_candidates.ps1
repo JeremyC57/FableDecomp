@@ -196086,7 +196086,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bebe90'
-        Module = 'CKeyedBuffer_00bebe90'
+        Module = 'CEngineInternalPrimitiveMorphInfo'
         Source = '00/be/CKeyedBuffer00bebe90_Assign_00bebe90.cpp'
         TestSource = '00/be/CKeyedBuffer00bebe90_Assign_00bebe90_test.cpp'
         PassPattern = '00bebe90_TEST PASS'
@@ -240242,6 +240242,7 @@ $catalog = @(
         Module = 'CEngineInternalPrimitiveGroup'
         Source = '00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0.cpp'
         TestSource = '00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT119'
         PassPattern = '00bc5ff0_TEST PASS'
     }
     [pscustomobject]@{
