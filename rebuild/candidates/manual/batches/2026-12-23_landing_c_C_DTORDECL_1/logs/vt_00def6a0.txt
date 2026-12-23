@@ -1,0 +1,12 @@
+00def6a0.obj ??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@ retail 012ddf3c slots 1 BAD notes 0
+  BOUND 012ddf3c from the landed bindings; stored by the instruction at 00def6c5
+  0 BAD 00def730 ?v00@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEXXZ want ??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00def760 is a manifest function start
+00def6a0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+00def6a0.obj ??_7CVtable_012c3224@@6B@ retail 012c3224 slots 1 BAD notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 BAD 00cdebf0 ?v00@CVtable_012c3224@@UAEXXZ want ??_GCEntityScriptBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+??_7CVtable_012c3224_Root@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

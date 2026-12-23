@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00d02b80   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d02b80   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d02b80   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d02b80   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d02b80   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d02b80   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d02b80   RELOCATION_MATCH PASS   Main
+00def6a0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00def6a0   RELOCATION_MATCH PASS   CSP_UndeadTrigger
+
+WINS: 2
+  00d02b80 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardInner::?Main@CGate1GuardInner@CQ_BanditCampScript@NScript@@EAEXXZ
+  00def6a0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00d37530   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d37530   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d37530   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d37530   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37530   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d37530   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d37530   RELOCATION_MATCH PASS   Main
+00e1b1f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00e1b1f0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e1b1f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e1b1f0   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1b1f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e1b1f0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e1b1f0   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00d37530 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+  00e1b1f0 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CHKC_VillagerScreamer::?Main@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00dc3fc0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00dc3fc0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dc3fc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dc3fc0   WARN SHARED_HEADER_AVAILABLE CQ_OpeningGraveyardSecretPassageScript (engine/CQ_OpeningGraveyardSecretPassageScript.h)
+00dc3fc0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dc3fc0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00dc3fc0   RELOCATION_MATCH PASS   Main
+00e7e640   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00e7e640   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e7e640   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e7e640   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e7e640   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e7e640   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00dc3fc0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CGraveyardDemon::?Main@CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00e7e640 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompCompetitor::?Main@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@EAEXXZ

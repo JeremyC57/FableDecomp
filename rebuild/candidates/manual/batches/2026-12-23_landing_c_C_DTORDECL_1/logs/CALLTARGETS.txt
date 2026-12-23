@@ -1,0 +1,12 @@
+stand-in 00d02b80 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d02b80 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d02b80 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d37530 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d37530 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00dc3fc0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00dc3fc0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e1b1f0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e1b1f0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e7e640 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e7e640 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+CALLTARGETS C_DTORDECL_1: 366 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

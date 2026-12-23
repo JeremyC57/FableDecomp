@@ -1,0 +1,21 @@
+# leaf ?Main@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMovieImpPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7ab0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z
+EQ	EQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+EQ	EQ	006e7b80	b,c	pickany	66	66	n	n	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	68	-	n	n	?DestroyOne@?A0xd2d8bad4@@YAXPAVCScriptGameResourceObjectMovieBase@@@Z
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z

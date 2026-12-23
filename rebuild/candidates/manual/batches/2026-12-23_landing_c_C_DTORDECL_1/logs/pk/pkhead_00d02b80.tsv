@@ -1,0 +1,17 @@
+# leaf ?Main@CGate1GuardInner@CQ_BanditCampScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NEQ	NEQ	00e241b0	b,c	pickany	14	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NEQ	NEQ	00cdf160	b	pickany	39	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMovieImpPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ
+NEQ	NEQ	006e7bd0	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
