@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gen_cut.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <objects> --coff coff.tsv --alias <alias folder>
-              --vft <census folder> --libnames names.tsv --dropped dropped.txt [--loose <vendor .obj> ...] [--pdb <file.pdb> ...] --out <dir>
+              --vft <census folder> --libnames names.tsv --libs imports.rsp [--lib <library> ...] --dropped dropped.txt [--loose <vendor .obj> ...] [--pdb <file.pdb> ...] --out <dir>
               [--only <objects.txt>] [--jobs N]
 Rows that share a name, and names without a home whose copies differ, are handled here too, in the build copies only.
 A name that has a home keeps only the home's definition, so that the order of the objects does not matter for it. Of names without a
@@ -36,12 +36,17 @@ Functions without a home whose copies differ (in bytes, in what they call, or be
 as cl compiles a static function. Uses in objects that have no copy are open then (private.tsv). Tables are not touched.
 Functions without a home whose copies are all equal, but of which an object holds one as `no duplicates` (written outside a class, so not inline):
 link.exe refuses the second one (LNK2005). Every copy gets the selection `any`, as an inline function has it (duplicates.tsv).
+A function that an object defines and an import library too (`X` beside `__imp_X`) is refused the same way and becomes private. A use of a name that a library has and names.tsv
+does not list goes to the row at its retail address: an alias would have no effect, link.exe takes the library's function.
+Every use of a copy that is taken out for an alias is written over to the home's name, so that nothing but the home can answer it. At the end the finished objects are read again, and
+each such use is followed as link.exe does it: one that does not end at the home is an error (stray.tsv).
+An object that orders an export (dllexport) loses the order when retail exports nothing (exports.tsv).
 
 Writes cut.tsv (object, name, kind, home), obj/ (the changed objects), vft.obj, alias.rsp, objs.txt (every object of the link, in order),
 tables_written.tsv, tables_open.tsv, tables_norightcopy.tsv (every table that no object has right, for repairing the rows: the object
 that comes closest and its first wrong slot; names and addresses only, so it can be committed), shared.tsv (names that several rows claim), moved.tsv (every use of
 such a name: where it goes, or why it stays open), private.tsv (the private functions: copies, why, objects that need one and have none),
-duplicates.tsv (functions with equal copies that link.exe would refuse: copies, the objects that hold one as `no duplicates`)."""
+exports.tsv, duplicates.tsv (functions with equal copies that link.exe would refuse: copies, the objects that hold one as `no duplicates`)."""
 import argparse
 import bisect
 import collections
@@ -108,7 +113,7 @@ def other(o, ob, got, ps, k, ra, s, rt, n, covers):
         return None
     r = "%08x" % t
     goal = G["to"].get(r)
-    if not goal or r in covers and s[1] > 0 and L.blank(s[0]) == L.blank(G["self"].get(r, "")) or s[3] != 3 and goal in (n, G["alias"].get(n)):
+    if not goal or r in covers and s[1] > 0 and L.blank(s[0]) == L.blank(G["self"].get(r, "")) or s[3] != 3 and (goal == n or goal == G["alias"].get(n) and n not in G["offered"]):
         return None
     if s[1] > 0 and (s[3] == 3 or n not in G["home"] and n not in G["alias"]) and any(x[1] == t and x[4] is None for x in got.get((s[1], s[2]), ())):
         return None                                      # the object's own copy has retail's bytes
@@ -152,7 +157,7 @@ def moves(o, ob):
 
 
 def write(job):
-    o, names, words, own, private, to, pub, more = job
+    o, names, words, own, private, to, pub, more, bind = job
     b = open(f'{G["objdir"]}/{o}.obj', "rb").read()
     ob, n = L.Obj(b), 0
     for i, w in ob.weak.items() if private else ():      # a weak name whose default is private: link.exe finds no definition (tested)
@@ -162,14 +167,67 @@ def write(job):
                     if si == i:
                         to[(k, ra)] = ob.syms[i][0]
                         n += 1
+    for k in range(1, len(ob.secs) + 1) if bind else ():                    # the name of a copy that goes: its uses name the home instead
+        for ra, si, _ in ob.relocs(k):
+            if (k, ra) not in to and ob.weak.get(si, ob.syms[si][0]) in bind:
+                to[(k, ra)] = bind[ob.syms[si][0]]
     try:
         if to or own or private or pub or more:
             b = coffedit.edit(b, own, to, private, public=pub, select={n: 2 for n in more})
-        c = coffedit.cut(b, names, words)
+        c = coffedit.cut(b if G["exports"] else coffedit.silent(b), names, words)
     except ValueError as e:
         return o, 0, str(e), 0
     open(f'{G["out"]}/obj/{o}.obj', "wb").write(c)
     return o, len(c), "", n
+
+
+def followed(o):
+    """[(name of a copy that was taken out, where a use of it ends now)]: every use in the finished object, read again. `home`, `row` (at the use's own retail address, moves()),
+    `own` (a private copy), `several` (a name of several rows at an address that cannot be read: open until gen_reach.py takes the code out that nothing reaches; check_link.py --reach
+    fails if one is left), `other`, `library`, `open`"""
+    a, b = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read()), L.Obj(open(G["now"][o], "rb").read())
+    want, out = G["cuts"][o], []
+    for k in range(1, len(a.secs) + 1):
+        hit = [(ra, a.weak.get(si, a.syms[si][0]) if a.weak.get(si) in want else a.syms[si][0]) for ra, si, _ in a.relocs(k)]
+        if not any(n in want for _, n in hit) or not b.secs[k - 1][7] and not b.secs[k - 1][3]:              # a section that went with a copy
+            continue
+        pad = b.secs[k - 1][3] - a.secs[k - 1][3]
+        now = {ra - pad: si for ra, si, _ in b.relocs(k)}
+        for ra, n in hit:
+            if n not in want:
+                continue
+            kind, home = want[n]
+            s = b.syms[now[ra]]
+            m, x = b.weak.get(now[ra], s[0]), None
+            if s[1] > 0:
+                x = o
+            else:                                        # as link.exe looks for it: the objects, the libraries, the default of a weak name, the alias
+                for y in (m, s[0]):
+                    x = x or G["at"].get(y) or ("library" if y in G["offered"] or y in G["given"] else None)
+                x = x or next((G["at"].get(G["alias"][y]) or ("library" if G["alias"][y] in G["given"] else None) for y in (m, s[0]) if y in G["alias"]), None)
+            mv = G["went"].get((o, k, ra))
+            if x == "library" and (home == "vendor object" or kind == "alias" and home in G["given"]):
+                r = "home"
+            elif x is None or x == "library":
+                r = x or ("several" if n in G["shared"] else "open")
+            elif kind == "alias":
+                r = "home" if x == G["at"].get(home) else "other"
+            else:
+                r = "home" if x in home.replace("vft.obj", "vft").split() else "other"
+            if mv and r in ("home", "other"):
+                r = "row" if x == G["at"].get(mv) else "other"
+            elif r == "other" and x == o and s[3] == 3:
+                r = "own"
+            out.append((kind, n, r, x or "", "%x" % ra, k))
+    return o, out
+
+
+def defined(p):
+    return os.path.basename(p)[:-4], [s[0] for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2]
+
+
+def orders(o):
+    return o, [x[2] for x in coffedit.exports(open(f'{G["objdir"]}/{o}.obj', "rb").read())]
 
 
 def letters(b):
@@ -179,8 +237,9 @@ def letters(b):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for x in ("exe", "root", "rows", "self", "objdir", "coff", "alias", "vft", "libnames", "dropped", "out"):
+    for x in ("exe", "root", "rows", "self", "objdir", "coff", "alias", "vft", "libnames", "libs", "dropped", "out"):
         ap.add_argument("--" + x, required=True)
+    ap.add_argument("--lib", action="append", default=[])
     ap.add_argument("--loose", action="append", default=[])
     ap.add_argument("--pdb", action="append", default=[])
     ap.add_argument("--only")
@@ -261,6 +320,7 @@ def main():
             alias[x] = alias[y]
     # functions without a home whose copies differ
     G["alias"] = alias
+    G["offered"] = L.lib_index(a.libs, a.lib) - libs     # an alias of such a name has no effect: link.exe takes the library's function
     vn = tsv(f"{a.vft}/vft_names.tsv")
     length = {q[0]: int(q[4] or 0) for q in tsv(f"{a.vft}/vft_copies.tsv") if q[2]}
     G["vaddr"] = {q[0]: (int(q[1], 16), length[q[0]]) for q in vn if q[1] and " " not in q[1] and q[0] in length}
@@ -276,6 +336,10 @@ def main():
                 calls[n] |= c
                 where[n].append(o)
     private = {n: "copies differ" for n, v in forms.items() if len(v) > 1}
+    for n in sorted({n[6:] for n in libs if n.startswith("__imp_")} & set(D) - libs):
+        if n in H or n in alias:
+            sys.exit(f"{n}: a landed row and an import library have it")
+        private[n], where[n] = "an import library defines it too", D[n]
     user = collections.defaultdict(set)
     for n, c in calls.items():
         for x in c:
@@ -397,15 +461,26 @@ def main():
             priv[o].add(n)
         need[n] -= set(where[n])
     moved = [x if not x[3].startswith("__lkvft_") else x[:3] + (goes.get(x[3], x[4]),) + x[4:] for x in moved]
+    G["exports"] = pe.dirs[0][1]
+    with ctx.Pool(a.jobs) as p:
+        export = {o: x for o, x in p.imap(orders, objs, chunksize=200) if x and not G["exports"]}
+    with open(f"{a.out}/exports.tsv", "w", encoding="utf-8") as f:
+        f.write("object\torder\n" + "".join(f"{o}\t{y}\n" for o, x in sorted(export.items()) for y in x))
     to, pub = collections.defaultdict(dict), collections.defaultdict(dict)
     for x in moved:
         to[x[0]][x[1:3]] = x[3]
     for r in {x[5] for x in moved if x[3] == L.own_name(x[5] or "0")} | {L.own_row(s) for x in made for s in x[4] if L.own_row(s)}:
         if r in open_:
             pub[open_[r][0]][open_[r][1]] = L.own_name(r)
+    bind = {o: {n: h for n, (k, h) in v.items() if k == "alias"} for o, v in cut.items()}
+    bind = collections.defaultdict(dict, {o: v for o, v in bind.items() if v})
+    for l in open(a.coff, encoding="latin-1"):           # and a name that an object only uses, when a library has it as well: the alias would have no effect
+        q = l.split("\t", 3)
+        if q[1] == "U" and q[0] in inlink and q[2] in alias and q[2] in G["offered"]:
+            bind[q[0]][q[2]] = alias[q[2]]
     only = set(open(a.only).read().split()) if a.only else None
-    jobs = [(o, set(cut.get(o, ())), words.get(o, set()), rename.get(o, {}), priv.get(o, set()), to.get(o, {}), pub.get(o, {}), alike.get(o, set())) for o in objs
-            if (o in cut or o in words or o in rename or o in priv or o in to or o in pub or o in alike) and (only is None or o in only)]
+    jobs = [(o, set(cut.get(o, ())), words.get(o, set()), rename.get(o, {}), priv.get(o, set()), to.get(o, {}), pub.get(o, {}), alike.get(o, set()), bind.get(o, {})) for o in objs
+            if (o in bind or o in cut or o in words or o in rename or o in priv or o in to or o in pub or o in alike or o in export) and (only is None or o in only)]
     size, failed, weak = 0, [], 0
     with ctx.Pool(a.jobs) as p:
         for o, n, e, w in p.imap(write, jobs, chunksize=100):
@@ -454,6 +529,24 @@ def main():
     with open(f"{a.out}/objs.txt", "w") as f:
         f.writelines((f"{a.out}/obj/{o}.obj" if o in done else f"{a.objdir}/{o}.obj") + "\n" for o in objs)
         f.write(f"{a.out}/vft.obj\n")
+    # every use of a copy that was taken out must end at its home
+    G["now"] = {os.path.basename(p)[:-4]: p for p in open(f"{a.out}/objs.txt").read().split()}
+    G["at"], G["given"], G["cuts"] = {}, libs | vendor, cut
+    G["went"] = {x[:3]: x[3] for x in moved if x[3] != x[4]}
+    end, stray = collections.Counter(), []
+    with ctx.Pool(a.jobs) as p:
+        for o, ns in p.imap(defined, G["now"].values(), chunksize=200):
+            for n in ns:
+                G["at"].setdefault(n, o)
+    with ctx.Pool(a.jobs) as p:
+        for o, xs in p.imap(followed, sorted(o for o in cut if o in done), chunksize=100):
+            for kind, n, r, x, ra, k in xs:
+                end[r] += 1
+                if r in ("other", "library", "open"):
+                    stray.append((o, str(k), ra, kind, n, r, x))
+    with open(f"{a.out}/stray.tsv", "w", encoding="utf-8") as f:
+        f.write("object\tsection\toffset\tkind\tname\tends_at\tobject_there\n")
+        f.writelines("\t".join(x) + "\n" for x in stray)
     by = collections.defaultdict(list)
     for x in moved:
         by[(x[0], x[4])].append(x)
@@ -474,10 +567,14 @@ def main():
     print(f"private functions {len(private)} ({', '.join(f'{x} {y}' for x, y in k.most_common())}), copies {sum(len(where[n]) for n in private)}, "
           f"needed by an object without a copy {sum(bool(need[n]) for n in private)}; "
           f"uses of a weak name that go straight to the private function {weak}")
-    print(f"functions with equal copies that link.exe would refuse as defined twice {len(double)}, copies that take the selection `any` {sum(map(len, double.values()))}")
+    print(f"functions with equal copies that link.exe would refuse as defined twice {len(double)}, copies that take the selection `any` {sum(map(len, double.values()))}; objects that ordered an export {len(export)}")
+    print(f"uses of the names of copies that were taken out {sum(end.values())}: at the home {end['home']}, at the row of the use's own retail address {end['row']}, at a private copy of the object {end['own']}, "
+          f"at another object {end['other']}, at a library {end['library']}, open {end['open']}, open because several rows have the name {end['several']}")
+    for x in stray[:20]:
+        print("  ends elsewhere:", *x)
     for x in failed[:20]:
         print("  not changed:", *x)
-    return 1 if failed else 0
+    return 1 if failed or stray else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1989 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index 364ab13..10eedf4 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -17,11 +17,11 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
+ | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
+ | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
+-| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private, and the tables no object has right are written from the exe |
++| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private (also a function that an import library defines too), an order to export something is taken out, and the tables no object has right are written from the exe |
+ | `coffedit.py`, `pdbslots.py` | its COFF writer; slot counts of class tables from a PDB |
+ | `check_link.py` | plays the link from the objects on disk and follows every use to its function; `--map` compares with the real linker |
+ | `test_cut.py` | the real linker on a few objects before and after the cut, and two deliberate mistakes |
+-| `test_names.py` | the real linker on shared names and private functions, and deliberate mistakes: two rows by one name in one object, a use of the wrong row, a shared name that keeps a definition, a private function needed from outside |
++| `test_names.py` | the real linker on shared names and private functions, and deliberate mistakes: two rows by one name in one object, a use of the wrong row, a shared name that keeps a definition, a private function needed from outside, a function defined twice, an export |
+ | `gen_dropped.py` | objects to leave out because a library member gives the same code: by rule, with the `lib_verify.py` proof per object |
+ | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
+ | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
+@@ -40,11 +40,14 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
+ | `test_open_report.py` | the kit and claim columns on a made-up tree |
+ | `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
+-| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
+-| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
++| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases begins, and gives the objects short names while it does (see "Link time") |
++| `test_run_link.py` | the same objects linked with their paths and through `run_link.py`: equal exe, map and messages |
++| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads: a function by its place or its whole body, a text, table or variable by all its bytes |
+ | `exe_size.py` | what the exe consists of: landed rows, private copies, other copies, data, each split into reached and not reached |
+ | `gap_words.py` | the words between the variables of data.obj that are zero in the build and look like an address in retail: what they belong to, and whether reached code uses it |
+-| `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
++| `test_exe.py` | ten deliberate mistakes in copies of the linked exe |
++| `row_data.py` | one row's object, its address and Fable.exe: the texts, constants, exception types, jump tables and read-only data that the row's code points at, against retail (0.1 s a row; `--all` for a probe folder) |
++| `test_row_data.py` | ten deliberate mistakes in copies of objects; `row_data.py` must report each at its place |
+ | `test_lists.py` | `gap_words.py` and `exe_size.py` on cases whose answer is known |
+ | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
+ | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
+@@ -100,9 +103,10 @@ python3 $G/gen_alias.py $COMMON --uses $OUT/uses_all.tsv --defined --unresolved
+ python3 $G/check_alias.py $FABLE_ROOT $LP/rows.tsv $CENSUS $OUT/alias/names_alias.tsv
+ python3 $G/vft_census.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/alias/names_alias.tsv $OUT/check/names.tsv $FABLE_ROOT $OUT/vft \
+   --dropped $OUT/dropped/dropped.txt $LOOSE                                # reads coff.tsv beside rows.tsv
+-python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv \
++LIBS="--libs $OUT/libs/imports.rsp --lib $FABLE_VS2003_LIB/oldnames.lib --lib $UUID"
++python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv $LIBS \
+   --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 170 MB of objects
+-python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LOOSE \
++python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LIBS $LOOSE \
+   --dropped $OUT/dropped/dropped.tsv --out $OUT/link                       # add --map link.map after a real link
+ python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
+ python3 $G/test_cut.py --objdir $LP/obj --cut $OUT/cut --link $FABLE_VC71/bin/link.exe --work <work folder> \
+@@ -121,7 +125,7 @@ REACH="$COMMON --objdir $LP/obj --libnames $OUT/check/names.tsv --dropped $OUT/d
+ python3 $G/gen_reach.py $REACH --objs $OUT/vars/objs.txt --alias $OUT/cut/alias.rsp --list --out $OUT/list        # changes nothing
+ python3 $G/gen_data.py $COMMON --unreached $OUT/list/functions.tsv --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
+   --vars $OUT/vars --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
+-DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
++DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv $LIBS"
+ python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --vars $OUT/vars/vars.tsv --out $OUT/check_data
+ python3 $G/test_vars.py --link $FABLE_VC71/bin/link.exe --work <work folder> --cut $OUT/cut --made $OUT/vars <the arguments of check_data.py>
+ python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py> \
+@@ -222,9 +226,25 @@ and stays open. Checked 2026-12-23 (39 blocks, none refused):
+ Seven variables of FableWin.pdb carry a wrong type record (listed in `test_small.py`), so their size from the PDB is wrong too; none is a name the link needs.
+ 
+ All of the above in one call: `chain.sh` (its head names the variables), `chain.sh tests` for the test programs. A probe folder is made by `../probe/build_objs.py` and
+-`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. carry.sh is not proven yet: carry.py passes its test on a made-up repository, but the
+-script has not carried a real snapshot. Until one has been carried and compared, build a new folder instead.
++`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. It is proven on a real case: from fa48c665c6
++to d9be0fb1ba 509 of 55,371 objects were compiled again; of 420 kept ones that were compiled for the test none differed.
+ 
+ Names that need no kit any more: the vendor data above; `?gSkinIME@@3UIMEUI_APPEARANCE@@A` (its class in the PDBs says that the word 0x00404040 is a colour, not an address);
+ `?ApplyFilterOrder2_quad@CReverbFnsSSE@@...` (the member `ReverbFns_SSE.obj` of the CODA library is proven for this function and cut down to it, because its other
+ functions are landed rows); a library member is always cut down to the proven names.
++
++## Link time
++
++link.exe 7.10 compares the name of each new object with the names of all earlier ones. With full paths that share their first 130 or so letters the reading grows with
++the square of the number of objects and takes more than two hours for the whole link. `run_link.py` therefore links through names of four letters that differ from the
++first one on (hard links, same files, same order) and puts the real names back into the log and the map. Processor seconds until the linker stops at its open names, first objects of the link:
++
++| Objects | Full paths | `o\<address>.obj` | Address backwards |
++|---|---|---|---|
++| 1,000 | 3.2 | 0.5 | |
++| 2,000 | 12.3 | 1.5 | |
++| 4,000 | 46 | 5.5 | 1.9 |
++| 8,000 | | 14.5 | 7.0 |
++| 16,000 | | | 30 |
++
++The 9,730 aliases cost nothing that can be measured (4.9 against 3.2 s at 1,000 objects, 12.0 against 12.3 s at 2,000).
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+old mode 100755
+new mode 100644
+index b4208eb..ba9db79
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -8,13 +8,16 @@
+ #   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
+ #   All paths absolute. Stops at the first step that fails.
+ #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
+-#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
++#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs; it only reports, so the chain goes on when it fails and says so at the end. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+ #   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
+ #   SITES     list of places (WRONG_BODY.tsv) for which check_copies.py states the verdict
+ # `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
+ # `tests` runs the test programs on an existing $OUT, one after the other.
+ set -u -o pipefail
+-mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
++# bash reads a script while it runs: an edit during a run would change the run. So it goes on in a copy of its own.
++if [ -z "${CHAIN_HOME:-}" ]; then c=$(mktemp) && cp "$0" "$c" && CHAIN_HOME=$(cd "$(dirname "$0")" && pwd) exec bash "$c" "$@"; exit 1; fi
++trap 'rm -f "$0"' EXIT
++mkdir -p "$OUT"; G=$CHAIN_HOME; O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
+ STUBS=strmbase-dxsdk-sum2004                                                         # its landed stubs in rows.tsv
+ LINKEXE=$FABLE_VC71/bin/link.exe; SYS=$WINEPREFIX/drive_c/windows/system32
+ export PYTHONDONTWRITEBYTECODE=1; unset LINK
+@@ -33,14 +36,14 @@ loose() {
+     done
+   done
+   REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
+-  CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
++  CLINK=("${SRC[@]}" "${NAMES[@]}" "${LIBS[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
+   COPIES=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --cut "$O/cut" --link "$O/link_reach")
+   FADDR=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp")
+   DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
+         --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
+-  CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
++  CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${LIBS[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
+ }
+-COFF=(--coff "$LP/coff.tsv"); OBJ=(--objdir "$LP/obj"); NAMES=(--libnames "$O/check/names.tsv"); DROP=(--dropped "$O/dropped/dropped.txt"); DROPT=(--dropped "$O/dropped/dropped.tsv")
++COFF=(--coff "$LP/coff.tsv"); OBJ=(--objdir "$LP/obj"); NAMES=(--libnames "$O/check/names.tsv"); LIBS=(--libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID"); DROP=(--dropped "$O/dropped/dropped.txt"); DROPT=(--dropped "$O/dropped/dropped.tsv")
+ PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}" --pdb-exe "$PDBDIR/FableWin.exe")
+ CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
+        --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
+@@ -50,9 +53,10 @@ export FABLE_VENDOR_OBJ=$O/vendor/cache
+ loose
+ if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
+   E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
+-  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
+-  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"
+-    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; exit; fi
++  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${LOOSE[@]+"${LOOSE[@]}"} --gaps "$O/data/gaps.tsv" ${PARTIAL:-})
++  if [ "$1" = exetests ]; then TESTS=1; TAIL=${TAIL:-90}; py test_exe --work "$E/test" "${CE[@]}"
++    py test_run_link --link "$LINKEXE" --objs "$E/objs_sorted.txt" --rsp "$E/exe.rsp" --work "$E/test"
++    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit; fi
+   py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
+   LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
+   TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
+@@ -77,6 +81,7 @@ if [ "${1:-}" = tests ]; then
+   py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
+   py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
+   py test_open_report
++  py test_row_data "${OBJ[@]}" --rows "$LP/rows.tsv" --self "$LP/self.tsv" --exe "$FABLE_EXE" --work "$W/trd"
+   py test_addresses "${FADDR[@]}"
+   py test_lists --work "$W/tli" --data "$O/data" "${FADDR[@]}"
+   py test_copies --work "$W/tcopies" "${COPIES[@]}"
+@@ -89,7 +94,7 @@ py uses "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "+$O/unres_names.tx
+ py gen_implibs --exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --out "$O/libs" --libdir "$FABLE_VS2003_LIB" --libdir "$FABLE_VC71/lib" \
+   --ordinals "$SYS/wsock32.dll" --ordinals "$SYS/oleaut32.dll"
+ TAIL=2 LABEL="check_implibs, for the vendor objects" py check_implibs "${CHECK[@]}" --out "$O/check" --link "$LINKEXE"
+-py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --names "$O/check/names.tsv" --out "$O/vendor"
++py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --names "$O/check/names.tsv" --not "$STUBS" --out "$O/vendor"
+ LABEL="gen_vendor_objs, stubs" py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --stubs "$STUBS" --rows "$LP/rows.tsv" --out "$O/strmbase"
+ tail -n +2 "$O/strmbase/vendor.tsv" | cut -f2 > "$O/strmbase/vendor.stubs"
+ loose
+@@ -97,7 +102,7 @@ py check_implibs "${CHECK[@]}" ${VLIB[@]+"${VLIB[@]}"} --out "$O/check" --link "
+ py gen_dropped "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --members "$O/check/members.tsv" ${WHOLE[@]+"${WHOLE[@]}"} --out "$O/dropped"
+ py gen_alias "${SRC[@]}" --uses "$O/uses_all.tsv" --defined --unresolved "$UNRES" "${COFF[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --out "$O/alias"
+ py vft_census "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "$O/alias/names_alias.tsv" "$O/check/names.tsv" "$R" "$O/vft" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"}
+-py gen_cut "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --alias "$O/alias" --vft "$O/vft" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} \
++py gen_cut "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --alias "$O/alias" --vft "$O/vft" "${NAMES[@]}" "${LIBS[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} \
+   --pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/Ego_d.pdb" --pdb "$PDBDIR/FableWin.pdb" --out "$O/cut"
+ LABEL="check_link after the cuts" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/cut/objs.txt" --alias "$O/cut/alias.rsp" --out "$O/link"
+ py gen_vars "${SRC[@]}" "${OBJ[@]}" --cut "$O/cut" "${PDB2[@]}" --out "$O/vars"
+@@ -110,8 +115,8 @@ py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp"
+ LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
+ py check_data "${CDATA[@]}" --out "$O/check_data"
+ if [ -n "${BEFORE:-}" ]; then
+-  TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
+-    --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
++  TESTS=1 TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
++    "${COFF[@]}" --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
+ fi
+ py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
+ py gap_words --data "$O/data" "${FADDR[@]}" --out "$O/gap_words.tsv"
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+index 887d9a2..929e937 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+@@ -105,14 +105,16 @@ def means(n, t):
+ 
+ 
+ def right(n, t):
+-    """does the link give the function at t to a use of n: the name means it, and the object that supplies the name is the home of that row (or a library)?"""
+-    return means(n, t) and (n in G["given"] if n not in G["defined"] else G["defined"][n] == G["homeof"].get(t))
++    """does the link give the function at t to a use of n: the name means it, and the object that supplies the name is the home of that row (or a library, or a vendor object
++    whose function a landed row proves at t)?"""
++    d = G["defined"].get(n)
++    return n in G["claims"].get(t, ()) if d in G["loose"] else means(n, t) and (n in G["given"] if d is None else d == G["homeof"].get(t))
+ 
+ 
+-def taken(o, x, t):
++def taken(o, x, t, own=False):
+     """the object whose copy of x the linker gives to a use in object o has retail's bytes at t: o itself for a private name, else the one that defines it. A name with a
+-    home row must come from the home or from o itself"""
+-    d = o if x in G["private"] else G["defined"].get(x)
++    home row must come from the home or from o itself. own: x is a static of o"""
++    d = o if own or x in G["private"] else G["defined"].get(x)
+     if d is None or d != o and L.blank(x) in G["homes"] and d not in G["loose"]:
+         return False
+     if (d, x, t) not in TAKEN:
+@@ -147,6 +149,9 @@ def callers(o):
+                 to = G["moved"].get((o, sec, ra))
+                 if to:
+                     v = ("settled", "moved to the row") if right(to, r) else ("fault", f"moved to {to}, which is not the function there")
++                elif s[1] > 0 and s[3] == 3 and x not in G["private"]:                      # a static: no other object can supply it
++                    v = ("settled", "its own name") if means(x, r) and G["homeof"].get(r) == o else \
++                        ("settled", "a static with retail's bytes") if taken(o, x, t, True) else ("settled", "in a copy that the linker leaves out") if kind != "row" and nm not in fin else ("fault", "the static of " + o)
+                 elif right(x, r):
+                     v = "settled", "its own name"
+                 elif x in G["alias"] and x not in G["defined"] and right(G["alias"][x], r):
+@@ -208,7 +213,8 @@ def main(argv=None):
+     G["loose"] = {os.path.basename(p)[:-4] for p in a.loose}
+     G["path"], G["homes"] = {os.path.basename(p)[:-4]: p for p in paths + a.loose}, {L.blank(n) for n in G["self"].values()}
+     G["defined"], G["given"] = {n: x[0] for n, x in g.first.items()}, gen_reach.library(a.libnames, a.dropped, a.loose)
+-    G["moved"] = {(q[0], int(q[1]), int(q[2], 16)): q[3] for q in tsv(f"{a.cut}/moved.tsv") if q[3]}
++    # an empty `goes_to` of a row's use: the same name, which gen_cut.py made external there
++    G["moved"] = {(q[0], int(q[1]), int(q[2], 16)): q[3] or q[4] for q in tsv(f"{a.cut}/moved.tsv") if q[3] or q[6] == "row at the use's own address"}
+     size = {q[0].lower(): q[2] for q in tsv(f"{a.root}/rebuild/oracles/auto-re-candidates.tsv")}
+     # 1. private copies
+     P = collections.defaultdict(list)
+@@ -244,8 +250,9 @@ def main(argv=None):
+     n, out = collections.Counter(), []
+     asked = [l.split("\t") for l in open(a.sites, encoding="utf-8").read().splitlines()] if a.sites else [[]]
+     col, sites = {x: i for i, x in enumerate(asked[0])}, collections.defaultdict(list)
+-    site = lambda q: int(q[col["call_site"]][:8], 16) if re.match(r"[0-9a-f]{8}", q[col["call_site"]]) else 0
+-    G["sites"] = {site(q) for q in asked[1:]} - {0}
++    # `<address>` is a call or jump, its use one byte behind; `<address>(addr)` the use itself; several with spaces
++    places_of = lambda q: [int(x, 16) + (not more) for x, more in re.findall(r"\b([0-9a-f]{8})(\(addr\))?", q[col["call_site"]])]
++    G["sites"] = {x for q in asked[1:] for x in places_of(q)}
+     drop = {q[0] for q in tsv(a.dropped) if q[4] == "left out"}
+     objs = [o for o in L.link_set(L.read_rows(a.rows), a.objdir, G["self"])[0] if o not in drop]
+     with ctx.Pool(a.jobs) as p:
+@@ -274,14 +281,17 @@ def main(argv=None):
+         with open(f"{a.out}/sites.tsv", "w", encoding="utf-8") as f:
+             f.write("caller\tcall_site\tname_bound\tretail_address\tclass\tresult\twhy\tobject\tfinal_link\n")
+             for q in asked[1:]:
+-                xs = [x for x in sites.get(site(q), ()) if x[3] == q[col["retail_address"]]]
+-                xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
+-                x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
+-                c = q[col["class"]] if "class" in col else ""
+-                w = wrong.get((x[0], q[col["call_site"]][:8]), [""] * 7)[6] if x else ""
+-                k[(c, "not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link")] += 1
++                each, c = [], q[col["class"]] if "class" in col else ""
++                for y in places_of(q) or [0]:
++                    xs = [x for x in sites.get(y, ()) if x[3] == q[col["retail_address"]]]
++                    xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
++                    x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
++                    w = wrong.get((x[0], "%08x" % y), [""] * 7)[6] if x else ""
++                    each.append((("not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link"), x, w))
++                    k[(c, each[-1][0])] += 1
++                _, x, w = min(each, key=lambda e: e[0] == "settled")          # the first place that is not settled stands for the line
+                 f.write("\t".join((q[col["caller"]], q[col["call_site"]], q[col["name_bound"]], q[col["retail_address"]], c, *((x[4], x[5], x[0]) if x else ("not read", "", "")), w)) + "\n")
+-        print(f"   given places {len(asked) - 1}: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
++        print(f"   given places {sum(k.values())} in {len(asked) - 1} lines: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
+     # 3. class tables
+     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
+     where = {os.path.basename(p)[:-4]: p for p in paths}
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
+index 9c469e5..466eef0 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """check_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
+-                --data <data.obj> --libnames names.tsv [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
++                --data <data.obj> --libnames names.tsv --libs imports.rsp [--lib <library> ...] [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
+                 --out <folder> [--layouts <layouts.tsv>] [--jobs N]
+ Checks the data object of gen_data.py against retail. It reads data.obj, objs.txt and alias.rsp as they are on disk, never the lists of the
+ generator, and plays the link (check_link.py) to see which definition every name gets.
+@@ -83,8 +83,9 @@ def local(p):
+ 
+ def arguments(argv):
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "out"):
++    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "libs", "out"):
+         ap.add_argument("--" + x, required=True)
++    ap.add_argument("--lib", action="append", default=[])
+     ap.add_argument("--loose", action="append", default=[])
+     ap.add_argument("--pdb", action="append", default=[])
+     ap.add_argument("--pdb-exe")
+@@ -109,6 +110,7 @@ def collect(a):
+     G["slots"] = {q[0]: int(q[-1].split(" slot ")[1][:8], 16) for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:])
+                   if q[2] == "resolved" and " slot " in q[-1]}
+     G["vendor"] = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
++    G["offered"] = L.lib_index(a.libs, a.lib) - G["libs"] - L.loose_names([a.data])       # what link.exe would take from a library although nobody asked
+     G["weak"], defs, inner = {}, collections.defaultdict(list), []
+     with ctx.Pool(a.jobs) as p:
+         for path, (d, u, w, al) in zip(paths, p.imap(C.scan, paths, chunksize=200)):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py
+index f81de49..1de1e9c 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py
+@@ -1,18 +1,23 @@
+ #!/usr/bin/env python3
+ """check_exe.py --built build.exe --map build.map --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs_sorted.txt of
+-             gen_exe.py> --out <folder> [--partial] [--jobs N]
++             gen_exe.py> [--loose <vendor .obj> ...] [--gaps gaps.tsv of gen_data.py] --out <folder> [--partial] [--jobs N]
+ The linked exe against retail, read from the two files. Nothing of the link's play (check_link.py) is used, only the linker's map and the retail address of each proven place:
+   header      machine, base, alignments, versions, subsystem, stack, heap, no relocations; the entry point is the row at retail's entry
+   resources   type, name, language and bytes of each
+-  imports     nothing that retail does not import (an error); what retail imports and the build does not (listed)
+-  start-up    the table holds retail's functions in retail's order: exactly one pointer each, no other
+-  rows        every landed row with an object stands in the exe, with retail's bytes outside its relocations
+-  uses        each relocation of every proven place, where it leads in the exe and in retail: a function must be the row at retail's address, or a copy that is proven to be that function (bytes here, its uses in this list); any other address of retail must
+-              always be the same address of the build (texts and constants of the compiler may be several times there, with the same content)
+-  values      the word at each data address that code uses: equal to retail's, or an address in both, or zero in both
+-Lists in --out: rows.tsv, uses.tsv, values.tsv (names and addresses only). --partial: an exe of some objects, for tests: missing rows, imports and pointers are counted, no error.
+-Exit 1 on an error."""
++  imports     nothing that retail does not import (an error); what retail imports and the build does not (listed); an export directory only if retail has one
++  start-up    the linker's own table (___xc_a to ___xc_z) holds retail's functions in retail's order: exactly one pointer each, no other
++  rows        every landed row stands in the exe, with retail's bytes outside its relocations; a library function comes from its library: its member is compared
++  uses        each relocation of every proven place, where it leads in the exe and in retail. To a function: the row at retail's address, or a function that is equal to
++              retail's in its bytes and in everything it uses (e.g. a destructor that the compiler writes beside a constructor, or two functions of one body). To data:
++              the whole text, table or variable, from its first byte to its end, must hold what retail holds there: equal numbers, and addresses that mean the same.
++              A variable that code can change must be one in both: not two for one of retail's, nor one for two.
++Lists in --out: rows.tsv, uses.tsv (wrong ones), by_name.tsv (functions and data of a library that has no proof here: retail always leads to one address and the build, too), values.tsv (data whose content differs, with the first place that does): names and addresses only. --partial: an exe of
++some objects, for tests: missing rows, imports and pointers are counted, no error. Exit 1 on an error.
++--gaps: the words between the variables of data.obj that gen_data.py left zero because retail has an address or the data of another thing there. They are no part of the
++variable before them and are passed over (counted); gap_words.py says what each of them is and which reached code could read it.
++Not seen here: code and data that no proven place uses, and everything that only a running program shows."""
+ import argparse
++import bisect
+ import collections
+ import multiprocessing as mp
+ import os
+@@ -26,6 +31,7 @@ import lkcommon as L
+ import uses as U
+ 
+ G = U.G
++Use = collections.namedtuple("Use", "retail build at place name start here")  # start, here: where the thing the use names begins, in retail and in the build
+ 
+ 
+ def read_map(path):
+@@ -48,72 +54,199 @@ def raw(pe, va, rt):
+     return None if w is None else (va + 4 + w) & 0xFFFFFFFF if rt == 0x14 else w
+ 
+ 
+-def literal(n):
+-    """0, or for a constant that the compiler makes its length in bytes; -1 for a text, which ends with a zero"""
+-    m = re.match(r"__(?:real|xmm|mask)@@?([0-9a-f]+)$", n)
+-    return len(m.group(1)) // 2 if m else -1 if n.startswith("??_C@") else 0
++def image(pe, va, n):
++    """n bytes of the loaded image: what the file does not have is zero"""
++    b = pe.read(va, n)
++    return b + bytes(n - len(b))
+ 
+ 
+-def width(pe, t, us):
+-    """how many bytes the uses of an address prove to belong together: at most a word for a variable"""
+-    k = {u[3] for u in us}
+-    if k == {-1}:
+-        text, step = pe.read(t, 4096), 2 if "@_1" in us[0][4] else 1
+-        return next((i + step for i in range(0, len(text) - step + 1, step) if not any(text[i:i + step])), step)
+-    return max(k) if min(k) > 0 else 1 if t & 1 else 2 if t & 2 else 4
++def bases(o, ob):
++    """{section: where it stands in the build}, from the names that the map has"""
++    out = {}
++    for s in ob.syms.values():
++        if s[1] > 0 and s[3] in (2, 3) and G["at"].get((s[0], o.lower())) is not None:
++            out.setdefault(s[1], G["at"][(s[0], o.lower())] - s[2])
++    return out
++
+ 
++def things(ob, base):
++    """[(address in the build, length, relocated fields, name, can code change it)] of the data"""
++    out = []
++    for k, b in base.items():
++        sec = ob.secs[k - 1]
++        if sec[9] & 0x20 or sec[0].startswith((b".debug", b".drectve")):
++            continue
++        cuts = {}
++        for s in ob.syms.values():
++            if s[1] == k and s[3] in (2, 3):
++                cuts[s[2]] = min(cuts.get(s[2], "~"), s[0])
++        cuts.setdefault(0, "")
++        at, rel = sorted(cuts), [r[0] for r in ob.relocs(k)]
++        for v, e in zip(at, at[1:] + [sec[3]]):
++            if cuts[v].startswith(("??_7", "__lkvft_")):          # gen_cut.py makes the slots of a stand-in class behind retail's last one zero: no slot of a table is zero
++                e = max([r + 4 for r in rel if v <= r < e], default=e)
++            if e > v:
++                out.append((b + v, e - v, tuple(r - v for r in rel if v <= r < e), cuts[v], bool(sec[9] & 0x80000000)))
++    return out
+ 
+-def follow(p):
+-    """(object, [(row, address in the build, bytes equal)], [(retail address, build address, retail's place, function there, length of a compiler's literal, name)],
+-    {(retail address, build address)} of all code with retail's bytes)"""
++
++def follow(p, given=None):
++    """(object, [(row, address in the build, bytes equal)], [Use], [(retail address or None, build address, length, relocated fields)] of its code, things())
++    given: ({function of a library's object: its retail address}, its bytes), for objects that hold no landed row"""
+     o = os.path.basename(p)[:-4]
+-    ob, new, old = L.Obj(open(p, "rb").read()), G["new"], G["pe"]
+-    base = {}
+-    for s in ob.syms.values():                           # where its sections stand in the build
+-        if s[1] > 0 and s[3] in (2, 3) and G["at"].get((s[0], o.lower())) is not None:
+-            base.setdefault(s[1], G["at"][(s[0], o.lower())] - s[2])
+-    got, rel = U.places(o, ob)
+-    rows, uses, done, code = {}, [], set(), set()
++    ob, new, old = L.Obj(given[1] if given else open(p, "rb").read()), G["new"], G["pe"]
++    base = bases(o, ob)
++    if o in ("vft", "data") and not given:
++        return o, [], [], [], things(ob, base)
++    if given:
++        ext = [s for s in ob.syms.values() if s[1] > 0 and s[4]]
++        got = {(s[1], s[2]): [(min([x[2] for x in ext if x[1] == s[1] and x[2] > s[2]] + [len(ob.data(s[1]))]), given[0][s[0]], "library", s[0], None)] for s in ext if s[0] in given[0]}
++        rel = {k: ob.relocs(k) for k in range(1, len(ob.secs) + 1)}
++        own = {"%08x" % t for t in given[0].values()}
++    else:
++        got, rel = U.places(o, ob)
++        own = G["covers"].get(o, ())
++    rows, uses, done, code = {}, [], set(), {}
+     for (sec, off), ps in got.items():
+         if sec not in base:
+             continue
++        data = ob.data(sec)
+         for end, va, kind, nm, bad in ps:
+             if bad is not None:
+                 continue
+-            here, busy = base[sec] + off, set()
++            here, busy, fields = base[sec] + off, set(), []
+             for ra, si, rt in rel[sec]:
+                 if off <= ra < end and rt in (6, 0x14):
+                     busy |= set(range(ra - off, ra - off + 4))
++                    fields.append((ra - off, rt))
+                     if (sec, ra, va) not in done:
+                         done.add((sec, ra, va))
+-                        n = ob.weak.get(si, ob.syms[si][0])
+-                        uses.append((raw(old, va + ra - off, rt), raw(new, here + ra - off, rt), va + ra - off, nm, literal(n), n))
++                        s, add = ob.syms[si], struct.unpack_from("<i", data, ra)[0]
++                        t, x = raw(old, va + ra - off, rt), raw(new, here + ra - off, rt)
++                        uses.append(Use(t, x, va + ra - off, nm, ob.weak.get(si, s[0]), None if t is None else (t - add) & 0xFFFFFFFF, None if x is None else (x - add) & 0xFFFFFFFF))
++                        if s[1] > 0 and x is not None and s[3] == 3:
++                            base.setdefault(s[1], x - add - s[2])
+             a, b = new.read(here, end - off), old.read(va, end - off)
+             r = "%08x" % va
+-            if ob.secs[sec - 1][9] & 0x20 and len(a) == len(b) and all(x == y or i in busy for i, (x, y) in enumerate(zip(a, b))):
+-                code.add((va, here))
+-            if r in G["covers"].get(o, ()):
+-                while a and len(a) > 1 and a[-1] in (0xCC, 0x90) and a[-1] != b[-1]:           # padding behind the function
+-                    a, b = a[:-1], b[:-1]
+-                ok = len(a) == len(b) and all(x == y or i in busy for i, (x, y) in enumerate(zip(a, b)))
++            is_code = ob.secs[sec - 1][9] & 0x20
++            while is_code and len(a) == len(b) > 1 and a[-1] in (0xCC, 0x90) and len(a) - 1 not in busy:     # padding behind the function
++                a, b = a[:-1], b[:-1]
++            ok = len(a) == len(b) and len(a) > 0 and all(x == y or i in busy for i, (x, y) in enumerate(zip(a, b)))
++            if is_code and ok:
++                code[(va, here)] = (va, here, len(a), tuple(fields))
++            if r in own:
+                 rows[r] = here, ok and rows.get(r, (0, True))[1]
+-    return o, [(r, *x) for r, x in rows.items()], uses, code
++    return o, [(r, *x) for r, x in rows.items()], uses, list(code.values()) + functions(ob, base), things(ob, base)
++
++
++def functions(ob, base):
++    """[(None, address in the build, length, relocated fields)] of all code: for functions that no proven place of this object is"""
++    out = []
++    for k, b in base.items():
++        if ob.secs[k - 1][9] & 0x20:
++            at, rel, n = sorted({s[2] for s in ob.syms.values() if s[1] == k and s[4]} | {0}), ob.relocs(k), len(ob.data(k))
++            out += [(None, b + v, e - v, tuple((ra - v, rt) for ra, _, rt in rel if v <= ra < e and rt in (6, 0x14))) for v, e in zip(at, at[1:] + [n]) if e > v]
++    return out
++
++
++class Same:
++    """do an address of retail and one of the build mean the same? Two things that refer to each other are taken as equal until something in them differs: the rounds
++    begin again until no new difference is found."""
+ 
++    def __init__(self, old, new, place, code, data):
++        self.old, self.new, self.place = old, new, place
++        self.code, self.data = {}, {}
++        for c in sorted(code, key=lambda c: c[0] is None):            # the proven ones first: their length is known
++            self.code.setdefault(c[1], c)
++        for d in data:
++            if d[1] > self.data.get(d[0], (0, 0))[1]:
++                self.data[d[0]] = d
++        self.starts = sorted(self.data)
++        self.sure = sorted((c[1], c[0], c[2]) for c in code if c[0] is not None)
++        self.no, self.seen, self.first, self.gap, self.passed = set(), set(), {}, set(), set()
+ 
+-def word(pe, va):
+-    """the word at an address: what the file has, zero behind it"""
+-    b = pe.read(va, 4)
+-    return struct.unpack("<I", b + b"\0" * (4 - len(b)))[0]
++    def thing(self, x):
++        i = bisect.bisect_right(self.starts, x) - 1
++        d = self.data[self.starts[i]] if i >= 0 else None
++        return d if d and x < d[0] + d[1] else None
++
++    def jump(self, pe, va):
++        """the import that a jump at va leads to"""
++        return pe.iat.get(pe.u32(va + 2)) if pe.read(va, 2) == b"\xff\x25" else None
++
++    def address(self, p, q):
++        """True, False, or None when nothing is known about the place in the build"""
++        old, new = self.old, self.new
++        if p in old.iat or q in new.iat:
++            return old.iat.get(p) == new.iat.get(q)
++        a, b = old.region(p), new.region(q)
++        if a is None or b is None:
++            return p == q
++        if b == ".text" and a != ".text":
++            return False
++        if b == ".text":
++            if self.place.get(p) == q:
++                return True
++            i = bisect.bisect_right(self.sure, (q, 1 << 32)) - 1
++            if i >= 0 and self.sure[i][0] < q < self.sure[i][0] + self.sure[i][2] and p - self.sure[i][1] == q - self.sure[i][0]:
++                return True                              # a label at the same place of the same function, for a jump table
++            j, k = self.jump(old, p), self.jump(new, q)
++            if j or k:
++                return j == k
++            return self.body(p, q, self.code[q][2], [f[0] for f in self.code[q][3]], dict(self.code[q][3])) if q in self.code else None
++        d = self.thing(q)
++        if not d:
++            return None
++        r = self.whole((p - (q - d[0])) & 0xFFFFFFFF, d)
++        if not r and q != d[0]:                          # a text inside a larger piece without a name of its own
++            t = image(new, q, 512).split(b"\0")[0]
++            r = len(t) > 1 and all(9 <= c < 127 for c in t) and image(old, p, len(t) + 1) == t + b"\0"
++        return r
++
++    def whole(self, p, d):
++        return self.body(p, d[0], d[1], d[2], {})
++
++    def body(self, p, q, n, fields, kind):
++        if (p, q) in self.no:
++            return False
++        if (p, q) in self.seen:
++            return True
++        self.seen.add((p, q))
++        a, b = bytearray(image(self.old, p, n)), bytearray(image(self.new, q, n))
++        why = None
++        for f in range(-p % 4, n - 3, 4) if self.gap else ():
++            if p + f in self.gap and not any(b[f:f + 4]):
++                a[f:f + 4] = bytes(4)
++                self.passed.add(p + f)
++        for f in fields:
++            t, x = raw(self.old, p + f, kind.get(f, 6)), raw(self.new, q + f, kind.get(f, 6))
++            a[f:f + 4] = b[f:f + 4] = bytes(min(4, n - f))
++            if why is None and self.address(t, x) is False:
++                why = f, "address", t, x
++        if a != b:
++            i = next(i for i in range(n) if a[i] != b[i])
++            if why is None or i < why[0]:
++                w = struct.unpack("<I", image(self.old, p + (i & ~3), 4))[0]
++                y = struct.unpack("<I", image(self.new, q + (i & ~3), 4))[0]
++                why = i, "empty, retail has an address" if not y and self.old.region(w) else "number", w, y
++        if why:
++            self.no.add((p, q))
++            self.first[(p, q)] = why
++            return False
++        return True
+ 
+ 
+ def main(argv=None):
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     for x in ("built", "map", "exe", "root", "rows", "self", "objdir", "objs", "out"):
+         ap.add_argument("--" + x, required=True)
++    ap.add_argument("--loose", action="append", default=[])
++    ap.add_argument("--gaps")
+     ap.add_argument("--partial", action="store_true")
+     ap.add_argument("--jobs", type=int, default=2)
+     a = ap.parse_args(argv)
+     os.makedirs(a.out, exist_ok=True)
++    sys.setrecursionlimit(100000)
+     U.setup(a.objdir, a.rows, a.self, a.exe, None)
+     old, new, errors = G["pe"], L.PE(a.built), []
+     G["new"] = new
+@@ -122,22 +255,40 @@ def main(argv=None):
+     for k, v in G["at"].items():
+         if v is not None:
+             name[v].add(k)
+-    paths = [p for p in open(a.objs).read().split()]
++    say = lambda x: " ".join(sorted(m for m, _ in name[x]))[:100]
+     # header
+     h, k = X.header(a.exe), X.header(a.built)
+     errors += [f"header: {f} is {k[f]}, retail has {h[f]}" for f in h if f != "entry" and h[f] != k[f]]
+-    # rows and uses
+-    place, uses, bad, proven = {}, [], set(), set()
++    # rows, uses, data
++    place, uses, bad, code, data = {}, [], set(), [], []
++
++    def take(o, rs, us, cs, ds):
++        for r, va, ok in rs:
++            place[int(r, 16)] = va
++            if not ok:
++                bad.add(r)
++                errors.append(f"row {r} in {o}: other bytes than retail")
++        uses.extend((o, u) for u in us)
++        code.extend(cs)
++        data.extend(ds)
+     with mp.get_context("fork").Pool(a.jobs) as p:
+-        for o, rs, us, code in p.imap(follow, [p for p in paths if os.path.basename(p) not in ("vft.obj", "data.obj")], chunksize=100):
+-            for r, va, ok in rs:
+-                place[int(r, 16)] = va
+-                if not ok:
+-                    bad.add(r)
+-                    errors.append(f"row {r} in {o}: other bytes than retail")
+-            uses += [(o,) + u for u in us]
+-            proven |= code
++        for x in p.imap(follow, open(a.objs).read().split(), chunksize=100):
++            take(*x)
+     want = {int(r, 16) for rs in G["covers"].values() for r in rs}
++    lib = collections.defaultdict(dict)                  # library functions: from the member of the library, or the vendor object
++    for t, c in L.library_claims(a.root).items():
++        if t not in place:
++            lib[(c["lib"], c["member"])][c["symbol"]] = t
++    stem = lambda x: re.split(r"[/\\]", x)[-1].rsplit(".", 1)[0].lower()
++    import coff_lib
++    n_lib = 0
++    for (l, m), fs in sorted(lib.items()):
++        path = os.path.join(os.environ.get("FABLE_VS2003_LIB", ""), l)
++        body = [open(p, "rb").read() for p in a.loose if stem(p) == stem(m)] or ([x.data for x in coff_lib.Archive(path).members if x.name == m] if l and os.path.isfile(path) else [])
++        if body and any((n, stem(m)) in G["at"] for n in fs):
++            x = follow(stem(m) + ".obj", (fs, body[0]))
++            n_lib += len(x[1])
++            take(*x)
+     lost = sorted(want - set(place))
+     if lost and not a.partial:
+         errors += [f"row {t:08x} is not in the exe, or not found" for t in lost]
+@@ -150,17 +301,23 @@ def main(argv=None):
+     if place.get(e) != start:
+         errors.append(f"entry point {start:08x}: not the row {e:08x}")
+     print(f"header {len(h) - 1} fields, different {sum(h[f] != k[f] for f in h if f != 'entry')}; the entry point is row {e:08x}: {'yes' if place.get(e) == start else 'no'}")
++    for nm, pe in (("retail", old), ("build", new)):
++        print(f"sections of {nm}: " + ", ".join(f"{s[0]} {s[1]:08x} {s[2]} bytes, in the file {s[3]}" for s in pe.secs) + f"; file {len(pe.b)} bytes")
+     # resources, imports
+     r, s = X.resources(old), X.resources(new)
+     if r != s:
+         errors.insert(0, f"resources: {len(set(r) - set(s))} of retail missing or changed, {len(set(s) - set(r))} others")
++    if bool(old.dirs[0][1]) != bool(new.dirs[0][1]):
++        errors.append(f"export directory: {new.dirs[0][1]} bytes, retail {old.dirs[0][1]}")
+     slots = lambda pe: {(d.lower(), n) for d, n in pe.iat.values()}
+     more, less = slots(new) - slots(old), slots(old) - slots(new)
+     errors += [f"import that retail does not have: {d} {n}" for d, n in sorted(more, key=str)]
+-    print(f"resources {len(s)} of {len(r)}; imports {len(slots(new))} from {len(new.imports)} DLLs, retail {len(slots(old))} from {len(old.imports)}; not in retail {len(more)}, not in the build {len(less)}")
++    print(f"resources {len(s)} of {len(r)}; imports {len(slots(new))} from {len(new.imports)} DLLs, retail {len(slots(old))} from {len(old.imports)}; not in retail {len(more)}, not in the build {len(less)}" +
++          "".join(f"\n  not in the build: {d} {n}" for d, n in sorted(less, key=str)))
+     # start-up
+     table, back = V.startup(old), {v: t for t, v in place.items()}
+-    mine = V.startup(new)
++    ends = [next((v for (n, _), v in G["at"].items() if n == x), None) for x in ("___xc_a", "___xc_z")]
++    mine = [w for w in struct.unpack(f"<{(ends[1] - ends[0]) // 4}I", new.read(ends[0], ends[1] - ends[0])) if w] if all(ends) else V.startup(new)
+     cookie = {v for v, ks in name.items() if any("security_init_cookie" in n for n, _ in ks)}
+     said = [back.get(v, table[0] if v in cookie else None) for v in mine]
+     errors += [f"start-up pointer to {v:08x} ({' '.join(sorted(n + ' in ' + o for n, o in name[v]))[:80]}): none of retail's" for v, t in zip(mine, said) if t not in set(table)]
+@@ -172,62 +329,92 @@ def main(argv=None):
+         errors.append(f"start-up functions missing: {len(table) - len(set(seq))}, first {next(t for i, t in enumerate(table) if i not in set(seq)):08x}")
+     print(f"start-up pointers {len(mine)}, retail {len(table)}; in retail's order: {'no' if x else 'yes'}")
+     # uses
+-    n, to, lines = collections.Counter(), collections.defaultdict(dict), []
++    eq = Same(old, new, place, code, data)
++    for l in open(a.gaps, encoding="utf-8").read().splitlines()[1:] if a.gaps else ():
++        eq.gap.update(range(int(l.split("\t")[0], 16), int(l.split("\t")[0], 16) + 4 * int(l.split("\t")[1]), 4))
+     hole = {new.base, 0}                                 # what /FORCE leaves of a name that nobody defines
+-    for o, t, x, use, fn, lit, nm in uses:
+-        if t is None or old.region(t) is None:
+-            n["not an address in retail"] += 1
+-        elif x in hole or new.region(x) is None:
+-            n["open"] += 1
+-        elif t in want:
+-            good = place.get(t) == x
+-            copy = not good and (t, x) in proven          # e.g. a destructor that the compiler writes beside a constructor; its own uses are followed, too
+-            good |= copy
+-            n["row, a copy with retail's bytes" if copy else "row, right" if good else "row, wrong"] += 1
+-            if not good:
+-                lines.append((o, fn, use, "row", t, x))
+-        else:
+-            to[t].setdefault(x, []).append((o, fn, use, lit, nm))
++    twofold = lambda: collections.defaultdict(lambda: collections.defaultdict(list))
++    while True:                                          # until no new difference turns up
++        before, eq.seen = len(eq.no), set()
++        n, lines, one, two, only = collections.Counter(), [], twofold(), twofold(), twofold()
++        sure = collections.defaultdict(set)
++        for o, u in uses:
++            t, x = u.retail, u.build
++            if t is None or old.region(t) is None and old.region(u.start) is None:
++                n["no address in retail" + ("" if t == x else ", another number")] += 1
++                if t != x:
++                    lines.append((o, u, "number"))
++            elif x in hole or new.region(x) is None and new.region(u.here) is None:
++                n["open"] += 1
++            elif old.region(t) == ".text" and new.region(x) == ".text" or t in old.iat or x in new.iat:
++                r = eq.address(t, x)
++                r = False if r is None and t in place else r              # retail's function stands elsewhere, and what is here is unknown
++                what = "import" if t in old.iat else "row" if t in want else "code"
++                if r is None:                            # a function of a library without a row: at least always the same one
++                    only[t][x].append((o, u))
++                    what += ", known only by its name"
++                else:
++                    what += ", right" if place.get(t) == x or r and what == "import" else ", equal code" if r else ", wrong"
++                    if not r:
++                        lines.append((o, u, what))
++                n[what] += 1
++            else:
++                d = eq.data.get(u.here) or eq.thing(u.here)
++                if not d:                                # data of a library, or the end of the last thing of a section
++                    only[u.start][u.here].append((o, u))
++                    n["data without a length"] += 1
++                    continue
++                p = (u.start - (u.here - d[0])) & 0xFFFFFFFF
++                r = eq.whole(p, d)
++                sure[u.start].add(u.here)
++                if d[4]:
++                    one[p][d[0]].append((o, u))
++                    two[d[0]][p].append((o, u))
++                n["data, equal" if r else "data, differs"] += 1
++                if not r:
++                    lines.append((o, u, "content"))
++        if len(eq.no) == before:
++            break
++    with open(f"{a.out}/by_name.tsv", "w", encoding="utf-8") as f:
++        f.write("retail_address\tbuild_address\tuses\tname\tretail_bytes\tbuild_bytes\n")
++        for t, xs in sorted(only.items()):
++            for x, us in xs.items():
++                nm, p, q = us[0][1].name, "", ""
++                if old.region(t) != ".text":             # a library's data: a GUID has 16 bytes, the others that a row uses are words
++                    size = 16 if nm.startswith(("_IID_", "_CLSID_", "_GUID_")) else 4
++                    p, q = image(old, t, size), image(new, x, size)
++                    if p != q:
++                        errors.append(f"library data {nm} at {t:08x}: retail {p.hex()}, build {q.hex()}")
++                    n["library data, equal" if p == q else "library data, differs"] += 1
++                    p, q = p.hex(), q.hex()
++                f.write(f"{t:08x}\t{x:08x}\t{len(us)}\t{nm}\t{p}\t{q}\n")
++    writable = lambda t: old.region(t) not in (".rdata", ".text")
++    for what, table_ in (("several places in the build", only), ("one variable of retail is several", {t: v for t, v in one.items() if writable(t)}),
++                         ("several variables of retail are one", {x: v for x, v in two.items() if any(map(writable, v))})):
++        lines += [(o, u, what) for v in table_.values() if len(v) > 1 for us in v.values() for o, u in us]
++    lines += [(o, u, "another place than its other uses") for t, xs in only.items() if t in sure for x, us in xs.items() if x not in sure[t] for o, u in us]
+     if n["open"] and not a.partial:
+         errors.append(f"uses of names that nobody defines: {n['open']}")
+-    for t, xs in to.items():
+-        if len(xs) == 1:
+-            n["other address, always the same"] += sum(map(len, xs.values()))
+-            continue
+-        for x, us in xs.items():
+-            size = width(old, t, us)
+-            same = all(u[3] for u in us) and new.read(x, size) == old.read(t, size)
+-            n["literal, same content" if same else "other address, differs"] += len(us)
+-            if not same:
+-                lines += [(o, fn, use, "several addresses", t, x) for o, fn, use, _, _ in us]
+-    say = lambda x: " ".join(sorted(m for m, _ in name[x]))[:100]
+-    errors += [f"{o} {fn[:60]} at {use:08x}: retail leads to {t:08x}, the build to {x:08x} {say(x)}" for o, fn, use, _, t, x in lines]
++    lines = sorted(set(lines), key=lambda l: (l[2], l[1].retail or 0, l[0], l[1].at))
++    errors += [f"{what}: {o} {u.place[:60]} at {u.at:08x}: retail leads to {u.retail or 0:08x}, the build to {u.build or 0:08x} {say(u.build)}" for o, u, what in lines if what != "content"]
+     with open(f"{a.out}/uses.tsv", "w", encoding="utf-8") as f:
+-        f.write("object\tfunction\tuse\tkind\tretail_address\tbuild_address\tbuild_names\n")
+-        f.writelines(f"{o}\t{fn}\t{use:08x}\t{kind}\t{t:08x}\t{x:08x}\t{say(x)}\n" for o, fn, use, kind, t, x in sorted(lines))
+-    print(f"uses {sum(n.values())}: " + ", ".join(f"{k} {v}" for k, v in n.most_common()))
+-    # values
+-    c, lines = collections.Counter(), []
+-    for t, xs in sorted(to.items()):
+-        for x in xs:
+-            if old.region(t) == ".text" or new.region(x) == ".text":
+-                c["code"] += 1
+-                continue
+-            w = width(old, t, xs[x])                     # not the neighbour's bytes
+-            p, q = (word(old, t), word(new, x)) if w == 4 else ((old.read(t, w) + bytes(w))[:w], (new.read(x, w) + bytes(w))[:w])
+-            r = "import" if t in old.iat else "equal" if p == q else "differs" if w != 4 else "open slot" if old.region(p) and q in hole else "address in both" if old.region(p) and new.region(q) else "differs"
+-            if r == "import" and old.iat[t] != new.iat.get(x):
+-                r = "differs"
+-            c[r] += 1
+-            if r == "differs":
+-                lines.append((t, x, say(x)))
+-    if c["open slot"] and not a.partial:
+-        errors.append(f"words that hold the address of a name that nobody defines: {c['open slot']}")
+-    errors += [f"value at {t:08x} (build {x:08x} {m}): another word than retail" for t, x, m in lines]
++        f.write("what\tobject\tfunction\tuse\tretail_address\tbuild_address\tname_used\tbuild_names\n")
++        f.writelines(f"{what}\t{o}\t{u.place}\t{u.at:08x}\t{u.retail or 0:08x}\t{u.build or 0:08x}\t{u.name}\t{say(u.build)}\n" for o, u, what in lines)
++    print(f"uses {len(uses)}: " + ", ".join(f"{k} {v}" for k, v in sorted(n.items())))
++    # contents
++    c = collections.Counter()
+     with open(f"{a.out}/values.tsv", "w", encoding="utf-8") as f:
+-        f.write("retail_address\tbuild_address\tbuild_names\n")
+-        f.writelines(f"{t:08x}\t{x:08x}\t{m}\n" for t, x, m in lines)
+-    print(f"rows {len(place)} of {len(want)} in the exe, other bytes {len(bad)}; words at data addresses: " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
++        f.write("retail_address\tbuild_address\toffset\twhat\tretail_word\tbuild_word\tname\n")
++        for (p, q), (i, what, v, w) in sorted(eq.first.items()):
++            d = eq.data.get(q)
++            what = what if d else "code"
++            c[what] += 1
++            f.write(f"{p:08x}\t{q:08x}\t{i:x}\t{what}\t{v:08x}\t{w:08x}\t{say(q) or d and d[3] or ''}\n")
++            if d:
++                errors.append(f"content at {p:08x} (build {q:08x} {say(q)}), byte {i:x}: {what}, retail {v:08x}, build {w:08x}")
++    print(f"rows {len(set(place) & want)} of {len(want)} in the exe, {n_lib} functions from libraries, other bytes {len(bad)}; things compared {len(eq.seen)}, different: " + (", ".join(f"{k} {v}" for k, v in c.items()) or "none"))
++    if a.gaps:
++        print(f"words passed over behind variables of data.obj, zero in the build and not in retail: {len(eq.passed)}")
+     for e in errors[:15]:
+         print("  error:", e)
+     print(f"EXE {'FAILED: ' + str(len(errors)) + ' errors' if errors else 'OK'}")
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_link.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_link.py
+index a0ab913..2e74041 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_link.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_link.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """check_link.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
+-                --libnames names.tsv [--loose <vendor .obj> ...] [--dropped dropped.tsv] [--map link.map] --out <folder> [--jobs N]
++                --libnames names.tsv --libs imports.rsp [--lib <library> ...] [--loose <vendor .obj> ...] [--dropped dropped.tsv] [--map link.map] --out <folder> [--jobs N]
+                 [--vft vft_names.tsv] [--reach <folder of gen_reach.py>]
+ Plays the link of the objects in objs.txt (gen_cut.py) as link.exe 7.10 does it: the first definition of a name counts, an alias
+ is used for a name nobody defines, then the libraries. It reads the objects as they are on disk, not the lists of the generator. Then every call, pointer and table
+@@ -22,11 +22,14 @@ address too, whether or not verified code of that object leads to it, and counte
+ --reach checks what gen_reach.py took out, without its lists of what is reached: every landed row's function is still in its object; the
+ names nobody defines are the ones it left open, no other (a cut function that something still refers to would be a new one); and
+ nothing that the finished link reaches (reach.py, worked out again) uses `__lk_unreached`. Any of the three is an error.
++A name that no object defines goes to a library that has it, even when it has an alias: if it is not one of the names that names.tsv lists, that is an error (a function of
++the game with the name of a function of MSVCP71.dll).
+ An alias to a library's name works only if something else asks for that name (link.exe does not search the libraries for the default of a weak
+ name and gives no message): an object that uses it, or /INCLUDE in the alias file. Those that lack it are counted and are an error.
+ Writes open.tsv (names nobody defines, number of objects), double.tsv (names with several strong definitions: LNK2005) and
+ wrong.tsv (object, place, use, name, bound to, retail). --map: also compares with a map file of the real linker: the object that supplies each
+-name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees, a table store is wrong or --reach finds an error."""
++name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees, a table store is wrong, a name with a
++strong definition has another one (double.tsv, LNK2005; a variable only with --reach), an object and an import library define one name or --reach finds an error."""
+ import argparse
+ import collections
+ import multiprocessing as mp
+@@ -82,6 +85,8 @@ def bind(n, weak=None):
+             return G["first"][x], x
+         if x and (x in G["libs"] or x in G["vendor"]):
+             return "library", x
++        if x == n and x in G["offered"]:                 # before any alias
++            return "library", x
+     x = (weak or {}).get(n)
+     if x and G["al"].get(x) in G["first"]:
+         return G["first"][G["al"][x]], G["al"][x]
+@@ -208,8 +213,9 @@ def reached(a, paths, op, ctx):
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "libnames", "out"):
++    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "libnames", "libs", "out"):
+         ap.add_argument("--" + x, required=True)
++    ap.add_argument("--lib", action="append", default=[])
+     ap.add_argument("--loose", action="append", default=[])
+     ap.add_argument("--map")
+     ap.add_argument("--dropped")
+@@ -228,11 +234,12 @@ def main():
+     G["claims"] = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
+     G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
+     G["libs"] = {q[0] for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
+-    G["vendor"] = L.loose_names(a.loose)
++    G["vendor"], G["offered"] = L.loose_names(a.loose), set()
+     if a.dropped:                                        # names whose objects were left out because a library member supplies them
+         for q in (l.split("\t") for l in open(a.dropped, encoding="utf-8").read().splitlines()[1:]):
+             if q[4] == "left out":
+                 G["libs"] |= {n for n in q[3].split() if "=" not in n}
++    G["offered"] = L.lib_index(a.libs, a.lib) - G["libs"]
+     G["same"] = collections.defaultdict(set)             # library names that mean one address (__alloca_probe and __chkstk)
+     many = [n for n, k in collections.Counter(G["claims"].values()).items() if k > 1 and n in G["vendor"]]
+     for t, n in G["claims"].items():
+@@ -274,7 +281,8 @@ def main():
+             weakof[n][o] = t
+     silent = sorted({y for x, y in G["al"].items() if x in need and x not in G["first"] and x not in G["libs"] | G["vendor"] and
+                      y not in G["first"] and y in G["libs"] and y not in need and y not in asked})
+-    op = sorted((n, len(os_)) for n, os_ in need.items() if bind(n)[0] is None)
++    foreign = sorted(n for n in need if n not in G["first"] and n not in G["vendor"] and n in G["offered"])
++    op = sorted((n, len(os_)) for n, os_ in need.items() if bind(n)[0] is None or n in foreign and n not in G["al"])      # gen_data.py defines those from retail
+     with open(f"{a.out}/open.tsv", "w", encoding="utf-8") as f:
+         f.write("name\tobjects\n")
+         f.writelines(f"{n}\t{k}\n" for n, k in op)
+@@ -296,6 +304,7 @@ def main():
+     print(f"library names that only an alias asks for {len(silent)}" + "".join("\n   " + n for n in silent[:8]))
+     if a.loose:
+         print(f"vendor objects {len(a.loose)}: functions and constants {len(G['vendor'])}, functions that an object of the link defines too {len(twice)}, with more than one landed address {len(many)}" + "".join("\n   " + n for n in twice[:5]))
++    print(f"names that a library would supply unasked {len(foreign)}" + "".join(f"\n   {n} for {' '.join(sorted(need[n])[:4])}" for n in foreign[:8]))
+     for n in left[:5]:
+         print("   still defined:", n)
+     c = collections.Counter()
+@@ -306,7 +315,13 @@ def main():
+             f.writelines("\t".join(x) + "\n" for x in bad)
+     for w in ("row", "table", "tables written", "vendor objects", "other code", "private"):
+         print(("  uses of private functions: " if w == "private" else f"  uses in {w}: ") + ", ".join(f"{r} {c[(w, r)]}" for r in ("right", "same", "other", "no_row", "open")))
+-    wrong = len(silent)
++    for x in G["libs"]:                                  # the record of an import library defines X as well as __imp_X
++        if x.startswith("__imp_") and x[6:] in G["first"] and x[6:] in isfunc:
++            double.setdefault(x[6:], [G["first"][x[6:]], "an import library"])
++    twin = [n for n in sorted(double) if n in isfunc or a.reach]             # gen_vars.py takes the variables out after the first run
++    for n in twin[:5]:
++        print(f"  defined twice (LNK2005): {n} in {' '.join(double[n][:4])}")
++    wrong = len(silent) + len([n for n in foreign if a.reach or n in G["al"]]) + len(twin)       # gen_data.py defines the others
+     if a.vft:
+         for w in ("row", "other code"):
+             print(f"  addresses of tables in {w}: " + ", ".join(f"{r} {c[('stores in ' + w, r)]}" for r in ("right", "other", "unknown", "open")))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/coffedit.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/coffedit.py
+index 562a6bc..130f876 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/coffedit.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/coffedit.py
+@@ -3,20 +3,23 @@
+ edit()   a copy of an object in which definitions have another name, single uses go to another name, functions are private, variables are references;
+ cut()    a copy of an object without some of its external functions or tables. The name stays as an undefined external where the rest of
+          the object still uses it, so it binds to the one definition the link keeps;
++silent() a copy without the orders to export something;
+ tables() an object of virtual tables: words that are relocations against named functions."""
++import re
+ import struct
+ import lkcommon as L
+ 
+ COMDAT, ASSOC = 0x1000, 5
+ 
+ 
+-def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=None):
++def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=None, select=None):
+     """rename: {external name: new name} for definitions of this object; frame data follows, other undefined uses of the old name keep it.
+     moves: {(section number, offset of the field): name}: this one use goes to that name (defined here or, if not, undefined).
+     private: external functions that become static, in the form cl gives a static function under /Gy: storage class 3 and, for a COMDAT,
+     the selection `no duplicates`. An undefined or weak name whose last use has moved away is taken out: link.exe reports it even without a use.
+     away: {(name, section, value) of a variable: name}: its definition, external or file-local, becomes a reference to that external name; the bytes
+     stay unused in the section (for a COMDAT use cut()). public: {(name, section, value) of a file-local variable or function: external name}. nulls: {(section number, offset)}: the address there becomes a zero word.
++    select: {external COMDAT function: selection}: 1 `no duplicates`, 2 `any` (as cl marks an inline function).
+     Section numbers, contents and relocation offsets stay as they are."""
+     rename, moves = rename or {}, moves or {}
+     ob = L.Obj(b)
+@@ -74,6 +77,12 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
+                 if struct.unpack_from("<I", b, q + 4)[0] in twin:
+                     lost.add(struct.unpack_from("<I", b, q + 4)[0])
+                     struct.pack_into("<I", out, q + 4, here[old])
++    for nm, how in (select or {}).items():
++        s = raw[here[nm]][1]
++        if not ob.secs[s - 1][9] & COMDAT:
++            raise ValueError(f"{nm} is no COMDAT")
++        j = next(j for j, (v, x, c, a) in raw.items() if x == s and c == 3 and v == 0 and a)
++        struct.pack_into("<B", out, sp + 18 * (j + 1) + 14, how)
+     for nm in private:
+         i = here[nm]
+         s = raw[i][1]
+@@ -219,6 +228,23 @@ def cut(b, names, word_before=(), alone=False, sections=()):
+     return struct.pack("<HHIIIHH", mach, n, stamp, at + len(body), ns, 0, ch) + head + body + bytes(sym) + st
+ 
+ 
++def exports(b):
++    """[(offset in the file, length, text)] of the `/EXPORT:` orders that an object gives the linker"""
++    out = []
++    for s in L.Obj(b).secs:
++        if s[0].startswith(b".drectve") and s[3]:
++            out += [(s[4] + m.start(), len(m[0]), m[0].decode("latin-1")) for m in re.finditer(rb'(?i)[/-]export:(?:"[^"]*"|[^ \0])+', b[s[4]:s[4] + s[3]])]
++    return out
++
++
++def silent(b):
++    """the object without these orders: blanks stand there"""
++    b = bytearray(b)
++    for at, n, _ in exports(bytes(b)):
++        b[at:at + n] = b" " * n
++    return bytes(b)
++
++
+ def tables(ts):
+     """ts: [(name, word before?, [function names])] -> an object with one read-only section, every table an external name in it. The
+     word before a table is zero: retail has the type locator there, no object has one."""
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_cut.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_cut.py
+index 5879bc9..fe47bb9 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_cut.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_cut.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """gen_cut.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <objects> --coff coff.tsv --alias <alias folder>
+-              --vft <census folder> --libnames names.tsv --dropped dropped.txt [--loose <vendor .obj> ...] [--pdb <file.pdb> ...] --out <dir>
++              --vft <census folder> --libnames names.tsv --libs imports.rsp [--lib <library> ...] --dropped dropped.txt [--loose <vendor .obj> ...] [--pdb <file.pdb> ...] --out <dir>
+               [--only <objects.txt>] [--jobs N]
+ Rows that share a name, and names without a home whose copies differ, are handled here too, in the build copies only.
+ A name that has a home keeps only the home's definition, so that the order of the objects does not matter for it. Of names without a
+@@ -34,11 +34,19 @@ A table name that means several tables of retail is bound per store: to the sett
+ as `__lkvft_<address>`; so is a table without a name that a data name of the rows stands for.
+ Functions without a home whose copies differ (in bytes, in what they call, or because they call such a function) become private: storage class 3,
+ as cl compiles a static function. Uses in objects that have no copy are open then (private.tsv). Tables are not touched.
++Functions without a home whose copies are all equal, but of which an object holds one as `no duplicates` (written outside a class, so not inline):
++link.exe refuses the second one (LNK2005). Every copy gets the selection `any`, as an inline function has it (duplicates.tsv).
++A function that an object defines and an import library too (`X` beside `__imp_X`) is refused the same way and becomes private. A use of a name that a library has and names.tsv
++does not list goes to the row at its retail address: an alias would have no effect, link.exe takes the library's function.
++Every use of a copy that is taken out for an alias is written over to the home's name, so that nothing but the home can answer it. At the end the finished objects are read again, and
++each such use is followed as link.exe does it: one that does not end at the home is an error (stray.tsv).
++An object that orders an export (dllexport) loses the order when retail exports nothing (exports.tsv).
+ 
+ Writes cut.tsv (object, name, kind, home), obj/ (the changed objects), vft.obj, alias.rsp, objs.txt (every object of the link, in order),
+ tables_written.tsv, tables_open.tsv, tables_norightcopy.tsv (every table that no object has right, for repairing the rows: the object
+ that comes closest and its first wrong slot; names and addresses only, so it can be committed), shared.tsv (names that several rows claim), moved.tsv (every use of
+-such a name: where it goes, or why it stays open), private.tsv (the private functions: copies, why, objects that need one and have none)."""
++such a name: where it goes, or why it stays open), private.tsv (the private functions: copies, why, objects that need one and have none),
++exports.tsv, duplicates.tsv (functions with equal copies that link.exe would refuse: copies, the objects that hold one as `no duplicates`)."""
+ import argparse
+ import bisect
+ import collections
+@@ -105,7 +113,7 @@ def other(o, ob, got, ps, k, ra, s, rt, n, covers):
+         return None
+     r = "%08x" % t
+     goal = G["to"].get(r)
+-    if not goal or r in covers and s[1] > 0 and L.blank(s[0]) == L.blank(G["self"].get(r, "")) or s[3] != 3 and goal in (n, G["alias"].get(n)):
++    if not goal or r in covers and s[1] > 0 and L.blank(s[0]) == L.blank(G["self"].get(r, "")) or s[3] != 3 and (goal == n or goal == G["alias"].get(n) and n not in G["offered"]):
+         return None
+     if s[1] > 0 and (s[3] == 3 or n not in G["home"] and n not in G["alias"]) and any(x[1] == t and x[4] is None for x in got.get((s[1], s[2]), ())):
+         return None                                      # the object's own copy has retail's bytes
+@@ -149,7 +157,7 @@ def moves(o, ob):
+ 
+ 
+ def write(job):
+-    o, names, words, own, private, to, pub = job
++    o, names, words, own, private, to, pub, more, bind = job
+     b = open(f'{G["objdir"]}/{o}.obj', "rb").read()
+     ob, n = L.Obj(b), 0
+     for i, w in ob.weak.items() if private else ():      # a weak name whose default is private: link.exe finds no definition (tested)
+@@ -159,16 +167,69 @@ def write(job):
+                     if si == i:
+                         to[(k, ra)] = ob.syms[i][0]
+                         n += 1
++    for k in range(1, len(ob.secs) + 1) if bind else ():                    # the name of a copy that goes: its uses name the home instead
++        for ra, si, _ in ob.relocs(k):
++            if (k, ra) not in to and ob.weak.get(si, ob.syms[si][0]) in bind:
++                to[(k, ra)] = bind[ob.syms[si][0]]
+     try:
+-        if to or own or private or pub:
+-            b = coffedit.edit(b, own, to, private, public=pub)
+-        c = coffedit.cut(b, names, words)
++        if to or own or private or pub or more:
++            b = coffedit.edit(b, own, to, private, public=pub, select={n: 2 for n in more})
++        c = coffedit.cut(b if G["exports"] else coffedit.silent(b), names, words)
+     except ValueError as e:
+         return o, 0, str(e), 0
+     open(f'{G["out"]}/obj/{o}.obj', "wb").write(c)
+     return o, len(c), "", n
+ 
+ 
++def followed(o):
++    """[(name of a copy that was taken out, where a use of it ends now)]: every use in the finished object, read again. `home`, `row` (at the use's own retail address, moves()),
++    `own` (a private copy), `several` (a name of several rows at an address that cannot be read: open until gen_reach.py takes the code out that nothing reaches; check_link.py --reach
++    fails if one is left), `other`, `library`, `open`"""
++    a, b = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read()), L.Obj(open(G["now"][o], "rb").read())
++    want, out = G["cuts"][o], []
++    for k in range(1, len(a.secs) + 1):
++        hit = [(ra, a.weak.get(si, a.syms[si][0]) if a.weak.get(si) in want else a.syms[si][0]) for ra, si, _ in a.relocs(k)]
++        if not any(n in want for _, n in hit) or not b.secs[k - 1][7] and not b.secs[k - 1][3]:              # a section that went with a copy
++            continue
++        pad = b.secs[k - 1][3] - a.secs[k - 1][3]
++        now = {ra - pad: si for ra, si, _ in b.relocs(k)}
++        for ra, n in hit:
++            if n not in want:
++                continue
++            kind, home = want[n]
++            s = b.syms[now[ra]]
++            m, x = b.weak.get(now[ra], s[0]), None
++            if s[1] > 0:
++                x = o
++            else:                                        # as link.exe looks for it: the objects, the libraries, the default of a weak name, the alias
++                for y in (m, s[0]):
++                    x = x or G["at"].get(y) or ("library" if y in G["offered"] or y in G["given"] else None)
++                x = x or next((G["at"].get(G["alias"][y]) or ("library" if G["alias"][y] in G["given"] else None) for y in (m, s[0]) if y in G["alias"]), None)
++            mv = G["went"].get((o, k, ra))
++            if x == "library" and (home == "vendor object" or kind == "alias" and home in G["given"]):
++                r = "home"
++            elif x is None or x == "library":
++                r = x or ("several" if n in G["shared"] else "open")
++            elif kind == "alias":
++                r = "home" if x == G["at"].get(home) else "other"
++            else:
++                r = "home" if x in home.replace("vft.obj", "vft").split() else "other"
++            if mv and r in ("home", "other"):
++                r = "row" if x == G["at"].get(mv) else "other"
++            elif r == "other" and x == o and s[3] == 3:
++                r = "own"
++            out.append((kind, n, r, x or "", "%x" % ra, k))
++    return o, out
++
++
++def defined(p):
++    return os.path.basename(p)[:-4], [s[0] for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2]
++
++
++def orders(o):
++    return o, [x[2] for x in coffedit.exports(open(f'{G["objdir"]}/{o}.obj', "rb").read())]
++
++
+ def letters(b):
+     """does a text of at least three printable letters start here, narrow or wide?"""
+     return len(b) == 8 and (all(32 <= c < 127 for c in b[:3]) or all(32 <= c < 127 for c in b[:6:2]) and not any(b[1:6:2]))
+@@ -176,8 +237,9 @@ def letters(b):
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    for x in ("exe", "root", "rows", "self", "objdir", "coff", "alias", "vft", "libnames", "dropped", "out"):
++    for x in ("exe", "root", "rows", "self", "objdir", "coff", "alias", "vft", "libnames", "libs", "dropped", "out"):
+         ap.add_argument("--" + x, required=True)
++    ap.add_argument("--lib", action="append", default=[])
+     ap.add_argument("--loose", action="append", default=[])
+     ap.add_argument("--pdb", action="append", default=[])
+     ap.add_argument("--only")
+@@ -196,6 +258,7 @@ def main():
+     vendor = L.loose_names(a.loose)
+     D, own = collections.defaultdict(list), collections.defaultdict(dict)       # code name -> objects; home object -> {blanked: name}
+     T = collections.defaultdict(list)                                           # table name -> objects
++    single = collections.defaultdict(set)                                       # code name -> objects that hold it as `no duplicates`
+     homes, inlink, lines = set(home.values()), set(objs), {}        # lines: the /alternatename lines inside the objects
+     for l in open(a.coff, encoding="latin-1"):
+         q = l.split("\t", 4)
+@@ -205,6 +268,8 @@ def main():
+             continue
+         if q[3].startswith(".text"):
+             D[q[2]].append(q[0])
++            if q[4].split("\t", 1)[0] not in ("2", "3", "4"):
++                single[q[2]].add(q[0])
+             if q[0] in homes:
+                 own[q[0]][L.blank(q[2])] = q[2]
+         elif q[2].startswith("??_7"):
+@@ -255,6 +320,7 @@ def main():
+             alias[x] = alias[y]
+     # functions without a home whose copies differ
+     G["alias"] = alias
++    G["offered"] = L.lib_index(a.libs, a.lib) - libs     # an alias of such a name has no effect: link.exe takes the library's function
+     vn = tsv(f"{a.vft}/vft_names.tsv")
+     length = {q[0]: int(q[4] or 0) for q in tsv(f"{a.vft}/vft_copies.tsv") if q[2]}
+     G["vaddr"] = {q[0]: (int(q[1], 16), length[q[0]]) for q in vn if q[1] and " " not in q[1] and q[0] in length}
+@@ -270,6 +336,10 @@ def main():
+                 calls[n] |= c
+                 where[n].append(o)
+     private = {n: "copies differ" for n, v in forms.items() if len(v) > 1}
++    for n in sorted({n[6:] for n in libs if n.startswith("__imp_")} & set(D) - libs):
++        if n in H or n in alias:
++            sys.exit(f"{n}: a landed row and an import library have it")
++        private[n], where[n] = "an import library defines it too", D[n]
+     user = collections.defaultdict(set)
+     for n, c in calls.items():
+         for x in c:
+@@ -280,6 +350,7 @@ def main():
+             if n not in private:
+                 private[n] = "calls one whose copies differ"
+                 todo.append(n)
++    double = {n: single[n] for n in forms if n not in private and len(where[n]) > 1 and single[n] & set(where[n])}
+     G["code"] -= set(private)                            # nobody defines these for others any more
+     # tables
+     names, locs = rtti.tables(pe)
+@@ -375,6 +446,10 @@ def main():
+         os.remove(f"{a.out}/obj/{f}")
+     made.sort(key=lambda x: (x[1], x[0]))
+     open(f"{a.out}/vft.obj", "wb").write(coffedit.tables([(n, t in locs, s) for n, t, m, _, s in made]))
++    alike = collections.defaultdict(set)
++    for n, os_ in double.items():
++        for o in os_:
++            alike[o].add(n)
+     need = collections.defaultdict(set)                  # private function -> objects that need it from outside
+     for l in open(a.coff, encoding="latin-1"):
+         q = l.split("\t", 3)
+@@ -386,15 +461,26 @@ def main():
+             priv[o].add(n)
+         need[n] -= set(where[n])
+     moved = [x if not x[3].startswith("__lkvft_") else x[:3] + (goes.get(x[3], x[4]),) + x[4:] for x in moved]
++    G["exports"] = pe.dirs[0][1]
++    with ctx.Pool(a.jobs) as p:
++        export = {o: x for o, x in p.imap(orders, objs, chunksize=200) if x and not G["exports"]}
++    with open(f"{a.out}/exports.tsv", "w", encoding="utf-8") as f:
++        f.write("object\torder\n" + "".join(f"{o}\t{y}\n" for o, x in sorted(export.items()) for y in x))
+     to, pub = collections.defaultdict(dict), collections.defaultdict(dict)
+     for x in moved:
+         to[x[0]][x[1:3]] = x[3]
+     for r in {x[5] for x in moved if x[3] == L.own_name(x[5] or "0")} | {L.own_row(s) for x in made for s in x[4] if L.own_row(s)}:
+         if r in open_:
+             pub[open_[r][0]][open_[r][1]] = L.own_name(r)
++    bind = {o: {n: h for n, (k, h) in v.items() if k == "alias"} for o, v in cut.items()}
++    bind = collections.defaultdict(dict, {o: v for o, v in bind.items() if v})
++    for l in open(a.coff, encoding="latin-1"):           # and a name that an object only uses, when a library has it as well: the alias would have no effect
++        q = l.split("\t", 3)
++        if q[1] == "U" and q[0] in inlink and q[2] in alias and q[2] in G["offered"]:
++            bind[q[0]][q[2]] = alias[q[2]]
+     only = set(open(a.only).read().split()) if a.only else None
+-    jobs = [(o, set(cut.get(o, ())), words.get(o, set()), rename.get(o, {}), priv.get(o, set()), to.get(o, {}), pub.get(o, {})) for o in objs
+-            if (o in cut or o in words or o in rename or o in priv or o in to or o in pub) and (only is None or o in only)]
++    jobs = [(o, set(cut.get(o, ())), words.get(o, set()), rename.get(o, {}), priv.get(o, set()), to.get(o, {}), pub.get(o, {}), alike.get(o, set()), bind.get(o, {})) for o in objs
++            if (o in bind or o in cut or o in words or o in rename or o in priv or o in to or o in pub or o in alike or o in export) and (only is None or o in only)]
+     size, failed, weak = 0, [], 0
+     with ctx.Pool(a.jobs) as p:
+         for o, n, e, w in p.imap(write, jobs, chunksize=100):
+@@ -434,12 +520,33 @@ def main():
+     with open(f"{a.out}/private.tsv", "w", encoding="utf-8") as f:
+         f.write("name\tcopies\twhy\tobjects_without_a_copy\n")
+         f.writelines(f"{n}\t{len(where[n])}\t{w}\t{' '.join(sorted(need[n]))}\n" for n, w in sorted(private.items()))
++    with open(f"{a.out}/duplicates.tsv", "w", encoding="utf-8") as f:
++        f.write("name\tcopies\tno_duplicates_in\n")
++        f.writelines(f"{n}\t{len(where[n])}\t{' '.join(sorted(os_))}\n" for n, os_ in sorted(double.items()))
+     with open(f"{a.out}/alias.rsp", "w", encoding="utf-8") as f:
+         f.writelines(f"/ALTERNATENAME:{x}={y}\n" for x, y in sorted(alias.items()))
+         f.write(open(os.path.join(os.path.dirname(a.dropped), "dropped_alias.rsp")).read())
+     with open(f"{a.out}/objs.txt", "w") as f:
+         f.writelines((f"{a.out}/obj/{o}.obj" if o in done else f"{a.objdir}/{o}.obj") + "\n" for o in objs)
+         f.write(f"{a.out}/vft.obj\n")
++    # every use of a copy that was taken out must end at its home
++    G["now"] = {os.path.basename(p)[:-4]: p for p in open(f"{a.out}/objs.txt").read().split()}
++    G["at"], G["given"], G["cuts"] = {}, libs | vendor, cut
++    G["went"] = {x[:3]: x[3] for x in moved if x[3] != x[4]}
++    end, stray = collections.Counter(), []
++    with ctx.Pool(a.jobs) as p:
++        for o, ns in p.imap(defined, G["now"].values(), chunksize=200):
++            for n in ns:
++                G["at"].setdefault(n, o)
++    with ctx.Pool(a.jobs) as p:
++        for o, xs in p.imap(followed, sorted(o for o in cut if o in done), chunksize=100):
++            for kind, n, r, x, ra, k in xs:
++                end[r] += 1
++                if r in ("other", "library", "open"):
++                    stray.append((o, str(k), ra, kind, n, r, x))
++    with open(f"{a.out}/stray.tsv", "w", encoding="utf-8") as f:
++        f.write("object\tsection\toffset\tkind\tname\tends_at\tobject_there\n")
++        f.writelines("\t".join(x) + "\n" for x in stray)
+     by = collections.defaultdict(list)
+     for x in moved:
+         by[(x[0], x[4])].append(x)
+@@ -460,9 +567,14 @@ def main():
+     print(f"private functions {len(private)} ({', '.join(f'{x} {y}' for x, y in k.most_common())}), copies {sum(len(where[n]) for n in private)}, "
+           f"needed by an object without a copy {sum(bool(need[n]) for n in private)}; "
+           f"uses of a weak name that go straight to the private function {weak}")
++    print(f"functions with equal copies that link.exe would refuse as defined twice {len(double)}, copies that take the selection `any` {sum(map(len, double.values()))}; objects that ordered an export {len(export)}")
++    print(f"uses of the names of copies that were taken out {sum(end.values())}: at the home {end['home']}, at the row of the use's own retail address {end['row']}, at a private copy of the object {end['own']}, "
++          f"at another object {end['other']}, at a library {end['library']}, open {end['open']}, open because several rows have the name {end['several']}")
++    for x in stray[:20]:
++        print("  ends elsewhere:", *x)
+     for x in failed[:20]:
+         print("  not changed:", *x)
+-    return 1 if failed else 0
++    return 1 if failed or stray else 0
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py
+index 7e308f8..0ab9665 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py
+@@ -8,13 +8,14 @@ What the link of the exe needs beside the objects. Writes to --out only, and ref
+   retail.res       every resource of the exe (type, name, language, bytes), as a resource compiler writes it
+   settings.rsp     the linker settings, read from the exe's header: base, alignments, subsystem and version, stack, heap, no relocations, entry point. /OPT:NOREF as in retail (a debug directory and functions that nothing calls): every landed row is in the exe
+   exe.rsp          the whole command line for link.exe: settings, objects, vendor objects, aliases, libraries, resources, map and output
+-Exit 1 if a start-up pointer is twice or not retail's, or an object has two."""
++Exit 1 if a start-up pointer is twice or not retail's, an object has two, or one orders an export and retail has none."""
+ import argparse
+ import multiprocessing as mp
+ import os
+ import struct
+ import sys
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import coffedit
+ import gen_vars as V
+ import lkcommon as L
+ import uses as U
+@@ -84,17 +85,21 @@ def res_file(items):
+ def scan(p):
+     o = os.path.basename(p)[:-4]
+     ob = L.Obj(open(p, "rb").read())
++    if not G["exports"] and coffedit.exports(ob.b):
++        return o, [], [x[2] for x in coffedit.exports(ob.b)]
+     if not any(V.secname(ob, k).startswith(".CRT$XC") for k in range(1, len(ob.secs) + 1)):
+-        return o, []
++        return o, [], []
+     old = f'{G["objdir"]}/{o}.obj'                       # the row's place is known from the object as it was compiled
+-    return o, [(f, t) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])] if os.path.exists(old) else []
++    return o, [(f, t) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])] if os.path.exists(old) else [], []
+ 
+ 
+ def order(paths, table, jobs):
+     """(sorted paths, lines for order.tsv, errors)"""
+     at, lines, errors = {t: i for i, t in enumerate(table)}, [], []
+     with mp.get_context("fork").Pool(jobs) as p:
+-        have = {o: ps for o, ps in p.imap(scan, paths, chunksize=200) if ps}
++        found = p.map(scan, paths, chunksize=200)
++    have = {o: ps for o, ps, _ in found if ps}
++    errors += [f"{o} orders an export, retail has none: {x}" for o, _, xs in found for x in xs]
+     seen = {}
+     for o, ps in have.items():
+         if len(ps) > 1:
+@@ -141,6 +146,7 @@ def main():
+     os.makedirs(a.out, exist_ok=True)
+     U.setup(a.objdir, a.rows, a.self, a.exe, None)
+     pe, h = G["pe"], header(a.exe)
++    G["exports"] = pe.dirs[0][1]
+     paths, lines, errors = order(open(a.objs).read().split(), V.startup(pe), a.jobs)
+     open(f"{a.out}/objs_sorted.txt", "w").write("".join(p + "\n" for p in paths))
+     with open(f"{a.out}/order.tsv", "w", encoding="utf-8") as f:
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
+index 521e01f..d9cf349 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv | --stubs <list.tsv>) --out <dir>
++"""gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv [--not <tag>] | --stubs <list.tsv>) --out <dir>
+ Build-only: the vendor objects behind the names no import or C runtime library defines. The landed stub at the name's retail
+ address names the vendor file; lib_verify.py's own routines fetch it and prove it, this script only writes the object:
+   <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir) and cut down to the proven names: the
+@@ -8,6 +8,7 @@ address names the vendor file; lib_verify.py's own routines fetch it and prove i
+   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
+ --stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
+ list is a MATCH, and are cut down to exactly these names, so that they define no landed row a second time; the rest becomes undefined.
++--not: a vendor of vendor_libs.tsv that --stubs makes in its own run; its names are left to that run, which cuts the objects (one object of each vendor file in the link).
+ Writes the objects and vendor.tsv (object, address, result of lib_verify). An object without a MATCH is not written."""
+ import argparse
+ import os
+@@ -88,6 +89,7 @@ def main():
+     ap.add_argument("--names")
+     ap.add_argument("--stubs")
+     ap.add_argument("--rows")
++    ap.add_argument("--not", dest="other", action="append", default=[])
+     ap.add_argument("--out", required=True)
+     a = ap.parse_args()
+     if bool(a.names) == bool(a.stubs):
+@@ -99,12 +101,16 @@ def main():
+     os.makedirs(a.out, exist_ok=True)
+     os.environ["FABLE_EXE"] = a.exe
+     os.environ["FABLE_VENDOR_OBJ"] = os.path.abspath(a.out) + "/cache"      # vendor_lib's default is inside the shared vendor tree
+-    todo = {}
++    todo, left = {}, []
+     for l in open(a.names, encoding="utf-8").read().splitlines()[1:] if a.names else ():
+         q = l.split("\t")
+         m = re.search(r"; retail has .* at ([0-9a-f]{8})$", q[3])
+         if q[2] == "refused" and m:
+-            todo[int(m.group(1), 16)] = q[0]
++            c = LV.parse_claim(Path(LV.catalog_source(int(m.group(1), 16))).read_text(encoding="utf-8", errors="replace"))
++            if c["lib"] in a.other:
++                left.append(q[0])
++            else:
++                todo[int(m.group(1), 16)] = q[0]
+     log, bad = stubs(a, LV, pe, cfg) if a.stubs else [], 0
+     bad = sum(x[3] != "MATCH" for x in log)
+     for t, name in sorted(todo.items()):
+@@ -134,6 +140,8 @@ def main():
+     open(f"{a.out}/vendor.tsv", "w", encoding="utf-8").write("object\taddress\tsymbol\tresult\treason\n" + "".join("\t".join(x) + "\n" for x in log))
+     for x in log:
+         print("  ".join(x[:4]), "" if x[3] == "MATCH" else x[4])
++    if left:
++        print(f"left to the run with --stubs {' '.join(a.other)}: {len(left)} names")
+     print(f"vendor names {len(log)}, objects written {len({x[0] for x in log if x[3] == 'MATCH'})}, not written {bad}")
+ 
+ 
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/lkcommon.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/lkcommon.py
+index a42a210..f351dc5 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/lkcommon.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/lkcommon.py
+@@ -180,6 +180,17 @@ def loose_names(paths):
+     return {s[0] for p in paths for s in Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+ 
+ 
++def lib_index(rsp, more=()):
++    """every external name that the libraries of the link offer: rsp lists libraries, more are others (the linker's own index at the head of each file)"""
++    out = set()
++    for p in open(rsp).read().split() + list(more):
++        b = open(p, "rb").read()
++        if b[:8] != b"!<arch>\n" or b[8:24].rstrip() != b"/":
++            raise SystemExit(f"{p}: no index")
++        out |= {x.decode("latin-1") for x in b[72 + 4 * struct.unpack_from(">I", b, 68)[0]:68 + int(b[56:66])].split(b"\0") if x}
++    return out
++
++
+ def own_name(row):
+     """The name a build copy gives to a function whose self name belongs to several rows: from its address, visibly generated."""
+     return "__lkfn_" + row
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
+index 61fb694..6ece1da 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
+@@ -2,9 +2,9 @@
+ """open_report.py --before <LINK_OPEN_NOW.tsv> --alias <alias folder> --cut <folder of gen_cut.py> --data <folder of gen_data.py>
+                   --reach <folder of gen_reach.py> --libnames names.tsv --link <folder of check_link.py on the finished objects> --out <folder>
+                   [--tables <list of tables whose copy was open: table, address, reason>]
+-                  [--uses uses.tsv] [--kits <folder of kits> ...] [--inflight <list of addresses> ...] [--claims COORDINATION_CLAIMS.tsv] [--known <list>]
++                  [--coff coff.tsv] [--uses uses.tsv] [--kits <folder of kits> ...] [--inflight <list of addresses> ...] [--claims COORDINATION_CLAIMS.tsv] [--known <list>]
+ Says for every name of the list `before` what became of it in the build copy, and lists what is still open. Names, addresses and objects only: both files can be committed.
+-LINK_CLOSED.tsv  name, reason_before, how (one or more of: bound by address / alias / library / data object / defined / function cut / trapped),
++LINK_CLOSED.tsv  name, reason_before, how (one or more of: bound by address / alias / library / data object / defined / function cut / trapped / no object has the name any more: a kit respelled it, proven by --coff),
+                  bound_to (`retail address=name`, for bound uses; the address for data), bound_uses, unreached_functions (`object:function` of every
+                  use that nothing reaches)
+ LINK_STILL_OPEN.tsv  name, reason, retail_address, reached_uses, path (`object:function` from a landed row to the use), to_do,
+@@ -98,11 +98,20 @@ def announced(p):
+     return lambda n, t: exact.get(n) or next((x for lo, hi, x in spans if t and lo <= int(t, 16) <= hi), None)
+ 
+ 
++def respelled(coff, names):
++    """those of names that no object of the snapshot defines or uses (coff.tsv lists every external and static symbol); without the list none"""
++    if not coff or not names:
++        return set()
++    seen = {q[2] for q in (l.rstrip("\n").split("\t", 3) for l in open(coff, encoding="utf-8", errors="replace")) if len(q) > 2}
++    return names - seen
++
++
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     for x in ("before", "alias", "cut", "data", "reach", "libnames", "link", "out"):
+         ap.add_argument("--" + x, required=True)
+     ap.add_argument("--tables")
++    ap.add_argument("--coff")
+     ap.add_argument("--uses")
+     ap.add_argument("--root", default=".")
+     ap.add_argument("--kits", action="append", default=[])
+@@ -146,6 +155,9 @@ def main():
+     for n in left:
+         if n in made:
+             how[n].add("defined")
++    gone = respelled(a.coff, {n for n in left if not how[n]})
++    for n in gone:
++        how[n].add("no object has the name any more")
+     os.makedirs(a.out, exist_ok=True)
+     bad = [n for n in before if n not in now and not how[n]]
+     with open(f"{a.out}/LINK_CLOSED.tsv", "w", encoding="utf-8") as f:
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py
+index 0eb8aba..6db4662 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py
+@@ -1,33 +1,82 @@
+ #!/usr/bin/env python3
+ """run_link.py <link.exe> <response file> <log> [link options ...]
+ Runs link.exe on a response file and says where the time goes: the linker's own phase messages (/VERBOSE:LIB) with the seconds since the start, its CPU time and its
+-largest memory. The whole output goes to the log. Returns the linker's code."""
++largest memory. The whole output goes to the log. Returns the linker's code.
++link.exe compares the name of each object with the names of all earlier ones, so 55,000 full paths with one long common start take it more than two hours to read. The
++objects therefore get names of four letters that differ from the first one on: links to the same files, in the same order, in a folder `o` beside the response file, which is
++taken away at the end; short_names.tsv beside it keeps the short name and the path of each object. In the log and in the map every object has its own name again."""
+ import collections
+ import os
+ import re
+ import resource
++import shutil
+ import subprocess
+ import sys
+ import time
+ 
+-link, rsp, log, more = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+-wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
+-win = lambda p: "Z:" + os.path.abspath(p).replace("/", "\\") if wine else os.path.abspath(p)
+-env = {k: v for k, v in os.environ.items() if k not in ("LINK", "CL")}
+-t0, last, codes = time.time(), None, collections.Counter()
+-p = subprocess.Popen(wine + [link, "@" + win(rsp), "/VERBOSE:LIB"] + more, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+-with open(log, "wb") as f:
+-    for l in p.stdout:
+-        f.write(l)
+-        s = l.decode("latin-1").strip()
+-        for c in re.findall(r"\bLNK\d{4}\b", s[:4000])[:1]:
+-            codes[c] += 1
+-        kind = "Searching" if s.startswith("Searching") else s if re.match(r"(Starting|Finished|Done|Invoking|Pass|Generat|Creating)", s) else None
+-        if kind and kind != last:
+-            print(f"{time.time() - t0:8.0f} s  {s[:120]}", flush=True)
+-            last = kind
+-rc = p.wait()
+-u = resource.getrusage(resource.RUSAGE_CHILDREN)
+-print(f"{time.time() - t0:8.0f} s  end, rc {rc}; CPU {u.ru_utime:.0f} s in the program, {u.ru_stime:.0f} s in the system; largest process {u.ru_maxrss >> 10} MB; messages " +
+-      (", ".join(f"{k} {v}" for k, v in sorted(codes.items())) or "none"))
+-sys.exit(rc)
++LETTERS = "0123456789bcdfghjkmnpqrstvwxz"                # no vowel and no l: no name of a DOS device can come out (com1, lpt1)
++
++
++def short(rsp, folder):
++    """writes <folder>/link.rsp and the links; {short name: name of the object}"""
++    shutil.rmtree(folder, ignore_errors=True)
++    os.makedirs(folder)
++    back, out, real = {}, [], []
++    for l in open(rsp, encoding="latin-1").read().splitlines():
++        m = re.fullmatch(r'"(?:Z:)?([^"]+\.obj)"', l, re.I)
++        if m:
++            p, i, n = m[1].replace("\\", "/") if os.name != "nt" else m[1], len(back), ""
++            for _ in range(4):
++                i, r = divmod(i, len(LETTERS))
++                n += LETTERS[r]
++            assert not i and n not in back
++            back[n] = os.path.basename(p)[:-4]
++            real.append(f"{n}\t{p}\n")
++            try:
++                os.link(p, f"{folder}/{n}.obj")
++            except OSError:                              # another disk
++                os.symlink(os.path.abspath(p), f"{folder}/{n}.obj")
++            l = n + ".obj"
++        out.append(l)
++    if len(set(x.lower() for x in back.values())) != len(back):
++        sys.exit("two objects of the link have one name")
++    open(os.path.dirname(folder) + "/short_names.tsv", "w", encoding="utf-8").write("short_name\tobject\n" + "".join(real))
++    open(folder + "/link.rsp", "w", encoding="latin-1").write("\n".join(out) + "\n")
++    return back
++
++
++def main():
++    link, rsp, log, more = os.path.abspath(sys.argv[1]), sys.argv[2], os.path.abspath(sys.argv[3]), sys.argv[4:]
++    wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
++    env = {k: v for k, v in os.environ.items() if k not in ("LINK", "CL")}
++    folder = os.path.dirname(os.path.abspath(rsp)) + "/o"
++    back = short(rsp, folder)
++    own = lambda s: re.sub(r"(?<![\w@$?.:\\/])([0-9b-z]{4})\.obj\b", lambda m: back.get(m[1], m[1]) + ".obj", s)
++    t0, last, codes = time.time(), None, collections.Counter()
++    p = subprocess.Popen(wine + [link, "@link.rsp", "/VERBOSE:LIB"] + more, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, cwd=folder)
++    with open(log, "w", encoding="latin-1") as f:
++        for l in p.stdout:
++            s = own(l.decode("latin-1").rstrip("\r\n"))
++            f.write(s + "\n")
++            s = s.strip()
++            for c in re.findall(r"\bLNK\d{4}\b", s[:4000])[:1]:
++                codes[c] += 1
++            kind = "Searching" if s.startswith("Searching") else s if re.match(r"(Starting|Finished|Done|Invoking|Pass|Generat|Creating)", s) else None
++            if kind and kind != last:
++                print(f"{time.time() - t0:8.0f} s  {s[:120]}", flush=True)
++                last = kind
++    rc = p.wait()
++    u = resource.getrusage(resource.RUSAGE_CHILDREN)
++    print(f"{time.time() - t0:8.0f} s  end, rc {rc}; CPU {u.ru_utime:.0f} s in the program, {u.ru_stime:.0f} s in the system; largest process {u.ru_maxrss >> 10} MB; messages " +
++          (", ".join(f"{k} {v}" for k, v in sorted(codes.items())) or "none"))
++    m = next((x for x in open(rsp, encoding="latin-1").read().splitlines() if x.upper().startswith("/MAP:")), None)
++    m = m and re.sub(r"^Z:", "", m[5:].strip('"')).replace("\\", "/") if os.name != "nt" else m and m[5:].strip('"')
++    if m and os.path.exists(m):                          # the last word of a line of the map is the object
++        t = [re.sub(r"(?<= )([0-9b-z]{4})(?=\.obj$)", lambda x: back.get(x[1], x[1]), l) for l in open(m, encoding="latin-1").read().split("\n")]
++        open(m, "w", encoding="latin-1").write("\n".join(t))
++    shutil.rmtree(folder)
++    return rc
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_cut.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_cut.py
+index 19d6b9b..b29d371 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_cut.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_cut.py
+@@ -140,6 +140,8 @@ def main():
+     old |= away
+     # a use that gen_cut.py bound to the row at its own address, when that row is not one of the picked
+     old |= {q[3] for q in (l.split("\t") for l in open(f"{a.cut}/moved.tsv", encoding="utf-8").read().splitlines()[1:]) if q[0] in pick and q[3] != q[4] and q[3] not in here}
++    # a use of a copy that was taken out names its home row, when that row is not one of the picked (choose() leaves only rows of a generated name out)
++    old |= {h for o, v in cuts.items() for _, k, h in v if k == "alias" and L.own_row(h) and h not in here}
+     print(f"  names that go to a row outside the picked objects, by an alias to its generated name: {len(away & set().union(*({n for n, _, _ in v} for v in cuts.values())))} of the cut ones")
+ 
+     def judge(tag, objs):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_data.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_data.py
+index 1d8d394..98fe07c 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_data.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_data.py
+@@ -47,7 +47,8 @@ def linked(a, state, data, tag):
+     for x, y in aliases.items():
+         pick |= {min(by[x]), defs[y][0]}
+     for x in list(mine)[::3]:
+-        pick.add(min(by[x]))
++        if by[x]:                                        # a name without a readable use picks no object
++            pick.add(min(by[x]))
+     for k in range(1, len(ob.secs) + 1):
+         pick |= {defs[ob.syms[si][0]][0] for _, si, _ in ob.relocs(k) if ob.syms[si][0] in defs}
+     pick -= {"vft", "data"}
+@@ -75,9 +76,9 @@ def linked(a, state, data, tag):
+     names = {}
+     for x, v in at.items():
+         names.setdefault((v[1], L.blank(x)), v[0])
+-    for x, w, add, t, u, o, _ in R:
++    for x, w, add, t, u, o, start in R:
+         i = bisect.bisect_right(starts, (u, "~")) - 1
+-        if o not in pick or i < 0 or home[starts[i][1]] != o or u - starts[i][0] > 0x4000:
++        if o not in pick or i < 0 or home[starts[i][1]] != o or start != starts[i][0]:          # a copy of another function in the object: its place in the image is not the row's
+             continue
+         r = names.get((o, L.blank(G["self"][starts[i][1]])))
+         y = x if x in mine or x in defs else given.get(x)
+@@ -198,8 +199,9 @@ def main():
+     z = next(y2 for x2, y2 in al.items() if y2.startswith("??_7") and x2 in used and x2 not in defs and "@@3" in x2 and used[x2][0] != used[x][0])
+     open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
+     wrong(f"an alias to another virtual table ({x[:40]})", "tables", alias=g)
+-    x, y = next((x, y) for x, y in al.items() if y.startswith("__imp_") and x in used)
+-    z = next(n for n in sorted(G["slots"]) if n.startswith("__imp_") and G["slots"][n] != G["slots"][y])
++    # an alias to an import, or, when the rows name every import as the libraries do, one of a variable that is sent to an import
++    x, y = next(((x, y) for x, y in al.items() if y.startswith("__imp_") and x in used), None) or next((x, y) for x, y in al.items() if x in used and x not in defs)
++    z = next(n for n in sorted(G["slots"]) if n.startswith("__imp_") and G["slots"][n] not in (G["slots"].get(y), used[x][0]))
+     open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
+     wrong(f"an alias to another import ({x[:40]})", "imports", alias=g)
+     # an address behind the end of a variable: fine in a comparison, not in a use that could read it
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py
+index c1140d5..7538486 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+-"""test_exe.py --work <folder outside every git tree> <the arguments of check_exe.py without --out>
++"""test_exe.py --work <folder outside every git tree> [--only <words of one mistake>] <the arguments of check_exe.py without --out>
+ Deliberate mistakes in copies of the linked exe: each must give an error of its own kind that the exe as it is does not give. A header field, the entry point, a
+-byte of a resource, the start-up pointers exchanged, one of them doubled, a byte of a row, a call that ends at another function, a constant."""
++byte of a resource, an export directory, the start-up pointers exchanged, one of them doubled, a byte of a row, a call that ends at another function, the last letter of a text, a use of the variable next to the right one."""
+ import os
+ import re
+ import struct
+@@ -13,6 +13,8 @@ import gen_vars as V
+ import lkcommon as L
+ 
+ argv = sys.argv[1:]
++only = argv[argv.index("--only") + 1] if "--only" in argv else ""
++argv = [x for i, x in enumerate(argv) if x != "--only" and (not i or argv[i - 1] != "--only")]
+ i = argv.index("--work")
+ work = argv[i + 1]
+ argv = argv[:i] + argv[i + 2:]
+@@ -46,6 +48,8 @@ def patch(va, b):
+ 
+ def tell(what, b, hit):
+     global fails
++    if only not in what:
++        return
+     n, es, ls, found = errors(b)
+     good = n > n0 and hit(es, ls, found)
+     fails += not good
+@@ -61,6 +65,7 @@ head = lambda o, f, v: base[:at + o] + struct.pack(f, v) + base[at + o + struct.
+ first = lambda text: lambda es, ls, found: any(x.startswith(text) for x in es)
+ tell("the stack reserve doubled", head(72, "<I", 0x200000), first("header: stack_reserve"))
+ tell("the entry point four bytes further", head(16, "<I", struct.unpack_from("<I", base, at + 16)[0] + 4), lambda es, ls, found: any("map says" in x for x in es))
++tell("an export directory", base[:at + 96] + struct.pack("<II", pe.secs[1][1] - pe.base, 40) + base[at + 104:], first("export directory: 40 bytes, retail 0"))
+ r = X.resources(pe)
+ d = max(r, key=lambda x: len(x[4]))[4]
+ k = base.index(d)
+@@ -76,25 +81,31 @@ tell("a start-up pointer doubled", patch(a, struct.pack("<I", pe.u32(b))), lambd
+ G = C.G                                                  # the next places come from what the check has read
+ paths = [p for p in open(val("--objs")).read().split() if os.path.basename(p) not in ("vft.obj", "data.obj")]
+ G["new"] = pe
+-row = call = const = None
++row = call = text = var = None
+ for p in paths:
+-    o, rs, us, code = C.follow(p)
++    o, rs, us, code, ds = C.follow(p)
+     ok = [x for x in rs if x[2]]
+-    row = row or next((x for x in ok if pe.read(x[1], 1) == b"\x55" or pe.read(x[1], 1) == b"\x56"), None)
+-    for t_, x, use, fn, lit, nm in us:
+-        if t_ and pe.region(x or 0) and x != pe.base:
+-            home = next((r for r in rs if int(r[0], 16) <= use), None)
+-            if not call and any(int(r[0], 16) == t_ for r in rs):
+-                call = (o, t_, x, use, [h for v, h in code if v <= use], [v for v, h in code if v <= use])
+-            if not const and lit == 4 and pe.read(x, 4) == G["pe"].read(t_, 4):
+-                const = t_, x
+-    if row and call and const:
++    row = row or next((x for x in ok if pe.read(x[1], 1) in (b"\x55", b"\x56")), None)
++    for u in us:
++        k = next((c for c in code if c[0] and c[0] <= u.at < c[0] + c[2]), None)              # the function around it
++        if not k or not u.build or pe.region(u.build) is None:
++            continue
++        if not call and any(int(r[0], 16) == u.retail for r in rs):
++            call = u, k[1] + u.at - k[0]
++        d = next((d for d in ds if d[0] == u.here == u.build), None)
++        if not text and u.name.startswith("??_C@_0") and d and d[1] > 12:
++            text = u, d
++        if not var and d and d[4] and d[1] == 4 and u.name.startswith("?") and sum(x.retail == u.retail for x in us) > 1:
++            var = u, k[1] + u.at - k[0]
++    if row and call and text and var:
+         break
+ tell(f"the first byte of row {row[0]}", patch(row[1], b"\x90"), lambda es, ls, found: any("other bytes" in x for x in new(ls, "rows")))
+-v = max(call[5])
+-field = call[4][call[5].index(v)] + call[3] - v
+-tell(f"the use at {call[3]:08x} four bytes further", patch(field, struct.pack("<I", (pe.u32(field) + 4) & 0xFFFFFFFF)), lambda es, ls, found: any("%08x" % call[3] in x for x in new(ls, "uses")))
+-tell(f"the constant for {const[0]:08x}", patch(const[1], bytes([pe.read(const[1], 1)[0] ^ 1])), lambda es, ls, found: any("%08x" % const[0] in x for x in new(ls, "values")))
++u, field = call
++tell(f"the call at {u.at:08x} four bytes further", patch(field, struct.pack("<I", (pe.u32(field) + 4) & 0xFFFFFFFF)), lambda es, ls, found: any("%08x" % u.at in x for x in new(ls, "uses")))
++u, d = text
++tell(f"the last letter of the text for {u.retail:08x} ({d[1]} bytes)", patch(d[0] + d[1] - 2, bytes([pe.read(d[0] + d[1] - 2, 1)[0] ^ 1])), lambda es, ls, found: any(x.startswith("%08x" % u.retail) for x in new(ls, "values")))
++u, field = var
++tell(f"the variable that {u.at:08x} uses, moved by four bytes", patch(field, struct.pack("<I", pe.u32(field) + 4)), lambda es, ls, found: any("%08x" % u.at in x for x in new(ls, "uses")))
+ os.remove(work + "/changed.exe")
+ print("TEST " + ("FAILED" if fails else "OK"))
+ sys.exit(bool(fails))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_implibs.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_implibs.py
+index 33ce4a3..db63dd2 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_implibs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_implibs.py
+@@ -26,8 +26,10 @@ def main(argv):
+         nonlocal bad
+         a, d = list(args), f"{td}/{what.replace(' ', '_')}"
+         shutil.copytree(libs, d)
+-        rsp = open(f"{libs}/imports.rsp").read().replace(libs + "/", d + "/")
+-        open(f"{d}/imports.rsp", "w").write(rsp)
++        there = lambda p: os.path.realpath(os.path.dirname(p)) == os.path.realpath(libs)          # the list can name the folder through a link
++        rsp = open(f"{libs}/imports.rsp").read().splitlines()
++        assert any(map(there, rsp)), "imports.rsp names no library of this folder"
++        open(f"{d}/imports.rsp", "w").write("".join((f"{d}/{os.path.basename(p)}" if there(p) else p) + "\n" for p in rsp))
+         if lib:
+             ar = C.Archive(f"{libs}/{lib}")
+             recs = [i for _, i in ar.imports()]
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_names.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_names.py
+index 9216f63..f31ec9a 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_names.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_names.py
+@@ -5,6 +5,13 @@ The shared names and the private functions of gen_cut.py, with the real linker o
+             means two rows by one name; so one is made: in the exe (in memory) one of two uses of a name points at another of its rows
+   private   objects that have a private function each, with exception funclets of its own among them: no LNK2005, and every use holds the
+             address of the object's own copy; also uses that cl wrote through a weak name with the private function as its default
++  alike     two objects with equal copies of a function that cl marked `no duplicates`: they link; with the old mark the linker reports LNK2005 and
++            check_link.py says `defined twice`
++  library   an object that defines a function which an import library defines too, with an object that imports it and the libraries: with the function external the
++            linker reports LNK2005 and check_link.py says `defined twice`; the cut object links
++  binding   a use of a copy that was taken out, when a library has the name as well: it holds the address of the home row. Cut as gen_cut.py did it before, without the home's
++            name in the use, the linker takes the library's function, and gen_cut.py's own reading and check_link.py both say so
++  export    an object that orders an export: linked as cl made it the image has an export directory, after the cut none
+   mistakes  one use bound to the wrong row; a shared name that keeps a definition; a private function that an object without a copy needs"""
+ import argparse
+ import collections
+@@ -43,10 +50,10 @@ def main():
+     path = {os.path.basename(p)[:-4]: p for p in open(f"{a.cut}/objs.txt").read().split()}
+     obj = lambda o: L.Obj(open(path[o], "rb").read())
+ 
+-    def link(tag, objs):
++    def link(tag, objs, libs=()):
+         """({code: count}, {name: address} of the external names, the image, unresolved names)"""
+         f = f"{a.work}/{tag}"
+-        open(f + ".rsp", "w").write("".join(f'"{win(p)}"\n' for p in objs))
++        open(f + ".rsp", "w").write("".join(f'"{win(p)}"\n' for p in [*objs, *libs]))
+         r = subprocess.run(wine + [a.link, "/nologo", "/DLL", "/NOENTRY", "/NODEFAULTLIB", "/FORCE:UNRESOLVED", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO", "/MAP:" + win(f + ".map"),
+                                    "/out:" + win(f + ".dll"), "@" + win(f + ".rsp"), "@" + win(f"{a.cut}/alias.rsp")], capture_output=True, text=True, errors="replace",
+                            env={k: v for k, v in os.environ.items() if k != "LINK"})
+@@ -68,7 +75,7 @@ def main():
+         lst = f"{a.work}/{tag}.txt"
+         open(lst, "w").write("".join(p + "\n" for p in objs))
+         r = subprocess.run([sys.executable, f"{HERE}/check_link.py", *rest, "--objs", lst, "--alias", f"{a.cut}/alias.rsp", "--out", f"{a.work}/{tag}_check"], capture_output=True, text=True)
+-        if r.returncode:
++        if r.stderr:                                        # 1 is an answer here: the mistakes give errors
+             sys.exit(r.stderr[-800:])
+         rd = lambda f: [l.split("\t") for l in open(f"{a.work}/{tag}_check/{f}", encoding="utf-8").read().splitlines()[1:]]
+         return r.stdout, rd("open.tsv"), rd("wrong.tsv")
+@@ -234,6 +241,72 @@ def main():
+     _, _, _, un = link("needed", objs)
+     say(x in {q[0] for q in op} and x in un, f"{x[:60]} needed from outside: open in check_link.py {x in {q[0] for q in op}}, unresolved in the linker {x in un}")
+     os.remove(f)
++    # equal copies marked `no duplicates`
++    twice = None
++    for x, _, os_ in tsv("duplicates.tsv"):
++        os_ = [o for o in os_.split() if o in path]
++        v = [{s[0] for s in obj(o).syms.values() if s[1] > 0 and s[3] == 2 and not obj(o).secs[s[1] - 1][9] & coffedit.COMDAT} for o in os_[:2]]
++        if len(v) == 2 and not v[0] & v[1]:
++            twice = x, os_[:2]
++            break
++    say(bool(twice), "a function with equal copies marked `no duplicates` in two objects")
++    if twice:
++        x, os_ = twice
++        codes, _, im, _ = link("alike", [path[o] for o in os_])
++        txt, _, _ = check("alike", [path[o] for o in os_])
++        say(im is not None and "LNK2005" not in codes and "defined twice" not in txt, f"{x[:60]} in {' '.join(os_)}: linked")
++        old = []
++        for o in os_:
++            old.append(f"{a.work}/{o}.obj")
++            open(old[-1], "wb").write(coffedit.edit(open(path[o], "rb").read(), select={x: 1}))
++        codes, _, _, _ = link("alike1", old)
++        txt, _, _ = check("alike1", old)
++        say(codes["LNK2005"] > 0 and f"defined twice (LNK2005): {x}" in txt, f"with the old mark: LNK2005 {codes['LNK2005']} from the linker, `defined twice` in check_link.py {'defined twice' in txt}")
++        for f in old:
++            os.remove(f)
++    # a function of an import library that an object defines too
++    first = lambda o: f"{opt['--objdir']}/{o}.obj"
++    libs = open(os.path.dirname(os.path.abspath(a.cut)) + "/libs/imports.rsp").read().split()
++    both = [(x, have[x][0]) for x in sorted(priv) if "import library" in "\t".join(priv[x]) and have[x]]
++    say(bool(both), f"functions that an object and an import library define: {len(both)}")
++    for x, o in both:
++        user = next((u for u in sorted(path) if u != o and f"__imp_{x}\0".encode("latin-1") in open(path[u], "rb").read()), None)
++        if not user:
++            say(False, f"no object imports {x[:60]}")
++            continue
++        codes, _, im, _ = link("library", [path[o], path[user]], libs)
++        txt, _, _ = check("library", [path[o], path[user]])
++        say(im is not None and "LNK2005" not in codes and "defined twice" not in txt, f"{x[:60]} in {o}, imported by {user}: linked")
++        codes, _, _, _ = link("library1", [first(o), path[user]], libs)
++        txt, _, _ = check("library1", [first(o), path[user]])
++        say(codes["LNK2005"] > 0 and f"defined twice (LNK2005): {x}" in txt, f"as cl made it: LNK2005 {codes['LNK2005']} from the linker, `defined twice` in check_link.py {f'defined twice (LNK2005): {x}' in txt}")
++    # a use of a copy that was taken out must end at the home, also when a library has the name
++    given = {q[0] for q in (l.split("\t") for l in open(opt["--libnames"], encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
++    offered = L.lib_index(opt["--libs"]) - given
++    one = next((q for q in tsv("cut.tsv") if q[2] == "alias" and q[1] in offered), None)
++    say(bool(one), "a copy taken out whose name a library has: " + (f"{one[1][:60]} in {one[0]}" if one else "none"))
++    if one:
++        o, x, _, to = one
++        home = next(h for h in sorted(path) if to.encode("latin-1") in open(path[h], "rb").read() and any(s[0] == to and s[1] > 0 and s[3] == 2 for s in obj(h).syms.values()))
++        f = f"{a.work}/{o}.obj"
++        open(f, "wb").write(coffedit.cut(open(first(o), "rb").read(), {q[1] for q in tsv("cut.tsv") if q[0] == o and q[2] != "table"}))
++        ends = {}
++        for tag, p in (("binding", path[o]), ("binding1", f)):
++            GC.G.update(objdir=opt["--objdir"], now={o: p}, cuts={o: {x: ("alias", to)}}, offered=offered, given=given, at={to: home}, alias={x: to}, shared={}, went={})
++            ends[tag] = sorted({q[2] for q in GC.followed(o)[1]})
++            _, at, im, _ = link(tag, [p, path[home]], libs)
++            txt, _, _ = check(tag, [p, path[home]])
++            ends[tag] += ["library" if any(n == x for (_, n) in at if at[(_, n)] and _ not in (o, home)) or (im and any(v[1] == x for v in im.iat.values())) else "home", f"\n   {x}" in txt]
++        say(ends["binding"] == ["home", "home", False], f"its uses end at {to[:50]} in {home}: gen_cut.py {ends['binding'][:-2]}, linker {ends['binding'][-2]}")
++        say(ends["binding1"] == ["library", "library", True], f"without the home's name: gen_cut.py {ends['binding1'][:-2]}, linker {ends['binding1'][-2]}, check_link.py reports it {ends['binding1'][-1]}")
++        os.remove(f)
++    # an object that orders an export
++    out = sorted({q[0] for q in tsv("exports.tsv")})
++    say(bool(out), f"objects that order an export: {len(out)}")
++    for o in out:
++        _, _, im0, _ = link("export0", [first(o)])
++        _, _, im1, _ = link("export1", [path[o]])
++        say(im0.dirs[0][1] > 0 and im1.dirs[0][1] == 0, f"{o}: export directory {im0.dirs[0][1]} bytes as cl made it, {im1.dirs[0][1]} after the cut")
+     print("TEST " + ("FAILED" if fails else "OK"))
+     return 1 if fails else 0
+ 
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py
+index 279699a..84809e1 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+ """test_open_report.py
+ The columns `kit` and `claimed_by` of open_report.py on a made-up tree: a kit counts only if it takes the name out of a row or holds another text than the
+-tree, a claim only while it is open, an announcement only inside its addresses."""
++tree, a claim only while it is open, an announcement only inside its addresses. A name counts as respelled only if
++no object defines or uses it."""
+ import os
+ import sys
+ import tempfile
+@@ -44,5 +45,8 @@ with tempfile.TemporaryDirectory() as d:
+     f = R.announced(d + "/known.tsv")
+     say([f("?a@@3HA", t) for t in ("0143bb57", "0143bb58", "0143bbff", "0143bc00", "")] + [f("?n@@3HA", "")] == [None, "span", "span", None, None, "name"], "announcements: first and last address")
+     say(R.announced(None)("?a@@3HA", "0143bb58") is None, "no announcements")
++    put(d + "/coff.tsv", "00401000\tD\t?def@@3HA\t.data\t2\n00402000\tU\t?use@@3HA\n00403000\tR\t?def@@3HA\t.text\t?f@@YAXXZ\n")
++    n = {"?def@@3HA", "?use@@3HA", "?old@@3HA"}
++    say(R.respelled(d + "/coff.tsv", n) == {"?old@@3HA"} and not R.respelled(None, n), "only a name in no object is respelled; without coff.tsv nothing is")
+ print("TEST " + ("FAILED" if fails else "OK"))
+ sys.exit(bool(fails))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_private_names.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_private_names.py
+index 5cd4d04..8854199 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_private_names.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_private_names.py
+@@ -79,14 +79,15 @@ def step(script, *args, need=True):
+ 
+ src = ["--exe", a.exe, "--root", a.root, "--rows", W + "/rows.tsv", "--self", W + "/self.tsv"]
+ ob_, coff, names, drop = ["--objdir", W + "/obj"], ["--coff", W + "/coff.tsv"], ["--libnames", a.libnames], ["--dropped", W + "/dropped.txt"]
++libs = ["--libs", os.path.join(os.path.dirname(os.path.abspath(a.libnames)), "../libs/imports.rsp")]
+ pdb = [x for p in a.pdb for x in ("--pdb", p)]
+ step(os.path.join(HERE, "../probe/coffscan.py"), W + "/obj", W + "/coff.tsv")
+ for plus, out in (("", "uses"), ("+", "uses_all")):
+     step("uses", W + "/obj", W + "/rows.tsv", W + "/self.tsv", a.exe, plus + W + "/unres_names.txt", f"{W}/{out}.tsv")
+ step("gen_alias", *src, "--uses", W + "/uses_all.tsv", "--defined", "--unresolved", W + "/unresolved.tsv", *coff, *ob_, *names, *drop, "--out", W + "/alias")
+ step("vft_census", W + "/obj", W + "/rows.tsv", W + "/self.tsv", a.exe, W + "/alias/names_alias.tsv", a.libnames, a.root, W + "/vft", *drop)
+-step("gen_cut", *src, *ob_, *coff, "--alias", W + "/alias", "--vft", W + "/vft", *names, *drop, *pdb, "--out", W + "/cut")
+-step("check_link", *src, *names, "--dropped", W + "/dropped.tsv", *ob_, "--vft", W + "/vft/vft_names.tsv", "--objs", W + "/cut/objs.txt", "--alias", W + "/cut/alias.rsp", "--out", W + "/link", need=False)
++step("gen_cut", *src, *ob_, *coff, "--alias", W + "/alias", "--vft", W + "/vft", *names, *libs, *drop, *pdb, "--out", W + "/cut")
++step("check_link", *src, *names, *libs, "--dropped", W + "/dropped.tsv", *ob_, "--vft", W + "/vft/vft_names.tsv", "--objs", W + "/cut/objs.txt", "--alias", W + "/cut/alias.rsp", "--out", W + "/link", need=False)
+ step("gen_vars", *src, *ob_, "--cut", W + "/cut", *pdb, "--out", W + "/vars")
+ step("gen_data", *src, *ob_, *coff, "--uses", W + "/uses_all.tsv", "--alias", W + "/alias", "--vft", W + "/vft", "--cut", W + "/cut", "--vars", W + "/vars", "--open", W + "/link/open.tsv",
+      *names, *drop, *pdb, "--pdb-exe", a.pdb_exe, "--out", W + "/data")
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_run_link.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_run_link.py
+new file mode 100644
+index 0000000..9d13411
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_run_link.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""test_run_link.py --link link.exe --objs <objs_sorted.txt> --rsp <exe.rsp of gen_exe.py> --work <folder>
++run_link.py gives the linker short names. Some objects (every n-th, about 400) are linked with their real paths and through run_link.py: the exe must be equal in every byte but the
++four of the time stamp, the map below its title and the messages must name the same objects, and no short name may be left. /FORCE:UNRESOLVED, because the set is only a part.
++Then two mistakes: two objects that change places must change the exe, and two objects of one name must be refused."""
++import argparse
++import os
++import re
++import shutil
++import struct
++import subprocess
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import run_link as R
++
++ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++for x in ("link", "objs", "rsp", "work"):
++    ap.add_argument("--" + x, required=True)
++a = ap.parse_args()
++work, fails = os.path.abspath(a.work) + "/run_link", 0
++wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
++win = lambda p: "Z:" + p.replace("/", "\\") if wine else p
++shutil.rmtree(work, ignore_errors=True)
++MORE = ["/VERBOSE:LIB", "/FORCE:UNRESOLVED"]
++
++
++def say(good, what):
++    global fails
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what)
++
++
++def make(tag, objs):
++    d = f"{work}/{tag}"
++    os.makedirs(d)
++    rest = [l for l in open(a.rsp, encoding="latin-1").read().splitlines() if not l.lower().endswith('.obj"') and not l.startswith(("/MAP", "/OUT"))]
++    n = sum(l.startswith("/") and not l.startswith("/ALTERN") for l in rest)
++    open(d + "/exe.rsp", "w", encoding="latin-1").write("\n".join(rest[:n] + [f'/MAP:"{win(d)}{os.sep if not wine else chr(92)}build.map"', f'/OUT:"{win(d)}{os.sep if not wine else chr(92)}build.exe"'] +
++                                                                  [f'"{win(p)}"' for p in objs] + rest[n:]) + "\n")
++    return d
++
++
++def result(d):
++    """(exe without its time stamp, lines of the map below the title, messages without the path of the exe)"""
++    b = bytearray(open(d + "/build.exe", "rb").read())
++    at = struct.unpack_from("<I", b, 0x3C)[0] + 8
++    b[at:at + 4] = bytes(4)
++    text = lambda f: open(f"{d}/{f}", encoding="latin-1").read().replace("\r", "").split("\n")
++    m = text("build.map")
++    return bytes(b), m[next(i for i, l in enumerate(m) if l.startswith(" Start ")):], sorted(l for l in text("link.log") if "LNK" in l and "build.exe" not in l)
++
++
++def through(d):
++    return subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/run_link.py", a.link, d + "/exe.rsp", d + "/link.log", "/FORCE:UNRESOLVED"], capture_output=True, text=True)
++
++
++objs = open(a.objs).read().split()
++some = [os.path.abspath(p) for p in objs[::max(1, len(objs) // 400)]]
++d = make("paths", some)
++env = {k: v for k, v in os.environ.items() if k not in ("LINK", "CL")}
++open(d + "/link.log", "wb").write(subprocess.run(wine + [a.link, "@" + win(d + "/exe.rsp")] + MORE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env).stdout)
++one = result(d)
++d = make("short", some)
++r = through(d)
++two = result(d)
++say(r.returncode == 0 and one[0] == two[0], f"{len(some)} objects, {len(one[0])} bytes: the exe is the same but for the time stamp")
++say(one[1] == two[1] and len(one[1]) > len(some), f"the map names the same objects ({len(one[1])} lines)")
++say(one[2] == two[2] and len(one[2]) > 0, f"the messages name the same objects ({len(one[2])} messages)")
++t = [l.split("\t") for l in open(d + "/short_names.tsv", encoding="utf-8").read().splitlines()[1:]]
++say([x[1] for x in t] == some and len({x[0] for x in t}) == len(t) and not os.path.exists(d + "/o"), "short_names.tsv lists every object in the order of the link; the links are gone")
++say(not any(re.fullmatch("(com|lpt)[0-9]", x[0]) for x in t) and not set("aeioul") & set(R.LETTERS), "no short name is a DOS device")
++i = next(i for i in range(len(some) - 1) if all(os.path.getsize(p) > 2000 for p in some[i:i + 2]))
++d = make("mistake", some[:i] + [some[i + 1], some[i]] + some[i + 2:])
++through(d)
++say(result(d)[0] != one[0], "two objects that change places: another exe")
++os.makedirs(work + "/twin")
++shutil.copy(some[0], work + "/twin/")
++d = make("double", some + [work + "/twin/" + os.path.basename(some[0])])
++r = through(d)
++say(r.returncode != 0 and "two objects of the link have one name" in r.stderr and not os.path.exists(d + "/build.exe"), "two objects of one name are refused")
++shutil.rmtree(work)
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_slots.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_slots.py
+index 46fe735..015699b 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_slots.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_slots.py
+@@ -152,7 +152,7 @@ def main():
+         open(f"{W}/cut/tables_written.tsv", "w").write(open(f"{OUT}/cut/tables_written.tsv").read())
+         open(f"{W}/cut/objs.txt", "w").write(open(f"{OUT}/cut/objs.txt").read().replace(f"{OUT}/cut/vft.obj", f"{W}/cut/vft.obj"))
+         r = run("check_link.py", "--exe", EXE, "--root", ROOT, "--rows", f"{LP}/rows.tsv", "--self", f"{LP}/self.tsv", "--objdir", f"{LP}/obj", "--objs", f"{W}/cut/objs.txt",
+-                "--alias", f"{OUT}/cut/alias.rsp", "--libnames", f"{OUT}/check/names.tsv", "--dropped", f"{OUT}/dropped/dropped.tsv", *loose, "--out", f"{W}/link")
++                "--alias", f"{OUT}/cut/alias.rsp", "--libnames", f"{OUT}/check/names.tsv", "--libs", f"{OUT}/libs/imports.rsp", "--dropped", f"{OUT}/dropped/dropped.tsv", *loose, "--out", f"{W}/link")
+         n = re.search(r"tables written: right (\d+), same 0, other (\d+), no_row 0, open 0", r.stdout)
+         say(bool(n) and n.group(2) == "2", "two slots exchanged in vft.obj: check_link.py finds 2 wrong slots")
+     args = [ROOT, f"{LP}/rows.tsv", CACHE, f"{OUT}/alias/names_alias.tsv"]
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vars.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vars.py
+index 3f20e4c..8060db2 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vars.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vars.py
+@@ -223,6 +223,13 @@ def main():
+     pair = next((x, y) for x in two for y in two if x[2] == y[2] and x[1] != y[1])
+     some = sorted({extra, only, pair[0][2]} | set(ext[4].split()) | split | mixed)
+     most = [p for o, p in path.items() if o not in some][::12]
++    lay = collections.defaultdict(list)                  # check_data.py finds the place of each section of the data object by a use: some objects for the sections with few names
++    for s in load(a.data).syms.values():
++        if s[1] > 0 and s[3] == 2:
++            lay[s[1]].append(s[0].encode("latin-1"))
++    for ns in (v for v in lay.values() if len(v) < 20):
++        most += [p for p in path.values() if any(x in open(p, "rb").read() for x in ns)][:3]
++    most = [p for p in dict.fromkeys(most) if p not in {path[o] for o in some}]
+ 
+     def judged(change, state=None):
+         if state is None:
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vendor.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vendor.py
+index e1e6af2..7722914 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vendor.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_vendor.py
+@@ -3,7 +3,8 @@
+ gen_vendor_objs.py --stubs on landed vendor rows (first column: addresses, at least two, of one vendor, whose source is on disk; `Vendor-proof`
+ rows will do). The objects must define exactly the listed names; with one changed byte of one row in a copy of the exe no object may be written.
+ With --cut (made with these objects as --loose) the real linker joins them with vft.obj and the objects that lost a copy of one of the names: no
+-LNK2005, every name comes from the vendor object, and every slot and use of it holds its address."""
++LNK2005, every name comes from the vendor object, and every slot and use of it holds its address.
++As names of the link (--names) the same rows give an object, and none with `--not <their vendor>`."""
+ import argparse
+ import os
+ import re
+@@ -46,6 +47,16 @@ want = {x[2] for x in log}
+ have = [n for b in objs.values() for n in {s[0] for s in L.Obj(b).syms.values() if s[1] > 0 and s[3] == 2 and not s[0].startswith(("??_C@", "__real@"))}]
+ say(all(x[3] == "MATCH" for x in log) and len(log) > 1, f"{len(log)} rows are a MATCH")
+ say(sorted(have) == sorted(want), f"{len(objs)} objects define exactly these names ({len(have)})")
++t = int(log[0][1], 16)
++c = L.library_claims(a.root)[t]
++open(f"{a.work}/names.tsv", "w").write(f"symbol\tclass\tresult\thow_or_reason\n{log[0][2]}\tc_crt_lib\trefused\tno library here defines it; retail has {c['lib']}({c['member']}) at {t:08x}\n")
++for more, n in ((), 1), (("--not", c["lib"]), 0):
++    out = f"{a.work}/names"
++    shutil.rmtree(out, ignore_errors=True)
++    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_vendor_objs.py"), "--exe", a.exe, "--root", a.root, "--names", f"{a.work}/names.tsv", *more, "--out", out],
++                       capture_output=True, text=True)
++    k = sum(f.endswith(".obj") for f in os.listdir(out))
++    say(r.returncode == 0 and k == n, f"--names {' '.join(more)}: {k} objects")
+ if a.cut:
+     wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
+     win = lambda p: "Z:" + os.path.abspath(p).replace("/", "\\") if wine else os.path.abspath(p)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/build_objs.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/build_objs.py
+index ac1570b..fe77d3f 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/build_objs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/build_objs.py
+@@ -48,6 +48,8 @@ jobs = []
+ for gi, ((want, flags), lst) in enumerate(sorted(groups.items())):
+     todo = [(a, s) for a, s in lst if (ONLY is None or a in ONLY) and not os.path.exists(f'{objd}/{a}.obj')]
+     for i in range(0, len(todo), 60): jobs.append((gi, want, list(flags), todo[i:i + 60]))
++# BUILD_ORDER=down: highest addresses first, over all flag groups (when something else compiles the same rows upwards)
++if os.environ.get('BUILD_ORDER') == 'down': jobs.sort(key=lambda j: j[3][-1][0], reverse=True)
+ print(f'{sum(len(v) for v in groups.values())} objects in {len(groups)} flag groups; {sum(len(j[3]) for j in jobs)} to compile in {len(jobs)} batches', flush=True)
+ envs = {}
+ for want in set(g[0] for g in groups):

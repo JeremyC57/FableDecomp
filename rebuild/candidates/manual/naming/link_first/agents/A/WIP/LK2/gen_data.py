@@ -329,7 +329,7 @@ class Facts:
             z = int(y.group(1)) if y else (flat(c, text) or (0, 0))[0]
             if z and not y:
                 self.numbers.add(n)
-        for d in re.finditer(r"^[^\n;(){}=]*?\b(?:extern|static)\b[^;(){}=]*?\b" + re.escape(m.group(1)) + r"\s*((?:\[[^\]]*\]\s*)*);", text, re.M):
+        for d in re.finditer(r"(?:^|(?<=[;{}]))[^\n;(){}=]*?\b(?:extern|static)\b[^;(){}=]*?\b" + re.escape(m.group(1)) + r"\s*((?:\[[^\]]*\]\s*)*);", text, re.M):
             k = self.count(d.group(1))
             if k == 0 and not e.group(1):
                 got.add(z)

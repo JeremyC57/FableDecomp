@@ -3,7 +3,9 @@
 edit()   a copy of an object in which definitions have another name, single uses go to another name, functions are private, variables are references;
 cut()    a copy of an object without some of its external functions or tables. The name stays as an undefined external where the rest of
          the object still uses it, so it binds to the one definition the link keeps;
+silent() a copy without the orders to export something;
 tables() an object of virtual tables: words that are relocations against named functions."""
+import re
 import struct
 import lkcommon as L
 
@@ -224,6 +226,23 @@ def cut(b, names, word_before=(), alone=False, sections=()):
                             s[9] & ~COMDAT if k in free else s[9])
         body += d + r + ln
     return struct.pack("<HHIIIHH", mach, n, stamp, at + len(body), ns, 0, ch) + head + body + bytes(sym) + st
+
+
+def exports(b):
+    """[(offset in the file, length, text)] of the `/EXPORT:` orders that an object gives the linker"""
+    out = []
+    for s in L.Obj(b).secs:
+        if s[0].startswith(b".drectve") and s[3]:
+            out += [(s[4] + m.start(), len(m[0]), m[0].decode("latin-1")) for m in re.finditer(rb'(?i)[/-]export:(?:"[^"]*"|[^ \0])+', b[s[4]:s[4] + s[3]])]
+    return out
+
+
+def silent(b):
+    """the object without these orders: blanks stand there"""
+    b = bytearray(b)
+    for at, n, _ in exports(bytes(b)):
+        b[at:at + n] = b" " * n
+    return bytes(b)
 
 
 def tables(ts):

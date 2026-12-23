@@ -1,0 +1,37 @@
+header 16 fields, different 0; the entry point is row 00401067: yes
+sections of retail: .text 00401000 14858408 bytes, in the file 14860288, .rdata 0122d000 1337420 bytes, in the file 1339392, .data 01374000 829860 bytes, in the file 278528, .idata 0143f000 13586 bytes, in the file 16384, _PDATA 01443000 138908 bytes, in the file 139264, .rsrc 01465000 25724 bytes, in the file 28672; file 16666624 bytes
+sections of build: .text 00401000 15691529 bytes, in the file 15691776, .rdata 012f8000 1482772 bytes, in the file 1486848, .data 01463000 1292000 bytes, in the file 282624, _PDATA 0159f000 115544 bytes, in the file 118784, .rsrc 015bc000 21008 bytes, in the file 24576; file 17608704 bytes
+resources 11 of 11; imports 409 from 15 DLLs, retail 422 from 16; not in retail 0, not in the build 13
+  not in the build: d3dx9_25.dll D3DXLoadVolumeFromMemory
+  not in the build: imm32.dll ImmSetOpenStatus
+  not in the build: imm32.dll ImmSimulateHotKey
+  not in the build: kernel32.dll EnumResourceNamesA
+  not in the build: kernel32.dll GetVersionExW
+  not in the build: kernel32.dll OutputDebugStringA
+  not in the build: kernel32.dll lstrcmpiW
+  not in the build: msvcr71.dll _ismbcspace
+  not in the build: msvcr71.dll _mbspbrk
+  not in the build: oleaut32.dll #2
+  not in the build: oleaut32.dll #6
+  not in the build: user32.dll wsprintfW
+  not in the build: user32.dll wvsprintfW
+start-up pointers 490, retail 490; in retail's order: yes
+uses 479167: code, equal code 36611, code, right 2738, data without a length 387, data, differs 34, data, equal 103783, import, right 1636, no address in retail 2794, row, equal code 877, row, right 330306, row, wrong 1
+rows 58458 of 58458 in the exe, 90 functions from libraries, other bytes 0; things compared 26548, different: code 1, number 20, address 13
+words passed over behind variables of data.obj, zero in the build and not in retail: 88568
+  error: one variable of retail is several: 004a1840 $T9498 at 01369278: retail leads to 01378a58, the build to 014639cc ??_R0?AVCBBBFileException@@@8
+  error: one variable of retail is several: 00994b10 __CT??_R0?AVCBBBFileException@@@84 at 0136935c: retail leads to 01378a58, the build to 014639cc ??_R0?AVCBBBFileException@@@8
+  error: one variable of retail is several: 0099a6a0 __CT??_R0?AUCBBBFileException@@@84 at 0136935c: retail leads to 01378a58, the build to 01463be8 ??_R0?AUCBBBFileException@@@8
+  error: one variable of retail is several: 00501d30 __CT??_R0?AVCExceptionBase@@@81 at 013692b8: retail leads to 0137b6d8, the build to 01463a00 ??_R0?AVCExceptionBase@@@8
+  error: one variable of retail is several: 0099a6a0 __CT??_R0?AUCExceptionBase@@@81 at 013692b8: retail leads to 0137b6d8, the build to 01463bc8 ??_R0?AUCExceptionBase@@@8
+  error: row, wrong: 00558540 ??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@ at 0124adbc: retail leads to 00558b30, the build to 005c1c40 ??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z
+  error: content at 01236a50 (build 012f9470 ??_C@_13EBCNDICG@?$AA?3?$AA?$AA@), byte 2: number, retail 0020003a, build 0000003a
+  error: content at 01236a74 (build 012ffbcc ??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@), byte 2: number, retail 0068002e, build 0000002e
+  error: content at 01236f1c (build 013000c4 ??_C@_0BP@GGBPJCFM@PC_RING_PIC_DRAW_FROM_VIEWPORT?$AA@), byte c: number, retail 45564153, build 57415244
+  error: content at 012397f8 (build 0133e75c ??_C@_0BO@MKCKIGDC@CBufferedFileDataOutputStream?$AA@), byte 0: number, retail 00000a0d, build 66754243
+  error: content at 012aa3f4 (build 0134d07c ??_C@_0M@DCFALO@ExecuteTask?$AA@), byte 0: number, retail 7b785574, build 63657845
+  error: content at 012b1898 (build 01348eb4 ), byte 3a: number, retail 004c0010, build 00c90010
+  error: content at 012b1ec0 (build 01349430 ??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@), byte 0: number, retail 63705f6d, build 6c6c754e
+  error: content at 012b3020 (build 0134b5ec ??_C@_0N@DHJKKLCC@MESSAGE?5TEXT?$AA@), byte 0: number, retail 20656874, build 5353454d
+  error: content at 012bfa68 (build 0134d124 ??_C@_1DE@OLKDJHEA@?$AAA?$AAX?$AAW?$AAa?$AAi?$AAt?$AAD?$AAi?$AAs?$AAp?$AAa?$AAt?$AAc?$AAh?$AAi?$AAn?), byte 2: number, retail 004d0041, build 00580041
+EXE FAILED: 39 errors

@@ -8,4 +8,5 @@ git -C $W show origin/FullDecomp:$P/COORDINATION_CLAIMS.tsv > $B/CLAIMS.tsv
 I=; for x in $S/p7_inflight/*.txt $B/A_INFLIGHT_NOW.tsv; do I="$I --inflight $x"; done
 export BEFORE=$B/LINK_OPEN_NOW.tsv TABLES=$B/LINK_TABLES_OPEN.tsv SITES=$L/wb/WRONG_BODY.tsv
 export REPORT="--kits $S/codex_review/kits$I --claims $B/CLAIMS.tsv --known $L/known.tsv"
-date -u; bash $G/chain.sh $ARG; rc=$?; date -u; echo "chainrun.sh ended rc $rc"
+
+date -u; bash $G/chain.sh $ARG; rc=$?; date -u; echo "chainrun.sh ended rc $rc"; exit $rc

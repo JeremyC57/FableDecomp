@@ -76,9 +76,9 @@ def linked(a, state, data, tag):
     names = {}
     for x, v in at.items():
         names.setdefault((v[1], L.blank(x)), v[0])
-    for x, w, add, t, u, o, _ in R:
+    for x, w, add, t, u, o, start in R:
         i = bisect.bisect_right(starts, (u, "~")) - 1
-        if o not in pick or i < 0 or home[starts[i][1]] != o or u - starts[i][0] > 0x4000:
+        if o not in pick or i < 0 or home[starts[i][1]] != o or start != starts[i][0]:          # a copy of another function in the object: its place in the image is not the row's
             continue
         r = names.get((o, L.blank(G["self"][starts[i][1]])))
         y = x if x in mine or x in defs else given.get(x)
@@ -199,8 +199,9 @@ def main():
     z = next(y2 for x2, y2 in al.items() if y2.startswith("??_7") and x2 in used and x2 not in defs and "@@3" in x2 and used[x2][0] != used[x][0])
     open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
     wrong(f"an alias to another virtual table ({x[:40]})", "tables", alias=g)
-    x, y = next((x, y) for x, y in al.items() if y.startswith("__imp_") and x in used)
-    z = next(n for n in sorted(G["slots"]) if n.startswith("__imp_") and G["slots"][n] != G["slots"][y])
+    # an alias to an import, or, when the rows name every import as the libraries do, one of a variable that is sent to an import
+    x, y = next(((x, y) for x, y in al.items() if y.startswith("__imp_") and x in used), None) or next((x, y) for x, y in al.items() if x in used and x not in defs)
+    z = next(n for n in sorted(G["slots"]) if n.startswith("__imp_") and G["slots"][n] not in (G["slots"].get(y), used[x][0]))
     open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
     wrong(f"an alias to another import ({x[:40]})", "imports", alias=g)
     # an address behind the end of a variable: fine in a comparison, not in a use that could read it

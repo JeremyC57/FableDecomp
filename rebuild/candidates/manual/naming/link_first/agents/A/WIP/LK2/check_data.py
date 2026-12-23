@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """check_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
-                --data <data.obj> --libnames names.tsv [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
+                --data <data.obj> --libnames names.tsv --libs imports.rsp [--lib <library> ...] [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
                 --out <folder> [--layouts <layouts.tsv>] [--jobs N]
 Checks the data object of gen_data.py against retail. It reads data.obj, objs.txt and alias.rsp as they are on disk, never the lists of the
 generator, and plays the link (check_link.py) to see which definition every name gets.
@@ -83,8 +83,9 @@ def local(p):
 
 def arguments(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "out"):
+    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "libs", "out"):
         ap.add_argument("--" + x, required=True)
+    ap.add_argument("--lib", action="append", default=[])
     ap.add_argument("--loose", action="append", default=[])
     ap.add_argument("--pdb", action="append", default=[])
     ap.add_argument("--pdb-exe")
@@ -109,6 +110,7 @@ def collect(a):
     G["slots"] = {q[0]: int(q[-1].split(" slot ")[1][:8], 16) for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:])
                   if q[2] == "resolved" and " slot " in q[-1]}
     G["vendor"] = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+    G["offered"] = L.lib_index(a.libs, a.lib) - G["libs"] - L.loose_names([a.data])       # what link.exe would take from a library although nobody asked
     G["weak"], defs, inner = {}, collections.defaultdict(list), []
     with ctx.Pool(a.jobs) as p:
         for path, (d, u, w, al) in zip(paths, p.imap(C.scan, paths, chunksize=200)):

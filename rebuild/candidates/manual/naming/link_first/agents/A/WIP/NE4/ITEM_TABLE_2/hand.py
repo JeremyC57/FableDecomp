@@ -19,10 +19,10 @@ def at(obj,a,want=None):
         if code==ret and len(code)>3: r.append((s['name'],R))
     return [x for x in r if want in (None,x[0])] or r
 E=os.environ['KEEP']+'/ITEM_TABLE_2/'; out=[]; o2=T3+'/old'; os.makedirs(o2,exist_ok=True); ENV=dict(os.environ,FABLE_ROOT=HT)
-ROWS=open(E+'rows.txt').read().split()+['00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0']   # and the six caller rows
+ROWS=open(E+'rows.txt').read().split()+['00c1ff20','00c200d0','00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0']   # and the six caller rows
 for a in ROWS:
     f=glob.glob(HT+'/rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]; ob='%s/%s.o.obj'%(o2,a); fl=(re.findall(r'// Flags: (/.+)',open(f,errors='replace').read())[:1] or [''])[0].split()
-    if '/EHsc' not in fl and a in ('00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0','00c349c0','00c34aa0','00c34b80','00c34e60','00c34f30'): fl.append('/EHsc')
+    if '/EHsc' not in fl and a in ('00c1ff20','00c200d0','00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0','00c349c0','00c34aa0','00c34b80','00c34e60','00c34f30'): fl.append('/EHsc')
     if not os.path.exists(ob):
         q=subprocess.run([sys.executable,'-I',W+'/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',f,ob]+fl,capture_output=True,text=True,timeout=100,stdin=subprocess.DEVNULL,env=ENV)
         if not os.path.exists(ob): print(a,'NO OLD OBJECT',q.stdout[-300:]); continue
