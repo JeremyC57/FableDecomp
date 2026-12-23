@@ -6581,7 +6581,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z	0076cfe0	0076d4f0
 ?IsAllyOf@CTCEnemy@@ABE_NABVCThing@@@Z	0076d460	0076d4f0
 ??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776750	00776e50
-?_M_throw_length_error@basic_string@std@@QBEXXZ	00565a30	00777db0
 ??$__adjust_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776e50	007781b0
 ??$__make_heap@PAJU?$less@J@std@@JH@std@@YIXPAJ0U?$less@J@0@0PAH@Z	007772f0	007781b0
 ??$sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z	00777ee0	007781b0
@@ -6700,7 +6699,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ	0052ad50	0083dbe0
 ?Send@LSocket@LHNetworkLib@@QAE_NAAV?$vector@DV?$allocator@D@std@@@std@@ABULAddress@2@1@Z	008f8f50	0083f8b0
 ?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	004110d0	0083f8b0
-??$search@PBDPBDU?$_Eq_traits@U?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@U?$char_traits@D@std@@@0@@Z	00567120	00841790
 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	00842db0
 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	008425e0	00842df0
 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	00842570	00842e40
@@ -14097,7 +14095,6 @@ _local_book_besterror@8	00ca02b0	00ca0620
 ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	00822ca0	00826f10
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell6@@VCOldFileFormatHeightMapCell5@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@PAX@Z	00826f10	008271e0
 ?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z	00822bf0	008271e0
-?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	00777db0	0083ebd0
 ?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	007c0ad0	00842fd0
 ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ	00692910	00842fd0
 ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	00842df0	00843940
@@ -47399,3 +47396,5 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	00ad7c70	00ad7c70
 ??$__copy_backward@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00ad6360	00ad7e80
 ??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABV12@@Z	00ad6b50	00ad7e80
+??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ	0083ea10	0083ea10
+?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	0083ecf0	0083ecf0

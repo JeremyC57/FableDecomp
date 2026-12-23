@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0083f420   RELOCATION_MATCH PASS   ParseLocationData
+00840b60   RELOCATION_MATCH PASS   GetHeader
+
+WINS: 2
+  0083f420 RELOCATION_MATCH LHNetworkLib::LHHttpHeaderStatus::?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ
+  00840b60 RELOCATION_MATCH LHNetworkLib::LHHttp2::?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
+addr       parity           behav  name
+0083f8b0   RELOCATION_MATCH PASS   SendRawData
+
+WINS: 1
+  0083f8b0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z
+addr       parity           behav  name
+0083f980   RELOCATION_MATCH PASS   ResetRequest
+
+WINS: 1
+  0083f980 RELOCATION_MATCH LHNetworkLib::LHHttp2::?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ

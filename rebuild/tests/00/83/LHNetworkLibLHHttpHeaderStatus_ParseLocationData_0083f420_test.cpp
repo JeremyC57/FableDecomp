@@ -1,35 +1,32 @@
-// Behaviour test for 0x0083F420 LHNetworkLib::LHHttpHeaderStatus::ParseLocationData (see src/0083f420.cpp): nothing
-// happens when hsURI or hsLocation is empty; otherwise the port defaults to 80, an "http://" prefix is skipped, the host
-// is substr(start, colon ? colon : slash) (Lionhead's length argument), the port is atoi of substr(colon + 1, slash) when
-// a colon was found, and the URI is everything after the first slash.
-#include <cstdio>
-#include <cstdlib>
-#include <string>
-struct Status { std::string hsLocation, hsHost, hsURI; unsigned short hsPort; };
-static void Parse(Status& s)
+// Behaviour test for 0x0083F420, on the row's own source: LHHttpHeaderStatus::ParseLocationData splits the location into host, port and URI.
+#include "../src/compiled/00/83/LHNetworkLibLHHttpHeaderStatus_ParseLocationData_0083f420.cpp"
+#include <stdio.h>
+
+// What the other functions of the file refer to.
+const char* g_DefaultUserAgentHeader = "User-Agent: Test";
+LHNetworkLib::LSocket::~LSocket() { }
+void LHNetworkLib::LHHttp2::ResetDocumentParts() { }
+bool LHNetworkLib::LSocket::IsReadable(long) { return false; }
+bool LHNetworkLib::LSocket::Receive(std::vector<char>&) { return false; }
+bool LHNetworkLib::LSocket::Send(std::vector<char>&, const LAddress&, const LAddress&) { return false; }
+LHNetworkLib::LAddress::LAddress() {}
+template<class T, class A> void std::vector<T, A>::_M_fill_insert(iterator, size_type, const T&) {}
+
+static void Parse(LHNetworkLib::LHHttpHeaderStatus& s, const char* location, const char* uri)
 {
-    if (s.hsURI == "") return;
-    if (s.hsLocation == "") return;
-    s.hsPort = 80;
-    int start = 0;
-    if (s.hsLocation.compare(0, 7, "http://") == 0) start = 7;
-    int colon = (int)s.hsLocation.find(":", start);
-    int slash = (int)s.hsLocation.find("/", start);
-    s.hsHost = s.hsLocation.substr(start, colon ? colon : slash);
-    if (colon > 0) s.hsPort = (unsigned short)std::atoi(s.hsLocation.substr(colon + 1, slash).c_str());
-    s.hsURI = s.hsLocation.substr(slash + 1);
+    s.hsLocation = location; s.hsURI = uri; s.hsPort = 7; s.ParseLocationData();
 }
+
 int main()
 {
-    Status a; a.hsLocation = "http://h:81/x"; a.hsURI = "old"; a.hsPort = 0;
-    Parse(a);
-    bool ok = a.hsPort == 81 && a.hsURI == "x" && a.hsHost.compare(0, 1, "h") == 0;
-    Status b; b.hsLocation = "srv/page"; b.hsURI = "old"; b.hsPort = 0;
-    Parse(b);
-    ok = ok && b.hsPort == 80 && b.hsURI == "page" && b.hsHost == "srv/page"; // no colon: find gives npos, a non-zero length, so the host keeps the rest
-    Status c; c.hsLocation = "x"; c.hsURI = ""; c.hsPort = 7;
-    Parse(c);
-    ok = ok && c.hsPort == 7 && c.hsHost == "";
-    std::printf(ok ? "0083f420_TEST PASS\n" : "0083f420_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int fails = 0;
+    LHNetworkLib::LHHttpHeaderStatus a, b, c;
+    Parse(a, "http://h:81/x", "old");
+    if (a.hsPort != 81 || !(a.hsURI == "x") || a.hsHost.c_str()[0] != 'h') fails |= 1;
+    Parse(b, "srv/page", "old");                            // no colon: npos is the length, so the host keeps the rest
+    if (b.hsPort != 80 || !(b.hsURI == "page") || !(b.hsHost == "srv/page")) fails |= 2;
+    Parse(c, "x", "");                                      // no URI: nothing happens
+    if (c.hsPort != 7 || c.hsHost.size() != 0) fails |= 4;
+    printf(fails ? "0083f420_TEST FAIL %d\n" : "0083f420_TEST PASS\n", fails);
+    return fails;
 }

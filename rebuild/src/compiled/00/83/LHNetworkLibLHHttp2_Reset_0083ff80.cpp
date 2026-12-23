@@ -1,5 +1,6 @@
 // LHNetworkLib::LHHttp2::Reset() -- returns the HTTP client to its initial state: destroys the socket, empties the request / header / host / proxy strings, drops the document parts and zeroes the transfer state
 // Leaf: ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ
+// Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0083FF80, 235 bytes, __fastcall, plain `ret`.
 // Identity: Ego_r.pdb ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ, between Open(const string&, unsigned short) and Close() as in TLC
 //   (Close landed at 0x00840070). The manifest label "LHHttp2_Clear" is descriptive.
@@ -19,40 +20,5 @@
 //   shared engine/LHHttp2.h (retail branch, STLport std::string / std::vector) and engine/LSocket.h, with the NF123 opt-ins
 //   LHHTTP2_RESET (Reset / ResetDocumentParts) and LSOCKET_DTOR. Respelled bindings: erase 0x00841FC0 (was ?erase@CRetailStringVector@@...),
 //   assign 0x005693B0 (was ?Assign@CRetailString@@...), ~LSocket 0x008F9780 (was the global ??1LSocket@@QAE@XZ; both PDBs: LHNetworkLib).
-#include <string.h>
-#pragma intrinsic(memset)
-#define FABLE_RETAIL_LHHTTP2
-#define FABLE_RETAIL_LHHTTP2_RESET
-#define FABLE_RETAIL_LSOCKET_DTOR
-#include "engine/LHHttp2.h"
-#include "engine/LSocket.h"
-
-namespace LHNetworkLib {
-
-void LHHttp2::Reset()
-{
-    if (Host) {
-        delete Host;
-        Host = 0;
-    }
-    PreparedRequest = "";
-    MyHeaders.Reset();
-    ReceivedHeaders.Reset();
-    ResetDocumentParts();
-    RequestBytesSent = 0;
-    Hostname = "";
-    ActionStartTime = 0;
-    CurrDownSize = 0;
-    CurrentAction = 0;
-    ActionStarted = false;
-    CurrentHeaderPos = 0;
-    DocumentLength = 0;
-    DocumentEstimatedLength = 0;
-    memset(CurrentDocumentPart, 0, sizeof(CurrentDocumentPart));
-    CurrentDocumentPos = 0;
-    InChunkMode = false;
-    ProxyHost = "";
-    ProxyPort = 0;
-}
-
-}
+// B_LHNET_1 (2026-12-23): Ego_r.pdb and FableWin.pdb have this function in LHHttp.obj, the object of toLowerCase (0x0083EBD0). Its body is in that file; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/83/LHNetworkLib_toLowerCase_0083ebd0.cpp"

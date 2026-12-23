@@ -1,186 +1,377 @@
 // LHNetworkLib::toLowerCase(const std::string& text) -- return a lower-case copy of the text: an empty STLport string grows one tolower()'d character at a time (push_back), then is copied out as the result
-// Leaf: ?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+// Leaf: ?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+// Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0083EBD0, 281 bytes, static __fastcall (hidden result slot in ecx, text in edx), plain
 //   `ret`; the length-error exit is a tail `jmp 0x00565A30` after the epilogue.
 // Identity (proven): Ego_r.pdb ?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@...@std@@ABV23@@Z (0x0084E430) and FableWin.pdb
 //   (0x029E5C30) are followed by toUpperCase and StartsWith in both PDBs; retail 0x0083EBD0 (tolower 0x00BFED10) is followed by
 //   its byte twin 0x0083ECF0 (toupper 0x00BFED16) and by 0x0083EE10, which calls 0x0083EBD0 twice and is the landed StartsWith.
-//   The landed GetHeaderString 0x0083FCE0 carries this exact body as a same-TU stand-in.
 // Label: the catalog's "CString_ToLower" is descriptive and wrong (STLport std::string in the LHNetworkLib namespace).
 // Callees: malloc 0x00BFEA0E (the 8-byte default block, then the result block), tolower 0x00BFED10, basic_string<char>::
 //   reserve 0x00777DB0, memmove 0x00BFEAE6, free 0x00BFEA14, _String_base::_M_throw_length_error 0x00565A30.
 // Layout: STLport 4.6 _String_base<char> {_M_start, _M_finish, _M_end_of_storage} (12 bytes).
-// Flags: /Gr
 // TU: /Gr (the LHNetworkLib TU: free functions are __fastcall without a keyword, as the landed StartsWith 0x0083EE10).
-// Shape: the landed GetHeaderString stand-in `std::string result; int length = text.size(); for (int i = 0; i < length; ++i) result +=
+// Shape: `std::string result; int length = text.size(); for (int i = 0; i < length; ++i) result +=
 //   (char)tolower(text[i]); return result;` (no NRVO: the return copy-constructs from the local, then frees it), with
-//   the real STLport 4.6 default constructor (allocate(8) in the body) and same-TU out-of-line bodies of reserve and
+//   the real STLport 4.6 default constructor (allocate(8) in the body) and out-of-line bodies in the TU of reserve and
 //   _M_throw_length_error: with only declarations the local's address escapes and VC7.1 keeps it in memory (dead zero
 //   stores, 0x18 frame, 313v281); with the bodies it keeps start/finish in edi/esi and syncs them around reserve.
-#include <string.h>
-
-extern "C" void* __cdecl malloc(unsigned int size);                                   // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                                            // 0x00BFEA14
-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);    // 0x00BFEAE6
-extern "C" int __cdecl tolower(int c);                                                // 0x00BFED10
-extern "C" int __cdecl puts(const char* text);                                        // 0x00BFEAF2
-extern "C" __declspec(noreturn) void __cdecl abort();                                // 0x00BFEAEC
-
-namespace std {
-
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-
-struct input_iterator_tag { input_iterator_tag() { } };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-
-template <class _CharT> struct char_traits;
-template <> struct char_traits<char> {
-public:
-    typedef char char_type;
-    static void assign(char& __c1, const char& __c2) { __c1 = __c2; }
-};
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator&) { }
-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result
-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-          ((const char*)__last - (const char*)__first);
-}
-inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
-{
-    return (char*)__copy_trivial(__first, __last, __result);
-}
-
-template <class _Tp, class _Alloc> class _String_base {
-public:
-    typedef _Alloc allocator_type;
-    _Tp* _M_start;                                                                     // +0x00
-    _Tp* _M_finish;                                                                    // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;                            // +0x08
-    unsigned int max_size() const { return ((unsigned int)-1 / sizeof(_Tp)) - 1; }
-    void _M_allocate_block(unsigned int __n)
-    {
-        if ((__n <= (max_size() + 1)) && (__n > 0)) {
-            _M_start = _M_end_of_storage.allocate(__n);
-            _M_finish = _M_start;
-            _M_end_of_storage._M_data = _M_start + __n;
-        }
-        else
-            _M_throw_length_error();
-    }
-    void _M_deallocate_block() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    __declspec(noreturn) void _M_throw_length_error() const;                           // 0x00565A30
-    _String_base(const allocator_type& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
-    _String_base(const allocator_type& __a, unsigned int __n)
-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0)
-    {
-        _M_allocate_block(__n);
-    }
-    ~_String_base() { _M_deallocate_block(); }
-};
-
-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string : protected _String_base<_CharT, _Alloc> {
-public:
-    typedef unsigned int size_type;
-    typedef basic_string<_CharT, _Traits, _Alloc> _Self;
-    typedef typename _String_base<_CharT, _Alloc>::allocator_type allocator_type;
-    enum { _DEFAULT_SIZE = 8 };
-
-    allocator_type get_allocator() const { return this->_M_end_of_storage; }
-    basic_string() : _String_base<_CharT, _Alloc>(allocator_type())                   // STLport 4.6 _string.c
-    {
-        this->_M_start = this->_M_end_of_storage.allocate(8);
-        this->_M_finish = this->_M_start;
-        this->_M_end_of_storage._M_data = this->_M_start + 8;
-        _M_terminate_string();
-    }
-    basic_string(const _Self& __s) : _String_base<_CharT, _Alloc>(__s.get_allocator())
-    {
-        _M_range_initialize(__s._M_start, __s._M_finish);
-    }
-    ~basic_string() { }
-
-    size_type size() const { return this->_M_finish - this->_M_start; }
-    const _CharT& operator[](size_type __n) const { return *(this->_M_start + __n); }
-    void reserve(size_type __res_arg = 0);                                             // 0x00777DB0 (same-TU stand-in below)
-    void push_back(_CharT __c)
-    {
-        if (this->_M_finish + 1 == this->_M_end_of_storage._M_data)
-            reserve(size() + (max)(size(), (size_type)1));
-        _M_construct_null(this->_M_finish + 1);
-        _Traits::assign(*(this->_M_finish), __c);
-        ++this->_M_finish;
-    }
-    _Self& operator+=(_CharT __c) { push_back(__c); return *this; }
-
-    template <class _ForwardIter>
-    void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&)
-    {
-        int __n = __l - __f;
-        this->_M_allocate_block(__n + 1);
-        this->_M_finish = uninitialized_copy(__f, __l, this->_M_start);
-        _M_terminate_string();
-    }
-    template <class _InputIter> void _M_range_initialize(_InputIter __f, _InputIter __l)
-    {
-        _M_range_initialize(__f, __l, forward_iterator_tag());
-    }
-    void _M_construct_null(_CharT* __p) { *__p = _CharT(); }
-    void _M_terminate_string() { _M_construct_null(this->_M_finish); }
-};
-
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-void _String_base<_Tp, _Alloc>::_M_throw_length_error() const                         // 0x00565A30 (same-TU stand-in)
-{
-    puts("basic_string");
-    abort();
-}
-template <class _CharT, class _Traits, class _Alloc>
-void basic_string<_CharT, _Traits, _Alloc>::reserve(size_type __res_arg)              // 0x00777DB0 (landed body)
-{
-    if (__res_arg > this->max_size())
-        this->_M_throw_length_error();
-    size_type __n = (max)(__res_arg, size()) + 1;
-    _CharT* __new_start = this->_M_end_of_storage.allocate(__n);
-    _CharT* __new_finish = __new_start;
-    __new_finish = uninitialized_copy(this->_M_start, this->_M_finish, __new_start);
-    _M_construct_null(__new_finish);
-    this->_M_deallocate_block();
-    this->_M_start = __new_start;
-    this->_M_finish = __new_finish;
-    this->_M_end_of_storage._M_data = __new_start + __n;
-}
-#pragma auto_inline(on)
-
-typedef basic_string<char> string;
-}
+// B_LHNET_1 (2026-12-23): one file for sixteen functions of LHHttp.obj (Ego_r.pdb, FableWin.pdb), in retail's address order: ~LHHttpDocumentParts (0x0083EA10), toLowerCase (0x0083EBD0),
+//   toUpperCase (0x0083ECF0), StartsWith (0x0083EE10), ParseLocationData (0x0083F420), LHHttpHeaders::GetHeader (0x0083F650), SendRawData (0x0083F8B0), ResetRequest (0x0083F980),
+//   LHHttpHeaders::Reset (0x0083FBC0), AddHeader (0x0083FC00), GetHeaderString (0x0083FCE0), LHHttp2::Reset (0x0083FF80), PrepareRequest (0x008400B0), SendRequestAsync (0x008405F0), ReceiveHeaderAsync (0x00840740) and
+//   LHHttp2::GetHeader (0x00840B60); the rows of the other fifteen include it. The callers match only when the compiler sees the called bodies. The file is /GS: PrepareRequest and ReceiveHeaderAsync check a security cookie.
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_LHHTTP2_UNIT
+#define FABLE_RETAIL_LHHTTP2_SENDREQUEST
+#define FABLE_RETAIL_LSOCKET_SEND_PASS23
+#define FABLE_RETAIL_LSOCKET_LADDRESS_CTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_STRING_RESERVE_RETAIL
+#define FABLE_RETAIL_LHHTTPHEADERSTATUS_LOCATION
+#define FABLE_RETAIL_STLP_STRING_FIND
+#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+#define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+#define FABLE_RETAIL_STLP_STRING_APPEND_RETAIL
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_LHHTTP2_GETHEADER
+#define FABLE_RETAIL_LHHTTP2_RESET
+#define FABLE_RETAIL_LSOCKET_DTOR
+#include <new>
+void __cdecl operator delete[](void*);
+#include "engine/LHHttp2.h"
+#include "engine/LHHttpHeaderStatus.h"
+#include "engine/LSocket.h"
+#include <ctype.h>
+#include <stdlib.h>
+#include <time.h>
+#include "stlport/fable_string_bodies.h"
+extern const char* g_DefaultUserAgentHeader;                                             // 0x0138490C
 
 namespace LHNetworkLib {
 
-std::string toLowerCase(const std::string& text)
+// 0x0083EA10
+LHHttpDocumentParts::~LHHttpDocumentParts()
+{
+    if (Buffer) {
+        delete[] Buffer;
+        Buffer = 0;
+    }
+    BufferLength = 0;
+}
+
+// 0x0083EBD0
+std::string __fastcall toLowerCase(const std::string& text) {
+    std::string result;int length=text.size();
+    for(int i=0;i<length;++i) result+=(char)tolower(text[i]);
+    return result;
+}
+
+// 0x0083ECF0
+std::string __fastcall toUpperCase(const std::string& text)
 {
     std::string result;
     int length = text.size();
     for (int i = 0; i < length; ++i)
-        result += (char)tolower(text[i]);
+        result += (char)toupper(text[i]);
     return result;
+}
+
+// 0x0083EE10
+bool __fastcall StartsWith(const std::string& text,const std::string& prefix) {
+    return toLowerCase(text).substr(0,prefix.size())==toLowerCase(prefix);
+}
+
+// 0x0083F420
+void LHHttpHeaderStatus::ParseLocationData()
+{
+    if (hsURI == "")
+        return;
+    if (hsLocation == "")
+        return;
+    hsPort = 80;
+    int start = 0;
+    if (StartsWith(hsLocation, "http://"))
+        start = 7;
+    int colon = hsLocation.find(":", start);
+    int slash = hsLocation.find("/", start);
+    hsHost = hsLocation.substr(start, colon ? colon : slash);
+    if (colon > 0)
+        hsPort = (unsigned short)atoi(hsLocation.substr(colon + 1, slash).c_str());
+    hsURI = hsLocation.substr(slash + 1);
+}
+
+// 0x0083F650
+std::string LHHttpHeaders::GetHeader(const std::string& name) {
+    std::vector<std::string>::iterator it=HdrDocumentHeader.begin();
+    if(it!=HdrDocumentHeader.end()) {
+        for(;it!=HdrDocumentHeader.end();++it) {
+            std::string line=*it;
+            if(StartsWith(line,name)) {
+                int colon=line.find(":");
+                if(colon>0) return line.substr(line.find_first_not_of(" ",colon+1));
+                return line;
+            }
+        }
+    }
+    return "";
+}
+
+// 0x0083F8B0
+LH_RETURN LHHttp2::SendRawData(char* data, unsigned long size, unsigned long* bytesSent, bool wait)
+{
+    if (!Host)
+        return LH_FAIL;
+    std::vector<char> buffer;
+    buffer.resize(size);
+    memcpy(&buffer[0], data, size);
+    Host->Send(buffer, LAddress(), LAddress());
+    *bytesSent = Host->NrLastDataSent;
+    return LH_OK;
+}
+
+// 0x0083F980
+void LHHttp2::ResetRequest()
+{
+    PreparedRequest = "";
+    RequestBytesSent = 0;
+    RequestLength = 0;
+    DocumentEstimatedLength = 0;
+    DocumentLength = 0;
+}
+
+// 0x0083FBC0
+void LHHttpHeaders::Reset()
+{
+    HeaderString = "";
+    HdrDocumentHeader.clear();
+}
+
+// 0x0083FC00
+void LHHttpHeaders::AddHeader(const std::string& name,const std::string& value) {
+    std::string header(name);
+    if(name[name.size()-1]!=':') header+=":";
+    header+=" ";header+=value;
+    HdrDocumentHeader.push_back(header);
+}
+
+// 0x0083FCE0
+std::string LHHttpHeaders::GetHeaderString()
+{
+    HeaderString = "";
+    if (GetHeader("User-Agent") == "")
+        AddHeader(g_DefaultUserAgentHeader);
+    for (std::vector<std::string>::iterator it = HdrDocumentHeader.begin(); it != HdrDocumentHeader.end(); ++it) {
+        std::string line = *it;
+        HeaderString += line + "\r\n";
+    }
+    return HeaderString;
+}
+
+// 0x008400B0
+void LHHttp2::Reset()
+{
+    if (Host) {
+        delete Host;
+        Host = 0;
+    }
+    PreparedRequest = "";
+    MyHeaders.Reset();
+    ReceivedHeaders.Reset();
+    ResetDocumentParts();
+    RequestBytesSent = 0;
+    Hostname = "";
+    ActionStartTime = 0;
+    CurrDownSize = 0;
+    CurrentAction = 0;
+    ActionStarted = false;
+    CurrentHeaderPos = 0;
+    DocumentLength = 0;
+    DocumentEstimatedLength = 0;
+    memset(CurrentDocumentPart, 0, sizeof(CurrentDocumentPart));
+    CurrentDocumentPos = 0;
+    InChunkMode = false;
+    ProxyHost = "";
+    ProxyPort = 0;
+}
+
+LH_HTTP_STATUS LHHttp2::PrepareRequest(HTTP_REQUEST_TYPE Method,const std::string& URI,LHHttpHeaders* requestheaders,const std::string& body,unsigned long bodylength)
+{
+    std::string requesttype;
+    std::string reqheaderstring="";
+    std::string myheaderstring="";
+    PreparedRequest="";
+    RequestBytesSent=0;
+    switch(Method) {
+    case GET: requesttype="GET ";break;
+    case PUT: requesttype="PUT ";break;
+    case POST: requesttype="POST ";break;
+    default: requesttype="GET ";break;
+    }
+    if(ProxyHost!="") {
+        requesttype+="HTTP://"+Hostname;
+        if(Port!=80) {
+            requesttype+=":";
+            char number[20];
+            _itoa(Port,number,10);
+            requesttype+=number;
+        }
+        requesttype+="/";
+    }
+    requesttype+=URI;
+    requesttype+=" HTTP/1.1\r\n";
+    if(requestheaders) reqheaderstring=requestheaders->GetHeaderString();
+    MyHeaders.AddHeader("Host",Hostname);
+    MyHeaders.AddHeader("Connection: close");
+    if(body!="") {
+        std::string content_length_str="Content-Length: ";
+        char number[20];
+        _itoa(bodylength,number,10);
+        content_length_str+=number;
+        MyHeaders.AddHeader(content_length_str);
+    }
+    myheaderstring=MyHeaders.GetHeaderString();
+    PreparedRequest=requesttype;
+    if(reqheaderstring!="") PreparedRequest+=reqheaderstring;
+    PreparedRequest+=myheaderstring;
+    PreparedRequest+="\r\n";
+    RequestLength=PreparedRequest.size();
+    if(body!="") {
+        PreparedRequest+=body;
+        RequestLength+=body.size();
+    }
+    MyHeaders.DeleteHeaderString();
+    if(requestheaders) requestheaders->DeleteHeaderString();
+    return HTTP_STATUS_DOCUMENT_PREPARED;
+}
+
+// 0x008405F0
+LH_HTTP_STATUS LHHttp2::SendRequestAsync()
+{
+    if (PreparedRequest == "")
+        return HTTP_STATUS_NO_REQUEST_PREPARED;
+    if (RequestBytesSent >= RequestLength) {
+        ResetRequest();
+        ReceivedHeaders.Reset();
+        ActionStarted = false;
+        CurrentAction = 1;
+        return HTTP_STATUS_REQUEST_SENT;
+    }
+    unsigned long size = RequestLength - RequestBytesSent;
+    if (size >= 1024)
+        size = 1024;
+    unsigned long bytesSent = 0;
+    if (SendRawData(&PreparedRequest[RequestBytesSent], size, &bytesSent, true) == LH_ERROR) {
+        ResetRequest();
+        memset(CurrentHeaderPart, 0, sizeof(CurrentHeaderPart));
+        CurrentHeaderPos = 0;
+        return HTTP_STATUS_SENDING_ERROR;
+    }
+    if (bytesSent == 0 && ActionStarted) {
+        if ((unsigned long)time(0) > ActionStartTime + TimeOutValue) {
+            ResetRequest();
+            return HTTP_STATUS_TIMEOUT_ERROR;
+        }
+    } else {
+        time((time_t*)&ActionStartTime);
+        ActionStarted = true;
+    }
+    RequestBytesSent += bytesSent;
+    return HTTP_STATUS_SENDING_REQUEST;
+}
+
+// 0x00840740
+LH_HTTP_STATUS LHHttp2::ReceiveHeaderAsync()
+{
+    unsigned long receivesize=1;
+    unsigned short bcounter;
+    bool newline=false;
+    LH_HTTP_STATUS returnstatus=HTTP_STATUS_RECEIVING_HEADER;
+    if(CurrentAction!=1) return HTTP_STATUS_INCORRECT_ACTION;
+    if(CurrentHeaderPos==0 && ReceivedHeaders.HdrDocumentHeader.empty() && !ActionStarted) {
+        ActionStarted=true;
+        time((time_t*)&ActionStartTime);
+    }
+    if(Host && Host->IsReadable(0)) {
+        std::vector<char> tmpbuffer;
+        bcounter=0;
+        for(;bcounter<1024;++bcounter) {
+            if(receivesize==0) break;
+            tmpbuffer.resize(receivesize);
+            if(!Host->Receive(tmpbuffer)) return HTTP_STATUS_TIMEOUT_ERROR;
+            receivesize=Host->NrLastDataReceived;
+            memcpy(CurrentHeaderPart+CurrentHeaderPos,&tmpbuffer[0],receivesize);
+            if(receivesize!=0) {
+                if(CurrentHeaderPart[CurrentHeaderPos]=='\r') newline=true;
+                if(CurrentHeaderPart[CurrentHeaderPos]=='\n' && newline) {
+                    CurrentHeaderPart[CurrentHeaderPos-1]=0;
+                    if(strcmp(CurrentHeaderPart,"")==0) {
+                        CurrentAction=2;
+                        ActionStarted=false;
+                        DocumentEstimatedLength=0;DocumentLength=0;
+                        memset(CurrentDocumentPart,0,sizeof CurrentDocumentPart);
+                        CurrentDocumentPos=0;InChunkMode=false;
+                        if(CurrentDocumentChunk) { delete CurrentDocumentChunk;CurrentDocumentChunk=0; }
+                        return HTTP_STATUS_HEADER_RECEIVED;
+                    }
+                    if(StartsWith(CurrentHeaderPart,"http/1."))
+                        ReceivedHeaders.AddHeader("ServerCode",CurrentHeaderPart);
+                    else
+                        ReceivedHeaders.AddHeader(CurrentHeaderPart);
+                    CurrentHeaderPos=0;
+                    memset(CurrentHeaderPart,0,sizeof CurrentHeaderPart);
+                } else CurrentHeaderPos+=receivesize;
+            } else if((unsigned long)time(0)>ActionStartTime+TimeOutValue) {
+                ReceivedHeaders.Reset();
+                CurrentHeaderPos=0;
+                DocumentEstimatedLength=0;
+                DocumentLength=0;
+                CurrentDocumentPos=0;
+                memset(CurrentHeaderPart,0,sizeof CurrentHeaderPart);
+                InChunkMode=false;
+                returnstatus=HTTP_STATUS_TIMEOUT_ERROR;
+            }
+        }
+        if(bcounter!=0) time((time_t*)&ActionStartTime);
+    } else if((unsigned long)time(0)>ActionStartTime+TimeOutValue) {
+        ReceivedHeaders.Reset();
+        ResetCurrentHeaderPart();
+        returnstatus=HTTP_STATUS_TIMEOUT_ERROR;
+    }
+    return returnstatus;
+}
+
+// 0x00840B60
+LH_HTTP_STATUS LHHttp2::GetHeader(LHHttpHeaderStatus& status)
+{
+    if (!ReceivedHeaders.HdrDocumentHeader.empty()) {
+        for (std::vector<std::string>::iterator it = ReceivedHeaders.HdrDocumentHeader.begin();
+             it != ReceivedHeaders.HdrDocumentHeader.end(); ++it)
+            status.hsDocumentHeader.HdrDocumentHeader.push_back(*it);
+
+        std::string serverCode = status.hsDocumentHeader.GetHeader("ServerCode");
+        if (serverCode != "") {
+            int code = atoi(serverCode.substr(serverCode.find(" ") + 1).c_str());
+            status.hsServerCode = (LH_HTTP_SERVER_CODES)code;
+        }
+
+        std::string location = status.hsDocumentHeader.GetHeader("Location:");
+        if (location != "")
+            status.hsLocation = location;
+
+        DocumentEncoding = NORMAL;
+        std::string contentLength = status.hsDocumentHeader.GetHeader("Content-Length");
+        if (contentLength != "")
+            status.hsDocumentSize = atol(contentLength.c_str());
+        else
+            status.hsDocumentSize = -1;
+
+        std::string transferEncoding = status.hsDocumentHeader.GetHeader("Transfer-Encoding");
+        if (transferEncoding != "") {
+            if (StartsWith(transferEncoding, "chunked"))
+                DocumentEncoding = CHUNKED;
+        }
+    }
+    return HTTP_STATUS_OK;
 }
 
 }

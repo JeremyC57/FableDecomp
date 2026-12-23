@@ -1,20 +1,25 @@
-// Behaviour test for 0x0083ECF0 LHNetworkLib::toUpperCase (see src/0083ecf0.cpp): an upper-cased copy of the text,
-// toupper on every character pushed into a fresh string; the input is untouched and an empty input gives an empty string.
-#include <cstdio>
-#include <ctype.h>
-#include <string>
-static std::string toUpperCase(const std::string& text)
-{
-    std::string out;
-    for (std::string::const_iterator it = text.begin(); it != text.end(); ++it)
-        out += (char)toupper((unsigned char)*it);
-    return out;
-}
+// Behaviour test for 0x0083ECF0, on the row's own source: toUpperCase: an upper-case copy of the text, the text itself unchanged.
+#include "../src/compiled/00/83/LHNetworkLib_toUpperCase_0083ecf0.cpp"
+#include <stdio.h>
+
+// What the other functions of the file refer to.
+const char* g_DefaultUserAgentHeader = "User-Agent: Test";
+LHNetworkLib::LSocket::~LSocket() { }
+void LHNetworkLib::LHHttp2::ResetDocumentParts() { }
+bool LHNetworkLib::LSocket::IsReadable(long) { return false; }
+bool LHNetworkLib::LSocket::Receive(std::vector<char>&) { return false; }
+bool LHNetworkLib::LSocket::Send(std::vector<char>&, const LAddress&, const LAddress&) { return false; }
+LHNetworkLib::LAddress::LAddress() {}
+template<class T, class A> void std::vector<T, A>::_M_fill_insert(iterator, size_type, const T&) {}
+
 int main()
 {
-    std::string in = "Location: http://a1/b";
-    bool ok = toUpperCase(in) == "LOCATION: HTTP://A1/B" && in == "Location: http://a1/b";
-    ok = ok && toUpperCase("") == "" && toUpperCase("x") == "X" && toUpperCase("ABC") == "ABC";
-    std::printf(ok ? "0083ecf0_TEST PASS\n" : "0083ecf0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int fails = 0;
+    std::string text("Content-Type: text/html; q=0.9"), empty("");
+    std::string upper = LHNetworkLib::toUpperCase(text);
+    if (!(upper == "CONTENT-TYPE: TEXT/HTML; Q=0.9")) fails |= 1;
+    if (!(text == "Content-Type: text/html; q=0.9")) fails |= 2;
+    if (LHNetworkLib::toUpperCase(empty).size() != 0) fails |= 4;
+    printf(fails ? "0083ecf0_TEST FAIL %d\n" : "0083ecf0_TEST PASS\n", fails);
+    return fails;
 }

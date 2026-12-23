@@ -1,36 +1,26 @@
-// Behaviour test for LHHttpHeaders::AddHeader (0x0083FC00): "name" + ':' (only when the name does not already end in
-// one) + ' ' + value is appended to the header list; the header string member is untouched.
-#include <cstdio>
-#include <string>
-#include <vector>
-struct LHHttpHeaders {
-    std::vector<std::string> HdrDocumentHeader;
-    std::string HeaderString;
-    void AddHeader(const std::string& name, const std::string& value)
-    {
-        std::string header(name);
-        if (name[name.size() - 1] != ':')
-            header += ":";
-        header += " ";
-        header += value;
-        HdrDocumentHeader.push_back(header);
-    }
-};
+// Behaviour test for 0x0083FC00, on the row's own source: LHHttpHeaders::AddHeader(name, value) appends "name: value" and adds the colon only when the name has none.
+#include "../src/compiled/00/83/LHNetworkLibLHHttpHeaders_AddHeader_0083fc00.cpp"
+#include <stdio.h>
+
+// What the other functions of the file refer to.
+const char* g_DefaultUserAgentHeader = "User-Agent: Test";
+LHNetworkLib::LSocket::~LSocket() { }
+void LHNetworkLib::LHHttp2::ResetDocumentParts() { }
+bool LHNetworkLib::LSocket::IsReadable(long) { return false; }
+bool LHNetworkLib::LSocket::Receive(std::vector<char>&) { return false; }
+bool LHNetworkLib::LSocket::Send(std::vector<char>&, const LAddress&, const LAddress&) { return false; }
+LHNetworkLib::LAddress::LAddress() {}
+template<class T, class A> void std::vector<T, A>::_M_fill_insert(iterator, size_type, const T&) {}
+
 int main()
 {
-    LHHttpHeaders h;
+    int fails = 0;
+    LHNetworkLib::LHHttpHeaders h;
     h.HeaderString = "kept";
-    h.AddHeader(std::string("Host"), std::string("www.example.net"));
-    h.AddHeader(std::string("Content-Length:"), std::string("42"));
-    h.AddHeader(std::string("X"), std::string(""));
-    for (unsigned int i = 0; i < 20; ++i)
-        h.AddHeader(std::string("N"), std::string("v"));
-    if (h.HdrDocumentHeader.size() != 23u || h.HdrDocumentHeader[0] != "Host: www.example.net"
-        || h.HdrDocumentHeader[1] != "Content-Length: 42" || h.HdrDocumentHeader[2] != "X: "
-        || h.HdrDocumentHeader[22] != "N: v" || h.HeaderString != "kept") {
-        std::printf("0083fc00_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("0083fc00_TEST PASS\n");
-    return 0;
+    h.AddHeader("Host", "www.example.net"); h.AddHeader("Content-Length:", "42"); h.AddHeader("X", "");
+    for (int i = 0; i < 20; ++i) h.AddHeader("N", "v");
+    if (h.HdrDocumentHeader.size() != 23 || !(h.HdrDocumentHeader[0] == "Host: www.example.net") || !(h.HdrDocumentHeader[1] == "Content-Length: 42")) fails |= 1;
+    if (!(h.HdrDocumentHeader[2] == "X: ") || !(h.HdrDocumentHeader[22] == "N: v") || !(h.HeaderString == "kept")) fails |= 2;
+    printf(fails ? "0083fc00_TEST FAIL %d\n" : "0083fc00_TEST PASS\n", fails);
+    return fails;
 }

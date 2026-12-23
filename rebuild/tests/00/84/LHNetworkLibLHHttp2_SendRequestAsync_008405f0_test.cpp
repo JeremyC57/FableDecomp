@@ -1,99 +1,64 @@
-// Behaviour test for LHHttp2::SendRequestAsync (0x008405F0): no request -> -104; all sent -> request and response
-// header state reset, 2; a failing send -> request reset and header buffer cleared, -100; nothing sent past the
-// time-out -> request reset, -102; otherwise the sent count advances (at most 1024 per call), the clock restarts on
-// progress, 1.
-#include <cstdio>
-#include <cstring>
-#include <string>
+// Behaviour test for 0x008405F0, on the row's own source: LHHttp2::SendRequestAsync: at most 1024 bytes a call, the end of a request, a stalled socket and its time-out.
+#define time TestTime_
+#include "../src/compiled/00/84/LHNetworkLibLHHttp2_SendRequestAsync_008405f0.cpp"
+#undef time
+#include "stlport/fable_string_bodies.h"
+#include <stdio.h>
 
-static long g_now = 1000;
-static int g_sendResult = 0;          // SendRawData's LH_RETURN
-static unsigned long g_sendLimit = 0; // bytes the socket accepts per call
+// the members are private: they are read at their retail offsets
+#define HostOf(raw) (*(LHNetworkLib::LSocket**)((raw) + 0x000))
+#define PreparedRequestOf(raw) (*(std::string*)((raw) + 0x014))
+#define RequestBytesSentOf(raw) (*(unsigned long*)((raw) + 0x020))
+#define RequestLengthOf(raw) (*(unsigned long*)((raw) + 0x024))
+#define ReceivedHeadersOf(raw) (*(LHNetworkLib::LHHttpHeaders*)((raw) + 0x040))
+#define TimeOutValueOf(raw) (*(unsigned long*)((raw) + 0x058))
+#define ActionStartTimeOf(raw) (*(unsigned long*)((raw) + 0x05C))
+#define ActionStartedOf(raw) (*(bool*)((raw) + 0x060))
+#define CurrentActionOf(raw) (*(unsigned short*)((raw) + 0x062))
 
-struct Http {
-    std::string PreparedRequest;
-    unsigned long RequestBytesSent, RequestLength;
-    std::string ReceivedHeaderString;
-    int ReceivedHeaderLines;
-    unsigned long TimeOutValue, ActionStartTime;
-    bool ActionStarted;
-    unsigned short CurrentAction;
-    char CurrentHeaderPart[2048];
-    unsigned long CurrentHeaderPos, DocumentEstimatedLength, DocumentLength;
-    unsigned long lastSize;
+namespace std {   // only declared by the row's source; the rows only append
+template<> void vector<char>::_M_fill_insert(char* position, unsigned int n, const char& value)
+{
+    unsigned int at = position - _M_start, old = _M_finish - _M_start; char v = value, *p = (char*)malloc(old + n);
+    memcpy(p, _M_start, at); memset(p + at, v, n); memcpy(p + at + n, _M_start + at, old - at); free(_M_start);
+    _M_start = p; _M_finish = p + old + n; _M_end_of_storage._M_data = _M_finish;
+}
+}
 
-    int SendRawData(const char*, unsigned long size, unsigned long* sent)
-    {
-        lastSize = size;
-        *sent = size < g_sendLimit ? size : g_sendLimit;
-        return g_sendResult;
-    }
-    void ResetRequest()
-    {
-        PreparedRequest = "";
-        RequestBytesSent = RequestLength = DocumentEstimatedLength = DocumentLength = 0;
-    }
-    int SendRequestAsync()
-    {
-        if (PreparedRequest == "")
-            return -104;
-        if (RequestBytesSent >= RequestLength) {
-            ResetRequest();
-            ReceivedHeaderString = "";
-            ReceivedHeaderLines = 0;
-            ActionStarted = false;
-            CurrentAction = 1;
-            return 2;
-        }
-        unsigned long size = RequestLength - RequestBytesSent;
-        if (size >= 1024)
-            size = 1024;
-        unsigned long bytesSent = 0;
-        if (SendRawData(&PreparedRequest[RequestBytesSent], size, &bytesSent) == 2) {
-            ResetRequest();
-            std::memset(CurrentHeaderPart, 0, sizeof(CurrentHeaderPart));
-            CurrentHeaderPos = 0;
-            return -100;
-        }
-        if (bytesSent == 0 && ActionStarted) {
-            if ((unsigned long)g_now > ActionStartTime + TimeOutValue) {
-                ResetRequest();
-                return -102;
-            }
-        } else {
-            ActionStartTime = g_now;
-            ActionStarted = true;
-        }
-        RequestBytesSent += bytesSent;
-        return 1;
-    }
-};
+static int g_sends; static unsigned long g_accept; static char g_data[2048]; static long g_now = 1000;
+LHNetworkLib::LAddress::LAddress() : ServerIP(0), ServerPort(0), TransportProtocol(LSP_NONE), TransportFlags(LSF_NONE) { }
+bool LHNetworkLib::LSocket::Send(std::vector<char>& data, const LAddress& to, const LAddress& from)
+{
+    ++g_sends; if (&to == &from || data.size() > sizeof g_data) g_sends = 1000;
+    memcpy(g_data, &data[0], data.size()); NrLastDataSent = data.size() < g_accept ? data.size() : g_accept; return true;
+}
+// What the other functions of the file refer to.
+const char* g_DefaultUserAgentHeader = "User-Agent: Test";
+LHNetworkLib::LSocket::~LSocket() { }
+void LHNetworkLib::LHHttp2::ResetDocumentParts() { }
+bool LHNetworkLib::LSocket::IsReadable(long) { return false; }
+bool LHNetworkLib::LSocket::Receive(std::vector<char>&) { return false; }
+extern "C" long __cdecl TestTime_(long* t) { if (t) *t = g_now; return g_now; }
 
 int main()
 {
     int fails = 0;
-    static Http h;
-    h.TimeOutValue = 30;
-    if (h.SendRequestAsync() != -104) ++fails;
-    h.PreparedRequest = std::string(1500, 'x');
-    h.RequestLength = 1500;
-    g_sendLimit = 5000;
-    if (h.SendRequestAsync() != 1 || h.lastSize != 1024 || h.RequestBytesSent != 1024 || !h.ActionStarted) ++fails;
-    if (h.SendRequestAsync() != 1 || h.lastSize != 476 || h.RequestBytesSent != 1500) ++fails;
-    h.ReceivedHeaderString = "old"; h.ReceivedHeaderLines = 3;
-    if (h.SendRequestAsync() != 2 || h.PreparedRequest != "" || h.RequestLength != 0 || h.ActionStarted ||
-        h.CurrentAction != 1 || h.ReceivedHeaderLines != 0 || h.ReceivedHeaderString != "") ++fails;
-    // stalled socket: within the time-out -> 1, past it -> -102
-    h.PreparedRequest = "GET / HTTP/1.0"; h.RequestLength = 14; h.RequestBytesSent = 0;
-    g_sendLimit = 0; h.ActionStarted = true; h.ActionStartTime = 1000; g_now = 1020;
-    if (h.SendRequestAsync() != 1 || h.RequestBytesSent != 0) ++fails;
+    using namespace LHNetworkLib;
+    static char raw[sizeof(LHHttp2)], socket[sizeof(LSocket)]; LHHttp2* h = (LHHttp2*)raw;   // the four texts start empty
+    new (raw + 0x04) std::string; new (raw + 0x14) std::string; new (raw + 0x4c) std::string; new (raw + 0x874) std::string; HostOf(raw) = (LSocket*)socket; TimeOutValueOf(raw) = 30;
+    if (h->SendRequestAsync() != HTTP_STATUS_NO_REQUEST_PREPARED) fails |= 1;
+    static char text[1501]; for (int i = 0; i < 1500; ++i) text[i] = (char)('a' + i % 26);
+    PreparedRequestOf(raw) = text; RequestLengthOf(raw) = 1500; g_accept = 5000;
+    if (h->SendRequestAsync() != HTTP_STATUS_SENDING_REQUEST || RequestBytesSentOf(raw) != 1024 || memcmp(g_data, text, 1024) != 0) fails |= 2;
+    if (!ActionStartedOf(raw) || ActionStartTimeOf(raw) != 1000) fails |= 4;
+    if (h->SendRequestAsync() != HTTP_STATUS_SENDING_REQUEST || RequestBytesSentOf(raw) != 1500 || memcmp(g_data, text + 1024, 476) != 0) fails |= 8;
+    ReceivedHeadersOf(raw).HeaderString = "old"; ReceivedHeadersOf(raw).HdrDocumentHeader.push_back(std::string("line"));
+    if (h->SendRequestAsync() != HTTP_STATUS_REQUEST_SENT || PreparedRequestOf(raw).size() || RequestLengthOf(raw) || ActionStartedOf(raw) || CurrentActionOf(raw) != 1) fails |= 16;
+    if (ReceivedHeadersOf(raw).HeaderString.size() || ReceivedHeadersOf(raw).HdrDocumentHeader.size()) fails |= 32;
+    PreparedRequestOf(raw) = "GET"; RequestLengthOf(raw) = 3; g_accept = 0; ActionStartedOf(raw) = true; ActionStartTimeOf(raw) = 1000; g_now = 1030;
+    if (h->SendRequestAsync() != HTTP_STATUS_SENDING_REQUEST || RequestBytesSentOf(raw)) fails |= 64;
     g_now = 1031;
-    if (h.SendRequestAsync() != -102 || h.PreparedRequest != "") ++fails;
-    // failing send
-    h.PreparedRequest = "abc"; h.RequestLength = 3; h.CurrentHeaderPart[5] = 'z'; h.CurrentHeaderPos = 9;
-    g_sendResult = 2;
-    if (h.SendRequestAsync() != -100 || h.CurrentHeaderPart[5] != 0 || h.CurrentHeaderPos != 0 || h.RequestLength != 0) ++fails;
-    if (fails) { std::printf("008405f0_TEST FAIL\n"); return 1; }
-    std::printf("008405f0_TEST PASS\n");
-    return 0;
+    if (h->SendRequestAsync() != HTTP_STATUS_TIMEOUT_ERROR || PreparedRequestOf(raw).size() || g_sends != 4) fails |= 128;
+    printf(fails ? "008405f0_TEST FAIL %d\n" : "008405f0_TEST PASS\n", fails);
+    return fails;
 }

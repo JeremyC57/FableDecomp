@@ -1,0 +1,14 @@
+0083ecf0 no-home debt copy changed: ??$?0PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PAD0ABV?$allocator@D@1@@Z
+0083f420 no-home debt copy changed: ?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+0083f420 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+0083f420 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+0083f650 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+0083f650 no-home debt copy changed: ?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+0083fce0 no-home debt copy changed: ??Y?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+0083fce0 no-home debt copy changed: ?append@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z
+0083fce0 no-home debt copy changed: ?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+0083fce0 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+0083fce0 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+00840b60 no-home debt copy changed: ?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+00840b60 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+00840b60 no-home debt copy changed: ?find_first_not_of@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z

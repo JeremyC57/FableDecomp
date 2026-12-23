@@ -1,0 +1,7 @@
+selection	2	2	same
+size	86	86	same
+value	0	0	same
+bytes	718f37e201cc7b4c03f5bd27429c4f6fe460d536	718f37e201cc7b4c03f5bd27429c4f6fe460d536	same
+relocs	1	1	same
+  reloc	+3d	type 20	??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z
+IDENTICAL

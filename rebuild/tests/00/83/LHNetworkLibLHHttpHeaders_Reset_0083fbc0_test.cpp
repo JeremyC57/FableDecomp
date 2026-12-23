@@ -1,58 +1,26 @@
-// Behaviour test for 0x0083FBC0 LHNetworkLib::LHHttpHeaders::Reset: empties the header string and erases every stored header line
-#include <cstdio>
-#include <cstring>
-static int g_erases = 0;
-struct CRetailString {
-    char* _M_start;
-    char* _M_finish;
-    char* _M_end_of_storage;
-    char m_storage[32];
-    CRetailString& Assign(const char* first, const char* last)
-    {
-        std::memcpy(m_storage, first, last - first);
-        _M_start = m_storage; _M_finish = m_storage + (last - first); *_M_finish = 0;
-        return *this;
-    }
-    CRetailString& operator=(const char* text) { return Assign(text, text + std::strlen(text)); }
-};
-struct CRetailStringVector {
-    CRetailString* _M_start;
-    CRetailString* _M_finish;
-    CRetailString* _M_end_of_storage;
-    CRetailString* begin() { return _M_start; }
-    CRetailString* end() { return _M_finish; }
-    CRetailString* erase(CRetailString* first, CRetailString* last)
-    {
-        ++g_erases;
-        CRetailString* out = first;
-        CRetailString* in;
-        for (in = last; in != _M_finish; ++in, ++out)
-            *out = *in;
-        _M_finish = out;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-struct LHHttpHeaders {
-    CRetailStringVector HdrDocumentHeader;
-    CRetailString       HeaderString;
-    void Reset();
-};
-void LHHttpHeaders::Reset()
-{
-    HeaderString = "";
-    HdrDocumentHeader.clear();
-}
+// Behaviour test for 0x0083FBC0, on the row's own source: LHHttpHeaders::Reset empties the header text and drops every line.
+#include "../src/compiled/00/83/LHNetworkLibLHHttpHeaders_Reset_0083fbc0.cpp"
+#include <stdio.h>
+
+// What the other functions of the file refer to.
+const char* g_DefaultUserAgentHeader = "User-Agent: Test";
+LHNetworkLib::LSocket::~LSocket() { }
+void LHNetworkLib::LHHttp2::ResetDocumentParts() { }
+bool LHNetworkLib::LSocket::IsReadable(long) { return false; }
+bool LHNetworkLib::LSocket::Receive(std::vector<char>&) { return false; }
+bool LHNetworkLib::LSocket::Send(std::vector<char>&, const LAddress&, const LAddress&) { return false; }
+LHNetworkLib::LAddress::LAddress() {}
+template<class T, class A> void std::vector<T, A>::_M_fill_insert(iterator, size_type, const T&) {}
+
 int main()
 {
-    CRetailString lines[3];
-    lines[0] = "Host: a"; lines[1] = "Accept: b";
-    LHHttpHeaders h;
-    h.HdrDocumentHeader._M_start = lines; h.HdrDocumentHeader._M_finish = lines + 2; h.HdrDocumentHeader._M_end_of_storage = lines + 3;
-    h.HeaderString = "GET / HTTP/1.0";
+    int fails = 0;
+    LHNetworkLib::LHHttpHeaders h;
+    h.HeaderString = "Host: x"; h.HdrDocumentHeader.push_back(std::string("one")); h.HdrDocumentHeader.push_back(std::string("two"));
     h.Reset();
-    if (h.HeaderString._M_finish != h.HeaderString._M_start || h.HeaderString.m_storage[0] != 0 ||
-        h.HdrDocumentHeader._M_finish != lines || g_erases != 1) { std::printf("0083fbc0_TEST FAIL\n"); return 1; }
-    std::printf("0083fbc0_TEST PASS\n");
-    return 0;
+    if (h.HeaderString.size() || h.HdrDocumentHeader.size()) fails |= 1;
+    h.HdrDocumentHeader.push_back(std::string("three")); h.Reset(); h.Reset();
+    if (h.HdrDocumentHeader.size() || h.HeaderString.c_str()[0]) fails |= 2;
+    printf(fails ? "0083fbc0_TEST FAIL %d\n" : "0083fbc0_TEST PASS\n", fails);
+    return fails;
 }
