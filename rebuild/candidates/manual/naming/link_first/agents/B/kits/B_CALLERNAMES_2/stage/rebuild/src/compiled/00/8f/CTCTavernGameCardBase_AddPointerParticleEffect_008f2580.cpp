@@ -1,0 +1,79 @@
+// CTCTavernGameCardBase::AddPointerParticleEffect(long particleDef) -- spawns an effect thing at the pointer object, remembers it in the particle-effect list and attaches its emitter to the pointer
+// Leaf: ?AddPointerParticleEffect@CTCTavernGameCardBase@@QAEXJ@Z
+// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F2580, 218 bytes (`ret 4`). Ego_r.pdb
+// `?AddPointerParticleEffect@CTCTavernGameCardBase@@QAEXJ@Z`.
+// Callees: CThing::GetPos() const 0x004C73D0; CreateEffectThing(long, const C3DVector*, bool) 0x006E0880
+//          (`__fastcall`, landed spelling; manifest "Create"); CBaseIntelligentPointer() 0x00A01B10 (then the
+//          CIntelligentPointer<CThing> vtable 0x01238C6C), ::SetPItem 0x00A01B90, ::~CBaseIntelligentPointer 0x00A01C10;
+//          vector<CIntelligentPointer<CThing> >::push_back(const T&) 0x004AD520; CVectorMap<ETCInterfaceType, CTCBase*>::
+//          LowerBound 0x0040F020; CCharString(const char*, long) 0x0099EBF0 ("" @ 0x0122D70E); CTCDParticleEmitter::
+//          AttachToThing(CThing*, long, const CCharString&, long, float) 0x006E0BE0; ~CCharString 0x0099EAE0.
+// Layout (retail, as the landed constructor 0x008F1CD0): Pointer +0x140, ParticleEffects +0x148; the thing's dead flag
+//         is bit 0 of +0x91, the interface bitset +0x20 (0x4B = word 2 bit 11, `test ah,8`), the map +0x44.
+// Shape: the effect thing is skipped when null or dead; a CIntelligentPointer temporary is built in the frame for the
+//        out-of-line push_back; the emitter comes from a `__forceinline` helper around the unchecked out-parameter
+//        GetInterface, so its uninitialised out pointer, the lookup key and the empty CCharString (a named local in its
+//        own block) all share the dead `particleDef` argument slot (landed twin 0x00670560).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#include "fable_compiler.h"
+class CTCBase;
+#include "engine/C3DVector.h"
+
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CThingObject : public CThing { public: };
+
+class CTCDParticleEmitter {
+public:
+    static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
+private: public:
+    void AttachToThing(CThing& thing, long boneIndex, const CCharString& boneName, long flags, float scale);   // 0x006E0BE0
+};
+
+FABLE_FORCEINLINE CTCDParticleEmitter* GetParticleEmitter(CThing* thing)
+{
+    CTCDParticleEmitter* emitter;
+    thing->GetTC(TCI_PARTICLE_EMITTER, &emitter);        // TC_PARTICLE_EMITTER
+    return emitter;
+}
+
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
+    T* _M_data;
+};
+
+class CTCTavernGame { public:
+    virtual void v00();
+    unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
+};
+struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
+    unsigned char _pad_0xf0[0x50];
+    CThingObject* Pointer;                      // +0x140
+    float         PointerScale;                 // +0x144
+    std::vector<CIntelligentPointer<CThing> > ParticleEffects;   // +0x148
+    void AddPointerParticleEffect(long particleDef);
+};
+
+void CTCTavernGameCardBase::AddPointerParticleEffect(long particleDef)
+{
+    CThing* effect = CTCDParticleEmitter::Create(particleDef, *(&Pointer->GetPos()), false);
+    if (effect && !effect->IsDead()) {
+        ParticleEffects.push_back(CIntelligentPointer<CThing>(effect));
+        CTCDParticleEmitter* emitter = GetParticleEmitter(effect);
+        {
+            CCharString noBone("", -1);
+            emitter->AttachToThing(*Pointer, 0x28, noBone, 0, 0.0f);
+        }
+    }
+}

@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCTCFadeOutAndIn@@UAEPAXI@Z	addr:006c4430	B_CALLERNAMES_2	slot 0 of the class table 0x0125DA0C, reached by the constructor 0x006C3C30 that stores the table; grades EQ
+??_GCCombatSequenceGeneric@@UAEPAXI@Z	addr:006f1750	B_CALLERNAMES_2	slot 0 of the class table 0x01261D74, reached by 0x006EC4F0 that stores the table; the row 0x006F1750 is landed under a private name; grades EQ
+??1CCombatSequenceGeneric@@UAE@XZ	addr:006f1770	B_CALLERNAMES_2	called by the slot 0 body 0x006F1750; the row 0x006F1770 is landed under a private name; grades EQ

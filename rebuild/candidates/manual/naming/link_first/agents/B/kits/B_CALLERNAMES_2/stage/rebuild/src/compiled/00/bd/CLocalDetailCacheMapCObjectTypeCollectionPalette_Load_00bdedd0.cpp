@@ -1,0 +1,99 @@
+// CLocalDetailCacheMap::CObjectTypeCollectionPalette::Load(CDataInputStream& stream) -- rebuild the palette from a stream: a flag byte and an entry count, then for each entry load a local-detail object collection type and register it with the engine's local detail generator, keeping the registered pointer
+// Leaf: ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDEDD0, length 354 bytes (padded to 368), `ret 4`.
+// Ego_r.pdb: `?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z`.
+// Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inlined Read of the landed 0x006FF810), memmove @ 0x00BFEAE6
+//   (the inlined STLport clear()), CBaseClassNonCopyable ctor @ 0x0099A2F0 / dtor @ 0x0099A300, CLocalDetailObjectCollectionType::
+//   Load(CDataInputStream&, bool) @ 0x00BE27B0, CEngineLocalDetailGenerator::RegisterObjectCollectionType @ 0x00B59C70 on the
+//   generator @ 0x01436E88, vector::_M_insert_overflow @ 0x00BDFC00 (push_back growth).
+// Vtables: CLocalDetailObjectCollectionType 0x012A7D94 (its ??_G 0x00BDF740 runs only the base dtor: no user destructor).
+// Layout: PDB CObjectTypeCollectionPalette (16) with the 12-byte retail vector: Entries +0 (CArray<const CLocalDetailObjectCollectionType*>).
+//   The frame temporary CLocalDetailObjectCollectionType is 0x44 bytes in retail (frame 0x58); its ctor zeroes the three mesh pointers.
+// Shape: both header values come from by-value read helpers (homed in the dead stream slot); the per-entry type is a frame
+//   temporary built and destroyed each pass; the push_back value is a named pointer local.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#include "stlport/fable_containers.h"
+extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int bytes);   // 0x00BFEAE6
+extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+#pragma intrinsic(memcpy)
+
+
+class CDataInputStream { public:
+    void*                m_pVtable;        // +0x00
+    unsigned long        m_position;       // +0x04
+    long                 m_08;
+    const unsigned char* m_pData;          // +0x0c current chunk read pointer
+    long                 m_10;
+    long                 m_remaining;      // +0x14 bytes left in the current chunk
+    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+    FABLE_FORCEINLINE void Read(void* buffer, long size)
+    {
+        __int64 newPosition = (__int64)(m_position + size);
+        if (!IsValidPosition(newPosition))
+            return;
+        if (m_remaining >= size) {
+            memcpy(buffer, m_pData, size);
+            m_pData += size;
+            m_remaining -= size;
+            m_position += size;
+        }
+        else
+            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+    }
+    FABLE_FORCEINLINE unsigned char ReadUChar() { unsigned char value; Read(&value, 1); return value; }
+    FABLE_FORCEINLINE long ReadLong() { long value; Read(&value, 4); return value; }
+private:
+    void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
+};
+
+class CBaseClassNonCopyable {
+protected:
+    CBaseClassNonCopyable();                       // 0x0099A2F0
+    virtual ~CBaseClassNonCopyable();              // 0x0099A300
+};
+
+class CLocalDetailObjectCollectionType : public CBaseClassNonCopyable {   // vtable 0x012A7D94
+public:
+    void*         Mesh;                            // +0x04 C3DMeshInfo*
+    void*         ZSpriteMesh;                     // +0x08
+    void*         ShadowMesh;                      // +0x0c
+    long          MeshPolyCount;                   // +0x10
+    long          MeshBankIndex;                   // +0x14
+    long          ZSpriteMeshBankIndex;            // +0x18
+    long          ShadowMeshBankIndex;             // +0x1c
+    unsigned char PlainDataBlock[0x34];            // +0x20 (0x54-byte object as the PDB)
+    CLocalDetailObjectCollectionType() : Mesh(0), ZSpriteMesh(0), ShadowMesh(0) { }
+    void Load(CDataInputStream& stream, bool flag);   // 0x00BE27B0
+};
+
+class CEngineLocalDetailGenerator {
+public:
+    const CLocalDetailObjectCollectionType* RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type);   // 0x00B59C70
+};
+// NF479 (Codex pass 29 name fixes): ?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A (raw Ego_r / FableWin /
+//   Ego_d PDB publics; was the free g_pLocalDetailGenerator).
+namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }   // 0x01436E88
+
+namespace CLocalDetailCacheMap {
+
+class CObjectTypeCollectionPalette {
+public:
+    std::vector<const CLocalDetailObjectCollectionType*> Entries;   // +0x00
+    void Load(CDataInputStream& stream);
+};
+
+void CObjectTypeCollectionPalette::Load(CDataInputStream& stream)
+{
+    bool flag = stream.ReadUChar() != 0;
+    long count = stream.ReadLong();
+    Entries.clear();
+    for (; count > 0; --count) {
+        CLocalDetailObjectCollectionType type;
+        type.Load(stream, flag);
+        const CLocalDetailObjectCollectionType* registered = NEngineInternal::GPLocalDetailGenerator->RegisterObjectCollectionType(type);
+        Entries.push_back(registered);
+    }
+}
+
+}
