@@ -1,0 +1,588 @@
+diff --git a/rebuild/include/engine/NEntityEvents_CEventHitBase.h b/rebuild/include/engine/NEntityEvents_CEventHitBase.h
+index cff35cbff3..f4a7098257 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventHitBase.h
++++ b/rebuild/include/engine/NEntityEvents_CEventHitBase.h
+@@ -107,6 +107,15 @@ public:
+ // 0x01272344 (agentFAM03 proof, re-verified by agentFAM05); spelling from the Ego_r / FableWin name sets.
+     virtual bool IsFlourish() const;                     // slot 5, 0x00810EF0
+ #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
++#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME
++    // Add-only opt-in (row 0x00811830): the class's own GetLifeTime, ?GetLifeTime@CEventHitBase@NEntityEvents@@UBEJXZ in both PDBs, slot 3 of the class
++    // table 0x01272344. Declaration only. It takes slot 3 where CEventBase declares its five virtual functions in order (FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26).
++    virtual long GetLifeTime() const;                    // 0x00810E50
++#endif
++#if defined(FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH) && !defined(FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3)
++    // Add-only opt-in (row 0x00811830): the declaration of IsFlourish without the CEventBase of the opt-in above; both PDBs. Declaration only.
++    virtual bool IsFlourish() const;                     // slot 5, 0x00810EF0
++#endif
+     CCountedPointer<CHitParameters> PHitParams;          // +0x08
+ };
+ } // namespace NEntityEvents
+diff --git a/rebuild/include/engine/NEntityEvents_CEventHitBy.h b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
+index 91cf6f6103..920ecbe5b0 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventHitBy.h
++++ b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
+@@ -21,6 +21,9 @@ class CEventHitBy:public CEventHitBase {public:CEventHitBy(const CHitParameters&
+ class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);
+  static EEventType FABLE_FASTCALL StatGetType(){return (EEventType)27;}
+  virtual EEventType GetType()const;
++#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
++ virtual bool IsFlourish()const;   // slot 5, 0x00812310 (FableWin.pdb; row 0x00811830 stores the class table 0x012723F0)
++#endif
+ private:EHeroAbility Ability;bool Aggressive;};
+ #else
+ class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);private:EHeroAbility Ability;bool Aggressive;};
+diff --git a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp
+index 27de3d48b5..2973ba6d63 100644
+--- a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp
++++ b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp
+@@ -1,6 +1,7 @@
+ //   lets the misc def share the loop def's frame word and stay in esi; the palette count is read into a local before the
+ //   resize call so the misc load precedes the value temporary's zero store
+ // CTCInventoryAbilities::InitialiseAbilities() -- binds every HERO_ABILITY def to its ability slot and clears the experience spent on it, then sizes the received-ability order list from the UI misc-things def
++// Leaf: ?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ
+ // Retail 0x005EEDE2, 260 bytes. Frame-pointer size TU: optimize("y", off) + ("s", on).
+ // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CTCBase::GetDefinitionManager 0x006869D0
+ // const, CDefinitionManager::GetNoInstantiatedDefsOfType(const CCharString&) const 0x009AD3B0, GetDef<CHeroAbilityDef>(const
+@@ -66,8 +67,27 @@ template <class T> class CDefPointer { public:
+         return *this;
+     }
+     T* operator->() const { return static_cast<T*>(Object); }
++    FABLE_FORCEINLINE void SetDynamicCast(const CDefPointer<const class CDefClassBase>& other);
+ };
++class CDefClassBase;
++template <> class CDefPointer<const CDefClassBase> { public:   // the handle inside GetDef: may be null
++    CDefPointeeBase* Object;
++    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->Release(); Object = 0; } }
++    bool IsNull() const { return Object == 0; }
++};
++template <class T> FABLE_FORCEINLINE void CDefPointer<T>::SetDynamicCast(const CDefPointer<const CDefClassBase>& other)
++{
++    if (Object != other.Object) {
++        if (Object) {
++            Object->Release();
++            Object = 0;
++        }
++        Object = other.Object;
++        if (Object) Object->AddRef();
++    }
++}
+ class CDefinitionManager { public:
++    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& typeName, long index) const;   // 0x009ADE10
+     long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;                             // 0x009AD3B0 (Ego_r / FableWin QBE)
+     template <class T> bool GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const;   // 0x005F89F2 GetDef<CHeroAbilityDef> (FableWin template)
+ };
+@@ -101,10 +121,17 @@ private:
+ 
+ extern "C" int StandInSink(int, int);
+ #pragma auto_inline(off)
+-template <class T> bool CDefinitionManager::GetDef(const CCharString&, long, CDefPointer<const T>* out2) const
++// The body of the home 0x005F89F2 (engine/CDefinitionManager.h), so that this object's copy is equal to it.
++template <class T> bool CDefinitionManager::GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const
+ {
+-    *(int*)out2 = StandInSink((int)this, 1);
+-    return (bool)StandInSink((int)this, 101);
++    if (index <= 0)
++        return false;
++    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(typeName, index);
++    if (!def.IsNull()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
+ }
+ const CDefPointer<const NUISystem::CUIMiscThingsDef> CTCInventoryAbilities::GetMiscThingsDef() const
+ {
+@@ -125,4 +152,4 @@ void CTCInventoryAbilities::InitialiseAbilities()
+     CDefPointer<const NUISystem::CUIMiscThingsDef> misc = GetMiscThingsDef();
+     unsigned long n = misc->TotalSpellsInPalettes;
+     ReceivedAbilityOrder.resize(n, ABILITY_NULL);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2.cpp b/rebuild/src/compiled/00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2.cpp
+index 78552268a3..3bf346889c 100644
+--- a/rebuild/src/compiled/00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2.cpp
++++ b/rebuild/src/compiled/00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2.cpp
+@@ -1,87 +1,16 @@
+-// CDefinitionManager::GetDef<T>(const CCharString&, long, CDefPointer&) -- GetPDefFromClassIndex @ 0x009ADE10 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false; frame-pointer size TU
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F89F2, oracle length 101 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; cmp dword ptr [index],0 ; jle F ; push [index] ; lea eax,[index] ; push [kind] ; push eax ; call GetPDefFromGlobalIndex ; mov eax,[def] ; test eax,eax ; je F ; push esi ; mov esi,[out] ; mov ecx,[esi] ; cmp ecx,eax ; je K ; test ecx,ecx ; je A ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: and dword ptr [esi],0 ; mov eax,[def] ; A: test eax,eax ; mov [esi],eax ; je R ; inc dword ptr [eax+4] ; mov eax,[def] ; K: mov ecx,eax ; add eax,4 ; dec dword ptr [eax] ; cmp dword ptr [eax],0 ; jne R ; mov eax,[ecx] ; call [eax+4] ; R: mov al,1 ; pop esi ; jmp X ; F: xor al,al ; X: pop ebp ; ret 0Ch
+-// Definition lookup into a counted def pointer: GetPDefFromClassIndex @ 0x009ADE10 returns a CDefPointer by
+-// value through the hidden pointer, which VC homes in the dead key argument slot; the
+-// temporary is re-read from that slot at every use. A null def fails (the false path sits at
+-// the end: the success branch is the `if` body). Otherwise `out = def` is inlined -- unless
+-// the out pointer already holds the def, its old def is released through CDefBase::Release
+-// (`this` in ecx, `dec [ecx+4] ; jne`, virtual slot 1 destroys at zero) and nulled, the new one
+-// stored and addref'd -- and the temporary's destructor releases the def through the
+-// ref-count base's two inline accessors (decrement, then test the count): the adjusted base
+-// pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+-// test (re-read in the size TU: `dec [eax] ; cmp [eax],0`) and the def is kept in ecx for the virtual call. Frame pointer and size optimisation from the TU's pragmas. The manifest
+-// label names one instantiation; the def type is opaque. One of 6 bodies of this shape.
+-#include "fable_compiler.h"
++// Leaf: ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++class CHeroAbilityDef;
+ 
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
+-
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CCharString;
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& other)   // forced: the size TU would call it out of line
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& name, long index) const;   // 0x009ADE10 ?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@J@Z (hidden result pointer)
+-    bool GetDef_005f89f2(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_005f89f2(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out)
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(kind, index);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CHeroAbilityDef>(const CCharString&, long, CDefPointer<const CHeroAbilityDef>*) const;
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_AssignTarget00697c10_00697c10.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_AssignTarget00697c10_00697c10.cpp
+index b25cc67c44..f4cc96611a 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_AssignTarget00697c10_00697c10.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_AssignTarget00697c10_00697c10.cpp
+@@ -1,40 +1,22 @@
+-// CGameCameraManager::AssignTarget_00697c10(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x100
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00697C10, oracle length 74 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x100] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x0125C29C from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0x100, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 13 bodies of this shape.
+-class CBaseObject;
++// CGameCameraManager::SetMainThing(const CThingCreatureBase* thing): the camera watches this creature from now on
++// Leaf: ?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; slot 27 of the class table 0x0125C754.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00697C10, 74 bytes.
++// Shape: the pointer is assigned through a temporary CIntelligentPointer<const CThingGameObject> (its constructor and the assignment are
++//   inline: base constructor 0x00A01B10, class table 0x0125C29C, SetPItem 0x00A01B90, GetPItem 0x00A01B50, destructor 0x00A01C10).
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#include "engine/CThingCreatureBase.h"
++#include "engine/CGameCameraManager.h"
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-class CGameCameraManager { public:
+-    unsigned char _pad[0x100];
+-    CBaseIntelligentPointer m_target;      // +0x100
+-    void AssignTarget_00697c10(CBaseObject* thing);
+-};
+-
+-void CGameCameraManager::AssignTarget_00697c10(CBaseObject* thing)
++void CGameCameraManager::SetMainThing(const CThingCreatureBase* thing)
+ {
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++    PObservedThing = thing;
++}
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp
+index 9497f15d40..19cd1f401d 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp
+@@ -1,103 +1,44 @@
+ // NEntityEvents::CEventHitBySpecialAbility::CEventHitBySpecialAbility(const CHitParameters& params, EHeroAbility ability) -- a hit event for a hero special ability: aggressive unless the ability's CHeroAbilityDef says otherwise
+ // Leaf: ??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z
+-// Name (agentNF22, Codex pass 21 queue): Ego_r.pdb + FableWin.pdb ??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z
+-//   (the ability is the EHeroAbility enum, engine/EHeroAbility.h); it was spelled with a long.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811830, 209 bytes (`ret 8`); vtable 0x012723F0
+-// NEntityEvents::CEventHitBySpecialAbility.
+-// Label: the catalog says CTCSinglePersonOccupiable::IsOfType (propagated); the vtable store is CEventHitBySpecialAbility's
+-// (rtti-vtables.tsv) and the base is the landed CEventHitBase constructor.
+-// Callees: NEntityEvents::CEventHitBase::CEventHitBase(const CHitParameters&) @ 0x00811760, CDefinitionManager::Get (static,
+-// __fastcall) @ 0x0044C6B0, CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0 ("HERO_ABILITY" @ 0x01235E14),
+-// CDefinitionManager::GetNoInstantiatedDefsOfType(const CCharString&) @ 0x009AD3B0, CDefinitionManager::GetDef<CHeroAbilityDef>(const
+-// CCharString&, long, CDefPointer&) @ 0x005F89F2 (the landed body names its first parameter `long kind`: it is the type-name
+-// string's address); the def's virtual slot 1.
+-// Layout: CEventHitBase (WorldFrame +0x04, PHitParams +0x08) then Ability +0x10, Aggressive +0x14; CHeroAbilityDef (retail def
+-// at PDB - 4) Ability +0x3c, Aggressive +0x94.
+-// Shape: both type-name strings and the def out pointer live in the constructor's dead argument slots (VC homes the
+-// block-scoped locals there); the def is released without a null test (dereferenced first); the search returns on the hit.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);         // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-struct CDefBase {
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1
+-    long RefCount;                                      // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object) Object->Release(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-#include "engine/EHeroAbility.h"
+-class CHeroAbilityDef : public CDefBase { public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    EHeroAbility Ability;                               // +0x3c
+-    unsigned char _pad40[0x94 - 0x40];
+-    bool Aggressive;                                    // +0x94
+-};
+-class CDefinitionManager { public:
+-    long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;   // 0x009AD3B0 (Ego_r.pdb / FableWin.pdb)
+-    template <class T> bool GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const;   // 0x005F89F2 GetDef<CHeroAbilityDef> (FableWin.pdb / Ego_r.pdb)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0
+-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CHeroAbilityDef>(const CCharString& typeName, long index, CDefPointer<const CHeroAbilityDef>* out) const
+-{
+-    void* def = FindDef_CDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CHitParameters;
+-class CCPPointerInfo;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_CHEROABILITYDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_CTOR
++#define FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
++#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_TYPE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CHeroAbilityDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NEntityEvents_CEventHitBy.h"
++
+ namespace NEntityEvents {
+-class CEventHitBase { public:
+-    virtual void v00();
+-    long WorldFrame;                                    // +0x04
+-    CHitParameters* PHitParams_Data;                    // +0x08 CCountedPointer<CHitParameters>
+-    CCPPointerInfo* PHitParams_Info;                    // +0x0c
+-    CEventHitBase(const CHitParameters& params);        // 0x00811760
+-};
+-class CEventHitBySpecialAbility : public CEventHitBase { public:      // vtable 0x012723F0
+-    EHeroAbility Ability;                               // +0x10
+-    bool Aggressive;                                    // +0x14
+-    virtual void v00();
+-    CEventHitBySpecialAbility(const CHitParameters& params, EHeroAbility ability);
+-};
+ 
+ CEventHitBySpecialAbility::CEventHitBySpecialAbility(const CHitParameters& params, EHeroAbility ability)
+     : CEventHitBase(params), Ability(ability), Aggressive(true)
+ {
+     CDefinitionManager& manager = CGameDefinitionManager::Get();
+-    long count;
+-    {
+-        CCharString typeName("HERO_ABILITY", -1);
+-        count = manager.GetNoInstantiatedDefsOfType(typeName);
+-    }
++    long count = manager.GetNoInstantiatedDefsOfType("HERO_ABILITY");
+     for (long i = 1; i < count; ++i) {
+         CDefPointer<const CHeroAbilityDef> def;
+-        {
+-            CCharString typeName("HERO_ABILITY", -1);
+-            manager.GetDef(typeName, i, &def);
+-        }
++        manager.GetDef("HERO_ABILITY", i, &def);
+         if (def->Ability == Ability) {
+             Aggressive = def->Aggressive;
+             return;
+         }
+     }
+ }
+-}
+\ No newline at end of file
++
++}
+diff --git a/rebuild/src/compiled/00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0.cpp b/rebuild/src/compiled/00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0.cpp
+index 456dcfa5b8..cbd06f8741 100644
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0.cpp
+@@ -1,91 +1,35 @@
+ // NEntityEvents::CEventPerformedSpecialAbility::CEventPerformedSpecialAbility(EHeroAbility ability) -- the "hero performed a special ability" event: aggressive unless the ability's CHeroAbilityDef says otherwise
+ // Leaf: ??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z
+-// Retail: Fable.exe @ 0x008111F0, 213 bytes (+ int3 padding), `ret 4`: __fastcall; vtable 0x012723C0
+-//   (RTTI .?AVCEventPerformedSpecialAbility@NEntityEvents@@).
+-// Name: Ego_r.pdb / FableWin.pdb `??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z`; Ego_r.pdb layout
+-//   (16 bytes): CEventBase (vptr, long WorldFrame +4), EHeroAbility Ability +8, bool Aggressive +0xC.
+-// Label: catalogued `CParticleMorphs_InitFromHeroAbility` (wrong: the vtable store is this event's).
+-// Callees: CDefinitionManager::Get (static __fastcall) 0x0044C6B0, CCharString(const char*, long) 0x0099EBF0 / ~CCharString
+-//   0x0099EAE0 ("HERO_ABILITY" @ 0x01235E14), CDefinitionManager::GetNoInstantiatedDefsOfType 0x009AD3B0, the def lookup
+-//   0x005F89F2 (stand-in body below), the def's virtual slot 1 (release).
+-// Shape: the landed sibling CEventHitBySpecialAbility ctor 0x00811830 with the inline CEventBase part (WorldFrame = 0 before
+-//   the vtable store): block-scoped type-name strings homed in the dead argument slot, the def released without a null
+-//   test, the search returning on the hit; CHeroAbilityDef Ability +0x3c, Aggressive +0x94 (retail offsets).
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);         // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CDefBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1
+-    long RefCount;                                      // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object) Object->Release(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CHeroAbilityDef : public CDefBase {
+-public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    long Ability;                                       // +0x3c EHeroAbility
+-    unsigned char _pad40[0x94 - 0x40];
+-    bool Aggressive;                                    // +0x94
+-};
+-class CDefinitionManager {
+-public:
+-    long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;   // 0x009AD3B0 (Ego_r.pdb / FableWin.pdb)
+-    template <class T> bool GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const;   // 0x005F89F2 GetDef<CHeroAbilityDef> (FableWin.pdb / Ego_r.pdb)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0
+-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CHeroAbilityDef>(const CCharString& typeName, long index, CDefPointer<const CHeroAbilityDef>* out) const
+-{
+-    void* def = FindDef_CDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-// Event classes (kit LF12_EVTCTOR_1): the shared engine/NEntityEvents_CEventPerformedSpecialAbility.h (Ability +0x08, Aggressive +0x0C, GetType slot
+-//   0x00811EE0) on Kicked.h's canonical-base opt-in (the five-slot CEventBase with the inline empty destructor), and engine/EHeroAbility.h, in place of
+-//   placeholder `virtual void v00()` models whose vtables named made-up slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_CHEROABILITYDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #define FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE
++#include "fable_string.h"
++#include "engine/CHeroAbilityDef.h"
++#include "engine/CGameDefinitionManager.h"
+ #include "engine/NEntityEvents_CEventPerformedSpecialAbility.h"
++
+ namespace NEntityEvents {
+ 
+ CEventPerformedSpecialAbility::CEventPerformedSpecialAbility(EHeroAbility ability)
+     : Ability(ability), Aggressive(true)
+ {
+     CDefinitionManager& manager = CGameDefinitionManager::Get();
+-    long count;
+-    {
+-        CCharString typeName("HERO_ABILITY", -1);
+-        count = manager.GetNoInstantiatedDefsOfType(typeName);
+-    }
++    long count = manager.GetNoInstantiatedDefsOfType("HERO_ABILITY");
+     for (long i = 1; i < count; ++i) {
+         CDefPointer<const CHeroAbilityDef> def;
+-        {
+-            CCharString typeName("HERO_ABILITY", -1);
+-            manager.GetDef(typeName, i, &def);
+-        }
++        manager.GetDef("HERO_ABILITY", i, &def);
+         if (def->Ability == Ability) {
+             Aggressive = def->Aggressive;
+             return;
+         }
+     }
+ }
+-}
+\ No newline at end of file
++
++}
+diff --git a/rebuild/src/compiled/00/91/cleanup1_GetPNearestBonfire_009170b0.cpp b/rebuild/src/compiled/00/91/cleanup1_GetPNearestBonfire_009170b0.cpp
+index 0406fb4..ec84d50 100644
+--- a/rebuild/src/compiled/00/91/cleanup1_GetPNearestBonfire_009170b0.cpp
++++ b/rebuild/src/compiled/00/91/cleanup1_GetPNearestBonfire_009170b0.cpp
+@@ -19,6 +19,7 @@
+ // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
+ // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
+ // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
++// Pick-any: ?IsIncludedInThingScans@CThing@@QBE_NXZ (home 0x0048BC40) is unused here; the copy is byte for byte that of the landed row 0x00916F30.
+ #include "engine/CAIBrain.h"                           // Creature +0x18
+ class CCharStringData;
+ class CCharString {
+@@ -35,7 +36,7 @@ public:
+ class CClass : public CBaseObject { };
+ class CThing : public CClass {
+ public:
+-    unsigned char _pad04[0x14];
++    unsigned char _pad08[0x10];                         // after the 8-byte CBaseObject
+     unsigned __int64 UID;                               // +0x18
+     unsigned long UsingComponents[9];                   // +0x20 bitset<274>
+     unsigned char Components[0x10];                     // +0x44 CVectorMap<ETCInterfaceType, CTCBase*, ...>
+diff --git a/rebuild/src/compiled/00/91/cleanup1_GetPNearestFreeLogPile_00917050.cpp b/rebuild/src/compiled/00/91/cleanup1_GetPNearestFreeLogPile_00917050.cpp
+index b4e05ef..a5a1f3b 100644
+--- a/rebuild/src/compiled/00/91/cleanup1_GetPNearestFreeLogPile_00917050.cpp
++++ b/rebuild/src/compiled/00/91/cleanup1_GetPNearestFreeLogPile_00917050.cpp
+@@ -20,6 +20,7 @@
+ // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
+ // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
+ // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
++// Pick-any: ?IsIncludedInThingScans@CThing@@QBE_NXZ (home 0x0048BC40) is unused here; the copy is byte for byte that of the landed row 0x00916F30.
+ #include "engine/CAIBrain.h"                           // Creature +0x18
+ class CCharStringData;
+ class CCharString {
+@@ -36,7 +37,7 @@ public:
+ class CClass : public CBaseObject { };
+ class CThing : public CClass {
+ public:
+-    unsigned char _pad04[0x14];
++    unsigned char _pad08[0x10];                         // after the 8-byte CBaseObject
+     unsigned __int64 UID;                               // +0x18
+     unsigned long UsingComponents[9];                   // +0x20 bitset<274>
+     unsigned char Components[0x10];                     // +0x44 CVectorMap<ETCInterfaceType, CTCBase*, ...>
+diff --git a/rebuild/src/compiled/00/96/cleanup1_FindPTargetPoint_009652c0.cpp b/rebuild/src/compiled/00/96/cleanup1_FindPTargetPoint_009652c0.cpp
+index 111b772..f51b066 100644
+--- a/rebuild/src/compiled/00/96/cleanup1_FindPTargetPoint_009652c0.cpp
++++ b/rebuild/src/compiled/00/96/cleanup1_FindPTargetPoint_009652c0.cpp
+@@ -17,6 +17,7 @@
+ // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
+ // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
+ // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
++// Pick-any: ?IsIncludedInThingScans@CThing@@QBE_NXZ (home 0x0048BC40) is unused here; the copy is byte for byte that of the landed row 0x00916F30.
+ #include "engine/CAIBrain.h"                           // Creature +0x18
+ class CCharStringData;
+ class CCharString {
+@@ -33,7 +34,7 @@ public:
+ class CClass : public CBaseObject { };
+ class CThing : public CClass {
+ public:
+-    unsigned char _pad04[0x14];
++    unsigned char _pad08[0x10];                         // after the 8-byte CBaseObject
+     unsigned __int64 UID;                               // +0x18
+     unsigned long UsingComponents[9];                   // +0x20 bitset<274>
+     unsigned char Components[0x10];                     // +0x44 CVectorMap<ETCInterfaceType, CTCBase*, ...>

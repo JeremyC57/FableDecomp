@@ -1,0 +1,5 @@
+00811830 no-home (reached) booked EQ: ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
+00917050 NEQ debt changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ
+009170b0 NEQ debt changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ
+009652c0 NEQ debt changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ
+step5 pre-check: 8 owners, 3 stopping, 37 unreached no-home copies only listed ($S/p9_b4/k_ha/step5/nohome_gained.txt)

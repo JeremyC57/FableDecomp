@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005f89f2	HEROABILITY	self	self	hand_port	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	005f89f2	
+00697c10	HEROABILITY	self	self	hand_port	?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z	00697c10	
+0125c29c	HEROABILITY	binder	binder	hand_port	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@	00697c10	
