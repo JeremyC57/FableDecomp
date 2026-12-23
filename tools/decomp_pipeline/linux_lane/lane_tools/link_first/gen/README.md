@@ -11,6 +11,9 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `uses.py` | every use of a name at a place with a known retail address, and the address retail holds there |
 | `gen_implibs.py` (`implib.py`) | import libraries: takes the ones on disk, writes the missing ones from retail's import table |
 | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH; `--stubs`: the vendor objects behind a list of landed stubs, cut down to exactly these names |
+| `gen_layouts.py` | data that a vendor's own object defines (DirectInput's formats, an interface id, Vorbis and Ogg tables): place, size and address words, each byte compared with retail |
+| `test_layouts.py` | five deliberate mistakes in the exe or the names; each must refuse exactly the names whose data it touches |
+| `test_small.py` | needs no snapshot: the name pattern of `gen_vars.py`; which words of a PDB class are addresses, against the relocation table of the PDB's exe |
 | `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
@@ -186,3 +189,18 @@ gen_vars.py says when a definition becomes a reference to data.obj; the lists ar
   `secchk.obj` (`.CRT$XCAA`), which the link pulls anyway.
 - A COMDAT variable takes the sections associated with it along when the linker drops it; `coffedit.cut(alone=True)` keeps the constructor and its
   start-up pointer, because they belong to the row.
+
+Data from vendor objects (`gen_layouts.py`). Every block stands in retail byte for byte outside its address words, and each address word leads to data or a landed
+row that the vendor's object names there. `layouts.tsv` has the library and member of each block; a block that differs is in `layouts.tsv.refused` with its reason
+and stays open. Checked 2026-12-23 (39 blocks, none refused):
+
+| from | blocks |
+|---|---|
+| `dinput8.lib`, DirectX SDK Summer 2004: `dilib1.obj`, `dilib2.obj`, `dilib3.obj`, `dilib5.obj` | `c_dfDIMouse`, `c_dfDIKeyboard`, `c_dfDIJoystick`, `c_dfDIMouse2`, each with its object table `c_rgodf*`, which lies in `.text`, in the library as in retail |
+| `dxguid.lib`, same SDK: `dxguid.obj` | the nine `GUID_*` that those tables point at |
+| `strmiids.lib`, same SDK: `strmiids.obj` | `IID_IPinFlowControl`, used only by the DirectShow base classes |
+| libvorbis 1.0.1: `registry.c`, `window.c`, `mapping0.c`, `res0.c`, `floor0.c`, `floor1.c`, `psy.c` | the registry, the export bundles, the windows, `FLOOR1_fromdB_LOOKUP`, `ATH` |
+| libogg 1.1.1: `bitwise.c` | `mask` |
+
+`floor1.c` and `psy.c` fail with the recorded `/Gr`; the tool compiles them without it. That changes names and calls of functions, not the data.
+Seven variables of FableWin.pdb carry a wrong type record (listed in `test_small.py`), so their size from the PDB is wrong too; none is a name the link needs.

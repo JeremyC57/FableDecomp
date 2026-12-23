@@ -39,7 +39,7 @@ import lkcommon as L
 import uses as U
 
 G = U.G
-NOT = re.compile(r"\?\?_[7CR]|__real@|__xmm@|__mask@|\$|__sehtable|__TI|_?_CT|_TI|__unwindfunclet")
+NOT = re.compile(r"\?\?_[7CR]|__real@|__xmm@|__mask@|\$|__sehtable|_?_TI\d|_?_CT(?:A\d|\?\?)|__unwindfunclet")
 NONE = "no use at all"
 DARK = "no use at a known address"
 WAIT = "a use that cannot be read, and no second fact"

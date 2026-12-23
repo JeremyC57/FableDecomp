@@ -5,7 +5,7 @@ address names the vendor file; lib_verify.py's own routines fetch it and prove i
   <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir)
   <tree>(<file>.asm)      ML 7.10 assembles the vendor file                  (FABLE_THIRDPARTY)
   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
---stubs: landed stubs of vendor source by address (first column). The objects of a vendor are written only if every stub of that vendor in the
+--stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
 list is a MATCH, and are cut down to exactly these names, so that they define no landed row a second time; the rest becomes undefined.
 Writes the objects and vendor.tsv (object, address, result of lib_verify). An object without a MATCH is not written."""
 import argparse
@@ -38,7 +38,12 @@ def only(b, keep):
 
 def stubs(a, LV, pe, cfg):
     log, objs, bad = [], {}, set()
-    for l in open(a.stubs, encoding="utf-8").read().splitlines():
+    if a.rows:
+        lines = [x for x, (k, _) in sorted(L.read_rows(a.rows).items()) if k == "library" and (LV.parse_claim(Path(LV.catalog_source(int(x, 16))).read_text(encoding="utf-8", errors="replace"))
+                                                                                             or {}).get("lib") == a.stubs]
+    else:
+        lines = open(a.stubs, encoding="utf-8").read().splitlines()
+    for l in lines:
         if not re.match(r"[0-9a-f]{8}(\t|$)", l):
             continue
         t = int(l[:8], 16)
@@ -81,6 +86,7 @@ def main():
     ap.add_argument("--root", required=True)
     ap.add_argument("--names")
     ap.add_argument("--stubs")
+    ap.add_argument("--rows")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if bool(a.names) == bool(a.stubs):

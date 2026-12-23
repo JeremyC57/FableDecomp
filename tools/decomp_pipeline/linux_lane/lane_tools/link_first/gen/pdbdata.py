@@ -10,7 +10,8 @@ KIND = {0x1002: "pointer", 0x1503: "array", 0x1504: "class", 0x1505: "class", 0x
 
 class Pdb:
     """vars: {name: {(section, offset): set of (size, kind)}} for public names (mangled, size None) and for global, class-static, file-static
-    and function-static variables (plain names); classes: {name: size}; secs: section headers of its exe."""
+    and function-static variables (plain names); classes: {name: size}; full: {name: type index of the class with its members}; typed: {(section, offset):
+    {type index}} of the variables; secs: section headers of its exe."""
 
     def __init__(self, path):
         b = self.b = open(path, "rb").read()
@@ -34,7 +35,7 @@ class Pdb:
     def _types(self):
         t = self.stream(2)
         _, o, i, hi, _ = struct.unpack_from("<IIIII", t, 0)
-        self.t, self.classes = {}, {}
+        self.t, self.classes, self.full = {}, {}, {}
         while i < hi:
             n, k = struct.unpack_from("<HH", t, o)
             self.t[i] = (k, t[o + 4:o + 2 + n])
@@ -45,6 +46,7 @@ class Pdb:
                 size, nm, fwd = self._class(i)
                 if size and not fwd:
                     self.classes[nm] = size
+                    self.full[nm] = i
 
     @staticmethod
     def _num(b, q):
@@ -80,8 +82,96 @@ class Pdb:
             i = struct.unpack_from("<I", self.t[i][1], 0)[0]
         return ("pointer" if i & 0xF00 else "plain") if i < 0x1000 else KIND.get(self.t[i][0], "?")
 
+    def words(self, i):
+        """{offset: True / False / None} for every word of the type i: an address, a number, or not known (a union whose members differ, a virtual
+        base, a word without a member). None if a type in it cannot be read. A pointer to a data member is a number, one to a function an address"""
+        n, got = self.size(i), collections.defaultdict(set)
+        try:
+            self._fill(i, 0, got)
+        except (KeyError, struct.error, IndexError, ValueError):
+            return None
+        return {k: next(iter(got[k])) if len(got[k]) == 1 else None for k in range(0, n, 4)} if n else None
+
+    def _fill(self, i, at, got):
+        """adds to got[word] what the type i, which starts at the offset `at`, says about each word it touches"""
+        def put(size, what):
+            for k in range(at & ~3, at + size, 4):
+                got[k].add(what if what is not True or at % 4 == 0 else None)
+        if i < 0x1000:
+            return put(self.size(i), bool(i & 0xF00)) if self.size(i) else put(4, None)
+        k, b = self.t[i]
+        if k == 0x1001:
+            return self._fill(struct.unpack_from("<I", b, 0)[0], at, got)
+        if k == 0x1205:                                  # a bit field: its type, position in it
+            return self._fill(struct.unpack_from("<I", b, 0)[0], at, got)
+        if k == 0x1507:
+            return put(self.size(i), False)
+        if k == 0x1002:
+            mode = struct.unpack_from("<I", b, 4)[0] >> 5 & 7
+            return put(4, False if mode == 2 else True if mode in (0, 1, 3) else None)
+        if k == 0x1503:
+            e, n = struct.unpack_from("<I", b, 0)[0], self._num(b, 8)[0]
+            z = self.size(e)
+            if not z:
+                return put(n, None)
+            for j in range(0, n, z):
+                self._fill(e, at + j, got)
+            return
+        if k not in (0x1504, 0x1505, 0x1506):
+            return put(self.size(i) or 4, None)
+        size, nm, fwd = self._class(i)
+        if fwd or not size:
+            if nm not in self.full:
+                raise ValueError(nm)
+            return self._fill(self.full[nm], at, got)
+        for off, ty in self._fields(struct.unpack_from("<I", b, 4)[0]):
+            if ty is None:                               # a virtual base: its place is not in the member list
+                put(size, None)
+            elif ty == "table":
+                got[at + off].add(True)
+            elif self.size(ty) is not None:              # a base class without members has no size of its own
+                self._fill(ty, at + off, got)
+            else:
+                raise ValueError(nm)
+
+    def _fields(self, i):
+        """(offset, type) of the members and bases of a field list, (0, `table`) for its own virtual table, (0, None) for a virtual base"""
+        out = []
+        while i:
+            k, b = self.t[i]
+            if k != 0x1203:
+                raise ValueError("no field list")
+            o, i = 0, 0
+            while o < len(b):
+                if b[o] >= 0xF0:                         # padding
+                    o += b[o] & 15
+                    continue
+                k = struct.unpack_from("<H", b, o)[0]
+                if k in (0x1400, 0x150D):                # base class, member
+                    v, q = self._num(b, o + 8)
+                    out.append((v, struct.unpack_from("<I", b, o + 4)[0]))
+                    o = q if k == 0x1400 else b.index(b"\0", q) + 1
+                elif k in (0x1401, 0x1402):
+                    out.append((0, None))
+                    o = self._num(b, self._num(b, o + 12)[1])[1]
+                elif k == 0x1409:
+                    out.append((0, "table"))
+                    o += 8
+                elif k == 0x1404:                        # goes on in another list
+                    i, o = struct.unpack_from("<I", b, o + 4)[0], len(b)
+                elif k in (0x150E, 0x150F, 0x1510):      # static member, methods of one name, type inside
+                    o = b.index(b"\0", o + 8) + 1
+                elif k == 0x1511:                        # a method; a new virtual one has its slot behind it
+                    o = b.index(b"\0", o + (12 if struct.unpack_from("<H", b, o + 2)[0] >> 2 & 7 in (4, 6) else 8)) + 1
+                elif k == 0x1502:
+                    o = b.index(b"\0", self._num(b, o + 4)[1]) + 1
+                else:
+                    raise ValueError("field %x" % k)
+        return out
+
     def _vars(self):
         dbi = self.stream(3)
+        self.typed = collections.defaultdict(set)
         self.vars = collections.defaultdict(lambda: collections.defaultdict(set))
 
         def recs(r, o, end):
@@ -93,6 +183,8 @@ class Pdb:
                     t, off, seg = struct.unpack_from("<IIH", r, o + 4)
                     nm = r[o + 14:r.index(b"\0", o + 14)].decode("latin-1")
                     self.vars[nm][(seg, off)].add((None, "public") if k == 0x110E else (self.size(t), self.kind(t)))
+                    if k != 0x110E:
+                        self.typed[(seg, off)].add(t)
                 o += 2 + n
         r = self.stream(struct.unpack_from("<iIIHHHHHH", dbi, 0)[7])
         recs(r, 0, len(r))

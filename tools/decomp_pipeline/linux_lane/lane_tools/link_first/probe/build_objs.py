@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""build_objs.py <nworkers>: compile every landed catalog row of $FABLE_ROOT into $LP/obj/<addr>.obj with its catalog flags/toolset
+"""build_objs.py <nworkers> [addr file]: compile every landed catalog row of $FABLE_ROOT into $LP/obj/<addr>.obj with its catalog flags/toolset
 (drv.py's flag rule, verify_and_land's env / vc71() / row_defines), batching sources per (toolset, flags) into multi-file cl runs.
-Thin rows (source is only #include of another row .cpp) are skipped: their parent's object is the TU. Writes $LP/rows.tsv."""
+Thin rows (source is only #include of another row .cpp) are skipped: their parent's object is the TU. Writes $LP/rows.tsv.
+With an address file only those rows are compiled; rows.tsv still lists all."""
 import sys, os, re, json, hashlib, subprocess, collections, time
 from concurrent.futures import ThreadPoolExecutor
 NW = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+ONLY = set(open(sys.argv[2]).read().split()) if len(sys.argv) > 2 else None
 ROOT = os.environ['FABLE_ROOT']; LP = os.environ['LP']
 sys.path.insert(0, ROOT + '/tools/decomp_pipeline'); sys.dont_write_bytecode = True
 os.environ['LANDVERIFY_WORK'] = LP + '/lvwork'
@@ -44,7 +46,7 @@ with open(LP + '/rows.tsv', 'w') as f:
 objd = LP + '/obj'; os.makedirs(objd, exist_ok=True)
 jobs = []
 for gi, ((want, flags), lst) in enumerate(sorted(groups.items())):
-    todo = [(a, s) for a, s in lst if not os.path.exists(f'{objd}/{a}.obj')]
+    todo = [(a, s) for a, s in lst if (ONLY is None or a in ONLY) and not os.path.exists(f'{objd}/{a}.obj')]
     for i in range(0, len(todo), 60): jobs.append((gi, want, list(flags), todo[i:i + 60]))
 print(f'{sum(len(v) for v in groups.values())} objects in {len(groups)} flag groups; {sum(len(j[3]) for j in jobs)} to compile in {len(jobs)} batches', flush=True)
 envs = {}
