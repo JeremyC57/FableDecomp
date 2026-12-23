@@ -5,6 +5,16 @@ unconfirmed. Numbers come from `rebuild/COVERAGE.md` (dashboard generated 2026-0
 instructions live in `docs/HANDOFF.md`; long history in `docs/journal/HANDOFF_ARCHIVE.md`.
 Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,ACTIVE_TASK_LIST}.md`.
 
+## First: names that can send a call to the wrong function (owner, 2026-12-23)
+
+The first builds run; new ones wait until the names are consistent. Lists, sizes and order: `rebuild/candidates/manual/naming/link_first/name_risk/README.md`.
+- [ ] Calls in code under a wrong name (558 name pairs), and the 51 shared names whose rows differ (369 rows)
+- [ ] Class tables: declare the 20 classes behind 77 % of the wrong slots in their shared headers, then the rest (2,184 tables without a right copy)
+- [ ] Landed functions with differing copies (3,339; the first 100 have 55 % of the copies)
+- [ ] Calls under another spelling (9,281 names) and the split variables (74)
+- [ ] Proof: `check_link.py` on the uncut objects without an alias list finds nothing wrong and nothing open; the lists get a test with deliberate mistakes
+- Parked: exact replay of a recorded quest (`gametest/fablerec.c`). Even with the game's own forced tick and the recorded random number set, the numbers part again after a few steps. The two recorded runs of the owner show no difference in cutscenes, places or pace.
+
 ## Linking and building the game (owner priority, 2026-12-22)
 
 Measured on the trial link of 2026-12-22 (snapshot 60702875d4, 55,599 objects, all compile; data and method in

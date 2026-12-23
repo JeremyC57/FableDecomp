@@ -1,0 +1,1353 @@
+class_named_in_the_slots	wrong_slots	class_tables	function_pairs	tables
+CScriptThing	2632	2	1054	??_7CGameScriptThing@@6B@ ??_7CScriptThing@@6B@
+CEntityScriptBase	2128	490	767	??_7CAC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@6B@ ??_7CAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@ ??_7CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@6B@ ??_7CAC_Owner@CV_ArcheryCompetitionScript@NScript@@6B@ ??_7CAS_Ambusher@CV_AmbushScamScript@NScript@@6B@ ??_7CAS_Buddy@CV_AmbushScamScript@NScript@@6B@ ??_7CAS_Trickster@CV_AmbushScamScript@NScript@@6B@ ??_7CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@6B@ ??_7CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@6B@ ??_7CAT_BanditContact@CQ_AmbushTradersScript@NScript@@6B@ ??_7CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@6B@ ??_7CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@6B@
+CCreatureActionBase	1799	55	173	??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@ ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@ ??_7CCombatAction_Guildmaster_ShieldFollowersRelease@@6B@ ??_7CCombatAction_Guildmaster_SpeedUpFollowersRelease@@6B@ ??_7CCombatAction_RecoverFromStunned@@6B@ ??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@ ??_7CCombatAction_StrikeResponseScorpionKing@@6B@ ??_7CCombatAction_WillForcePushInto@@6B@ ??_7CCreatureActionBase@@6B@ ??_7CCreatureAction_BanditKingGetHit@@6B@ ??_7CCreatureAction_BanditKingLunge@@6B@ ??_7CCreatureAction_BreakIntoMelee@@6B@
+CScriptBase	657	99	294	??_7CCS_OakValeRevisitedScript@NScript@@6B@ ??_7CGameflowAssistanceScript@NScript@@6B@ ??_7CGlobal_TeleportToHeroGuildScript@NScript@@6B@ ??_7CHeroBoastsScript@NScript@@6B@ ??_7CLadyGreyWifeManagerScript@NScript@@6B@ ??_7COracleMinigameTestScript@NScript@@6B@ ??_7CPersonalScript_AardvarkScript@NScript@@6B@ ??_7CPersonalScript_alextestScript@NScript@@6B@ ??_7CQR_EscortTrader_ManagerScript@NScript@@6B@ ??_7CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@6B@ ??_7CQS_GuardianSisterInfoScript@NScript@@6B@ ??_7CQS_GuardianTrophyDealerInfoScript@NScript@@6B@
+__purecall	617	239	576	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ ??_7?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@6B@ ??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7CAbilityButtonGuiDef@@6B@ ??_7CAbilityTrackDef@@6B@ ??_7CAbilityTrackLevelDef@@6B@ ??_7CAnimFilterBase@@6B@ ??_7CAppearanceModifierScalingDef@@6B@ ??_7CAreaOfEffectAttackDef@@6B@ ??_7CArmourDef@@6B@ ??_7CBalverineBattleDef@@6B@ ??_7CBaseRenderer@@6BCUnknown@@@
+CTCBase	579	172	489	??_7CTCAICreatureWillPowerIndicator@@6B@ ??_7CTCAIScratchpad@@6B@ ??_7CTCAISummon@@6B@ ??_7CTCActionUseAcceptBoast@@6B@ ??_7CTCActionUseActivateQuest@@6B@ ??_7CTCActionUseBase@@6B@ ??_7CTCActionUseBlowHorn@@6B@ ??_7CTCActionUseBuyHouse@@6B@ ??_7CTCActionUseBuyOrSteal@@6B@ ??_7CTCActionUseChest@@6B@ ??_7CTCActionUseKickChicken@@6B@ ??_7CTCActionUseMapTable@@6B@
+	570	334	347	??_7C3DMesh2@@6B@ ??_7C3DMeshFileUniqueVerticesChunk@@6B@ ??_7CAICreaturePointer@@6B@ ??_7CAIGameCameraBase@@6B@ ??_7CAIStateGroupBehaviourBase@@6B@ ??_7CAIStateGroup_ApprenticeHero@@6B@ ??_7CAIStateGroup_BalverineJumpAtFleeingEnemy@@6B@ ??_7CAIStateGroup_BanditKingCharge@@6B@ ??_7CAIStateGroup_BanditKingLunge@@6B@ ??_7CAIStateGroup_BanditKingThrowWeapons@@6B@ ??_7CAIStateGroup_BoastingCrowdMember@@6B@ ??_7CAIStateGroup_BriarRose@@6B@
+CScriptGameResourceObjectScriptedThingBase	295	1	152	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+CComponentInterface	271	3	141	??_7CClickable@NUISystem@@6BCComponentInterface@1@@ ??_7CDraggable@NUISystem@@6BCComponentInterface@1@@ ??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@
+CComponent	266	39	133	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ ??_7CComponent@NUISystem@@6BCObserver@1@@ ??_7CComponentContainer@NUISystem@@6BCObserver@1@@ ??_7CDraggable@NUISystem@@6BCUIInterface@1@@ ??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@ ??_7CDynamicList@NUISystem@@6BCObserver@1@@ ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ ??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@ ??_7CFrontEndScreen@NUISystem@@6BCObserver@1@@ ??_7CFrontEndScreen@NUISystem@@6BCUIInterface@1@@ ??_7CIconText@NUISystem@@6BCObserver@1@@ ??_7CIconText@NUISystem@@6BCUIInterface@1@@
+CChunkedFileChunk	174	24	89	??_7C3DAnimFileBoneMaskChunk@@6B@ ??_7C3DAnimFileHelpersChunk@@6B@ ??_7C3DAnimFileMovementVectorChunk@@6B@ ??_7C3DAnimFileObjectChunk@@6B@ ??_7C3DAnimFileRootChunk@@6B@ ??_7C3DAnimFileSequenceChunk@@6B@ ??_7C3DAnimFileTimingEventChunk@@6B@ ??_7C3DAnimFileXAllocationSizeChunk@@6B@ ??_7C3DAnimFileXSequenceChunk@@6B@ ??_7C3DMeshFileHelpersChunk@@6B@ ??_7C3DMeshFileMaterialExtChunk@@6B@ ??_7C3DMeshFileMaterialListChunk@@6B@
+CScriptThingRuntime	174	1	76	??_7CScriptThingRuntime@@6B@
+CPredicateBase	171	8	18	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ ??_7CIsThingAlive@NScript@@6B@ ??_7CIsThingConscious@NScript@@6B@ ??_7CPredicateBase@NScript@@6B@
+CChangingStateComponent	150	20	102	??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@ ??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@ ??_7CComponentContainer@NUISystem@@6BCUIInterface@1@@ ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ ??_7CFrontEndScreen@NUISystem@@6BCUIInterface@1@@ ??_7CHoverable@NUISystem@@6BCComponentRoot@1@@ ??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@ ??_7CListArrow@NUISystem@@6BCUIInterface@1@@ ??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@ ??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@ ??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@ ??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@
+CChunkedFileSuperChunk	121	12	42	??_7C3DAnimFileSequenceChunk@@6B@ ??_7C3DMeshFileBoneChunk@@6B@ ??_7C3DMeshFileClothChunk@@6B@ ??_7C3DMeshFileConvexVolumeChunk@@6B@ ??_7C3DMeshFileDummyObjectChunk@@6B@ ??_7C3DMeshFileEngineMaterialChunk@@6B@ ??_7C3DMeshFileGroupChunk@@6B@ ??_7C3DMeshFileHelperPointChunk@@6B@ ??_7C3DMeshFileMaterialChunk@@6B@ ??_7C3DMeshFilePrimitiveChunk@@6B@ ??_7C3DMeshFileSubMeshChunk@@6B@ ??_7C3DMeshFileTransformationChunk@@6B@
+CIntelligentPointer	118	1	11	??_7CIntelligentPointer@@6B@
+CClickable	115	11	28	??_7CClickable@NUISystem@@6BCUIInterface@1@@ ??_7CDraggable@NUISystem@@6BCUIInterface@1@@ ??_7CFrontEndButton@NUISystem@@6BCObserver@1@@ ??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@ ??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@ ??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@ ??_7CMenuEntry@NUISystem@@6BCObserver@1@@ ??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@ ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ ??_7CScrollBar@NUISystem@@6BCUIInterface@1@@ ??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@
+CBaseObject	111	3	5	??_7CEnvironment@@6B@ ??_7CScriptGameResourceObjectMovieBase@@6B@ ??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+CSpellContainer	110	2	110	??_7CSpellContainer@NUISystem@@6BCComponentInterface@1@@ ??_7CSpellContainer@NUISystem@@6BCObserver_Retail@1@@
+NScript	104	6	8	??_7CGameflowScript@NScript@@6B@ ??_7CIsThingAlive@NScript@@6B@ ??_7CIsThingConscious@NScript@@6B@ ??_7CPredicateBase@NScript@@6B@ ??_7CQ_UndeadRisingScript@NScript@@6B@ ??_7CV_BookCollectingScript@NScript@@6B@
+T	83	1	5	??_7T@@6B@
+CAnimComponentBase	72	7	42	??_7CAnimComponentBase@@6B@ ??_7CAnimComponentCombatHandedness@@6B@ ??_7CAnimComponentCombatMisc@@6B@ ??_7CAnimComponentFlags@@6B@ ??_7CAnimComponentFollowingOnAnim@@6B@ ??_7CAnimComponentFollowingOnAnimFilter@@6B@ ??_7CAnimComponentStrikeResponseAnim@@6B@
+CCombatActionBase	72	52	55	??_7CCombatActionBase@@6B@ ??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@ ??_7CCombatAction_Guildmaster_ShieldFollowersRelease@@6B@ ??_7CCombatAction_Guildmaster_SpeedUpFollowersRelease@@6B@ ??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@ ??_7CCombatAction_StrikeResponseScorpionKing@@6B@ ??_7CCombatAction_WillForcePushInto@@6B@ ??_7CCreatureAction_BanditKingGetHit@@6B@ ??_7CCreatureAction_BanditKingLunge@@6B@ ??_7CCreatureAction_BanditKingUnstuck@@6B@ ??_7CCreatureAction_BeingForcePushed@@6B@ ??_7CCreatureAction_BreakIntoMelee@@6B@
+CEngineComponent	60	16	48	??_7CEngineComponent@@6B@ ??_7CEngineLightingManager@@6BCEngineComponent@@@ ??_7CEngineOcclusionManager@@6B@ ??_7CEnginePrimitiveAttachmentManager@@6BCEngineComponent@@@ ??_7CEnginePrimitiveOcclusionManager@@6B@ ??_7CEnginePrimitiveRenderer2D@@6B@ ??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@ ??_7CEngineResourceManager@@6BCEngineComponent@@@ ??_7CEngineScreenEffectColourFilter@@6B@ ??_7CEngineScreenEffectDisplacementRenderer@@6B@ ??_7CEngineScreenEffectGlowRenderer@@6B@ ??_7CEngineScreenEffectOutlineGlow@@6B@
+CANavQuadTreeNode	54	3	35	??_7CANavQuadTreeNode@@6B@ ??_7CNavNavigableLeafNode@@6B@ ??_7CNavSwitchableLeafNode@@6B@
+CIVCountedPointeeBase	51	14	16	??_7C3DAnimationState@@6B@ ??_7C3DAnimationStateBase@@6B@ ??_7C3DAnimationTransitionState@@6B@ ??_7CAnimComponentBase@@6B@ ??_7CAnimComponentCombatHandedness@@6B@ ??_7CAnimComponentDelayTime@@6B@ ??_7CAnimComponentFlags@@6B@ ??_7CAnimComponentFollowingOnAnim@@6B@ ??_7CAnimComponentFollowingOnAnimFilter@@6B@ ??_7CAnimComponentStrikeResponseAnim@@6B@ ??_7CAnimComponentTransitionInTime@@6B@ ??_7CIVCountedPointeeBase@@6B@
+CAnimFilterOfGroup	50	1	1	??_7CAnimFilterOfGroup@@6B@
+CMovableResource	38	10	20	??_7C3DMesh2@@6B@ ??_7C3DPrimitive2@@6B@ ??_7CIndexBuffer@@6B@ ??_7CLandscapeBackgroundPatch@@6B@ ??_7CLandscapeBackgroundSubNodeBase@@6B@ ??_7CLocalDetailPrimitiveBase@@6B@ ??_7CLocalDetailPrimitiveMeshZSpriteBatch@@6B@ ??_7CMovableResource@@6B@ ??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@ ??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@
+CBase_012b1ab0	38	1	1	??_7CBase_012b1ab0@@6B@
+CDiskFileWin32	36	1	19	??_7CDiskFileWin32@@6B@
+CAnimFilterBase	33	4	10	??_7CAnimFilterAnyGroup@@6B@ ??_7CAnimFilterBase@@6B@ ??_7CAnimFilterNoGroup@@6B@ ??_7CAnimFilterOf2Groups@@6B@
+?$CPersistContext_TransferableComponent	32	26	32	??_7?$CPersistContext_TransferableComponent@F@@6B@ ??_7?$CPersistContext_TransferableComponent@H@@6B@ ??_7?$CPersistContext_TransferableComponent@J@@6B@ ??_7?$CPersistContext_TransferableComponent@N@@6B@ ??_7?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VC2DVector@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VC3DVector@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VCFaction@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@6B@ ??_7?$CPersistContext_TransferableComponent@VCRGBColour@@@@6B@
+CPSCBase	29	3	17	??_7CPSCEmitterGeneric@NParticleEngine@@6B@ ??_7CPSCLight@NParticleEngine@@6B@ ??_7CPSCUpdateNormal@NParticleEngine@@6B@
+CRoot_00c10320	29	3	22	??_7CContainerA_00c10320@@6B@ ??_7CContainerB_00c10320@@6B@ ??_7CRoot_00c10320@@6B@
+CContainerBase_00c2be10	29	3	22	??_7CContainerA_00c2be10@@6B@ ??_7CContainerB_00c2be10@@6B@ ??_7CContainerBase_00c2be10@@6B@
+CAGraphicAppearanceComponent	26	6	12	??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ ??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCHeroAttachableAppearanceModifiers@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@
+CPersistContext_TransferableComponentGenericType	24	1	1	??_7CPersistContext_TransferableComponentGenericType@@6B@
+CJoystick	21	2	16	??_7CJoystick@@6B@ ??_7CJoystickDX@@6B@
+CEngineInternalPrimitiveBase	21	5	10	??_7CEngineInternalPrimitive2DViewport@@6B@ ??_7CEngineInternalPrimitiveBase@@6B@ ??_7CEngineInternalPrimitiveMeshBase@@6B@ ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ ??_7CEngineInternalPrimitiveStaticMesh@@6B@
+CDefPointeeBase	20	1	1	??_7CDefPointeeBase@@6B@
+CCombatSequenceBase	19	1	19	??_7CCombatSequenceGeneric@@6B@
+CResource	18	7	16	??_7C3DMeshLODInfo@@6B@ ??_7CCreatureDef@@6B@ ??_7CCreatureStatsDef@@6B@ ??_7CDefPointeeBase@@6B@ ??_7CEmitterData@CParticleEmitterInfo@NParticleEngine@@6B@ ??_7CFrameData@CGraphicInfoFrame@@6B@ ??_7CManagedTextureData@@6B@
+C3DAnimationState	18	2	6	??_7C3DAnimationState@@6B@ ??_7C3DAnimationStateAlpha@@6B@
+CObserver_Retail	17	3	9	??_7CClickable@NUISystem@@6BCObserver_Retail@1@@ ??_7CDraggable@NUISystem@@6BCObserver_Retail@1@@ ??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@
+CContainerBase_00c30940	17	2	17	??_7CContainerBase_00c30940@@6B@ ??_7CContainer_00c30940@@6B@
+CContainerRoot_00c36590	17	2	17	??_7CContainerRoot_00c36590@@6B@ ??_7CContainer_00c36590@@6B@
+CContainerRoot_00c37da0	17	2	17	??_7CContainerRoot_00c37da0@@6B@ ??_7CContainer_00c37da0@@6B@
+CContainerBase_00c3ac40	17	2	17	??_7CContainerBase_00c3ac40@@6B@ ??_7CContainer_00c3ac40@@6B@
+CContainerBase_00c3b1d0	17	2	17	??_7CContainerBase_00c3b1d0@@6B@ ??_7CContainer_00c3b1d0@@6B@
+CContainerRoot	16	2	16	??_7CContainerRoot@@6B@ ??_7CEventContainer@@6B@
+CScriptGameResourceObjectMovieBase	16	1	1	??_7CScriptGameResourceObjectMovieBase@@6B@
+CIsThingAlive	15	1	3	??_7CIsThingAlive@NScript@@6B@
+CSprite	14	3	4	??_7CListArrow@NUISystem@@6BCUIInterface@1@@ ??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@ ??_7CSprite@NUISystem@@6BCUIInterface@1@@
+CDefClassBase	14	4	14	??_7CCutsceneDef@@6B@ ??_7CDefClassBase@@6B@ ??_7CMultiStaticMeshEntryDef@@6B@ ??_7CThingObjectDef@@6B@
+CSoundSystem	14	1	14	??_7CSoundSystem@@6B@
+CPooledResource	14	1	7	??_7CPooledResource@@6B@
+CMemAllocator	14	2	14	??_7CMemAllocator@@6BCUnknown@@@ ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@
+C3DAnimationStateAlpha	13	1	2	??_7C3DAnimationStateAlpha@@6B@
+CIDrawWorld	12	2	6	??_7CIDrawWorld@@6B@ ??_7CWorld@@6BCIDrawWorld@@@
+CBaseIntelligentPointer	12	6	8	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ ??_7CIntelligentPointer@@6B@
+CShaderBase	12	2	2	??_7CShaderBase@@6B@ ??_7CVertexShader@@6B@
+CParentDefClassBase	11	2	11	??_7CHeroCombatDef@@6B@ ??_7CSpecialAbilitiesBulletTimeDef@@6B@
+CDiceRuleHolderA	11	1	11	??_7CDiceRuleHolderA@@6B@
+CContainer_00c30550	11	1	11	??_7CContainer_00c30550@@6B@
+CContainer_00c30640	11	1	11	??_7CContainer_00c30640@@6B@
+CContainer_00c30730	11	1	11	??_7CContainer_00c30730@@6B@
+?$PKCTRList	11	1	11	??_7?$PKCTRList@USRegionNode@@@@6B@
+C3DAnimationStateBase	10	2	9	??_7C3DAnimationState@@6B@ ??_7C3DAnimationStateBase@@6B@
+CDriver	10	1	5	??_7CDriver@@6B@
+?$CPredicate_And	10	4	7	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@ ??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@
+CClass	9	4	2	??_7CThingBuilding@@6B@ ??_7CThingGameObject@@6B@ ??_7CThingMarker@@6B@ ??_7CThingPhysicalSwitch@@6B@
+CThingGameObject	9	2	3	??_7CThingGameObject@@6B@ ??_7CThingMarker@@6B@
+CEventBase	9	5	5	??_7CEventBase@NEntityEvents@@6B@ ??_7CEventExpressionPerformedTo@NEntityEvents@@6B@ ??_7CEventHitBase@NEntityEvents@@6B@ ??_7CEventItemUsed@NEntityEvents@@6B@ ??_7CEventOpenedChest@NEntityEvents@@6B@
+NCreatureMode	9	9	9	??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@ ??_7CModeGuildmasterPowerUpSpeed@NCreatureMode@@6B@ ??_7CModeOutOfActionBase@NCreatureMode@@6B@ ??_7CModeSitBase@NCreatureMode@@6B@ ??_7CModeSitChair@NCreatureMode@@6B@ ??_7CModeSitChairBored@NCreatureMode@@6B@ ??_7CModeSitChairSleeping@NCreatureMode@@6B@ ??_7CModeSitFloor@NCreatureMode@@6B@ ??_7CModeSleepBed@NCreatureMode@@6B@
+CComponentObserver	8	1	8	??_7CChangingStateComponent@NUISystem@@6BCComponentObserver@1@@
+CBase	8	5	4	??_7?$CParticleUpdateParamDesc@KK@@6B@ ??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@ ??_7CBankFileAsyncEntry@@6B@ ??_7CBase@@6B@ ??_7CBase@NHeroInformationScreens@@6B@
+?$CPersistContext_TransferableVector	8	5	8	??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@ ??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@ ??_7?$CPersistContext_TransferableVector@VCDefIndex@@@@6B@ ??_7?$CPersistContext_TransferableVector@W4ECategory@@@@6B@ ??_7?$CPersistContext_TransferableVector@_N@@6B@
+CActionEventBase	8	4	8	??_7CActionEventCameraShake@NCreatureAction@@6B@ ??_7CActionEventRemoveObject@NCreatureAction@@6B@ ??_7CActionEventShot@NCreatureAction@@6B@ ??_7CActionEventSound@NCreatureAction@@6B@
+CReactionFrequencyTraits_PeriodicFrequency	8	1	4	??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@
+CModeBase	8	3	3	??_7CModeBase@@6B@ ??_7CModeBase@CTCCreatureModeManager@@6B@ ??_7CModeKnockedDown@NCreatureMode@@6B@
+CScriptModuleSelfTerminateBase	8	3	4	??_7CScriptModuleOpenChest@NCameraModes@@6B@ ??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@ ??_7CScriptModuleUseLamp@NCameraModes@@6B@
+CBaseIntelligentPointerCtor	8	1	3	??_7CIntelligentPointerThing@@6B@
+?$PKCStaticQueue	8	1	4	??_7?$PKCStaticQueue@USReadRequest@@@@6B@
+CAIStateGroupBase	7	5	7	??_7CAIStateGroupBase@@6B@ ??_7CAIStateGroup_Clean@@6B@ ??_7CAIStateGroup_CreatureSeekEnemyUnderground@@6B@ ??_7CAIStateGroup_MinionBehaviourCrowdBase@@6B@ ??_7CAIStateGroup_MoveGoodsBase@@6B@
+C3DMeshFileXVertexDataChunk	7	1	7	??_7C3DMeshFileXVertexDataChunk@@6B@
+C3DMeshFileXUVTangentChunk	7	1	7	??_7C3DMeshFileXUVTangentChunk@@6B@
+C3DMeshFilePartitionChunkRetail	7	1	7	??_7C3DMeshFilePartitionChunkRetail@@6B@
+CVertexBufferWin32	7	1	1	??_7CVertexBufferWin32@@6B@
+CEngineInternalPrimitiveAnimatedMesh	7	1	1	??_7CEngineInternalPrimitiveAnimatedMesh@@6B@
+CBaseFilter	7	2	7	??_7CBaseRenderer@@6BCUnknown@@@ ??_7CBaseRenderer@@6BIBaseFilter@@@
+CBaseClassNonCopyable	6	4	4	??_7CDisplayEngine@@6B@ ??_7CEnginePrimitiveAttachmentManager@@6BCBaseClassNonCopyable@@@ ??_7CLocalDetailObjectCollectionType@@6B@ ??_7CMemoryDataInputStream@@6B@
+CHoverable	6	5	5	??_7CDraggableInto@NUISystem@@6BCObserver@1@@ ??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@ ??_7CHoverable@NUISystem@@6BCComponentRoot@1@@ ??_7CHoverable@NUISystem@@6BCObserver@1@@ ??_7CHoverable@NUISystem@@6BIComponentA@1@@
+CMouseCursor	6	5	2	??_7CMouseCursor@NUISystem@@6BCObserver@@@ ??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@ ??_7CMouseCursor@NUISystem@@6BIPrimary_0055c8d0@@@ ??_7CMouseCursor@NUISystem@@6BISpriteListener_0055c510@@@ ??_7CMouseCursor@NUISystem@@6BISpritePrimary_0055c510@@@
+NGraphicAppearance	6	4	4	??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ ??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@
+CSubComponentBase	6	3	4	??_7CPhysicsLeaf@@6B@ ??_7CPhysicsLeaf_0085ca40@@6B@ ??_7CSubComponentBase@NCameraModes@@6B@
+CCreatureAction_BanditKingUnstuck	6	1	2	??_7CCreatureAction_BanditKingUnstuck@@6B@
+CIntelligentPointerCreature	6	1	3	??_7CIntelligentPointerCreature@@6B@
+CEngineInternalPrimitiveNative	6	2	4	??_7CEngineInternalRepeatedStaticMeshNative@@6B@ ??_7CEngineInternalRepeatedZSpriteNative@@6B@
+CVtable_012b3420	6	1	1	??_7CVtable_012b3420@@6B@
+CDestructible	6	6	3	??_7CIntelligentPointer_00c1fcc0@@6B@ ??_7CIntelligentPointer_00c1fd60@@6B@ ??_7CIntelligentPointer_00c1fe00@@6B@ ??_7CPointerBase_00c1fcc0@@6B@ ??_7CPointerBase_00c1fd60@@6B@ ??_7CPointerBase_00c1fe00@@6B@
+CContainer_00c304f0	6	1	6	??_7CContainer_00c304f0@@6B@
+CContainer_00c305e0	6	1	6	??_7CContainer_00c305e0@@6B@
+CContainer_00c306d0	6	1	6	??_7CContainer_00c306d0@@6B@
+CBankFileAsync	5	2	5	??_7CBankFileAsync@@6B@ ??_7CWADBank@@6B@
+CDraggable	5	2	1	??_7CDraggable@NUISystem@@6BCUIInterface@1@@ ??_7CScrollBar@NUISystem@@6BCUIInterface@1@@
+CShape	5	1	1	??_7CShape@NShape@@6B@
+CCreatureAction_CastBattleCharge	5	1	1	??_7CCreatureAction_CastBattleCharge@@6B@
+CBaseClass	5	3	4	??_7CBaseClass@@6B@ ??_7CInitBaseClass@@6B@ ??_7CScriptThing@@6B@
+CEngineInternalPrimitiveStaticMesh	5	1	5	??_7CEngineInternalPrimitiveStaticMesh@@6B@
+CRoot_00c2a8c0	5	5	5	??_7CContainerA_00c2a8c0@@6B@ ??_7CContainerB_00c2a8c0@@6B@ ??_7CContainerC_00c2a8c0@@6B@ ??_7CContainerD_00c2a8c0@@6B@ ??_7CRoot_00c2a8c0@@6B@
+CRoot_00c2a9b0	5	5	5	??_7CContainerA_00c2a9b0@@6B@ ??_7CContainerB_00c2a9b0@@6B@ ??_7CContainerC_00c2a9b0@@6B@ ??_7CContainerD_00c2a9b0@@6B@ ??_7CRoot_00c2a9b0@@6B@
+CActionParamCountedPointer_00c577b0	5	1	5	??_7CActionParamCountedPointer_00c577b0@@6B@
+CActionParamCountedPointer_00c5eef0	5	1	5	??_7CActionParamCountedPointer_00c5eef0@@6B@
+CVtable_012bf1dc	5	1	5	??_7CVtable_012bf1dc@@6B@
+CPosPassThru	5	2	3	??_7CPosPassThru@@6BCUnknown@@@ ??_7CRendererPosPassThru@@6BCUnknown@@@
+CNavigatorExternalInterface	4	2	2	??_7CNavigatorExternalInterface@@6B@ ??_7CObstacleNavigatorExternalInterface@@6B@
+CIconText	4	1	2	??_7CIconText@NUISystem@@6BCUIInterface@1@@
+CActionParam	4	2	2	??_7CActionParam@NUISystem@@6B@ ??_7CActionParamState@NUISystem@@6B@
+NUISystem	4	4	2	??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@ ??_7CMouseCursor@NUISystem@@6BIPrimary_0055c8d0@@@ ??_7CMouseCursor@NUISystem@@6BISpritePrimary_0055c510@@@ ??_7CUIDef@NUISystem@@6B@
+NHeroInformationScreens	4	1	1	??_7CBase@NHeroInformationScreens@@6B@
+CPersistContext_TransferableVectorGenericType	4	1	1	??_7CPersistContext_TransferableVectorGenericType@@6B@
+NPlayerGui	4	3	3	??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@ ??_7CStatBar@NPlayerGui@@6B@ ??_7CStatBase@NPlayerGui@@6B@
+CReactionFrequencyTraits_ControlledCount	4	1	4	??_7CReactionFrequencyTraits_ControlledCount@@6B@
+CReactionFrequencyTraits_LinearTime	4	1	4	??_7CReactionFrequencyTraits_LinearTime@@6B@
+CModeChargeForcePush	4	1	4	??_7CModeChargeForcePush@NCreatureMode@@6B@
+CCombatAction_GenericStrikeResponseKnockdownRecoverBase	4	1	2	??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@
+CCreatureAction_PlayAnimation	4	1	1	??_7CCreatureAction_PlayAnimation@@6B@
+CCreatureAction_PlayAnimationWithLookTurning	4	1	1	??_7CCreatureAction_PlayAnimationWithLookTurning@@6B@
+CCreatureAction_CastWillForceSpell	4	1	2	??_7CCreatureAction_CastWillForceSpell@@6B@
+CCreatureAction_CastWillDrainLifeSpell	4	1	2	??_7CCreatureAction_CastWillDrainLifeSpell@@6B@
+CCreatureAction_CastAssassinRush	4	1	1	??_7CCreatureAction_CastAssassinRush@@6B@
+CCreatureAction_DragonFlight	4	1	2	??_7CCreatureAction_DragonFlight@@6B@
+CAIStateGroup_MinionReactToCorpse	4	1	4	??_7CAIStateGroup_MinionReactToCorpse@@6B@
+CAIStateGroup_KidWatchHopscotch	4	1	4	??_7CAIStateGroup_KidWatchHopscotch@@6B@
+CAIStateGroup_KidReactToBlockage	4	1	4	??_7CAIStateGroup_KidReactToBlockage@@6B@
+CDataStream	4	2	4	??_7CDataStream@@6B@ ??_7CFileDataInputStream@@6B@
+CVertexShader	4	1	1	??_7CVertexShader@@6B@
+CWADFile	4	1	1	??_7CWADFile@@6B@
+CAllocator	4	2	4	??_7CBBBSoundAllocator@@6B@ ??_7CBBBSoundPhysicalAllocator@@6B@
+C3DAnimation2	4	2	4	??_7C3DAnimation2@@6BC3DAnimationStats@@@ ??_7C3DAnimation2@@6BCMovableResource@@@
+CEnginePrimitiveManager	4	3	4	??_7CEnginePrimitiveManager2DParticleGroup@@6B@ ??_7CEnginePrimitiveManagerParticleGroup@@6B@ ??_7CEnginePrimitiveOcclusionGroupManager@@6B@
+CEnginePrimitiveManagerParticleGroup	4	2	4	??_7CEnginePrimitiveManager2DParticleGroup@@6B@ ??_7CEnginePrimitiveManagerParticleGroup@@6B@
+CEngineInternalPrimitiveMeshBase	4	2	4	??_7CEngineInternalPrimitiveMeshBase@@6B@ ??_7CEngineInternalPrimitiveStaticMesh@@6B@
+CEngineInternalPrimitiveParticleGroup	4	1	1	??_7CEngineInternalPrimitiveParticleGroup@@6B@
+CItemList	4	1	1	??_7CItemList@@6B@
+CTypedListBase	4	1	1	??_7CTypedListBase@@6B@
+C3DAnimationUtil	4	1	4	??_7C3DAnimationUtil@@6B@
+CInitialScreamerPoint	4	1	1	??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@
+CV_BodyGuardScript	4	4	4	??_7CHenchmanComment@CV_BodyGuardScript@NScript@@6B@ ??_7CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@6B@ ??_7CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@6B@ ??_7CV_BodyGuardScript@NScript@@6B@
+CMemoryFile	3	1	2	??_7CMemoryFile@@6B@
+CAnimFilterNoGroup	3	1	2	??_7CAnimFilterNoGroup@@6B@
+CShopItemDef	3	1	1	??_7CShopItemDef@@6B@
+CTCCarriedActionUseWallMount	3	1	2	??_7CTCCarriedActionUseWallMount@@6B@
+CDynamicList	3	3	3	??_7CDynamicList@NUISystem@@6BCObserver@1@@ ??_7CDynamicList@NUISystem@@6BCUIInterface@1@@ ??_7CDynamicList@NUISystem@@6BIComponentA@1@@
+CParticleEffect	3	2	2	??_7CParticleEffect@NUISystem@@6BCComponentRoot@1@@ ??_7CParticleEffect@NUISystem@@6BIComponentA@1@@
+CSwappingStateComponent	3	3	3	??_7CSwappingStateComponent@NUISystem@@6BCComponentInterface@1@@ ??_7CSwappingStateComponent@NUISystem@@6BCObserver_Retail@1@@ ??_7CSwappingStateComponent@NUISystem@@6BIComponentA@1@@
+CEventSinkInterface	3	3	3	??_7CClickable@NUISystem@@6BCEventSinkInterface@1@@ ??_7CDraggable@NUISystem@@6BCEventSinkInterface@1@@ ??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@
+CAnimComponentTransitionInTime	3	1	1	??_7CAnimComponentTransitionInTime@@6B@
+CQuestInfoElement	3	2	2	??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ ??_7CQuestInfoElementBar@@6B@
+NCameraModes	3	3	3	??_7CScriptModuleGoToLookAt@NCameraModes@@6B@ ??_7CScriptedControl@NCameraModes@@6B@ ??_7CSubComponentBase@NCameraModes@@6B@
+CCreatureAction_GenericAimProjectileWeapon	3	2	2	??_7CCreatureAction_GenericAimProjectileWeapon@@6B@ ??_7CCreatureAction_HobbeSpellcasterAim@@6B@
+CCreatureAction_SummonerFlameSlice	3	1	1	??_7CCreatureAction_SummonerFlameSlice@@6B@
+CCombatAction_GenericStrikeResponseBase	3	1	1	??_7CCombatAction_GenericStrikeResponseBase@@6B@
+CAIGameCameraBase	3	2	2	??_7CAIGameCameraBase@@6B@ ??_7CGameCameraBase@@6B@
+CTCRandomAppearanceMorph	3	2	3	??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@ ??_7CTCRandomAppearanceMorph@@6BCTCBase@@@
+CModeUnderground	3	1	3	??_7CModeUnderground@NCreatureMode@@6B@
+CCreatureAction_RiseUp	3	1	1	??_7CCreatureAction_RiseUp@@6B@
+CBasicShape	3	1	1	??_7CBasicShape@NShape@@6B@
+CTCGraphicAppearanceSprite	3	2	3	??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCTCBase@@@
+CCreatureAction_PlayIntoLoopOutOfAnimation	3	1	1	??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@
+CScriptModuleTransitionBetweenPoints	3	1	1	??_7CScriptModuleTransitionBetweenPoints@NCameraModes@@6B@
+CScriptModuleOpenChest	3	1	3	??_7CScriptModuleOpenChest@NCameraModes@@6B@
+CScriptModuleUseLamp	3	1	3	??_7CScriptModuleUseLamp@NCameraModes@@6B@
+CConstIntelligentPointer	3	1	1	??_7CConstIntelligentPointer@@6B@
+CCreatureAction_GetUpFromSitting	3	1	2	??_7CCreatureAction_GetUpFromSitting@@6B@
+CCreatureAction_PlayCombatAnimation	3	1	1	??_7CCreatureAction_PlayCombatAnimation@@6B@
+CCreatureAction_CastWillFireballSpell	3	1	2	??_7CCreatureAction_CastWillFireballSpell@@6B@
+CCreatureAction_TeleportOut	3	1	1	??_7CCreatureAction_TeleportOut@@6B@
+CCreatureAction_TrollThrowProjectile	3	1	1	??_7CCreatureAction_TrollThrowProjectile@@6B@
+CCreatureAction_CastTimeSpell	3	1	1	??_7CCreatureAction_CastTimeSpell@@6B@
+CCreatureAction_TentacleIdle	3	1	1	??_7CCreatureAction_TentacleIdle@@6B@
+CCreatureAction_TentacleStrikeLoop	3	1	2	??_7CCreatureAction_TentacleStrikeLoop@@6B@
+CCreatureAction_FireMissileTest	3	1	1	??_7CCreatureAction_FireMissileTest@@6B@
+CAIStateGroup_SellToBuyer	3	1	3	??_7CAIStateGroup_SellToBuyer@@6B@
+CIsRunnableModuleCarryingProjectileWeapon	3	1	1	??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@
+CCreatureAction_KrakenReturnToWater	3	1	2	??_7CCreatureAction_KrakenReturnToWater@@6B@
+CGraphicBankStateBlock	3	1	3	??_7CGraphicBankStateBlock@@6B@
+CMeshData	3	2	2	??_7CMeshData@@6B@ ??_7CMeshData@CPhysicsMeshInfo@@6B@
+C3DMeshStats	3	1	1	??_7C3DMeshStats@@6B@
+CPhysicsFacesSegmentLeaf_Retail	3	1	3	??_7CPhysicsFacesSegmentLeaf_Retail@@6B@
+CSoundEmitterLH	3	1	2	??_7CSoundEmitterLH@@6B@
+?$CParticleUpdateParamCallback	3	2	2	??_7CPSCEmitterGeneric@NParticleEngine@@6B@ ??_7CPSCUpdateNormal@NParticleEngine@@6B@
+CEngineClothSimulationMeshBase	3	1	2	??_7CEngineClothSimulationMeshBase@@6B@
+CEngineSimulationManager	3	1	1	??_7CEngineSimulationManager@@6BCEngineComponent@@@
+CEngineInternalPrimitive2DAnimatedMesh	3	1	1	??_7CEngineInternalPrimitive2DAnimatedMesh@@6B@
+CVtable_012b1c40	3	1	2	??_7CVtable_012b1c40@@6B@
+CRoot_00c0a6d0	3	3	3	??_7CInnerContainer_00c0a6d0@@6B@ ??_7COuterContainer_00c0a6d0@@6B@ ??_7CRoot_00c0a6d0@@6B@
+CVisitorBase_00c19d90	3	3	3	??_7CNodeVisitor_00c19d90@@6B@ ??_7CPartVisitor_00c19d90@@6B@ ??_7CVisitorBase_00c19d90@@6B@
+CItem	3	3	2	??_7CHashedItem@@6B@ ??_7CItem@@6B@ ??_7CNamedItem@@6B@
+CVtable_012b3860	3	1	1	??_7CVtable_012b3860@@6B@
+CVtable_012b38a8	3	1	1	??_7CVtable_012b38a8@@6B@
+CVtable_012b38f0	3	1	1	??_7CVtable_012b38f0@@6B@
+CVtable_012b3ba8	3	1	1	??_7CVtable_012b3ba8@@6B@
+CVtable_012b3ec8	3	1	1	??_7CVtable_012b3ec8@@6B@
+CRoot_00c2bd90	3	3	3	??_7CContainerA_00c2bd90@@6B@ ??_7CContainerB_00c2bd90@@6B@ ??_7CRoot_00c2bd90@@6B@
+CRoot_00c44f80	3	3	3	??_7CContainerA_00c44f80@@6B@ ??_7CContainerB_00c44f80@@6B@ ??_7CRoot_00c44f80@@6B@
+CRoot_00c47340	3	3	3	??_7CContainerA_00c47340@@6B@ ??_7CContainerB_00c47340@@6B@ ??_7CRoot_00c47340@@6B@
+CRoot_00c473f0	3	3	3	??_7CContainerA_00c473f0@@6B@ ??_7CContainerB_00c473f0@@6B@ ??_7CRoot_00c473f0@@6B@
+CSpawnedFuncPhase3	3	1	2	??_7CSpawnedFuncPhase3@@6B@
+CHobbeLarder	3	1	1	??_7CHobbeLarder@CQ_HobbeCaveScript@NScript@@6B@
+CJamesCommentMarker	3	1	1	??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@
+CJamesCommentMarkerAdv	3	1	1	??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@
+CMC_SpawnPoint	3	1	1	??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@
+CHistoryBookcase	3	1	1	??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@
+CLeader	3	1	1	??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@
+CNetworkServer	2	1	1	??_7CNetworkServer@@6B@
+CContextSensitiveItemDef	2	1	1	??_7CContextSensitiveItemDef@@6B@
+CDragonActionHoverDef	2	1	1	??_7CDragonActionHoverDef@@6B@
+CAProgressDisplay	2	1	1	??_7CAProgressDisplay@@6B@
+CProgressDisplay	2	1	1	??_7CProgressDisplay@@6B@
+CBuyHouseDef	2	1	1	??_7CBuyHouseDef@@6B@
+CStockItemDef	2	1	1	??_7CStockItemDef@@6B@
+COccupiableDef	2	1	1	??_7COccupiableDef@@6B@
+CCameraCollisionDef	2	1	1	??_7CCameraCollisionDef@@6B@
+CVillageMemberDef	2	1	1	??_7CVillageMemberDef@@6B@
+CTCActionUseTorch	2	1	2	??_7CTCActionUseTorch@@6B@
+CTCActionUseSign	2	1	2	??_7CTCActionUseSign@@6B@
+CTCActionUsePickUp	2	1	2	??_7CTCActionUsePickUp@@6B@
+CTCActionUsePickUpGenericBox	2	1	2	??_7CTCActionUsePickUpGenericBox@@6B@
+CTCActionUsePutInInventory	2	1	2	??_7CTCActionUsePutInInventory@@6B@
+CTCActionUseMapTable	2	1	2	??_7CTCActionUseMapTable@@6B@
+CTCActionUseSearch	2	1	2	??_7CTCActionUseSearch@@6B@
+CTCActionUseBlowHorn	2	1	2	??_7CTCActionUseBlowHorn@@6B@
+CTCActionUseWindow	2	1	2	??_7CTCActionUseWindow@@6B@
+CTCActionUseAcceptBoast	2	1	2	??_7CTCActionUseAcceptBoast@@6B@
+CTCActionUseStartExtrapolationMorph	2	1	2	??_7CTCActionUseStartExtrapolationMorph@@6B@
+CTCActionUseKickChicken	2	1	2	??_7CTCActionUseKickChicken@@6B@
+CTCCarriedActionUseBase	2	1	2	??_7CTCCarriedActionUseBase@@6B@
+CTCCarriedActionUseLamp	2	1	2	??_7CTCCarriedActionUseLamp@@6B@
+CTCCarriedActionUseDrop	2	1	2	??_7CTCCarriedActionUseDrop@@6B@
+CTCCarriedActionUseDropGenericBox	2	1	2	??_7CTCCarriedActionUseDropGenericBox@@6B@
+CTCCarriedActionUseGive	2	1	2	??_7CTCCarriedActionUseGive@@6B@
+CTCCarriedActionUseGiveBeer	2	1	2	??_7CTCCarriedActionUseGiveBeer@@6B@
+CTCCarriedActionUseGoldBag	2	1	2	??_7CTCCarriedActionUseGoldBag@@6B@
+CTCCarriedActionUseShow	2	1	2	??_7CTCCarriedActionUseShow@@6B@
+CTCCarriedActionUseFood	2	1	2	??_7CTCCarriedActionUseFood@@6B@
+CTCCarriedActionUseFish	2	1	2	??_7CTCCarriedActionUseFish@@6B@
+CTCCarriedActionUsePotion	2	1	2	??_7CTCCarriedActionUsePotion@@6B@
+CTCCarriedActionUseTrophy	2	1	2	??_7CTCCarriedActionUseTrophy@@6B@
+CTCActionUseSwitch	2	1	2	??_7CTCActionUseSwitch@@6B@
+CTCActionUseChest	2	1	2	??_7CTCActionUseChest@@6B@
+CTCCarriedActionUseExpression	2	1	2	??_7CTCCarriedActionUseExpression@@6B@
+CTCCarriedActionUseActivateQuest	2	1	2	??_7CTCCarriedActionUseActivateQuest@@6B@
+CTCActionUseActivateQuest	2	1	2	??_7CTCActionUseActivateQuest@@6B@
+CTCActionUseWallMount	2	1	2	??_7CTCActionUseWallMount@@6B@
+CTCCarriedActionUseFishingRod	2	1	2	??_7CTCCarriedActionUseFishingRod@@6B@
+CTCCarriedActionUseSpade	2	1	2	??_7CTCCarriedActionUseSpade@@6B@
+CTCCarriedActionUseRead	2	1	2	??_7CTCCarriedActionUseRead@@6B@
+CTCCarriedActionUseAbility	2	1	2	??_7CTCCarriedActionUseAbility@@6B@
+CCardPositionsDef	2	2	2	??_7CCardPositionsDef@@6B@ ??_7CCardPositionsDef@N004ebdf1@@6B@
+CPrizeScoreDef	2	1	1	??_7CPrizeScoreDef@@6B@
+CWADBank	2	1	2	??_7CWADBank@@6B@
+CScrollingViewport	2	2	2	??_7CScrollingViewport@NUISystem@@6BIViewportPrimary_0053f120@@@ ??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryA_0053f120@@@
+CComponentContainer	2	1	1	??_7CComponentContainer@NUISystem@@6BCUIInterface@1@@
+CZoomingComponent	2	2	2	??_7CZoomingComponent@NUISystem@@6BCComponentInterface@1@@ ??_7CZoomingComponent@NUISystem@@6BCObserver_Retail@1@@
+CTextContainer	2	2	2	??_7CTextContainer@NUISystem@@6BCComponentInterface@1@@ ??_7CTextContainer@NUISystem@@6BCObserver_Retail@1@@
+CFrontEndButton	2	2	2	??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@ ??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@
+CViewport	2	2	2	??_7CViewport@NUISystem@@6BCComponentRoot@1@@ ??_7CViewport@NUISystem@@6BIComponentA@1@@
+CMesh	2	2	2	??_7CMesh@NUISystem@@6BIViewportPrimary_00550190@@@ ??_7CMesh@NUISystem@@6BIViewportSecondaryA_00550190@@@
+CTable	2	2	2	??_7CTable@NUISystem@@6BCComponentInterface@1@@ ??_7CTable@NUISystem@@6BCObserver_Retail@1@@
+CMorphingSprite	2	2	2	??_7CMorphingSprite@NUISystem@@6BCObserver@@@ ??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@
+CRedefinerList	2	2	2	??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@ ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@
+CScrollBarOutside	2	2	2	??_7CScrollBarOutside@NUISystem@@6BCComponentInterface@1@@ ??_7CScrollBarOutside@NUISystem@@6BCObserver_Retail@1@@
+CScrollBar	2	2	2	??_7CScrollBar@NUISystem@@6BCComponentInterface@1@@ ??_7CScrollBar@NUISystem@@6BCObserver_Retail@1@@
+CTCInventoryTrade	2	2	2	??_7CTCInventoryTrade@@6BCBase@NHeroInformationScreens@@@ ??_7CTCInventoryTrade@@6BCTCInventoryBase@NInventory@@@
+CAnimComponentDelayTime	2	1	1	??_7CAnimComponentDelayTime@@6B@
+CCreatureAction_ThrowGameObject	2	1	1	??_7CCreatureAction_ThrowGameObject@@6B@
+CTCLight	2	1	1	??_7CTCLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@
+CQuestInfoElementTick	2	2	2	??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@ ??_7CQuestInfoElementTick@NPlayerGui@@6B@
+CCombatAction_GenericResponseToExplosion	2	1	1	??_7CCombatAction_GenericResponseToExplosion@@6B@
+CCombatAction_GenericResponseToDrain	2	1	1	??_7CCombatAction_GenericResponseToDrain@@6B@
+CReactionMatch	2	1	1	??_7CReactionMatch@@6B@
+CActionEventTriggerParticle	2	1	1	??_7CActionEventTriggerParticle@NCreatureAction@@6B@
+CActionEventAddObject	2	1	1	??_7CActionEventAddObject@NCreatureAction@@6B@
+CBase_0056e0e0	2	1	1	??_7CStringAndCageBase@@6B@
+CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	2	1	1	??_7CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@6B@
+CMyAtmosMap	2	1	2	??_7CMyAtmosMap@CAtmosProcess@@6B@
+CGroundNavigatorExternalInterface	2	1	1	??_7CGroundNavigatorExternalInterface@@6B@
+CCreatureAction_ShowToSheatheTrophy	2	1	1	??_7CCreatureAction_ShowToSheatheTrophy@@6B@
+CCombatAction_StrikeResponseMazeDoForcePush	2	1	1	??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@
+CCombatAction_StrikeResponseScorpionKing	2	1	1	??_7CCombatAction_StrikeResponseScorpionKing@@6B@
+CCreatureAction_BanditKingGetHit	2	1	1	??_7CCreatureAction_BanditKingGetHit@@6B@
+CCreatureAction_HobbeSpellcasterFire	2	1	1	??_7CCreatureAction_HobbeSpellcasterFire@@6B@
+CCreatureAction_NymphGetHit	2	1	1	??_7CCreatureAction_NymphGetHit@@6B@
+CCreatureAction_NymphGetHitDie	2	1	1	??_7CCreatureAction_NymphGetHitDie@@6B@
+CScriptModuleGoToLookAt	2	1	1	??_7CScriptModuleGoToLookAt@NCameraModes@@6B@
+CTCActionUseBuyOrSteal	2	1	1	??_7CTCActionUseBuyOrSteal@@6B@
+CModeStandHappy	2	1	2	??_7CModeStandHappy@NCreatureMode@@6B@
+CModeStandBored	2	1	2	??_7CModeStandBored@NCreatureMode@@6B@
+CModeSitFloor	2	1	2	??_7CModeSitFloor@NCreatureMode@@6B@
+CModeBase_00861e00	2	1	1	??_7CModeOutOfActionBase@NCreatureMode@@6B@
+CModeKnockedDown	2	2	2	??_7CModeKnockedDown@@6B@ ??_7CModeKnockedDown@NCreatureMode@@6B@
+CModeWading	2	1	2	??_7CModeWading@NCreatureMode@@6B@
+CModeScreamerAggressive	2	1	1	??_7CModeScreamerAggressive@NCreatureMode@@6B@
+CModeDrained	2	1	2	??_7CModeDrained@NCreatureMode@@6B@
+CModeDragonRearUp	2	1	1	??_7CModeDragonRearUp@NCreatureMode@@6B@
+CModeDragonHover	2	1	1	??_7CModeDragonHover@NCreatureMode@@6B@
+CModeBriarRoseConcentrate	2	1	1	??_7CModeBriarRoseConcentrate@NCreatureMode@@6B@
+CModeDragonFlying	2	1	1	??_7CModeDragonFlying@NCreatureMode@@6B@
+CModeDragonStrafe	2	1	1	??_7CModeDragonStrafe@NCreatureMode@@6B@
+CModeDragonStrafeBurninate	2	1	1	??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@
+CModeIceTrollGroundSmashIcicleAssault	2	1	1	??_7CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@6B@
+CCreatureAction_UndeadIdleUnderground	2	1	1	??_7CCreatureAction_UndeadIdleUnderground@@6B@
+CTCBoastingPosition	2	1	1	??_7CTCBoastingPosition@@6B@
+CTCCreatureGroup	2	2	1	??_7CTCCreatureGroup@@6B@ ??_7CTCCreatureGroupBoastingCrowd@@6B@
+CTCGraphicAppearanceReplaceableMesh	2	2	2	??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@
+NThingShot	2	2	2	??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@
+CTCGraphicAppearanceMultipleStaticMeshes	2	2	2	??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ ??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCTCBase@@@
+CCreatureAction_AddRealObjectToInventory	2	1	1	??_7CCreatureAction_AddRealObjectToInventory@@6B@
+CCreatureAction_GiveMoneyToThing	2	1	1	??_7CCreatureAction_GiveMoneyToThing@@6B@
+CCreatureAction_OpenChest	2	1	1	??_7CCreatureAction_OpenChest@@6B@
+CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	2	1	1	??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@
+CTCSoundAtmosphere	2	1	2	??_7CTCSoundAtmosphere@@6B@
+CCreatureAction_ShopkeeperGetOut	2	1	1	??_7CCreatureAction_ShopkeeperGetOut@@6B@
+CCreatureAction_BlowHorn	2	1	1	??_7CCreatureAction_BlowHorn@@6B@
+CCreatureAction_FillBucket	2	1	1	??_7CCreatureAction_FillBucket@@6B@
+CCreatureAction_ShowLove	2	1	1	??_7CCreatureAction_ShowLove@@6B@
+CCreatureAction_ActivateQuest	2	1	1	??_7CCreatureAction_ActivateQuest@@6B@
+CCreatureAction_PickUpThingAtTable	2	1	1	??_7CCreatureAction_PickUpThingAtTable@@6B@
+CCreatureAction_SpiritHitResponse	2	1	1	??_7CCreatureAction_SpiritHitResponse@@6B@
+CCreatureAction_BlockBase	2	1	1	??_7CCreatureAction_BlockBase@@6B@
+CCreatureActionHero180RunningTurn	2	1	1	??_7CCreatureActionHero180RunningTurn@@6B@
+CCreatureAction_GetOutOfBed	2	1	1	??_7CCreatureAction_GetOutOfBed@@6B@
+CCombatAction_GenericStrikeResponseKnockdown	2	1	1	??_7CCombatAction_GenericStrikeResponseKnockdown@@6B@
+CCombatAction_KickThingOnGround	2	1	1	??_7CCombatAction_KickThingOnGround@@6B@
+CCombatAction_StabThing	2	1	1	??_7CCombatAction_StabThing@@6B@
+CCreatureAction_SitDown	2	1	2	??_7CCreatureAction_SitDown@@6B@
+CCreatureAction_Charge	2	1	1	??_7CCreatureAction_Charge@@6B@
+CCreatureAction_ChargeStrike	2	1	1	??_7CCreatureAction_ChargeStrike@@6B@
+CCreatureAction_UnsheatheWeapons	2	1	1	??_7CCreatureAction_UnsheatheWeapons@@6B@
+CCreatureAction_ScreamerDie	2	1	1	??_7CCreatureAction_ScreamerDie@@6B@
+CCreatureAction_CastPhysicalShieldSpell	2	1	1	??_7CCreatureAction_CastPhysicalShieldSpell@@6B@
+CCreatureAction_CastWillTurncoatSpell	2	1	1	??_7CCreatureAction_CastWillTurncoatSpell@@6B@
+CCreatureAction_CastWillHealLifeSpell	2	1	1	??_7CCreatureAction_CastWillHealLifeSpell@@6B@
+CCreatureAction_CastWillReclaimUndeadFollower	2	1	1	??_7CCreatureAction_CastWillReclaimUndeadFollower@@6B@
+CCreatureAction_FinishFireballSpell	2	1	1	??_7CCreatureAction_FinishFireballSpell@@6B@
+CCreatureAction_BuildUpDivineWrathSpell	2	1	1	??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@
+CCreatureAction_BuildUpUnholyPowerSpell	2	1	1	??_7CCreatureAction_BuildUpUnholyPowerSpell@@6B@
+CCreatureAction_GenericFireProjectileWeapon	2	1	1	??_7CCreatureAction_GenericFireProjectileWeapon@@6B@
+CCreatureAction_GenericLoadProjectileWeapon	2	1	1	??_7CCreatureAction_GenericLoadProjectileWeapon@@6B@
+CCreatureAction_DiagonalStrafeBL	2	1	1	??_7CCreatureAction_DiagonalStrafeBL@@6B@
+CCreatureAction_DiagonalStrafeBR	2	1	1	??_7CCreatureAction_DiagonalStrafeBR@@6B@
+CCreatureAction_StrafeForward	2	1	1	??_7CCreatureAction_StrafeForward@@6B@
+CCreatureAction_StrafeBackward	2	1	1	??_7CCreatureAction_StrafeBackward@@6B@
+CCreatureAction_Ambush	2	1	1	??_7CCreatureAction_Ambush@@6B@
+CCombatAction_StrikeResponseJackOfBladesIntoRush	2	1	1	??_7CCombatAction_StrikeResponseJackOfBladesIntoRush@@6B@
+CCreatureAction_BriarRoseConcentrateOutof	2	1	1	??_7CCreatureAction_BriarRoseConcentrateOutof@@6B@
+CCreatureAction_BriarRoseShotFarOutof	2	1	1	??_7CCreatureAction_BriarRoseShotFarOutof@@6B@
+CCreatureAction_RockTrollShakeAndExplode	2	1	1	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@
+CCreatureAction_BanditKingThrowWeapons	2	1	1	??_7CCreatureAction_BanditKingThrowWeapons@@6B@
+CCreatureAction_BanditKingStuckGetHit	2	1	2	??_7CCreatureAction_BanditKingStuckGetHit@@6B@
+CCreatureAction_BanditKingStuck	2	1	1	??_7CCreatureAction_BanditKingStuck@@6B@
+CCreatureAction_HobbeLungeAttack	2	1	1	??_7CCreatureAction_HobbeLungeAttack@@6B@
+CCreatureAction_NymphTeleportLimboBase	2	1	1	??_7CCreatureAction_NymphTeleportLimboBase@@6B@
+CCreatureAction_NymphTeleportIntoLimbo	2	1	1	??_7CCreatureAction_NymphTeleportIntoLimbo@@6B@
+CCreatureAction_NymphTeleportOutOfLimbo	2	1	1	??_7CCreatureAction_NymphTeleportOutOfLimbo@@6B@
+CCreatureAction_SummonerLightningOrbInto	2	1	2	??_7CCreatureAction_SummonerLightningOrbInto@@6B@
+CCreatureAction_SummonerUnsheatheStrike	2	1	2	??_7CCreatureAction_SummonerUnsheatheStrike@@6B@
+CCreatureAction_SummonerSheatheWeapon	2	1	2	??_7CCreatureAction_SummonerSheatheWeapon@@6B@
+CCreatureAction_BalverineDropInFromSky	2	1	1	??_7CCreatureAction_BalverineDropInFromSky@@6B@
+CCreatureAction_BalverineBreakOffFromCombat	2	1	1	??_7CCreatureAction_BalverineBreakOffFromCombat@@6B@
+CCreatureAction_CastSkillMultiArrow	2	1	1	??_7CCreatureAction_CastSkillMultiArrow@@6B@
+CCreatureAction_TentacleStrikeOutOf	2	1	1	??_7CCreatureAction_TentacleStrikeOutOf@@6B@
+CGameScriptThing	2	1	1	??_7CGameScriptThing@@6B@
+CAnimFilter	2	1	1	??_7CAnimFilter@@6B@
+CModeDragonFireBeam	2	1	1	??_7CModeDragonFireBeam@NCreatureMode@@6B@
+CModeConversation	2	1	1	??_7CModeConversation@NCreatureMode@@6B@
+CCreatureAction_SummonerDead	2	1	1	??_7CCreatureAction_SummonerDead@@6B@
+CCreatureAction_ScorpionTailWithdraw	2	1	1	??_7CCreatureAction_ScorpionTailWithdraw@@6B@
+CCreatureAction_ScorpionTailPlunge	2	1	1	??_7CCreatureAction_ScorpionTailPlunge@@6B@
+CCreatureAction_BriarRoseConcentrateInto	2	1	1	??_7CCreatureAction_BriarRoseConcentrateInto@@6B@
+CCreatureAction_DragonSwoop	2	1	1	??_7CCreatureAction_DragonSwoop@@6B@
+CCreatureAction_InterruptableMidAttack	2	1	1	??_7CCreatureAction_InterruptableMidAttack@@6B@
+CCreatureAction_PickUpGoods	2	1	2	??_7CCreatureAction_PickUpGoods@@6B@
+CCreatureAction_TentacleRise	2	1	1	??_7CCreatureAction_TentacleRise@@6B@
+CCreatureAction_TentacleStrikeInto	2	1	1	??_7CCreatureAction_TentacleStrikeInto@@6B@
+CCreatureAction_KrakenRiseUp	2	1	1	??_7CCreatureAction_KrakenRiseUp@@6B@
+CCreatureAction_KrakenLowPoseInto	2	1	1	??_7CCreatureAction_KrakenLowPoseInto@@6B@
+CCreatureAction_KrakenLowChargeLoop	2	1	1	??_7CCreatureAction_KrakenLowChargeLoop@@6B@
+CCreatureAction_KrakenLowAttackInto	2	1	1	??_7CCreatureAction_KrakenLowAttackInto@@6B@
+CCreatureAction_KrakenLowAttackLoop	2	2	2	??_7CCreatureAction_KrakenLowAttackLoop@?A0x5df32c0c@@6B@ ??_7CCreatureAction_KrakenLowAttackLoop@@6B@
+CCreatureAction_KrakenLowAttackOutOf	2	1	1	??_7CCreatureAction_KrakenLowAttackOutOf@@6B@
+CCreatureAction_KrakenHighAttackInto	2	1	1	??_7CCreatureAction_KrakenHighAttackInto@@6B@
+CCreatureAction_KrakenHighAttackLoop	2	2	2	??_7CCreatureAction_KrakenHighAttackLoop@?A0x84dab9e7@@6B@ ??_7CCreatureAction_KrakenHighAttackLoop@?A0xf08e4d52@@6B@
+CCreatureAction_KrakenHighAttackOutOf	2	1	1	??_7CCreatureAction_KrakenHighAttackOutOf@@6B@
+CCreatureAction_KrakenRoarInto	2	1	1	??_7CCreatureAction_KrakenRoarInto@@6B@
+CCreatureAction_KrakenRoarOutOf	2	1	1	??_7CCreatureAction_KrakenRoarOutOf@@6B@
+CCreatureAction_DragonRearUpFull	2	1	2	??_7CCreatureAction_DragonRearUpFull@@6B@
+CCreatureAction_DragonFireBlastBase	2	1	1	??_7CCreatureAction_DragonFireBlastBase@@6B@
+CCreatureAction_IceTrollIcicleAttack	2	1	1	??_7CCreatureAction_IceTrollIcicleAttack@@6B@
+CCreatureAction_PickUpJug	2	1	1	??_7CCreatureAction_PickUpJug@@6B@
+CCreatureAction_PutDownJug	2	1	2	??_7CCreatureAction_PutDownJug@@6B@
+CCreatureAction_WhisperJumpIntoSky	2	1	1	??_7CCreatureAction_WhisperJumpIntoSky@@6B@
+CCreatureAction_SummonerLightningIdle	2	1	1	??_7CCreatureAction_SummonerLightningIdle@@6B@
+CCreatureAction_SummonerCharge	2	1	1	??_7CCreatureAction_SummonerCharge@@6B@
+CCreatureAction_SummonerChargeSuccess	2	1	1	??_7CCreatureAction_SummonerChargeSuccess@@6B@
+CCreatureAction_DuckAndCover	2	1	1	??_7CCreatureAction_DuckAndCover@@6B@
+CCreatureAction_JackScream	2	1	1	??_7CCreatureAction_JackScream@@6B@
+CCreatureAction_ScorpionPrepareTailPlunge	2	1	1	??_7CCreatureAction_ScorpionPrepareTailPlunge@@6B@
+CPixelShader	2	1	1	??_7CPixelShader@@6B@
+CResourceList	2	1	1	??_7CDefinitionManager@@6B@
+CFailedAllocationHandler	2	2	2	??_7CFailedAllocationHandler@@6B@ ??_7CResourceList@@6B@
+CInitBaseClass	2	2	2	??_7CInitBaseClass@@6B@ ??_7CSystemFont@@6B@
+CSoundBankLH	2	1	2	??_7CSoundBankLH@@6B@
+C3DMeshLODInfo	2	1	1	??_7C3DMeshLODInfo@@6B@
+CCountedBase	2	1	1	??_7CMeshData@@6B@
+CAnimationData	2	1	1	??_7CAnimationData@C3DAnimationInfo@@6B@
+CSuspendableProcessMicrothread	2	1	2	??_7CSuspendableProcessMicrothread@@6B@
+CCachedFile	2	1	1	??_7CCachedFile@@6B@
+CMemoryAllocatorBase	2	2	2	??_7CMemoryAllocatorBase@@6B@ ??_7CMemoryAllocatorVariableSize@@6B@
+CManagedTextureData	2	1	1	??_7CManagedTextureData@@6B@
+CChunkedFileRawDataChunk_Retail	2	1	1	??_7CChunkedFileRawDataChunk_Retail@@6B@
+CFile	2	2	2	??_7CFile@LHA@@6B@ ??_7CLHFile@@6B@
+CEmitterData	2	1	2	??_7CEmitterData@CParticleEmitterInfo@NParticleEngine@@6B@
+CEnginePrimitiveOcclusionGroupManager	2	1	2	??_7CEnginePrimitiveOcclusionGroupManager@@6B@
+CStaticMapBankFile	2	1	1	??_7CStaticMapBankFile@@6B@
+CEnginePersistentPrimitiveBase	2	2	2	??_7CEngineInternalPrimitiveBase@@6B@ ??_7CEnginePersistentPrimitiveBase@@6B@
+CEngineInternalPrimitiveOcclusionBase	2	2	2	??_7CEngineInternalPrimitiveOcclusionBase@@6B@ ??_7CEngineInternalPrimitiveOcclusionGroup@@6B@
+CEngineDynamic3DResourceManager	2	1	1	??_7CEngineDynamic3DResourceManager@@6B@
+CEngineInternalPrimitive2DMorphedAnimatedMesh	2	1	1	??_7CEngineInternalPrimitive2DMorphedAnimatedMesh@@6B@
+CEngineInternalPrimitiveAnimatedMeshFromFile	2	1	1	??_7CEngineInternalPrimitiveAnimatedMeshFromFile@@6B@
+CEngineInternalPrimitiveMorphedAnimatedMesh	2	1	1	??_7CEngineInternalPrimitiveMorphedAnimatedMesh@@6B@
+CEngineLandscapePatch	2	1	2	??_7CEngineLandscapePatch@@6B@
+CRoot_00c09380	2	2	2	??_7CContainer_00c09380@@6B@ ??_7CRoot_00c09380@@6B@
+CVtable_012b1c98	2	1	1	??_7CVtable_012b1c98@@6B@
+CAudioParamBlock	2	1	1	??_7CAudioParamBlock@@6B@
+CDefBase_00c0ece0	2	2	2	??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ ??_7CDefBase_00c0ece0@@6B@
+CRootA_00c0ece0	2	2	2	??_7CContainerA_00c0ece0@@6B@ ??_7CRootA_00c0ece0@@6B@
+CRootB_00c0ece0	2	2	2	??_7CContainerB_00c0ece0@@6B@ ??_7CRootB_00c0ece0@@6B@
+CRootC_00c0ece0	2	2	2	??_7CContainerC_00c0ece0@@6B@ ??_7CRootC_00c0ece0@@6B@
+CRootD_00c0ece0	2	2	2	??_7CContainerD_00c0ece0@@6B@ ??_7CRootD_00c0ece0@@6B@
+CVtable_012b2350	2	1	1	??_7CVtable_012b2350@@6B@
+CVtable_012b23a0	2	1	1	??_7CVtable_012b23a0@@6B@
+CVtable_012b23f0	2	1	1	??_7CVtable_012b23f0@@6B@
+CVtable_012b2560	2	1	1	??_7CVtable_012b2560@@6B@
+CVtable_012b28d8	2	1	1	??_7CVtable_012b28d8@@6B@
+CVtable_012b29b0	2	1	1	??_7CVtable_012b29b0@@6B@
+CAInputProcessBase_00c16130	2	2	2	??_7CAInputProcessBase_00c16130@@6B@ ??_7CAInputProcess_00c16130@@6B@
+CVtable_012b3ac8	2	1	1	??_7CVtable_012b3ac8@@6B@
+CVtable_012b3b10	2	1	1	??_7CVtable_012b3b10@@6B@
+CVtable_012b3b58	2	1	1	??_7CVtable_012b3b58@@6B@
+CVtable_012b3f10	2	1	1	??_7CVtable_012b3f10@@6B@
+CVtable_012b3f58	2	1	1	??_7CVtable_012b3f58@@6B@
+CVtable_012b4268	2	1	1	??_7CVtable_012b4268@@6B@
+CVtable_012b42b0	2	1	1	??_7CVtable_012b42b0@@6B@
+CVtable_012b42f8	2	1	1	??_7CVtable_012b42f8@@6B@
+CVtable_012b4460	2	1	1	??_7CVtable_012b4460@@6B@
+CVtable_012b4510	2	1	1	??_7CVtable_012b4510@@6B@
+CVtable_012b45e8	2	1	1	??_7CVtable_012b45e8@@6B@
+CFlagOverrideBase	2	1	1	??_7CFlagOverrideBase@@6B@
+CVtable_012b4b48	2	1	1	??_7CVtable_012b4b48@@6B@
+CVtable_012b4b90	2	1	1	??_7CVtable_012b4b90@@6B@
+CVtable_012b4bd8	2	1	1	??_7CVtable_012b4bd8@@6B@
+CRoot_00c304f0	2	2	2	??_7CContainer_00c304f0@@6B@ ??_7CRoot_00c304f0@@6B@
+CRoot_00c30550	2	2	2	??_7CContainer_00c30550@@6B@ ??_7CRoot_00c30550@@6B@
+CRoot_00c305e0	2	2	2	??_7CContainer_00c305e0@@6B@ ??_7CRoot_00c305e0@@6B@
+CRoot_00c30640	2	2	2	??_7CContainer_00c30640@@6B@ ??_7CRoot_00c30640@@6B@
+CRoot_00c306d0	2	2	2	??_7CContainer_00c306d0@@6B@ ??_7CRoot_00c306d0@@6B@
+CRoot_00c30730	2	2	2	??_7CContainer_00c30730@@6B@ ??_7CRoot_00c30730@@6B@
+CRoot_00c308f0	2	2	2	??_7CRoot_00c308f0@@6B@ ??_7CThingGraphicByPassFlagState@@6B@
+CVtable_012b4cc0	2	1	1	??_7CVtable_012b4cc0@@6B@
+CResourceBase_00c32bf0	2	2	2	??_7CResourceArray_00c32bf0@@6B@ ??_7CResourceBase_00c32bf0@@6B@
+CWADFile_00c347b0	2	2	2	??_7CChunkedFileChunk_00c347b0@@6B@ ??_7CWADFile_00c347b0@@6B@
+CVtable_012b5180	2	1	1	??_7CVtable_012b5180@@6B@
+CRoot_00c37130	2	2	2	??_7CContainer_00c37130@@6B@ ??_7CRoot_00c37130@@6B@
+CRoot_00c372c0	2	2	2	??_7CContainer_00c372c0@@6B@ ??_7CRoot_00c372c0@@6B@
+CVtable_012b51f0	2	1	1	??_7CVtable_012b51f0@@6B@
+CVtable_012b5328	2	1	1	??_7CVtable_012b5328@@6B@
+CConstraintBase_00c38470	2	2	2	??_7CConstraintBase_00c38470@@6B@ ??_7CConstraintRepeat_00c38470@@6B@
+CRoot_00c3abf0	2	2	2	??_7CRoot_00c3abf0@@6B@ ??_7CSubPrimitiveList_00c3abf0@@6B@
+CVtable_012b5578	2	1	1	??_7CVtable_012b5578@@6B@
+CRoot_00c3b180	2	2	2	??_7CRoot_00c3b180@@6B@ ??_7CSubPrimitiveList_00c3b180@@6B@
+CVtable_012b5650	2	1	1	??_7CVtable_012b5650@@6B@
+CVtable_012b4f74	2	2	2	??_7CAIStateGroupBase_00c3c660@@6B@ ??_7CVtable_012b4f74@@6B@
+CVtable_012b7ca0	2	1	1	??_7CVtable_012b7ca0@@6B@
+CVtable_012b7ce8	2	1	1	??_7CVtable_012b7ce8@@6B@
+CNodeAllocator	2	1	2	??_7CNodeAllocator@@6B@
+CVtable_012b7df8	2	1	1	??_7CVtable_012b7df8@@6B@
+CVtable_012b7f88	2	1	1	??_7CVtable_012b7f88@@6B@
+CVtable_012b7fd0	2	1	1	??_7CVtable_012b7fd0@@6B@
+CActionParamBase_00c577b0	2	2	2	??_7CActionParamBase_00c577b0@@6B@ ??_7CActionParamCountedPointer_00c577b0@@6B@
+CMixBuffer	2	1	2	??_7CMixBuffer@@6B@
+CActionParamBase_00c5eef0	2	2	2	??_7CActionParamBase_00c5eef0@@6B@ ??_7CActionParamCountedPointer_00c5eef0@@6B@
+CHeroBoastsScript	2	1	1	??_7CHeroBoastsScript@NScript@@6B@
+CQ_EndGameBossBattleScript	2	1	1	??_7CQ_EndGameBossBattleScript@NScript@@6B@
+CVtable_012c3224	2	1	1	??_7CVtable_012c3224@@6B@
+CInfectedBalverine	2	1	1	??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@
+?$CSpawnedFunc1	2	2	2	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@ ??_7?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@6B@
+CV_ChapelOfEvilScript	2	1	1	??_7CV_ChapelOfEvilScript@NScript@@6B@
+CV_GuildMasterScript	2	1	1	??_7CV_GuildMasterScript@NScript@@6B@
+CV_SickChildScript	2	1	1	??_7CV_SickChildScript@NScript@@6B@
+CArenaWaveDef	2	1	2	??_7CArenaWaveDef@@6B@
+?$CPersistContext_TransferableVectorOfSubComponents	2	1	1	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@6B@
+CConsoleCommandBase_Retail	1	1	1	??_7CConsoleCommandBase_Retail@@6B@
+CConsoleInputBase	1	1	1	??_7CConsoleInputBase@@6B@
+CNetworkClient	1	1	1	??_7CNetworkClient@@6B@
+CFrameRateSmoother	1	1	1	??_7CFrameRateSmoother@@6B@
+CPlayer	1	1	1	??_7CPlayer@@6B@
+CPhysicsDef	1	1	1	??_7CPhysicsDef@@6B@
+CHeroMarriageDef	1	1	1	??_7CHeroMarriageDef@@6B@
+CSpecialAbilitiesDrainLifeDataDef	1	1	1	??_7CSpecialAbilitiesDrainLifeDataDef@@6B@
+CSpecialAbilitiesForcePushDataDef	1	1	1	??_7CSpecialAbilitiesForcePushDataDef@@6B@
+CCreatureStatsDef	1	1	1	??_7CCreatureStatsDef@@6B@
+CBonusItemDef	1	1	1	??_7CBonusItemDef@@6B@
+CHeroTitleDef	1	1	1	??_7CHeroTitleDef@@6B@
+CHairCardDef	1	1	1	??_7CHairCardDef@@6B@
+CCombatAbilityMeleeAttackData	1	1	1	??_7CCombatAbilityMeleeAttackData@@6B@
+CCombatAbilityAttackBase	1	1	1	??_7CCombatAbilityAttackBase@@6B@
+CCombatAbilityStrafeDef_Retail	1	1	1	??_7CCombatAbilityStrafeDef_Retail@@6B@
+CCombatAbilityUseProjectileWeaponDef	1	1	1	??_7CCombatAbilityUseProjectileWeaponDef@@6B@
+CDragonActionSwoopDef	1	1	1	??_7CDragonActionSwoopDef@@6B@
+CDragonActionNapalmDef	1	1	1	??_7CDragonActionNapalmDef@@6B@
+CAugmentationDef	1	1	1	??_7CAugmentationDef@@6B@
+CAbilityDef	1	1	1	??_7CAbilityDef@@6B@
+CJackDragonDef	1	1	1	??_7CJackDragonDef@@6B@
+CBriarRoseDef	1	1	1	??_7CBriarRoseDef@@6B@
+CSnowTrollDef	1	1	1	??_7CSnowTrollDef@@6B@
+CGuildMasterDef	1	1	1	??_7CGuildMasterDef@@6B@
+CSummonerDef	1	1	1	??_7CSummonerDef@@6B@
+CExplosiveTrailDef	1	1	1	??_7CExplosiveTrailDef@@6B@
+CThingMultiArrowShotDef	1	1	1	??_7CThingMultiArrowShotDef@@6B@
+CDegradableDef	1	1	1	??_7CDegradableDef@@6B@
+CTargetingDef	1	1	1	??_7CTargetingDef@@6B@
+CCombatAbilityBlockDefBase	1	1	1	??_7CCombatAbilityBlockDefBase@@6B@
+CAppearanceModifierDef	1	1	1	??_7CAppearanceModifierDef@@6B@
+CThingBuildingDef	1	1	1	??_7CThingBuildingDef@@6B@
+CThingSwitchDef	1	1	1	??_7CThingSwitchDef@@6B@
+CThingPhysicalSwitchDef	1	1	1	??_7CThingPhysicalSwitchDef@@6B@
+?$CPersistContext_TransferableSubComponent	1	1	1	??_7?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@6B@
+CSpecialAbilitiesBerserkDef	1	1	1	??_7CSpecialAbilitiesBerserkDef@@6B@
+CSpecialAbilitiesLightningSpellDef	1	1	1	??_7CSpecialAbilitiesLightningSpellDef@@6B@
+CPlayerInventoryDef	1	1	1	??_7CPlayerInventoryDef@@6B@
+CDialogueLayerDef	1	1	1	??_7CDialogueLayerDef@NSpeechGainManager@@6B@
+CTCInGameMenu	1	1	1	??_7CTCInGameMenu@@6B@
+CMemoryDataInputStream	1	1	1	??_7CMemoryDataInputStream@@6B@
+CWorld	1	1	1	??_7CWorld@@6BCIDrawWorld@@@
+CWifeDef	1	1	1	??_7CWifeDef@@6B@
+CDoorDef	1	1	1	??_7CDoorDef@@6B@
+CKickableDef	1	1	1	??_7CKickableDef@@6B@
+CLightDef	1	1	1	??_7CLightDef@@6B@
+CSpotLightDef	1	1	1	??_7CSpotLightDef@@6B@
+CHeroDef	1	1	1	??_7CHeroDef@@6B@
+CPerceivedThingDef	1	1	1	??_7CPerceivedThingDef@@6B@
+CStealthDef	1	1	1	??_7CStealthDef@@6B@
+CTrophyDef	1	1	1	??_7CTrophyDef@@6B@
+CChestDef	1	1	1	??_7CChestDef@@6B@
+CExplodingObjectDef	1	1	1	??_7CExplodingObjectDef@@6B@
+CLookDef	1	1	1	??_7CLookDef@@6B@
+CTCCameraPointShapeActivationBase	1	1	1	??_7CTCCameraPointShapeActivationBase@@6B@
+CTCCameraPointFixedDolly	1	1	1	??_7CTCCameraPointFixedDolly@@6B@
+CTCCameraPointGeneralCase	1	1	1	??_7CTCCameraPointGeneralCase@@6B@
+CTCCameraPointDead	1	1	1	??_7CTCCameraPointDead@@6B@
+CEnemyDef	1	1	1	??_7CEnemyDef@@6B@
+CTCDNone	1	1	1	??_7CTCDNone@@6B@
+CTimeAppearanceFadeDef	1	1	1	??_7CTimeAppearanceFadeDef@@6B@
+CGiftDef	1	1	1	??_7CGiftDef@@6B@
+CTCDNavigationSeed	1	1	1	??_7CTCDNavigationSeed@@6B@
+CTCDInternalMarker	1	1	1	??_7CTCDInternalMarker@@6B@
+CHighlightItemDef	1	1	1	??_7CHighlightItemDef@@6B@
+CHeroCentreDef	1	1	1	??_7CHeroCentreDef@@6B@
+CBoastingPodiumDef	1	1	1	??_7CBoastingPodiumDef@@6B@
+CShipDef	1	1	1	??_7CShipDef@@6B@
+CExpressionSubDef	1	1	1	??_7CExpressionSubDef@@6B@
+CInterestingToVillagersDef	1	1	1	??_7CInterestingToVillagersDef@@6B@
+CGuardDef	1	1	1	??_7CGuardDef@@6B@
+CCrateStackDef	1	1	1	??_7CCrateStackDef@@6B@
+COverheadDisplayDef	1	1	1	??_7COverheadDisplayDef@@6B@
+CTavernTableDef	1	1	1	??_7CTavernTableDef@@6B@
+CTavernDef	1	1	1	??_7CTavernDef@@6B@
+CDrunkennessDef	1	1	1	??_7CDrunkennessDef@@6B@
+CFireballSpellLevelDef	1	1	1	??_7CFireballSpellLevelDef@@6B@
+CThingDrainLifeShotDef	1	1	1	??_7CThingDrainLifeShotDef@@6B@
+CTCShotDefinitionThrow	1	1	1	??_7CTCShotDefinitionThrow@@6B@
+CTCShotDefinitionThrowPredictive	1	1	1	??_7CTCShotDefinitionThrowPredictive@@6B@
+CTCShotDefinitionTearInGround	1	1	1	??_7CTCShotDefinitionTearInGround@@6B@
+CTCShotDefinitionDragonFireball	1	1	1	??_7CTCShotDefinitionDragonFireball@@6B@
+CGoldDef	1	1	1	??_7CGoldDef@@6B@
+CCoinGameObstacleDef	1	1	1	??_7CCoinGameObstacleDef@@6B@
+CTavernGameCoinBaseDef	1	1	1	??_7CTavernGameCoinBaseDef@@6B@
+CTavernGameCoinGolfDef	1	1	1	??_7CTavernGameCoinGolfDef@@6B@
+CDecapitationDef	1	1	1	??_7CDecapitationDef@@6B@
+CWallMountEffectsDef	1	1	1	??_7CWallMountEffectsDef@@6B@
+CFishDef	1	1	1	??_7CFishDef@@6B@
+CTeleporterDef	1	1	1	??_7CTeleporterDef@@6B@
+CHeroSpecialMovementDef	1	1	1	??_7CHeroSpecialMovementDef@@6B@
+CResurrectionItemDef	1	1	1	??_7CResurrectionItemDef@@6B@
+CKrakenTentacleDef	1	1	1	??_7CKrakenTentacleDef@@6B@
+CAICreatureWillPowerIndicatorDef	1	1	1	??_7CAICreatureWillPowerIndicatorDef@@6B@
+CTCAmbientBird	1	1	1	??_7CTCAmbientBird@@6B@
+CFishingRodDef	1	1	1	??_7CFishingRodDef@@6B@
+CNymphDef	1	1	1	??_7CNymphDef@@6B@
+CSummonDef	1	1	1	??_7CSummonDef@@6B@
+CTCVolumeContainmentTrackerDef	1	1	1	??_7CTCVolumeContainmentTrackerDef@@6B@
+CWillResponseDef	1	1	1	??_7CWillResponseDef@@6B@
+CBettingDef	1	1	1	??_7CBettingDef@@6B@
+COracleMinigameDef	1	1	1	??_7COracleMinigameDef@@6B@
+CFireheartMinigameDef	1	1	1	??_7CFireheartMinigameDef@@6B@
+CLightningOrbDef	1	1	1	??_7CLightningOrbDef@@6B@
+CHasNameDef	1	1	1	??_7CHasNameDef@@6B@
+CCarryableDef	1	1	1	??_7CCarryableDef@@6B@
+CBedDef	1	1	1	??_7CBedDef@@6B@
+CSmokeGeneratorDef	1	1	1	??_7CSmokeGeneratorDef@@6B@
+CCreatureNavigationDef	1	1	1	??_7CCreatureNavigationDef@@6B@
+CReadableDef	1	1	1	??_7CReadableDef@@6B@
+CTCCameraPointBuilding	1	1	1	??_7CTCCameraPointBuilding@@6B@
+CTCActionUseReadable	1	1	1	??_7CTCActionUseReadable@@6B@
+CTCActionUseBed	1	1	1	??_7CTCActionUseBed@@6B@
+CTCInventoryItem	1	1	1	??_7CTCInventoryItem@@6B@
+CTCSmashableBarrier	1	1	1	??_7CTCSmashableBarrier@@6B@
+CTCShotDefinitionDrainLife	1	1	1	??_7CTCShotDefinitionDrainLife@NThingShot@@6B@
+CTCPlot	1	1	1	??_7CTCPlot@@6B@
+CTCSmashableWindow	1	1	1	??_7CTCSmashableWindow@@6B@
+CTCShotDefinitionProjectile	1	1	1	??_7CTCShotDefinitionProjectile@NThingShot@@6B@
+CTCShotDefinitionSpreadShotProjectile	1	1	1	??_7CTCShotDefinitionSpreadShotProjectile@@6B@
+CTCShotDefinitionProjectilePredictive	1	1	1	??_7CTCShotDefinitionProjectilePredictive@@6B@
+CTCShotDefinitionForcePushBall	1	1	1	??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@
+CTCShotDefinitionFireballSpell	1	1	1	??_7CTCShotDefinitionFireballSpell@@6B@
+CTCLightningOrb	1	1	1	??_7CTCLightningOrb@@6B@
+CTCTargetingAI	1	1	1	??_7CTCTargetingAI@@6B@
+CBuyableHouseDef	1	1	1	??_7CBuyableHouseDef@@6B@
+CTCCreatureItemLevitationHero	1	1	1	??_7CTCCreatureItemLevitationHero@@6B@
+CTavernGameSpotTheAdditionDef	1	1	1	??_7CTavernGameSpotTheAdditionDef@@6B@
+CTCDPhysicalObstruction	1	1	1	??_7CTCDPhysicalObstruction@@6B@
+CVillageDef	1	1	1	??_7CVillageDef@@6B@
+CQuestCardDef	1	1	1	??_7CQuestCardDef@@6B@
+CTCSingleUserActionPoints	1	1	1	??_7CTCSingleUserActionPoints@@6B@
+CTCDHeroSuit	1	1	1	??_7CTCDHeroSuit@@6B@
+CHeroSuitDef	1	1	1	??_7CHeroSuitDef@@6B@
+CTCGatherPointBuilding	1	1	1	??_7CTCGatherPointBuilding@@6B@
+CTCGatherPointRadialArea	1	1	1	??_7CTCGatherPointRadialArea@@6B@
+CTavernGameDef	1	1	1	??_7CTavernGameDef@@6B@
+CMultiStaticMeshDef	1	1	1	??_7CMultiStaticMeshDef@@6B@
+CRumbleDef	1	1	1	??_7CRumbleDef@@6B@
+CSoundAtmospheresDef	1	1	1	??_7CSoundAtmospheresDef@@6B@
+CTCTargetingPlayer	1	1	1	??_7CTCTargetingPlayer@@6B@
+CContainerRewardHeroDef	1	1	1	??_7CContainerRewardHeroDef@@6B@
+CWeaponDef	1	1	1	??_7CWeaponDef@@6B@
+CFlammableDef	1	1	1	??_7CFlammableDef@@6B@
+CTCDExplosion	1	1	1	??_7CTCDExplosion@@6B@
+CTCNymph	1	1	1	??_7CTCNymph@@6B@
+CTCDExplosiveTrail	1	1	1	??_7CTCDExplosiveTrail@@6B@
+CHeroMorphDef	1	1	1	??_7CHeroMorphDef@@6B@
+CClockDef	1	1	1	??_7CClockDef@@6B@
+CTrapDef	1	1	1	??_7CTrapDef@@6B@
+CTCCreatureGroupTag	1	1	1	??_7CTCCreatureGroupTag@@6B@
+CTCLightningNode	1	1	1	??_7CTCLightningNode@@6B@
+CAnimatingObjectDef	1	1	1	??_7CAnimatingObjectDef@@6B@
+CHeroExperienceDef	1	1	1	??_7CHeroExperienceDef@@6B@
+CThingBuilding	1	1	1	??_7CThingBuilding@@6B@
+CThingHolySite	1	1	1	??_7CThingHolySite@@6B@
+CThingPhysicalSwitch	1	1	1	??_7CThingPhysicalSwitch@@6B@
+CSpellContainerList	1	1	1	??_7CSpellContainerList@NUISystem@@6BCObserver@1@@
+CObserver	1	1	1	??_7CClickable@NUISystem@@6BCObserver@1@@
+IComponentA	1	1	1	??_7CHoverable@NUISystem@@6BIComponentA@1@@
+CTCBoastUI	1	1	1	??_7CTCBoastUI@@6B@
+CTCInventoryWeapons	1	1	1	??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@
+CTCWeapon	1	1	1	??_7CTCWeapon@@6B@
+CAnimComponentFlags	1	1	1	??_7CAnimComponentFlags@@6B@
+CAnimComponentCombatComboChain	1	1	1	??_7CAnimComponentCombatComboChain@@6B@
+CAnimComponentCombatRecoil	1	1	1	??_7CAnimComponentCombatRecoil@@6B@
+CAnimComponentSetCreatureMode	1	1	1	??_7CAnimComponentSetCreatureMode@@6B@
+CTCQuestCompletionUI	1	1	1	??_7CTCQuestCompletionUI@@6B@
+CTCTavernGame	1	1	1	??_7CTCTavernGame@@6B@
+CScriptModuleBase	1	1	1	??_7CScriptModuleBase@NCameraModes@@6B@
+CScriptModuleGoToLookInDirection	1	1	1	??_7CScriptModuleGoToLookInDirection@NCameraModes@@6B@
+CTCInventoryMap	1	1	1	??_7CTCInventoryMap@@6BCTCInventoryBase@@@
+CTCInventoryQuests	1	1	1	??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@
+CTCQuickAccessMenu	1	1	1	??_7CTCQuickAccessMenu@@6B@
+CCreatureAction_PlayerInteractionGreet	1	1	1	??_7CCreatureAction_PlayerInteractionGreet@@6B@
+CCreatureAction_PlayerInteractionInsult	1	1	1	??_7CCreatureAction_PlayerInteractionInsult@@6B@
+CCreatureAction_PlayerInteractionThreaten	1	1	1	??_7CCreatureAction_PlayerInteractionThreaten@@6B@
+CCreatureAction_PlayerInteractionBribe	1	1	1	??_7CCreatureAction_PlayerInteractionBribe@@6B@
+CCreatureAction_PlayerInteractionFlirt	1	1	1	??_7CCreatureAction_PlayerInteractionFlirt@@6B@
+CCreatureAction_TavernGameMasterInteraction	1	1	1	??_7CCreatureAction_TavernGameMasterInteraction@@6B@
+CCreatureAction_Talk	1	1	1	??_7CCreatureAction_Talk@@6B@
+CUIDef	1	1	1	??_7CUIDef@NUISystem@@6B@
+CUIStateDef	1	1	1	??_7CUIStateDef@@6B@
+CTCRegionDisplay	1	1	1	??_7CTCRegionDisplay@@6B@
+CQuestInfoElementTimer	1	1	1	??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@
+CDrawProjectileTargetingCentre	1	1	1	??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@
+CDrawCombatMultiplier	1	1	1	??_7CDrawCombatMultiplier@NPlayerGui@@6B@
+CDrawScreenFade	1	1	1	??_7CDrawScreenFade@NPlayerGui@@6B@
+CDrawLetterBoxBlackBars	1	1	1	??_7CDrawLetterBoxBlackBars@NPlayerGui@@6B@
+CDrawBettingHUD	1	1	1	??_7CDrawBettingHUD@NPlayerGui@@6B@
+CDrawExperience	1	1	1	??_7CDrawExperience@NPlayerGui@@6B@
+CDrawPerceivers	1	1	1	??_7CDrawPerceivers@NPlayerGui@@6B@
+CDrawGuildSeal	1	1	1	??_7CDrawGuildSeal@NPlayerGui@@6B@
+CDrawAbilityButtons	1	1	1	??_7CDrawAbilityButtons@NPlayerGui@@6B@
+CDrawWorldTime	1	1	1	??_7CDrawWorldTime@NPlayerGui@@6B@
+CCrimeStatBar	1	1	1	??_7CCrimeStatBar@NPlayerGui@@6B@
+CMultiStatBar	1	1	1	??_7CMultiStatBar@NPlayerGui@@6B@
+CAutoPickupBar	1	1	1	??_7CAutoPickupBar@NPlayerGui@@6B@
+CQuestInfoElementMiniGameBar	1	1	1	??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@
+CDrawAbilityButtonsPC	1	1	1	??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@
+CDrawMouseCursor	1	1	1	??_7CDrawMouseCursor@NPlayerGui@@6B@
+CVillageTaskPatrol	1	1	1	??_7CVillageTaskPatrol@@6B@
+CThingCreatureBase	1	1	1	??_7CThingCreatureBase@@6B@
+CCombatAction_GenericResponseToDecapitation	1	1	1	??_7CCombatAction_GenericResponseToDecapitation@@6B@
+CThingCreatureDef	1	1	1	??_7CThingCreatureDef@@6B@
+CReactionMatch_SecondaryAxisMRShifted	1	1	1	??_7CReactionMatch_SecondaryAxisMRShifted@@6B@
+CReactionMatch_SecondaryAxisCentredMRShifted	1	1	1	??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@
+CInputProcessGameBase	1	1	1	??_7CInputProcessGameBase@@6B@
+CCombatAction_GenericBreakOffDrain	1	1	1	??_7CCombatAction_GenericBreakOffDrain@@6B@
+CEventCutSceneAnimEvent	1	1	1	??_7CEventCutSceneAnimEvent@NEntityEvents@@6B@
+CActionEventExplosion	1	1	1	??_7CActionEventExplosion@NCreatureAction@@6B@
+CStringAndCage	1	1	1	??_7CStringAndCage@NCameraModes@@6B@
+CScriptedControl	1	1	1	??_7CScriptedControl@NCameraModes@@6B@
+CView3DBase	1	1	1	??_7CView3DBase@NDisplayView@@6B@
+CView3DThirdPerson	1	1	1	??_7CView3DThirdPerson@NDisplayView@@6B@
+CCreatureAction_UseObject	1	1	1	??_7CCreatureAction_UseObject@@6B@
+CCreatureAction_SheatheItemToInventory	1	1	1	??_7CCreatureAction_SheatheItemToInventory@@6B@
+CCreatureAction_UnsheatheItemFromInventory	1	1	1	??_7CCreatureAction_UnsheatheItemFromInventory@@6B@
+CInputProcessControlSpirit	1	1	1	??_7CInputProcessControlSpirit@@6B@
+CEnvironment	1	1	1	??_7CEnvironment@@6B@
+CLevelLoaderBase_00a44740	1	1	1	??_7CLevelLoader@@6B@
+CTCFadeOutAndIn	1	1	1	??_7CTCFadeOutAndIn@@6B@
+CTCWife	1	1	1	??_7CTCWife@@6B@
+CIntelligentPointerAICreature	1	1	1	??_7CIntelligentPointerAICreature@@6B@
+CTCTrophy	1	1	1	??_7CTCTrophy@@6B@
+CCreatureAction_ShowTrophy	1	1	1	??_7CCreatureAction_ShowTrophy@@6B@
+CCreatureAction_UnsheatheToShowToSheatheTrophy	1	1	1	??_7CCreatureAction_UnsheatheToShowToSheatheTrophy@@6B@
+CTCDriverBase	1	1	1	??_7CTCDParticleEmitter@@6B@
+CTCDParticleEmitter	1	1	1	??_7CTCDParticleEmitter@@6B@
+CIntelligentPointerEmitter	1	1	1	??_7CIntelligentPointerEmitter@@6B@
+CCombatSequenceGeneric	1	1	1	??_7CCombatSequenceGeneric@@6B@
+CCreatureAction_ScreamerDrainAttack	1	1	1	??_7CCreatureAction_ScreamerDrainAttack@@6B@
+CCreatureAction_ScreamerAdvance	1	1	1	??_7CCreatureAction_ScreamerAdvance@@6B@
+CCreatureAction_ScreamerBackOff	1	1	1	??_7CCreatureAction_ScreamerBackOff@@6B@
+CCreatureAction_WaspQueenDeath	1	1	1	??_7CCreatureAction_WaspQueenDeath@@6B@
+CCreatureAction_HobbeSpellcasterAim	1	1	1	??_7CCreatureAction_HobbeSpellcasterAim@@6B@
+CGameCameraBase	1	1	1	??_7CGameCameraBase@@6B@
+CTCQuestCard	1	1	1	??_7CTCQuestCard@@6B@
+CTCHeroAttachableAppearanceModifiers	1	1	1	??_7CTCHeroAttachableAppearanceModifiers@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@
+CTCAnimationComplex	1	1	1	??_7CTCAnimationComplex@@6B@
+CActionOverheadTalkToThing	1	1	1	??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@
+CCreatureAction_AimMissileWeapon	1	1	1	??_7CCreatureAction_AimMissileWeapon@@6B@
+CCreatureAction_ReloadMissileWeapon	1	1	1	??_7CCreatureAction_ReloadMissileWeapon@@6B@
+CTCEmoteIcon	1	1	1	??_7CTCEmoteIcon@@6B@
+CTCPhysicsLight	1	1	1	??_7CTCPhysicsLight@@6B@
+CTCPhysicsStandard	1	1	1	??_7CTCPhysicsStandard@@6B@
+CTCPhysicsControlled	1	1	1	??_7CTCPhysicsControlled@@6B@
+CTCPhysicsNavigator	1	1	1	??_7CTCPhysicsNavigator@@6B@
+CTCActionUseBase	1	1	1	??_7CTCActionUseBase@@6B@
+CTCActionUseBuyHouse	1	1	1	??_7CTCActionUseBuyHouse@@6B@
+CTCSpotLight	1	1	1	??_7CTCSpotLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@
+CModeBaseRoot_00739ee0	1	1	1	??_7CModeBase@CTCCreatureModeManager@@6B@
+CTCCreatureModeManager	1	1	1	??_7CModeBase@CTCCreatureModeManager@@6B@
+CAnimFilterOf2Groups	1	1	1	??_7CAnimFilterOf2Groups@@6B@
+CModeScripted	1	1	1	??_7CModeScripted@NCreatureMode@@6B@
+CModeScared	1	1	1	??_7CModeScared@NCreatureMode@@6B@
+CModeOutraged	1	1	1	??_7CModeOutraged@NCreatureMode@@6B@
+CModeSad	1	1	1	??_7CModeSad@NCreatureMode@@6B@
+CModeAttracted	1	1	1	??_7CModeAttracted@NCreatureMode@@6B@
+CModeCreeping	1	1	1	??_7CModeCreeping@NCreatureMode@@6B@
+CModeCheering	1	1	1	??_7CModeCheering@NCreatureMode@@6B@
+CModeHeckling	1	1	1	??_7CModeHeckling@NCreatureMode@@6B@
+CModeHeroImitation	1	1	1	??_7CModeHeroImitation@NCreatureMode@@6B@
+CModeCurious	1	1	1	??_7CModeCurious@NCreatureMode@@6B@
+CModeBully	1	1	1	??_7CModeBully@NCreatureMode@@6B@
+CModeCook	1	1	1	??_7CModeCook@NCreatureMode@@6B@
+CModeHandsBound	1	1	1	??_7CModeHandsBound@NCreatureMode@@6B@
+CModeJackOfBladesVulnerable	1	1	1	??_7CModeJackOfBladesVulnerable@NCreatureMode@@6B@
+CModeVulnerable	1	1	1	??_7CModeVulnerable@NCreatureMode@@6B@
+CModeUnderwater	1	1	1	??_7CModeUnderwater@NCreatureMode@@6B@
+CModeCarryingGenericBox	1	1	1	??_7CModeCarryingGenericBox@NCreatureMode@@6B@
+CModeCrouch	1	1	1	??_7CModeCrouch@NCreatureMode@@6B@
+CModeStunned	1	1	1	??_7CModeStunned@NCreatureMode@@6B@
+CModeDazed	1	1	1	??_7CModeDazed@NCreatureMode@@6B@
+CModeJackOfBladesFloat	1	1	1	??_7CModeJackOfBladesFloat@NCreatureMode@@6B@
+CModeJackOfBladesScream	1	1	1	??_7CModeJackOfBladesScream@NCreatureMode@@6B@
+CModeJackOfBladesDeath	1	1	1	??_7CModeJackOfBladesDeath@NCreatureMode@@6B@
+CModeForcePushed	1	1	1	??_7CModeForcePushed@NCreatureMode@@6B@
+CModeBerserk	1	1	1	??_7CModeBerserk@@6B@
+CModeBattleCharge	1	1	1	??_7CModeBattleCharge@NCreatureMode@@6B@
+CModeAssassinRush	1	1	1	??_7CModeAssassinRush@NCreatureMode@@6B@
+CModeDrinkingFromTankard	1	1	1	??_7CModeDrinkingFromTankard@NCreatureMode@@6B@
+CModeEatingAtTable	1	1	1	??_7CModeEatingAtTable@NCreatureMode@@6B@
+CModeHoldJug	1	1	1	??_7CModeHoldJug@NCreatureMode@@6B@
+CModeServeCustomer	1	1	1	??_7CModeServeCustomer@NCreatureMode@@6B@
+CModeFillJug	1	1	1	??_7CModeFillJug@NCreatureMode@@6B@
+CModeDrunk	1	1	1	??_7CModeDrunk@NCreatureMode@@6B@
+CModeArmsOffTable	1	1	1	??_7CModeArmsOffTable@NCreatureMode@@6B@
+CModeRollAround	1	1	1	??_7CModeRollAround@NCreatureMode@@6B@
+CModeCaged	1	1	1	??_7CModeCaged@NCreatureMode@@6B@
+CModeSummonerDie	1	1	1	??_7CModeSummonerDie@NCreatureMode@@6B@
+CModeGuildmasterConcentrate	1	1	1	??_7CModeGuildmasterConcentrate@NCreatureMode@@6B@
+CModeDragonLanded	1	1	1	??_7CModeDragonLanded@NCreatureMode@@6B@
+CModeDragonGetHit	1	1	1	??_7CModeDragonGetHit@NCreatureMode@@6B@
+CModeHitByEpicSpell	1	1	1	??_7CModeHitByEpicSpell@NCreatureMode@@6B@
+CModeDragonBase	1	1	1	??_7CModeDragonBase@NCreatureMode@@6B@
+CModeIntangible	1	1	1	??_7CModeIntangible@NCreatureMode@@6B@
+CModeStrafe	1	1	1	??_7CModeStrafe@NCreatureMode@@6B@
+CModeBaseRoot	1	1	1	??_7CModeBase@CTCCreatureModeManager@@6B@
+CCreatureAction_UndeadRiseUp	1	1	1	??_7CCreatureAction_UndeadRiseUp@@6B@
+CTCContainer	1	1	1	??_7CTCContainer@@6B@
+CTCContainerRewardHero	1	1	1	??_7CTCContainerRewardHero@@6B@
+CTCChest	1	1	1	??_7CTCChest@@6B@
+CTCExplodingObject	1	1	1	??_7CTCExplodingObject@@6B@
+CTCLook	1	1	1	??_7CTCLook@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@
+CTCCameraPointScripted	1	1	1	??_7CTCCameraPointScripted@@6B@
+CTCCameraPointScriptedSpline	1	1	1	??_7CTCCameraPointScriptedSpline@@6B@
+CTCWeaponTrail	1	1	1	??_7CTCWeaponTrail@@6B@
+CTCDegradableBarrier	1	1	1	??_7CTCDegradableBarrier@@6B@
+CTCOpinionSource	1	1	1	??_7CTCOpinionSource@@6B@
+CTCDRegionExit	1	1	1	??_7CTCDRegionExit@@6B@
+CTCDExperienceOrb	1	1	1	??_7CTCDExperienceOrb@@6B@
+CTCGraphicAppearanceAnimatedMesh	1	1	1	??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@
+CTCGraphicAppearanceStaticMesh	1	1	1	??_7CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@
+CTCGraphicAppearanceStaticMeshFadeOutOnProximity	1	1	1	??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@
+CTCCreatureGroupBoastingCrowd	1	1	1	??_7CTCCreatureGroupBoastingCrowd@@6B@
+CTCSwitchableNavigation	1	1	1	??_7CTCSwitchableNavigation@@6B@
+CTCBob	1	1	1	??_7CTCBob@@6B@
+CTCProjectileTrap	1	1	1	??_7CTCProjectileTrap@@6B@
+CTCForcePushed	1	1	1	??_7CTCForcePushed@@6B@
+CTCSummonSpell	1	1	1	??_7CTCSummonSpell@@6B@
+CCreaturePointer	1	1	1	??_7CCreaturePointer@@6B@
+CTCForcePushPower	1	1	1	??_7CTCForcePushPower@@6B@
+CScriptModuleCameraOnAStick	1	1	1	??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@
+CTCDrunkenness	1	1	1	??_7CTCDrunkenness@@6B@
+CTCShotDefinitionMultiArrow	1	1	1	??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@
+CTCShotDefinitionQueenHornetShot	1	1	1	??_7CTCShotDefinitionQueenHornetShot@@6B@
+CTCShotDefinitionBase	1	1	1	??_7CTCShotDefinitionBase@NThingShot@@6B@
+CTCDrainLife	1	1	1	??_7CTCDrainLife@@6B@
+CTCHealLife	1	1	1	??_7CTCHealLife@@6B@
+CTCGhostSword	1	1	1	??_7CTCGhostSword@@6B@
+CTCTurncoat	1	1	1	??_7CTCTurncoat@@6B@
+CTCHitOnCollision	1	1	1	??_7CTCHitOnCollision@@6B@
+CTCFireballSpell	1	1	1	??_7CTCFireballSpell@@6B@
+CTCHeroReceiveItems	1	1	1	??_7CTCHeroReceiveItems@@6B@
+CTCTavernGameShoveHaPenny	1	1	1	??_7CTCTavernGameShoveHaPenny@@6B@
+CShoveHaPennyRegionDef	1	1	1	??_7CShoveHaPennyRegionDef@@6B@
+CTCTavernGameCoinGolf	1	1	1	??_7CTCTavernGameCoinGolf@@6B@
+CTCTavernGameCardSorting	1	1	1	??_7CTCTavernGameCardSorting@@6B@
+CTCTavernGameCardPairs	1	1	1	??_7CTCTavernGameCardPairs@@6B@
+CCardDef	1	1	1	??_7CCardDef@@6B@
+CTCTavernGameSpotTheAddition	1	1	1	??_7CTCTavernGameSpotTheAddition@@6B@
+CTCTavernGameCardBlackjack	1	1	1	??_7CTCTavernGameCardBlackjack@@6B@
+CTCFish	1	1	1	??_7CTCFish@@6B@
+CTCTeleporter	1	1	1	??_7CTCTeleporter@@6B@
+CTCEffectOnDie	1	1	1	??_7CTCEffectOnDie@@6B@
+CTCFineDialogue	1	1	1	??_7CTCFineDialogue@@6B@
+CTCLifeTimer	1	1	1	??_7CTCLifeTimer@@6B@
+CCreatureAction_PickupGameObject	1	1	1	??_7CCreatureAction_PickupGameObject@@6B@
+CCreatureAction_PlayerInteractionViewQuests	1	1	1	??_7CCreatureAction_PlayerInteractionViewQuests@@6B@
+CCreatureAction_UseSwitch	1	1	1	??_7CCreatureAction_UseSwitch@@6B@
+CEventHitThing	1	1	1	??_7CEventHitThing@NEntityEvents@@6B@
+CEventShownItem	1	1	1	??_7CEventShownItem@@6B@
+CEventHitBase	1	1	1	??_7CEventHitBase@NEntityEvents@@6B@
+CEventHitBySpecialAbility	1	1	1	??_7CEventHitBySpecialAbility@NEntityEvents@@6B@
+CThingAICreature	1	1	1	??_7CThingAICreature@@6B@
+CThingDeadCreature	1	1	1	??_7CThingDeadCreature@@6B@
+CEventHitBy	1	1	1	??_7CEventHitBy@@6B@
+CCreatureAction_AlertAllNearbyToThing	1	1	1	??_7CCreatureAction_AlertAllNearbyToThing@@6B@
+CCreatureAction_PutDownThingAtTable	1	1	1	??_7CCreatureAction_PutDownThingAtTable@@6B@
+CCreatureAction_Drink	1	1	1	??_7CCreatureAction_Drink@@6B@
+CCreatureAction_DowseFire	1	1	1	??_7CCreatureAction_DowseFire@@6B@
+CEventReceivedMoney	1	1	1	??_7CEventReceivedMoney@NEntityEvents@@6B@
+NEntityEvents	1	1	1	??_7CEventShownItem@NEntityEvents@@6B@
+CEventExpressionPerformedTo	1	1	1	??_7CEventExpressionPerformedTo@NEntityEvents@@6B@
+CCreatureAction_PerformExpressionExtended	1	1	1	??_7CCreatureAction_PerformExpressionExtended@@6B@
+CCreatureAction_UseLamp	1	1	1	??_7CCreatureAction_UseLamp@@6B@
+CCreatureAction_UseWallMount	1	1	1	??_7CCreatureAction_UseWallMount@@6B@
+CCreatureAction_ShopkeeperPutAway	1	1	1	??_7CCreatureAction_ShopkeeperPutAway@@6B@
+CCreatureAction_PlayConversationAnimation	1	1	1	??_7CCreatureAction_PlayConversationAnimation@@6B@
+CCreatureAction_PickUpGenericBox	1	1	1	??_7CCreatureAction_PickUpGenericBox@@6B@
+CCreatureAction_Hammer	1	1	1	??_7CCreatureAction_Hammer@@6B@
+CCreatureAction_PickUpJugToFill	1	1	1	??_7CCreatureAction_PickUpJugToFill@@6B@
+CCreatureAction_PutDownJugFromFilling	1	1	1	??_7CCreatureAction_PutDownJugFromFilling@@6B@
+CPhysicsForceModelBase	1	1	1	??_7CPhysicsForceModelBase@@6B@
+CPhysicsForceModelGotoOutsideSimple	1	1	1	??_7CPhysicsForceModelGotoOutsideSimple@NCameraModes@@6B@
+CScriptModuleFOVZoom	1	1	1	??_7CScriptModuleFOVZoom@NCameraModes@@6B@
+CScriptModuleFullTransition	1	1	1	??_7CScriptModuleFullTransition@NCameraModes@@6B@
+CScriptModuleSpline	1	1	1	??_7CScriptModuleSpline@NCameraModes@@6B@
+CScriptModuleOpenGate	1	1	1	??_7CScriptModuleOpenGate@NCameraModes@@6B@
+CCreatureAction_SpiritReturnToHero	1	1	1	??_7CCreatureAction_SpiritReturnToHero@@6B@
+CCreatureAction_StartBlocking	1	1	1	??_7CCreatureAction_StartBlocking@@6B@
+CCreatureAction_BlockRespond	1	1	1	??_7CCreatureAction_BlockRespond@@6B@
+CCreatureActionHeroJump	1	1	1	??_7CCreatureActionHeroJump@@6B@
+CCreatureActionHeroRunningStop	1	1	1	??_7CCreatureActionHeroRunningStop@@6B@
+CCombatAction_ControlledStrafeJump	1	1	1	??_7CCombatAction_ControlledStrafeJump@@6B@
+CPhysicsForceModelRigid	1	1	1	??_7CPhysicsForceModelRigid@NCameraModes@@6B@
+CModeStandBase	1	1	1	??_7CModeStandBase@@6B@
+CCreatureAction_BeStunned	1	1	1	??_7CCreatureAction_BeStunned@@6B@
+CCombatAction_GenericStrikeResponse	1	1	1	??_7CCombatAction_GenericStrikeResponse@@6B@
+CZTargetNew	1	1	1	??_7CZTargetNew@NCameraModes@@6B@
+CSACCombat	1	1	1	??_7CSACCombat@NCameraModes@@6B@
+CFirstPerson	1	1	1	??_7CFirstPerson@NCameraModes@@6B@
+CSimplePointBase	1	1	1	??_7CSimplePointBase@NCameraModes@@6B@
+CPCMouseLook	1	1	1	??_7CPCMouseLook@NCameraModes@@6B@
+CProjectileWeapon	1	1	1	??_7CProjectileWeapon@NCameraModes@@6B@
+CCreatureAction_InterruptableMidAttackAutoTurn	1	1	1	??_7CCreatureAction_InterruptableMidAttackAutoTurn@@6B@
+CCreatureAction_StabbedToDeath	1	1	1	??_7CCreatureAction_StabbedToDeath@@6B@
+CAIBrain	1	1	1	??_7CAIBrain@@6B@
+CScriptModuleDolly	1	1	1	??_7CScriptModuleDolly@NCameraModes@@6B@
+CScriptModuleDollyThing	1	1	1	??_7CScriptModuleDollyThing@NCameraModes@@6B@
+CCreatureAction_GoUnderground	1	1	1	??_7CCreatureAction_GoUnderground@@6B@
+CCreatureAction_MidAttackSide	1	1	1	??_7CCreatureAction_MidAttackSide@@6B@
+CCreatureAction_PlayCombatAnimationWithLooking	1	1	1	??_7CCreatureAction_PlayCombatAnimationWithLooking@@6B@
+CCreatureAction_LeapLong	1	1	1	??_7CCreatureAction_LeapLong@@6B@
+CCreatureAction_ScreamerDrainOutOf	1	1	1	??_7CCreatureAction_ScreamerDrainOutOf@@6B@
+CCreatureAction_BuildWillForceSpell	1	1	1	??_7CCreatureAction_BuildWillForceSpell@@6B@
+CCreatureAction_FinishWillForceSpell	1	1	1	??_7CCreatureAction_FinishWillForceSpell@@6B@
+CCreatureAction_BuildUpWillEnflameSpell	1	1	1	??_7CCreatureAction_BuildUpWillEnflameSpell@@6B@
+CCreatureAction_ReleaseWillEnflameSpell	1	1	1	??_7CCreatureAction_ReleaseWillEnflameSpell@@6B@
+CCreatureAction_BuildUpPhysicalShieldSpell	1	1	1	??_7CCreatureAction_BuildUpPhysicalShieldSpell@@6B@
+CCreatureAction_ReleasePhysicalShieldSpell	1	1	1	??_7CCreatureAction_ReleasePhysicalShieldSpell@@6B@
+CCreatureAction_RemovePhysicalShieldSpell	1	1	1	??_7CCreatureAction_RemovePhysicalShieldSpell@@6B@
+CCreatureAction_BuildWillTurncoatSpell	1	1	1	??_7CCreatureAction_BuildWillTurncoatSpell@@6B@
+CCreatureAction_FinishWillTurncoatSpell	1	1	1	??_7CCreatureAction_FinishWillTurncoatSpell@@6B@
+CCreatureAction_BuildDrainLifeSpell	1	1	1	??_7CCreatureAction_BuildDrainLifeSpell@@6B@
+CCreatureAction_FinishDrainLifeSpell	1	1	1	??_7CCreatureAction_FinishDrainLifeSpell@@6B@
+CCreatureAction_BuildHealLifeSpell	1	1	1	??_7CCreatureAction_BuildHealLifeSpell@@6B@
+CCreatureAction_FinishHealLifeSpell	1	1	1	??_7CCreatureAction_FinishHealLifeSpell@@6B@
+CCreatureAction_CastWillGhostSwordSpell	1	1	1	??_7CCreatureAction_CastWillGhostSwordSpell@@6B@
+CCreatureAction_BuildGhostSwordSpell	1	1	1	??_7CCreatureAction_BuildGhostSwordSpell@@6B@
+CCreatureAction_FinishGhostSwordSpell	1	1	1	??_7CCreatureAction_FinishGhostSwordSpell@@6B@
+CCreatureAction_BuildUpWillSummonSpell	1	1	1	??_7CCreatureAction_BuildUpWillSummonSpell@@6B@
+CCreatureAction_ReleaseWillSummonSpell	1	1	1	??_7CCreatureAction_ReleaseWillSummonSpell@@6B@
+CCreatureAction_BuildFireballSpell	1	1	1	??_7CCreatureAction_BuildFireballSpell@@6B@
+CCreatureAction_BeingForcePushed	1	1	1	??_7CCreatureAction_BeingForcePushed@@6B@
+CCreatureAction_CastDivineWrathSpell	1	1	1	??_7CCreatureAction_CastDivineWrathSpell@@6B@
+CCreatureAction_ReleaseDivineWrathSpell	1	1	1	??_7CCreatureAction_ReleaseDivineWrathSpell@@6B@
+CCreatureAction_ReleaseAndLoopDivineWrathSpell	1	1	1	??_7CCreatureAction_ReleaseAndLoopDivineWrathSpell@@6B@
+CCreatureAction_CastUnholyPowerSpell	1	1	1	??_7CCreatureAction_CastUnholyPowerSpell@@6B@
+CCreatureAction_ReleaseUnholyPowerSpell	1	1	1	??_7CCreatureAction_ReleaseUnholyPowerSpell@@6B@
+CCreatureAction_ReleaseAndLoopUnholyPowerSpell	1	1	1	??_7CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@6B@
+CCreatureAction_CastWillRaiseDeadSpell	1	1	1	??_7CCreatureAction_CastWillRaiseDeadSpell@@6B@
+CCreatureAction_GenericLeaderCommand	1	1	1	??_7CCreatureAction_GenericLeaderCommand@@6B@
+CCreatureAction_UnblockableMidAttack	1	1	1	??_7CCreatureAction_UnblockableMidAttack@@6B@
+CCreatureAction_BodgeSideStrike	1	1	1	??_7CCreatureAction_BodgeSideStrike@@6B@
+CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend	1	1	1	??_7CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@6B@
+CModeBriarRoseTeleportInvulnerable	1	1	1	??_7CModeBriarRoseTeleportInvulnerable@NCreatureMode@@6B@
+CModeBriarRoseTeleportIntangible	1	1	1	??_7CModeBriarRoseTeleportIntangible@NCreatureMode@@6B@
+CCreatureAction_ScorpionCharge	1	1	1	??_7CCreatureAction_ScorpionCharge@@6B@
+CCreatureAction_ScorpionChargeStrike	1	1	1	??_7CCreatureAction_ScorpionChargeStrike@@6B@
+CCreatureAction_WaspQueenDie	1	1	1	??_7CCreatureAction_WaspQueenDie@@6B@
+CCreatureAction_ScorpionChargeInto	1	1	1	??_7CCreatureAction_ScorpionChargeInto@@6B@
+CCreatureAction_NymphSummonInto	1	1	1	??_7CCreatureAction_NymphSummonInto@@6B@
+CCreatureAction_SummonerSummonOutOf	1	1	1	??_7CCreatureAction_SummonerSummonOutOf@@6B@
+CCreatureAction_BalverineLungeAttack	1	1	1	??_7CCreatureAction_BalverineLungeAttack@@6B@
+CCreatureAction_BalverineBreakOffFromCombatLong	1	1	1	??_7CCreatureAction_BalverineBreakOffFromCombatLong@@6B@
+CCreatureAction_BuildUpTimeSpell	1	1	1	??_7CCreatureAction_BuildUpTimeSpell@@6B@
+CCreatureAction_ReleaseTimeSpell	1	1	1	??_7CCreatureAction_ReleaseTimeSpell@@6B@
+CCreatureAction_BattleChargeImpact	1	1	1	??_7CCreatureAction_BattleChargeImpact@@6B@
+CCreatureAction_BattleChargeMiss	1	1	1	??_7CCreatureAction_BattleChargeMiss@@6B@
+CCreatureAction_BattleChargeTurnLeft	1	1	1	??_7CCreatureAction_BattleChargeTurnLeft@@6B@
+CCreatureAction_BattleChargeTurnRight	1	1	1	??_7CCreatureAction_BattleChargeTurnRight@@6B@
+CCreatureAction_FireMissileWeapon	1	1	1	??_7CCreatureAction_FireMissileWeapon@@6B@
+CModeCarryingWeaponStand	1	1	1	??_7CModeCarryingWeaponStand@@6B@
+CModeSleepBed	1	1	1	??_7CModeSleepBed@NCreatureMode@@6B@
+CModeCreatureIsProjectile	1	1	1	??_7CModeCreatureIsProjectile@NCreatureMode@@6B@
+CModeRockTrollVulnerable	1	1	1	??_7CModeRockTrollVulnerable@NCreatureMode@@6B@
+CModeScorpionKingVulnerable	1	1	1	??_7CModeScorpionKingVulnerable@NCreatureMode@@6B@
+CModeScorpionKingTailPlunge	1	1	1	??_7CModeScorpionKingTailPlunge@NCreatureMode@@6B@
+CModeScorpionKingExhausted	1	1	1	??_7CModeScorpionKingExhausted@NCreatureMode@@6B@
+CCombatAction_RecoverFromStunned	1	1	1	??_7CCombatAction_RecoverFromStunned@@6B@
+CCreatureAction_ForcePushOutOf	1	1	1	??_7CCreatureAction_ForcePushOutOf@@6B@
+CCombatAction_GenericStrikeResponseKnockdownRecover	1	1	1	??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@
+CModeDragonFlyingBase	1	1	1	??_7CModeDragonFlyingBase@NCreatureMode@@6B@
+CCombatAction_RecoverFromDazed	1	1	1	??_7CCombatAction_RecoverFromDazed@@6B@
+CCreatureAction_TrollVulnerableInto	1	1	1	??_7CCreatureAction_TrollVulnerableInto@@6B@
+CCreatureAction_TrollVulnerableOutOf	1	1	1	??_7CCreatureAction_TrollVulnerableOutOf@@6B@
+CCreatureAction_IceTrollIcicleAssaultOutOf	1	1	1	??_7CCreatureAction_IceTrollIcicleAssaultOutOf@@6B@
+CCreatureAction_ScorpionSummon	1	1	1	??_7CCreatureAction_ScorpionSummon@@6B@
+CCreatureAction_ScorpionRecover	1	1	1	??_7CCreatureAction_ScorpionRecover@@6B@
+CCreatureAction_SnapDragonOutOf	1	1	1	??_7CCreatureAction_SnapDragonOutOf@@6B@
+CCreatureAction_CastStrengthBerserk	1	1	1	??_7CCreatureAction_CastStrengthBerserk@@6B@
+CCreatureAction_CastStrengthMultiStrike	1	1	1	??_7CCreatureAction_CastStrengthMultiStrike@@6B@
+CCreatureAction_BriarRoseInvulnerableTeleport	1	1	1	??_7CCreatureAction_BriarRoseInvulnerableTeleport@@6B@
+CCreatureAction_UndeadReturnToEarth	1	1	1	??_7CCreatureAction_UndeadReturnToEarth@@6B@
+CCreatureAction_Die	1	1	1	??_7CCreatureAction_Die@@6B@
+CCombatAction_FallStunned	1	1	1	??_7CCombatAction_FallStunned@@6B@
+CCreatureAction_DragonRetreat	1	1	1	??_7CCreatureAction_DragonRetreat@@6B@
+CCreatureAction_DragonRearUpOutOf	1	1	1	??_7CCreatureAction_DragonRearUpOutOf@@6B@
+CAIStateGroup_MinionWorkInInn	1	1	1	??_7CAIStateGroup_MinionWorkInInn@@6B@
+CAIStateGroup_MinionGuardFollowPlayer	1	1	1	??_7CAIStateGroup_MinionGuardFollowPlayer@@6B@
+CAIStateGroup_MinionGossip	1	1	1	??_7CAIStateGroup_MinionGossip@@6B@
+CAIStateGroup_BanditGossip	1	1	1	??_7CAIStateGroup_BanditGossip@@6B@
+CAIStateGroup_MinionGuardHeardYellForHelp	1	1	1	??_7CAIStateGroup_MinionGuardHeardYellForHelp@@6B@
+CAIStateGroup_MinionGuardReactToBodyFoundMessage	1	1	1	??_7CAIStateGroup_MinionGuardReactToBodyFoundMessage@@6B@
+CAIStateGroup_FireflyWander	1	1	1	??_7CAIStateGroup_FireflyWander@@6B@
+CAIStateGroup_SmallBirdWander	1	1	1	??_7CAIStateGroup_SmallBirdWander@@6B@
+CAIStateGroup_BirdFlyToFood	1	1	1	??_7CAIStateGroup_BirdFlyToFood@@6B@
+CAIStateGroup_BirdStartled	1	1	1	??_7CAIStateGroup_BirdStartled@@6B@
+CAIStateGroup_WorkBase	1	1	1	??_7CAIStateGroup_WorkBase@@6B@
+CAIStateGroup_StayNearSchool	1	1	1	??_7CAIStateGroup_StayNearSchool@@6B@
+CAIStateGroup_ThrowLogsOnFire	1	1	1	??_7CAIStateGroup_ThrowLogsOnFire@@6B@
+CAIStateGroup_IdleAtHome	1	1	1	??_7CAIStateGroup_IdleAtHome@@6B@
+CAIStateGroup_CleanHouse	1	1	1	??_7CAIStateGroup_CleanHouse@@6B@
+CAIStateGroup_CleanWork	1	1	1	??_7CAIStateGroup_CleanWork@@6B@
+CAIStateGroup_HandyMan	1	1	1	??_7CAIStateGroup_HandyMan@@6B@
+CAIStateGroup_NymphAttack	1	1	1	??_7CAIStateGroup_NymphAttack@@6B@
+CAIStateGroup_MinionReactToNoise	1	1	1	??_7CAIStateGroup_MinionReactToNoise@@6B@
+CAIStateGroup_MinionLeaveRegion	1	1	1	??_7CAIStateGroup_MinionLeaveRegion@@6B@
+CAIStateGroup_CreatureGoUnderground	1	1	1	??_7CAIStateGroup_CreatureGoUnderground@@6B@
+CAIStateGroup_CreatureIdleUnderground	1	1	1	??_7CAIStateGroup_CreatureIdleUnderground@@6B@
+CAIStateGroup_BeetleToggleHover	1	1	1	??_7CAIStateGroup_BeetleToggleHover@@6B@
+CAIStateGroup_ServeFood	1	1	1	??_7CAIStateGroup_ServeFood@@6B@
+CAIStateGroup_ServeFoodAtTavern	1	1	1	??_7CAIStateGroup_ServeFoodAtTavern@@6B@
+CAIStateGroup_SetupWares	1	1	1	??_7CAIStateGroup_SetupWares@@6B@
+CAIStateGroup_BanditPlayDice	1	1	1	??_7CAIStateGroup_BanditPlayDice@@6B@
+CAIStateGroup_BanditPlot	1	1	1	??_7CAIStateGroup_BanditPlot@@6B@
+CAIStateGroup_OnHeroPush	1	1	1	??_7CAIStateGroup_OnHeroPush@@6B@
+CAIStateGroup_AvoidRegionExit	1	1	1	??_7CAIStateGroup_AvoidRegionExit@@6B@
+CAIStateGroup_MinionWander	1	1	1	??_7CAIStateGroup_MinionWander@@6B@
+CAIStateGroup_GoToBed	1	1	1	??_7CAIStateGroup_GoToBed@@6B@
+CAIStateGroup_MinionSleep	1	1	1	??_7CAIStateGroup_MinionSleep@@6B@
+CAIStateGroup_MinionFindPersonalSpace	1	1	1	??_7CAIStateGroup_MinionFindPersonalSpace@@6B@
+CAIStateGroup_MinionKidGroupTag	1	1	1	??_7CAIStateGroup_MinionKidGroupTag@@6B@
+CAIStateGroup_ButterflyWander	1	1	1	??_7CAIStateGroup_ButterflyWander@@6B@
+CAIStateGroup_WorkAtSchool	1	1	1	??_7CAIStateGroup_WorkAtSchool@@6B@
+CAIStateGroup_TellStory	1	1	1	??_7CAIStateGroup_TellStory@@6B@
+CAIStateGroup_GameMaster	1	1	1	??_7CAIStateGroup_GameMaster@@6B@
+CAIStateGroup_MazeRangedCombat	1	1	1	??_7CAIStateGroup_MazeRangedCombat@@6B@
+CAIStateGroup_MazeDefensiveMeleeCombat	1	1	1	??_7CAIStateGroup_MazeDefensiveMeleeCombat@@6B@
+CAIStateGroup_MazeTutorialBattle	1	1	1	??_7CAIStateGroup_MazeTutorialBattle@@6B@
+CAIStateGroup_MazeTutorialBattleRespondToLightning	1	1	1	??_7CAIStateGroup_MazeTutorialBattleRespondToLightning@@6B@
+CAIStateGroup_RecoverStealableItem	1	1	1	??_7CAIStateGroup_RecoverStealableItem@@6B@
+CAIStateGroup_CarryCrateAndFollow	1	1	1	??_7CAIStateGroup_CarryCrateAndFollow@@6B@
+CAIStateGroup_TavernServer	1	1	1	??_7CAIStateGroup_TavernServer@@6B@
+CAIStateGroup_TavernKeeper	1	1	1	??_7CAIStateGroup_TavernKeeper@@6B@
+CAIStateGroup_ServeFoodAtHome	1	1	1	??_7CAIStateGroup_ServeFoodAtHome@@6B@
+CAIStateGroup_MazeTeleport	1	1	1	??_7CAIStateGroup_MazeTeleport@@6B@
+CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	1	1	1	??_7CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@6B@
+CAIStateGroup_SummonerLightningAttack	1	1	1	??_7CAIStateGroup_SummonerLightningAttack@@6B@
+CAIStateGroup_SummonerCharge	1	1	1	??_7CAIStateGroup_SummonerCharge@@6B@
+CAIStateGroup_EnemyCreatureBase	1	1	1	??_7CAIStateGroup_CreatureUseCoverBase@@6B@
+CAIStateGroup_JackOfBladesBase	1	1	1	??_7CAIStateGroup_JackOfBladesBase@@6B@
+CAIStateGroup_JackOfBladesStage3	1	1	1	??_7CAIStateGroup_JackOfBladesStage3@@6B@
+CAIStateGroup_Guildmaster	1	1	1	??_7CAIStateGroup_Guildmaster@@6B@
+CAIStateGroup_CreatureAdvanceInCover	1	1	1	??_7CAIStateGroup_CreatureAdvanceInCover@@6B@
+CAIStateGroup_CreatureTakeCover	1	1	1	??_7CAIStateGroup_CreatureTakeCover@@6B@
+CAIStateGroup_CreatureFindCover	1	1	1	??_7CAIStateGroup_CreatureFindCover@@6B@
+NTCScriptedControl	1	1	1	??_7CActionPlayAnimation@NTCScriptedControl@@6B@
+CCreatureAction_CombatIdle	1	1	1	??_7CCreatureAction_CombatIdle@@6B@
+CCreatureAction_CombatBoast	1	1	1	??_7CCreatureAction_CombatBoast@@6B@
+CCreatureAction_FodderPrimaryAttack	1	1	1	??_7CCreatureAction_FodderPrimaryAttack@@6B@
+CCreatureAction_FodderUnblockablePrimaryAttack	1	1	1	??_7CCreatureAction_FodderUnblockablePrimaryAttack@@6B@
+CCreatureAction_FodderSecondaryAttack	1	1	1	??_7CCreatureAction_FodderSecondaryAttack@@6B@
+CCreatureAction_TrollWhackGroundBase	1	1	1	??_7CCreatureAction_TrollWhackGroundBase@@6B@
+CCreatureAction_TrollGetProjectile	1	1	1	??_7CCreatureAction_TrollGetProjectile@@6B@
+CCreatureAction_ForcePushInto	1	1	1	??_7CCreatureAction_ForcePushInto@@6B@
+CAnimFilterSit	1	1	1	??_7CAnimFilterSit@@6B@
+CModeSitListen	1	1	1	??_7CModeSitListen@@6B@
+CCreatureAction_DeclarePlayerACriminal	1	1	1	??_7CCreatureAction_DeclarePlayerACriminal@@6B@
+CAIStateGroup_FlyingThingBase	1	1	1	??_7CAIStateGroup_FlyingThingBase@@6B@
+CEventChildHurtGoToMother	1	1	1	??_7CEventChildHurtGoToMother@NEntityEvents@@6B@
+CAIStateGroup_Gaze	1	1	1	??_7CAIStateGroup_Gaze@@6B@
+CAIStateGroup_GazeAtHome	1	1	1	??_7CAIStateGroup_GazeAtHome@@6B@
+CCreatureAction_RemoveFoodFromTable	1	1	1	??_7CCreatureAction_RemoveFoodFromTable@@6B@
+CCreatureAction_AddFoodToTable	1	1	1	??_7CCreatureAction_AddFoodToTable@@6B@
+CCreatureAction_KrakenRoarLoop	1	1	1	??_7CCreatureAction_KrakenRoarLoop@@6B@
+CCreatureAction_KickCreature	1	1	1	??_7CCreatureAction_KickCreature@@6B@
+CCreatureAction_StandUp	1	1	1	??_7CCreatureAction_StandUp@@6B@
+CTaskPointer	1	1	1	??_7CTaskPointer@@6B@
+CCreatureAction_PickCrop	1	1	1	??_7CCreatureAction_PickCrop@@6B@
+CCreatureAction_GetItemOutOfPocket	1	1	1	??_7CCreatureAction_GetItemOutOfPocket@@6B@
+CCreatureAction_PickUpTankard	1	1	1	??_7CCreatureAction_PickUpTankard@@6B@
+CModeSitTavernStool	1	1	1	??_7CModeSitTavernStool@NCreatureMode@@6B@
+CCreatureAction_PutDownTankard	1	1	1	??_7CCreatureAction_PutDownTankard@@6B@
+CBuildingPointer	1	1	1	??_7CBuildingPointer@@6B@
+CCreatureAction_SnapDragon	1	1	1	??_7CCreatureAction_SnapDragon@@6B@
+CCreatureAction_SnapDragonFast	1	1	1	??_7CCreatureAction_SnapDragonFast@@6B@
+CCreatureAction_DragonRoar	1	1	1	??_7CCreatureAction_DragonRoar@@6B@
+CCreatureAction_DragonLand	1	1	1	??_7CCreatureAction_DragonLand@@6B@
+CCreatureAction_DragonTakeOffIntoFlying	1	1	1	??_7CCreatureAction_DragonTakeOffIntoFlying@@6B@
+CCreatureAction_DragonFireBlastLeft	1	1	1	??_7CCreatureAction_DragonFireBlastLeft@@6B@
+CCreatureAction_DragonBurninateInto	1	1	1	??_7CCreatureAction_DragonBurninateInto@@6B@
+CCreatureAction_DragonFireBlastForward	1	1	1	??_7CCreatureAction_DragonFireBlastForward@@6B@
+CCombatAction_WillEnflameInto	1	1	1	??_7CCombatAction_WillEnflameInto@@6B@
+CCreatureAction_BriarRoseIntoInvulnerable	1	1	1	??_7CCreatureAction_BriarRoseIntoInvulnerable@@6B@
+CCreatureAction_BriarRoseForcePush	1	1	1	??_7CCreatureAction_BriarRoseForcePush@@6B@
+CCreatureAction_WaspQueenPrimaryAttack	1	1	1	??_7CCreatureAction_WaspQueenPrimaryAttack@@6B@
+CCreatureAction_WaspQueenLashOutAttack	1	1	1	??_7CCreatureAction_WaspQueenLashOutAttack@@6B@
+CCreatureAction_QueenHornetShootBabies	1	1	1	??_7CCreatureAction_QueenHornetShootBabies@@6B@
+CCreatureAction_PickUpFoodAtTable	1	1	1	??_7CCreatureAction_PickUpFoodAtTable@@6B@
+CCreatureAction_StopEatingAtTable	1	1	1	??_7CCreatureAction_StopEatingAtTable@@6B@
+CCreatureAction_SummonerChargeInto	1	1	1	??_7CCreatureAction_SummonerChargeInto@@6B@
+CCreatureAction_JackFlash	1	1	1	??_7CCreatureAction_JackFlash@@6B@
+CCreatureAction_JackShotFloat	1	1	1	??_7CCreatureAction_JackShotFloat@@6B@
+CCreatureAction_JackFloatUp	1	1	1	??_7CCreatureAction_JackFloatUp@@6B@
+CCreatureAction_JumpOutFromCover	1	1	1	??_7CCreatureAction_JumpOutFromCover@@6B@
+CCreatureAction_ScorpionUnblockableLeftTurnAttack	1	1	1	??_7CCreatureAction_ScorpionUnblockableLeftTurnAttack@@6B@
+CCreatureAction_ScorpionUnblockableRightTurnAttack	1	1	1	??_7CCreatureAction_ScorpionUnblockableRightTurnAttack@@6B@
+CCreatureAction_VillagerAttack	1	1	1	??_7CCreatureAction_VillagerAttack@@6B@
+CEventVillagerInteraction	1	1	1	??_7CEventVillagerInteraction@NEntityEvents@@6B@
+CCreatureAction_MagicBlast	1	1	1	??_7CCreatureAction_MagicBlast@@6B@
+CCreatureAction_SendMessage	1	1	1	??_7CCreatureAction_SendMessage@@6B@
+CCreatureAction_BeetleTakeOff	1	1	1	??_7CCreatureAction_BeetleTakeOff@@6B@
+CCreatureAction_BeetleLand	1	1	1	??_7CCreatureAction_BeetleLand@@6B@
+CCompressedMemoryDataInputStream_Retail	1	1	1	??_7CCompressedMemoryDataInputStream_Retail@@6B@
+CDataInputStream	1	1	1	??_7CDataInputStream@@6B@
+CFileDataInputStream	1	1	1	??_7CFileDataInputStream@@6B@
+CFontBank	1	1	1	??_7CFontBank@@6B@
+CXMVPlayer	1	1	1	??_7CXMVPlayer@@6B@
+CACompressor_Retail	1	1	1	??_7CACompressor_Retail@@6B@
+CCompressorZlib_Retail	1	1	1	??_7CCompressorZlib_Retail@@6B@
+CTextEntry	1	1	1	??_7CTextEntry@NGameText@@6B@
+CVertexShaderConstantLayoutEmpty	1	1	1	??_7CVertexShaderConstantLayoutEmpty@@6B@
+CVertexBufferBase	1	1	1	??_7CVertexBufferBase@@6B@
+CGenericVar	1	1	1	??_7CGenericVar@FableCons_009edfe0@@6B@
+CManagedTextureOwner	1	1	1	??_7CManagedTextureOwner@@6B@
+CSystemFont	1	1	1	??_7CSystemFont@@6B@
+CAInputProcess	1	1	1	??_7CAInputProcess@@6B@
+CBase_00a02db0	1	1	1	??_7CAsyncLoadingMemoryPool@@6B@
+CNavigatorBase_00a373b0	1	1	1	??_7CNavigatorManager@@6B@
+CNavigatorFlyer	1	1	1	??_7CNavigatorFlyer@@6B@
+CNavigatorAStar	1	1	1	??_7CNavigatorAStar@@6B@
+C3DAnimationInfo	1	1	1	??_7CAnimationData@C3DAnimationInfo@@6B@
+CMeshDataBank	1	1	1	??_7CMeshDataBank@@6B@
+CClassFactory	1	1	1	??_7CClassFactory@@6B@
+CSharedData	1	1	1	??_7CSharedData@C3DAnimationBlendState@@6B@
+CFileManager	1	1	1	??_7CLHFileManager@@6B@
+CLipSyncDataBank	1	1	1	??_7CLipSyncDataBank@@6B@
+CData	1	1	1	??_7CData@CLipSyncDataBankEntry@@6B@
+CNavigatorBase	1	1	1	??_7CNavigatorBase@@6B@
+C3DAnimationStats	1	1	1	??_7C3DAnimationStats@@6B@
+CShaderBankStateBlock	1	1	1	??_7CShaderBankStateBlock@@6B@
+CShaderDataBank	1	1	1	??_7CShaderDataBank@@6B@
+CBankStateBlock	1	1	1	??_7CBankStateBlock@@6B@
+CMemoryAllocatorVariableSize	1	1	1	??_7CMemoryAllocatorVariableSize@@6B@
+CMemoryAllocatorFixedSize	1	1	1	??_7CMemoryAllocatorFixedSize@@6B@
+CPreallocTexturePool	1	1	1	??_7CPreallocTexturePool@@6B@
+CContainmentVolume	1	1	1	??_7CContainmentVolume@@6B@
+CNavBlockedQuadTreeNode	1	1	1	??_7CNavBlockedQuadTreeNode@@6B@
+CNavNavigableLeafNode	1	1	1	??_7CNavNavigableLeafNode@@6B@
+CSBAgents	1	1	1	??_7CSBAgents@@6B@
+C3DPrimitive2	1	1	1	??_7C3DPrimitive2@@6B@
+CChunkedFileChunk_Retail	1	1	1	??_7CChunkedFileChunk_Retail@@6B@
+CChunkedFileSuperChunk_Retail	1	1	1	??_7CChunkedFileSuperChunk_Retail@@6B@
+C3DMeshFileHelpersChunk	1	1	1	??_7C3DMeshFileHelpersChunk@@6B@
+CASoundEmitter	1	1	1	??_7CASoundEmitter@@6B@
+CASoundReceiver	1	1	1	??_7CASoundReceiver@@6B@
+CSoundReceiverLH	1	1	1	??_7CSoundReceiverLH@@6B@
+C3DAnimFileHelpersChunk	1	1	1	??_7C3DAnimFileHelpersChunk@@6B@
+C3DAnimFileMovementVectorChunk	1	1	1	??_7C3DAnimFileMovementVectorChunk@@6B@
+CMouseDX	1	1	1	??_7CMouseDX@@6B@
+CJoystickDX	1	1	1	??_7CJoystickDX@@6B@
+CFilenames	1	1	1	??_7CFilenames@C3DMeshMaterial@@6B@
+C3DMeshFileMaterialListChunk	1	1	1	??_7C3DMeshFileMaterialListChunk@@6B@
+C3DMeshFileMaterialExtChunk	1	1	1	??_7C3DMeshFileMaterialExtChunk@@6B@
+CIndexBuffer	1	1	1	??_7CIndexBuffer@@6B@
+SCountedRecord_00ac5190	1	1	1	??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@
+C3DOptimisedMeshBase	1	1	1	??_7C3DOptimisedMeshBase@@6B@
+LHA	1	1	1	??_7CFile@LHA@@6B@
+CBankFile	1	1	1	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@
+CParticleDataBank	1	1	1	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@
+?$CDynamicObjectHeap	1	1	1	??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@
+CEngineStateBlocks	1	1	1	??_7CEngineStateBlocks@@6B@
+CEngineSceneEnumeratorResetVisibilityRatio	1	1	1	??_7CEngineSceneEnumeratorResetVisibilityRatio@@6B@
+CEngineWorldMap	1	1	1	??_7CEngineWorldMap@@6B@
+CEngineInternalPrimitiveLight	1	1	1	??_7CEngineInternalPrimitiveLight@@6B@
+CEngineInternalPrimitiveShadowedSpotLight	1	1	1	??_7CEngineInternalPrimitiveShadowedSpotLight@@6B@
+CEngineLocalDetailGenerator	1	1	1	??_7CEngineLocalDetailGenerator@@6B@
+CEngineScreenEffectGlowRenderer	1	1	1	??_7CEngineScreenEffectGlowRenderer@@6B@
+CEngineSimulationBase	1	1	1	??_7CEngineSimulationBase@@6B@
+CEnvironmentBase	1	1	1	??_7CEngineEnvironment@@6B@
+CEngineEnvironment	1	1	1	??_7CEngineEnvironment@@6B@
+CEngineOcclusionManager	1	1	1	??_7CEngineOcclusionManager@@6B@
+CEngineInternalPrimitive2DStaticMesh	1	1	1	??_7CEngineInternalPrimitive2DStaticMesh@@6B@
+CEngineInternalPrimitiveMorphedStaticMesh	1	1	1	??_7CEngineInternalPrimitiveMorphedStaticMesh@@6B@
+CEngineInternalPrimitiveStaticMeshFromFile	1	1	1	??_7CEngineInternalPrimitiveStaticMeshFromFile@@6B@
+CEngineInternalPrimitiveRepeatedZSprite	1	1	1	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@
+CEngineInternalPrimitiveOcclusionGroup	1	1	1	??_7CEngineInternalPrimitiveOcclusionGroup@@6B@
+CEnginePrimitiveManagerSprites	1	1	1	??_7CEnginePrimitiveManagerSprites@@6B@
+CEngineInternalPrimitiveSprite	1	1	1	??_7CEngineInternalPrimitiveSprite@@6B@
+CEngineInternalPrimitive2DClockSprite	1	1	1	??_7CEngineInternalPrimitive2DClockSprite@@6B@
+CEngineInternalPrimitive2DSprite	1	1	1	??_7CEngineInternalPrimitive2DSprite@@6B@
+CEnginePrimitiveManagerWeatherMask	1	1	1	??_7CEnginePrimitiveManagerWeatherMask@@6B@
+CEngineInternalPrimitiveWeatherMask	1	1	1	??_7CEngineInternalPrimitiveWeatherMask@@6B@
+CEngineInternalPrimitiveDecal	1	1	1	??_7CEngineInternalPrimitiveDecal@@6B@
+CEngineInternalPrimitiveParticleSpriteTrailGroup	1	1	1	??_7CEngineInternalPrimitiveParticleSpriteTrailGroup@@6B@
+CEngineInternalPrimitiveParticleMesh	1	1	1	??_7CEngineInternalPrimitiveParticleMesh@@6B@
+CEngineInternalPrimitiveParticleMeshGroup	1	1	1	??_7CEngineInternalPrimitiveParticleMeshGroup@@6B@
+CEngineInternalPrimitiveChanger	1	1	1	??_7CEngineInternalPrimitiveChanger@@6B@
+CEnginePrimitiveGroupManager	1	1	1	??_7CEnginePrimitiveGroupManager@@6B@
+CEngineInternalPrimitiveGroup	1	1	1	??_7CEngineInternalPrimitiveGroup@@6B@
+CEngineInternalPrimitive2DText	1	1	1	??_7CEngineInternalPrimitive2DText@@6B@
+CEngineInternalPrimitiveText	1	1	1	??_7CEngineInternalPrimitiveText@@6B@
+CEngineInternalPrimitiveLine	1	1	1	??_7CEngineInternalPrimitiveLine@@6B@
+CEngineInternalPrimitiveSpriteTrail	1	1	1	??_7CEngineInternalPrimitiveSpriteTrail@@6B@
+CEngineInternalPrimitiveWeaponTrail	1	1	1	??_7CEngineInternalPrimitiveWeaponTrail@@6B@
+CEngineInternalPrimitiveFlareSprite	1	1	1	??_7CEngineInternalPrimitiveFlareSprite@@6B@
+CEngineVSConstantLayoutParticles	1	1	1	??_7CEngineVSConstantLayoutParticles@@6B@
+CEngineVSConstantLayoutRepeatedMesh	1	1	1	??_7CEngineVSConstantLayoutRepeatedMesh@@6B@
+CEngineVSConstantLayoutLightsBones	1	1	1	??_7CEngineVSConstantLayoutLightsBones@@6B@
+CEngineVSConstantLayoutLights	1	1	1	??_7CEngineVSConstantLayoutLights@@6B@
+CObjectTypeCollection	1	1	1	??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@
+CEngineInternalPrimitive2DParticleGroup	1	1	1	??_7CEngineInternalPrimitive2DParticleGroup@@6B@
+CEngineInternalPrimitive2DViewport	1	1	1	??_7CEngineInternalPrimitive2DViewport@@6B@
+CEnginePrimitiveManagerMeshBase	1	1	1	??_7CEnginePrimitiveManagerMeshBase@@6B@
+CLandscapeBackgroundTreeNode	1	1	1	??_7CLandscapeBackgroundTreeNode@@6B@
+CLandscapeBackgroundSubNodeSplitBranch	1	1	1	??_7CLandscapeBackgroundSubNodeSplitBranch@@6B@
+CVtable_012b1b40	1	1	1	??_7CVtable_012b1b40@@6B@
+CVtable_012b1c40_Base	1	1	1	??_7CVtable_012b1c40_Base@@6B@
+CVtable_012b1c98_Base	1	1	1	??_7CVtable_012b1c98_Base@@6B@
+CDefBase_00c0edf0	1	1	1	??_7CCombatAbilityStrafeDef_00c0edf0@@6B@
+CRootA_00c0edf0	1	1	1	??_7CContainerA_00c0edf0@@6B@
+CRootB_00c0edf0	1	1	1	??_7CContainerB_00c0edf0@@6B@
+CRootC_00c0edf0	1	1	1	??_7CContainerC_00c0edf0@@6B@
+CRootD_00c0edf0	1	1	1	??_7CContainerD_00c0edf0@@6B@
+CVtable_012b2560_Base	1	1	1	??_7CVtable_012b2560_Base@@6B@
+CVtable_012b2350_Base	1	1	1	??_7CVtable_012b2350_Base@@6B@
+CVtable_012b23a0_Base	1	1	1	??_7CVtable_012b23a0_Base@@6B@
+CVtable_012b23f0_Base	1	1	1	??_7CVtable_012b23f0_Base@@6B@
+CVtable_012b29b0_Base	1	1	1	??_7CVtable_012b29b0_Base@@6B@
+CVtable_012b28d8_Base	1	1	1	??_7CVtable_012b28d8_Base@@6B@
+CMeshBase_00c16050	1	1	1	??_7C3DMeshObject_00c16050@@6B@
+CDefaultAllocator_00c166f0	1	1	1	??_7CDefaultAllocator_00c166f0@@6B@
+CPixelShaderDataBase	1	1	1	??_7CPixelShaderDataBase@@6B@
+CHolderBase_00c185b0	1	1	1	??_7CMorphableNode_00c185b0@@6B@
+PKCTRAllocator_00c18b20	1	1	1	??_7PKCTRAllocator_00c18b20@@6B@
+PKCTRRedblackTreeBase_00c18b20	1	1	1	??_7PKCTRRedblackTree_00c18b20@@6B@
+CVtable_012b2f98	1	1	1	??_7CVtable_012b2f98@@6B@
+CVtable_012b3224	1	1	1	??_7CVtable_012b3224@@6B@
+CDisplayElement_00c1d880	1	1	1	??_7CDisplayElement_00c1d880@@6B@
+CUIComponentBase_00c1e110	1	1	1	??_7CUIComponent_00c1e110@@6B@
+CUIComponentBase_00c1e180	1	1	1	??_7CUIComponent_00c1e180@@6B@
+CHashedItem	1	1	1	??_7CHashedItem@@6B@
+CVtable_012b3498	1	1	1	??_7CVtable_012b3498@@6B@
+CVtable_012b3498_Base	1	1	1	??_7CVtable_012b3498_Base@@6B@
+CVtable_012b34bc	1	1	1	??_7CVtable_012b34bc@@6B@
+CVtable_012b34bc_Base	1	1	1	??_7CVtable_012b34bc_Base@@6B@
+CVtable_012b34e0	1	1	1	??_7CVtable_012b34e0@@6B@
+CVtable_012b34e0_Base	1	1	1	??_7CVtable_012b34e0_Base@@6B@
+CVtable_012b3504	1	1	1	??_7CVtable_012b3504@@6B@
+CVtable_012b3504_Base	1	1	1	??_7CVtable_012b3504_Base@@6B@
+CVtable_012b3528	1	1	1	??_7CVtable_012b3528@@6B@
+CVtable_012b3528_Base	1	1	1	??_7CVtable_012b3528_Base@@6B@
+CVtable_012b354c	1	1	1	??_7CVtable_012b354c@@6B@
+CVtable_012b354c_Base	1	1	1	??_7CVtable_012b354c_Base@@6B@
+CVtable_012b3570	1	1	1	??_7CVtable_012b3570@@6B@
+CVtable_012b3570_Base	1	1	1	??_7CVtable_012b3570_Base@@6B@
+CListener_00c21ba0	1	1	1	??_7CListener_00c21ba0@@6B@
+CKeyedTreeBase	1	1	1	??_7CKeyedTreeBase@@6B@
+CVtable_012b3ec8_Base	1	1	1	??_7CVtable_012b3ec8_Base@@6B@
+CVtable_012b3f10_Base	1	1	1	??_7CVtable_012b3f10_Base@@6B@
+CVtable_012b3f58_Base	1	1	1	??_7CVtable_012b3f58_Base@@6B@
+CVtable_012b3ac8_Base	1	1	1	??_7CVtable_012b3ac8_Base@@6B@
+CVtable_012b3b10_Base	1	1	1	??_7CVtable_012b3b10_Base@@6B@
+CVtable_012b3b58_Base	1	1	1	??_7CVtable_012b3b58_Base@@6B@
+CVtable_012b3ba8_Base	1	1	1	??_7CVtable_012b3ba8_Base@@6B@
+CVtable_012b3860_Base	1	1	1	??_7CVtable_012b3860_Base@@6B@
+CVtable_012b38a8_Base	1	1	1	??_7CVtable_012b38a8_Base@@6B@
+CVtable_012b38f0_Base	1	1	1	??_7CVtable_012b38f0_Base@@6B@
+CNodeBase_00c26c10	1	1	1	??_7CChainNode_00c26c10@@6B@
+CNodeBase_00c27070	1	1	1	??_7CChainNode_00c27070@@6B@
+CVtable_012b4148	1	1	1	??_7CVtable_012b4148@@6B@
+CVtable_012b4460_Base	1	1	1	??_7CVtable_012b4460_Base@@6B@
+CVtable_012b4268_Base	1	1	1	??_7CVtable_012b4268_Base@@6B@
+CVtable_012b42b0_Base	1	1	1	??_7CVtable_012b42b0_Base@@6B@
+CVtable_012b42f8_Base	1	1	1	??_7CVtable_012b42f8_Base@@6B@
+CVtable_012b44b8	1	1	1	??_7CVtable_012b44b8@@6B@
+CVtable_012b44c0	1	1	1	??_7CVtable_012b44c0@@6B@
+CVtable_012b45e8_Base	1	1	1	??_7CVtable_012b45e8_Base@@6B@
+CVtable_012b4510_Base	1	1	1	??_7CVtable_012b4510_Base@@6B@
+CFlagOverride	1	1	1	??_7CFlagOverride@@6B@
+CEventContainer	1	1	1	??_7CEventContainer@@6B@
+CVtable_012b46b8	1	1	1	??_7CVtable_012b46b8@@6B@
+CVtable_012b46b8_Base	1	1	1	??_7CVtable_012b46b8_Base@@6B@
+CVtable_012b4b48_Base	1	1	1	??_7CVtable_012b4b48_Base@@6B@
+CVtable_012b4b90_Base	1	1	1	??_7CVtable_012b4b90_Base@@6B@
+CVtable_012b4bd8_Base	1	1	1	??_7CVtable_012b4bd8_Base@@6B@
+CVtable_012b4cc0_Base	1	1	1	??_7CVtable_012b4cc0_Base@@6B@
+CActionParam_00c32ba0	1	1	1	??_7CActionParamString@@6B@
+CVtable_012b4f4c	1	1	1	??_7CVtable_012b4f4c@@6B@
+CVtable_012b4f60	1	1	1	??_7CVtable_012b4f60@@6B@
+CScriptDefinitionManagerBase	1	1	1	??_7CScriptDefinitionManager@@6B@
+CBase_00c426e0	1	1	1	??_7CVtable_012b4f9c@@6B@
+CVtable_012b50e4	1	1	1	??_7CVtable_012b50e4@@6B@
+CContainerRoot_00c364a0	1	1	1	??_7CContainer_00c364a0@@6B@
+CVtable_012b5180_Base	1	1	1	??_7CVtable_012b5180_Base@@6B@
+CVtable_012b51d0	1	1	1	??_7CVtable_012b51d0@@6B@
+CVtable_012b51f0_Base	1	1	1	??_7CVtable_012b51f0_Base@@6B@
+CVtable_012b528c	1	1	1	??_7CVtable_012b528c@@6B@
+CContainerRoot_00c37c90	1	1	1	??_7CContainer_00c37c90@@6B@
+COpinionState_00c37c90	1	1	1	??_7COpinionState_00c37c90@@6B@
+CTCActivationTrigger_00c37da0	1	1	1	??_7CTCActivationTrigger_00c37da0@@6B@
+CVtable_012b5328_Base	1	1	1	??_7CVtable_012b5328_Base@@6B@
+CConstraintSlot_00c38470	1	1	1	??_7CConstraintSlot_00c38470@@6B@
+CSlotTable_00c39f10	1	1	1	??_7CSlotTable_00c39f10@@6B@
+CSlotTable_00c3a110	1	1	1	??_7CSlotTable_00c3a110@@6B@
+CSlotTable_00c3a310	1	1	1	??_7CSlotTable_00c3a310@@6B@
+CVtable_012b5578_Base	1	1	1	??_7CVtable_012b5578_Base@@6B@
+CVtable_012b5650_Base	1	1	1	??_7CVtable_012b5650_Base@@6B@
+CCoda3DSource	1	1	1	??_7CCoda3DSource@@6B@
+CAIStateGroup_Derived_00c44580	1	1	1	??_7CAIStateGroup_Derived_00c44580@@6B@
+CRoot_00c44eb0	1	1	1	??_7CContainer_00c44eb0@@6B@
+CVtable_012b7ca0_Base	1	1	1	??_7CVtable_012b7ca0_Base@@6B@
+CVtable_012b7ce8_Base	1	1	1	??_7CVtable_012b7ce8_Base@@6B@
+CVtable_012b7df8_Base	1	1	1	??_7CVtable_012b7df8_Base@@6B@
+CVtable_012b7f88_Base	1	1	1	??_7CVtable_012b7f88_Base@@6B@
+CVtable_012b7fd0_Base	1	1	1	??_7CVtable_012b7fd0_Base@@6B@
+CVtable_012b8ed4	1	1	1	??_7CVtable_012b8ed4@@6B@
+CLockedHandler_00c5d750	1	1	1	??_7CLockedHandler_00c5d750@@6B@
+CActionBase_00c5d790	1	1	1	??_7CActionBase_00c5d790@@6B@
+CVtable_012b9174	1	1	1	??_7CVtable_012b9174@@6B@
+CVtable_012bf014	1	1	1	??_7CVtable_012bf014@@6B@
+CBaseRenderer	1	1	1	??_7CBaseRenderer@@6BCUnknown@@@
+CBaseVideoRenderer	1	1	1	??_7CBaseVideoRenderer@@6BCUnknown@@@
+CReleasingRoot_00cab120	1	1	1	??_7CVtable_012bf6bc@@6B@
+CBufferedReader_00cab6d0	1	1	1	??_7CBufferedReader_00cab6d0@@6B@
+CRendererPosPassThru	1	1	1	??_7CRendererPosPassThru@@6BCUnknown@@@
+CScriptDefinitionManager	1	1	1	??_7CScriptDefinitionManager@@6B@
+CScriptThing_Retail	1	1	1	??_7CScriptThing_Retail@@6B@
+CArcheryCompetitionSignpost	1	1	1	??_7CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@6B@
+CEndGameBarrier	1	1	1	??_7CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@
+CGameflowScript	1	1	1	??_7CGameflowScript@NScript@@6B@
+CPermanentBarrier	1	1	1	??_7CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@6B@
+CQ_FireHeartScript	1	1	1	??_7CQ_FireHeartScript@NScript@@6B@
+CDefWithByteVector	1	1	1	??_7CDefWithByteVector@@6B@
+CQ_HangingTreeGoodScript	1	1	1	??_7CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@6B@
+CQ_HeroSoulsArenaScript	1	1	1	??_7CQ_HeroSoulsArenaScript@NScript@@6B@
+CBriarRose	1	1	1	??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@
+CSecretPassageSkeleton	1	1	1	??_7CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@
+CSP_UndeadTrigger	1	1	1	??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@
+CDarkwoodTrader	1	1	1	??_7CDarkwoodTrader@CQ_TraderEscortScript@NScript@@6B@
+CQ_UndeadRisingScript	1	1	1	??_7CQ_UndeadRisingScript@NScript@@6B@
+CV_BanditCampPathScript	1	1	1	??_7CV_BanditCampPathScript@NScript@@6B@
+CV_BookCollectingScript	1	1	1	??_7CV_BookCollectingScript@NScript@@6B@
+CBodyGuard	1	1	1	??_7CBodyGuard@CV_BodyGuardScript@NScript@@6B@
+CV_ChickenKickingScript	1	1	1	??_7CV_ChickenKickingScript@NScript@@6B@
+CV_ExposeMayorScript	1	1	1	??_7CV_ExposeMayorScript@NScript@@6B@
+CFishCompOrganiser	1	1	1	??_7CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@6B@
+CFisticuffsMember	1	1	1	??_7CFisticuffsMember@CV_FisticuffsClubScript@NScript@@6B@
+CV_MazeResearchScript	1	1	1	??_7CV_MazeResearchScript@NScript@@6B@
+CV_MurderTwistFinalScript	1	1	1	??_7CV_MurderTwistFinalScript@NScript@@6B@
+CMurderTwistSheriff	1	1	1	??_7CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@6B@
+CMurderTwistSheriffGuard	1	1	1	??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@
+CTB_Bard	1	1	1	??_7CTB_Bard@CV_TalentlessBardScript@NScript@@6B@
+CV_TravellingHeroesScript	1	1	1	??_7CV_TravellingHeroesScript@NScript@@6B@
+CTH_SnowTroll	1	1	1	??_7CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@6B@
+CCS_OakValeRevisitedScript	1	1	1	??_7CCS_OakValeRevisitedScript@NScript@@6B@
+V?$CPredicate_And	1	1	1	??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@
+VCIsThingAlive	1	1	1	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@
+CASuspendableProcess	1	1	1	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@
+CScriptDef	1	1	1	??_7CScriptDef@@6B@
+CRegionScriptDef	1	1	1	??_7CRegionScriptDef@@6B@
+CCutsceneDef	1	1	1	??_7CCutsceneDef@@6B@
+CFeatDef	1	1	1	??_7CFeatDef@@6B@
+CVtable_012fb778	1	1	1	??_7CVtable_012fb778@@6B@
+CDynamicObjectHeapBase	1	1	1	??_7CDynamicObjectHeapBase@@6B@
