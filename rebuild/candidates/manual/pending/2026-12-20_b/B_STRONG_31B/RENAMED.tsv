@@ -1,0 +1,8 @@
+old_symbol	target
+?GetItemThings@CItem_Methods@@QAEXPAUCItemPairVector_005bf03c@@@Z	005bf03c
+?GetAllItemsInCategory@CCategory_Methods@@QAEXPAX@Z	005bf2c6
+?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	00c131c0
+?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	00c13310
+?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	00c133d0
+?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z	00c19680
+?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	00c196a0

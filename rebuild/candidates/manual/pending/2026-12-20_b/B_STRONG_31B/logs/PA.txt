@@ -1,0 +1,17 @@
+HEAD home object v the owner's kit object (comdat_cmp; --sym-b = the new spelling)
+005bf03c 005bf77d DIFFERENT ?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+    selection	1	1	same
+    size	36	36	same
+    value	0	0	same
+    bytes	ab2c15bc1cf182d18e7320d8bc0964e73d6ab1d1	ab2c15bc1cf182d18e7320d8bc0964e73d6ab1d1	same
+    relocs	1	1	DIFF
+      reloc	+1c	type 20	?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z
+005bf2c6 005bf77d DIFFERENT ?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+    selection	1	1	same
+    size	39	39	same
+    value	0	0	same
+    bytes	89b575af030c1e00339dc9d2ae72dd0bdaf35c28	89b575af030c1e00339dc9d2ae72dd0bdaf35c28	same
+    relocs	1	1	DIFF
+      reloc	+16	type 20	?GetItemThings@CItemCalls@@QAEXPAX@Z
+005bf482 005bf77d IDENTICAL ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+00c19680 00c196a0 IDENTICAL ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z

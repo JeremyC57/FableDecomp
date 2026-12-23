@@ -1,0 +1,979 @@
+diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
+index 611cf07090..218fc06bc4 100644
+--- a/rebuild/include/libpk/CSoundEventManager.h
++++ b/rebuild/include/libpk/CSoundEventManager.h
+@@ -195,7 +195,7 @@ namespace LHA { class CEventPlayOptions; }
+ #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ struct CDriver;
+ namespace LHA { class CET; }
+-struct SObjectKey_00c196a0;
++#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0, CNamedEntry
+ struct CSoundDriverList {
+     virtual void Slot0() = 0;
+     virtual void Slot1() = 0;
+@@ -206,7 +206,7 @@ struct CSoundDriverList {
+     virtual void Slot6() = 0;
+     virtual CDriver* GetItem(unsigned long) = 0;
+ };
+-struct CObject_00c196a0 {
++class CNamedEntry { public:        // what CObjectMap::Find returns
+     virtual void Slot0() = 0;
+     virtual void Slot1() = 0;
+     virtual void Slot2() = 0;
+@@ -214,13 +214,13 @@ struct CObject_00c196a0 {
+     virtual void Slot4() = 0;
+     virtual CSoundDriverList* GetList() = 0;
+ };
+-struct CObjectMap_00c196a0 {
+-    CObject_00c196a0* Find(const SObjectKey_00c196a0*);
+-};
+ struct CSoundSystem {
+     unsigned char Unrecovered00[0x68];
+-    CObjectMap_00c196a0* EventMap;
++    CObjectMap* EventMap;                    // +0x68
+ };
++//
++//
++//
+ #endif
+ struct CDriver;
+ struct CSoundEvent;
+@@ -269,8 +269,8 @@ struct CSoundEventManager {
+  // LHA::CEngine slots 15 and 16, Ego_r 0x62CC0 / FableWin 0x70BEC.
+  virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);
+  virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);
+- long PlaySoundList(CObject_00c196a0*,const LHA::CEventPlayOptions&);
+- long PlaySoundList(CObject_00c196a0*,const CPKVoiceParams*);
++ long PlaySoundList(CNamedEntry*,const LHA::CEventPlayOptions&);
++ long PlaySoundList(CNamedEntry*,const CPKVoiceParams*);
+ #endif
+ #else
+  virtual long PlayStreamed(CStreamSoundBank*,long,unsigned long,const Input*);
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index b7a058612a..e1396f77c6 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2112,6 +2112,11 @@ public:
+     __declspec(noinline)
+ #endif
+     ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
++#elif defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY)
++    // Per-TU opt-in (rows 0x00770990 / 0x00770D60, vector<list<CWeaponTrailEntry> >): ~_List_base declared only, so the TU calls its home
++    // (0x004DB5BB for list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>) and emits no copy of it. Unlike FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++    // it leaves the constructor inline, in the form that the constructor opt-ins above select. Define it before the first include of this header.
++    ~_List_base();
+ #elif defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29)
+     // Inline-budget: both 004046b0 destructor spellings expand clear/free in full.
+     FABLE_FORCEINLINE ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+@@ -2712,7 +2717,7 @@ template<> inline bool bitset<274>::test(size_t n) const
+ // _Tp = NUISystem::CComponent*, token for token (STLport 4.6 _list.h). Define the macro before the first include of this header, with no
+ // optimize pragma above that include (nf189). It sits below the header's last abort() (__stl_throw_out_of_range), beside bitset's
+ // per-type specializations, so no `__LINE__` an includer routes through abort() moves (tests `#define abort() fixtureAbort(__LINE__)`).
+-#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
++#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
+ #error FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY specializes the default inline ~_List_base only
+ #endif
+ }
+@@ -2729,7 +2734,7 @@ template<> inline _List_base<NUISystem::CComponent*,allocator<NUISystem::CCompon
+ // the default ~list and ~_List_base above with _Tp = CIntelligentPointer<CThing>, token for token (STLport 4.6 _list.h); ~list is forceinline so that a
+ // size-mode caller still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (clear 0x004B8050 stays a call in both homes). Define the macros before
+ // the first include of this header. Ends with optimize("", on), the command-line mode: a size-mode row sets its optimize pragma after this include.
+-#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
++#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
+ #error FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY specializes the default inline ~list and ~_List_base, with clear declared only
+ #endif
+ }
+@@ -4234,3 +4239,32 @@ template<> inline void vector<unsigned long>::resize(size_type n,const unsigned
+ }
+ #endif
+ #endif
++#if defined(FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER) && !defined(FABLE_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_DONE)
++#define FABLE_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_DONE
++// Per-type opt-in, off by default. Owner of the bytes: 0x00513A80, __uninitialized_fill_n<pair<long, long>*, unsigned int, pair<long, long> > (40 bytes, /O2, landed).
++// User: the size unit of 0x005BF77D NInventory::CTCInventoryBase::GetResurrectionItemInInventory, which must see the body (declared only, _M_insert_overflow
++// 0x0059400C puts the tag at another stack byte) and whose own end-of-TU instance has 35 bytes. Fidelity: scaffolding, not retail. An explicit specialization takes
++// the optimize mode at its own point, so it is compiled under optimize("ty", on); optimize("", on) then restores the command line's mode, and the includer sets
++// its size mode after the include. One instance only; the body is FABLE_STLP_OUTOFLINE_UNINIT_FILL_N's, token for token.
++#if !defined(FABLE_STLP_OUTOFLINE_UNINIT_FILL_N) || !defined(_MSC_VER)
++#ifdef _MSC_VER
++typedef char FableStlpPairLongFillNSpeedOwnerNeedsGuard[FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_needs_FABLE_STLP_OUTOFLINE_UNINIT_FILL_N];
++#else
++#error FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER needs FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#endif
++#endif
++#if defined(FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL) || defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29) || defined(FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27)
++#ifdef _MSC_VER
++typedef char FableStlpPairLongFillNSpeedOwnerExcludesGuard[FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_excludes_UNINIT_FALSE_FASTCALL_DECL_QUEST_SECTION_OVERFLOW_PASS29_and_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27];
++#else
++#error FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER excludes FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL, FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29 and FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
++#endif
++#endif
++#pragma optimize("ty", on)
++namespace std {
++template<> inline __declspec(noinline) pair<long,long>* __fastcall __uninitialized_fill_n(pair<long,long>* first,unsigned int n,const pair<long,long>& x,const __false_type&) {
++    pair<long,long>* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
++}
++}
++#pragma optimize("", on)
++#endif
+diff --git a/rebuild/src/compiled/00/5b/CCategory_GetAllItemsInCategory_005bf2c6.cpp b/rebuild/src/compiled/00/5b/CCategory_GetAllItemsInCategory_005bf2c6.cpp
+index afa778cd3a..98855b4874 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_GetAllItemsInCategory_005bf2c6.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_GetAllItemsInCategory_005bf2c6.cpp
+@@ -1,35 +1,8 @@
+-#pragma optimize("s",on)
+-// CCategory::GetAllItemsInCategory(std::vector<std::pair<long,long> >&)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF2C6, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov esi,[edi+8] ; jmp C ; L: cmp dword ptr [esi+4],0 ; je N ; push [esp+0Ch] ; mov ecx,esi ; call CItem::GetItemThings ; N: add esi,14h ; C: cmp esi,[edi+0Ch] ; jb L ; pop edi ; pop esi ; ret 4
+-// engine/CCategory.h (PDB): +0x08 vector<CItem> ItemsInCategory; CItem is 0x14 bytes with
+-// +0x04 NumberOfItems. Every non-empty item stack appends its (type, count) entries to the
+-// caller's vector through CItem::GetItemThings @ 0x005BF03C (__fastcall, one argument).
+-// The retail vector keeps `first` at +0 and `last` at +4 (see batch README).
+-#include "engine/CCategory.h"
+-#include "engine/CItem.h"
+-
+-struct CItemCalls : CItem {
+-    void GetItemThings(void* outVector);        // 0x005BF03C
+-};
+-
+-struct CItemVector {
+-    CItemCalls* First;      // +0x00
+-    CItemCalls* Last;       // +0x04
+-};
+-
+-struct CCategory_Methods : CCategory {
+-    void GetAllItemsInCategory(void* outVector);
+-};
+-
+-void CCategory_Methods::GetAllItemsInCategory(void* outVector)
+-{
+-    CItemVector* items = reinterpret_cast<CItemVector*>(&this->ItemsInCategory[0]);
+-    for (CItemCalls* item = items->First; item < items->Last; ++item) {
+-        if (item->NumberOfItems != 0)
+-            item->GetItemThings(outVector);
+-    }
+-}
+\ No newline at end of file
++// NInventory::CCategory::GetAllItemsInCategory(std::vector<std::pair<long, long> >& items) const -- append every non-empty slot's (type, count) pair
++// Leaf: ?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF2C6, length 39 bytes, `ret 4`.
++// Name: Ego_r.pdb 0x006225FD and FableWin.pdb 0x02363D71.
++// Callee: CItem::GetItemThings 0x005BF03C. The slot test reads CItem +0x04 (`cmp dword ptr [esi+4],0`).
++// TU (strong-copy rows, 2026-12-22): Option S, one compiland with CTCInventoryBase::GetResurrectionItemInInventory 0x005BF77D, whose file holds the body; this row adds
++//   no code. Both PDBs put the four functions of the chain in tc_inventory_base.obj, one after the other.
++#include "../src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CItem_GetItemThings_005bf03c.cpp b/rebuild/src/compiled/00/5b/CItem_GetItemThings_005bf03c.cpp
+index 0a0994107c..6ed6f73141 100644
+--- a/rebuild/src/compiled/00/5b/CItem_GetItemThings_005bf03c.cpp
++++ b/rebuild/src/compiled/00/5b/CItem_GetItemThings_005bf03c.cpp
+@@ -1,24 +1,8 @@
+-// CItem::GetItemThings(CItemPairVector* out) -- when the slot holds items, push its (type, count) pair onto the vector (0x005947B6)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF03C, length 36 bytes.
+-// Shape: the EBP frame with the 8-byte pair at [ebp-8], `jle`, `leave`, `ret 4`.
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
+-//   leaf's frame; T3 nf416 audit).
+-#pragma optimize("s", on)
+-#include "engine/CItem.h"
+-struct SItemPair_005bf03c { long m_type; long m_count; };
+-struct CItemPairVector_005bf03c {
+-    void PushBack(const SItemPair_005bf03c& pair);   // 0x005947B6 (labelled "Vector_PushBack_Pair")
+-};
+-struct CItem_Methods : CItem {
+-    void GetItemThings(CItemPairVector_005bf03c* out);
+-};
+-
+-void CItem_Methods::GetItemThings(CItemPairVector_005bf03c* out)
+-{
+-    if (NumberOfItems > 0) {
+-        SItemPair_005bf03c pair;
+-        pair.m_type = ItemType;
+-        pair.m_count = NumberOfItems;
+-        out->PushBack(pair);
+-    }
+-}
+\ No newline at end of file
++// NInventory::CItem::GetItemThings(std::vector<std::pair<long, long> >& items) const -- when the slot holds items, push its (type, count) pair
++// Leaf: ?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF03C, length 36 bytes, `ret 4`.
++// Name: Ego_r.pdb 0x006225D9 and FableWin.pdb 0x0236006F.
++// Callee: vector<pair<long, long> >::push_back 0x005947B6. Shape: the EBP frame with the 8-byte pair at [ebp-8], `jle`, `leave`.
++// TU (strong-copy rows, 2026-12-22): Option S, one compiland with CTCInventoryBase::GetResurrectionItemInInventory 0x005BF77D, whose file holds the body; this row adds
++//   no code. Both PDBs put the four functions of the chain in tc_inventory_base.obj, one after the other.
++#include "../src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp
+index d99a2c0d69..00db253cca 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp
+@@ -4,27 +4,34 @@
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF77D, 334 bytes, plain `ret`. Size TU with a frame pointer:
+ //   `#pragma optimize("s", on)`.
+-// Callees: CTCInventoryBase::GetAllItems(vector<NInventory::CItem>&) @ 0x005BF482 (landed), CTCBase::GetDefinitions
++// Callees: CTCInventoryBase::GetAllItems(vector<pair<long,long> >&) const @ 0x005BF482 (landed), CTCBase::GetDefinitions
+ //   @ 0x006869D0, CDefinitionManager::GetDef<CThingDef> @ 0x0042AF3C, CDefClassBase::GetSubDef<CResurrectionItemDef>
+ //   @ 0x005C0CFB (landed), CTCInventoryBase::CreateInventoryObject(long) @ 0x005BE8F3, std::bitset<>::test @ 0x00410DE0
+ //   and CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x1A), the 0x1A
+ //   component's 0x005D8E50, the CRT free thunk @ 0x00BFEA14 (the item vector's storage), the defs' virtual slot 1.
+-// Shape: same-TU `auto_inline(off)` stand-ins for GetDef / GetSubDef (as 0x00801A50) keep the thing def in edi, and one
+-//   for GetAllItems (retail 0x005BF482 is a TU-mate, landed) tells VC7.1 the item vector does not escape, so the element
+-//   address is formed once per pass and homed; the count is read once before the loop; the def-pointer releases are
+-//   `__forceinline`; the item vector's destructor frees its storage with free().
+-// Layout: NInventory::CItem is 8 bytes (def index first); retail CThing bitset +0x20, interface map +0x44.
++// Layout: retail CThing bitset +0x20, interface map +0x44.
++// TU: Option S owner: 0x005BF03C CItem::GetItemThings, 0x005BF2C6 CCategory::GetAllItemsInCategory, 0x005BF482 GetAllItems (thin rows) and this row, functions 177 to
++//   180 of tc_inventory_base.obj (Ego_r.pdb). The caller only matches when VC7.1 sees that `items` does not escape, so every function that takes it is
++//   visible and out of line, down to the vector's push_back and _M_insert_overflow (the PUSHBACK_NOINLINE / OVERFLOW_OUTOFLINE pair, as 0x00596CCE).
+ #include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++#include "rebuild_abi.h"
+ #pragma optimize("s", on)
+ 
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ 
+ class CTCBase;
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is /O2 code
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "engine/CVectorMap.h"
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#pragma optimize("s", on)                                    // the opt-in above ends in the command line's mode
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ class CThing {
+ public:
+@@ -67,80 +74,58 @@ struct CTCInterface1A {
+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CRESURRECTIONITEMDEF_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
++#define FABLE_RETAIL_CTCINVENTORYBASE_CREATEOBJECT
++#define FABLE_RETAIL_CTCINVENTORYBASE_RESURRECTIONITEM
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+ #include "fable_string.h"
+ #include "engine/CThingBaseDef.h"
+ #include "engine/CResurrectionItemDef.h"
+-#include "engine/CDefinitionManager.h"
+-class CGameDefinitionManager : public CDefinitionManager
+-{
+-};
+-
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NInventory_CTCInventoryBase.h"
+ 
++#pragma auto_inline(off)
+ namespace NInventory {
+-class CItem { public:
+-    long DefIndex;                                          // +0x00
+-    long Count;                                             // +0x04
+-};
++void CItem::GetItemThings(std::vector<std::pair<long, long> >& items) const                      // 0x005BF03C
++{
++    if (NumberOfItems > 0)
++        items.push_back(std::pair<long, long>(ItemType, NumberOfItems));
+ }
+-struct CItemVector {                                        // STLport vector<NInventory::CItem> (12 bytes)
+-    NInventory::CItem* _M_start;
+-    NInventory::CItem* _M_finish;
+-    NInventory::CItem* _M_end_of_storage;
+-    CItemVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CItemVector()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NInventory::CItem& operator[](unsigned long n) { return _M_start[n]; }
+-};
+ 
+-class CTCBase
++void CCategory::GetAllItemsInCategory(std::vector<std::pair<long, long> >& items) const          // 0x005BF2C6
+ {
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+-};
+-
+-namespace NInventory {
+-class CTCInventoryBase : public CTCBase { public:
+-    void*         __vftable;                                // +0x00
+-    CThing*       ParentThing;                              // +0x04 CTCBase
+-
+-    void GetAllItems(CItemVector& items);                   // 0x005BF482
+-    CThing* GetResurrectionItemInInventory();
+-protected:
+-    CThing* CreateInventoryObject(long defIndex);           // 0x005BE8F3 (Ego_r.pdb IAE)               // Ego_r.pdb ?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ
+-};
++    for (std::vector<CItem>::const_iterator it = ItemsInCategory.begin(); it < ItemsInCategory.end(); ++it) {
++        if (!it->IsSlotEmpty())
++            it->GetItemThings(items);
++    }
+ }
+-using NInventory::CTCInventoryBase;
+ 
+-NInventory::CItem* LookUpItems(const CTCInventoryBase* inventory, unsigned long* count);
+-#pragma auto_inline(off)
+-void CTCInventoryBase::GetAllItems(CItemVector& items)
++void CTCInventoryBase::GetAllItems(std::vector<std::pair<long, long> >& items) const             // 0x005BF482
+ {
+-    unsigned long count;
+-    items._M_start = LookUpItems(this, &count);
+-    items._M_finish = items._M_start + count;
++    for (std::vector<CCategory>::const_iterator it = Categories.begin(); it != Categories.end(); ++it)
++        it->GetAllItemsInCategory(items);
++}
+ }
+ #pragma auto_inline(on)
+ 
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?Notify@CTCInterface1A@@QAEXXZ)
++// 0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ through a bodiless declaration, as before.
+ class CTCInventoryItem { public: void ReturnToInventory(); };
+-CThing* CTCInventoryBase::GetResurrectionItemInInventory()
++CThing* NInventory::CTCInventoryBase::GetResurrectionItemInInventory()
+ {
+-    CItemVector items;
++    std::vector<std::pair<long, long> > items;
+     GetAllItems(items);
+     unsigned long count = items.size();
+     for (unsigned long i = 0; i < count; ++i) {
+-        NInventory::CItem& item = items[i];
++        std::pair<long, long>& item = items[i];
+         CDefPointer<const CThingBaseDef> thingDef;
+-        GetDefinitionManager().GetDef(item.DefIndex, &thingDef);
++        GetDefinitionManager().CDefinitionManager::GetDef(item.first, &thingDef);
+         CDefPointer<const CResurrectionItemDef> resurrectionDef;
+         if (thingDef->GetSubDef(&resurrectionDef)) {
+-            CThing* object = CreateInventoryObject(item.DefIndex);
++            CThing* object = CreateInventoryObject(item.first);
+             if (object->HasTC(0xe1))
+                 return object;
+             CTCInterface1A* component = 0;
+@@ -149,4 +134,4 @@ CThing* CTCInventoryBase::GetResurrectionItemInInventory()
+         }
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetAllItems_005bf482.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetAllItems_005bf482.cpp
+index 52f10a05ca..33aa9533fc 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetAllItems_005bf482.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetAllItems_005bf482.cpp
+@@ -1,25 +1,8 @@
+ // NInventory::CTCInventoryBase::GetAllItems(std::vector<std::pair<long,long> >& items) const -- appends every category's items (type, count) to `items`
+ // Leaf: ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF482, length 33 bytes; size TU (rotated loop entered by `jmp` to the test).
+-// Callees: NInventory::CCategory::GetAllItemsInCategory(vector<pair<long,long> >&) const @ 0x005BF2C6.
+-// Shape: a pointer walk over Categories (+0x20) with `last` re-read every iteration (the call could grow the vector).
+-// Name fix (agentNF89, q11171): Ego_r.pdb ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@..@std@@@Z (const,
+-//   the vector of (type, count) pairs); engine/NInventory_CTCInventoryBase.h declares it at this address (BUILDINGTHING) and the landed 0x006276F0 /
+-//   0x0059D820 bind it. Moved off the row-local CTCInventoryBase_Retail / CCategory_Retail / CItemVector models onto the header's PASS22 chain
+-//   (Categories as std::vector<NInventory::CCategory>).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTCINVENTORYBASE
+-#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+-#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
+-#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+-#include "engine/NInventory_CTCInventoryBase.h"
+-namespace NInventory {
+-void CTCInventoryBase::GetAllItems(std::vector<std::pair<long, long> >& items) const
+-{
+-    for (std::vector<CCategory>::const_iterator it = Categories.begin(); it != Categories.end(); ++it)
+-        it->GetAllItemsInCategory(items);
+-}
+-}
++// Name: Ego_r.pdb 0x00622624 and FableWin.pdb 0x0236809E.
++// Callee: CCategory::GetAllItemsInCategory 0x005BF2C6. Shape: a pointer walk over Categories (+0x20) with `last` re-read every iteration.
++// TU (strong-copy rows, 2026-12-22): Option S, one compiland with CTCInventoryBase::GetResurrectionItemInInventory 0x005BF77D, whose file holds the body; this row adds
++//   no code. Both PDBs put the four functions of the chain in tc_inventory_base.obj, one after the other.
++#include "../src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp b/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
+index 61609bbfcd..8052e9a131 100644
+--- a/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
++++ b/rebuild/src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp
+@@ -1,12 +1,13 @@
+ // Leaf: ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ // CAnimationTable_00c199a0::GetMaxDamageInAnimation(key) -- EH-framed under the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 0): the animation set is looked up by key (@ 0x00C196A0); -1 when absent; otherwise every animation of every group (slot 5 of the set, slot 5 count / slot 4 count-of-group / slot 6 animation-of-group on the list, all unsigned and re-evaluated each iteration) offers the damage of its +8 record (@ 0x00C1BA70, evaluated again when it wins) and the largest is returned, starting from zero (the running maximum lives in the dead key slot)
+-// Naming (NE3, 2026-12-22): 0x00C1BA70 is called by its name CSoundPlayParameters::GetMaxDist (was GetDamage of a row-local class); the other names stay.
++// Naming (NE3, 2026-12-22): 0x00C1BA70 is called by its name CSoundPlayParameters::GetMaxDist (was GetDamage of a row-local class); 0x00C196A0 by its name CObjectMap::Find (shared libpk/CObjectMap.h); the other names stay.
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C199A0, oracle length 289 bytes. Built under /EHsc.
+ // Retail bytes:  ... sub esp,8 ; push esi ; push edi ; mov esi,ecx ; push offset g_section ; lea ecx,[esp+0Ch] ; call CProfileLock::CProfileLock ; mov eax,[esp+20h] ; xor edi,edi ; push eax ; mov ecx,esi ; mov [esp+1Ch],edi ; call CAnimationTable::Find ; mov esi,eax ; cmp esi,edi ; jne walk ; lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~CProfileLock ; fld dword ptr [-1.0f] ; ... ret 4 ; walk: mov edx,[esi] ; mov ecx,esi ; mov dword ptr [esp+20h],0 ; call [edx+14h] ; mov edx,[eax] ; mov ecx,eax ; call [edx+14h] ; test eax,eax ; jbe done ; push ebx ; push ebp ; outer: mov eax,[esi] ; mov ecx,esi ; xor ebx,ebx ; call [eax+14h] ; mov edx,[eax] ; push edi ; mov ecx,eax ; call [edx+10h] ; test eax,eax ; jbe next ; inner: mov eax,[esi] ; mov ecx,esi ; call [eax+14h] ; mov edx,[eax] ; push ebx ; push edi ; mov ecx,eax ; call [edx+18h] ; lea ebp,[eax+8] ; mov ecx,ebp ; call CSoundPlayParameters::GetMaxDist ; fcomp dword ptr [esp+28h] ; fnstsw ax ; test ah,41h ; jne keep ; mov ecx,ebp ; call CSoundPlayParameters::GetMaxDist ; fstp dword ptr [esp+28h] ; keep: ... inc ebx ; ... cmp ebx,eax ; jb inner ; next: ... inc edi ; ... cmp edi,eax ; jb outer ; pop ebp ; pop ebx ; done: lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~CProfileLock ; fld dword ptr [esp+20h] ; ... ret 4
+ // The manifest label ("Weapon_GetMaxDamageInAnimation") is propagated; the classes are named by address.
+ #include "libpk/PKCProtectionInstance.h"
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ 
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+@@ -39,14 +40,13 @@ struct IAnimationSet_00c199a0 {
+ };
+ 
+ struct CAnimationTable_00c199a0 {
+-    IAnimationSet_00c199a0* Find(void* key);   // 0x00C196A0
+     float GetMaxDamageInAnimation(void* key);
+ };
+ 
+ float CAnimationTable_00c199a0::GetMaxDamageInAnimation(void* key)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    IAnimationSet_00c199a0* set = Find(key);
++    IAnimationSet_00c199a0* set = reinterpret_cast<IAnimationSet_00c199a0*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
+     if (!set)
+         return -1.0f;
+     float best = 0.0f;
+diff --git a/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp b/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
+index 00fa77c4f8..d20b377e05 100644
+--- a/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
++++ b/rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp
+@@ -1,5 +1,5 @@
+-// CObjectMap_00c196a0::Find(const SObjectKey_00c196a0* key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
+-// Leaf: ?Find@CObjectMap_00c196a0@
++// CObjectMap::Find(const LHA::CET& key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
++// Leaf: ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C196A0, 186 bytes (+ int3 padding), __fastcall `ret 4`, EH-framed.
+ // Identity: the libpk map lookup the landed Resolve rows 0x00C19AD0 / 0x00C19B70 / 0x00C19C10 call as their Find
+@@ -12,65 +12,61 @@
+ //   first and lays it out last, sharing the final epilogue with the default; GetScope's body sits above (the retail TU
+ //   holds it right before this function).
+ // Label correction: the catalog's `TemplateConstruct_AndFindAnimation` is propagated; descriptive names.
++// Name (strong-copy rows, 2026-12-22): descriptive (libpk has no PDB); the class is the landed home 0x00C19680's CObjectMap, without this row's old address suffix.
++// Key: LHA::CET (engine/LHA_CET.h, both PDBs). The offsets read here are NumType +4, NumId +8, TextId +0xc and Bank +0x10; FindEvent 0x00C11AC0 passes its CET on.
++// TU: Option S. This file also holds GetScope 0x00C19680, whose row includes it. Likely one source file, not proven: the two are adjacent, and with GetScope only declared this
++//   function is 190 v 186 bytes.
+ class CString { public:                  // MFC-style string: one word
+     char* m_pchData;
+     CString(const char* text);    // 0x00C0BFE0
+     ~CString();                   // 0x00C0BA40
+ };
+ 
+-struct CObject_00c196a0;
+-
+-struct CScope_00c196a0 {
+-    CObject_00c196a0* FindByName(const CString& name, long flags);   // 0x00C101D0
+-    CObject_00c196a0* FindById(long id);           // 0x00C10140
+-    CObject_00c196a0* FindByAltId(long id);        // 0x00C10120
++struct CItem;                             // the keyed item
++class CNamedEntry;
++struct CItemDispatcher {                  // the landed spelling of the set's id finder
++    CItem* FindItem(long id);                              // 0x00C10140
+ };
+-
+-struct SObjectKey_00c196a0 {
+-    long m_0;
+-    long m_type;                           // +0x04: 0 id, 1 alternate id
+-    long m_value;                          // +0x08
+-    const char* m_pName;                   // +0x0c
+-    unsigned char* m_pScope;               // +0x10: a scope record (the scope sits at its +0xc)
++class CNamedSet { public:                 // the named set in a scope record
++    CItem* Find(const CString& name, long* index);         // 0x00C101D0
++    CNamedEntry* FindByHash(unsigned long hash);           // 0x00C10120
+ };
+-
+-struct CObjectMapOwner_00c196a0 {
+-    unsigned char _pad[0x3c];
+-    unsigned char m_defaultScope[4];       // +0x3c
++struct SScopeRecord {                     // the part of the bank read here
++    unsigned char _pad[0xc];
++    unsigned char m_set[4];                // +0x0c
+ };
+-
+-struct CObjectMap_00c196a0 {
+-    long m_0;
+-    CObjectMapOwner_00c196a0* m_pOwner;    // +0x04
+-    CScope_00c196a0* GetScope(unsigned char* record);
+-    CObject_00c196a0* Find(const SObjectKey_00c196a0* key);
++struct CObjectMapOwner {
++    unsigned char _pad[0x3c];
++    unsigned char m_defaultSet[4];         // +0x3c
+ };
++#include "engine/LHA_CET.h"                // the key
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+ 
+ #pragma auto_inline(off)
+-CScope_00c196a0* CObjectMap_00c196a0::GetScope(unsigned char* record)   // 0x00C19680
++CNamedSet* CObjectMap::GetScope(LHA::CBank* bank)       // 0x00C19680
+ {
+-    unsigned char* scope = m_pOwner->m_defaultScope;
+-    if (record)
+-        scope = record + 0xc;
+-    return (CScope_00c196a0*)scope;
++    CNamedSet* scope = (CNamedSet*)m_pOwner->m_defaultSet;
++    if (bank)
++        scope = (CNamedSet*)reinterpret_cast<SScopeRecord*>(bank)->m_set;
++    return scope;
+ }
+ #pragma auto_inline(on)
+ 
+-CObject_00c196a0* CObjectMap_00c196a0::Find(const SObjectKey_00c196a0* key)
++CNamedEntry* CObjectMap::Find(const LHA::CET& key)        // 0x00C196A0
+ {
+-    CScope_00c196a0* scope = GetScope(key->m_pScope);
+-    CObject_00c196a0* result = 0;
+-    if (key->m_pName) {
+-        result = scope->FindByName(key->m_pName, 0);
++    CNamedSet* scope = GetScope(key.Bank);
++    CNamedEntry* result = 0;
++    if (key.TextId) {
++        result = reinterpret_cast<CNamedEntry*>(scope->Find(key.TextId, 0));
+     } else {
+-        switch (key->m_type) {
+-        case 0:
+-            result = scope->FindById(key->m_value);
++        switch (key.NumType) {
++        case LHA::CET::E_TYPE_NUM_ID:
++            result = reinterpret_cast<CNamedEntry*>(reinterpret_cast<CItemDispatcher*>(scope)->FindItem(key.NumId));
+             break;
+-        case 1:
+-            result = scope->FindByAltId(key->m_value);
++        case LHA::CET::E_TYPE_HASHED_TEXT:
++            result = scope->FindByHash(key.NumId);
+             break;
+         }
+     }
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp b/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
+index 3c250cbb23..9e333abf8a 100644
+--- a/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
++++ b/rebuild/src/compiled/00/c1/CObjectMap_GetScope_00c19680.cpp
+@@ -1,5 +1,5 @@
+-// CObjectMap::GetScope(SScopeRecord* record) -- the named set a lookup runs in: the record's own set (at its +0xc) when the key carries a scope record, else the map owner's default set (owner +0x3c)
+-// Leaf: ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z
++// CObjectMap::GetScope(LHA::CBank* bank) -- the named set a lookup runs in: the bank's own set (at its +0xc) when the key carries a bank, else the map owner's default set (owner +0x3c)
++// Leaf: ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19680, 20 bytes (`mov eax,[ecx+4] ; mov ecx,[esp+4] ; add eax,3Ch ;
+ //   test ecx,ecx ; je ; lea eax,[ecx+0Ch] ; ret 4`), thiscall.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 433 "0xC19680 _Cons_val = object map GetScope"): its four callers are
+@@ -9,29 +9,6 @@
+ //   names (no PDB covers libpk); the map class is agent433's CObjectMap (landed address-suffixed).
+ // Label correction: the landed row was ConsThis::Cons over a padding struct (catalog "std::_Cons_val<allocator<pair<
+ //   EClothingSuitPart const,long> >, ...>", a propagated game label).
+-class CNamedSet;                                // a libpk named set (FindById / FindByHash)
+-
+-struct SScopeRecord {                           // a scope record: the set sits at +0xc
+-    unsigned char _pad[0xc];
+-    unsigned char m_set[4];                     // +0x0c
+-};
+-
+-struct CObjectMapOwner {
+-    unsigned char _pad[0x3c];
+-    unsigned char m_defaultSet[4];              // +0x3c
+-};
+-
+-class CObjectMap {
+-public:
+-    long             m_0;
+-    CObjectMapOwner* m_pOwner;                  // +0x04
+-    CNamedSet* GetScope(SScopeRecord* record);
+-};
+-
+-CNamedSet* CObjectMap::GetScope(SScopeRecord* record)
+-{
+-    CNamedSet* scope = (CNamedSet*)m_pOwner->m_defaultSet;
+-    if (record)
+-        scope = (CNamedSet*)record->m_set;
+-    return scope;
+-}
++// TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x00C196A0, whose file holds the body; this row adds no code. Likely one source file, not proven (libpk has no
++//   PDB): the two are adjacent, and Find only matches when the compiler has seen this body.
++#include "../src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
+index 63f3e00cba..13a47b22ac 100644
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_FindFirstEntryState_00c11ac0.cpp
+@@ -40,7 +40,7 @@ struct CUnprovenEntryTable_00C11AC0 {               // the object's entry table
+     virtual CEntry_00c119d0* GetEntry(unsigned long group, unsigned long index); // slot 6
+ };
+ 
+-struct CObject_00c196a0 {                           // what CObjectMap_00c196a0::Find returns (landed spelling)
++struct CObject_00c196a0 {                           // the entry CObjectMap::Find returns
+     virtual void UnprovenSlot00();
+     virtual void UnprovenSlot01();
+     virtual void UnprovenSlot02();
+@@ -49,21 +49,17 @@ struct CObject_00c196a0 {                           // what CObjectMap_00c196a0:
+     virtual CUnprovenEntryTable_00C11AC0* GetEntryTable();                      // slot 5
+ };
+ 
+-struct SObjectKey_00c196a0;
+-struct CObjectMap_00c196a0 {
+-    CObject_00c196a0* Find(const SObjectKey_00c196a0* key);                     // 0x00C196A0
+-};
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+ 
+ struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
+     unsigned char _pad[0x68];
+-    CObjectMap_00c196a0* m_pObjectMap;              // +0x68
++    CObjectMap* m_pObjectMap;                       // +0x68
+ };
+ 
+ int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    const SObjectKey_00c196a0* key = reinterpret_cast<const SObjectKey_00c196a0*>(&et);
+-    CObject_00c196a0* object = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(key);
++    CObject_00c196a0* object = reinterpret_cast<CObject_00c196a0*>(reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(et));
+     if (object == 0)
+         return -1;
+     for (unsigned long group = 0; group < object->GetEntryTable()->GetGroupCount(); ++group) {
+diff --git a/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp b/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
+index c9d0c95e9f..8460630892 100644
+--- a/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
++// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Descriptive: libpk manager and event types follow the list, voice and driver operations.
+ #define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+@@ -25,7 +25,7 @@ FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
+ FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
+ FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+ 
+-long CSoundEventManager::PlaySoundList(CObject_00c196a0* source,const CPKVoiceParams* params)
++long CSoundEventManager::PlaySoundList(CNamedEntry* source,const CPKVoiceParams* params)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     CSoundEvent* last=0;
+diff --git a/rebuild/src/compiled/00/c1/unattributed_LoadLayer00c13310_00c13310.cpp b/rebuild/src/compiled/00/c1/unattributed_LoadLayer00c13310_00c13310.cpp
+index 2e11648847..39d35df77d 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_LoadLayer00c13310_00c13310.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_LoadLayer00c13310_00c13310.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
++// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ // Descriptive: libpk manager and event types follow the list, voice and driver operations.
+ #define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+@@ -25,7 +25,7 @@ FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
+ FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
+ FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+ 
+-long CSoundEventManager::PlaySoundList(CObject_00c196a0* source,const LHA::CEventPlayOptions& options)
++long CSoundEventManager::PlaySoundList(CNamedEntry* source,const LHA::CEventPlayOptions& options)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     CPKVoiceParams voice;
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
+index 1e1a2a4eca..a87620150d 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c19cb0_00c19cb0.cpp
+@@ -8,6 +8,8 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CPartTarget_00c19cb0 {
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+@@ -21,12 +23,11 @@ struct CNode_00c19cb0 {
+ };
+ 
+ struct CClothingSuitPartMap_00c19cb0 {
+-    CNode_00c19cb0* Find(void* key);       // 0x00C19680
+     long Query(void* key);
+ };
+ 
+ long CClothingSuitPartMap_00c19cb0::Query(void* key)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return Find(key)->m_target.Query();
+-}
+\ No newline at end of file
++    return reinterpret_cast<CNode_00c19cb0*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)))->m_target.Query();
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp b/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
+index 00eed4db32..7871326cb2 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Query00c19d20_00c19d20.cpp
+@@ -7,6 +7,8 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CNode_00c19d20 {
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+@@ -15,12 +17,11 @@ struct CNode_00c19d20 {
+ };
+ 
+ struct CClothingSuitPartMap_00c19d20 {
+-    CNode_00c19d20* Find(void* key);       // 0x00C19680
+     long Query(void* key);
+ };
+ 
+ long CClothingSuitPartMap_00c19d20::Query(void* key)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    return Find(key)->Query();
+-}
+\ No newline at end of file
++    return reinterpret_cast<CNode_00c19d20*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)))->Query();
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
+index c8e92e1d92..c2811ebe27 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp
+@@ -9,10 +9,11 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CEntry_00c19ad0;
+ 
+ struct CClothingSuitMap_00c19ad0 {
+-    CEntry_00c19ad0* Find(void* key);      // 0x00C196A0
+     long ResolveEntry(CEntry_00c19ad0* entry, void* a, void* b);   // 0x00C19760
+     long Resolve(void* key, void* a, void* b);
+ };
+@@ -20,8 +21,8 @@ struct CClothingSuitMap_00c19ad0 {
+ long CClothingSuitMap_00c19ad0::Resolve(void* key, void* a, void* b)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19ad0* entry = Find(key);
++    CEntry_00c19ad0* entry = reinterpret_cast<CEntry_00c19ad0*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
+     if (!entry)
+         return 0;
+     return ResolveEntry(entry, a, b);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
+index b6c9ae4796..c89da901f5 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19b70_00c19b70.cpp
+@@ -7,10 +7,11 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CEntry_00c19b70;
+ 
+ struct CClothingSuitMap_00c19b70 {
+-    CEntry_00c19b70* Find(void* key);      // 0x00C196A0
+     long ResolveEntry(CEntry_00c19b70* entry);   // 0x00C19850
+     long Resolve(void* key);
+ };
+@@ -18,8 +19,8 @@ struct CClothingSuitMap_00c19b70 {
+ long CClothingSuitMap_00c19b70::Resolve(void* key)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19b70* entry = Find(key);
++    CEntry_00c19b70* entry = reinterpret_cast<CEntry_00c19b70*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
+     if (!entry)
+         return -1;
+     return ResolveEntry(entry);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
+index 63c28d194c..fda05f80a7 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_Resolve00c19c10_00c19c10.cpp
+@@ -9,10 +9,11 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CEntry_00c19c10;
+ 
+ struct CClothingSuitMap_00c19c10 {
+-    CEntry_00c19c10* Find(void* key);      // 0x00C196A0
+     long ResolveEntry(CEntry_00c19c10* entry, void* argument);   // 0x00C198C0
+     long Resolve(void* key, void* argument);
+ };
+@@ -20,8 +21,8 @@ struct CClothingSuitMap_00c19c10 {
+ long CClothingSuitMap_00c19c10::Resolve(void* key, void* argument)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c19c10* entry = Find(key);
++    CEntry_00c19c10* entry = reinterpret_cast<CEntry_00c19c10*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
+     if (!entry)
+         return -1;
+     return ResolveEntry(entry, argument);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp b/rebuild/src/compiled/00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp
+index d4cc273045..6a708fd34c 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp
+@@ -1,12 +1,10 @@
+-// Leaf: ?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
++// Leaf: ?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CTCHeroExperience_00c133d0::ResolveSuitEntry(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the suit map at +0x68 of the owner at +4 does not know the key (@ 0x00C196A0), else the entry resolved out of line with the second argument (@ 0x00C13310); the result survives the lock's destructor in esi
+-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C133D0, oracle length 159 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov eax,[key] ; mov ecx,[esi+4] ; mov ecx,[ecx+68h] ; push eax ; mov dword ptr [esp+18h],0 ; call CClothingSuitMap::Find ; test eax,eax ; jne hit ; ... or eax,-1 ; ... ret 8 ; hit: mov edx,[arg] ; push edx ; push eax ; mov ecx,esi ; call ResolveEntry ; ...
+-// The map's find is the one used by the clothing-suit queries landed at 0x00C19B70 / 0x00C19C10.
+-// The manifest label is propagated; the class is named by address.
+-// Naming (NE3, 2026-12-22): the call of 0x00C13310 takes that function's name, CSoundEventManager::PlaySoundList (was a member ResolveEntry of this row's own class). Nothing else changes.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C133D0, 159 bytes. Under the lock 0x0143BB14: the entry of the event key from the owner's map, -1 without one,
++//   else the entry's sound list is played with the options (0x00C13310).
++// Name: slot 16 of the class table 0x012B2748. LHA::CEngine::PlayEvent(const LHA::CET&, const LHA::CEventPlayOptions&) has that slot in the type records of
++//   Ego_r.pdb and FableWin.pdb. The class name is descriptive (libpk has no PDB), as in the neighbours 0x00C12D50 (slot 15) and 0x00C12E50 (slot 14).
++// Descriptive: libpk manager and event types follow the list, voice and driver operations.
+ #define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+@@ -22,32 +20,20 @@
+ #include "libpk/CPKVoiceParams.h"
+ #include "libpk/CCustomDriver.h"
+ #include "libpk/CSoundEventManager.h"
++#include "libpk/CSoundEventGroup.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
++#include <string.h>
++extern PKCCriticalSection g_lock_0143bb14;
++FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
++FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
++FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
++FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+ 
+-
+-struct CEntry_00c133d0;
+-struct CClothingSuitMap_00c133d0 {
+-    CEntry_00c133d0* Find(void* key);      // 0x00C196A0
+-};
+-
+-struct COwner_00c133d0 {
+-    unsigned char _pad[0x68];
+-    CClothingSuitMap_00c133d0* m_pSuitMap; // +0x68
+-};
+-
+-
+-struct CTCHeroExperience_00c133d0 {
+-    unsigned char _pad[4];
+-    COwner_00c133d0* m_pOwner;             // +4
+-    long ResolveSuitEntry(void* key, void* argument);
+-};
+-
+-long CTCHeroExperience_00c133d0::ResolveSuitEntry(void* key, void* argument)
++int CSoundEventManager::PlayEvent(const LHA::CET& event,const LHA::CEventPlayOptions& options)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CEntry_00c133d0* entry = m_pOwner->m_pSuitMap->Find(key);
+-    if (!entry)
++    CNamedEntry* source = Owner->EventMap->Find(event);
++    if (!source)
+         return -1;
+-    return reinterpret_cast<CSoundEventManager*>(this)->PlaySoundList(reinterpret_cast<CObject_00c196a0*>(entry), *static_cast<const LHA::CEventPlayOptions*>(argument));
+-}
+\ No newline at end of file
++    return PlaySoundList(source,options);
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp b/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
+index 57bcf999bd..a569cc55d5 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp
+@@ -9,6 +9,8 @@
+ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+ 
+ 
++#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
++
+ struct CVisitorBase_00c19d90 {             // vtable 0x012B260C
+     virtual void v00();
+     ~CVisitorBase_00c19d90() { }
+@@ -39,17 +41,16 @@ struct CNode_00c19d90 {
+ };
+ 
+ struct CClothingSuitMap_00c19d90 {
+-    CNode_00c19d90* Find(void* key);       // 0x00C19680
+     long VisitPart(void* key, void* argument);
+ };
+ 
+ long CClothingSuitMap_00c19d90::VisitPart(void* key, void* argument)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+-    CNode_00c19d90* node = Find(key);
++    CNode_00c19d90* node = reinterpret_cast<CNode_00c19d90*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)));
+     CPartVisitor_00c19d90 partVisitor(argument);
+     CNodeVisitor_00c19d90 nodeVisitor(argument);
+     node->m_part.Accept(&partVisitor);
+     node->Accept(&nodeVisitor);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012117d4_012117d4.cpp b/rebuild/src/compiled/01/21/global_Unwind012117d4_012117d4.cpp
+index 38aad34271..39f370e52b 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012117d4_012117d4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012117d4_012117d4.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012117D4 of CSoundSystem_00c131c0::PlaySoundList (parent @ 0x00C131C0): VC7.1 emits the
++// EH unwind funclet @ 0x012117D4 of CSoundEventManager::PlaySoundList (parent @ 0x00C131C0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+@@ -7,6 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012117D4, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
++// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012117e6_012117e6.cpp b/rebuild/src/compiled/01/21/global_Unwind012117e6_012117e6.cpp
+index ac1e28ce3b..631b3555d7 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012117e6_012117e6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012117e6_012117e6.cpp
+@@ -1,10 +1,10 @@
+-// EH unwind funclet @ 0x012117E6 of _unattributed::unattributed_LoadLayer00c13310_00c13310 (parent @ 0x00C13310): VC7.1 emits the
++// EH unwind funclet @ 0x012117E6 of CSoundEventManager::PlaySoundList (parent @ 0x00C13310): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012117E6, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
++// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/unattributed_LoadLayer00c13310_00c13310.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012117f8_012117f8.cpp b/rebuild/src/compiled/01/21/global_Unwind012117f8_012117f8.cpp
+index ab5546399a..28a9612837 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012117f8_012117f8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012117f8_012117f8.cpp
+@@ -1,10 +1,10 @@
+-// EH unwind funclet @ 0x012117F8 of _unattributed::unattributed_ResolveSuitEntry00c133d0_00c133d0 (parent @ 0x00C133D0): VC7.1 emits the
++// EH unwind funclet @ 0x012117F8 of CSoundEventManager::PlayEvent (parent @ 0x00C133D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012117F8, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
++// Leaf: ?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp"
+\ No newline at end of file

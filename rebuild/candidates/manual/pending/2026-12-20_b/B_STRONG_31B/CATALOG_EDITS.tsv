@@ -1,0 +1,8 @@
+address	field	old	new
+005bf03c	Module	CItem	NInventory::CItem
+005bf2c6	Module	CCategory	NInventory::CCategory
+00c196a0	Module	CObjectMap_00c196a0	CObjectMap
+00c131c0	Module	CSoundSystem_00c131c0	CSoundEventManager
+00c13310	Module	_unattributed	CSoundEventManager
+00c133d0	Module	_unattributed	CSoundEventManager
+00c19680	CompilerFlags	-	/O2 /Oy /W3 /EHsc
