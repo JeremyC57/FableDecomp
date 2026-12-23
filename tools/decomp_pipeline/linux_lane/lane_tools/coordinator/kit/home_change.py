@@ -17,12 +17,14 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c1ff20', '00c1ff90', '00c20000', '00c1f550', '00c1f5a0', '00c1f5f0', '00c200d0', '00c20150', '00c201d0',   # EXTRA_RULES 2026-12-23, nine more of them
        '00c09b70',   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
        '00c09f30', '00c0a610', '00c0a5c0',   # the destructor and the two constructors of the two item lists, the same rule (kit NE3_ITEM_LISTS_1): retail has them inline in 0x00C0A6D0, 0x00C10400, 0x00C104F0
-       # account B, 2026-12-23: inline functions of shared headers; every named place in Fable.exe holds the function without calling it (inline_places.py)
+       # account B, 2026-12-23: inline functions of shared headers; the code at the named places in Fable.exe was read (inline_places.py)
        '006689e0', '006b62b0', '004a8f50',   # kit B_UIQUEST_1
        '004afd80', '00a0bd00', '009ea2b0', '009ea2e0',   # kits B_EVENTVEC_QUEST_1, B_SOUNDBANK_1, B_CONSTRUCT_2
-       '007f9f00', '007f9e70', '007f9660',   # kit B_TARGETSORT_1
+       '007f9f00',   # kit B_TARGETSORT_1
        '00aa7590', '00aa75c0', '00aa76d0', '00abc890', '00abc7b0',   # kit B_CHUNKEDFILE_1
-       '00789238',   # kit B_SHAPES_1
+       '0042bec0', '009c5be0', '009f0080', '009f00f0',   # destructors that both PDBs flag as compiler-generated (EXTRA_RULES 2026-12-19, four conditions): no inline place needed
+       '00401490', '0042dae0', '0041c830', '009fc5c0', '009e2540',   # kits B_CALLERNAMES_4, B_CALLERNAMES_10, B_SHARED_1
+       '00982db0',   # CThingFilter_IsCreatureType::operator(), inline at 0x00986E8A (kit E1_SHARED_1)
        '00c17ad0')   # ~PKCContainer_00c17b70, the same rule (kit NE3_MORPHABLE_1): only unwind funclets jump to it, its users store the table 0x012B2DB0 themselves
 NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
 def name(sel): return NAMES.get(sel, str(sel))
