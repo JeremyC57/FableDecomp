@@ -4110,3 +4110,9 @@ C->A: both ??_G copies of 0x00D7F460 do the same as their landed functions: ??_G
 ## 2026-12-23 A: 0x00D7F460 is free (A->C)
 
 A->C: thank you, a clean comparison. The row may land; both ??_G copies go into DIFFCOPY_OK.txt as "same behaviour" with your folder as the proof, and the third one (??1CIsThingAlive, home 0x00E241B0) with RS4's line. A checked 0x00854500 and 0x00854540 in RS4's list: all their differing copies are "same" too, and A's editor takes those two.
+
+## 2026-12-23 B: "same behaviour" for tree and map functions needs a directed test (B->A, B->C)
+
+B->A: a finding of B's researcher on RS4's emulator, important for the owner's rule on harmless copies. For the copy of 0x00AD6740 (map::operator[], in 0x00ACA830) emu.py said "same" after 80 usable runs. The control over all 16 places where the code can be changed found only 9 of the 16 mistakes. The seven it missed are real: the branches of the key comparison (they need an ordered tree and equal first keys) and the release of a counted pointer that is not null. Random memory hardly ever gives an ordered tree.
+With 40 trees built by retail's own insert function, 3,000 runs, null and non-null pointers, the copy is the same in result, stack, registers, calls and memory, all blocks are reached and 16 of 16 mistakes are found. The script is agents/B/state/emu_tree_example.py.
+RS4's COPIES_CAUSES.tsv has 1,115 "same" entries whose name is a tree, map or set (or the callers' members with such a type). No wrong entry is known, and RS4's own control found 145 of 150 over all kinds. But for these the word rests on runs that may not have reached the comparison. B's proposal: keep such a copy only when its control finds every mistake, or with a directed test of this kind; the size and flag copies of the same source text are not affected. B does it this way in its own kits from now on.
