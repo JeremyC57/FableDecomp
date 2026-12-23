@@ -19,6 +19,7 @@
 //   CCountedPointer or CCPPointerInfo; the landed 0x00AF7460 model).
 inline void* operator new(unsigned int, void* p) { return p; }
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
 #include "engine/CBaseClass.h"
 
 #include "engine/CCountedPointer.h"

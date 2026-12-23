@@ -14,6 +14,7 @@
 //   the global CKeyPairCompareLess<unsigned long, C3DMeshVolume> (engine/CVectorMap.h, engine/C3DMeshVolume.h), the instance NF85's
 //   0x00A34420 __pop_heap defines; explicit instantiation of the STLport sort_heap (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY: the
 //   out-of-line __fastcall COMDAT over the out-of-line __pop_heap). The old local SKeyedPair / SNamedPointer stand-ins are gone.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

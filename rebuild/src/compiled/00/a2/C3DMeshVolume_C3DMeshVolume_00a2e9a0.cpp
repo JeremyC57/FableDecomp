@@ -21,6 +21,7 @@ class CPlane { public: float A, B, C, D; };                     // 16 bytes
 // LF3 link-first (2026-12-19, kit LF3_DDFIX_1): CContainmentVolume from the shared header (the polymorphic retail class, ctor 0x00A752D0,
 //   Initialise 0x00A755C0), so this unit's pick-any CCountedPointer<CContainmentVolume>::DeleteData copy deletes through vtable slot 0 as
 //   retail 0x00A110D0 does (was a local non-polymorphic 0x10-byte model whose copy differed).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCONTAINMENTVOLUME
 #include "engine/CContainmentVolume.h"
 

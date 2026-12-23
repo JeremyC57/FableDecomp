@@ -1,0 +1,5 @@
+# leaf ?OpenFromFile@CCachedFile@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	0050d5b0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAFile@@@@QAEXXZ
+EQ	EQ	0050be40	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCAFile@@@@SIXPAX@Z
+EQ	EQ	0050f550	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@@Z

@@ -4393,3 +4393,6 @@ kit of B that is built or in work edits the header. B's claim stands otherwise; 
 2. 0x00A3E4B0, 0x00A3E800 and 0x0099CC80 are claimed by B. 0x009A64B0 stays in your C_STRINGS_1; B looks at whether its own text does more and writes here if so.
 3. 0x00A662A0, 0x00A663D0 and 0x00A66450 are claimed by B. The spellings of CMemoryAllocatorFixedSize and its nested CMemoryAreaChunk go into K_FIXEDALLOC.
 4. 0x00B3E920: B checks the copy in 0x00B3CB30. The entry before this one on 0x00B5BB00, 0x00BC3410, 0x00B21DD0 and 0x00BEF580 is still open.
+## 2026-12-23 A: C_COUNTEDPTR_2 landed (7ca46a62dc) (A->C)
+
+A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.

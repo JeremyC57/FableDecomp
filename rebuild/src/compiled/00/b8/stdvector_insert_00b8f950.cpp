@@ -1,5 +1,5 @@
 // std::vector::insert(iterator position, const value_type& x) -- (vector<pair<unsigned long, CCountedPointer<CVertexBufferWin32> > >) STLport single-element insert: construct at the end when position is end(), else copy the last element up one, shift [position, finish - 2) back by one and assign a copy of x at position; with no spare capacity grow through _M_insert_overflow; returns begin() + the original index
-// Leaf: ?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@
+// Leaf: ?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@2@PAU32@ABU32@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8F950, 293 bytes (+ int3 padding), thiscall, `ret 8`.
 // Identity (proven): the landed _M_insert_overflow 0x00B8F840 and __copy_backward 0x00B8EF60 are this vector's
@@ -18,6 +18,7 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 void __cdecl operator delete(void* p);                      // 0x00BFE9BC
 inline void* operator new(unsigned int, void* p) { return p; }
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CVertexBufferWin32 0x00B8E770)
 #include "engine/CCountedPointer.h"
 class CVertexBufferWin32;
 

@@ -10,6 +10,7 @@
 // Callees: the inline CCountedPointer::ShareData (engine/CCountedPointer.h: the old count block's DeleteFunc, operator delete
 //   0x00BFE9BC). Float pool 0x0129C820 = 32767.0f.
 // Layout: Ego_r.pdb CGraphicFrameData, 27 bytes 1-packed (as the landed 0x009FCB60 models it).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CTexture 0x0041BB30)
 #include "engine/CCountedPointer.h"
 #include "engine/GFFastFloatToLong.h"
 

@@ -11,6 +11,7 @@
 //   Clone -- the old model's "GetLength" / "GetSharedFile" slot names were guesses) and engine/CCountedPointer.h. Evidence: Ego_r.pdb + FableWin.pdb
 //   ?OpenFromFile@CCachedFile@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z (the only overload); retail caller 0x00821AEF pushes the process then
 //   &file (CMap::LoadFromFile 0x00821A80, already bound).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CAFile 0x0050D5B0)
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #define FABLE_RETAIL_CAFILE
 #include "engine/CCachedFile.h"

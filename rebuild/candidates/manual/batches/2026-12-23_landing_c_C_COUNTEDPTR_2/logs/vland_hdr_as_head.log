@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a2e9a0   RELOCATION_MATCH PASS   C3DMeshVolume
+00a33a70   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a33a70   RELOCATION_MATCH PASS   __adjust_heap
+00a5ae00   WARN SHARED_HEADER_AVAILABLE AttackParticleAndEndPoints (engine/AttackParticleAndEndPoints.h)
+00a5ae00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a5ae00   WARN SHARED_HEADER_AVAILABLE CVertexStreamFormat (engine/CVertexStreamFormat.h)
+00a5ae00   WARN SHARED_HEADER_AVAILABLE CVertexShaderInput (engine/CVertexShaderInput.h)
+00a5ae00   WARN STANDIN_LEAF ??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z (catalog std::vector<std::pair<long, CCountedPointer<CContainmentVolume>>, std::allocator<std::pair<long, CCountedPointer<CContainmentVolume>>>>::operator=; names another function)
+00a5ae00   RELOCATION_MATCH PASS   operator=
+00af6d90   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af6d90   RELOCATION_MATCH PASS   fill
+
+WINS: 4
+  00a2e9a0 RELOCATION_MATCH C3DMeshVolume::??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z
+  00a33a70 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@KVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a5ae00 RELOCATION_MATCH std::vector::??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  00af6d90 RELOCATION_MATCH std::??$fill@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@U12@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU10@@Z
+addr       parity           behav  name
+00a335e0   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a335e0   RELOCATION_MATCH PASS   fill
+00a35010   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a35010   RELOCATION_MATCH PASS   _M_fill_insert
+00a70a10   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a70a10   RELOCATION_MATCH PASS   pair<long,C3DMeshVolume>*,int>
+00af7570   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af7570   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 4
+  00a335e0 RELOCATION_MATCH std::??$fill@PAU?$pair@KVC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@0ABU10@@Z
+  00a35010 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXPAU?$pair@KVC3DMeshVolume@@@2@IABU32@@Z
+  00a70a10 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@JVC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@JVC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af7570 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@IABU32@@Z
+addr       parity           behav  name
+00a33670   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a33670   RELOCATION_MATCH PASS   __copy
+00a36010   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a36010   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36010   RELOCATION_MATCH PASS   SetMesh
+00a71220   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a71220   RELOCATION_MATCH PASS   __adjust_heap
+
+WINS: 3
+  00a33670 RELOCATION_MATCH std::??$__copy@PAU?$pair@KVC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a36010 RELOCATION_MATCH C3DMeshObject::?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+  00a71220 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z

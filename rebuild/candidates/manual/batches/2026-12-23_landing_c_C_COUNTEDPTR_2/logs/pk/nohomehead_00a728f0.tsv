@@ -1,0 +1,11 @@
+??$copy_backward@PAU?$pair@JVC3DMeshVolume@@@std@@PAU12@@std@@YAPAU?$pair@JVC3DMeshVolume@@@0@PAU10@00@Z
+??0?$CCountedPointer@VCContainmentVolume@@@@QAE@ABV0@@Z
+??0?$pair@JVC3DMeshVolume@@@std@@QAE@ABU01@@Z
+??0C3DMeshVolume@@QAE@ABV0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$pair@JVC3DMeshVolume@@@std@@QAE@XZ
+??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z
+??4?$pair@JVC3DMeshVolume@@@std@@QAEAAU01@ABU01@@Z
+??R?$CKeyPairCompareLess@JVC3DMeshVolume@@@@QBE_NABU?$pair@JVC3DMeshVolume@@@std@@0@Z

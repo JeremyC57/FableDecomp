@@ -15,6 +15,7 @@
 //   the frame against the texture's GetWidth(0) both times -- retail reads the first extents word for both compares
 //   (0x009FC9F8 / 0x009FCA10 `mov eax,[eax]`), and the inline GetWidth(level) ends each C2DExtentsI temporary at its return, so
 //   both calls share one 8-byte frame slot.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CTexture 0x0041BB30)
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CGRAPHICFRAMEDATA_INITIALISEASSURFACE
 #define FABLE_RETAIL_CTEXTURE

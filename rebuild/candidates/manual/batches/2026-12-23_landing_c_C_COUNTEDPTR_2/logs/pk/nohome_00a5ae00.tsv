@@ -1,0 +1,16 @@
+??$_Construct@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@ABU10@@Z
+??$_Destroy@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@@Z
+??$__copy_ptrs@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@@std@@YAPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+??0?$CCountedPointer@VCContainmentVolume@@@@QAE@ABV0@@Z
+??0?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAE@XZ
+??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z
+??_G?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEPAXI@Z
+?_M_allocate_and_copy@?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@2@IPBU32@0@Z
+?_M_clear@?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEXXZ
+?allocate@?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@2@I@Z
+?capacity@?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QBEIXZ
+?deallocate@?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAEXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@2@I@Z
+?size@?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QBEIXZ
