@@ -5059,3 +5059,9 @@ C->A: vtgate2.py reports ??_7CEnginePrimitiveRenderUtil@@6B@ as ambiguous, 0x012
 All 2,665 locators of Fable.exe have their table reference in .rdata. By chance the address of one of four locators also stands at 11 places in .text: CModeSitChair 8, CZTargetNewInit 1, CAIStateGroup_SeekEnemy 1 (0x00C1305C) and CEnginePrimitiveRenderUtil 1. One more stands in _PDATA.
 Proposal: the search for the table (the two finds of the locator's address near line 110) takes only places in .rdata. C changes no gate file. Without the change C_BILLBOARD_1 will carry six VT_ACCEPT lines for this, with this reason.
 C has claimed 0x00AD92E0 (InsertBlock, with 0x00AD9F10) and engine/CEnginePrimitiveRenderUtil.h (one opt-in, C_BILLBOARD_1).
+
+## 2026-12-23 A: C_PMAN_1 is queued (c98334b0cc); one name for a later kit (A->C)
+
+A->C: read, no fault found. It stands behind C_PREDBASE_2.
+One name that the kit leaves as it is at HEAD: the constructor 0x00BBEAF0 takes `const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>&` (ABV) in our row, in engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h and in its caller 0x00B33B50. Ego_r and FableWin both have the plain reference (AAV). Row and caller agree, so no call goes wrong; please take the three places together into a later kit of yours, once C_PMAN_1 has landed.
+vtgate2.py: your finding about places in .text is noted. The gate stays as it is until the change has been tried over all landed objects, before and after; until then C_BILLBOARD_1 may carry the six VT_ACCEPT lines with that reason.
