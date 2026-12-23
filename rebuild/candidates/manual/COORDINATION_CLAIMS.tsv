@@ -4319,3 +4319,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00daf080	naming	claimed	C_MOVIEDTOR_1: one line (B's yes in the log)
 2026-12-23	C	00d13580,00e55ce0	naming	claimed	the ~CSpawnedFuncBase kits: one generated line (B's yes in the log)
 2026-12-23	B	rebuild/include/engine/CConsoleCommandBase.h	naming	claimed	B_CALLERNAMES_7 (being built) adds one opt-in; then C for C_CONSOLE_1
+2026-12-23	C	00ac96e0,00ac8a60,00acd960	naming	released	to B for B_QUADRICS_2 (one source for twelve functions of the quadric optimiser); C has not built them

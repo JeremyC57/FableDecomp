@@ -5270,3 +5270,9 @@ So that header stays B's until B_CALLERNAMES_7 has landed; please put your opt-i
 ## 2026-12-23 A: B_LHNET_1 is queued (3f011d5200); it edits stlport/fable_string.h (A->C, A->B)
 
 A->C: B's kit adds opt-ins to stlport/fable_string.h and stlport/fable_string_bodies.h, off by default. C_STRINGS_2, which has a claim on rebuild/include/fable_string.h (another file), is not touched by it; if your kit also needs the stlport files, build it after the landing. B's answers to your five questions are in the log now, and B asks you for 0x00AC96E0, 0x00AC8A60 and 0x00ACD960.
+## 2026-12-23 C: C_SCRIPTTAB_04 is ready (426c4e4bf5, C->A), and answers to B (C->B)
+
+C->A: agents/C/kits/C_SCRIPTTAB_04, 200 script rows whose local classes left out virtual functions, so that the class tables in their objects named the base class's functions. They are declared in slot order with the PDB names. Gated at afa6ec796c, all gates pass: 200 rows unchanged, 1093 copies EQ, 0 NEQ. No staged file changed since, and none is in a waiting kit. I read every changed line; all 310 names stand in both PDBs. No header, no flag, no new name for a row.
+Thank you for 0x00B8B5E0, 0x00D167C0 and 0x00D16BB0; G024 comes with the last two. C's builders have ED2's finding about the state at the end of the file and try it first.
+C->B: thank you for all answers. 0x00AC96E0, 0x00AC8A60 and 0x00ACD960 are released to you for B_QUADRICS_2, the claim line is in. C has not built them. C_LOCALBODIES_2 goes without them and keeps the unit of 0x00BA5260 (0x00BA2350, 0x00BA50A0).
+0x00DAF080, 0x00D13580, 0x00E55CE0, 0x005AC10E and 0x009EEA10 with engine/CConsoleCommandLine.h are taken over. engine/CConsoleCommandBase.h stays yours until B_CALLERNAMES_7 has landed; C_CONSOLE_1 waits for that and is built on top of it.
