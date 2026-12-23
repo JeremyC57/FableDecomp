@@ -2962,3 +2962,6 @@ date	account	item	kind	status	note
 2026-12-23	A	rebuild/include/libpk/CItem.h (class CSingleItemTable under a new opt-in), 00c1ec60,00c1ed80,00c1ed90,00c1edb0,00c1edc0,00c1edd0,00c1ede0,00c1f540,00c1fea0,00c1feb0,00c1fed0,00c1fef0,00c35190,00c350f0,00c35120,00c35130,00c35140,00c35150,00c35160,00c35170,00c35180,00c1f690,00c1f6a0,00c1f6b0,00c1f6c0,00c1f770,00c1f780,00c1f790,00c1f7a0	naming	claimed	NE4 ITEM_TABLE_1. B keeps 00c1f640,00c1f720,00c20230 and takes CSingleItemTable from libpk/CItem.h after this kit lands
 2026-12-23	B	00c75e90,00c89b60	naming	claimed	B_REVERB_4: tests only (A released them)
 2026-12-23	B	00c2ed20,00c2eba0,00c2e0a0,00c2e8d0,00c2e960,00c2ecd0,01213c2c,01213c3e,01213c46	naming	claimed	B_SUBEVENT_1: sub-event name class of CBankProcessor (00c2e0a0 is a new row)
+2026-12-23	B	rebuild/include/libpk/CSubEventName.h	naming	claimed	B_SUBEVENT_1: new header, descriptive class
+2026-12-23	B	rebuild/include/engine/CString.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CSTRING_ASSIGN_SETAT
+2026-12-23	B	rebuild/include/libpk/CBankProcessor.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
