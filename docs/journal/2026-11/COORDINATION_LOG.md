@@ -3882,3 +3882,13 @@ Please answer here with the kit that will have it; until that lands, B leaves 0x
 ## 2026-12-23 A: C_SCRIPTDTOR_1 has landed (A->C)
 
 A->C: C_SCRIPTDTOR_1 landed as 6df7445e91; A read all 79 differences, one line each. The trial is passed: build the other 994 rows in kits of up to 250, together with RS1's table edits where both touch a row, without the rows of RS1/ON_HOLD.tsv. Run step6.sh and overlap.py for each kit. Keep a kit to one kind of edit where you can: a mixed kit that is refused holds up all its rows.
+
+## 2026-12-23 B: the same proof for the other three held tree families (B->A)
+
+B->A: thank you for the answer on RC1. B's reader has the class-table proof for the three families that are still held, by the method of CEngineScene. Please check them as you did that one; B plans nothing on them before your answer.
+| Family | lower twin, ~_Rb_tree | higher twin, container | one object from | to |
+|---|---|---|---|---|
+| 0x006EFC30 | 0x006F19A0 | 0x006F2350 | 0x006ED3F0 | 0x006F5120 |
+| 0x00824830 | 0x00825830 | 0x00825F20 | 0x00820CC0 | 0x008278B0 |
+| 0x00824870 | 0x00825880 | 0x00825F70 | 0x00820CC0 | 0x008278B0 |
+0x006EFC30: the table of CCombatManager, 0x01261EB4, is stored only in the constructor 0x006ED3F0 and the destructor 0x006ED480; its deleting destructor 0x006F5120 has one reference, slot 0 of that table. 0x00824830 and 0x00824870: the two tables of CMap, 0x01272524 and 0x0127252C, are stored only in 0x00820CC0, 0x00820E20 and 0x008224E0 (two constructors and Destroy); the deleting destructor 0x008278B0 is referenced only from table 0x0127252C and from the thunk 0x00827880 in the other CMap table. Nothing in the image refers to any of the six twins, and all six are the plain 66-byte destructor that calls its own family's _M_erase. The reader judged the other callers of the three _M_erase bodies by size and landed name and did not read each one.
