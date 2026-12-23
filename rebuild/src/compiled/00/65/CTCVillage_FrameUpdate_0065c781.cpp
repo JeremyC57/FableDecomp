@@ -58,6 +58,9 @@ public:
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad54[0xc];
     CTCPhysicsBase* PhysicsTC;                  // +0x60
+    unsigned char _pad64[0x2d];
+    unsigned char Dead;                         // +0x91 bit 0 (engine/CThing.h: Dead)
+    bool IsDead() const { return (Dead & 1) != 0; }
     bool HasTC(long type) const { return m_present.test(type); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
     {
@@ -81,13 +84,16 @@ class CBaseObject;
 //   ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z at 0x004CC340 (was
 //   ?IS_THING_ALIVE_004cc340@@YI_NABUCBaseIntelligentPointer@@@Z) and ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_N...
 //   at 0x004AB8F0 (was ?IS_THING_ALIVE_Villager@@YI_NABUCBaseIntelligentPointer@@@Z; landed 0x00658EC3 already binds the PDB form).
+class CThingPlayerCreature : public CThing { };
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 class CThingAICreature;
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
 template <> bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing);   // 0x004CC340
 template <> bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThingAICreature> >(const CIntelligentPointer<CThingAICreature>& thing);   // 0x004AB8F0
 class CASoundBank { public:
@@ -127,7 +133,6 @@ class CTCLight { public:
     bool OnDuringDay;                           // +0x1c (descriptive)
     void SetActive(bool active);                // 0x006412B0
 };
-class CThingPlayerCreature : public CThing { };
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;       // 0x00487DC0
 };

@@ -1,0 +1,4 @@
+00a68060   RELOCATION_MATCH PASS   Uninitialise
+00a68250   WARN RELOC_ALIAS: _D3DXCreateVolumeTexture@36 -> 00bfeff2 is the import thunk 'D3DX9_25.DLL::D3DXCreateVolumeTexture'
+00a68250   RELOCATION_MATCH PASS   CreateTexture
+strict leaf + headers: 2 / 2 MATCH or RELOCATION_MATCH with PASS

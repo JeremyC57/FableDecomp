@@ -1,0 +1,7 @@
+HEAD	0047d21c (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	0047d78b (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	0064d6a8 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	00659164 (strong) v 0x0042AF3C (pickany): ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+HEAD	00659164 (strong) v 0x00512FE0 (pickany): ??$GetSubDef@VCVillagePeopleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillagePeopleDef@@@@@Z
+HEAD	00690480 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	00bfb590 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ

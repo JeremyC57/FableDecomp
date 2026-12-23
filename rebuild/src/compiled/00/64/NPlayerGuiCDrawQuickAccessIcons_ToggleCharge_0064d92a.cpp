@@ -41,12 +41,11 @@ class CTCInventory : public CTCBase { public:                   // RTTI .?AVCTCI
     CDefPointer<const CInventoryItemDef> GetQuickAccessItemDef(long buttonIndex) const;   // 0x00581DDB
 };
 
-// Same-TU body of IS_THING_ALIVE<CThingPlayerCreature*> 0x0043DBD0, as the landed same-TU siblings ClearSoundEffects 0x0064B668 and
-// Update 0x0064D6A8: VC7.1 then knows the reference is not kept, so the hero stays in ebx and a copy is bound in the frame.
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && !thing->IsDead();
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 class CGraphicDataBank; class CMainGameComponent; class CPlayerGui; class CWorld; class CEnginePrimitiveHandle;
 namespace NPlayerGui {

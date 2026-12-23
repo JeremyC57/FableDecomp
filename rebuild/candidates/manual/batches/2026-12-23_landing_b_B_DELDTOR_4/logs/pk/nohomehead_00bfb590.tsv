@@ -1,0 +1,10 @@
+??1CEnginePrimitiveHandle@@UAE@XZ
+??1CIVPrimitivePointer@@QAE@XZ
+??1CLocalDetailPrimitiveBase@@UAE@XZ
+??1CMovableResource@@UAE@XZ
+??CCIVPrimitivePointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?Clear@CIVPrimitivePointer@@QAEXXZ
+?DecRef@CIVCountedPointeeBase@@QAEXXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?GetRefCount@CIVPrimitivePointer@@QBEKXZ
+?RemoveReference@CIVCountedPointeeBase@@QAEXXZ

@@ -1,0 +1,11 @@
+0047d21c	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0047d78b	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0062cf90	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0064b668	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0064d6a8	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+00659164	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0065ac0e	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0065b0b4	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+0065c781	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+00690480	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+00896a30	?IsDead@CThingNative@@QBE_NXZ	listed: unbooked, unreached

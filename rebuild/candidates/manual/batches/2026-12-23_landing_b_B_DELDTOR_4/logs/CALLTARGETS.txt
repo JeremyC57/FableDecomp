@@ -1,0 +1,12 @@
+stand-in 0047d78b -> 00485aa7 ?erase@CComponentVector@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z | home self ?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NU
+stand-in 0047d78b -> 004855a3 ?clear@CGlobalList@@QAEXXZ | home self ?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISyste
+stand-in 0064d92a -> 00581ddb ?GetQuickAccessItemDef@CTCInventory@@QBE?AV?$CDefPointer@$$CBVCInvento | home self ?GetQuickAccessItemDef@CTCInventory@@QAE?AV?$CDefPointer@$$CBVCInvento
+stand-in 0065b0b4 -> 007e2780 ?OnVillageKilled@CTCInterface243@@QAEXXZ | home self ?M@C007e2780@@QAEXXZ
+stand-in 0065c781 -> 0065be32 ?ReleaseInvalidTasks@CTCVillage@@QAEXXZ | home self ?ReleaseMembers@CGuiControlComboBox_0065be32@@QAEXXZ
+stand-in 0065c781 -> 0065d55f ?IS_THING_ALIVE@@YI_NABQAVCThingSoundEmitter@@@Z | home self ??$IS_THING_ALIVE@PAVCThingSoundEmitter@@@@YI_NABQAVCThingSoundEmitter
+stand-in 00690480 -> 0047d6f2 ?IsListReceivingInputA@CTCInGameMenu@@QAE_NXZ | home self ?IsSaveComponentReceivingInput@CTCInGameMenu@@QAE_NXZ
+stand-in 00690480 -> 0047d6f2 ?IsListReceivingInputA@CTCInGameMenu@@QAE_NXZ | home self ?IsSaveComponentReceivingInput@CTCInGameMenu@@QAE_NXZ
+stand-in 00896a30 -> 004b0d30 ?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z | home self ?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z
+stand-in 00896a30 -> 004af610 ?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z | home self ?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z
+stand-in 00896a30 -> 004b0c80 ?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNat | home self ?GetActiveQuestCardFromScriptName@CQuestManager@@QBEPAVCThing@@ABVCCha
+CALLTARGETS B_DELDTOR_4: 262 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

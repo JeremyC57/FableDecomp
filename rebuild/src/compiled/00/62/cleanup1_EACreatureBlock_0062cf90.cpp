@@ -69,6 +69,7 @@ public:
     CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > Components;   // +0x44
     unsigned char      _pad54[0x91 - 0x54];
     unsigned char      DeadFlags;                           // +0x91 (bit 0: dead)
+    bool IsDead() const { return (DeadFlags & 1) != 0; }
     template <class T> FABLE_FORCEINLINE bool GetTC(T** out)
     {
         if (UsingComponents[T::INTERFACE_TYPE]) {
@@ -105,10 +106,9 @@ public:
 };
 class CThingPlayerCreature : public CThingCreatureBase { };
 
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0
-{
-    return thing && !(thing->DeadFlags & 1);
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
 
 class CCreatureActionBase {                                // retail sizeof 0xA8
 public:

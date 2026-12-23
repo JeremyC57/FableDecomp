@@ -1,0 +1,156 @@
+addr       parity           behav  name
+0047d21c   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047d21c   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047d21c   RELOCATION_MATCH PASS   CloseInGameMenuViaGameEvent
+0064b668   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0064b668   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0064b668   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0064b668   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0064b668   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+0064b668   RELOCATION_MATCH PASS   ClearSoundEffects
+00659164   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+00659164   RELOCATION_MATCH PASS   OnCreate
+0065c781   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CASoundBank (engine/CASoundBank.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+0065c781   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065c781   WARN RELOC_NAME: ?ReleaseInvalidTasks@CTCVillage@@QAEXXZ -> 0065be32 labelled 'CGuiControlComboBox_0065be32::ReleaseMembers'
+0065c781   RELOCATION_MATCH PASS   FrameUpdate
+00bfb590   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveRepeatedMesh (engine/CLocalDetailPrimitiveRepeatedMesh.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfb590   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bfb590   RELOCATION_MATCH PASS   ~CLocalDetailPrimitiveMeshZSpriteBatch
+
+WINS: 5
+  0047d21c RELOCATION_MATCH CTCInGameMenu::?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ
+  0064b668 RELOCATION_MATCH NPlayerGui::CDrawQuickAccessIcons::?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+  00659164 RELOCATION_MATCH CTCVillage::?OnCreate@CTCVillage@@UAEXXZ
+  0065c781 RELOCATION_MATCH CTCVillage::?FrameUpdate@CTCVillage@@UAEXXZ
+  00bfb590 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ
+addr       parity           behav  name
+0047d78b   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047d78b   WARN RELOC_NAME: ?g_UIList@@3UCGlobalList@@A -> 013b8a98 labelled 'std::list<NUISystem::CList *, std::allocator<NUISystem::CList *>> NUISystem::CList::GPreviousSelected'
+0047d78b   RELOCATION_MATCH PASS   CloseInGameMenu
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0064d6a8   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+0064d6a8   RELOCATION_MATCH PASS   Update
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ac0e   RELOCATION_MATCH PASS   BuildingContainsPlayer
+00690480   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00690480   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00690480   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+00690480   WARN RELOC_NAME: ?IsListReceivingInputA@CTCInGameMenu@@QAE_NXZ -> 0047d6f2 labelled 'CTCInGameMenu::IsSaveComponentReceivingInput'
+00690480   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 4
+  0047d78b RELOCATION_MATCH CTCInGameMenu::?CloseInGameMenu@CTCInGameMenu@@QAEXXZ
+  0064d6a8 RELOCATION_MATCH NPlayerGui::CDrawQuickAccessIcons::?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+  0065ac0e RELOCATION_MATCH CTCVillage::?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
+  00690480 RELOCATION_MATCH CInputProcessInGameMenu::?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addr       parity           behav  name
+0062cf90   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CTCBerserk (engine/CTCBerserk.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StartBlocking (engine/CCreatureAction_StartBlocking.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0062cf90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0062cf90   RELOCATION_MATCH PASS   EACreatureBlock
+0064d92a   WARN SHARED_HEADER_AVAILABLE CInventoryItemDef (engine/CInventoryItemDef.h)
+0064d92a   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0064d92a   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+0064d92a   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+0064d92a   RELOCATION_MATCH PASS   ToggleCharge
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065b0b4   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b0b4   WARN RELOC_NAME: ?OnVillageKilled@CTCInterface243@@QAEXXZ -> 007e2780 labelled '_global::SetMemberConst_007e2780'
+0065b0b4   RELOCATION_MATCH PASS   OnKill
+00896a30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00896a30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00896a30   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+00896a30   WARN RELOC_NAME: ?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z -> 004af610 labelled 'CQuestManager::IsQuestActive'
+00896a30   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+00896a30   RELOCATION_MATCH PASS   SetQuestCardObjective
+
+WINS: 4
+  0062cf90 RELOCATION_MATCH cleanup1::?EACreatureBlock@CWorld@@QAEXPBVCGameEvent@@@Z
+  0064d92a RELOCATION_MATCH NPlayerGui::CDrawQuickAccessIcons::?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z
+  0065b0b4 RELOCATION_MATCH CTCVillage::?OnKill@CTCVillage@@UAEXXZ
+  00896a30 RELOCATION_MATCH CGameScriptInterfaceMethods::?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z

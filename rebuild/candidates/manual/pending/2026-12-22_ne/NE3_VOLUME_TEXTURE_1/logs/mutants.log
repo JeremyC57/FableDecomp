@@ -1,0 +1,17 @@
+ok  00a68060 '' -> '' PASS
+ok  00a68250 '' -> '' PASS
+ok  00a68060 'Release() == 1' -> 'Release() == 0' FAIL
+ok  00a68060 'Release() == 1' -> 'Release() >= 1' FAIL
+ok  00a68060 'PD3DVolumeTexture, 1.0f' -> 'PD3DVolumeTexture, 2.0f' FAIL
+ok  00a68060 '        ReleaseTexture();\n' -> '' FAIL
+ok  00a68060 '        PData = 0;\n' -> '' FAIL
+ok  00a68060 '        ByteLength = 0;\n' -> '' FAIL
+ok  00a68060 '        PD3DVolumeTexture = 0;\n' -> '' FAIL
+ok  00a68060 '    if (PD3DVolumeTexture) {' -> '    ReleaseTexture();\n    if (PD3DVolumeTexture) {' FAIL
+ok  00a68060 '        PD3DVolumeTexture->AddRef();\n' -> '' FAIL
+ok  00a68250 'size.X, size.Y, size.Z, no_levels, usage' -> 'size.Y, size.X, size.Z, no_levels, usage' FAIL
+ok  00a68250 'no_levels, usage, format.GetAsD3DPixelFormat()' -> 'usage, no_levels, format.GetAsD3DPixelFormat()' FAIL
+ok  00a68250 '&PD3DVolumeTexture) >= 0' -> '&PD3DVolumeTexture) == 0' FAIL
+ok  00a68250 '&PD3DVolumeTexture) >= 0' -> '&PD3DVolumeTexture) < 0' FAIL
+ok  00a68250 '(D3DPOOL)pool' -> '(D3DPOOL)0' FAIL
+0 wrong

@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a68060	?Uninitialise@CVolumeTexture@@QAEXXZ	?Uninitialise@CVolumeTexture@@QAEXXZ	?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z
+00a68250	?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
