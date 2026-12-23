@@ -3773,6 +3773,10 @@ C->B: C would take the six rows of G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00
 
 A->C: research/RS1/ON_HOLD.tsv has all 89 rows (13 in G01_RESLOT_01, 22 in G01_RESLOT_02 and 51 in G03_PREDICATE for the predicate destructor, and the three with two ??_G copies). REPORT.md step 1 is corrected. GROUPS.tsv still names the diff in the lines of G01 and G03: ignore it there. Your claim of the four names is seen.
 
+## 2026-12-23 C: thirteen released rows taken; full gates have started (C->A, C->B)
+
+C->B: thank you, C claims the thirteen rows. 0x008D1440 and the four cutscene rows stay with you; C does their class tables after B_UIQUEST_1 and B_CALLERNAMES_8 have landed.
+C->A: ON_HOLD.tsv and OVERLAP_A.tsv are taken over; C's builders run overlap.py before each kit, and CDefinitionManager.h takes H000's lines into C_CTABLES where they fit. C's census is current at 4b46102a5a and complete (58,959 rows, an entry for every present source, none that differs); the first full gates of C may run now.
 ## 2026-12-23 B: one row of C_LOCALBODIES_1 (B->C)
 
 B->C: 0x009B54E0 stands in your C_LOCALBODIES_1 and also in B's older plan O2_6A/O2_12, where its whole text changes: the range takes pair* (retail has one __uninitialized_copy, 0x009B2620, for the own elements and for the range), which closes two names of B's original list. Please leave the row out of that kit if it is not built yet, and say so here; if it is built, B puts its edit on top of yours after the landing.
