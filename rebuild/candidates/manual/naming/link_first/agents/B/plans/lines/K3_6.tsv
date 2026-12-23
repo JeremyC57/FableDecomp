@@ -22,6 +22,7 @@ row	kind	address	old	new	note
 00aca5f0	source		00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp	<plans>/src3/QUADRICS/src/00aca5f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00aca5f0	test		00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0_test.cpp	unchanged	PASS
 00aca5f0	call	00ad4e20	?_M_insert_overflow@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV345@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV345@ABU__false_type@2@I_N@Z	evidence none; is the self
+00aca5f0	call	00ad14e0	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXPAU_Rb_tree_node_base@2@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@@Z	evidence none; is the self
 00ad1a00	self	00ad1a00	?UninitFillN_CElement72_00ad0100_00ad1a00@@YIPAUCElement72_00ad0100@@PAU1@KABU1@@Z	??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z	evidence none
 00ad1a00	source		00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp	<plans>/src3/QUADRICS/src/00ad1a00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00ad1a00	test		00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00_test.cpp	unchanged	PASS
@@ -80,9 +81,9 @@ row	kind	address	old	new	note
 00ad77f0	self	00ad77f0	??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z	??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z	same
 00ad77f0	source		00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0.cpp	<plans>/src3/QUADRICS/src/00ad77f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00ad77f0	test		00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0_test.cpp	unchanged	PASS
-00ad77f0	call	00ad3a10	??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABU01@@Z	evidence none; self of target: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
-00ad77f0	call	00ad4210	??0?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	evidence none; self of target: ??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABV01@@Z
-00ad77f0	call	00ad5920	??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@U?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABU01@@Z	??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABU01@@Z	evidence none; self of target: ??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$al
+00ad77f0	call	00ad3a10	??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00ad77f0	call	00ad4210	??0?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00ad77f0	call	00ad5920	??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@U?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABU01@@Z	??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
 00ad7c70	self	00ad7c70	(no line)	?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	evidence none
 00ad7c70	source		00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70.cpp	<plans>/src3/QUADRICS/src/00ad7c70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00ad7c70	test		00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70_test.cpp	unchanged	PASS
@@ -98,7 +99,7 @@ row	kind	address	old	new	note
 00ad7e80	call	00ad6b50	??$fill@UElement@N00ad7e80@@@N00ad7e80@@YIXPAUElement@0@0ABU10@@Z	??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABV12@@Z	evidence none; is the self
 00ad7e80	call	00ad4a70	??1Element@N00ad7e80@@QAE@XZ	??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ	evidence Ego_r+FableWin; self of target: none
 00ad7e80	call	00ad7c70	?_M_insert_overflow@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
-004cf810	stays_open	004cf810	split_unknown	stays: 00ae7150 binds ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z 00ad71b0 binds ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$al 008a0cb0 binds ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z	
+004cf810	move	004cf810	split_unknown	agree_std	
 00ac7ff0	move	00ac7ff0	split_fixable	agree_pdb	
 00ad0100	move	00ad0100	split_fixable	agree_pdb	
 00ad04a0	move	00ad04a0	split_unknown	agree_std	
@@ -111,15 +112,15 @@ row	kind	address	old	new	note
 00ad2e80	move	00ad2e80	standin	agree_std	
 00ad3a10	stays_open	00ad3a10	split_fixable	stays: 00513700 binds ??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator	
 00ad4100	move	00ad4100	split_unknown	agree_std	
-00ad4210	stays_open	00ad4210	split_fixable	stays: own self binds ??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@	
+00ad4210	move	00ad4210	split_fixable	agree_pdb	
 00ad4a70	move	00ad4a70	split_fixable	agree_pdb	
 00ad4d10	move	00ad4d10	split_unknown	agree_std	
 00ad4e20	move	00ad4e20	split_unknown	agree_std	
 00ad5030	move	00ad5030	split_unknown	agree_std	
-00ad5240	stays_open	00ad5240	split_unknown	stays: 00ad5e90 binds ?Detach_00ad5240@CTCCarryable@@QAEXI@Z 00ad71b0 binds ?_M_erase@?$_Rb_tree@KV?$pair@$$CBKVCContractionReference@Qu	
+00ad5240	stays_open	00ad5240	split_unknown	stays: 00ad5e90 binds ?Detach_00ad5240@CTCCarryable@@QAEXI@Z	
 00ad54f0	move	00ad54f0	split_unknown	agree_std	
 00ad5630	move	00ad5630	split_unknown	agree_std	
-00ad5920	stays_open	00ad5920	split_fixable	stays: own self binds ??0?$map@KVCContractionReference@QuadricOptimiserInternals@@	
+00ad5920	move	00ad5920	split_fixable	agree_pdb	
 00ad5ce0	move	00ad5ce0	split_fixable	agree_pdb	
 00ad62b0	move	00ad62b0	standin	agree_std	
 00ad62e0	move	00ad62e0	split_unknown	agree_std	

@@ -1,0 +1,90 @@
+row	kind	address	old	new	note
+00722c90	self	00722c90	?Copy_GenerationPos_00722c90@@YIPAUCGenerationPos@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@H@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00722c90	source		00/72/global_CopyGenerationPos00722c90_00722c90.cpp	<plans>/src1/00722c90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00722c90	test		00/72/global_CopyGenerationPos00722c90_00722c90_test.cpp	unchanged	PASS
+00769c00	self	00769c00	?Copy_StringStringThing_00769c00@@YIPAUSStringStringThing@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PBUAttackParticleAndEndPoints@@PAU1@H@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00769c00	source		00/76/global_CopyStringStringThing00769c00_00769c00.cpp	<plans>/src1/00769c00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00769c00	test		00/76/global_CopyStringStringThing00769c00_00769c00_test.cpp	unchanged	PASS
+007b5400	self	007b5400	??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+007b5400	source		00/7b/STL_copy_007b5400.cpp	<plans>/src1/007b5400.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b5400	test		00/7b/STL_copy_007b5400_test.cpp	unchanged	PASS
+007b5400	call	007b4f70	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z	evidence none; is the self
+007b5530	self	007b5530	(no line)	??$__copy_aux@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABU__false_type@0@@Z	evidence none
+007b5530	option_s		-	../src/compiled/00/7b/CTCGuard_OnSerialise_007b3760.cpp	thin row
+007b5530	source		00/7b/global_copyauxconstSPair8backinsertiteratordequeSPair8_007b5530.cpp	<plans>/src1/007b5530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b5530	test		00/7b/global_copyauxconstSPair8backinsertiteratordequeSPair8_007b5530_test.cpp	unchanged	PASS
+007b5530	call	007b5400	?__copy@@YI?AUback_insert_iterator_deque@@PBUSPair8@@0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+007b5560	self	007b5560	?copy@@YI?AUback_insert_iterator_deque@@PBUSPair8@@0U1@@Z	??$copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@@Z	evidence none
+007b5560	option_s		-	../src/compiled/00/7b/CTCGuard_OnSerialise_007b3760.cpp	thin row
+007b5560	source		00/7b/global_copyconstSPair8backinsertiteratordequeSPair8_007b5560.cpp	<plans>/src1/007b5560.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b5560	test		00/7b/global_copyconstSPair8backinsertiteratordequeSPair8_007b5560_test.cpp	unchanged	PASS
+007b5560	call	007b5400	?__copy@@YI?AUback_insert_iterator_deque@@PBUSPair8@@0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+007cf110	self	007cf110	(no line)	??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z	evidence Ego_r+FableWin
+007cf110	source		00/7c/CTCCreatureTintEffect_CTCCreatureTintEffect_007cf110.cpp	<plans>/src1/007cf110.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007cf110	test		00/7c/CTCCreatureTintEffect_CTCCreatureTintEffect_007cf110_test.cpp	unchanged	PASS
+007cf110	call	0077e580	?reserve@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXK@Z	?reserve@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin; is the self
+007cf110	call	007ce1f0	??$__copy@PAPAVCThing@@U?$back_insert_iterator@U?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@@@J@@YI?AU?$back_insert_iterator@U?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@@@PAPAVCThing@@0U0@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0084f130	self	0084f130	?Move_CountedPointer_0084f130@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0084f130	source		00/84/global_MoveCountedPointer0084f130_0084f130.cpp	<plans>/src1/0084f130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0084f130	test		00/84/global_MoveCountedPointer0084f130_0084f130_test.cpp	unchanged	PASS
+00722f30	self	00722f30	(no line)	??4?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin
+00722f30	source		00/72/stdvectorCTCSmokeGeneratorCGenerationPos_operator_00722f30.cpp	<plans>/src1/00722f30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00722f30	test		00/72/stdvectorCTCSmokeGeneratorCGenerationPos_operator_00722f30_test.cpp	unchanged	PASS
+0076b320	self	0076b320	(no line)	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none
+0076b320	source		00/76/stdvector_operator_0076b320.cpp	<plans>/src1/0076b320.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076b320	test		00/76/stdvector_operator_0076b320_test.cpp	unchanged	PASS
+0084f740	self	0084f740	(no line)	??4?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence FableWin
+0084f740	source		00/84/stdvectorCCountedPointerNCameraModesCSubComponentBase_operator_0084f740.cpp	<plans>/src1/0084f740.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0084f740	test		00/84/stdvectorCCountedPointerNCameraModesCSubComponentBase_operator_0084f740_test.cpp	unchanged	PASS
+007b3760	self	007b3760	(no line)	?OnSerialise@CTCGuard@@UAEXAAVCPersistContext@@_N@Z	evidence Ego_r+FableWin
+007b3760	source		00/7b/CTCGuard_OnSerialise_007b3760.cpp	<plans>/src1/007b3760.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b3760	test		00/7b/CTCGuard_OnSerialise_007b3760_test.cpp	unchanged	PASS
+007cdfe0	self	007cdfe0	(no line)	??0CTCBurntEffect@@QAE@AAVCThing@@@Z	evidence Ego_r+FableWin
+007cdfe0	source		00/7c/CTCBurntEffect_CTCBurntEffect_007cdfe0.cpp	<plans>/src1/007cdfe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007cdfe0	test		00/7c/CTCBurntEffect_CTCBurntEffect_007cdfe0_test.cpp	unchanged	PASS
+007ceb00	self	007ceb00	(no line)	??0CTCElectrocutedEffect@@QAE@AAVCThing@@@Z	evidence Ego_r+FableWin
+007ceb00	source		00/7c/CTCElectrocutedEffect_CTCElectrocutedEffect_007ceb00.cpp	<plans>/src1/007ceb00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007ceb00	test		00/7c/CTCElectrocutedEffect_CTCElectrocutedEffect_007ceb00_test.cpp	unchanged	PASS
+007b4f70	self	007b4f70	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z	evidence none
+007b4f70	source		00/7b/STLdequeCCrimeWaitingForBribe_Mpushbackauxv_007b4f70.cpp	<plans>/src1/007b4f70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b4f70	test		00/7b/STLdequeCCrimeWaitingForBribe_Mpushbackauxv_007b4f70_test.cpp	unchanged	PASS
+007b4f70	call	007b4980	?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXI_N@Z	?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI_N@Z	evidence none; is the self
+007b5270	self	007b5270	??4?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z	??4?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z	evidence FableWin
+007b5270	source		00/7b/STLbackinsertiteratordequeCCrimeWaitingForBribe_operator_007b5270.cpp	<plans>/src1/007b5270.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b5270	test		00/7b/STLbackinsertiteratordequeCCrimeWaitingForBribe_operator_007b5270_test.cpp	unchanged	PASS
+007b5270	call	007b4f70	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z	evidence none; is the self
+007b4980	self	007b4980	(no line)	?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI_N@Z	evidence none
+007b4980	source		00/7b/stddeque_Mreallocatemap_007b4980.cpp	<plans>/src1/007b4980.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007b4980	test		00/7b/stddeque_Mreallocatemap_007b4980_test.cpp	unchanged	PASS
+00722c90	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00769c00	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b5400	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b5530	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b5560	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007cf110	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0084f130	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00722f30	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0076b320	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0084f740	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b3760	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007cdfe0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007ceb00	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): 007ced40!
+007b4f70	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b5270	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007b4980	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0077e580	binding	0077e580	?reserve@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXK@Z		goes
+007b4980	binding	007b4980	?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXI_N@Z		goes
+007b4f70	binding	007b4f70	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z		goes
+007b5400	binding	007b5400	?__copy@@YI?AUback_insert_iterator_deque@@PBUSPair8@@0U1@ABUrandom_access_iterator_tag@@PAJ@Z		goes
+007ce1f0	binding	007ce1f0	??$__copy@PAPAVCThing@@U?$back_insert_iterator@U?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@@@J@@YI?AU?$back_insert_iterator@U?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@@@PAPAVCThing@@0U0@ABUrandom_access_iterator_tag@@PAJ@Z		goes
+00722c90	move	00722c90	split_unknown	agree_std	
+00769c00	move	00769c00	split_unknown	agree_std	
+0076b320	stays_open	0076b320	split_unknown	stays: 007674a0 binds ??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	
+0077e580	move	0077e580	split_fixable	agree_pdb	
+007b4980	move	007b4980	split_unknown	agree_std	
+007b5270	move	007b5270	agree_std	agree_pdb	
+007b5400	move	007b5400	split_unknown	agree_std	
+007b5530	move	007b5530	agree_unverified	agree_std	
+007b5560	move	007b5560	agree_unverified	agree_std	
+007ce1f0	move	007ce1f0	split_unknown	agree_std	
+0084f130	move	0084f130	split_unknown	agree_std	

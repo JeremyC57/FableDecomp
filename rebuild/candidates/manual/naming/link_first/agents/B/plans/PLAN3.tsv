@@ -189,8 +189,8 @@ address	class	right name	evidence	rows to change	header opt-in	sheet or drafts	k
 00c16950	S	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z	descriptive / gamecoda-sdk	00c16950 00c2d5e0	none	<lane>/LIBPK_WIDESTRING, PKAUTO, LIBPK_BANKRECORDS, PKCTR, PKCTR_FINDKEY, OPEN_00C37BD0	K3_11	1 all drafts of the sheet matched; 00c168b0 00c16900 are held by A
 00c17640	S	?Load@CProcessor_00c09110@@QAI_NPBGPAVCUnprovenPKObject_00c099f0@@PAUCBankLoadDesc_00c08d40@@@Z	descriptive / gamecoda-sdk	00c17640	none	<lane>/LIBPK_WIDESTRING, PKAUTO, LIBPK_BANKRECORDS, PKCTR, PKCTR_FINDKEY, OPEN_00C37BD0	K3_11	3 
 00c17740	S	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	descriptive / gamecoda-sdk	00c17740 00c17400	none	<lane>/LIBPK_WIDESTRING, PKAUTO, LIBPK_BANKRECORDS, PKCTR, PKCTR_FINDKEY, OPEN_00C37BD0	K3_11	2 
-00c18a80	E	open	-	00c18a80 00c18b20 00c18c00	none	-	K3_13	3 released by A; class and member name differ in the home and its two callers: one spelling for all three rows, not drafted HELD BY A: 00c18b20 00c18c00
-00c18ad0	E	open	-	00c18ad0 00c18b20 00c18c00	none	-	K3_13	3 released by A; class and member name differ in the home and its two callers: one spelling for all three rows, not drafted HELD BY A: 00c18b20 00c18c00
+00c18a80	E	open	-	00c18a80 00c18b20 00c18c00	none	-	A NE3_CONTAINERS_1	3 released by A; class and member name differ in the home and its two callers: one spelling for all three rows, not drafted HELD BY A: 00c18b20 00c18c00
+00c18ad0	E	open	-	00c18ad0 00c18b20 00c18c00	none	-	A NE3_CONTAINERS_1	3 released by A; class and member name differ in the home and its two callers: one spelling for all three rows, not drafted HELD BY A: 00c18b20 00c18c00
 00c19680	W	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z	see note	-	none	-	-	1 B_STRONG_31B
 00c26580	W	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	see note	-	none	-	-	1 B_STRONG_31; 00c123b0 is left (draft of sheet POOLEDRESOURCE matched)
 00c29580	W	?_Ufill@?$vector@VCUnprovenFillWord_00C29580@@V?$allocator@VCUnprovenFillWord_00C29580@@@std@@@std@@IAEPAVCUnprovenFillWord_00C29580@@PAV3@IABV3@@Z	see note	-	none	-	-	3 B_FILLN_1

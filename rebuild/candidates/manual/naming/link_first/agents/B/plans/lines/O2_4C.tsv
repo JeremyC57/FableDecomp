@@ -1,0 +1,21 @@
+row	kind	address	old	new	note
+0076bd70	self	0076bd70	?__destroy_aux@std@@YIXPAU?$CRetailVector@UParticleAndEndPoints@FableDestroy_0076bd70@@@FableDestroy_0076bd70@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none
+0076bd70	source		00/76/std_destroyaux_0076bd70.cpp	<plans>/src2/0076bd70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076bd70	test		00/76/std_destroyaux_0076bd70_test.cpp	unchanged	not run
+0076bdd0	self	0076bdd0	?__destroy_aux@std@@YIXPAU?$CRetailVector@UAttackParticleAndEndPoints@FableDestroy_0076bdd0@@@FableDestroy_0076bdd0@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none
+0076bdd0	source		00/76/std_destroyaux_0076bdd0.cpp	<plans>/src2/0076bdd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076bdd0	test		00/76/std_destroyaux_0076bdd0_test.cpp	unchanged	not run
+007674a0	self	007674a0	(no line)	?ClearAllParticleEffects@CTCObjectAugmentations@@AAEXXZ	evidence Ego_r+FableWin
+007674a0	source		00/76/CTCObjectAugmentations_ClearAllParticleEffects_007674a0.cpp	<plans>/src2/007674a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007674a0	test		00/76/CTCObjectAugmentations_ClearAllParticleEffects_007674a0_test.cpp	unchanged	not run
+007674a0	call	0076b1e0	??4?$vector@UParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	??4?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+007674a0	call	0076bd70	??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z	??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none; is the self
+007674a0	call	0076b320	??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; self of target: none
+007674a0	call	0076bdd0	??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z	??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none; is the self
+007677e0	self	007677e0	?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ	?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ	same
+007677e0	source		00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp	<plans>/src2/007677e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007677e0	test		00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0_test.cpp	unchanged	not run
+0076b1e0	move	0076b1e0	split_unknown	agree_std	
+0076b320	move	0076b320	split_unknown	agree_std	
+0076bd70	move	0076bd70	split_unknown	agree_std	
+0076bdd0	move	0076bdd0	split_unknown	agree_std	
