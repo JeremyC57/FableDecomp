@@ -3181,3 +3181,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00471a09	naming	claimed	plan K1_3 of the original lists: home of CAnimationEntry::operator= on the shared header
 2026-12-23	B	rebuild/include/engine/CTCInventoryAbilities.h	naming	claimed	plan K1_5: add-only opt-in, declarations only
 2026-12-23	B	rebuild/include/engine/CCategory.h	naming	claimed	plan K1_5: add-only opt-in, declarations only
+2026-12-23	B	00624c90	naming	claimed	plan K1_4 of the original lists
