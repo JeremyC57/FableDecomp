@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c33120   RELOCATION_MATCH PASS   ~CVtable_012b4f74
+
+WINS: 1
+  00c33120 RELOCATION_MATCH CVtable_012b4f74::??1CVtable_012b4f74@@UAE@XZ
+addr       parity           behav  name
+012142d0   RELOCATION_MATCH PASS   Unwind@012142d0
+
+WINS: 1
+  012142d0 RELOCATION_MATCH _global::Unwind@012142d0

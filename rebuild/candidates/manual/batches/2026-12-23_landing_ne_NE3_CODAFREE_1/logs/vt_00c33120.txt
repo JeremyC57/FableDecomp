@@ -1,0 +1,5 @@
+00c33120.obj ??_7CVtable_012b4f74@@6B@ retail 012b4f74 slots 2 BAD notes 0
+  BOUND 012b4f74 from the landed bindings; stored by the instruction at 00c3313d, 00c3c3b8
+  0 BAD 00c33170 ??_ECVtable_012b4f74@@UAEPAXI@Z want ?VecDel@T@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00c3c4e0 is a manifest function start
+GATE2 BAD
