@@ -1,0 +1,10 @@
+006fe780.obj ??_7CAIGameCameraBase@@6B@ retail 0125c1f4 slots 1 BAD notes 0
+  0 BAD 00bfea08 ?v00@CAIGameCameraBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+006fe780.obj ??_7CGameCameraBase@@6B@ retail 01264a8c slots 2 BAD notes 1
+  0 BAD 006fdd60 ?v00@CAIGameCameraBase@@UAEXXZ want ?Update@CGameCameraBase@@UAEXXZ
+  1 BAD 006fd5e0 ??_ECGameCameraBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (59; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 006fd4e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
+GATE2 BAD

@@ -1,12 +1,12 @@
 // CTCCreatureOpinionOfHero::~CTCCreatureOpinionOfHero() -- destructor: the unknown-threat intelligent pointer, the transient offsets, the 92 known-deed lists, the pending deeds, the relative-opinion and three mask vectors, the two def pointers, then CTCBase
-// Leaf: ??1CTCCreatureOpinionOfHero
+// Leaf: ??1CTCCreatureOpinionOfHero@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006866F0, 222 bytes; called only from the deleting destructor 0x006866D0 (vtable
 //   0x0125BC3C slot 0 = CTCCreatureOpinionOfHero, rtti-vtables.tsv).
 // Label correction: the catalog's "CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase" is propagated; the
 //   vtable that reaches this body is CTCCreatureOpinionOfHero's.
-// Callees: ~CBaseIntelligentPointer 0x00A01C10 (PUnknownThreatOpinionSource), the out-of-line list dtors 0x00450DAB
-//   (TransientOffsets) and 0x0042AB73 (PendingDeeds; both size-optimised copies whose manifest label "OnReadFinished" is
+// Callees: ~CBaseIntelligentPointer 0x00A01C10 (PUnknownThreatOpinionSource), the out-of-line list base destructors 0x00450DAB
+//   (~_List_base<COpinionTransientOffset>, TransientOffsets) and 0x0042AB73 (PendingDeeds; both size-optimised copies whose manifest label "OnReadFinished" is
 //   propagated), free 0x00BFEA14, the def pointees' slot 1 (+4, destroy), ~CTCBase 0x00686830 (tail jump).
 // Layout (retail; Ego_r.pdb / engine/CTCCreatureOpinionOfHero.h agree up to +0x24, then the retail containers are 12-byte
 //   vectors and 4-byte lists): PDef +0x1c, PPersonalityDef +0x20, AttitudeMask +0x24, ReactionMask +0x30, DeedMask +0x3c,
@@ -49,10 +49,7 @@ template <class _Tp> class allocator;
 template <class _Tp, class _Alloc> class _List_base { public: void* _M_node; ~_List_base(); };   // ~ 0x0042AB73 for long
 template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
 }
-struct CTransientOffsetList {                          // list<COpinionTransientOffset>
-    void* _M_node;
-    ~CTransientOffsetList();                           // 0x00450DAB
-};
+class COpinionTransientOffset;
 
 template <class T> struct SPodVector {                 // STLport vector of a POD element (12 bytes)
     T* _M_start;
@@ -111,7 +108,7 @@ struct __declspec(novtable) CTCCreatureOpinionOfHero : CTCBase {   // vtable 0x0
     std::list<long>        PendingDeeds;              // +0x54
     long                    LastFrameAppliedDeedEffect[92];   // +0x58
     CLongList               KnownDeeds[92];            // +0x1c8
-    CTransientOffsetList    TransientOffsets;          // +0x338
+    std::list<COpinionTransientOffset> TransientOffsets;   // +0x338, ~_List_base 0x00450DAB
     long                    ForcedAttitude;            // +0x33c
     bool                    InteractedFlag;            // +0x340
     bool                    GreetedFlag;               // +0x341

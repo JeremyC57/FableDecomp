@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	0053c9bc	agree_pdb	->	agree_std	1	??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+MOVE	00558aa0	split_unknown	->	agree_descriptive	1	??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+MOVE	005bb190	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAEXXZ
+MOVE	005bb5ae	split_unknown	->	agree_descriptive	1	??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ
+MOVE	005f8197	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
+MOVE	005f8908	split_unknown	->	agree_descriptive	1	??1?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ
+MOVE	006153c0	split_fixable	->	agree_std	1	??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ
+MOVE	0065e503	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXXZ
+MOVE	0065e567	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXXZ
+MOVE	0065f1c8	split_unknown	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@XZ
+MOVE	0065f1fa	split_unknown	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ
+MOVE	0065f22c	split_unknown	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@XZ
+MOVE	0065f300	split_unknown	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@XZ
+MOVE	0065fe69	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ
+MOVE	006605fa	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@XZ
+MOVE	00660611	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@XZ
+MOVE	00660628	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@XZ
+MOVE	0066063f	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@XZ
+MOVE	00660656	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@XZ
+MOVE	0066066d	split_unknown	->	agree_std	1	??1?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@XZ
+MOVE	007e6dc0	split_fixable	->	agree_descriptive	1	??1?$_List_base@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ
+MOVE	00936910	agree_pdb	->	agree_std	1	??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+MOVE	00a16cb0	agree_pdb	->	agree_std	1	??1?$_List_base@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+MOVE	00a17570	split_fixable	->	agree_std	1	??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,13 +1,9 @@
-// std::list<CThingDeadCreature*>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
-// Leaf: ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00936910, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
-// Name (LF3 link-first, 2026-12-19): the landed caller 0x00936C70 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
-//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
-//   (55 byte-identical list destructors, a strong duplicate).
-// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
-//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
+// std::_List_base<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
+// Leaf: ??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00936910, 62 bytes, thiscall.
+// Element type: the local list of CAIStateGroup_MinionReactToCorpse::Update 0x00936C70, which calls it.
+// Model: explicit instantiation of the shared header (as the landed 0x00436900).
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
 #include "stlport/fable_containers.h"
 class CThingDeadCreature;
-template std::list<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~list();
+template std::_List_base<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~_List_base();

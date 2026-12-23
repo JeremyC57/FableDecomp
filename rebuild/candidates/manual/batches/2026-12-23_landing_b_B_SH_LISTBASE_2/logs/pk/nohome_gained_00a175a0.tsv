@@ -1,0 +1,10 @@
+??0?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@std@@QAE@XZ
+??0?$allocator@VCNavQuadTreeMap@@@std@@QAE@XZ
+??0?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@1@@Z
+??0?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@ABV?$allocator@VCNavQuadTreeMap@@@1@@Z
+??1?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@std@@QAE@XZ
+??1?$allocator@VCNavQuadTreeMap@@@std@@QAE@XZ
+??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+??0CNavigatorManager@@QAE@XZ
+??0CNavigatorQueueManager@@QAE@XZ

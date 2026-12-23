@@ -1,0 +1,52 @@
+addr       parity           behav  name
+005bb5ae   RELOCATION_MATCH PASS   ~_List_base
+0065f1fa   RELOCATION_MATCH PASS   ~_List_base
+006866f0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006866f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006866f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006866f0   RELOCATION_MATCH PASS   ~CTCCreatureOpinionOfHero
+008faa80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008faa80   RELOCATION_MATCH PASS   DoCreatureEvasion
+
+WINS: 4
+  005bb5ae RELOCATION_MATCH std::??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ
+  0065f1fa RELOCATION_MATCH std::??1?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ
+  006866f0 RELOCATION_MATCH CTCCreatureOpinionOfHero::??1CTCCreatureOpinionOfHero@@UAE@XZ
+  008faa80 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ
+addr       parity           behav  name
+005f8908   RELOCATION_MATCH PASS   ~_List_base
+0065f300   RELOCATION_MATCH PASS   ~_List_base
+006fe780   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+006fe780   WARN SHARED_HEADER_AVAILABLE CGameCameraBase (engine/CGameCameraBase.h)
+006fe780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a175a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CNavigatorQueueManager (engine/CNavigatorQueueManager.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a175a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  005f8908 RELOCATION_MATCH std::??1?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ
+  0065f300 RELOCATION_MATCH std::??1?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@XZ
+  006fe780 RELOCATION_MATCH CGameCameraBase::??_GCGameCameraBase@@UAEPAXI@Z
+  00a175a0 RELOCATION_MATCH CNavigatorManager::??_GCNavigatorManager@@UAEPAXI@Z
+addr       parity           behav  name
+0065b598   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b598   WARN RELOC_NAME: ??1CCreaturePointerList@@QAE@XZ -> 00512890 labelled '_global::StdList_Dtor_00512890'
+0065b598   RELOCATION_MATCH PASS   ~CTCVillage
+00660611   RELOCATION_MATCH PASS   ~_List_base
+007e7030   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e7030   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007e7030   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007e7030   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+007e7030   WARN SHARED_HEADER_AVAILABLE CTCOracleMinigame (engine/CTCOracleMinigame.h)
+007e7030   RELOCATION_MATCH PASS   ~CTCOracleMinigame
+
+WINS: 3
+  0065b598 RELOCATION_MATCH CTCVillage::??1CTCVillage@@UAE@XZ
+  00660611 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@XZ
+  007e7030 RELOCATION_MATCH CTCOracleMinigame::??1CTCOracleMinigame@@UAE@XZ

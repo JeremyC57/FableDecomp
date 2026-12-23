@@ -1,18 +1,10 @@
-#pragma optimize("s",on)
-// Leaf: ?Clear@List@@QAEXXZ
-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
-struct Node { Node* next; Node* prev; };
-struct List { Node* head; void Clear(); };
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void List::Clear() {
-    Node* n = this->head->next;
-    while (n != this->head) {
-        Node* cur = n;
-        n = n->next;
-        free(cur);
-    }
-    this->head->next = this->head;
-    this->head->prev = this->head;
-}
+// std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear() -- STLport 4.6 _list.c: free every node, then relink the sentinel to itself
+// Leaf: ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005F8197, thiscall; size TU
+// Identity: its caller 0x005F8908 is ~_List_base<EHeroAbility>, the name the landed 0x005F1B10 binds.
+// Model: explicit instantiation of the shared header.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/EHeroAbility.h"
+#include "stlport/fable_containers.h"
+template void std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear();

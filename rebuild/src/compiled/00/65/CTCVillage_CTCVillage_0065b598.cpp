@@ -27,6 +27,8 @@
 //   instead of emitting its own /Os copies of ~_Rb_tree / _M_erase (pick-any NEQ at 0x004AC140 / 0x004A9CB0 otherwise).
 // B_LISTSWAP_1 (2026-12-22): CThingPointerList (VillageTorches, VillageHorns, VillageGates, VillageCages, VillageCampfires, VillageDummies) is the shared STLport
 //   list; its six destructor calls bind ~_List_base 0x004B8940 (was the stand-in ??1CThingPointerList@@QAE@XZ).
+// The other list members are the shared STLport list too: each destructor call binds ~_List_base of its element type (were the stand-ins ??1CMarkerPointerList and
+//   eight like it). VillagePeople keeps its own model.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 class CTCBase;
@@ -68,6 +70,8 @@ class CTCVillageMember { public:
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
 
 struct SPersonNode {                            // STLport list node: next, prev, value
     SPersonNode* _M_next;
@@ -76,20 +80,22 @@ struct SPersonNode {                            // STLport list node: next, prev
 };
 
 typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;                  // ~_List_base 0x004B8940
-struct CMarkerPointerList         { void* _M_node; ~CMarkerPointerList(); };         // 0x0065F300 list<CIntelligentPointer<CThingMarker>>
-struct CCrateTaskList             { void* _M_node; ~CCrateTaskList(); };             // 0x0066066D list<CCountedPointer<CVillageTaskCarryCrate>>
-struct CSecuritySweepTaskList     { void* _M_node; ~CSecuritySweepTaskList(); };     // 0x00660656 list<CCountedPointer<CVillageTaskSecuritySweep>>
-struct CCropTaskList              { void* _M_node; ~CCropTaskList(); };              // 0x0066063F list<CCountedPointer<CVillageTaskPickCrops>>
-struct CPatrolTaskList            { void* _M_node; ~CPatrolTaskList(); };            // 0x00660628 list<CCountedPointer<CVillageTaskPatrol>>
-struct CHornTaskList              { void* _M_node; ~CHornTaskList(); };              // 0x00660611 list<CCountedPointer<CVillageTaskHorn>>
-struct CTorchTaskList             { void* _M_node; ~CTorchTaskList(); };             // 0x006605FA list<CCountedPointer<CVillageTaskTorch>>
-struct CTrackNodePointerList      { void* _M_node; ~CTrackNodePointerList(); };      // 0x0065F22C list<CIntelligentPointer<CThingTrackNode>>
-struct CObjectPointerList         { void* _M_node; ~CObjectPointerList(); };         // 0x0065F1FA list<CIntelligentPointer<CThingObject>>
+class CThingMarker; class CThingTrackNode; class CThingObject; class CThingBuilding;
+class CVillageTaskCarryCrate; class CVillageTaskSecuritySweep; class CVillageTaskPickCrops; class CVillageTaskPatrol; class CVillageTaskHorn; class CVillageTaskTorch;
+typedef std::list<CIntelligentPointer<CThingMarker> > CMarkerPointerList;                     // ~_List_base 0x0065F300
+typedef std::list<CCountedPointer<CVillageTaskCarryCrate> > CCrateTaskList;                   // ~_List_base 0x0066066D
+typedef std::list<CCountedPointer<CVillageTaskSecuritySweep> > CSecuritySweepTaskList;        // ~_List_base 0x00660656
+typedef std::list<CCountedPointer<CVillageTaskPickCrops> > CCropTaskList;                     // ~_List_base 0x0066063F
+typedef std::list<CCountedPointer<CVillageTaskPatrol> > CPatrolTaskList;                      // ~_List_base 0x00660628
+typedef std::list<CCountedPointer<CVillageTaskHorn> > CHornTaskList;                          // ~_List_base 0x00660611
+typedef std::list<CCountedPointer<CVillageTaskTorch> > CTorchTaskList;                        // ~_List_base 0x006605FA
+typedef std::list<CIntelligentPointer<CThingTrackNode> > CTrackNodePointerList;               // ~_List_base 0x0065F22C
+typedef std::list<CIntelligentPointer<CThingObject> > CObjectPointerList;                     // ~_List_base 0x0065F1FA
+typedef std::list<CIntelligentPointer<CThingBuilding> > CBuildingPointerList;                 // ~_List_base 0x0065F1C8
 struct CCreaturePointerList {                   // list<CIntelligentPointer<CThingAICreature>>
     SPersonNode* _M_node;
     ~CCreaturePointerList();                    // 0x00512890
 };
-struct CBuildingPointerList       { void* _M_node; ~CBuildingPointerList(); };       // 0x0065F1C8 list<CIntelligentPointer<CThingBuilding>>
 
 struct CDefPointee {
     virtual void v00();

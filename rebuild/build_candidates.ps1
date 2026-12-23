@@ -43116,14 +43116,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bb5ae'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5b/CActiveFile_OnReadFinished_005bb5ae.cpp'
         TestSource = '00/5b/CActiveFile_OnReadFinished_005bb5ae_test.cpp'
         PassPattern = 'OK_005bb5ae'
     }
     [pscustomobject]@{
         Address = '005f8908'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5f/CActiveFile_OnReadFinished_005f8908.cpp'
         TestSource = '00/5f/CActiveFile_OnReadFinished_005f8908_test.cpp'
         PassPattern = 'OK_005f8908'
@@ -43137,7 +43137,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f1fa'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/CActiveFile_OnReadFinished_0065f1fa.cpp'
         TestSource = '00/65/CActiveFile_OnReadFinished_0065f1fa_test.cpp'
         PassPattern = 'OK_0065f1fa'
@@ -43151,7 +43151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f300'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/CActiveFile_OnReadFinished_0065f300.cpp'
         TestSource = '00/65/CActiveFile_OnReadFinished_0065f300_test.cpp'
         PassPattern = 'OK_0065f300'
@@ -43165,7 +43165,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00660611'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_00660611.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_00660611_test.cpp'
         PassPattern = 'OK_00660611'
@@ -46407,7 +46407,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a17570'
-        Module = 'std::list<CNavQuadTreeMap,std::allocator<CNavQuadTreeMap>>'
+        Module = 'std'
         Source = '00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp'
         TestSource = '00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp'
         PassPattern = '00a17570_TEST PASS'
@@ -74422,7 +74422,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8197'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp'
         TestSource = '00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197_test.cpp'
         PassPattern = 'PASS_005f8197'
@@ -84400,7 +84400,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c9bc'
-        Module = 'std::list<NUISystem::CList*>'
+        Module = 'std'
         Source = '00/53/stdlist_list_0053c9bc.cpp'
         TestSource = '00/53/stdlist_list_0053c9bc_test.cpp'
         PassPattern = '0053c9bc_TEST PASS'
@@ -87791,7 +87791,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006153c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/61/CGuiControlTreePane_SortTreeRecursively_006153c0.cpp'
         TestSource = '00/61/CGuiControlTreePane_SortTreeRecursively_006153c0_test.cpp'
         PassPattern = 'PASS_006153c0'
@@ -88001,7 +88001,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00936910'
-        Module = 'std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>'
+        Module = 'std'
         Source = '00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910.cpp'
         TestSource = '00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910_test.cpp'
         PassPattern = 'PASS_00936910'
@@ -88036,7 +88036,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a16cb0'
-        Module = 'std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>'
+        Module = 'std'
         Source = '00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0.cpp'
         TestSource = '00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0_test.cpp'
         PassPattern = 'PASS_00a16cb0'

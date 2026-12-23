@@ -1,0 +1,4 @@
+006fe780 no-home debt copy changed: ??0CGameCameraBase@@QAE@XZ
+00a175a0 no-home debt copy changed: ??0CNavigatorManager@@QAE@XZ
+00a175a0 no-home debt copy changed: ??0CNavigatorQueueManager@@QAE@XZ
+01229260 no-home debt copy changed: ??0?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@ABV?$allocator@PAVCTCBase@@@1@@Z

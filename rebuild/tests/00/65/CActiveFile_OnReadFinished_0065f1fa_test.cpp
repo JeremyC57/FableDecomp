@@ -1,37 +1,39 @@
+// Behaviour test for 0x0065F1FA std::_List_base<CIntelligentPointer<CThingObject> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
 #include <stdio.h>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+class CThingObject;
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 
-struct CActiveFile {
-    void* buf;
-    int helper_called;
-};
-
-static int g_freed = 0;
-static void* g_last_free = 0;
-
-static void Helper_65f1fa(CActiveFile* self) { self->helper_called = 1; }
-static void my_free(void* p) { g_freed++; g_last_free = p; }
-
-static void OnReadFinished_65f1fa(CActiveFile* self)
+static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
+static void* g_freed = 0;
+static void* g_cleared = 0;
+// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
+extern "C" void __cdecl free(void* p)
 {
-    Helper_65f1fa(self);
-    void* p = self->buf;
-    if (p)
-        my_free(p);
+    if (g_armed) { g_freed = p; ++g_frees; }
 }
+typedef std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > > CListBase;
+template<> void std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
 
-int main()
+int main(void)
 {
-    int dummy = 0;
-    CActiveFile a; a.buf = &dummy; a.helper_called = 0;
-    OnReadFinished_65f1fa(&a);
-    if (!a.helper_called) { printf("FAIL helper\n"); return 1; }
-    if (g_freed != 1 || g_last_free != &dummy) { printf("FAIL free\n"); return 1; }
-
-    CActiveFile b; b.buf = 0; b.helper_called = 0;
-    OnReadFinished_65f1fa(&b);
-    if (!b.helper_called) { printf("FAIL helper2\n"); return 1; }
-    if (g_freed != 1) { printf("FAIL nofree\n"); return 1; }
-
-    printf("OK_0065f1fa\n");
-    return 0;
+    static std::_List_node_base head;
+    head._M_next = head._M_prev = &head;
+    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
+    storage = 0; g_clears = g_frees = 0;
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    ok = ok && g_clears == 1 && g_frees == 0;
+    printf(ok ? "OK_0065f1fa\n" : "FAIL_%d_%d\n", g_clears, g_frees);
+    return ok ? 0 : 1;
 }

@@ -1,0 +1,4 @@
+stand-in 0065b598 -> 00512890 ??1CCreaturePointerList@@QAE@XZ | home self ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+stand-in 00936c70 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+stand-in 00a175a0 -> 00a37360 ??1CClassFactory@@MAE@XZ | home self ??1CClassFactory@@UAE@XZ
+CALLTARGETS B_SH_LISTBASE_2: 155 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 3 funclet rows left out

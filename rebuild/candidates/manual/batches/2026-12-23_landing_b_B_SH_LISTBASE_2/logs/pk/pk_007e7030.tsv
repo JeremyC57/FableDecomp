@@ -1,0 +1,4 @@
+# leaf ??1CTCOracleMinigame@@UAE@XZ  source_a=yes  
+NOHOME_EQ	NOHOME_EQ	007e6fc0	nohome	pickany	5	-	n	n	??1?$list@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ
+EQ	EQ	007e6bd0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCOracleMinigameDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?Destroy_CTCOracleMinigame@@YAXPAVCTCOracleMinigame@@@Z

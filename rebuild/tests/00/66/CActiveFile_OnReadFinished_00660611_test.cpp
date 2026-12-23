@@ -1,28 +1,37 @@
-#include <stdlib.h>
+// Behaviour test for 0x00660611 std::_List_base<CCountedPointer<CVillageTaskHorn> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
 #include <stdio.h>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+class CVillageTaskHorn;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
 
-struct CActiveFile {
-    void* buf;
-};
+static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
+static void* g_freed = 0;
+static void* g_cleared = 0;
+// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
+extern "C" void __cdecl free(void* p)
+{
+    if (g_armed) { g_freed = p; ++g_frees; }
+}
+typedef std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > > CListBase;
+template<> void std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
 
-static int g_helper_called = 0;
-extern "C" void __fastcall Helper_660611(CActiveFile* self) { g_helper_called++; }
-
-void __fastcall OnReadFinished_660611(CActiveFile* self);
-
-int main() {
-    CActiveFile a;
-    a.buf = malloc(64);
-    g_helper_called = 0;
-    OnReadFinished_660611(&a);
-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
-
-    CActiveFile b;
-    b.buf = 0;
-    g_helper_called = 0;
-    OnReadFinished_660611(&b);
-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
-
-    printf("OK_00660611\n");
-    return 0;
+int main(void)
+{
+    static std::_List_node_base head;
+    head._M_next = head._M_prev = &head;
+    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
+    storage = 0; g_clears = g_frees = 0;
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    ok = ok && g_clears == 1 && g_frees == 0;
+    printf(ok ? "OK_00660611\n" : "FAIL_%d_%d\n", g_clears, g_frees);
+    return ok ? 0 : 1;
 }

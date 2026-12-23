@@ -1,0 +1,13 @@
+# leaf ??_GCNavigatorManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@ABV?$allocator@VCNavQuadTreeMap@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCNavQuadTreeMap@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCNavQuadTreeMap@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CNavigatorQueueManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CNavigatorQueueManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CNavigatorManager@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?MakeOne@?A0x8d817a62@@YAPAXXZ

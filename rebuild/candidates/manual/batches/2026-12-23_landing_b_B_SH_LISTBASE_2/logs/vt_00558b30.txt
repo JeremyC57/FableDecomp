@@ -1,0 +1,17 @@
+00558b30.obj ??_7CKeyRedefiner@NUISystem@@6BCComponentRoot_00558b30@1@@ retail 0124adbc slots 1 BAD notes 0
+  BOUND 0124adbc from the landed bindings; stored by the instruction at 00558550, 005585e0, 00558663
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558b30 ??_ECKeyRedefiner@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055acb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 150, 1 emitted (our table is short)
+00558b30.obj ??_7CKeyRedefiner@NUISystem@@6BCGuiControl_00558b30@1@@ retail 0124ad98 slots 1 BAD notes 0
+  BOUND 0124ad98 from the landed bindings; stored by the instruction at 00558556, 005585e6, 00558669
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558b10 ??_ECKeyRedefiner@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00557eb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00558b30.obj ??_7CKeyRedefiner@NUISystem@@6BCHoverable_00558b30@1@@ retail 0124ad90 slots 1 OK notes 0
+  BOUND 0124ad90 from the landed bindings; stored by the instruction at 0055855d, 005585ed, 00558670
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558b20 ??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z ??_G by name
+GATE2 BAD

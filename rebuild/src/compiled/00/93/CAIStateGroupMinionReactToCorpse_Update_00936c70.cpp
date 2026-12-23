@@ -61,7 +61,7 @@
 #define FABLE_RETAIL_C2DBOXI_GETWIDTH
 #define FABLE_RETAIL_C2DBOXI_GETHEIGHT
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<CThingDeadCreature*> 0x00936910, called with a visible body
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/CDefClassBase.h"
@@ -84,18 +84,6 @@ class CTCMapwho;
 #include "engine/CAIBrain.h"
 #include "engine/CCreatureAction_OrderSecuritySweep.h"
 #include "engine/ThingAlive.h"
-
-// Inline-budget: native calls the complete list destructor at 0x00936910.
-// The visible STLport body preserves the lifetime and alias analysis of the original TU.
-template<> inline
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
-std::list<CThingDeadCreature*>::~list()
-{
-    this->clear();
-    this->_M_node.deallocate(this->_M_node._M_data, 1);
-}
 
 const float DISTANCE_FROM_CORPSE_TO_NOTICE_IT = 5.0f;
 const float PROXIMITY_TO_LOOK_AT_BODY = 2.0f;

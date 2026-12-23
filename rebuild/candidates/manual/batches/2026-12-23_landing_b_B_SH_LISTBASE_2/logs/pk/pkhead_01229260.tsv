@@ -1,0 +1,16 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCTCBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCTCBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAEPAU?$_List_node@PAVCTCBase@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAEXPAU?$_List_node@PAVCTCBase@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCBase@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCBase@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCBase@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCTCBase@@@std@@@1@PAU?$_List_node@PAVCTCBase@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@ABV?$allocator@PAVCTCBase@@@1@@Z
+EQ	EQ	004cc220	b,c	pickany	62	62	n	y	??1?$_List_base@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@ABV?$allocator@PAVCTCBase@@@1@@Z
+NEQ	NEQ	004cc220	a,b	pickany	5	62	y	y	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	31	-	n	n	_$E1

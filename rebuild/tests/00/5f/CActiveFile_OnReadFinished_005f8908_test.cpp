@@ -1,48 +1,35 @@
+// Behaviour test for 0x005F8908 std::_List_base<EHeroAbility>::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
 #include <stdio.h>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/EHeroAbility.h"
+#include "stlport/fable_containers.h"
 
-struct CActiveFile {
-    void* buf;
-};
-
-static int g_pre_called = 0;
-static void* g_freed = (void*)0;
-
-extern "C" void __fastcall CActiveFile_PreRead_005f8197(CActiveFile* self) {
-    g_pre_called = 1;
-    (void)self;
-}
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
+static void* g_freed = 0;
+static void* g_cleared = 0;
+// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
 extern "C" void __cdecl free(void* p)
 {
-    if (!g_free_hook) return;
-    g_freed = p;
+    if (g_armed) { g_freed = p; ++g_frees; }
 }
+typedef std::_List_base<EHeroAbility, std::allocator<EHeroAbility> > CListBase;
+template<> void std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
 
-void __fastcall OnReadFinished(CActiveFile* self);
-
-int main() {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    int mk = 0;
-    int slot = 0;
-    void* bufptr = (void*)(&slot);
-
-    /* case 1: non-null buffer -> pre called, freed */
-    CActiveFile a;
-    a.buf = bufptr;
-    g_pre_called = 0;
-    g_freed = (void*)0;
-    OnReadFinished(&a);
-    if (g_pre_called == 1 && g_freed == bufptr) mk++;
-
-    /* case 2: null buffer -> pre called, NOT freed */
-    CActiveFile b;
-    b.buf = (void*)0;
-    g_pre_called = 0;
-    g_freed = (void*)1;
-    OnReadFinished(&b);
-    if (g_pre_called == 1 && g_freed == (void*)1) mk++;
-
-    if (mk == 2) printf("OK_005f8908\n");
-    else printf("FAIL %d\n", mk);
-    return 0;
+int main(void)
+{
+    static std::_List_node_base head;
+    head._M_next = head._M_prev = &head;
+    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
+    storage = 0; g_clears = g_frees = 0;
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    ok = ok && g_clears == 1 && g_frees == 0;
+    printf(ok ? "OK_005f8908\n" : "FAIL_%d_%d\n", g_clears, g_frees);
+    return ok ? 0 : 1;
 }

@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCThingMarker@@@std@@U12@V?$allocator@U?$_List_node@PAVCThingMarker@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCThingMarker@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCThingMarker@@@std@@@std@@QAEXPAU?$_List_node@PAVCThingMarker@@@2@I@Z

@@ -1,0 +1,36 @@
+addr       parity           behav  name
+0053c9bc   RELOCATION_MATCH PASS   ~_List_base
+005fbd90   RELOCATION_MATCH PASS   TeleportHeroToGuild
+00936c70   RELOCATION_MATCH PASS   Update
+0121a6ac   WARN RELOC_NAME: _$E2 -> 01228e44 labelled 'NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'`'
+0121a6ac   RELOCATION_MATCH PASS   $E_GPreviousSelected
+
+WINS: 4
+  0053c9bc RELOCATION_MATCH std::??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+  005fbd90 RELOCATION_MATCH CTCInventoryMap::?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ
+  00936c70 RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?Update@CAIStateGroup_MinionReactToCorpse@@UAEXXZ
+  0121a6ac RELOCATION_MATCH NUISystem::CList::_$E1
+addr       parity           behav  name
+00558b30   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558b30   WARN STANDIN_LEAF ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z (catalog NUISystem::CKeyRedefiner::`scalar_deleting_destructor'; names another function)
+00558b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006153c0   RELOCATION_MATCH PASS   ~_List_base
+00a16cb0   RELOCATION_MATCH PASS   ~_List_base
+01228e44   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GPreviousSelected'`
+
+WINS: 4
+  00558b30 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z
+  006153c0 RELOCATION_MATCH std::??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ
+  00a16cb0 RELOCATION_MATCH std::??1?$_List_base@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+  01228e44 RELOCATION_MATCH NUISystem::CList::_$E2
+addr       parity           behav  name
+005f8197   RELOCATION_MATCH PASS   clear
+00936910   RELOCATION_MATCH PASS   ~_List_base
+00a17570   RELOCATION_MATCH PASS   ~_List_base
+01229260   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GlobalUpdateTCs''
+
+WINS: 4
+  005f8197 RELOCATION_MATCH std::?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
+  00936910 RELOCATION_MATCH std::??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+  00a17570 RELOCATION_MATCH std::??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+  01229260 RELOCATION_MATCH CTCBase::_$E2

@@ -1,0 +1,11 @@
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCList@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@1@PAU?$_List_node@PAVCList@NUISystem@@@1@@Z
+??0?$allocator@PAVCList@NUISystem@@@std@@QAE@XZ
+??0?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+??0?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCList@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@PAVCList@NUISystem@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCList@NUISystem@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z

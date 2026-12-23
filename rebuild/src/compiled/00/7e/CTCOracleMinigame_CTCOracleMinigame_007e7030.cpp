@@ -20,7 +20,9 @@ template<class T> class CDefPointer {public:T* Object;FABLE_FORCEINLINE ~CDefPoi
 #include "engine/C3DVector.h"
 class CEnginePrimitiveThemeChannelDesc {public:long ID;};
 enum EOracleMinigameState {};enum EOracleMinigameInput {};
-namespace std {template<class T>class allocator{};template<class T,class A=allocator<T> >class list {public:void* _M_node;~list();};}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
+#include "stlport/fable_containers.h"
 class COracleMinigameDef;
 class CTCOracleMinigame : public CTCBase {public:
     unsigned long CurrentText;long Level;EOracleMinigameState Stage,PostWaitStage;long WaitTime;float TimeBetweenOutputs;long NumOutputsFired;long Output[32];bool Success;long NextOutputFrame;CThing* Symbols[4];long SymbolsFiring[4],FramesFired[4];std::list<EOracleMinigameInput> InputsPending;CThing* SpeechMarker;CDefPointer<const COracleMinigameDef> PDef;

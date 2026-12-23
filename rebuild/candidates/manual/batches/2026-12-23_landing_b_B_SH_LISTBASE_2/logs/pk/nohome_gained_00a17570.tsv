@@ -1,0 +1,3 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCNavQuadTreeMap@@@std@@U12@V?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAEXPAU?$_List_node@VCNavQuadTreeMap@@@2@I@Z

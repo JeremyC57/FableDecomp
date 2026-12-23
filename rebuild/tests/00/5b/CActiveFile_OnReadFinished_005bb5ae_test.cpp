@@ -1,25 +1,37 @@
+// Behaviour test for 0x005BB5AE std::_List_base<CDefPointer<const CAppearanceModifierDef> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
 #include <stdio.h>
-struct CActiveFile { void* buf; };
-static int g_helper_called = 0;
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+class CAppearanceModifierDef;
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+
+static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
 static void* g_freed = 0;
-extern "C" void __fastcall CActiveFile_OnReadHelper(void* self){ g_helper_called++; }
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+static void* g_cleared = 0;
+// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
 extern "C" void __cdecl free(void* p)
 {
-    if (!g_free_hook) return; g_freed = p; }
-void __fastcall OnReadFinished(CActiveFile* self);
-int main(){
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    int marker = 0x1234;
-    void* pm = (void*)(&marker);
-    CActiveFile a; a.buf = pm;
-    OnReadFinished(&a);
-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
-    if (g_freed != pm) { printf("FAIL free\n"); return 1; }
-    CActiveFile b; b.buf = 0; g_helper_called = 0; g_freed = (void*)1;
-    OnReadFinished(&b);
-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
-    if (g_freed != (void*)1) { printf("FAIL nofree\n"); return 1; }
-    printf("OK_005bb5ae\n");
-    return 0;
+    if (g_armed) { g_freed = p; ++g_frees; }
+}
+typedef std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > > CListBase;
+template<> void std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
+
+int main(void)
+{
+    static std::_List_node_base head;
+    head._M_next = head._M_prev = &head;
+    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
+    storage = 0; g_clears = g_frees = 0;
+    g_armed = 1;
+    ((CListBase*)&storage)->~CListBase();
+    g_armed = 0;
+    ok = ok && g_clears == 1 && g_frees == 0;
+    printf(ok ? "OK_005bb5ae\n" : "FAIL_%d_%d\n", g_clears, g_frees);
+    return ok ? 0 : 1;
 }

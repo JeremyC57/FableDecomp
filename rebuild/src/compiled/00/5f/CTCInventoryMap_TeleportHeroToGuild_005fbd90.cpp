@@ -10,7 +10,7 @@
 // CThingFilter_HasTC> 0x00617860,
 // CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0
 // (__fastcall), CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410, TeleportHeroToTeleporter 0x005FBD20
-// (landed), the out-of-line list destructor 0x006153C0 (manifest "CGuiControlTreePane::SortTreeRecursively" is a
+// (landed), the out-of-line ~_List_base<CThingMarker*> 0x006153C0 (manifest "CGuiControlTreePane::SortTreeRecursively" is a
 // propagated twin), free 0x00BFEA14.
 // Shape: list<CThingMarker*> of every marker with a teleporter component (0xDD); the first whose def global index (short at
 // +0x8C) equals the "HERO_GUILD_TELEPORT_MARKER" def gets the hero; the compare is taken into a bool before the
@@ -47,7 +47,6 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_CTHINGCREATUREBASE

@@ -1,0 +1,38 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14329 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 35859 landed candidate objects
+orphan check: preprocessor cache 35524 hits, 335 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35525 hits, 334 compiled ($S/orphan_cache)
+  ??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCThing@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBuildingPointerList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCrateTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCropTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHornTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CKeyList_00558b30@NUISystem@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CList_0048ca60@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMarkerPointerList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CObjectPointerList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPatrolTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSecuritySweepTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTorchTaskList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTrackNodePointerList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTransientOffsetList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVectorList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00a17570@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_65f1fa@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_65f300@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_660611@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00a17570@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_OnReadHelper@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_PreRead_005f8197@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_65f1fa@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_65f300@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_660611@4: 0 landed objects define or reference it, 0 not cleared

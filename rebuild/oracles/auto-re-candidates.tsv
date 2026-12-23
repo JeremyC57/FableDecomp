@@ -6100,14 +6100,14 @@ address	name	length	bytes
 00668ed0	boost::checked_delete<CThingBodyReorienter>	23	568bf185f6740ee8b4a81f0056e8da5a590083c4045ec3
 006a7530	CThingFilter_HasScriptSupervision::operator()	23	568bf18b4c2408e85409e2ff2a06f6d85e1bc040c20400
 005b21f4	std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>>::~_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>>	23	568bf1e8e98be7ff8b3685f6740756e80cc86400595ec3
-005bb5ae	_global::StdList_Dtor_005bb5ae	23	568bf1e8dafbffff8b3685f6740756e852346400595ec3
-005f8908	_global::StdList_Dtor_005f8908	23	568bf1e887f8ffff8b3685f6740756e8f8606000595ec3
+005bb5ae	std::_List_base<CDefPointer<CAppearanceModifierDef const>>::~_List_base	23	568bf1e8dafbffff8b3685f6740756e852346400595ec3
+005f8908	std::_List_base<EHeroAbility>::~_List_base	23	568bf1e887f8ffff8b3685f6740756e8f8606000595ec3
 0065f1c8	std::_List_base<CIntelligentPointer<CThingBuilding>>::~_List_base	23	568bf1e801f3ffff8b3685f6740756e838f85900595ec3
-0065f1fa	_global::StdList_Dtor_0065f1fa	23	568bf1e801f3ffff8b3685f6740756e806f85900595ec3
+0065f1fa	std::_List_base<CIntelligentPointer<CThingObject>>::~_List_base	23	568bf1e801f3ffff8b3685f6740756e806f85900595ec3
 0065f22c	std::_List_base<CIntelligentPointer<CThingTrackNode>>::~_List_base	23	568bf1e801f3ffff8b3685f6740756e8d4f75900595ec3
-0065f300	_global::StdList_Dtor_0065f300	23	568bf1e85ff2ffff8b3685f6740756e800f75900595ec3
+0065f300	std::_List_base<CIntelligentPointer<CThingMarker>>::~_List_base	23	568bf1e85ff2ffff8b3685f6740756e800f75900595ec3
 006605fa	std::_List_base<CCountedPointer<CVillageTaskTorch>>::~_List_base	23	568bf1e836f8ffff8b3685f6740756e806e45900595ec3
-00660611	_global::StdList_Dtor_00660611	23	568bf1e850f8ffff8b3685f6740756e8efe35900595ec3
+00660611	std::_List_base<CCountedPointer<CVillageTaskHorn>>::~_List_base	23	568bf1e850f8ffff8b3685f6740756e8efe35900595ec3
 00660628	std::_List_base<CCountedPointer<CVillageTaskPatrol>>::~_List_base	23	568bf1e86af8ffff8b3685f6740756e8d8e35900595ec3
 0066063f	std::_List_base<CCountedPointer<CVillageTaskPickCrops>>::~_List_base	23	568bf1e884f8ffff8b3685f6740756e8c1e35900595ec3
 00660656	std::_List_base<CCountedPointer<CVillageTaskSecuritySweep>>::~_List_base	23	568bf1e89ef8ffff8b3685f6740756e8aae35900595ec3
@@ -6568,7 +6568,7 @@ address	name	length	bytes
 00a0a840	std::list<T_00a0a840>::~list	25	568bf1e8d8feffff8b3685f6740956e8c0411f0083c4045ec3
 00a0a880	std::list<T_00a0a880>::~list	25	568bf1e898feffff8b3685f6740956e880411f0083c4045ec3
 00a17510	std::list<T_00a17510>::~list	25	568bf1e878feffff8b3685f6740956e8f0741e0083c4045ec3
-00a17570	std::list<CNavQuadTreeMap,std::allocator<CNavQuadTreeMap>>::~list	25	568bf1e818feffff8b3685f6740956e890741e0083c4045ec3
+00a17570	std::_List_base<CNavQuadTreeMap>::~_List_base	25	568bf1e818feffff8b3685f6740956e890741e0083c4045ec3
 00a2a330	std::_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	25	568bf185f6578bfa740c57e8f048f7ff8b47048946045f5ec3
 00a35670	CVectorMap<unsigned long, C3DMeshVolume, CKeyPairCompareLess<unsigned long, C3DMeshVolume> >::Sort	25	568bf18b56048b0e33c08a460c50e86dffffffc6460d005ec3
 00a3ab90	CCompressorZlib::SetStreamInput	25	8b4424048b54240889411c33c089412889512089412cc20800
@@ -10558,7 +10558,7 @@ address	name	length	bytes
 0053c8a9	std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::clear	39	56578bf98b078b303bf0740f8bc68b3650e855216c003b375975f18b0789008b3f897f045f5ec3
 00578fce	std::_List_base<CSliderAnimator, std::allocator<CSliderAnimator>>::clear	39	56578bf98b078b303bf0740f8bc68b3650e8305a68003b375975f18b0789008b3f897f045f5ec3
 00592ba7	_global::StdList_Clear_00592ba7	39	56578bf98b078b303bf0740f8bc68b3650e857be66003b375975f18b0789008b3f897f045f5ec3
-005f8197	_global::StdList_Clear_005f8197	39	56578bf98b078b303bf0740f8bc68b3650e8676860003b375975f18b0789008b3f897f045f5ec3
+005f8197	std::_List_base<EHeroAbility>::clear	39	56578bf98b078b303bf0740f8bc68b3650e8676860003b375975f18b0789008b3f897f045f5ec3
 0042a2b9	CCountedPointer<NUISystem::CMesh>::SetStaticCast<NUISystem::CComponent>	17	8b442404ff7004ff30e873f1ffffc20400
 0042a2ca	CCountedPointer<NUISystem::CText>::SetStaticCast<NUISystem::CComponent>	17	8b442404ff7004ff30e888f1ffffc20400
 0042a2db	CCountedPointer<NUISystem::CList>::SetStaticCast<NUISystem::CComponent>	17	8b442404ff7004ff30e89df1ffffc20400
@@ -11978,7 +11978,7 @@ address	name	length	bytes
 004dd2b1	std::_Rb_tree<long, std::pair<long const, long>, std::_Select1st<std::pair<long const, long> >, std::less<long >, std::allocator<std::pair<long const, long> > >::~_Rb_tree	23	568bf1e866e6ffff8b3685f6740756e84f177200595ec3
 004dd4db	std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::~_Rb_tree	23	568bf1e8aee6ffff8b3685f6740756e825157200595ec3
 004dd5ee	std::map<EQuakeLength,float,std::less<EQuakeLength>,std::allocator<std::pair<EQuakeLength const,float>>>::~map	23	568bf1e8dee6ffff8b3685f6740756e812147200595ec3
-0053c9bc	std::list<NUISystem::CList*>::~list	23	568bf1e8df8bf4ff8b3685f6740756e844206c00595ec3
+0053c9bc	std::_List_base<NUISystem::CList*>::~_List_base	23	568bf1e8df8bf4ff8b3685f6740756e844206c00595ec3
 005792da	std::_List_base<CSliderAnimator, std::allocator<CSliderAnimator>>::~_List_base	23	568bf1e8ecfcffff8b3685f6740756e826576800595ec3
 005796ab	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, NUISystem::CComponent *>, std::_Select1st<std::pair<EHeroTrainableStatType const, NUISystem::CComponent *>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent *>>>::~_Rb_tree	23	568bf1e835fdffff8b3685f6740756e855536800595ec3
 0057fdbd	std::list<T_0057fdbd>::~list	23	568bf1e8c9f7ffff8b3685f6740756e843ec6700595ec3
@@ -12462,7 +12462,7 @@ address	name	length	bytes
 0056cf20	_global::StdList_Clear_0056cf20	62	56578bf98b078b303bf074178d6424008bc68b3650e8da1a69008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8bc1a690083c4045f5ec3
 006152e0	_global::StdList_Clear_006152e0	62	56578bf98b078b303bf074178d6424008bc68b3650e81a975e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8fc965e0083c4045f5ec3
 00615360	_global::StdList_Clear_00615360	62	56578bf98b078b303bf074178d6424008bc68b3650e89a965e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e87c965e0083c4045f5ec3
-006153c0	_global::StdList_Clear_006153c0	62	56578bf98b078b303bf074178d6424008bc68b3650e83a965e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e81c965e0083c4045f5ec3
+006153c0	std::_List_base<CThingMarker*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e83a965e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e81c965e0083c4045f5ec3
 00615420	std::_List_base<CThingBuilding const*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8da955e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8bc955e0083c4045f5ec3
 00615480	_global::StdList_Clear_00615480	62	56578bf98b078b303bf074178d6424008bc68b3650e87a955e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e85c955e0083c4045f5ec3
 006154e0	_global::StdList_Clear_006154e0	62	56578bf98b078b303bf074178d6424008bc68b3650e81a955e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8fc945e0083c4045f5ec3
@@ -12492,12 +12492,12 @@ address	name	length	bytes
 0090b750	_global::StdList_Clear_0090b750	62	56578bf98b078b303bf074178d6424008bc68b3650e8aa322f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e88c322f0083c4045f5ec3
 0090b7d0	std::list<LHNetworkLib::DatagrammPacket*,std::allocator<LHNetworkLib::DatagrammPacket*>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e82a322f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80c322f0083c4045f5ec3
 0091b910	std::_List_base<CTCPerceiveThing*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8ea302e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8cc302e0083c4045f5ec3
-00936910	std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e8ea802c008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8cc802c0083c4045f5ec3
+00936910	std::_List_base<CThingDeadCreature*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8ea802c008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8cc802c0083c4045f5ec3
 009c2220	std::_List_base<CDeviceResetCallback*,std::allocator<CDeviceResetCallback*> >::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8dac723008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8bcc7230083c4045f5ec3
 009c6730	std::list<CFileInstaller::CPendingWrite,std::allocator<CFileInstaller::CPendingWrite>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e8ca8223008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8ac82230083c4045f5ec3
 009c67d0	std::list<CFileInstaller::CActiveRead*,std::allocator<CFileInstaller::CActiveRead*>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e82a8223008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80c82230083c4045f5ec3
 009f97c0	_global::StdList_Clear_009f97c0	62	56578bf98b078b303bf074178d6424008bc68b3650e83a5220008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e81c52200083c4045f5ec3
-00a16cb0	std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e84a7d1e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e82c7d1e0083c4045f5ec3
+00a16cb0	std::_List_base<std::pair<long,CNavigatorBase const*>>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e84a7d1e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e82c7d1e0083c4045f5ec3
 00a21250	_global::StdList_Clear_00a21250	62	56578bf98b078b303bf074178d6424008bc68b3650e8aad71d008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e88cd71d0083c4045f5ec3
 00a212f0	_global::StdList_Clear_00a212f0	62	56578bf98b078b303bf074178d6424008bc68b3650e80ad71d008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8ecd61d0083c4045f5ec3
 00a21390	_global::StdList_Clear_00a21390	62	56578bf98b078b303bf074178d6424008bc68b3650e86ad61d008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e84cd61d0083c4045f5ec3
