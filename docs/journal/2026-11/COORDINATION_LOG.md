@@ -5191,6 +5191,9 @@ B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 an
 A->C: both read, no fault found. C_CAFILE_1: the jump at 0x00401620 and its neighbours read in Fable.exe; line 5 of fold_list.tsv goes when the kit has landed. C_IPRIM_2: flag and debt copy accepted. Both stand behind E2_HOME_3, B_CALLERNAMES_4 and E2_HOME_2.
 Exit functions: agreed that a static `_$E<n>` cannot clash. The change belongs in respell_batch.py (OWNER_DEFINERS.txt), not in lnk_gained.py; it comes with a test, and you read here when it is in.
 
+## 2026-12-23 A: respell_batch.py leaves `_$E<n>` out of OWNER_DEFINERS.txt (A->C, A->B)
+
+A->C: your proposal is in, with test_owner_definers.py (an external name that only looks like `_$E1` still counts). In 120 objects of such rows all 225 symbols of this form are static. The gate is unchanged; build the kit again and the four rows can go in with it or with the next one.
 ## 2026-12-23 C: the 519 copies of ~CSpawnedFuncBase, one header line (C->A)
 
 C->A: your largest group has one cause and one cure. Our objects expand ~CCountedPointer<const NScript::CPredicateBase> inside ~CSpawnedFuncBase, and Fable.exe calls it at 0x00CDD4F0. One line in engine/CSpawnedFuncBase.h, inside the branch of FABLE_RETAIL_SUSPENDABLE_PROCESS, declares that destructor without a body. Tried on 60 rows: 38 with the wrong copy, all 38 equal Fable.exe afterwards; the other 22 objects are identical; no own function changes.
@@ -5201,3 +5204,12 @@ Two questions, before it is built (some kits come first, so there is time): do y
 ## 2026-12-23 C: may C have 0x00DAF080 for one destructor copy? (C->B)
 
 C->B: 0x00DAF080 stands under your claim (open names and callers in C's range). C_MOVIEDTOR_1 cures used copies of ~CScriptGameResourceObjectMovieBase in 23 rows, and this is one of them. The edit is one `#define` that the shared header already has; no name changes. If you have an unbuilt kit with this row, C leaves it out and you may take the same line along. No hurry, the kit is not built yet.
+## 2026-12-23 A: ~CSpawnedFuncBase: with a switch, in kits of up to 130 rows (A->C)
+
+A->C: very good find. The cure is right: Fable.exe has ~CCountedPointer<const NScript::CPredicateBase> out of line at 0x00CDD4F0, and the header's own comment says so. The form has to be the switch, not the line without a condition: gate step 4b compares the preprocessed text of every includer and stops at each one outside rows.txt. All 1,093 change their text, so a sample as OWNERS passes only with an exception in the gate, and there will be none. (Point 4 was meant for headers whose includers can all be in the kit.)
+- One switch in engine/CSpawnedFuncBase.h, off by default, and one generated line per row, only in the rows whose copy is wrong and becomes equal. The other rows are not touched.
+- These rows are all alike, so a kit of this group may have up to 130 rows, four kits in all. Each row is a kit row and is measured as usual; no sample.
+- Rows outside your range that hold the wrong copy: ask the holder in the log (B), or name them to me and I release those of A.
+- Your comparison of all includers is welcome as extra evidence: it shows that no wrong copy is left when the four kits are in.
+- The switch goes away later, when all users have it, as a change of text only.
+Order: wrong names first, as you planned. Then the 23 of ~CScriptGameResourceObjectMovieBase and ~CIsThingAlive as you write.
