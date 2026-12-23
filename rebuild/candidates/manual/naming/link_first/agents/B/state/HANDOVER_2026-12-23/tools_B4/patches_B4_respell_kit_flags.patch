@@ -1,0 +1,139 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -310,7 +310,19 @@
+     shutil.rmtree(old, ignore_errors=True)
+     return {x.lower() for x in d}
+ 
++def kit_flags(kit):   # {address: HEAD's flags} for the CompilerFlags lines of CATALOG_EDITS.tsv beside the KIT.tsv; the catalog in the tree has the new flags already
++    f = os.path.join(os.path.dirname(os.path.abspath(kit)), 'CATALOG_EDITS.tsv')
++    return {q[0]: '' if q[2] == '-' else q[2] for q in (l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8')) if len(q) > 3 and q[1] == 'CompilerFlags'} if os.path.exists(f) else {}
++def kit_offsets(kit):   # {(address, old, new): (hex offset,)} of OFFSETS.tsv beside the KIT.tsv: the sixth LEAFEQ column (one old constant that becomes two)
++    f = os.path.join(os.path.dirname(os.path.abspath(kit)), 'OFFSETS.tsv')
++    return {tuple(q[:3]): (q[3],) for q in (l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8')) if len(q) > 3} if os.path.exists(f) else {}
++def leaf_line(text):   # the name of the source's `// Leaf:` line, or ''
++    m = re.search(r'^// Leaf:[ \t]*(\S+)', text, re.M); return m[1] if m else ''
++def head_leaf(o, P_, text, mp):   # HEAD's leaf of the row: its self; a funclet row may have no self line, then the Leaf line of the new source, taken back to the old name
++    n = P_.get(o + '#self'); lf = leaf_line(text)
++    return n or {p: x for x, p, _ in mp}.get(lf, lf)
+ def build(a):
++    HEADFL, OFFS = kit_flags(a.kit), kit_offsets(a.kit)
+     W = os.path.join(a.out, '_work'); ent = CP.catalog(ROOT)
+     hp = json.load(open(W + '/head_pairs.json')); P_ = hp['pairs']; P_ = {k: ([tuple(x) for x in v] if isinstance(v, list) else v) for k, v in P_.items()}
+     B = CP.binders(P_); base = json.load(open(W + '/base.json'))
+@@ -455,7 +467,7 @@
+         open(sp, 'wb').write(h_txt)
+         try:
+             for h in hnew: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
+-            okh = cc(sp, ho, kv)
++            okh = cc(sp, ho, dict(kv, CompilerFlags=HEADFL[o]) if o in HEADFL else kv)   # the HEAD object keeps the flags HEAD's catalog has
+         finally:
+             for h in hnew: open(h, 'wb').write(hnew[h])
+         open(sp, 'wb').write(new_txt)
+@@ -697,6 +709,7 @@
+         mp = []; seen = set()
+         for ln in lns:
+             if ln['X'] in hs and ln['P'] in ns and (ln['X'] not in ns or moved(ln['X'])) and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
++        _lf = leaf_line(open(sp, encoding='utf-8', errors='replace').read())   # a funclet row's own name
+         for old, new, t in hand.get(o, []):
+             if (old, new) in seen: continue
+             # tools02b (S2_04-1): a HAND line whose old symbol is the owner's own self (census, at HEAD) is the self respell, whatever its target
+@@ -704,6 +717,7 @@
+             if old == (P_.get(o + '#self') or ''): ln = dict(owner=o, target=o, X=old, P=new, self='y')
+             elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
++            if not P_.get(o + '#self') and new == _lf: ln['fs'] = 'y'   # the parent's own name in a funclet row: the self of the leafeq proof only, no self line
+             mp.append((old, new, ln)); seen.add((old, new))
+         if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+@@ -720,6 +734,7 @@
+             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
+         if bad: revert(bad); continue
+         # 3. proof
++        _hs = head_leaf(o, P_, open(sp, encoding='utf-8', errors='replace').read(), mp)
+         mf = O + '/%s.map' % o
+         open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
+         lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
+@@ -739,15 +754,16 @@
+             proof = 'leafeq --eh'
+         elif r.returncode != 0:
+             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
++            if selfm is None: selfm, calls = leafeq_plan(mp, _hs)   # a funclet row without a self line
+             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
+-                lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
++                lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
+                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, selfm[0], selfm[1], lf])
+                 if r2.returncode == 0: proof = 'leafeq'
+                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+         # 5. pk_all --leaf (land_check step 5 for an owner): a NEQ pick-any copy the new object has and HEAD's lacks under the map is gained
+         #    (n06 dropped 0x00599D5C / 0x0066BDF0 for this: a same-TU callee copy NEQ at HEAD under the old name reads as gained under the new)
+-        sm = dict((x, p) for x, p, _ in mp); hl = P_.get(o + '#self') or ''; nl = sm.get(hl, hl)
++        sm = dict((x, p) for x, p, _ in mp); hl = _hs; nl = sm.get(hl, hl)
+         pk = os.path.join(LT, 'pk_all/pk_all.py')
+         hk = sh(['python3', '-I', '-B', pk, ho, o, '--leaf=' + hl, '--tsv']).stdout; nk = sh(['python3', '-I', '-B', pk, no, o, '--leaf=' + nl, '--tsv']).stdout
+         lost = [w for w, x, lf_ in (('HEAD', hk, hl), ('new', nk, nl)) if not leaf_named(x, lf_)]
+@@ -777,9 +793,9 @@
+         if proof == 'leafeq --eh':
+             for c in (flc or [()]): leafeq.append((o, flp[0], flp[1]) + tuple(c))
+         if proof == 'leafeq':
+-            selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
++            selfm = [(x, p) for x, p, ln in mp if 'y' in (ln.get('self'), ln.get('fs'))]; calls = [(x, p) for x, p, ln in mp if 'y' not in (ln.get('self'), ln.get('fs'))]
+             if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
+-            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c))   # one LEAFEQ line per callee pair
++            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c) + (OFFS.get((o,) + tuple(c), ()) if c else ()))   # one LEAFEQ line per callee pair
+         for x, p, ln in mp:
+             if ln.get('self') == 'y': selfs[o] = (x, p)
+     for hm, gs in sorted(gth_home.items()):   # --gthin: a home whose thin row did not prove goes back too (the pair is one edit)
+@@ -1103,7 +1119,7 @@
+     respelt names; hs: the row's census self at HEAD. A self respell: exactly one self pair. A binder whose class model changes (N1_IDB;
+     PLAN4 tools, P4B_STL2 / P4B_R7FIX2): the unchanged self's COMDAT under its call pairs. Callee pairs are not capped (coordinator ruling
+     2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair)."""
+-    selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
++    selfm = [(x, p) for x, p, ln in mp if 'y' in (ln.get('self'), ln.get('fs'))]; calls = [(x, p) for x, p, ln in mp if 'y' not in (ln.get('self'), ln.get('fs'))]
+     if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+     return (selfm[0] if len(selfm) == 1 else None), calls
+ 
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_kit_side_files.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""respell_batch: what build() reads beside the KIT.tsv, and the leaf of a funclet row without a self line.
++  kit_flags    CATALOG_EDITS.tsv gives HEAD's flags of the rows whose CompilerFlags the kit changes ('-' is no flags)
++  kit_offsets  OFFSETS.tsv gives the sixth LEAFEQ column, for exactly the pair it names
++  head_leaf    a row's self, else the `// Leaf:` line of the new source taken back to HEAD's name (first case 0x01216AD0, a funclet of 0x00CA6A30)
++  leafeq_plan  the pair marked fs is the self of the proof, never a callee
++No compiler. Run: python3 test_kit_side_files.py [-v]"""
++import os, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(HERE)
++sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(LT)))))
++import respell_batch as RB   # noqa: E402
++ROW = '01216ad0'; OLD, NEW = '?GetOrCreate@COld@@QAEHXZ', '?GetPin@CNew@@UAEHXZ'; OLDC, NEWC = '??1COldLock@@QAE@XZ', '??1CNewLock@@QAE@XZ'
++REAL = '__real@3f800000', '__real@40000000'
++def beside(**files):
++    d = tempfile.mkdtemp()
++    for n, t in files.items(): open(os.path.join(d, n + '.tsv'), 'w').write(t)
++    return os.path.join(d, 'KIT.tsv')
++class T(unittest.TestCase):
++    def test_no_files(self):
++        k = beside(); self.assertEqual((RB.kit_flags(k), RB.kit_offsets(k)), ({}, {}))
++    def test_flags(self):
++        k = beside(CATALOG_EDITS='address\tfield\told\tnew\n004e711e\tCompilerFlags\t/O2 /Oy /W3 /O1 /Oy-\t/O2 /Oy /W3\n004e711e\tModule\tA\tB\n00ca48c0\tCompilerFlags\t-\t/O2 /Oy /W3 /EHsc\n')
++        f = RB.kit_flags(k); self.assertEqual(f, {'004e711e': '/O2 /Oy /W3 /O1 /Oy-', '00ca48c0': ''})
++        self.assertEqual([RB.flags_of(dict(CompilerFlags=f[a])) for a in ('004e711e', '00ca48c0')], [['/O1', '/Oy-'], []])
++    def test_offsets(self):
++        o = RB.kit_offsets(beside(OFFSETS='%s\t%s\t%s\t1a\n' % ((ROW,) + REAL)))
++        self.assertEqual(o.get((ROW,) + REAL), ('1a',)); self.assertEqual(len(o), 1)
++        self.assertIsNone(o.get((ROW, REAL[0], REAL[0]))); self.assertIsNone(o.get(('01216ad8',) + REAL))
++    def test_head_leaf(self):
++        src = '// a funclet\n// Leaf: %s\n// Flags: /EHsc\n' % NEW; mp = [(OLDC, NEWC, {}), (OLD, NEW, {})]
++        self.assertEqual(RB.head_leaf(ROW, {}, src, mp), OLD)                          # no self line: the new name goes back to HEAD's
++        self.assertEqual(RB.head_leaf(ROW, {}, src, mp[:1]), NEW)                      # the parent keeps its name
++        self.assertEqual(RB.head_leaf(ROW, {ROW + '#self': 'S'}, src, mp), 'S')        # a self line wins
++        self.assertEqual(RB.head_leaf(ROW, {}, '// no such line\n', mp), '')
++    def test_plan(self):
++        self_, calls = RB.leafeq_plan([(OLDC, NEWC, dict(self='n')), (OLD, NEW, dict(self='n', fs='y'))], OLD)
++        self.assertEqual((self_, calls), ((OLD, NEW), [(OLDC, NEWC)]))
++        self_, calls = RB.leafeq_plan([(OLDC, NEWC, dict(self='n')), (OLD, NEW, dict(self='n'))], OLD)   # without the mark there is no self pair
++        self.assertIsNone(self_)
++if __name__ == '__main__': unittest.main()

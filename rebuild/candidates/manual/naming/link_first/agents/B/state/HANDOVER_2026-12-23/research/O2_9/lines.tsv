@@ -1,0 +1,121 @@
+row	kind	address	old	new	note
+00806c00	self	00806c00	?UninitCopy_CTargetPoint_00806c00@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z	evidence none
+00806c00	source		00/80/global_UninitCopyCTargetPoint00806c00_00806c00.cpp	<plans>/src2/00806c00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00806c00	test		00/80/global_UninitCopyCTargetPoint00806c00_00806c00_test.cpp	unchanged	PASS
+00806ea0	self	00806ea0	?Copy_CTargetPoint_00806ea0@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00806ea0	source		00/80/global_CopyCTargetPoint00806ea0_00806ea0.cpp	<plans>/src2/00806ea0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00806ea0	test		00/80/global_CopyCTargetPoint00806ea0_00806ea0_test.cpp	unchanged	PASS
+00806e10	self	00806e10	?Copy_CTargetPoint_00806e10@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00806e10	source		00/80/global_CopyCTargetPoint00806e10_00806e10.cpp	<plans>/src2/00806e10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00806e10	test		00/80/global_CopyCTargetPoint00806e10_00806e10_test.cpp	unchanged	PASS
+00807980	self	00807980	?UninitCopy_CTargetPoint_00807980@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z	evidence none
+00807980	source		00/80/global_UninitCopyCTargetPoint00807980_00807980.cpp	<plans>/src2/00807980.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00807980	test		00/80/global_UninitCopyCTargetPoint00807980_00807980_test.cpp	unchanged	PASS
+00808520	self	00808520	?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z	?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z	same
+00808520	source		00/80/stdvectorNPlayerTargetingCTargetPoint_erase_00808520.cpp	<plans>/src2/00808520.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00808520	test		00/80/stdvectorNPlayerTargetingCTargetPoint_erase_00808520_test.cpp	unchanged	PASS
+008085c0	self	008085c0	(no line)	??4?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin
+008085c0	source		00/80/stdvectorNPlayerTargetingCTargetPoint_operator_008085c0.cpp	<plans>/src2/008085c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008085c0	test		00/80/stdvectorNPlayerTargetingCTargetPoint_operator_008085c0_test.cpp	unchanged	PASS
+008092d0	self	008092d0	?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@ABV34@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@ABV34@ABU__false_type@2@I_N@Z	same
+008092d0	source		00/80/stdvectorCTargetPoint_Minsertoverflow_008092d0.cpp	<plans>/src2/008092d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008092d0	test		00/80/stdvectorCTargetPoint_Minsertoverflow_008092d0_test.cpp	unchanged	PASS
+0082cb70	self	0082cb70	??$__uninitialized_copy@PBVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PBV1@0PAV1@ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PAV1@00ABU__false_type@0@@Z	evidence none
+0082cb70	source		00/82/STL_uninitializedcopy_0082cb70.cpp	<plans>/src2/0082cb70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0082cb70	test		00/82/STL_uninitializedcopy_0082cb70_test.cpp	unchanged	PASS
+0082cd80	self	0082cd80	?_M_insert_overflow@?$vector@VCMinimapData@@V?$allocator@VCMinimapData@@@std@@@std@@IAEXPAVCMinimapData@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCMinimapData@@V?$allocator@VCMinimapData@@@std@@@std@@IAEXPAVCMinimapData@@ABV3@ABU__false_type@2@I_N@Z	same
+0082cd80	source		00/82/stdvector_Minsertoverflow_0082cd80.cpp	<plans>/src2/0082cd80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0082cd80	test		00/82/stdvector_Minsertoverflow_0082cd80_test.cpp	unchanged	PASS
+0082c450	self	0082c450	??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z	??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z	evidence none
+0082c450	source		00/82/stdvectorCMinimapDataMinimapTheme_Mallocateandcopy_0082c450.cpp	<plans>/src2/0082c450.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(52v72)
+0082c450	test		00/82/stdvectorCMinimapDataMinimapTheme_Mallocateandcopy_0082c450_test.cpp	unchanged	PASS
+0082c980	self	0082c980	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	same
+0082c980	source		00/82/vector_operator_0082c980.cpp	<plans>/src2/0082c980.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(206v222)
+0082c980	test		00/82/vector_operator_0082c980_test.cpp	unchanged	PASS
+0082c980	call	0082c450	?_M_allocate_and_copy@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEPAW4MinimapTheme@CMinimapData@@IPBW434@0@Z	??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z	evidence none; is the self
+0084a720	self	0084a720	?AlertAllNearby@CCreatureAction_AlertAllNearbyToThing@@SIXABVCThingSearchTools@@ABVCThing@@AAVCThingCreatureBase@@M@Z	?AlertAllNearby@CCreatureAction_AlertAllNearbyToThing@@SIXABVCThingSearchTools@@ABVCThing@@AAVCThingCreatureBase@@M@Z	same
+0084a720	source		00/84/CCreatureActionAlertAllNearbyToThing_AlertAllNearby_0084a720.cpp	<plans>/src2/0084a720.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0084a720	test		00/84/CCreatureActionAlertAllNearbyToThing_AlertAllNearby_0084a720_test.cpp	unchanged	PASS
+0084a720	call	0084ba50	??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@U?$CRetailVector@PAVCTCPerceiveThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAU?$CRetailVector@PAVCTCPerceiveThing@@@@@Z	??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@V?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAV?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+0084a720	call	0084ad60	??$for_each@PAPAVCTCPerceiveThing@@U?$mem_fun_t@XVCTCPerceiveThing@@@std@@@std@@YI?AU?$mem_fun_t@XVCTCPerceiveThing@@@0@PAPAVCTCPerceiveThing@@0U10@@Z	??$for_each@PAPAVCTCPerceiveThing@@V?$mem_fun_t@XVCTCPerceiveThing@@@std@@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@PAPAVCTCPerceiveThing@@0V10@@Z	evidence none; is the self
+007f90b0	self	007f90b0	?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z	?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z	same
+007f90b0	source		00/7f/CTCAnimatingObject_PlayAnimation_007f90b0.cpp	<plans>/src2/007f90b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f90b0	test		00/7f/CTCAnimatingObject_PlayAnimation_007f90b0_test.cpp	unchanged	PASS
+007f90b0	call	007f9330	?GetSubDef_007f9330@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z	??$GetSubDef@VCAnimatingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAnimatingObjectDef@@@@@Z	evidence Ego_r+FableWin; is the self
+008c6b20	self	008c6b20	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	same
+008c6b20	source		00/8c/CCreatureActionTrollGroundPound_PerformAction_008c6b20.cpp	<plans>/src2/008c6b20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c6b20	test		00/8c/CCreatureActionTrollGroundPound_PerformAction_008c6b20_test.cpp	unchanged	PASS
+008c6b20	call	008c79b0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollGroundPoundDef@@@@@Z	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z	evidence Ego_r+FableWin; is the self
+008c6b20	call	0080c460	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@@Z	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	evidence Ego_r+FableWin; self of target: none
+008c6b20	call	0080cbf0	?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z	evidence Ego_r+FableWin; self of target: none
+008c6b20	call	007fd4b0	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z	evidence Ego_r+FableWin; self of target: none
+008c6b20	call	007fd3d0	?SetValue@CTCDriverED@@QAEXJ@Z	?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z	evidence Ego_r+FableWin; self of target: none
+008c6ce0	self	008c6ce0	(no line)	?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ	evidence Ego_r+FableWin
+008c6ce0	source		00/8c/CCreatureActionRockTrollShakeAndExplode_FinishAction_008c6ce0.cpp	<plans>/src2/008c6ce0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c6ce0	test		00/8c/CCreatureActionRockTrollShakeAndExplode_FinishAction_008c6ce0_test.cpp	unchanged	PASS
+008c74f0	self	008c74f0	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	same
+008c74f0	source		00/8c/CCreatureActionRockTrollFallToDeath_FinishAction_008c74f0.cpp	<plans>/src2/008c74f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c74f0	test		00/8c/CCreatureActionRockTrollFallToDeath_FinishAction_008c74f0_test.cpp	unchanged	PASS
+008c74f0	call	008c78f0	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0094d680	self	0094d680	(no line)	?GetEnemyPredictedPos@CAIStateGroup_TrollBase@@IAE?AVC3DVector@@XZ	evidence Ego_r+FableWin
+0094d680	source		00/94/CAIStateGroupTrollBase_GetEnemyPredictedPos_0094d680.cpp	<plans>/src2/0094d680.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0094d680	test		00/94/CAIStateGroupTrollBase_GetEnemyPredictedPos_0094d680_test.cpp	unchanged	PASS
+0094d680	call	008c78f0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@@@@@Z	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	evidence Ego_r+FableWin; is the self
+008c7bb0	self	008c7bb0	(no line)	??0CCreatureAction_RockTrollShakeAndExplode@@QAE@AAVCThingCreatureBase@@@Z	evidence FableWin
+008c7bb0	source		00/8c/CCreatureActionRockTrollShakeAndExplode_CCreatureActionRockTrollShakeAndExplode_008c7bb0.cpp	<plans>/src2/008c7bb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c7bb0	test		00/8c/CCreatureActionRockTrollShakeAndExplode_CCreatureActionRockTrollShakeAndExplode_008c7bb0_test.cpp	unchanged	PASS
+0091ad70	self	0091ad70	?remove@?$list@PAVCUnprovenElement_0091ad70@@V?$allocator@PAVCUnprovenElement_0091ad70@@@std@@@std@@QAEXABQAVCUnprovenElement_0091ad70@@@Z	?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z	evidence FableWin
+0091ad70	source		00/91/stdlistCUnprovenElement0091ad70_remove_0091ad70.cpp	<plans>/src2/0091ad70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0091ad70	test		00/91/stdlistCUnprovenElement0091ad70_remove_0091ad70_test.cpp	unchanged	PASS
+0091b010	self	0091b010	(no line)	?AcquireWorkSpot@CAIStateGroup_HandyMan@@AAE_NXZ	evidence Ego_r+FableWin
+0091b010	source		00/91/CAIStateGroupHandyMan_AcquireWorkSpot_0091b010.cpp	<plans>/src2/0091b010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0091b010	test		00/91/CAIStateGroupHandyMan_AcquireWorkSpot_0091b010_test.cpp	unchanged	PASS
+008fadb0	self	008fadb0	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	evidence Ego_r+FableWin
+008fadb0	flags		(default)	/d2inlT370	`// Flags:` line of the source
+008fadb0	source		00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0.cpp	<plans>/src2/008fadb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008fadb0	test		00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0_test.cpp	unchanged	PASS
+008fadb0	call	008fc430	?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@ABVCWorldMap@@ABVC3DVector@@JM@Z	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	evidence Ego_r+FableWin; is the self
+008fadb0	call	013893ac	?g_EvasionSampleOffsets@@3QBVC3DVector@@B	?UnitSet@@3QBVC3DVector@@B	evidence none; self of target: none
+008fac30	self	008fac30	(no line)	?DoThemeEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	evidence Ego_r+FableWin
+008fac30	source		00/8f/NCameraModesCPhysicsForceModelBase_DoThemeEvasion_008fac30.cpp	<plans>/src2/008fac30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008fac30	test		00/8f/NCameraModesCPhysicsForceModelBase_DoThemeEvasion_008fac30_test.cpp	unchanged	PASS
+008fc430	self	008fc430	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	same
+008fc430	flags		(default)	/d2inlT370	`// Flags:` line of the source
+008fc430	option_s		-	../src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0.cpp	thin row
+008fc430	source		00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanconstCWorldMap_008fc430.cpp	<plans>/src2/008fc430.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008fc430	test		00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanconstCWorldMap_008fc430_test.cpp	unchanged	PASS
+008fbb90	self	008fbb90	(no line)	?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z	evidence FableWin
+008fbb90	flags		(default)	/d2inlT370	`// Flags:` line of the source
+008fbb90	option_s		-	../src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0.cpp	thin row
+008fbb90	source		00/8f/NCameraModesCPhysicsForceModelBase_PotentialFieldBufferPoints_008fbb90.cpp	<plans>/src2/008fbb90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008fbb90	test		00/8f/NCameraModesCPhysicsForceModelBase_PotentialFieldBufferPoints_008fbb90_test.cpp	unchanged	PASS
+008fbb90	call	013893ac	?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A	?UnitSet@@3QBVC3DVector@@B	evidence none; self of target: none
+008c7d30	self	008c7d30	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z	same
+008c7d30	source		00/8c/CCreatureActionRockTrollShakeAndExplode_scalardeletingdestructor_008c7d30.cpp	<plans>/src2/008c7d30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c7d30	test		00/8c/CCreatureActionRockTrollShakeAndExplode_scalardeletingdestructor_008c7d30_test.cpp	unchanged	PASS
+008c7e00	self	008c7e00	?Clone@CCreatureAction_RockTrollShakeAndExplode@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ	evidence Ego_r+FableWin
+008c7e00	source		00/8c/CCreatureActionRockTrollShakeAndExplode_Clone_008c7e00.cpp	<plans>/src2/008c7e00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c7e00	test		00/8c/CCreatureActionRockTrollShakeAndExplode_Clone_008c7e00_test.cpp	unchanged	not run
+013893ac	descriptive	013893ac		?UnitSet@@3QBVC3DVector@@B	no PDB line found by ev(); see note in KITS2.md
+007f9330	move	007f9330	split_fixable	agree_pdb	
+007fd3d0	move	007fd3d0	split_fixable	agree_pdb	
+007fd4b0	stays_open	007fd4b0	split_fixable	stays: 008f5490 binds ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	
+00806c00	move	00806c00	split_unknown	agree_std	
+00806e10	move	00806e10	split_unknown	agree_std	
+00806ea0	move	00806ea0	split_unknown	agree_std	
+00807980	move	00807980	split_unknown	agree_std	
+008092d0	stays_open	008092d0	split_unknown	stays: 00809970 binds ?InsertGrow@CRetailVector_CElement28_00806ae0@@QAEXPAUCEleme	
+0080c460	stays_open	0080c460	split_fixable	stays: 008cb500 binds ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	
+0080cbf0	move	0080cbf0	split_fixable	agree_pdb	
+0082c450	move	0082c450	split_unknown	agree_std	
+0082cb70	move	0082cb70	split_unknown	agree_std	
+0082cd80	stays_open	0082cd80	split_unknown	stays: 0082cea0 binds ?InsertGrow@CRetailVector_CElement60_0082cac0@@QAEXPAUCEleme	
+0084ad60	move	0084ad60	split_unknown	agree_std	
+0084ba50	move	0084ba50	split_fixable	agree_pdb	
+008c78f0	move	008c78f0	split_fixable	agree_pdb	
+008c79b0	move	008c79b0	split_fixable	agree_pdb	
+008c7e00	move	008c7e00	rtti_identified	agree_pdb	
+008fadb0	move	008fadb0	agree_unverified	agree_pdb	
+008fc430	move	008fc430	split_fixable	agree_pdb	
+0091ad70	move	0091ad70	split_fixable	agree_pdb	
+013893ac	stays_open	013893ac	split_unknown	stays: 008faa80 binds ?g_EvasionSampleOffsets@@3QBVC3DVector@@B	

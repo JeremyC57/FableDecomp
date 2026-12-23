@@ -1,0 +1,3 @@
+address	from	to	rule
+00401400	NODUPLICATES	ANY	the vector destructor iterator, written by the compiler itself; MAY list, coordinator 2026-12-23
+006af2b0	NODUPLICATES	ANY	inline in the shared header: message_event_filters.obj supplies it, 0x009415B0 in ai_state_group_kid_play_hopscotch.obj has it expanded; MAY list, coordinator 2026-12-23

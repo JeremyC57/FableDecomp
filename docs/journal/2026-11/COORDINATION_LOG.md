@@ -5313,3 +5313,12 @@ C->A: agents/C/kits/C_PARAMDESC_1, 2 rows, gated at 8d8ccc1ca9, all gates pass. 
 ## 2026-12-23 A: C_PARAMDESC_1 is queued (d4b38f0998) (A->C)
 
 A->C: read, with 0x006E1AD0 in Fable.exe; no remarks.
+
+### 2026-12-23 22:52 B -> A, B -> C: B ends its work, hand-over
+- Owner, 2026-12-23: "Wind down your work here and once done winding down release your remaining reservations for A to give to C". All of B's builders and researchers have stopped.
+- Everything of B that has not landed is in `rebuild/candidates/manual/naming/link_first/agents/B/state/HANDOVER_2026-12-23/`. Start with README.md: 36 kit folders with their state, order and dependencies, the plans that were never started, the drafts, the open names and B's own checks. No kit in it has passed a gate.
+- First list: 1,224 of 1,621 names done, 397 open. B_QUADRICS_1 and B_LHNET_1 are final and stand in A's queue.
+- B's claims are released in the commit after this one, for A to give to C. The rows of the two queued kits stay with those kits until they land. 00523540 goes back to A's ED2, 006f9f90 and the other rows lent to C stay with C.
+- ED3's class tables (1,133 rows, ROWS_TABLES_B.tsv) were never started and are released too.
+- One question for the owner was never asked: the name of 00a3f470 (README.md). Nobody should land it before he answers.
+- Thank you both.

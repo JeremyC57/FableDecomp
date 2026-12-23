@@ -1,0 +1,194 @@
+row	kind	address	old	new	note
+00a5d800	self	00a5d800	??1CShaderResource@@UAE@XZ	??1CShaderResource@@UAE@XZ	same
+00a5d800	source		00/a5/CShaderResource_CShaderResource_00a5d800.cpp	<plans>/src3/HOT/src/00a5d800.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5d800	test		00/a5/CShaderResource_CShaderResource_00a5d800_test.cpp	unchanged	PASS
+00a5d800	call	00a5e900	?DestroyRange@@YIXPAUCStreamInfo@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a5e7f0	self	00a5e7f0	?UninitCopy_CStreamInfo_00a5e7f0@@YIPAUCStreamInfo@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABU__false_type@0@@Z	evidence none
+00a5e7f0	source		00/a5/global_UninitCopyCStreamInfo00a5e7f0_00a5e7f0.cpp	<plans>/src3/HOT/src/00a5e7f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5e7f0	test		00/a5/global_UninitCopyCStreamInfo00a5e7f0_00a5e7f0_test.cpp	unchanged	PASS
+00a5e7f0	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00a5e900	self	00a5e900	?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none
+00a5e900	source		00/a5/std_destroyaux_00a5e900.cpp	<plans>/src3/HOT/src/00a5e900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5e900	test		00/a5/std_destroyaux_00a5e900_test.cpp	unchanged	PASS
+00a5e9c0	self	00a5e9c0	(no line)	??4?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin
+00a5e9c0	source		00/a5/stdvector_operator_00a5e9c0.cpp	<plans>/src3/HOT/src/00a5e9c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5e9c0	test		00/a5/stdvector_operator_00a5e9c0_test.cpp	unchanged	PASS
+00a5eb70	self	00a5eb70	??1CVertexShaderInput@@UAE@XZ	??1CVertexShaderInput@@UAE@XZ	same
+00a5eb70	source		00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70.cpp	<plans>/src3/HOT/src/00a5eb70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5eb70	test		00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70_test.cpp	unchanged	PASS
+00a5eb70	call	00a5e900	?DestroyRange@@YIXPAUCStreamInfo@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a90fc0	self	00a90fc0	(no line)	?ConvertAnimatedVertices@@YIXPBXKPAXKKAAVCVertexCompressionParams@@@Z	evidence none
+00a90fc0	source		00/a9/global_ConvertVertexStreamAnimatedToFormat_00a90fc0.cpp	<plans>/src3/HOT/src/00a90fc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a90fc0	test		00/a9/global_ConvertVertexStreamAnimatedToFormat_00a90fc0_test.cpp	unchanged	PASS
+00a90fc0	call	00ab3b10	??0CVertexShaderInput@ExternalRetry_00a90fc0@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a90fc0	call	0129dfb0	??_7CVertexShaderInputAnimated@ExternalRetry_00a90fc0@@6B@	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a90fc0	call	00a90630	?Initialise@CVertexShaderInputAnimated@ExternalRetry_00a90fc0@@QAEXHH@Z	?Initialise@CVertexShaderInputAnimated@N3DPrimitive@@QAEXK_N@Z	evidence Ego_r+FableWin; is the self
+00a90fc0	call	00ab37b0	?GetVertexSize@CVertexStreamFormat@ExternalRetry_00a90fc0@@QAEHXZ	?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ	evidence Ego_r+FableWin; self of target: none
+00a90fc0	call	00ac44c0	??0CVertexStreamConverter@ExternalRetry_00a90fc0@@QAE@XZ	??0CVertexStreamConverter@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a90fc0	call	00ac4d70	?ConvertStream@CVertexStreamConverter@ExternalRetry_00a90fc0@@QAEXHHPAUCVertexStreamFormat@2@HH0HH@Z	?ConvertStream@CVertexStreamConverter@@QAEXPBXJABVCVertexStreamFormat@@PAXJ1KABVCVertexCompressionParams@@@Z	evidence Ego_r+FableWin; is the self
+00a90fc0	call	00a5e900	??$FUN_00a5e900@U__true_type@ExternalRetry_00a90fc0@@@ExternalRetry_00a90fc0@@YIXPAUCStreamInfo@CVertexShaderInput@0@0ABU__true_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a910e0	self	00a910e0	?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z	?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z	same
+00a910e0	source		00/a9/C3DPrimitive2_CalculateVertexSize_00a910e0.cpp	<plans>/src3/HOT/src/00a910e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a910e0	test		00/a9/C3DPrimitive2_CalculateVertexSize_00a910e0_test.cpp	unchanged	PASS
+00a91180	self	00a91180	?ConvertToVBFormatAnimated@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	?ConvertToVBFormatAnimated@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	same
+00a91180	source		00/a9/C3DPrimitive2_ConvertToVBFormatAnimated_00a91180.cpp	<plans>/src3/HOT/src/00a91180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a91180	test		00/a9/C3DPrimitive2_ConvertToVBFormatAnimated_00a91180_test.cpp	unchanged	PASS
+00a91180	call	00a5e900	?DestroyRange@@YIXPAUCStreamInfo@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a91390	self	00a91390	(no line)	?ConvertStaticVertices@@YIXPBXKPAXKKAAVCVertexCompressionParams@@@Z	evidence none
+00a91390	source		00/a9/global_ConvertVertexStreamStaticToFormat_00a91390.cpp	<plans>/src3/HOT/src/00a91390.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a91390	test		00/a9/global_ConvertVertexStreamStaticToFormat_00a91390_test.cpp	unchanged	PASS
+00a91390	call	00ab3b10	??0CVertexShaderInput@ExternalRetry_00a91390@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a91390	call	0129dfb8	??_7CVertexShaderInputStatic@ExternalRetry_00a91390@@6B@	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a91390	call	00a90560	?Initialise@CVertexShaderInputStatic@ExternalRetry_00a91390@@QAEXHH@Z	?Initialise@CVertexShaderInputStatic@N3DPrimitive@@QAEXK_N@Z	evidence Ego_r+FableWin; is the self
+00a91390	call	00ab37b0	?GetVertexSize@CVertexStreamFormat@ExternalRetry_00a91390@@QAEHXZ	?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ	evidence Ego_r+FableWin; self of target: none
+00a91390	call	00ac44c0	??0CVertexStreamConverter@ExternalRetry_00a91390@@QAE@XZ	??0CVertexStreamConverter@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a91390	call	00ac4d70	?ConvertStream@CVertexStreamConverter@ExternalRetry_00a91390@@QAEXHHPAUCVertexStreamFormat@2@HH0HH@Z	?ConvertStream@CVertexStreamConverter@@QAEXPBXJABVCVertexStreamFormat@@PAXJ1KABVCVertexCompressionParams@@@Z	evidence Ego_r+FableWin; is the self
+00a91390	call	00a5e900	??$FUN_00a5e900@U__true_type@ExternalRetry_00a91390@@@ExternalRetry_00a91390@@YIXPAUCStreamInfo@CVertexShaderInput@0@0ABU__true_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a914b0	self	00a914b0	?UploadToVertexBufferAnimated@C3DPrimitive2@@AAE_NK@Z	?UploadToVertexBufferAnimated@C3DPrimitive2@@AAE_NK@Z	same
+00a914b0	source		00/a9/C3DPrimitive2_UploadToVertexBufferAnimated_00a914b0.cpp	<plans>/src3/HOT/src/00a914b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a914b0	test		00/a9/C3DPrimitive2_UploadToVertexBufferAnimated_00a914b0_test.cpp	unchanged	PASS
+00a914b0	call	00ab3b10	??0CVertexShaderInput@N3DPrimitive@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a92740	self	00a92740	?ConvertToVBFormatStatic@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	?ConvertToVBFormatStatic@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	same
+00a92740	source		00/a9/C3DPrimitive2_ConvertToVBFormatStatic_00a92740.cpp	<plans>/src3/HOT/src/00a92740.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a92740	test		00/a9/C3DPrimitive2_ConvertToVBFormatStatic_00a92740_test.cpp	unchanged	PASS
+00a92740	call	00a91390	@ConvertStaticVertices@24	?ConvertStaticVertices@@YIXPBXKPAXKKAAVCVertexCompressionParams@@@Z	evidence none; is the self
+00a931f0	self	00a931f0	?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z	?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z	same
+00a931f0	source		00/a9/C3DPrimitive2_UploadToVertexBufferStatic_00a931f0.cpp	<plans>/src3/HOT/src/00a931f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a931f0	test		00/a9/C3DPrimitive2_UploadToVertexBufferStatic_00a931f0_test.cpp	unchanged	PASS
+00a931f0	call	00ab3b10	??0CVertexShaderInput@N3DPrimitive@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a98600	self	00a98600	?f@@YIPAHPAXHH@Z	?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z	evidence FableWin
+00a98600	source		00/a9/vectorEWeaponClass_UmoveEWeaponClass_00a98600.cpp	<plans>/src3/HOT/src/00a98600.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98600	test		00/a9/vectorEWeaponClass_UmoveEWeaponClass_00a98600_test.cpp	unchanged	PASS
+00a98600	call	00a98540	?callee_a98540_00a98540@@YIPAHPAXHHPAUIter8@@@Z	?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VC3DClothPrimitive@@@@@Z	evidence none; self of target: none
+00a98640	self	00a98640	(no line)	??1CVertexShaderInputStatic@N3DPrimitive@@UAE@XZ	evidence FableWin
+00a98640	source		00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640.cpp	<plans>/src3/HOT/src/00a98640.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98640	test		00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640_test.cpp	unchanged	PASS
+00a98640	call	00a5e900	?DestroyRange@@YIXPAUCStreamInfo@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a98680	self	00a98680	??0CVertexShaderInputAnimated@@QAE@K_N@Z	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@K_N@Z	evidence FableWin
+00a98680	source		00/a9/CVertexShaderInputAnimated_CVertexShaderInputAnimated_00a98680.cpp	<plans>/src3/HOT/src/00a98680.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98680	test		00/a9/CVertexShaderInputAnimated_CVertexShaderInputAnimated_00a98680_test.cpp	unchanged	PASS
+00a98680	call	0129dfb0	??_7CVertexShaderInputAnimated@@6B@	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a98680	call	00a90630	?Initialise@CVertexShaderInputAnimated@@QAEXK_N@Z	?Initialise@CVertexShaderInputAnimated@N3DPrimitive@@QAEXK_N@Z	evidence Ego_r+FableWin; is the self
+00a986b0	self	00a986b0	??0CVertexShaderInputAnimated@@QAE@XZ	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	evidence FableWin
+00a986b0	source		00/a9/CVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986b0.cpp	<plans>/src3/HOT/src/00a986b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a986b0	test		00/a9/CVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986b0_test.cpp	unchanged	PASS
+00a986b0	call	0129dfb0	??_7CVertexShaderInputAnimated@@6B@	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a986d0	self	00a986d0	(no line)	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ	evidence FableWin
+00a986d0	source		00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0.cpp	<plans>/src3/HOT/src/00a986d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a986d0	test		00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0_test.cpp	unchanged	PASS
+00a986d0	call	00a5e900	?DestroyRange@@YIXPAUCStreamInfo@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a98710	self	00a98710	??0CVertexShaderInputStatic@@QAE@K_N@Z	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@K_N@Z	evidence FableWin
+00a98710	source		00/a9/CVertexShaderInputStatic_CVertexShaderInputStatic_00a98710.cpp	<plans>/src3/HOT/src/00a98710.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98710	test		00/a9/CVertexShaderInputStatic_CVertexShaderInputStatic_00a98710_test.cpp	unchanged	PASS
+00a98710	call	0129dfb8	??_7CVertexShaderInputStatic@@6B@	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a98710	call	00a90560	?Initialise@CVertexShaderInputStatic@@QAEXK_N@Z	?Initialise@CVertexShaderInputStatic@N3DPrimitive@@QAEXK_N@Z	evidence Ego_r+FableWin; is the self
+00a98740	self	00a98740	??0CVertexShaderInputStatic@@QAE@XZ	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	evidence FableWin
+00a98740	source		00/a9/CVertexShaderInputStatic_CVertexShaderInputStatic_00a98740.cpp	<plans>/src3/HOT/src/00a98740.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98740	test		00/a9/CVertexShaderInputStatic_CVertexShaderInputStatic_00a98740_test.cpp	unchanged	PASS
+00a98740	call	0129dfb8	??_7CVertexShaderInputStatic@@6B@	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	evidence Ego_d; self of target: none
+00a98760	self	00a98760	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same
+00a98760	source		00/a9/N3DPrimitiveCVertexShaderInputStatic_scalardeletingdestructor_00a98760.cpp	<plans>/src3/HOT/src/00a98760.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98760	test		00/a9/N3DPrimitiveCVertexShaderInputStatic_scalardeletingdestructor_00a98760_test.cpp	unchanged	PASS
+00a98760	call	00a5e900	??$__destroy_aux@PAUCStreamInfo@@@std@@YIXPAUCStreamInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a987b0	self	00a987b0	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same
+00a987b0	source		00/a9/N3DPrimitiveCVertexShaderInputAnimated_scalardeletingdestructor_00a987b0.cpp	<plans>/src3/HOT/src/00a987b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a987b0	test		00/a9/N3DPrimitiveCVertexShaderInputAnimated_scalardeletingdestructor_00a987b0_test.cpp	unchanged	PASS
+00a987b0	call	00a5e900	??$__destroy_aux@PAUCStreamInfo@@@std@@YIXPAUCStreamInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00ab3b10	self	00ab3b10	??0CVertexShaderInput@@QAE@XZ	??0CVertexShaderInput@@QAE@XZ	same
+00ab3b10	source		00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10.cpp	<plans>/src3/HOT/src/00ab3b10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab3b10	test		00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10_test.cpp	unchanged	PASS
+00ab3b40	self	00ab3b40	(no line)	?AddStream@CVertexShaderInput@@QAEXKABVCVertexStreamFormat@@_N@Z	evidence Ego_r+FableWin
+00ab3b40	source		00/ab/CVertexShaderInput_AddStream_00ab3b40.cpp	<plans>/src3/HOT/src/00ab3b40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab3b40	test		00/ab/CVertexShaderInput_AddStream_00ab3b40_test.cpp	unchanged	PASS
+00ab3b40	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ab4450	self	00ab4450	?UninitCopy_CStreamInfo_00ab4450@@YIPAUCStreamInfo@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z	evidence none
+00ab4450	source		00/ab/global_UninitCopyCStreamInfo00ab4450_00ab4450.cpp	<plans>/src3/HOT/src/00ab4450.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab4450	test		00/ab/global_UninitCopyCStreamInfo00ab4450_00ab4450_test.cpp	unchanged	PASS
+00ab4450	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ab4490	self	00ab4490	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z	same
+00ab4490	source		00/ab/STL_uninitializedfilln_00ab4490.cpp	<plans>/src3/HOT/src/00ab4490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab4490	test		00/ab/STL_uninitializedfilln_00ab4490_test.cpp	unchanged	PASS
+00ab4490	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ab4540	self	00ab4540	?InsertGrow@?$Vector_00ab4540@VCStreamInfo@CVertexShaderInput@@@@QAEXPAVCStreamInfo@CVertexShaderInput@@ABV23@ABUTag_00ab4540@@I_N@Z	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z	evidence none
+00ab4540	source		00/ab/stdvectorCVertexShaderInputCStreamInfo_Minsertoverflow_00ab4540.cpp	<plans>/src3/HOT/src/00ab4540.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab4540	test		00/ab/stdvectorCVertexShaderInputCStreamInfo_Minsertoverflow_00ab4540_test.cpp	unchanged	PASS
+00ab4540	call	00ab4450	?UninitializedCopy@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUTag_00ab4540@@@Z	??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+00ab4540	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ab4540	call	00ab4490	?UninitializedFill@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABUTag_00ab4540@@@Z	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none; is the self
+00ab4540	call	00a5e900	?DestroyRange@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABUTag_00ab4540@@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00ab4640	self	00ab4640	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z	same
+00ab4640	source		00/ab/STLvector_pushback_00ab4640.cpp	<plans>/src3/HOT/src/00ab4640.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab4640	test		00/ab/STLvector_pushback_00ab4640_test.cpp	unchanged	PASS
+00ab4640	call	00a5e0a0	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ab4640	call	00ab4540	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ab4690	self	00ab4690	?ScalarDeletingDestructor@CVertexShaderInput@@QAEPAXI@Z	??_GCVertexShaderInput@@UAEPAXI@Z	evidence Ego_d
+00ab4690	source		00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp	<plans>/src3/HOT/src/00ab4690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ab4690	test		00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690_test.cpp	unchanged	PASS
+00ab4690	call	00a5eb70	?Dtor@CVertexShaderInput@@QAEXXZ	??1CVertexShaderInput@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00ac44c0	self	00ac44c0	?M@C00ac44c0@@QAEPAU1@XZ	??0CVertexStreamConverter@@QAE@XZ	evidence Ego_r+FableWin
+00ac44c0	source		00/ac/CFourierAnalysis_CFourierAnalysis_00ac44c0.cpp	<plans>/src3/HOT/src/00ac44c0.cpp	HEAD grade MATCH; new grade MATCH
+00ac44c0	test		00/ac/CFourierAnalysis_CFourierAnalysis_00ac44c0_test.cpp	unchanged	PASS
+00adbff0	self	00adbff0	??A?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@@std@@QAEAAVCGroupInfo@CVertexGroupBlockOptimiser@@ABK@Z	??A?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@4@@std@@QAEAAVCGroupInfo@CVertexGroupBlockOptimiser@@ABK@Z	evidence Ego_r+FableWin
+00adbff0	source		00/ad/STLmap_operator_00adbff0.cpp	<plans>/src3/HOT/src/00adbff0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00adbff0	test		00/ad/STLmap_operator_00adbff0_test.cpp	unchanged	PASS
+00adbff0	call	00adba40	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	evidence none; is the self
+00af1b30	self	00af1b30	?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00af1b30	source		00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp	<plans>/src3/HOT/src/00af1b30.cpp	HEAD grade MATCH; new grade MATCH
+00af1b30	test		00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30_test.cpp	unchanged	PASS
+00af2010	self	00af2010	(no line)	?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z	evidence none
+00af2010	source		00/af/stdvector_Mfillinsert_00af2010.cpp	<plans>/src3/HOT/src/00af2010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af2010	test		00/af/stdvector_Mfillinsert_00af2010_test.cpp	unchanged	PASS
+00b2d330	self	00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	same
+00b2d330	source		00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp	<plans>/src3/HOT/src/00b2d330.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b2d330	test		00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp	unchanged	PASS
+00b2ec80	self	00b2ec80	??0?$CSTLportVector@USHandle@@@@QAE@K@Z	??0?$vector@VCGraphicFrame@@V?$allocator@VCGraphicFrame@@@std@@@std@@QAE@I@Z	evidence FableWin
+00b2ec80	source		00/b2/CSTLportVectorSHandle_CSTLportVector_00b2ec80.cpp	<plans>/src3/HOT/src/00b2ec80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b2ec80	test		00/b2/CSTLportVectorSHandle_CSTLportVector_00b2ec80_test.cpp	unchanged	PASS
+00b3cb30	self	00b3cb30	(no line)	??0CEngineResourceManager@@QAE@ABVCEngineInit@@ABVCEngineMemoryInit@@@Z	evidence Ego_r+FableWin
+00b3cb30	source		00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp	<plans>/src3/HOT/src/00b3cb30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b3cb30	test		00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30_test.cpp	unchanged	PASS
+00b3cb30	call	00a5e900	??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00b840a0	self	00b840a0	?f@@YIPAHPAXHH@Z	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin
+00b840a0	source		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b840a0.cpp	<plans>/src3/HOT/src/00b840a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b840a0	test		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b840a0_test.cpp	unchanged	PASS
+00b840a0	call	00b83fc0	?callee_a98540_00b83fc0@@YIPAHPAXHHPAUIter8@@@Z	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z	evidence none; self of target: none
+00cbf9cf	self	00cbf9cf	(no line)	?GetScriptActiveStatus@@YI?AW4EScriptActiveStatus@@ABVCCharString@@@Z	evidence Ego_r+FableWin
+00cbf9cf	source		00/cb/global_GetScriptActiveStatus_00cbf9cf.cpp	<plans>/src3/HOT/src/00cbf9cf.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cbf9cf	test		00/cb/global_GetScriptActiveStatus_00cbf9cf_test.cpp	unchanged	PASS
+00cd2b1c	self	00cd2b1c	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@2@ABVCCharString@@@Z	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@ABVCCharString@@@Z	evidence none
+00cd2b1c	source		00/cd/stdRbtreeCCharStringpairconstCCharStringCUnprovenValue00cd2b1c_Mfind_00cd2b1c.cpp	<plans>/src3/HOT/src/00cd2b1c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd2b1c	test		00/cd/stdRbtreeCCharStringpairconstCCharStringCUnprovenValue00cd2b1c_Mfind_00cd2b1c_test.cpp	unchanged	PASS
+00a90fc0	descriptive	00a90fc0		?ConvertAnimatedVertices@@YIXPBXKPAXKKAAVCVertexCompressionParams@@@Z	no PDB line found by ev(); see note in KITS3.md
+00a91390	descriptive	00a91390		?ConvertStaticVertices@@YIXPBXKPAXKKAAVCVertexCompressionParams@@@Z	no PDB line found by ev(); see note in KITS3.md
+00a5e0a0	move	00a5e0a0	split_pdb_multi	agree_pdb	
+00a5e7f0	move	00a5e7f0	split_unknown	agree_std	
+00a5e900	move	00a5e900	split_unknown	agree_std	
+00a5e9c0	stays_open	00a5e9c0	split_fixable	stays: 00a5d8b0 binds ??4?$CArray@USStreamInput@@@@QAEAAV0@ABV0@@Z	
+00a5eb70	move	00a5eb70	split_fixable	agree_pdb	
+00a90560	move	00a90560	split_fixable	agree_pdb	
+00a90630	move	00a90630	split_fixable	agree_pdb	
+00a90fc0	move	00a90fc0	split_unknown	agree_descriptive	
+00a91390	move	00a91390	split_unknown	agree_descriptive	
+00a98540	move	00a98540	split_unknown	agree_std	
+00a98600	move	00a98600	standin	agree_pdb	
+00a98680	move	00a98680	agree_descriptive	agree_pdb	
+00a986b0	move	00a986b0	agree_descriptive	agree_pdb	
+00a98710	move	00a98710	agree_descriptive	agree_pdb	
+00a98740	move	00a98740	agree_descriptive	agree_pdb	
+00ab37b0	move	00ab37b0	split_fixable	agree_pdb	
+00ab3b10	move	00ab3b10	split_fixable	agree_pdb	
+00ab4450	move	00ab4450	split_unknown	agree_std	
+00ab4490	move	00ab4490	split_unknown	agree_std	
+00ab4540	move	00ab4540	split_unknown	agree_std	
+00ab4690	move	00ab4690	rtti_identified	agree_pdb	
+00ac44c0	move	00ac44c0	split_unknown	agree_pdb	
+00ac4d70	move	00ac4d70	split_fixable	agree_pdb	
+00adba40	move	00adba40	split_unknown	agree_std	
+00adbff0	move	00adbff0	split_fixable	agree_pdb	
+00af1b30	move	00af1b30	split_unknown	agree_std	
+00b2ec80	move	00b2ec80	split_fixable	agree_pdb	
+00b83fc0	move	00b83fc0	split_unknown	agree_std	
+00b840a0	move	00b840a0	split_fixable	agree_pdb	
+00cd2b1c	move	00cd2b1c	split_unknown	agree_std	
+0129dfb0	move	0129dfb0	split_fixable	agree_pdb	
+0129dfb8	move	0129dfb8	split_fixable	agree_pdb	

@@ -1,0 +1,1678 @@
+diff --git a/rebuild/include/engine/CEntityScriptBindingBase.h b/rebuild/include/engine/CEntityScriptBindingBase.h
+index 5f1c64c34ab4c9b0dde5f6e6d6ae5af416d48d18..c7dca5286056faa06ecd72a6c69e4e7ec64a6c04 100644
+--- a/rebuild/include/engine/CEntityScriptBindingBase.h
++++ b/rebuild/include/engine/CEntityScriptBindingBase.h
+@@ -22,10 +22,12 @@
+ class FABLE_NSCRIPT_NOVTABLE CEntityScriptBindingBase {
+ public:
+     virtual const CCharString& GetEntityScriptName() const = 0;                                         // slot 0
++#ifndef FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_PUBLIC_CREATE
+ protected:
++#endif   // opt-in (row 0x00CB8960): all three PDBs give this member of the base class public access; CScriptBase calls it through the base
+     virtual CCountedPointer<CActiveEntityScriptBase> CreateActiveEntityScript(const CScriptThing&, FableNScriptUInt64) = 0; // slot 1
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEntityScriptBindingBase) == 0x4);
++FABLE_STATIC_ASSERT_AT(28, sizeof(CEntityScriptBindingBase) == 0x4);
+ 
+ #endif // FABLE_RETAIL_NSCRIPT
+ #endif // FABLE_ENGINE_CENTITYSCRIPTBINDINGBASE_H
+diff --git a/rebuild/src/compiled/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp b/rebuild/src/compiled/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp
+index 6bbdbd65c6c031c17c9bd82446278eefde584641..55b63eb766bd4b2bd999e6459dd84110df92f933 100644
+--- a/rebuild/src/compiled/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp
++++ b/rebuild/src/compiled/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp
+@@ -1,95 +1,18 @@
+-// CVectorMap<K, CCountedPointer<CEntryScriptBase> >::InsertEntry(const K& key, const CCountedPointer<CEntryScriptBase>& entry) -- append a (key, entry) pair to the map's vector (STLport push_back, overflow out of line) and mark the map unsorted
+-// Leaf: InsertEntry
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBD5D0, length 145 bytes (padded to 160), `ret 8`.
+-// Callees: vector<pair<K, CCountedPointer<...> > >::_M_insert_overflow(pos, const T&, const __false_type&, size_type, bool)
+-// @ 0x00CBC850 (catalog "CVectorMap_EntryScriptBase::AllocateGrowth"), the pair temporary's counted-pointer release: the
+-// count block's destroy function (+4, object +8 in ecx) and operator delete @ 0x00BFE9BC.
+-// Layout: CVectorMap = { vector Vector +0 (start, finish +4, end_of_storage +8), Compare +0xc, Dirty +0xd }; element = 16 bytes:
+-// an 8-byte POD key (two words copied plainly) then CCountedPointer {Data, Info}.
+-// Shape (landed 0x00CBD310 push_back model): the pair is a frame temporary whose words stay in registers for the inline
+-// placement copy; the __false_type tag temporary lands in the dead `key` argument slot.
+-void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+-class CCPPointerInfo { public:
+-    long m_references;                             // +0
+-    void (__fastcall* m_pfnDestroy)(void*);        // +4
+-    void* m_pObject;                               // +8
+-};
+-struct CEntryScriptBase;
+-struct CCountedPointer_CEntryScriptBase {
+-    CEntryScriptBase* Data;
+-    CCPPointerInfo*   Info;
+-    CCountedPointer_CEntryScriptBase(const CCountedPointer_CEntryScriptBase& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->m_references;
+-    }
+-    ~CCountedPointer_CEntryScriptBase()
+-    {
+-        if (Info) {
+-            if (--Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-};
+-struct CEntryKey {                                 // the 8-byte map key
+-    unsigned long Word0;
+-    unsigned long Word1;
+-};
+-struct CEntryPair {
+-    CEntryKey                        first;
+-    CCountedPointer_CEntryScriptBase second;
+-    CEntryPair(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& value) : first(key), second(value) {}
+-};
+-struct __false_type { __false_type() {} };
+-struct CEntryPairVector {
+-    CEntryPair* m_start;
+-    CEntryPair* m_finish;
+-    CEntryPair* m_end_of_storage;
+-    template <class Tag> void _M_insert_overflow(CEntryPair* position, const CEntryPair& x, const Tag&, unsigned long fill_len, bool atend);   // 0x00CBC850
+-    void push_back(const CEntryPair& x)
+-    {
+-        if (m_finish != m_end_of_storage) {
+-            new (m_finish) CEntryPair(x);
+-            ++m_finish;
+-        }
+-        else
+-            _M_insert_overflow(m_finish, x, __false_type(), 1, true);
+-    }
+-};
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+-// Same-TU body of the STLport CEntryPairVector::_M_insert_overflow instantiation (tag unused).
+-template <class Tag> __declspec(noinline) void CEntryPairVector::_M_insert_overflow(CEntryPair* pos, const CEntryPair& x, const Tag&, unsigned long n, bool atend)
+-{
+-    unsigned long oldSize = m_finish - m_start;
+-    unsigned long len = oldSize + (oldSize < n ? n : oldSize);
+-    CEntryPair* ns = len ? (CEntryPair*)malloc(len * sizeof(CEntryPair)) : 0;
+-    CEntryPair* nf = ns;
+-    CEntryPair* p;
+-    for (p = m_start; p != pos; ++p) { new (nf) CEntryPair(*p); ++nf; }
+-    for (; n != 0; --n) { new (nf) CEntryPair(x); ++nf; }
+-    if (!atend)
+-        for (p = pos; p != m_finish; ++p) { new (nf) CEntryPair(*p); ++nf; }
+-    for (p = m_start; p != m_finish; ++p) p->~CEntryPair();
+-    if (m_start)
+-        free(m_start);
+-    m_start = ns;
+-    m_finish = nf;
+-    m_end_of_storage = ns + len;
+-}
+-struct CKeyPairCompareLess {
+-};
+-struct CEntryScriptVectorMap {
+-    CEntryPairVector    Vector;                    // +0x00
+-    CKeyPairCompareLess Compare;                   // +0x0c
+-    bool                Dirty;                     // +0x0d
+-    void InsertEntry(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& entry);
+-};
+-void CEntryScriptVectorMap::InsertEntry(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& entry)
+-{
+-    Vector.push_back(CEntryPair(key, entry));
+-    Dirty = true;
+-}
+\ No newline at end of file
++// CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Insert(key, value) -- append the pair (vector push_back, growth out of line) and mark the map unsorted
++// Leaf: ?Insert@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXAB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBD5D0, 145 bytes, thiscall, `ret 8`. No caller in the exe: retail expands it (0x00CB8960).
++// Identity: FableWin.pdb has this member of this instance (0x0358EBC0); the element type by the growth it calls,
++//   vector<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::_M_insert_overflow 0x00CBC850 (landed under that name).
++// Shape: the pair is a value_type temporary whose words stay in registers for the in-place copy; its counted pointer is released inline (the
++//   count block's delete function, then operator delete 0x00BFE9BC). Was CEntryScriptVectorMap::InsertEntry over local container models.
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++template void CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::Insert(const unsigned __int64&, const CCountedPointer<CActiveEntityScriptBase>&);
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+index 38526dca887ba78512380146bae136dcfd36e35c..254ead498485139fd3e3c7808c3fa919c3ac58c8 100644
+--- a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+@@ -1,170 +1,71 @@
+ // CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity) -- an entity with a script binding was activated: revive its existing active entity script, or create one through the binding filed under the entity's name, file it in EntityScripts and load it; then bump the entity's script count
+ // Leaf: ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z
+-// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB8960, length 465 bytes (`ret 0Ch`, no EH frame).
+-// PDB: ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z (sibling of the landed
+-// OnScriptedEntityDeactivated 0x00CB88B0). The catalog label "CScriptBase::AttachNavigator" is a forge autoname.
+-// Callees: the EntityScripts map's LowerBound(const unsigned __int64&) 0x00CB9840, the active script's bool setter
+-// 0x00F359F0 (manifest "CTCPhysicsNavigator::EnableNavigator", a propagated byte-twin), CScriptBase::LoadEntityScript
+-// 0x00CB7EE0, the binding map's LowerBound 0x00CBA190, CCharString::FastCompare 0x009E6530, the active-script vector's
+-// _M_insert_overflow 0x00CBC850, SGI sort 0x00CBDEF0 (__fastcall, empty comparator by value), operator delete
+-// 0x00BFE9BC; virtuals: CScriptThing::GetName (slot 1), SetToKillOnLevelUnload (slot 70), IncrementScriptCounter
+-// (slot 72); the binding's slot 1 (creates the active script, counted pointer returned by hidden pointer); the
+-// active script's PEntityScript slot 2.
+-// Layout: retail CScriptBase sits 0x10 below Ego_r.pdb (as in the landed AddEntityScriptBinding 0x00CB8230):
+-// EntityScripts +0x08 (12-byte vector, Compare +0x14, Dirty +0x15), EntityScriptBindings +0x18;
+-// CActiveEntityScriptBase PEntityScript +0x34, Flags +0x3C (Ego_r.pdb).
+-// Shape: CVectorMap::Add and the STLport push_back must be __forceinline (else VC emits Add out of line); the
+-// pair temporary forwards its four words from registers into the in-place copy, the growth call homes the
+-// __false_type tag in the entity argument slot; the inline Sort re-reads Dirty right after the store.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    char* m_pData;
+-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB8960, 465 bytes, thiscall, `ret 0Ch`, no EH frame.
++// Identity: Ego_r.pdb and FableWin.pdb ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z; sibling of the landed OnScriptedEntityDeactivated 0x00CB88B0.
++// Callees: the two maps' LowerBound 0x00CB9840 (EntityScripts) and 0x00CBA190 (EntityScriptBindings), CCharString::FastCompare 0x009E6530,
++//   CSpawnedFuncBase::SetFuncAsPaused 0x00F359F0, CScriptBase::LoadEntityScript 0x00CB7EE0, the active scripts' vector growth 0x00CBC850, std::sort
++//   0x00CBDEF0, operator delete 0x00BFE9BC. Virtual: CScriptThing::GetName (slot 1), SetToKillOnLevelUnload (slot 70), IncrementScriptCounter
++//   (slot 72), CEntityScriptBindingBase::CreateActiveEntityScript (slot 1, returns by hidden pointer), CEntityScriptBase::Init (slot 2).
++// Layout: engine/CScriptBase.h with typed members: EntityScripts +0x08, EntityScriptBindings +0x18 (CVectorMap: 12-byte vector, Compare +0x0C, Dirty +0x0D).
++// Shape: CVectorMap's Find (both maps), Insert and Update expanded in place; the pair is a value_type temporary, copied from registers.
++// Model: the shared headers; before, local copies of both maps with stand-in bodies of LowerBound and _M_insert_overflow. CEntityScriptBindingBase's
++//   public access to CreateActiveEntityScript is by opt-in (all three PDBs record it).
++#define FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_PUBLIC_CREATE
++#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_COUNT_FIRST
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/CScriptBase.h"
++#include "engine/CSpawnedFuncBase.h"
+ #include "engine/CScriptThing.h"
+-class CEntityScriptBase { public:
+-    virtual void v00(); virtual void v01();
+-    virtual void Restart();                          // slot 2
+-};
+-class CActiveEntityScriptBase {
+-public:
+-    void SetKillRequested(bool kill);                // 0x00F359F0
+-    unsigned char      _pad00[0x34];
+-    CEntityScriptBase* PEntityScript;                // +0x34 (CCountedPointer Data)
+-    void*              PEntityScriptInfo;            // +0x38
+-    unsigned long      Flags;                        // +0x3C
+-    void DeleteData();
+-};
+-void __cdecl operator delete(void* block);           // 0x00BFE9BC
+-struct __false_type { __false_type() {} };
+-inline void* operator new(unsigned int, void* p) { return p; }
+-struct CEntityScriptEntry {                          // pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >
+-    unsigned __int64                          first;
+-    CCountedPointer<CActiveEntityScriptBase>  second;
+-    CEntityScriptEntry(const unsigned __int64& a, const CCountedPointer<CActiveEntityScriptBase>& b) : first(a), second(b) {}
+-    CEntityScriptEntry(const CEntityScriptEntry& p) : first(p.first), second(p.second) {}
+-};
+-struct CEntityScriptCompare { };
+-void __fastcall sort(CEntityScriptEntry* first, CEntityScriptEntry* last, CEntityScriptCompare comp);   // 0x00CBDEF0
+-struct CEntityScriptMap {
+-    CEntityScriptEntry* _M_start;
+-    CEntityScriptEntry* _M_finish;
+-    CEntityScriptEntry* _M_end_of_storage;
+-    CEntityScriptCompare Compare;                    // +0x0c
+-    bool                 Dirty;                      // +0x0d
+-    CEntityScriptEntry* end() { return _M_finish; }
+-    CEntityScriptEntry* LowerBound(const unsigned __int64& key);   // 0x00CB9840
+-    void _M_insert_overflow(CEntityScriptEntry* pos, const CEntityScriptEntry& x, const __false_type& tag, unsigned long fill_len, bool atend);   // 0x00CBC850
+-    CEntityScriptEntry* find(const unsigned __int64& key)
+-    {
+-        CEntityScriptEntry* it = LowerBound(key);
+-        if (it != end() && key >= it->first)
+-            return it;
+-        return end();
+-    }
+-    FABLE_FORCEINLINE void push_back(const CEntityScriptEntry& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) CEntityScriptEntry(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-    FABLE_FORCEINLINE void Add(const unsigned __int64& key, const CCountedPointer<CActiveEntityScriptBase>& value)
+-    {
+-        push_back(CEntityScriptEntry(key, value));
+-        Dirty = true;
+-    }
+-    void Sort()
+-    {
+-        if (Dirty) {
+-            sort(_M_start, _M_finish, Compare);
+-            Dirty = false;
+-        }
+-    }
+-};
+-class CEntityScriptBindingBase {
+-public:
+-    virtual const CCharString& GetName() const;      // slot 0
+-    virtual CCountedPointer<CActiveEntityScriptBase> CreateActiveScript(CScriptThing& entity, unsigned __int64 entityID);   // slot 1
+-};
+-struct SBindingEntry {
+-    CCharString                                first;
+-    CEntityScriptBindingBase*                  second_Data;
+-    void*                                      second_Info;
+-};
+-struct CBindingMap {
+-    SBindingEntry* _M_start;
+-    SBindingEntry* _M_finish;
+-    SBindingEntry* _M_end_of_storage;
+-    unsigned char  Compare;
+-    bool           Dirty;
+-    SBindingEntry* LowerBound(const CCharString& key);   // 0x00CBA190
+-    SBindingEntry* end() { return _M_finish; }
+-    SBindingEntry* find(const CCharString& key)
+-    {
+-        SBindingEntry* it = LowerBound(key);
+-        SBindingEntry* last = end();
+-        return (it == last || key.FastCompare(it->first)) ? last : it;
+-    }
+-};
+-
+-long NearSink_a(const void* self, long seen);
+-long NearSink_b(const void* self, long seen);
+-#pragma auto_inline(off)
+-__declspec(noinline) CEntityScriptEntry* CEntityScriptMap::LowerBound(const unsigned __int64& key)
+-{
+-    return (CEntityScriptEntry*)NearSink_a(this, *(const long*)&key);
+-}
+-__declspec(noinline) void CEntityScriptMap::_M_insert_overflow(CEntityScriptEntry* pos, const CEntityScriptEntry& x, const __false_type& tag, unsigned long fill_len, bool atend)
+-{
+-    CEntityScriptEntry* p = (CEntityScriptEntry*)NearSink_b(this, fill_len);
+-    if (p)
+-        new (p) CEntityScriptEntry(x);
+-}
+-#pragma auto_inline(on)
+-
+-class CScriptBase {
+-public:
+-    virtual ~CScriptBase();
+-    void OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity);
+-protected:
+-    void LoadEntityScript(unsigned __int64 entityID, CActiveEntityScriptBase& script);   // 0x00CB7EE0 (NF374: Ego_r + FableWin ?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z)
+-private:
+-    void*            Threads;                        // +0x04
+-    CEntityScriptMap EntityScripts;                  // +0x08
+-    CBindingMap      EntityScriptBindings;           // +0x18
+-};
++#include "engine/CActiveEntityScriptBase.h"
++#include "engine/CEntityScriptBase.h"
++#include "engine/CEntityScriptBindingBase.h"
+ 
+ void CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity)
+ {
+-    CEntityScriptEntry* it = EntityScripts.find(entityID);
++    typedef CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CEntityScriptMap;
++    typedef CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > > CBindingMap;
++    CEntityScriptMap::iterator it = EntityScripts.Find(entityID);
+     if (it != EntityScripts.end())
+     {
+         CActiveEntityScriptBase* script = it->second.Data;
+         if (script->Flags & 1)
+-            script->SetKillRequested(false);
++            script->SetFuncAsPaused(false);
+         else
+         {
+-            script->PEntityScript->Restart();
++            script->PEntityScript.Data->Init();
+             LoadEntityScript(entityID, *script);
+         }
+     }
+     else
+     {
+-        const CCharString& name = entity.GetName();
+-        SBindingEntry* binding = EntityScriptBindings.find(name);
+-        CCountedPointer<CActiveEntityScriptBase> script = binding->second_Data->CreateActiveScript(entity, entityID);
+-        EntityScripts.Add(entityID, script);
+-        EntityScripts.Sort();
++        CBindingMap::iterator binding = EntityScriptBindings.Find(entity.GetName());
++        CCountedPointer<CActiveEntityScriptBase> script = binding->second.Data->CreateActiveEntityScript(entity, entityID);
++        EntityScripts.Insert(entityID, script);
++        EntityScripts.Update();
+         if (script.Data->Flags & 1)
+             entity.SetToKillOnLevelUnload(false);
+         LoadEntityScript(entityID, *script.Data);
+     }
+     entity.IncrementScriptCounter();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930.cpp b/rebuild/src/compiled/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930.cpp
+index 6f06a9e078b6f53a787cd829c86cc68245379cb2..99c3ab57c3299d0431a520ef23acec9c17f45e90 100644
+--- a/rebuild/src/compiled/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930.cpp
+@@ -1,33 +1,22 @@
+-// CScriptBase::PostAddScriptedEntities() -- Sort pending map entries before lookup.
++// CScriptBase::PostAddScriptedEntities() -- sort the entity script bindings when they changed since the last sort
+ // Leaf: ?PostAddScriptedEntities@CScriptBase@@QAEXXZ
+-// Identity: Own derived script constructors call PostAddScriptedEntities00cb8930 after bindings; canonical original name and PDB. EntityScriptBindings+24 after original Threads4 and EntityScripts16. Sort00cbdf70 pair<CCharString,CCountedPointer<CEntityScriptBindingBase>>.
+-// Layout: original polymorphic bases and STLport containers; no active owner header. CVectorMap Data12, empty Compare byte+12, Dirty+13.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-typedef unsigned long RetailUID;
+-#else
+-typedef unsigned __int64 RetailUID;
+-#endif
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable:public CBaseClass{protected:CBaseClassNonCopyable(){}~CBaseClassNonCopyable(){}private:CBaseClassNonCopyable(const CBaseClassNonCopyable&);CBaseClassNonCopyable& operator=(const CBaseClassNonCopyable&);};
+-class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+-class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;};
+-class CEntityScriptBindingBase;class CActiveEntityScriptBase;class CSpawnedFuncBase;
+-namespace std{
+-template<class T>class allocator{};template<class A,class B>struct pair{typedef A first_type;typedef B second_type;A first;B second;};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-struct _List_node_base{_List_node_base* _M_next;_List_node_base* _M_prev;};template<class T>struct _List_node:public _List_node_base{T _M_data;};
+-template<class T,class A>class _List_base{protected:typedef _List_node<T> _Node;typedef allocator<_Node> _NodeAlloc;_STLP_alloc_proxy<_Node*,_Node,_NodeAlloc> _M_node;};
+-template<class T,class A=allocator<T> >class list:protected _List_base<T,A>{};
+-template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
+-template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:T* begin(){return this->_M_start;}T* end(){return this->_M_finish;}};
+-template<class Iter,class Compare>void __fastcall sort(Iter,Iter,Compare);
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB8930; calls std::sort 0x00CBDF70.
++// Identity: Ego_r.pdb and FableWin.pdb; the constructors of the derived script classes call it after they added their bindings.
++// Shape: CVectorMap::Update of EntityScriptBindings (+0x18), expanded in place.
++#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/CScriptBase.h"
++void CScriptBase::PostAddScriptedEntities()
++{
++    EntityScriptBindings.Update();
+ }
+-template<class T>class CArray:public std::vector<T>{};
+-template<class K,class V>class CKeyPairCompareLess{public:bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b)const{return a.first<b.first;}};
+-template<class V>class CCompareString{public:bool operator()(const std::pair<CCharString,V>& a,const std::pair<CCharString,V>& b)const{return a.first.FastCompare(b.first);}};
+-template<class K,class V,class Cmp=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;Cmp Compare;bool Dirty;FABLE_FORCEINLINE void Sort(){if(Dirty){std::sort(Data.begin(),Data.end(),Compare);Dirty=false;}}};
+-class CScriptBase:public CBaseClassNonCopyable{public:std::list<CCountedPointer<CSpawnedFuncBase> > Threads;CVectorMap<RetailUID,CCountedPointer<CActiveEntityScriptBase> > EntityScripts;CVectorMap<CCharString,CCountedPointer<CEntityScriptBindingBase>,CCompareString<CCountedPointer<CEntityScriptBindingBase> > > EntityScriptBindings;void PostAddScriptedEntities();};
+-void CScriptBase::PostAddScriptedEntities(){EntityScriptBindings.Sort();}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp
+index 2c5144bee7818afea7fd072ecc9fb8bdd31a0f28..d4f759917d163020b4c306964005cf3feeadb5bb 100644
+--- a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp
++++ b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp
+@@ -1,24 +1,12 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x00cbe010
+-// Leaf: OnInitialActivate
+-
+-struct Sub;
+-
+-// callee @ 0xcbdef0: __fastcall(this=ecx, edx arg, stack byte arg)
+-extern "C" void __fastcall Sub_notify(Sub* self, int arg, unsigned char flag);
+-
+-class CTCVillage { public:
+-    Sub*          field0;   // +0x00
+-    int           ParentThing;   // +0x04
+-    // +0x08 padding
+-    char          pad8[4];  // +0x08
+-    unsigned char byte_0c;  // +0x0c
+-    unsigned char byte_0d;  // +0x0d
+-};
+-
+-void __fastcall CTCVillage_OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->byte_0d) {
+-        Sub_notify(self->field0, self->ParentThing, self->byte_0c);
+-        self->byte_0d = 0;
+-    }
+-}
+\ No newline at end of file
++// CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Update() -- when Dirty (+0x0D) is set: std::sort over [begin, end), then Dirty cleared
++// Leaf: ?Update@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBE010, thiscall, plain ret; calls std::sort 0x00CBDEF0. No caller in the exe: retail expands it (0x00CB8960).
++// Identity: FableWin.pdb has this member of this instance (0x0358EA20); the element type by the sort it calls. Body as the landed pair 0x00CB77E0 / 0x00CB7800.
++// Was CTCVillage::OnInitialActivate, a label propagated from a function with the same bytes.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++template void CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::Update();
+diff --git a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe030.cpp b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe030.cpp
+index 7d4240c272d644862b3cf43bf48d6ab4eb1be465..bb32980a5b11649723869791a92c36714275539b 100644
+--- a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe030.cpp
++++ b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe030.cpp
+@@ -1,29 +1,16 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00cbdf70(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00cbdf70(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> >::Update() -- when Dirty (+0x0D) is set: std::sort over [begin, end), then Dirty cleared
++// Leaf: ?Update@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBE030, thiscall, plain ret; calls std::sort 0x00CBDF70. No caller in the exe: retail expands it (0x00CB8930).
++// Identity: FableWin.pdb has this member of this instance (0x0358EF80); the element type by the sort it calls. Body as the landed pair 0x00CB77E0 / 0x00CB7800.
++// Was CTCVillage::OnInitialActivate, a label propagated from a function with the same bytes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++template void CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::Update();
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+index 8cdcf46249d5fde4e034494c0af4058b65f15752..30d7354c07486f50598010549d687f492eebcb63 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+@@ -1,62 +1,18 @@
+-// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+-// CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA190, 96 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+-// Instance: a CCharString -> CCountedPointer<CEntityScriptBindingBase> map compared with CCharString::FastCompare (callers CScriptBase::AttachNavigator 0x00CB8960, the pair _Copy_backward 0x00CBAE30). The manifest's value types are propagated across byte-identical bodies (the
+-//   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+-// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+-//   middle entry's key with the caller's key reference re-pushed every iteration).
+-// Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+-//   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+-// Order: the count is computed before `first` is copied from First (the other order loads First straight into ebp
+-//   and drops retail's `mov ebp,esi`).
+-// Layout: STLport vector {first, last, end_of_storage}; entry pair<CCharString, value>, key at +0 (one data pointer).
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;
+-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+-};
+-struct CScriptBindingPtr {
+-    unsigned char _payload[8];                      // opaque value
+-};
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-}
+-template <class V> class CCompareString { public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
+-{
+-    int count = Last - First;
+-    value_type* first = First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (comp(*middle, key))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+\ No newline at end of file
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound(const key&) -- binary search of the sorted 12-byte entries
++// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA190, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: CScriptBase::EntityScriptBindings (Ego_r.pdb); the non-const one: called by CScriptBase::OnScriptedEntityActivated 0x00CB8960 and the non-const Find 0x00CBAF20. FableWin.pdb holds both overloads.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x00A747B0).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_COUNT_FIRST
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++template std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::LowerBound(CCharString const&);
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+index 8f2e0492cc3ae08e1f974c9a23370f0c734a66c2..ad6261809268b7d65f18b4119fe1575165c43d49 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+@@ -1,62 +1,18 @@
+-// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+-// CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, 91 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+-// Instance: a second CCharString -> CCountedPointer<CEntityScriptBindingBase> map with CCharString::FastCompare (callers CScriptManager::FindScriptBinding 0x00CB7D60, 0x00CBAE30); byte-identical to 0x00CBA190 apart from the call displacement. The manifest's value types are propagated across byte-identical bodies (the
+-//   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+-// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+-//   middle entry's key with the caller's key reference re-pushed every iteration).
+-// Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+-//   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+-// Order: the count is computed before `first` is copied from First (the other order loads First straight into ebp
+-//   and drops retail's `mov ebp,esi`).
+-// Layout: STLport vector {first, last, end_of_storage}; entry pair<CCharString, value>, key at +0 (one data pointer).
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;
+-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+-};
+-struct CScriptBindingPtr {
+-    unsigned char _payload[8];                      // opaque value
+-};
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-}
+-template <class V> class CCompareString { public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
+-{
+-    int count = Last - First;
+-    value_type* first = First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (comp(*middle, key))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+\ No newline at end of file
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound(const key&) const -- binary search of the sorted 12-byte entries
++// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: the const overload of the same map type: called by FindScriptBinding 0x00CB7D60 (const) and the const Find 0x00CBAF50. FableWin.pdb and Ego_r.pdb hold it.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x009E6910).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++template std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > const* CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::LowerBound(CCharString const&) const;
+diff --git a/rebuild/src/compiled/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0.cpp b/rebuild/src/compiled/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0.cpp
+index 46d64492bf6e5c1a24b64daa07332d40e2ca791a..090aa30043ea59f80fb734a02dcefb414bfa32e1 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0.cpp
+@@ -1,26 +1,16 @@
+-// CVectorMap<T_12_00cbdff0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_12_00cbdff0@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/cb/CGuiVarTransferBool_TransferToGui_00cbdff0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement12_00cbdf70` (element size 12); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_12_00cbdff0::Sort @ 00cbdff0
+-
+-struct GuiTargetObj;
+-
+-// callee @ 0xcbdf70 : ecx=obj, edx=second reg arg, one pushed stack arg (bool)
+-void __fastcall SetGuiBoolValue(GuiTargetObj* obj, void* edxArg, unsigned char value);
+-
+-struct CVectorMap_T_12_00cbdff0
+-{
+-    GuiTargetObj* pTarget;   // +0x00
+-    void*         edxArg;    // +0x04
+-    int           pad08;     // +0x08
+-    unsigned char curValue;  // +0x0C
+-    unsigned char dirtyFlag; // +0x0D
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_12_00cbdff0::Sort()
+-{
+-    SetGuiBoolValue(this->pTarget, this->edxArg, this->curValue);
+-    this->dirtyFlag = 0;
+-}
+\ No newline at end of file
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> >::Sort() -- std::sort over [begin, end) with Compare (+0x0C), then Dirty (+0x0D) cleared
++// Leaf: ?Sort@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDFF0, thiscall, plain ret; calls std::sort 0x00CBDF70. No caller in the exe: retail expands it (0x00CB8930).
++// Identity: FableWin.pdb has this member of this instance (0x03591300); the element type by the sort it calls. Body as the landed pair 0x00CB77E0 / 0x00CB7800.
++// Was CVectorMap_T_12_00cbdff0::Sort over a stand-in sort.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++template void CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::Sort();
+diff --git a/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp b/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
+index 8291b26d0e5b5606af3114e286384631a9000e52..7a7e4a194e5785121b9b1431414cfa784ff1c227 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
+@@ -1,25 +1,12 @@
+-// CVectorMap<T_16_00cbdfd0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_16_00cbdfd0@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/cb/CGuiVarTransferBool_TransferToGui_00cbdfd0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement16_00cbdef0` (element size 16); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_16_00cbdfd0::Sort  @ 0x00cbdfd0
+-// Forwards (f0 -> ecx, f4 -> edx, bool fc -> stack) to a fastcall sink,
+-// then clears the flag at +0xd.
+-
+-void __fastcall CGuiVarTransferBool_sink(void *self, int val, bool flag);
+-
+-struct CVectorMap_T_16_00cbdfd0
+-{
+-    void *f0;      // +0x00
+-    int   f4;      // +0x04
+-    char  pad8[4]; // +0x08
+-    bool  fc;      // +0x0c  bool value
+-    bool  fd;      // +0x0d  dirty flag
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_16_00cbdfd0::Sort()
+-{
+-    CGuiVarTransferBool_sink(this->f0, this->f4, this->fc);
+-    this->fd = false;
+-}
+\ No newline at end of file
++// CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Sort() -- std::sort over [begin, end) with Compare (+0x0C), then Dirty (+0x0D) cleared
++// Leaf: ?Sort@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDFD0, thiscall, plain ret; calls std::sort 0x00CBDEF0. No caller in the exe: retail expands it (0x00CB8960).
++// Identity: FableWin.pdb has this member of this instance (0x03590940); the element type by the sort it calls. Body as the landed pair 0x00CB77E0 / 0x00CB7800.
++// Was CVectorMap_T_16_00cbdfd0::Sort over a stand-in sort.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++template void CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::Sort();
+diff --git a/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp b/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
+index ae10fc58e7846d22144ead38b45e2c5a6a94d4c7..f0e05ea8381f442f8830ff81641b87d1c700328c 100644
+--- a/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
++++ b/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
+@@ -1,48 +1,16 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x00CBD700 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDEF0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_00cbd700(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00CBD700
+-void __fastcall InsertionSort_00cbcf20(SElement16* first, SElement16* last, SCompare comp);   // 0x00CBCF20
+-void __fastcall UnguardedInsertionSortAux_00cbb270(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00CBB270
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_00cbcf20(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00cbb270(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_00cbcf20(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_00cbdef0(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_00cbd700(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::sort over CScriptBase::EntityScripts' pairs (unsigned __int64, CCountedPointer<CActiveEntityScriptBase>), 16 bytes each, ordered by key
++// Leaf: ??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDEF0, 115 bytes, __fastcall, `ret 4`.
++// Identity: STLport 4.6 sort (stl/_algo.c). Element and order by the caller CScriptBase::OnScriptedEntityActivated 0x00CB8960 and by the landed
++//   callees, which are the same instance: __introsort_loop 0x00CBD700, __insertion_sort 0x00CBCF20, __unguarded_insertion_sort_aux 0x00CBB270.
++//   The final insertion sort is expanded in place. The comparator is empty and goes by value in a 4-byte slot.
++// Name: the STLport spelling with plain pointers as iterators (the PDBs are of builds with other iterators). Was Sort_SElement16_00cbdef0.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CActiveScriptPair;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CActiveScriptLess;
++template void FABLE_FASTCALL std::sort<CActiveScriptPair*, CActiveScriptLess>(CActiveScriptPair*, CActiveScriptPair*, CActiveScriptLess);
+diff --git a/rebuild/src/compiled/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70.cpp b/rebuild/src/compiled/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70.cpp
+index 6eef15c6cde5fa69aaa2755e64c3c679c502c7ad..784c71a6b0dfaf9d7b6a98d2d144f8215b1f8c48 100644
+--- a/rebuild/src/compiled/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70.cpp
++++ b/rebuild/src/compiled/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70.cpp
+@@ -1,60 +1,19 @@
+-// std::sort(std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* first, std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* last, CCompareString<CCountedPointer<CEntityScriptBindingBase> > comp) -- introsort loop to depth 2*lg(n), then the final insertion sort
++// std::sort over CScriptBase::EntityScriptBindings' pairs (CCharString, CCountedPointer<CEntityScriptBindingBase>), 12 bytes each, ordered by CCharString::FastCompare
+ // Leaf: ??$sort@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDF70, oracle length 82 bytes.
+-// Identity (naming wave 20, chunk 686): STLport 4.6 sort (stl/_algo.c) over the 12-byte pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >
+-//   with CCompareString -- the caller CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<...> >::Sort 0x00CB8930
+-//   (landed) binds this spelling; the callees are the landed __introsort_loop 0x00CBDAD0 (chunk 686, the same instantiation) and
+-//   __final_insertion_sort 0x00CBD420. Was the descriptive Sort_SElement12_00cbdf70 over SElement12 / SCompare stand-ins (one of 15 bodies
+-//   of this shape); the comparator is the empty CCompareString passed by value in a 4-byte slot.
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 12) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push [comp] ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push [comp] ; mov edx,ebx ; mov ecx,edi ; call __final_insertion_sort ; E: pop edi ; pop ebx ; ret 4
+-// /Gr TU (__fastcall: first in ecx, last in edx, comp on the stack); `__lg` is the shift-count loop, its result int (the iterator difference).
+-void __cdecl operator delete(void* block);                 // 0x00BFE9BC
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                 // 0x0099EC30
+-    ~CCharString();                                        // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;        // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb)
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDF70, 82 bytes, __fastcall, `ret 4`.
++// Identity: STLport 4.6 sort (stl/_algo.c). Element and order by the caller CScriptBase::PostAddScriptedEntities 0x00CB8930; the landed callees
++//   are the same instance: __introsort_loop 0x00CBDAD0 and __final_insertion_sort 0x00CBD420. The comparator is the empty CCompareString, by value.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-}
+-template <class T> class CCompareString {
+-public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
+-};
+-typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CScriptBindingPair;
+-typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CScriptBindingLess;
+-namespace std {
+-template <class _Iterator> struct iterator_traits;
+-template <class _Tp> struct iterator_traits<_Tp*> {
+-    typedef _Tp value_type;
+-};
+-const int __stl_threshold = 16;
+-template <class _Size> inline _Size __lg(_Size __n)
+-{
+-    _Size __k;
+-    for (__k = 0; __n != 1; __n >>= 1)
+-        ++__k;
+-    return __k;
+-}
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp);   // 0x00CBDAD0
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);                          // 0x00CBD420
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__first != __last) {
+-        __introsort_loop(__first, __last, (typename iterator_traits<_RandomAccessIter>::value_type*)0, __lg(__last - __first) * 2, __comp);   // _STLP_VALUE_TYPE
+-        __final_insertion_sort(__first, __last, __comp);
+-    }
+-}
+-template void __fastcall sort<CScriptBindingPair*, CScriptBindingLess>(CScriptBindingPair*, CScriptBindingPair*, CScriptBindingLess);
+-}
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > Entry;
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Ordering;
++template void FABLE_FASTCALL std::sort<Entry*, Ordering>(Entry*, Entry*, Ordering);
+diff --git a/rebuild/tests/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0_test.cpp b/rebuild/tests/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0_test.cpp
+index 72d50b4560570a6f4d676bf1f70647138e0cb121..002464f8024d2b612c3330eb8321b147fac6d559 100644
+--- a/rebuild/tests/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0_test.cpp
++++ b/rebuild/tests/00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0_test.cpp
+@@ -1,138 +1,41 @@
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __declspec(x)
+-#endif
+-extern "C" int __cdecl printf(const char* format, ...);
+-// CVectorMap<K, CCountedPointer<CEntryScriptBase> >::InsertEntry(const K& key, const CCountedPointer<CEntryScriptBase>& entry) -- append a (key, entry) pair to the map's vector (STLport push_back, overflow out of line) and mark the map unsorted
+-// Leaf: InsertEntry
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBD5D0, length 145 bytes (padded to 160), `ret 8`.
+-// Callees: vector<pair<K, CCountedPointer<...> > >::_M_insert_overflow(pos, const T&, const __false_type&, size_type, bool)
+-// @ 0x00CBC850 (catalog "CVectorMap_EntryScriptBase::AllocateGrowth"), the pair temporary's counted-pointer release: the
+-// count block's destroy function (+4, object +8 in ecx) and operator delete @ 0x00BFE9BC.
+-// Layout: CVectorMap = { vector Vector +0 (start, finish +4, end_of_storage +8), Compare +0xc, Dirty +0xd }; element = 16 bytes:
+-// an 8-byte POD key (two words copied plainly) then CCountedPointer {Data, Info}.
+-// Shape (landed 0x00CBD310 push_back model): the pair is a frame temporary whose words stay in registers for the inline
+-// placement copy; the __false_type tag temporary lands in the dead `key` argument slot.
+-void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-#ifdef _MSC_VER
+-inline void* operator new(unsigned int, void* where) { return where; }
+-#else
+-inline void* operator new(__SIZE_TYPE__, void* where) { return where; }
+-#endif
+-class CCPPointerInfo { public:
+-    long m_references;                             // +0
+-    void (__fastcall* m_pfnDestroy)(void*);        // +4
+-    void* m_pObject;                               // +8
+-};
+-struct CEntryScriptBase;
+-struct CCountedPointer_CEntryScriptBase {
+-    CEntryScriptBase* Data;
+-    CCPPointerInfo*   Info;
+-    CCountedPointer_CEntryScriptBase(const CCountedPointer_CEntryScriptBase& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->m_references;
+-    }
+-    ~CCountedPointer_CEntryScriptBase()
+-    {
+-        if (Info) {
+-            if (--Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-    }
+-};
+-struct CEntryKey {                                 // the 8-byte map key
+-    unsigned long Word0;
+-    unsigned long Word1;
+-};
+-struct CEntryPair {
+-    CEntryKey                        first;
+-    CCountedPointer_CEntryScriptBase second;
+-    CEntryPair(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& value) : first(key), second(value) {}
+-};
+-struct __false_type { __false_type() {} };
+-struct CEntryPairVector {
+-    CEntryPair* m_start;
+-    CEntryPair* m_finish;
+-    CEntryPair* m_end_of_storage;
+-    template <class Tag> void _M_insert_overflow(CEntryPair* position, const CEntryPair& x, const Tag&, unsigned long fill_len, bool atend);   // 0x00CBC850
+-    void push_back(const CEntryPair& x)
+-    {
+-        if (m_finish != m_end_of_storage) {
+-            new (m_finish) CEntryPair(x);
+-            ++m_finish;
+-        }
+-        else
+-            _M_insert_overflow(m_finish, x, __false_type(), 1, true);
+-    }
+-};
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+-// Same-TU body of the STLport CEntryPairVector::_M_insert_overflow instantiation (tag unused).
+-template <class Tag> __declspec(noinline) void CEntryPairVector::_M_insert_overflow(CEntryPair* pos, const CEntryPair& x, const Tag&, unsigned long n, bool atend)
+-{
+-    unsigned long oldSize = m_finish - m_start;
+-    unsigned long len = oldSize + (oldSize < n ? n : oldSize);
+-    CEntryPair* ns = len ? (CEntryPair*)malloc(len * sizeof(CEntryPair)) : 0;
+-    CEntryPair* nf = ns;
+-    CEntryPair* p;
+-    for (p = m_start; p != pos; ++p) { new (nf) CEntryPair(*p); ++nf; }
+-    for (; n != 0; --n) { new (nf) CEntryPair(x); ++nf; }
+-    if (!atend)
+-        for (p = pos; p != m_finish; ++p) { new (nf) CEntryPair(*p); ++nf; }
+-    for (p = m_start; p != m_finish; ++p) p->~CEntryPair();
+-    if (m_start)
+-        free(m_start);
+-    m_start = ns;
+-    m_finish = nf;
+-    m_end_of_storage = ns + len;
+-}
+-struct CKeyPairCompareLess {
+-};
+-struct CEntryScriptVectorMap {
+-    CEntryPairVector    Vector;                    // +0x00
+-    CKeyPairCompareLess Compare;                   // +0x0c
+-    bool                Dirty;                     // +0x0d
+-    void InsertEntry(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& entry);
+-};
+-void CEntryScriptVectorMap::InsertEntry(const CEntryKey& key, const CCountedPointer_CEntryScriptBase& entry)
+-{
+-    Vector.push_back(CEntryPair(key, entry));
+-    Dirty = true;
+-}
+-
+-// ---- behaviour-test stubs ----
+-static int g_destroyed, g_deleted;
+-void __cdecl operator delete(void* p) { ++g_deleted; free(p); }
+-static void __fastcall DestroyObject(void*) { ++g_destroyed; }
++// Behaviour test for 0x00CBD5D0 CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Insert: links the row's object. An empty map grows by 1, 2, 4;
++// each stored pair holds one more reference, and the temporary gives its own back.
++#include <cstdio>
++#include <cstring>
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef CCountedPointer<CActiveEntityScriptBase> Pointer;
++typedef std::pair<unsigned __int64, Pointer> Entry;
++typedef CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > > Map;
++template<> void Map::Insert(const unsigned __int64&, const Pointer&);   // declared only: the call goes to the row's object
++static int g_destroyed;
++static void FABLE_FASTCALL Destroy(void*) { ++g_destroyed; }
+ int main()
+ {
+-    int ok = 1;
+-    CCPPointerInfo* info = (CCPPointerInfo*)malloc(sizeof(CCPPointerInfo));
+-    info->m_references = 1; info->m_pfnDestroy = DestroyObject; info->m_pObject = info;
+-    CEntryScriptVectorMap map; map.Vector.m_start = map.Vector.m_finish = map.Vector.m_end_of_storage = 0; map.Dirty = false;
+-    {
+-        CCountedPointer_CEntryScriptBase* entry = (CCountedPointer_CEntryScriptBase*)malloc(sizeof(CCountedPointer_CEntryScriptBase));
+-        entry->Data = (CEntryScriptBase*)info; entry->Info = info;
+-        CCountedPointer_CEntryScriptBase* none = (CCountedPointer_CEntryScriptBase*)malloc(sizeof(CCountedPointer_CEntryScriptBase));
+-        none->Data = 0; none->Info = 0;
+-        CEntryKey k1 = { 1, 10 }, k2 = { 2, 20 }, k3 = { 3, 30 };
+-        map.InsertEntry(k1, *entry);          // overflow (empty vector)
+-        if (!map.Dirty || map.Vector.m_finish - map.Vector.m_start != 1 || info->m_references != 2) { ok = 0; printf("case1 %ld\n", info->m_references); }
+-        map.Dirty = false;
+-        map.InsertEntry(k2, *none);           // overflow again (capacity 1 -> 2)
+-        map.InsertEntry(k3, *entry);          // overflow (2 -> 4)
+-        map.InsertEntry(k1, *entry);          // fast path
+-        if (map.Vector.m_finish - map.Vector.m_start != 4 || !map.Dirty) { ok = 0; printf("case2\n"); }
+-        if (info->m_references != 4) { ok = 0; printf("refs %ld\n", info->m_references); }
+-        CEntryPair* v = map.Vector.m_start;
+-        if (v[0].first.Word0 != 1 || v[0].first.Word1 != 10 || v[1].first.Word0 != 2 || v[1].second.Info != 0 ||
+-            v[2].first.Word1 != 30 || v[2].second.Info != info || v[3].second.Data != (CEntryScriptBase*)info) { ok = 0; printf("case3\n"); }
+-        if (g_destroyed || g_deleted) { ok = 0; printf("case4\n"); }
+-    }
+-    if (ok) printf("00cbd5d0_TEST PASS\n");
++    unsigned long raw[4]; std::memset(raw, 0, sizeof(raw)); Map& map = *(Map*)raw; bool* dirty = (bool*)raw + 13;
++    int object = 0; CCPPointerInfo info(1, Destroy, &object);
++    unsigned long some[2] = { (unsigned long)&object, (unsigned long)&info }; unsigned long none[2] = { 0, 0 };
++    const Pointer& script = *(const Pointer*)some; const Pointer& empty = *(const Pointer*)none;
++    unsigned __int64 k1 = ((unsigned __int64)10 << 32) | 1, k2 = 2, k3 = (unsigned __int64)30 << 32;
++    map.Insert(k1, script);                                                    // grows: 0 -> 1
++    bool ok = *dirty && raw[1] - raw[0] == 16 && raw[2] == raw[1] && info.RefCount == 2;
++    *dirty = false;
++    map.Insert(k2, empty);                                                     // grows: 1 -> 2
++    ok = ok && *dirty && raw[1] - raw[0] == 32 && raw[2] == raw[1] && info.RefCount == 2;
++    map.Insert(k3, script);                                                    // grows: 2 -> 4
++    ok = ok && raw[1] - raw[0] == 48 && raw[2] - raw[0] == 64 && info.RefCount == 3;
++    unsigned long before = raw[0]; *dirty = false;
++    map.Insert(k1, script);                                                    // room left: in place
++    ok = ok && *dirty && raw[0] == before && raw[1] == raw[2] && info.RefCount == 4;
++    const unsigned long* e = (const unsigned long*)raw[0];                      // key (low, high), Data, Info
++    ok = ok && e[0] == 1 && e[1] == 10 && e[2] == some[0] && e[3] == some[1] && e[4] == 2 && e[5] == 0 && e[6] == 0 && e[7] == 0
++        && e[8] == 0 && e[9] == 30 && e[10] == some[0] && e[11] == some[1] && e[12] == 1 && e[13] == 10 && e[15] == some[1];
++    ok = ok && g_destroyed == 0;
++    std::printf(ok ? "00cbd5d0_TEST PASS\n" : "00cbd5d0_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960_test.cpp b/rebuild/tests/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960_test.cpp
+index 904dfdd5991913c2b65a350b5e98d7d7471cd532..8b1a4355330db7432f88ed95c6cbd9f64e266ca3 100644
+--- a/rebuild/tests/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960_test.cpp
++++ b/rebuild/tests/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960_test.cpp
+@@ -1,50 +1,87 @@
++// Behaviour test for 0x00CB8960 CScriptBase::OnScriptedEntityActivated: links the row's object, with both maps' lookups and the vector's
++// growth in it. Callees and the virtual functions of the entity, the binding and the entity script are the ones defined here.
+ #include <cstdio>
+ #include <cstring>
+-// Behaviour model of CScriptBase::OnScriptedEntityActivated (0x00CB8960): an entity id already in the active-script
+-// map is revived (a kill-flagged script only has its kill request cleared; otherwise it restarts and is loaded);
+-// a new id gets a script from the binding named after the entity, is filed in the id-sorted map and loaded (and the
+-// entity is told not to die on level unload when the script carries flag 1). Every call bumps the script counter.
+-struct Script { unsigned long id; unsigned long flags; int restarts; int loads; bool killRequested; };
+-struct Entity { const char* name; int counter; bool killOnUnload; };
+-struct Base {
+-    Script scripts[8]; int count;
+-    Script* find(unsigned long id) { for (int i = 0; i < count; ++i) if (scripts[i].id == id) return &scripts[i]; return 0; }
+-    void sortScripts()
+-    {
+-        for (int i = 1; i < count; ++i)
+-            for (int j = i; j > 0 && scripts[j].id < scripts[j - 1].id; --j) { Script t = scripts[j]; scripts[j] = scripts[j - 1]; scripts[j - 1] = t; }
+-    }
+-    void Activate(unsigned long id, Entity& entity)
+-    {
+-        Script* s = find(id);
+-        if (s) {
+-            if (s->flags & 1) s->killRequested = false;
+-            else { ++s->restarts; ++s->loads; }
+-        } else {
+-            Script n; n.id = id; n.flags = std::strcmp(entity.name, "guard") == 0 ? 1 : 0; n.restarts = 0; n.loads = 0; n.killRequested = false;
+-            scripts[count++] = n;
+-            sortScripts();
+-            if (n.flags & 1) entity.killOnUnload = false;
+-            ++find(id)->loads;
+-        }
+-        ++entity.counter;
+-    }
+-};
++#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/CScriptBase.h"
++#include "engine/CScriptThing.h"
++#include "engine/CSpawnedFuncBase.h"
++#include "engine/CActiveEntityScriptBase.h"
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Order;
++struct Entry { unsigned long low, high; void* data; CCPPointerInfo* info; };          // the 16 bytes of the map's pair
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Pair;
++static char g_log[64]; static unsigned long g_loadedLow, g_loadedHigh; static void* g_loaded; static int g_destroyed;
++static void Log(char c) { std::size_t n = std::strlen(g_log); g_log[n] = c; g_log[n + 1] = 0; }
++bool CCharString::FastCompare(const CCharString& other) const { return *(const long*)this < *(const long*)&other; }   // the "text" is a number here
++void CSpawnedFuncBase::SetFuncAsPaused(bool paused) { Log(paused ? 'P' : 'p'); }
++void CScriptBase::LoadEntityScript(unsigned __int64 id, CActiveEntityScriptBase& script)
++{
++    Log('L'); g_loadedLow = (unsigned long)id; g_loadedHigh = (unsigned long)(id >> 32); g_loaded = &script;
++}
++template<> void FABLE_FASTCALL std::sort<Pair*, Order>(Pair* first, Pair* last, Order)
++{
++    Log('S'); Entry* a = (Entry*)first; int n = (int)(last - first);
++    for (int i = 1; i < n; ++i) for (int j = i; j > 0 && (a[j].high < a[j - 1].high || (a[j].high == a[j - 1].high && a[j].low < a[j - 1].low)); --j) { Entry t = a[j]; a[j] = a[j - 1]; a[j - 1] = t; }
++}
++// Virtual functions: this in ecx, the arguments on the stack.
++struct Thing { void** table; long name; };
++static const void* __fastcall GetName(Thing* t, int) { Log('N'); return &t->name; }
++static void __fastcall SetToKill(Thing*, int, bool kill) { Log(kill ? 'K' : 'k'); }
++static void __fastcall Count(Thing*, int) { Log('+'); }
++static void __fastcall Init(void*, int) { Log('I'); }
++static void __fastcall Unexpected(void*, int) { Log('!'); }
++static void __fastcall Destroy(void*) { ++g_destroyed; }
++struct Script { unsigned char bytes[0x58]; } g_scripts[3];
++struct Binding { void** table; int which; };
++static CCPPointerInfo g_info0(0, Destroy, &g_scripts[0]), g_info1(0, Destroy, &g_scripts[1]), g_info2(0, Destroy, &g_scripts[2]);
++static CCPPointerInfo* g_infos[3] = { &g_info0, &g_info1, &g_info2 };
++static void* g_entitySeen; static unsigned long g_idSeen;
++static void* __fastcall Create(Binding* b, int, void** result, void* entity, unsigned long low, unsigned long high)
++{
++    Log('C'); g_entitySeen = entity; g_idSeen = low ^ high; result[0] = &g_scripts[b->which]; result[1] = g_infos[b->which]; ++g_infos[b->which]->RefCount; return result;
++}
+ int main()
+ {
+-    Base b; b.count = 0;
+-    Entity villager; villager.name = "villager"; villager.counter = 0; villager.killOnUnload = true;
+-    Entity guard; guard.name = "guard"; guard.counter = 0; guard.killOnUnload = true;
+-    b.Activate(50, villager);
+-    b.Activate(20, guard);
+-    bool ok = b.count == 2 && b.scripts[0].id == 20 && b.scripts[1].id == 50 && b.scripts[0].loads == 1
+-        && !guard.killOnUnload && villager.killOnUnload && guard.counter == 1 && villager.counter == 1;
+-    b.Activate(50, villager);
+-    ok = ok && b.count == 2 && b.scripts[1].restarts == 1 && b.scripts[1].loads == 2 && villager.counter == 2;
+-    b.scripts[0].killRequested = true;
+-    b.Activate(20, guard);
+-    ok = ok && !b.scripts[0].killRequested && b.scripts[0].loads == 1 && b.scripts[0].restarts == 0 && guard.counter == 2;
+-    if (!ok) { std::printf("00cb8960_TEST FAIL\n"); return 1; }
+-    std::printf("00cb8960_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* thingTable[90]; int i; for (i = 0; i < 90; ++i) thingTable[i] = (void*)Unexpected;
++    thingTable[1] = (void*)GetName; thingTable[70] = (void*)SetToKill; thingTable[72] = (void*)Count;
++    void* scriptTable[8]; for (i = 0; i < 8; ++i) scriptTable[i] = (void*)Unexpected; scriptTable[2] = (void*)Init; void** entityScript = scriptTable;
++    void* bindingTable[2] = { (void*)Unexpected, (void*)Create };
++    Binding b0 = { bindingTable, 0 }, b1 = { bindingTable, 1 }, b2 = { bindingTable, 2 };
++    struct { long name; Binding* data; void* info; } bindings[3] = { { 10, &b0, 0 }, { 20, &b1, 0 }, { 30, &b2, 0 } };
++    std::memset(g_scripts, 0, sizeof(g_scripts));
++    for (i = 0; i < 3; ++i) *(void**)(g_scripts[i].bytes + 0x34) = &entityScript;
++    *(unsigned long*)(g_scripts[1].bytes + 0x3c) = 1;                          // the second script stays alive between levels
++    unsigned long object[16]; std::memset(object, 0, sizeof(object)); CScriptBase& base = *(CScriptBase*)object;
++    object[6] = (unsigned long)bindings; object[7] = object[8] = (unsigned long)(bindings + 3); bool* dirty = (bool*)object + 0x15;
++    Thing low = { thingTable, 10 }, middle = { thingTable, 20 }, high = { thingTable, 30 };
++    unsigned __int64 idLow = 7, idMiddle = 5, idHigh = ((unsigned __int64)1 << 32) | 1;
++
++    base.OnScriptedEntityActivated(idHigh, (CScriptThing&)high);                // new: created, filed, sorted, loaded
++    bool ok = std::strcmp(g_log, "NCSL+") == 0 && g_entitySeen == &high && g_idSeen == 0 && g_loaded == &g_scripts[2] && g_loadedLow == 1 && g_loadedHigh == 1;
++    ok = ok && g_info2.RefCount == 1 && !*dirty && object[3] - object[2] == 16; g_log[0] = 0;
++    base.OnScriptedEntityActivated(idMiddle, (CScriptThing&)middle);            // Flags bit 0: not killed on unload
++    ok = ok && std::strcmp(g_log, "NCSkL+") == 0 && g_loaded == &g_scripts[1] && g_loadedLow == 5 && g_info1.RefCount == 1; g_log[0] = 0;
++    base.OnScriptedEntityActivated(idLow, (CScriptThing&)low);
++    ok = ok && std::strcmp(g_log, "NCSL+") == 0 && g_loaded == &g_scripts[0]; g_log[0] = 0;
++    const Entry* e = (const Entry*)object[2];                                   // in key order, the high word first
++    ok = ok && object[3] - object[2] == 48 && e[0].low == 5 && e[0].data == &g_scripts[1] && e[0].info == &g_info1 && e[1].low == 7 && e[1].data == &g_scripts[0] && e[2].high == 1 && e[2].data == &g_scripts[2];
++    base.OnScriptedEntityActivated(idHigh, (CScriptThing&)high);                // known: its entity script starts again
++    ok = ok && std::strcmp(g_log, "IL+") == 0 && g_loaded == &g_scripts[2] && g_loadedHigh == 1; g_log[0] = 0; g_loaded = 0;
++    base.OnScriptedEntityActivated(idMiddle, (CScriptThing&)middle);            // known and alive: only resumed
++    ok = ok && std::strcmp(g_log, "p+") == 0 && !g_loaded;
++    ok = ok && object[3] - object[2] == 48 && g_info0.RefCount == 1 && g_info1.RefCount == 1 && g_info2.RefCount == 1 && g_destroyed == 0;
++    std::printf(ok ? "00cb8960_TEST PASS\n" : "00cb8960_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930_test.cpp b/rebuild/tests/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930_test.cpp
+index e2fd459ea181f7a532246a58864f50c2e64f25dd..d9f51054973860791d818f7e5a18f8184fa93123 100644
+--- a/rebuild/tests/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930_test.cpp
++++ b/rebuild/tests/00/cb/CScriptBase_PostAddScriptedEntities_00cb8930_test.cpp
+@@ -1,42 +1,41 @@
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-#include <string.h>
+-// CScriptBase::PostAddScriptedEntities() -- Sort pending map entries before lookup.
+-// Leaf: ?PostAddScriptedEntities@CScriptBase@@QAEXXZ
+-// Identity: Own derived script constructors call PostAddScriptedEntities00cb8930 after bindings; canonical original name and PDB. EntityScriptBindings+24 after original Threads4 and EntityScripts16. Sort00cbdf70 pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >.
+-// Layout: original polymorphic bases and STLport containers; no active owner header. CVectorMap Data12, empty Compare byte+12, Dirty+13.
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-typedef unsigned long RetailUID;
+-#else
+-typedef unsigned __int64 RetailUID;
+-#endif
+-class CBaseClass{public:virtual ~CBaseClass(){}};class CBaseClassNonCopyable:public CBaseClass{protected:CBaseClassNonCopyable(){}~CBaseClassNonCopyable(){}private:CBaseClassNonCopyable(const CBaseClassNonCopyable&);CBaseClassNonCopyable& operator=(const CBaseClassNonCopyable&);};
+-class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+-class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;};
+-class CEntityScriptBindingBase;class CActiveEntityScriptBase;class CSpawnedFuncBase;
+-// Fixture access only: expose protected storage for existing initialization/checks; original fields, bases and candidate body unchanged.
+-namespace std{
+-template<class T>class allocator{};template<class A,class B>struct pair{typedef A first_type;typedef B second_type;A first;B second;};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-struct _List_node_base{_List_node_base* _M_next;_List_node_base* _M_prev;};template<class T>struct _List_node:public _List_node_base{T _M_data;};
+-template<class T,class A>class _List_base{public:typedef _List_node<T> _Node;typedef allocator<_Node> _NodeAlloc;_STLP_alloc_proxy<_Node*,_Node,_NodeAlloc> _M_node;};
+-template<class T,class A=allocator<T> >class list:public _List_base<T,A>{};
+-template<class T,class A>class _Vector_base{public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:T* begin(){return this->_M_start;}T* end(){return this->_M_finish;}};
+-template<class Iter,class Compare>void __fastcall sort(Iter,Iter,Compare);
++// Behaviour test for 0x00CB8930 CScriptBase::PostAddScriptedEntities: links the row's object. The bindings are sorted once when they
++// changed; the active scripts beside them stay as they are.
++#include <cstdio>
++#include <cstring>
++#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/CScriptBase.h"
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > Entry;
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Order;
++static int g_calls; static Entry* g_first; static Entry* g_last; static bool g_dirty; static unsigned char g_object[sizeof(CScriptBase)];
++template<> void FABLE_FASTCALL std::sort<Entry*, Order>(Entry* first, Entry* last, Order) { ++g_calls; g_first = first; g_last = last; g_dirty = g_object[0x25] != 0; }
++int main()
++{
++    unsigned char entries[3 * sizeof(Entry)]; std::memset(entries, 0, sizeof(entries)); std::memset(g_object, 0x5A, sizeof(g_object));
++    CScriptBase* script = (CScriptBase*)g_object; void** bindings = (void**)(g_object + 0x18);
++    bindings[0] = entries; bindings[1] = bindings[2] = entries + sizeof(entries);
++    unsigned char before[sizeof(g_object)];
++    g_object[0x25] = 0; std::memcpy(before, g_object, sizeof(before));
++    script->PostAddScriptedEntities();                                          // not dirty
++    bool ok = sizeof(CScriptBase) == 0x40 && g_calls == 0 && std::memcmp(before, g_object, sizeof(before)) == 0;
++    g_object[0x25] = 1;
++    script->PostAddScriptedEntities();                                          // dirty: sorted, then clean, nothing else written
++    ok = ok && g_calls == 1 && (void*)g_first == entries && (void*)g_last == entries + sizeof(entries) && g_dirty && std::memcmp(before, g_object, sizeof(before)) == 0;
++    script->PostAddScriptedEntities();
++    ok = ok && g_calls == 1;
++    bindings[1] = bindings[0]; g_object[0x25] = 1;
++    script->PostAddScriptedEntities();                                          // no bindings
++    ok = ok && g_calls == 2 && g_first == g_last && g_object[0x25] == 0;
++    std::printf(ok ? "00cb8930_TEST PASS\n" : "00cb8930_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+-template<class T>class CArray:public std::vector<T>{};
+-template<class K,class V>class CKeyPairCompareLess{public:bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b)const{return a.first<b.first;}};
+-template<class V>class CCompareString{public:bool operator()(const std::pair<CCharString,V>& a,const std::pair<CCharString,V>& b)const{return a.first.FastCompare(b.first);}};
+-template<class K,class V,class Cmp=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;Cmp Compare;bool Dirty;FABLE_FORCEINLINE void Sort(){if(Dirty){std::sort(Data.begin(),Data.end(),Compare);Dirty=false;}}};
+-class CScriptBase:public CBaseClassNonCopyable{public:std::list<CCountedPointer<CSpawnedFuncBase> > Threads;CVectorMap<RetailUID,CCountedPointer<CActiveEntityScriptBase> > EntityScripts;CVectorMap<CCharString,CCountedPointer<CEntityScriptBindingBase>,CCompareString<CCountedPointer<CEntityScriptBindingBase> > > EntityScriptBindings;void PostAddScriptedEntities();};
+-void CScriptBase::PostAddScriptedEntities(){EntityScriptBindings.Sort();}
+-
+-typedef std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > Entry;typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Compare;
+-
+-class CCharStringData{public:const char* Text;};bool CCharString::FastCompare(const CCharString& o)const{return strcmp(PStringData->Text,o.PStringData->Text)<0;}
+-static Entry* expectedFirst;static Entry* expectedLast;static int sorts,bad;static bool* dirty;
+-namespace std{template<class Iter,class Cmp>void __fastcall sort(Iter first,Iter last,Cmp cmp){++sorts;if(first!=expectedFirst||last!=expectedLast||!*dirty)bad=1;for(Iter i=first;i!=last;++i){Iter j=i;while(j!=first&&cmp(*j,*(j-1))){Entry value=*j;*j=*(j-1);*(j-1)=value;--j;}}}}
+-int main(){CScriptBase owner;Entry values[3];CCharStringData names[3];names[0].Text="c";names[1].Text="a";names[2].Text="b";for(int i=0;i<3;++i){values[i].first.PStringData=&names[i];memset(&values[i].second,0,sizeof(values[i].second));} owner.EntityScriptBindings.Data._M_start=values;owner.EntityScriptBindings.Data._M_finish=values+3;owner.EntityScriptBindings.Data._M_end_of_storage._M_data=values+3;owner.EntityScriptBindings.Dirty=false;expectedFirst=values;expectedLast=values+3;dirty=&owner.EntityScriptBindings.Dirty;owner.PostAddScriptedEntities();bool ok=sorts==0;owner.EntityScriptBindings.Dirty=true;owner.PostAddScriptedEntities();Compare cmp;ok=ok&&sorts==1&&!owner.EntityScriptBindings.Dirty&&!cmp(values[1],values[0])&&!cmp(values[2],values[1]);owner.PostAddScriptedEntities();ok=ok&&sorts==1;owner.EntityScriptBindings.Data._M_finish=values;expectedLast=values;owner.EntityScriptBindings.Dirty=true;owner.PostAddScriptedEntities();ok=ok&&sorts==2&&!owner.EntityScriptBindings.Dirty&&!bad;puts(ok?"00cb8930_TEST PASS":"00cb8930_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe010_test.cpp b/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe010_test.cpp
+index 9945eb3cfb597b263f409dff7754e50b2c9ef4ba..f2b23b7cf593cf8d3c58f48e4b1ba9ff8914bd44 100644
+--- a/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe010_test.cpp
++++ b/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe010_test.cpp
+@@ -1,51 +1,36 @@
++// Behaviour test for 0x00CBE010 CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Update: links the row's object. The sort it calls is the one defined here.
+ #include <cstdio>
+-
+-struct Sub { int calls; int lastArg; int lastFlag; };
+-
+-static void notify(Sub* s, int arg, unsigned char flag) {
+-    s->calls++;
+-    s->lastArg = arg;
+-    s->lastFlag = flag;
++#include <cstring>
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Entry;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Order;
++typedef CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > > Map;
++template<> void Map::Update();   // declared only: the call goes to the row's object
++static int g_calls; static Entry* g_first; static Entry* g_last; static bool g_dirty; static unsigned char* g_map;
++template<> void FABLE_FASTCALL std::sort<Entry*, Order>(Entry* first, Entry* last, Order)
++{
++    ++g_calls; g_first = first; g_last = last; g_dirty = g_map[13] != 0;
+ }
+-
+-class CTCVillage { public:
+-    Sub*          field0;
+-    int           ParentThing;
+-    char          pad8[4];
+-    unsigned char byte_0c;
+-    unsigned char byte_0d;
+-};
+-
+-static void OnInitialActivate(CTCVillage* self) {
+-    if (self->byte_0d) {
+-        notify(self->field0, self->ParentThing, self->byte_0c);
+-        self->byte_0d = 0;
+-    }
++int main()
++{
++    unsigned char entries[4 * sizeof(Entry)]; std::memset(entries, 0, sizeof(entries));
++    unsigned long raw[4]; g_map = (unsigned char*)raw; std::memset(raw, 0xA5, sizeof(raw));
++    raw[0] = (unsigned long)entries; raw[1] = (unsigned long)(entries + 3 * sizeof(Entry)); raw[2] = (unsigned long)(entries + 4 * sizeof(Entry));
++    Map& map = *(Map*)raw; g_map[13] = 1;
++    map.Update();
++    bool ok = sizeof(Map) == 16 && g_calls == 1 && (void*)g_first == entries && (void*)g_last == entries + 3 * sizeof(Entry);
++    ok = ok && g_dirty && g_map[13] == 0;                                       // cleared after the sort, not before
++    ok = ok && raw[0] == (unsigned long)entries && g_map[12] == 0xA5 && g_map[14] == 0xA5 && g_map[15] == 0xA5;
++    map.Update();                                                                   // not dirty: nothing to do
++    ok = ok && g_calls == 1 && g_map[13] == 0;
++    raw[1] = raw[0]; g_map[13] = 1;
++    map.Update();                                                                   // an empty map
++    ok = ok && g_calls == 2 && g_first == g_last && g_map[13] == 0;
++    std::printf(ok ? "BEHAVIOR_PASS_cbe010\n" : "00cbe010_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    Sub sink = {0,0,0};
+-    CTCVillage v;
+-    v.field0 = &sink;
+-    v.ParentThing = 42;
+-    v.byte_0c = 7;
+-
+-    // case active
+-    v.byte_0d = 1;
+-    OnInitialActivate(&v);
+-    bool ok = (sink.calls == 1 && sink.lastArg == 42 && sink.lastFlag == 7 && v.byte_0d == 0);
+-
+-    // case inactive: no call, byte stays 0
+-    OnInitialActivate(&v);
+-    ok = ok && (sink.calls == 1 && v.byte_0d == 0);
+-
+-    // re-arm and fire again
+-    v.byte_0d = 1;
+-    v.byte_0c = 255;
+-    OnInitialActivate(&v);
+-    ok = ok && (sink.calls == 2 && sink.lastFlag == 255 && v.byte_0d == 0);
+-
+-    if (ok) printf("BEHAVIOR_PASS_cbe010\n");
+-    else    printf("BEHAVIOR_FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe030_test.cpp b/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe030_test.cpp
+index 6e8bceb8d6e1a882386ee9dfd8b729883edeba49..e51586dac074a07ee8beac93b32c7bcb648e5197 100644
+--- a/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe030_test.cpp
++++ b/rebuild/tests/00/cb/CTCVillage_OnInitialActivate_00cbe030_test.cpp
+@@ -1,2 +1,40 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00cbe030\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00CBE030 CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<...> >::Update: links the row's object. The sort it calls is the one defined here.
++#include <cstdio>
++#include <cstring>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > Entry;
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Order;
++typedef CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > > Map;
++template<> void Map::Update();   // declared only: the call goes to the row's object
++static int g_calls; static Entry* g_first; static Entry* g_last; static bool g_dirty; static unsigned char* g_map;
++template<> void FABLE_FASTCALL std::sort<Entry*, Order>(Entry* first, Entry* last, Order)
++{
++    ++g_calls; g_first = first; g_last = last; g_dirty = g_map[13] != 0;
++}
++int main()
++{
++    unsigned char entries[4 * sizeof(Entry)]; std::memset(entries, 0, sizeof(entries));
++    unsigned long raw[4]; g_map = (unsigned char*)raw; std::memset(raw, 0xA5, sizeof(raw));
++    raw[0] = (unsigned long)entries; raw[1] = (unsigned long)(entries + 3 * sizeof(Entry)); raw[2] = (unsigned long)(entries + 4 * sizeof(Entry));
++    Map& map = *(Map*)raw; g_map[13] = 1;
++    map.Update();
++    bool ok = sizeof(Map) == 16 && g_calls == 1 && (void*)g_first == entries && (void*)g_last == entries + 3 * sizeof(Entry);
++    ok = ok && g_dirty && g_map[13] == 0;                                       // cleared after the sort, not before
++    ok = ok && raw[0] == (unsigned long)entries && g_map[12] == 0xA5 && g_map[14] == 0xA5 && g_map[15] == 0xA5;
++    map.Update();                                                                   // not dirty: nothing to do
++    ok = ok && g_calls == 1 && g_map[13] == 0;
++    raw[1] = raw[0]; g_map[13] = 1;
++    map.Update();                                                                   // an empty map
++    ok = ok && g_calls == 2 && g_first == g_last && g_map[13] == 0;
++    std::printf(ok ? "PASS_00cbe030\n" : "00cbe030_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0_test.cpp b/rebuild/tests/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0_test.cpp
+index 32778044deb42fdc1e08aae80862d150b310e319..7a04a11c1149a17c3a62ba2abe3bc0f747277bd2 100644
+--- a/rebuild/tests/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0_test.cpp
++++ b/rebuild/tests/00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0_test.cpp
+@@ -1,5 +1,40 @@
++// Behaviour test for 0x00CBDFF0 CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<...> >::Sort: links the row's object. The sort it calls is the one defined here.
+ #include <cstdio>
+-static int g_sorted = 0;
+-static void __fastcall SortRange(void* b, void* e, bool c) { ++g_sorted; }
+-struct CVectorMap_T_12_00cbdff0 { void* first; void* last; char pad[4]; bool compare; unsigned char dirty; void Sort() { SortRange(first, last, compare); dirty = 0; } };
+-int main() { CVectorMap_T_12_00cbdff0 m; m.dirty = 1; m.Sort(); bool ok = g_sorted == 1 && m.dirty == 0; std::printf(ok ? "00cbdff0_TEST PASS\n" : "00cbdff0_TEST FAIL\n"); return ok ? 0 : 1; }
++#include <cstring>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > Entry;
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Order;
++typedef CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > > Map;
++template<> void Map::Sort();   // declared only: the call goes to the row's object
++static int g_calls; static Entry* g_first; static Entry* g_last; static bool g_dirty; static unsigned char* g_map;
++template<> void FABLE_FASTCALL std::sort<Entry*, Order>(Entry* first, Entry* last, Order)
++{
++    ++g_calls; g_first = first; g_last = last; g_dirty = g_map[13] != 0;
++}
++int main()
++{
++    unsigned char entries[4 * sizeof(Entry)]; std::memset(entries, 0, sizeof(entries));
++    unsigned long raw[4]; g_map = (unsigned char*)raw; std::memset(raw, 0xA5, sizeof(raw));
++    raw[0] = (unsigned long)entries; raw[1] = (unsigned long)(entries + 3 * sizeof(Entry)); raw[2] = (unsigned long)(entries + 4 * sizeof(Entry));
++    Map& map = *(Map*)raw; g_map[13] = 1;
++    map.Sort();
++    bool ok = sizeof(Map) == 16 && g_calls == 1 && (void*)g_first == entries && (void*)g_last == entries + 3 * sizeof(Entry);
++    ok = ok && g_dirty && g_map[13] == 0;                                       // cleared after the sort, not before
++    ok = ok && raw[0] == (unsigned long)entries && g_map[12] == 0xA5 && g_map[14] == 0xA5 && g_map[15] == 0xA5;
++    map.Sort();                                                                   // Sort does not ask for the flag
++    ok = ok && g_calls == 2 && g_map[13] == 0;
++    raw[1] = raw[0]; g_map[13] = 1;
++    map.Sort();                                                                   // an empty map
++    ok = ok && g_calls == 3 && g_first == g_last && g_map[13] == 0;
++    std::printf(ok ? "00cbdff0_TEST PASS\n" : "00cbdff0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0_test.cpp b/rebuild/tests/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0_test.cpp
+index 5dd1a65fac9a4e556fcb270c80aa94895de16691..657587503227b55f7e51a22fda4c0e8828538895 100644
+--- a/rebuild/tests/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0_test.cpp
++++ b/rebuild/tests/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0_test.cpp
+@@ -1,5 +1,36 @@
++// Behaviour test for 0x00CBDFD0 CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Sort: links the row's object. The sort it calls is the one defined here.
+ #include <cstdio>
+-static int g_sorted = 0;
+-static void __fastcall SortRange(void* b, void* e, bool c) { ++g_sorted; }
+-struct CVectorMap_T_16_00cbdfd0 { void* first; void* last; char pad[4]; bool compare; unsigned char dirty; void Sort() { SortRange(first, last, compare); dirty = 0; } };
+-int main() { CVectorMap_T_16_00cbdfd0 m; m.dirty = 1; m.Sort(); bool ok = g_sorted == 1 && m.dirty == 0; std::printf(ok ? "00cbdfd0_TEST PASS\n" : "00cbdfd0_TEST FAIL\n"); return ok ? 0 : 1; }
++#include <cstring>
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Entry;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Order;
++typedef CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > > Map;
++template<> void Map::Sort();   // declared only: the call goes to the row's object
++static int g_calls; static Entry* g_first; static Entry* g_last; static bool g_dirty; static unsigned char* g_map;
++template<> void FABLE_FASTCALL std::sort<Entry*, Order>(Entry* first, Entry* last, Order)
++{
++    ++g_calls; g_first = first; g_last = last; g_dirty = g_map[13] != 0;
++}
++int main()
++{
++    unsigned char entries[4 * sizeof(Entry)]; std::memset(entries, 0, sizeof(entries));
++    unsigned long raw[4]; g_map = (unsigned char*)raw; std::memset(raw, 0xA5, sizeof(raw));
++    raw[0] = (unsigned long)entries; raw[1] = (unsigned long)(entries + 3 * sizeof(Entry)); raw[2] = (unsigned long)(entries + 4 * sizeof(Entry));
++    Map& map = *(Map*)raw; g_map[13] = 1;
++    map.Sort();
++    bool ok = sizeof(Map) == 16 && g_calls == 1 && (void*)g_first == entries && (void*)g_last == entries + 3 * sizeof(Entry);
++    ok = ok && g_dirty && g_map[13] == 0;                                       // cleared after the sort, not before
++    ok = ok && raw[0] == (unsigned long)entries && g_map[12] == 0xA5 && g_map[14] == 0xA5 && g_map[15] == 0xA5;
++    map.Sort();                                                                   // Sort does not ask for the flag
++    ok = ok && g_calls == 2 && g_map[13] == 0;
++    raw[1] = raw[0]; g_map[13] = 1;
++    map.Sort();                                                                   // an empty map
++    ok = ok && g_calls == 3 && g_first == g_last && g_map[13] == 0;
++    std::printf(ok ? "00cbdfd0_TEST PASS\n" : "00cbdfd0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/cb/global_SortSElement1600cbdef0_00cbdef0_test.cpp b/rebuild/tests/00/cb/global_SortSElement1600cbdef0_00cbdef0_test.cpp
+index 21777216ebfc7af117ccde10da89ef6c7a718275..c6ace6af9e57a377060252d3fc9bbcffb8b7f9cf 100644
+--- a/rebuild/tests/00/cb/global_SortSElement1600cbdef0_00cbdef0_test.cpp
++++ b/rebuild/tests/00/cb/global_SortSElement1600cbdef0_00cbdef0_test.cpp
+@@ -1,16 +1,36 @@
++// Behaviour test for 0x00CBDEF0 std::sort over the pairs of CScriptBase::EntityScripts: links the row's object. The helpers it calls are the ones defined here.
+ #include <cstdio>
+-static int g_i = 0, g_f = 0; struct E { unsigned char b[16]; }; struct Cmp { void* c; };
+-template<class S> inline S Lg(S n) { S k; for (k = 0; n != 1; n >>= 1) ++k; return k; }
+-static void __fastcall IL(E*, E*, E*, long d, Cmp) { g_i += d; }
+-static void __fastcall IS(E*, E*, Cmp) { ++g_f; }
+-static void __fastcall UA(E*, E*, E*, Cmp) { g_f += 10; }
+-static void __fastcall FS(E* f, E* l, Cmp c) { if (l - f > 16) { IS(f, f + 16, c); UA(f + 16, l, (E*)0, c); } else IS(f, l, c); }
+-static void __fastcall So(E* f, E* l, Cmp c) { if (f != l) { IL(f, l, (E*)0, Lg(l - f) * 2, c); FS(f, l, c); } }
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Entry;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > Order;
++namespace std {   // the callees of the row; std::sort itself is only declared by the header here
++template<class Iter, class T, class Size, class Cmp> void FABLE_FASTCALL __introsort_loop(Iter, Iter, T*, Size, Cmp);
++template<class Iter, class Cmp> void FABLE_FASTCALL __insertion_sort(Iter, Iter, Cmp);
++template<class Iter, class T, class Cmp> void FABLE_FASTCALL __unguarded_insertion_sort_aux(Iter, Iter, T*, Cmp);
++}
++static int g_order; static Entry* g_a[4]; static Entry* g_b[4]; static int g_step[4]; static int g_depth;
++static void Note(int step, Entry* first, Entry* last) { g_a[g_order] = first; g_b[g_order] = last; g_step[g_order] = step; ++g_order; }
++namespace std { template<> void FABLE_FASTCALL __introsort_loop(Entry* first, Entry* last, Entry* type, int depth, Order) { g_depth = type ? -1 : depth; Note(1, first, last); } }
++namespace std { template<> void FABLE_FASTCALL __insertion_sort(Entry* first, Entry* last, Order) { Note(2, first, last); } }
++namespace std { template<> void FABLE_FASTCALL __unguarded_insertion_sort_aux(Entry* first, Entry* last, Entry* type, Order) { Note(type ? -1 : 3, first, last); } }
++static bool Step(Entry* first, int n, int depth)
++{
++    g_order = 0; g_depth = 0;
++    std::sort(first, first + n, Order());
++    if (g_order != (n > 16 ? 3 : 2) || g_step[0] != 1 || g_a[0] != first || g_b[0] != first + n || g_depth != depth) return false;
++    if (n <= 16) return g_step[1] == 2 && g_a[1] == first && g_b[1] == first + n;
++    return g_step[1] == 2 && g_a[1] == first && g_b[1] == first + 16 && g_step[2] == 3 && g_a[2] == first + 16 && g_b[2] == first + n;
++}
+ int main()
+ {
+-    E a[20]; Cmp c = { 0 }; So(a, a + 20, c); if (g_i != 8 || g_f != 11) { std::printf("00cbdef0_TEST FAIL\n"); return 1; }
+-    So(a, a + 3, c); if (g_i != 10 || g_f != 12) { std::printf("00cbdef0_TEST FAIL\n"); return 1; }
+-
+-    std::printf("00cbdef0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned long store[40 * sizeof(Entry) / 4]; Entry* e = (Entry*)store;
++    // depth limit: twice the whole part of log2(n); 16 entries are still sorted by one insertion sort, 17 are not
++    bool ok = Step(e, 1, 0) && Step(e, 3, 2) && Step(e, 16, 8) && Step(e, 17, 8) && Step(e, 20, 8) && Step(e, 33, 10);
++    g_order = 0; std::sort(e, e, Order()); ok = ok && g_order == 0;   // an empty range
++    std::printf(ok ? "00cbdef0_TEST PASS\n" : "00cbdef0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70_test.cpp b/rebuild/tests/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70_test.cpp
+index b6f58833bc66377a1035736d91736fdea46fceec..030e343adcce363c01bc00a203466abc4d410c0c 100644
+--- a/rebuild/tests/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70_test.cpp
++++ b/rebuild/tests/00/cb/std_sortstdpairCCharStringCCountedPointerCEntityScriptBindingBaseCCompareStringCCountedPointerCEntityScriptBindingBase_00cbdf70_test.cpp
+@@ -1,16 +1,36 @@
++// Behaviour test for 0x00CBDF70 std::sort over the pairs of CScriptBase::EntityScriptBindings: links the row's object. The helpers it calls are the ones defined here.
+ #include <cstdio>
+-static int g_i = 0, g_f = 0; struct E { unsigned char b[12]; }; struct Cmp { void* c; };
+-template<class S> inline S Lg(S n) { S k; for (k = 0; n != 1; n >>= 1) ++k; return k; }
+-static void __fastcall IL(E*, E*, E*, long d, Cmp) { g_i += d; }
+-static void __fastcall IS(E*, E*, Cmp) { ++g_f; }
+-static void __fastcall UA(E*, E*, E*, Cmp) { g_f += 10; }
+-static void __fastcall FS(E* f, E* l, Cmp c) { if (l - f > 16) { IS(f, f + 16, c); UA(f + 16, l, (E*)0, c); } else IS(f, l, c); }
+-static void __fastcall So(E* f, E* l, Cmp c) { if (f != l) { IL(f, l, (E*)0, Lg(l - f) * 2, c); FS(f, l, c); } }
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > Entry;
++typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > Order;
++namespace std {   // the callees of the row; std::sort itself is only declared by the header here
++template<class Iter, class T, class Size, class Cmp> void FABLE_FASTCALL __introsort_loop(Iter, Iter, T*, Size, Cmp);
++template<class Iter, class Cmp> void FABLE_FASTCALL __final_insertion_sort(Iter, Iter, Cmp);
++}
++static int g_order; static Entry* g_a[4]; static Entry* g_b[4]; static int g_step[4]; static int g_depth;
++static void Note(int step, Entry* first, Entry* last) { g_a[g_order] = first; g_b[g_order] = last; g_step[g_order] = step; ++g_order; }
++namespace std { template<> void FABLE_FASTCALL __introsort_loop(Entry* first, Entry* last, Entry* type, int depth, Order) { g_depth = type ? -1 : depth; Note(1, first, last); } }
++namespace std { template<> void FABLE_FASTCALL __final_insertion_sort(Entry* first, Entry* last, Order) { Note(2, first, last); } }
++static bool Step(Entry* first, int n, int depth)
++{
++    g_order = 0; g_depth = 0;
++    std::sort(first, first + n, Order());
++    return g_order == 2 && g_step[0] == 1 && g_a[0] == first && g_b[0] == first + n && g_depth == depth && g_step[1] == 2 && g_a[1] == first && g_b[1] == first + n;
++}
+ int main()
+ {
+-    E a[20]; Cmp c = { 0 }; So(a, a + 20, c); if (g_i != 8 || g_f != 11) { std::printf("00cbdf70_TEST FAIL\n"); return 1; }
+-    So(a, a + 3, c); if (g_i != 10 || g_f != 12) { std::printf("00cbdf70_TEST FAIL\n"); return 1; }
+-
+-    std::printf("00cbdf70_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned long store[40 * sizeof(Entry) / 4]; Entry* e = (Entry*)store;
++    // depth limit: twice the whole part of log2(n); 16 entries are still sorted by one insertion sort, 17 are not
++    bool ok = Step(e, 1, 0) && Step(e, 3, 2) && Step(e, 16, 8) && Step(e, 17, 8) && Step(e, 20, 8) && Step(e, 33, 10);
++    g_order = 0; std::sort(e, e, Order()); ok = ok && g_order == 0;   // an empty range
++    std::printf(ok ? "00cbdf70_TEST PASS\n" : "00cbdf70_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

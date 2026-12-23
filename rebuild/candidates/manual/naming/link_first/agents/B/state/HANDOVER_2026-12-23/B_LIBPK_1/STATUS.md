@@ -1,0 +1,13 @@
+# B_LIBPK_1 (40 rows: the 34 of rows.txt and six unwind rows)
+**What.** Auto pointers, wide string and sound emitter of the sound library libpk take shared headers and one name each. Unwind rows: 01214425 01214660 01214687 01214699 012146a4 012146ac (lines in HAND.tsv). Names: HAND.tsv, all descriptive (DESCRIPTIVE.tsv).
+**State.** 31 rows were built at b13bded7aa (BUILD_OK). Nine rows are newer: 00c2ed90 00c2edc0 00c2edf0 00c2ee20 00c2ee40 00c2ee60 00c2f030 00c2f150 00c2f270. Each is a relocation match in a trial compile and its landed test passes. **The 40 rows have never been built together.**
+**Patch.** edits.patch has every row, header and test edit. `git apply --check` passes on 617ea69cba (FullDecomp). Compiler flags are not in it: they stand in CATALOG_EDITS.tsv (five thin rows get /EHsc).
+**Stopped last.** The pre-check's tracker step on the older build: 00c3b7a0 00c3b840 00c3b850 00c3b960 00c3b970 gained a second spelling. The nine new rows are the cure.
+**NOT run.** The build of the 40 rows and everything after it. Call targets on trial objects: 225 references, none wrong.
+**To do.** 1. Build; EXPECTED_MOVES.tsv (one line here), OPTION_S.tsv and RESIDUAL_OK.tsv are from the older build and must be made new. The eight unwind lines of HAND.tsv are written by hand: a list generator drops them. 2. Checks: if the tracker or the orphan check asks for 00c30550 or 00c30640, ask A first. 3. README: the count of closed names (8) and the sentence on call targets (says 10, the tool now 11 stand-in names). 4. Gate.
+**Waits for.** Nothing.
+**Claims.** The rows above, libpk/CAllocateVisitor.h (one declaration more), new libpk/PKCWideString.h and libpk/CSoundEmitter.h (in the patch; tools/fix.py writes their FILES.tsv lines).
+**Waiting for it.** A's NE4 kit MORPHABLE_1.
+**Agreements with A.** 00c2ed90 00c2edc0 00c2edf0 00c2f030 00c2f150 00c2f270 are this kit's; NE4 has no edit on the five functions above. 00c30550 (calls 00c3b840) and 00c30640 (calls 00c3b960) stay OUT, they are open in MORPHABLE_1; the README lists them as callers that keep the old names.
+**Failed trials.** None that matter. tools/K_LIBPK_getchk.py shows by emulation that 00c174a0's body is safe to share (logs/GETCHECKED_00c174a0.txt). VT_GONE.tsv and OPT_OUT.tsv go into the kit through tools/fix.py.
+**Tools.** tools/ (the kit's own fix.py, cat.py and so on; paths say LANEROOT) and ../tools_B4. The most useful before a build: puritypre.py, rescheck.py, funcs.py (landed include rows without an OPTION_S line), gained.py, anystrong.py, homefresh.sh (a home object older than the newest landing gives false stops).

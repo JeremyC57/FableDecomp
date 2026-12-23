@@ -1,0 +1,6 @@
+address	from	to	rule
+00a5eb70	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00a98640	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00a986d0	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00a98680	NODUPLICATES	ANY	inline in the shared header: FableWin.pdb takes it from engine_resource_manager.obj, the class's own functions stand in lib_3d_primitive_2.obj; 0x00A90FC0 has it expanded (inline_places.py FOUND); MAY list, coordinator 2026-12-23
+00a98710	NODUPLICATES	ANY	inline in the shared header: FableWin.pdb takes it from engine_resource_manager.obj, the class's own functions stand in lib_3d_primitive_2.obj; 0x00A91390 has it expanded (inline_places.py FOUND); MAY list, coordinator 2026-12-23

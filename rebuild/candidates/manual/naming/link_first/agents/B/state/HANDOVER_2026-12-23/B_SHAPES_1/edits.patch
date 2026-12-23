@@ -1,0 +1,1802 @@
+diff --git a/rebuild/include/engine/CTCShapeManager.h b/rebuild/include/engine/CTCShapeManager.h
+index f5a852660a..ea622095d9 100644
+--- a/rebuild/include/engine/CTCShapeManager.h
++++ b/rebuild/include/engine/CTCShapeManager.h
+@@ -41,6 +41,15 @@ public:
+     // Declaration only: no layout or vtable change (the slot already exists in CTCBase).
+     virtual void OnSerialise(CPersistContext&, bool);   // 0x00762BA0
+ #endif
++#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_CTOR
++    // Add-only opt-in (rows 0x00762090 and 0x00762110): the constructor and the destructor, and the overrides that the class's table
++    // 0x0126A2A4 holds beside those declared above (Ego_r.pdb and FableWin.pdb names; slots read in retail). Declaration only: no
++    // layout change. Use it with FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES, _ONSERIALISE and _VSLOTS, which declare the other slots.
++    CTCShapeManager(CThing& thing);                                                      // 0x00762090
++    virtual ~CTCShapeManager();                                                          // slot 0; 0x00762110
++    virtual void FrameUpdate();                                                          // slot 9  0x00760990
++    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);  // slot 11 0x00761B10
++#endif
+ #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_GETPRINCIPALVECTOR
+     // Retail opt-in (wf3, row 0x00761980 evidence probe): ?GetPrincipalVector@CTCShapeManager@@QBE_NAAVC3DVector@@@Z 0x00760910
+     // (Ego_r.pdb 0x00772130 + FableWin.pdb). Declaration only: no layout change.
+diff --git a/rebuild/include/engine/NShape_STLHelpers.h b/rebuild/include/engine/NShape_STLHelpers.h
+index 8c061b170b..d71c9c130c 100644
+--- a/rebuild/include/engine/NShape_STLHelpers.h
++++ b/rebuild/include/engine/NShape_STLHelpers.h
+@@ -4,9 +4,17 @@
+ #include "engine/CCountedPointer.h"
+ // Native00764bc0/00764ee0 retain these genuine STLport helper instantiations only.
+ namespace std {
++#ifdef FABLE_RETAIL_NSHAPE_COPY_PICKANY
++// Add-only opt-in (rows 0x007634E0 and 0x00763060): the same body as a pick-any COMDAT (`inline` with noinline), because the row
++// 0x00764BC0 carries this name now.
++template<> inline __declspec(noinline) CCountedPointer<NShape::CSubdivisionTriangle>* FABLE_FASTCALL __copy(CCountedPointer<NShape::CSubdivisionTriangle>* first,CCountedPointer<NShape::CSubdivisionTriangle>* last,CCountedPointer<NShape::CSubdivisionTriangle>* result,const random_access_iterator_tag&,int*) {
++ for(int n=last-first;n>0;--n){*result=*first;++first;++result;}return result;
++}
++#else
+ template<> __declspec(noinline) CCountedPointer<NShape::CSubdivisionTriangle>* FABLE_FASTCALL __copy(CCountedPointer<NShape::CSubdivisionTriangle>* first,CCountedPointer<NShape::CSubdivisionTriangle>* last,CCountedPointer<NShape::CSubdivisionTriangle>* result,const random_access_iterator_tag&,int*) {
+  for(int n=last-first;n>0;--n){*result=*first;++first;++result;}return result;
+ }
++#endif
+ #ifdef FABLE_RETAIL_NSHAPE_DESTROY_AUX_PICKANY
+ // NF397 opt-in (row 0x007634E0, T3 nf395 0x00762440): the same body as a pick-any COMDAT (`inline` with noinline: selection Any, not
+ // NoDuplicates), as retail's implicit STLport instantiation would be; its out-of-line owner is 0x00764EE0 (same bytes and relocations).
+diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
+index 4c769e7420..4f9836eaf3 100644
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
+@@ -1,123 +1,81 @@
+-// 006e11f0 CTCDParticleEmitter::Create
+-// Flags: /O2 /Oy /W3
+-// Leaf: ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
+-// Fidelity: cast, not retail: CreateInterpolatedEmitter gets this row's stand-in C3DVector / CRightHandedSet through casts to the global
+-// types, and its NParticleEngine emitter result is cast to the row's ::CParticleEmitter (no code). The port onto the shared C3DVector /
+-// CRightHandedSet / NParticleEngine::CParticleEmitter headers is queued.
+-#define FABLE_RETAIL_CWORLDMAP_FLAT_ISLOADINGANYMAP // NF292: IsLoadingAnyMap 0x004FB4A0 from CWorldMap.h (Ego_r + FableWin QBE). Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members data->Data, info->Info are the header CCountedPointer's (same offsets).
+-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFGLOBALINDEXFROMNAME   // P5C_DM_3: 0x009AD410 from engine/CDefinitionManager.h (Ego_r + FableWin QBE)
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#include <string.h>
+-#include "engine/CTCPhysicsBase.h"
+-#include "engine/CDefinitionManager.h"
+-#include "engine/CWorldMap.h"
+-#include "engine/CWorld.h"
+-#include "engine/CParticleEmitter.h"
+-// NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
+-//   CMainGameComponent::Get(), engine/CMainGameComponent.h), its world (PWorld +0x24) through the inline PeekWorld()
+-//   (engine/CMainGameComponent.h WORLD); the row's CWorldVirtualSlots view of that world is unchanged; was the stand-in X_006e11f0::CMainGameComponent* g_pMainGameComponent (a local model of the class inside the stand-in namespace).
+-// NF166 (round 10, q11679 / q11691 / q11725): 0x01375550 is ?ConstantFPS@CMainGameComponent@@1JA, read through the inline
+-//   CMainGameComponent::GetConstantFPS() (engine/CMainGameComponent.h); was the stand-in X_006e11f0::Frame.
++// 006e11f0 CTCDParticleEmitter::Create(long, long, float, const C3DVector&, bool): an interpolating emitter thing between two particle types
++// Leaf: ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
++#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_MANAGERACCESS
++#define FABLE_RETAIL_CTHING_GETTCDRIVER
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTHINGMANAGER
++#define FABLE_RETAIL_CTHINGMANAGER_WORLDMAP
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_MOVEPLAYERPOS
++#define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+-#include "engine/CMainGameComponent.h"
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*);
+-// PLAN3 N1 round 4 (kit N1_TCP): the physics parameters are the shared ::CTCParamsPhysicsBase (was the stand-in
+-//   X_006e11f0::CTCParamsPhysicsBase). Ego_r / FableWin: ~CTCParamsPhysicsBase is compiler-generated, so the temporary's destruction
+-//   calls ~CBaseClassNonCopyable 0x0099A300 directly; the params ctor is the out-of-line 0x006A06E0 (declaration). The row's stand-in
+-//   C3DVector / CRightHandedSet reach it through casts to the global types (the queued C3DVector / CRightHandedSet port, see above).
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS      // GetRight in components (no C3DVector operator^ here; unused)
+-#include "engine/CTCParamsPhysicsBase.h"
+-namespace X_006e11f0 {
+-struct C3DVector {float X,Y,Z;FABLE_FORCEINLINE C3DVector(){}FABLE_FORCEINLINE C3DVector(const C3DVector&a):X(a.X),Y(a.Y),Z(a.Z){}};struct CRightHandedSet {C3DVector Up,Forward;FABLE_FORCEINLINE CRightHandedSet(){}FABLE_FORCEINLINE CRightHandedSet(const CRightHandedSet&a):Up(a.Up),Forward(a.Forward){}};extern CRightHandedSet DefaultAxes;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-// PLAN3 N4_FIX1 (pre-3d orphan sweep, N1_TCP follow-on): the stand-in X_006e11f0::CBaseClassNonCopyable is the shared ::CBaseClassNonCopyable
+-//   (engine/CBaseClassNonCopyable.h, through engine/CTCParamsPhysicsBase.h): its local copy still emitted calls to the removed stand-in
+-//   ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ from the params classes' destructors; they now reach the PDB protected
+-//   ??0CBaseClassNonCopyable@@IAE@XZ / ??1CBaseClassNonCopyable@@MAE@XZ (0x0099A2F0 / 0x0099A300), as the leaf already does.
+-using ::CBaseClassNonCopyable;
+-// Method-only virtual dispatch view of actual flattened CTCPhysicsBase, not an original class reconstruction.
+-struct CTCPhysicsBaseVirtualSlots {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void ConstructFromParams(const ::CTCParamsPhysicsBase&)=0;};
+-#pragma pack(push,1)
+-template<class Char>struct CBasicString{Char*PData;unsigned StringLength,DataLength;bool UseFastExtend;};
+-struct CCharStringData{CBasicString<char>Data;int NoRefs;};
+-#pragma pack(pop)
+-extern int StringInstances;
+-struct CCharString {CCharStringData*Data;__declspec(noinline) CCharString(const char*p,int n=-1):Data(0){++StringInstances;if(!p||!*p)return;if(n<0)n=(int)strlen(p);Data=new CCharStringData;Data->Data.PData=new char[n+1];memcpy(Data->Data.PData,p,n);Data->Data.PData[n]=0;Data->Data.StringLength=n;Data->Data.DataLength=n+1;Data->Data.UseFastExtend=true;Data->NoRefs=1;}__declspec(noinline) CCharString(const CCharString&p):Data(0){++StringInstances;if(this!=&p&&p.Data){Data=p.Data;++Data->NoRefs;}}__declspec(noinline) ~CCharString(){if(Data&&--Data->NoRefs<=0){if(Data->Data.PData){::operator delete[](Data->Data.PData);Data->Data.PData=0;}Data->Data.StringLength=0;Data->Data.DataLength&=0x80000000u;delete Data;}Data=0;--StringInstances;}const char*Text()const{return Data?Data->Data.PData:"";}};
+-template<class K,class V>struct CParticleUpdateParamDesc:CBaseClassNonCopyable{void*Callback;V Index;};
+-template<class K,class V>struct CVectorMap {struct Entry{K Key;V Value;};Entry*first,*last,*end;unsigned char flags[4];CVectorMap():first(0),last(0),end(0){flags[1]=0;}~CVectorMap(){for(Entry*p=first;p!=last;++p)p->~Entry();if(first)free(first);}};
+-template<class K,class V>struct CParticleUpdateParameters:CBaseClassNonCopyable {CVectorMap<K,C3DVector>VectorParams;CVectorMap<K,CParticleUpdateParamDesc<K,V> >UpdateParams;};
+-struct CParticleCreationParameters {unsigned char flags[4];int start,end;float fraction;CRightHandedSet axes;CParticleUpdateParameters<unsigned,unsigned> update;__declspec(noinline) CParticleCreationParameters(int a,int b,float f,const CRightHandedSet& X):start(a),end(b),fraction(f),axes(X){flags[0]=1;flags[1]=flags[2]=flags[3]=0;}};
+-#include "engine/CCountedPointer.h"
+-void __fastcall DeleteRequest(void*data){delete (CParticleCreationParameters*)data;}
+-struct CTCDParticleEmitter {char pad[16];int zero;char gap[36];int frame;CCountedPointer<CParticleCreationParameters> pointer;unsigned char flags;};
+-struct CThing {char pad[40];unsigned flags;char gap[48];CTCDParticleEmitter* extra;::CTCPhysicsBase* physics;void Kill(bool);};
+-struct CWorldMapVirtualSlots {
+-virtual void v0()=0;
+-virtual void v1()=0;
+-virtual void v2()=0;
+-virtual void v3()=0;
+-virtual void v4()=0;
+-virtual void v5()=0;
+-virtual void v6()=0;
+-virtual void v7()=0;
+-virtual void v8()=0;
+-virtual void v9()=0;
+-virtual void v10()=0;
+-virtual void v11()=0;
+-virtual void v12()=0;
+-virtual void v13()=0;
+-virtual void v14()=0;
+-virtual void v15()=0;
+-virtual int GetMapNumberAt(const C3DVector&)const=0;};struct CThingManager {char pad[40];::CWorldMap*WorldMap;};extern CThingManager* g_pThingManager;
+-struct CWorldMapAdapter: ::CWorldMap {}; /* IsLoadingAnyMap 0x004FB4A0: the CWorldMap.h member (NF292) */struct CWorldVirtualSlots {virtual void v0()=0;
+-virtual void v1()=0;
+-virtual void v2()=0;
+-virtual void v3()=0;
+-virtual void v4()=0;
+-virtual void v5()=0;
+-virtual void v6()=0;
+-virtual void v7()=0;
+-virtual void v8()=0;
+-virtual void v9()=0;
+-virtual void v10()=0;
+-virtual void v11()=0;
+-virtual void v12()=0;
+-virtual const ::CWorldMap& PeekWorldMap()const=0;};
+-struct CDefinitionManagerAdapter: ::CDefinitionManager {}; /* GetDefGlobalIndexFromName 0x009AD410: the CDefinitionManager.h const member (P5C_DM_3) */extern const float Scale;
+-CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent);
+-}
+-// Naming (P5C_DM_3): 0x009AD410 is Ego_r.pdb / FableWin.pdb ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z, the
+-//   engine/CDefinitionManager.h const member (the self row's Leaf); the row's X_006e11f0::CCharString temporary is passed as the global
+-//   CCharString (reference reinterpretation, no code). Was the stand-in ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@
+-//   QAEHABUCCharString@2@@Z.
+-// Naming (NF570, 2026-12-01): callee-only rebind of three calls to their PDB spellings (T1 tracker; the target self rows' Leaf;
+-//   engine/CThing.h and engine/CTCDParticleEmitter.h declare them), through bodiless declarations (the row's X_006e11f0 views keep
+-//   the layout and are passed at the same address); SetPEmitter is private, so the row's function is named a friend:
+-//   0x004C9CA0 ?DoActivationSequence@CThing@@QAE_NXZ (was ?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ)
+-//   0x004CA1D0 ?Create@CThing@@SIPAV1@JJJ_N@Z (was ?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z)
+-//   0x006E1080 ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z (was
+-//     ?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z)
+-namespace NParticleEngine { class CParticleEmitter; }
+-class CThing { public: bool DoActivationSequence(); static CThing* __fastcall Create(long def, long type, long map, bool flag); };
+-class CTCDParticleEmitter { void SetPEmitter(NParticleEngine::CParticleEmitter* emitter);
+-    friend X_006e11f0::CThing* __fastcall X_006e11f0::Create(int,int,float,const X_006e11f0::C3DVector&,bool); }; class CGameDefinitionManager : public X_006e11f0::CDefinitionManagerAdapter { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+-// NF158 (q4754 family): the row's local stand-in X_006e11f0::NParticleEngine::CParticleEmitterManager is dropped for the shared
+-//   engine/CParticleEmitterManager.h in its declaration-only mode (INTERPOLATED_ONLY: the row models its vectors and counted pointer
+-//   inside the stand-in namespace, so the full header cannot be included). 0x00AEAAF0 is Ego_r.pdb / FableWin.pdb
+-//   ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ (free __fastcall, reference return; was the stand-in
+-//   static Get()); 0x00AEB8C0 is Ego_r.pdb 0x00AAFFF0 / FableWin.pdb 0x02EF5E50 ?CreateInterpolatedEmitter@CParticleEmitterManager@
+-//   NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z. This row keeps its X_006e11f0 vector / set /
+-//   emitter stand-ins, so the call passes their addresses as the global classes (reference reinterpretation, no code) and hands the
+-//   emitter to SetPEmitter as the row's emitter view.
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_PASS33
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_INTERPOLATED_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTC_DRIVER_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingManager.h"
++#include "engine/CWorldMap.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCParamsPhysicsBase.h"
++#include "engine/CTCDParticleEmitter.h"
+ #include "engine/CParticleEmitterManager.h"
+-namespace X_006e11f0 {
+-// Layout: Matrix6a06e0 is vptr+position12+Axes24=40. Request6e2640 is flags4+IDs8+float4+Axes24+Update36=76.
+-// Ptr6e2710 holds data+0/control+4; CCPPointerInfo refs+0/callback+4/object+8.
+-// Layout: thing flags+0x28, extra+0x5c; extra flags+0x44,time+0x38,pointer+0x3c.
+-CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent){if(!persistent&&((const CWorldMapAdapter&)((const CWorldVirtualSlots*)&::CMainGameComponent::Get()->PeekWorld())->PeekWorldMap()).IsLoadingAnyMap())persistent=true;CThing*object=0;int id=((const CWorldMapVirtualSlots*)g_pThingManager->WorldMap)->GetMapNumberAt(position);if(id>0){int def;{CCharString name("PARTICLE_EMITTER_NORMAL");def=::CGameDefinitionManager::Get().GetDefGlobalIndexFromName(reinterpret_cast<const ::CCharString&>(name));}object=(CThing*)::CThing::Create(def,4,id,true);CRightHandedSet axes=DefaultAxes;CTCPhysicsBaseVirtualSlots*physics=(CTCPhysicsBaseVirtualSlots*)object->physics;physics->ConstructFromParams(::CTCParamsPhysicsBase(reinterpret_cast<const ::C3DVector&>(position),reinterpret_cast<const ::CRightHandedSet&>(axes)));CTCDParticleEmitter*extra=0;if(object->flags&0x800)extra=object->extra;extra->zero=0;extra->flags=(extra->flags&0xf9)|((persistent&1)<<1);reinterpret_cast< ::CThing*>(object)->DoActivationSequence();::NParticleEngine::CParticleEmitterManager&effects=::NParticleEngine::GetParticleEmitterManager();::CParticleEmitter*effect=(::CParticleEmitter*)effects.CreateInterpolatedEmitter(a,b,c,(const ::C3DVector&)position,(const ::CRightHandedSet&)axes,persistent);if(effect)reinterpret_cast< ::CTCDParticleEmitter*>(extra)->SetPEmitter((NParticleEngine::CParticleEmitter*)effect);else if(!persistent){extra->flags|=1;extra->frame=(int)(::CMainGameComponent::GetConstantFPS()*Scale);extra->pointer.Reset(new CParticleCreationParameters(a,b,c,axes));}else{object->Kill(false);object=0;}}return object;}
+-}
+\ No newline at end of file
++
++extern const CRightHandedSet g_IdentityRHSet;            // 0x01380104 (spelling of landed 006E13E0)
++
++CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, float blend, const C3DVector& pos, bool force)
++{
++    if (!force && CMainGameComponent::Get()->PeekWorld().PeekWorldMap().IsLoadingAnyMap())
++        force = true;
++    CThing* pthing = 0;
++    long map_no = CThing::PeekPCurrentThingManager()->PeekWorldMap().GetMapNumberAt(pos);
++    if (map_no > 0) {
++        long def_global_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("PARTICLE_EMITTER_NORMAL");
++        pthing = CThing::Create(def_global_index, 4, map_no, true);
++        CRightHandedSet axes = g_IdentityRHSet;
++        pthing->GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(pos, axes));   // +0x60; take the header's accessor if the member is not reachable
++        CTCDParticleEmitter* ptcd = 0;
++        pthing->GetTCDriver(&ptcd);
++        ptcd->ParticleTypeID = 0;
++        ptcd->ForceParticleToLoad = force;               // retail writes bits 1 and 2 in one store (and 0xF9, or)
++        ptcd->IndependantObject = false;
++        pthing->DoActivationSequence();
++        NParticleEngine::CParticleEmitterManager& manager = NParticleEngine::GetParticleEmitterManager();
++        NParticleEngine::CParticleEmitter* emitter = manager.CreateInterpolatedEmitter(start_id, end_id, blend, pos, axes, force);
++        if (emitter)
++            ptcd->SetPEmitter(emitter);
++        else if (!force) {
++            ptcd->WaitingForParticleToLoad = true;
++            ptcd->FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * 0.9f);
++            ptcd->PCreationParameters.Reset(new CParticleCreationParameters(start_id, end_id, blend, axes));
++        } else {
++            pthing->Kill(false);
++            pthing = 0;
++        }
++    }
++    return pthing;
++}
+diff --git a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+index b3b03f03fe..79a2428071 100644
+--- a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
++++ b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+@@ -235,6 +235,7 @@ protected:
+ class CPersistTraitsSLONG {                                // Ego_r.pdb + FableWin.pdb: static __fastcall members (the form of the landed 0x00E1E0F0 family)
+ public:
+     static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value);         // 0x009E2590
++    static long __fastcall TransferIn(CPersistContext& context, CStringParser& parser) { long value; TransferIn(context, parser, value); return value; }
+     static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value);       // 0x009E2560
+ };
+ 
+@@ -252,12 +253,9 @@ public:
+     __declspec(noinline) void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)   // 0x00755F40
+     {
+         if (parser.ReadAsSymbol() == "(") {
+-            long read;
+-            CPersistTraitsSLONG::TransferIn(context, parser, read);
+-            value.first = read;
++            value.first = CPersistTraitsSLONG::TransferIn(context, parser);
+             if (parser.ReadAsSymbol() == ",") {
+-                CPersistTraitsSLONG::TransferIn(context, parser, read);
+-                value.second = read;
++                value.second = CPersistTraitsSLONG::TransferIn(context, parser);
+                 parser.ReadAsSymbol();
+             }
+         }
+@@ -342,4 +340,4 @@ void CPersistContext::TransferMap(const char* name, std::map<_Key, _Tp>& map, co
+ }
+ 
+ template void CPersistContext::TransferMap<std::pair<long, long>, CCharString>(const char*, std::map<CCharString, std::pair<long, long> >&,
+-                                                                              const std::pair<long, long>&);
+\ No newline at end of file
++                                                                              const std::pair<long, long>&);
+diff --git a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp b/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
+index c42a6eb3ac..4b66f95d62 100644
+--- a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
++++ b/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
+@@ -1,4 +1,5 @@
+ // CPersistTraits<std::pair<EReactionSpeechType, long> >::TransferIn(CPersistContext*, CStringParser*, pair*) -- parse a "(type,value)" voice entry from a text save
++// Leaf: ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00755F40, 227 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
+ // Label: the catalog name "CPersistTraits<CSimVoice>::TransferIn" is propagated; the body parses one two-long record --
+ //   the pair<EReactionSpeechType, long> entry of CSimVoice's Voices map (the landed CSimVoice::TransferBinaryOut
+@@ -38,24 +39,26 @@ class CPersistContext;
+ #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+ #include "engine/CPersistTraits.h"
+ 
+-enum EReactionSpeechType { REACTION_SPEECH_NONE = 0 };
++namespace std {
+ template<class A, class B> struct pair {
+     A first;
+     B second;
+ };
++}
+ 
+-template<class T> struct CPersistTraits;
+-template<> struct CPersistTraits<pair<EReactionSpeechType, long> > {
+-    void TransferIn(CPersistContext* context, CStringParser* parser, pair<EReactionSpeechType, long>* value);
++template<class T> class CPersistTraits;
++template<class T1, class T2> class CPersistTraits<std::pair<T1, T2> > { public:   // the class of the landed caller 0x00756D00: its members are pick-any
++    void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value);
+ };
+ 
+-void CPersistTraits<pair<EReactionSpeechType, long> >::TransferIn(CPersistContext* context, CStringParser* parser, pair<EReactionSpeechType, long>* value)
++template<class T1, class T2> void CPersistTraits<std::pair<T1, T2> >::TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)
+ {
+-    if (parser->ReadAsSymbol() == "(") {
+-        value->first = (EReactionSpeechType)CPersistTraitsSLONG::TransferIn(*context, *parser);
+-        if (parser->ReadAsSymbol() == ",") {
+-            value->second = CPersistTraitsSLONG::TransferIn(*context, *parser);
+-            parser->ReadAsSymbol();
++    if (parser.ReadAsSymbol() == "(") {
++        value.first = CPersistTraitsSLONG::TransferIn(context, parser);
++        if (parser.ReadAsSymbol() == ",") {
++            value.second = CPersistTraitsSLONG::TransferIn(context, parser);
++            parser.ReadAsSymbol();
+         }
+     }
+-}
+\ No newline at end of file
++}
++template void CPersistTraits<std::pair<long, long> >::TransferIn(CPersistContext&, CStringParser&, std::pair<long, long>&);
+diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
+index a764a8dce4..bbc64ba5cb 100644
+--- a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
++++ b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
+@@ -1,6 +1,5 @@
+ // CTCShapeManager::CTCShapeManager(CThing& thing) -- the shape-manager component: empty shape list, flags cleared, registered in the global shape-manager vector, selection at end()
+-// Leaf: ??0CTCShapeManager
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Leaf: ??0CTCShapeManager@@QAE@AAVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00762090, 124 bytes (+int3 pad to 128), `ret 4`, returns this.
+ // Identity: the vtable it stores, 0x0126A2A4, is .?AVCTCShapeManager@@ (RTTI locator; rtti-vtables.tsv); Ego_r.pdb
+ //   ??0CTCShapeManager@@QAE@AAVCThing@@@Z. The catalog's "CEngineSubPrimitive2DClockSprite_Vector_PushBack" is an
+@@ -19,106 +18,26 @@
+ //   IsInGlobalUpdateTCs +9), PersistantShapes +0x0C, SelectedShape +0x18, Activated +0x1C, NewShapeActivated +0x1D,
+ //   LeavingShape +0x1E, ClosedShapeBounds +0x20 (C2DBoxF, no constructor code). Local CTCBase model: engine/CTCBase.h
+ //   carries the vptr as a data member and no constructor.
+-extern "C" void* __cdecl malloc(unsigned int size);          // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CThing;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
++#define FABLE_RETAIL_CTCSHAPEMANAGER_ONSERIALISE
++#define FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS
++#define FABLE_RETAIL_CTCSHAPEMANAGER_CTOR
++#define FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+-
+-class CTCBase {
+-public:
+-    CThing* ParentThing;                                     // +0x04
+-    bool ToBeRemoved;                                        // +0x08
+-    bool IsInGlobalUpdateTCs;                                // +0x09
+-    CTCBase(CThing& thing);                                  // 0x00686800
+-    virtual ~CTCBase();                                      // 0x00686830
+-};
+-
+-namespace NShape {
+-class CShape;
+-}
+-
+-
+-class C2DBoxF { public:
+-    float MinX, MinY, MaxX, MaxY;
+-};
+-
+-namespace std {
+-
+-struct __true_type { __true_type() { } };
+-
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-          + ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class T> class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    T* end() { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_insert_overflow(T* __position, const T& __x, const __true_type&, unsigned int __fill_len, bool __atend);
+-    void push_back(const T& __x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) T(__x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, __x, __true_type(), 1UL, true);
+-    }
+-};
+-
+-// 0x00765210 is retail's out-of-line COMDAT; this same-TU body (STLport's __true_type growth path) reads x only through
+-// its reference and never touches the tag.
+-#pragma auto_inline(off)
+-template <class T>
+-__declspec(noinline) void vector<T>::_M_insert_overflow(T* __position, const T& __x, const __true_type&,
+-                                                        unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = size();
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-    T* __new_start = __len != 0 ? (T*)malloc(__len * sizeof(T)) : 0;
+-    T* __new_finish = (T*)__copy_trivial(_M_start, __position, __new_start);
+-    for (unsigned int __n = __fill_len; __n > 0; --__n, ++__new_finish)
+-        *__new_finish = __x;
+-    if (!__atend)
+-        __new_finish = (T*)__copy_trivial(__position, _M_finish, __new_finish);
+-    if (_M_start)
+-        free(_M_start);
+-    _M_start = __new_start;
+-    _M_finish = __new_finish;
+-    _M_end_of_storage = __new_start + __len;
+-}
+-#pragma auto_inline(on)
+-
+-}
+-
+-class CTCShapeManager : public CTCBase {
+-public:
+-    std::vector<CCountedPointer<NShape::CShape> > PersistantShapes;  // +0x0C
+-    CCountedPointer<NShape::CShape>* SelectedShape;                   // +0x18
+-    bool Activated;                                                   // +0x1C
+-    bool NewShapeActivated;                                           // +0x1D
+-    bool LeavingShape;                                                // +0x1E
+-    C2DBoxF ClosedShapeBounds;                                        // +0x20
+-    CTCShapeManager(CThing& thing);
+-    virtual ~CTCShapeManager();                                       // 0x00762110
+-};
+-
+-extern std::vector<CTCShapeManager*> g_ShapeManagers;               // 0x013BAD80
++#include "engine/CTCBase.h"
++#include "engine/CTCShapeManager.h"
+ 
+ CTCShapeManager::CTCShapeManager(CThing& thing)
+     : CTCBase(thing), Activated(false), NewShapeActivated(false), LeavingShape(false)
+ {
+-    g_ShapeManagers.push_back(this);
++    RegisteredInstantiations.push_back(this);
+     SelectedShape = PersistantShapes.end();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp
+index 6bb0c2ed6e..5db7a2e35a 100644
+--- a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp
++++ b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp
+@@ -1,6 +1,5 @@
+ // CTCShapeManager::~CTCShapeManager() -- unregister from the global shape-manager vector (remove + erase), reset the selection, destroy the shape list
+-// Leaf: ??1CTCShapeManager
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Leaf: ??1CTCShapeManager@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00762110, 174 bytes (+int3 pad to 176), plain `ret`.
+ // Identity: stores CTCShapeManager's vtable 0x0126A2A4; only caller is its scalar deleting destructor 0x00765810
+ //   (vtable slot 0). Ego_r.pdb ??1CTCShapeManager@@UAE@XZ. The catalog's "CEngineSubPrimitive2DClockSprite_Destructor"
+@@ -8,7 +7,7 @@
+ // Callees: STLport __find<CTCShapeManager**, CTCShapeManager*>(first, last, val, const random_access_iterator_tag&)
+ //   @ 0x007640F0 (/Gr), memmove @ 0x00BFEAE6, __destroy_aux<CCountedPointer<NShape::CShape>*>(first, last,
+ //   const __false_type&) @ 0x00764C40 (/Gr), free @ 0x00BFEA14, CTCBase::~CTCBase @ 0x00686830.
+-// Shape: `g_ShapeManagers.erase(remove(begin(), end(), this))` with STLport remove/remove_copy inline (the remove
++// Shape: `RegisteredInstantiations.erase(remove(begin(), end(), this))` with STLport remove/remove_copy inline (the remove
+ //   value is `this` kept in esi; the global finish is re-read after every element store, the copy loop runs against
+ //   the saved last in ebx) and the single-element erase inline (`__copy_trivial` memmove when position + 1 != end,
+ //   then --finish); `SelectedShape = PersistantShapes.end()`; the member vector's destructor (`_Destroy` through the
+@@ -16,150 +15,30 @@
+ //   the frame byte at [esp+0Fh] next to the remove value's slot; the two tag-taking COMDATs have same-TU
+ //   auto_inline(off) bodies that never touch the tag.
+ // Layout: as the constructor 0x00762090 (PersistantShapes +0x0C, SelectedShape +0x18).
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
+-
+-class CThing;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
++#define FABLE_RETAIL_CTCSHAPEMANAGER_ONSERIALISE
++#define FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS
++#define FABLE_RETAIL_CTCSHAPEMANAGER_CTOR
++#define FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
++#define FABLE_RETAIL_STLP_VECTOR_ERASE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_REMOVE
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+-
+-class CTCBase {
+-public:
+-    CThing* ParentThing;                                     // +0x04
+-    bool ToBeRemoved;                                        // +0x08
+-    bool IsInGlobalUpdateTCs;                                // +0x09
+-    CTCBase(CThing& thing);                                  // 0x00686800
+-    virtual ~CTCBase();                                      // 0x00686830
+-};
+-
+-namespace NShape {
+-class CShape;
+-}
+-
+-
+-class C2DBoxF { public:
+-    float MinX, MinY, MaxX, MaxY;
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { };
+-template <class _Tp> inline random_access_iterator_tag iterator_category(const _Tp*)
+-{
+-    return random_access_iterator_tag();
+-}
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-          + ((const char*)__last - (const char*)__first);
+-}
+-
+-// 0x007640F0 / 0x00764C40 are retail's out-of-line COMDATs; these same-TU bodies never touch the tag.
+-#pragma auto_inline(off)
+-template <class _RandomAccessIter, class _Tp>
+-__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                         const _Tp& __val, const random_access_iterator_tag&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        if (*__first == __val)
+-            break;
+-    return __first;
+-}
+-
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        __first->~CCountedPointer();
+-}
+-#pragma auto_inline(on)
+-
+-template <class _InputIter, class _Tp>
+-inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val)
+-{
+-    return __find(__first, __last, __val, iterator_category(__first));
+-}
+-
+-template <class _InputIter, class _OutputIter, class _Tp>
+-inline _OutputIter remove_copy(_InputIter __first, _InputIter __last, _OutputIter __result, const _Tp& __val)
+-{
+-    for ( ; __first != __last; ++__first)
+-        if (!(*__first == __val)) {
+-            *__result = *__first;
+-            ++__result;
+-        }
+-    return __result;
+-}
+-
+-template <class _ForwardIter, class _Tp>
+-inline _ForwardIter remove(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{
+-    __first = find(__first, __last, __val);
+-    if (__first == __last)
+-        return __first;
+-    else {
+-        _ForwardIter __next = __first;
+-        return remove_copy(++__next, __last, __first, __val);
+-    }
+-}
+-
+-template <class _ForwardIterator, class _Tp>
+-inline void __destroy(_ForwardIterator __first, _ForwardIterator __last, _Tp*)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy(__first, __last, &*__first);
+-}
+-
+-template <class T> class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    ~vector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-    T* begin() { return _M_start; }
+-    T* end() { return _M_finish; }
+-    T* erase(T* __position)
+-    {
+-        if (__position + 1 != end())
+-            __copy_trivial(__position + 1, _M_finish, __position);
+-        --_M_finish;
+-        return __position;
+-    }
+-};
+-
+-}
+-
+-class CTCShapeManager : public CTCBase {
+-public:
+-    std::vector<CCountedPointer<NShape::CShape> > PersistantShapes;  // +0x0C
+-    CCountedPointer<NShape::CShape>* SelectedShape;                   // +0x18
+-    bool Activated;                                                   // +0x1C
+-    bool NewShapeActivated;                                           // +0x1D
+-    bool LeavingShape;                                                // +0x1E
+-    C2DBoxF ClosedShapeBounds;                                        // +0x20
+-    CTCShapeManager(CThing& thing);                                   // 0x00762090
+-    virtual ~CTCShapeManager();
+-};
+-
+-extern std::vector<CTCShapeManager*> g_ShapeManagers;               // 0x013BAD80
++#include "engine/CTCBase.h"
++#include "engine/CTCShapeManager.h"
++#include "stlport/fable_algorithm.h"
+ 
+ CTCShapeManager::~CTCShapeManager()
+ {
+-    g_ShapeManagers.erase(std::remove(g_ShapeManagers.begin(), g_ShapeManagers.end(), this));
++    RegisteredInstantiations.erase(std::remove(RegisteredInstantiations.begin(), RegisteredInstantiations.end(), this));
+     SelectedShape = PersistantShapes.end();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
+index 1c7e15d4af..6d39871a81 100644
+--- a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
++++ b/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
+@@ -1,117 +1,4 @@
+-// CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement) -- editor: move the selected shape's selected points by an XY delta (or, when none are selected, the whole shape) and rebuild the shape from the moved point list
++// CTCShapeManager::EditUpdateDisplacement(const C3DVector&)
+ // Leaf: ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z
+-// Name (NFB12 shape2, account B's acctB_b12b11 leftover / F-NFB11-2): the self was ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z;
+-//   Ego_r.pdb + FableWin.pdb declare ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z (the run shape opt-in in engine/CTCShapeManager.h),
+-//   so the parameter is a const C3DVector& whose X / Y are read (the same two loads). Self respell only: the port onto the shared headers is
+-//   held (HELD.tsv: 300 v 311 bytes in NFB11's attempt), so the local models and their stand-in bindings stay (DEBT D-NFB11-1).
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00762E10, 311 bytes, `ret 4`.
+-// Callees: NShape::CShape::UpdateDisplacePoints(const C3DVector&) @ 0x00761200 (bool), vector<C3DVector> copy ctor @ 0x006F0810,
+-//   vector<C3DVector>::operator= @ 0x0075B8D0 (manifest "Std_Vector_Assign"), free @ 0x00BFEA14, NShape::CShape virtual slot 1
+-//   (+0x04, shape type), vector<CCountedPointer<NShape::CShape>>::erase(iterator) @ 0x00764D10, CTCShapeManager::CreateShape
+-//   @ 0x007624E0, CTCShapeManager::AddNewShape @ 0x00762580 (as the landed sibling EditUpdateDelete 0x00762D80).
+-// Layout: retail CTCShapeManager PersistantShapes +0x0C (_M_finish +0x10), SelectedShape +0x18; NShape::CShape Points +0x08.
+-// Shape: the 3D delta (Z = 0) is a local built before the selection test; the point list is a default-constructed local
+-//   assigned from the shape's by-value point getter (copy, operator=, free) in both arms; with nothing selected every point
+-//   gets `*p += delta` (the constant Z = 0 folds, leaving Z copied through edx); then the shape is erased and rebuilt as in
+-//   EditUpdateDelete. Retail keeps the point list's _M_start in ebx across the calls and reuses delta's frame slot for the
+-//   first arm's temporary: VC7.1 escape analysis is flow-insensitive, so the vector copy ctor, operator=, CreateShape and
+-//   UpdateDisplacePoints (all instantiated or defined in retail's TU) are same-TU stand-ins taking the bounds / delta by value.
+-#include "engine/C3DVector.h"
+-extern "C" void __cdecl free(void* block);          // 0x00BFEA14
+-struct CPointVector {                               // STLport vector<C3DVector>
+-    C3DVector* _M_start; C3DVector* _M_finish; C3DVector* _M_end_of_storage;
+-    CPointVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    CPointVector(const CPointVector& other);        // 0x006F0810
+-    ~CPointVector() { if (_M_start) free(_M_start); }
+-    CPointVector& operator=(const CPointVector& other);   // 0x0075B8D0
+-    C3DVector* begin() { return _M_start; }
+-    C3DVector* end() { return _M_finish; }
+-};
+-C3DVector* CopyPoints_006f0810(const C3DVector* first, const C3DVector* last);
+-void AssignPoints_0075b8d0(C3DVector** start, C3DVector** finish, C3DVector** endOfStorage, const C3DVector* first, const C3DVector* last);
+-// Stand-ins for the vector<C3DVector> copy ctor @ 0x006F0810 and operator= @ 0x0075B8D0 (instantiated in retail's TU):
+-// the bounds pass by value, so the local point list does not escape.
+-__declspec(noinline) CPointVector::CPointVector(const CPointVector& other)
+-{
+-    _M_start = CopyPoints_006f0810(other._M_start, other._M_finish);
+-    _M_finish = _M_start + (other._M_finish - other._M_start);
+-    _M_end_of_storage = _M_finish;
+-}
+-__declspec(noinline) CPointVector& CPointVector::operator=(const CPointVector& other)
+-{
+-    C3DVector* start = _M_start;
+-    C3DVector* finish = _M_finish;
+-    C3DVector* endOfStorage = _M_end_of_storage;
+-    AssignPoints_0075b8d0(&start, &finish, &endOfStorage, other._M_start, other._M_finish);
+-    _M_start = start;
+-    _M_finish = finish;
+-    _M_end_of_storage = endOfStorage;
+-    return *this;
+-}
+-namespace NShape {
+-class CShape { public:
+-    virtual void v00();
+-    virtual long GetShapeType() const;              // slot 1 (+0x04)
+-    void* Owner;                                    // +0x04
+-    CPointVector Points;                            // +0x08
+-    bool UpdateDisplacePoints(const C3DVector& delta);   // 0x00761200
+-    CPointVector GetPoints() const { return Points; }
+-};
+-}
+-class CCPPointerInfo;
+-struct CShapePointer {                              // CCountedPointer<NShape::CShape>
+-    NShape::CShape* Data;
+-    CCPPointerInfo* Info;
+-    CShapePointer(const CShapePointer& other);
+-    ~CShapePointer();
+-};
+-struct CShapeVector {                               // STLport vector<CCountedPointer<NShape::CShape>>
+-    CShapePointer* _M_start;
+-    CShapePointer* _M_finish;
+-    CShapePointer* _M_end_of_storage;
+-    CShapePointer* end() const { return _M_finish; }
+-    CShapePointer* erase(CShapePointer* pos);       // 0x00764D10
+-};
+-class CTCShapeManager { public:
+-    virtual void v00();
+-    void*          ParentThing;                     // +0x04 (CTCBase)
+-    bool           ToBeRemoved;                     // +0x08
+-    bool           IsInGlobalUpdateTCs;             // +0x09
+-    CShapeVector   PersistantShapes;                // +0x0c
+-    CShapePointer* SelectedShape;                   // +0x18
+-    CShapePointer CreateShape(long type, const CPointVector& points);   // 0x007624E0
+-    void AddNewShape(CShapePointer shape);          // 0x00762580
+-    void EditUpdateDisplacement(const C3DVector& displacement);
+-};
+-bool UpdateDisplacePoints_00761200(NShape::CShape* shape, float x, float y, float z);
+-// Stand-in for NShape::CShape::UpdateDisplacePoints @ 0x00761200 (same TU): the delta passes by value.
+-__declspec(noinline) bool NShape::CShape::UpdateDisplacePoints(const C3DVector& delta)
+-{
+-    return UpdateDisplacePoints_00761200(this, delta.X, delta.Y, delta.Z);
+-}
+-CShapePointer CreateShape_007624e0(CTCShapeManager* manager, long type, const C3DVector* first, const C3DVector* last);
+-// Stand-in for CTCShapeManager::CreateShape @ 0x007624E0 (same TU): the point list's bounds pass by value.
+-__declspec(noinline) CShapePointer CTCShapeManager::CreateShape(long type, const CPointVector& points)
+-{
+-    return CreateShape_007624e0(this, type, points._M_start, points._M_finish);
+-}
+-
+-void CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement)
+-{
+-    C3DVector delta(displacement.X, displacement.Y, 0.0f);
+-    if (SelectedShape != PersistantShapes.end()) {
+-        NShape::CShape* shape = SelectedShape->Data;
+-        CPointVector points;
+-        if (shape->UpdateDisplacePoints(delta)) {
+-            points = shape->GetPoints();
+-        } else {
+-            points = shape->GetPoints();
+-            for (C3DVector* p = points.begin(); p != points.end(); ++p)
+-                *p += delta;
+-        }
+-        long type = shape->GetShapeType();
+-        SelectedShape = PersistantShapes.erase(SelectedShape);
+-        AddNewShape(CreateShape(type, points));
+-    }
+-}
+\ No newline at end of file
++// Option S thin row: the body is in the unit owner 0x007624E0.
++#include "../src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp"
+diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
+index 3092bddbc9..3dc6406404 100644
+--- a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
++++ b/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
+@@ -1,28 +1,22 @@
+-// CTCShapeManager::GetInstantiationFromEnum(NShape::EShape type, std::vector<C3DVector>& points) -- build a CBasicShape (type 0) or a CTrack (type 1) owned by this manager and return it in a counted pointer
+ // Leaf: ?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007624E0, 160 bytes, `ret 0Ch` (hidden result, the type, the points).
+-// Names (agentNF27, 2026-11-12, FAM10 NAME_FIXES follow-up; was NShape::CShapeManager::CreateShape over stand-in types): Ego_r.pdb
+-//   (0x00773560) + FableWin.pdb ?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@...@Z;
+-//   Ego_r keeps it right after ??0CTrack@NShape@@ (0x00772F80) and ??0CBasicShape@NShape@@ (0x00773480), the retail order of its two
+-//   callees 0x00761F40 / 0x00762440, whose Ego_r / FableWin spellings take (CTCShapeManager&, const std::vector<C3DVector>&).
+-//   Reset 0x007642C0 is FableWin.pdb ?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z (stores DeleteData<NShape::CShape>
+-//   0x00763A10), was the stand-in ?Reset@CShapePointer@NShape@@.
+-// Callees: operator new @ 0x00BFEA1A, NShape::CTrack::CTrack @ 0x00761F40 (0x28 bytes), NShape::CBasicShape::CBasicShape @ 0x00762440
+-//   (0x2C bytes), CCountedPointer<NShape::CShape>::Reset @ 0x007642C0, the count block's `__fastcall` DeleteFunc and operator delete
+-//   @ 0x00BFE9BC (the local's release).
+-// Shape: Reset gets a same-TU no-escape stand-in body (the result local's address does not escape it, so the return copy reads the
+-//   block once and folds add-ref + release into the two count stores; the real Reset is the out-of-line COMDAT); the result counted
+-//   pointer is a local default-constructed to {0, 0}, filled by `Reset(new X(*this, points))` inside a two-case `switch` (the default
+-//   arm jumps straight to the return), and returned by value through the hidden pointer.
+-// Layout: engine/NShape_CClosedShapeBase.h (NShape::CShape 0x20: vptr, Owner, Points, SelectedPoints; CClosedShapeBase 0x20);
+-//   RTTI CBasicShape : CClosedShapeBase, CTrack : CShape; sizes from the `new` (0x2C / 0x28).
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCSHAPEMANAGER
++#define FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE
++#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
+ #define FABLE_RETAIL_CTCSHAPEMANAGER_GETINSTANTIATIONFROMENUM
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#define FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE
++#define FABLE_RETAIL_NSHAPE_CSHAPE_EDITUPDATES
++#define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTS
++#define FABLE_RETAIL_STLP_VECTOR_COPY_NOINLINE
++#define FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
++#define FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy is protected, as its home 0x0075B800 has it
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+ #include "stlport/fable_containers.h"
+@@ -30,38 +24,58 @@
+ #include "engine/CTCBase.h"
+ #include "engine/CTCShapeManager.h"
+ #include "engine/NShape_CClosedShapeBase.h"
++#include "engine/NShape_CBasicShape.h"
++#include <math.h>
++#pragma intrinsic(sqrt)
+ 
+ namespace NShape {
+ enum EShape { SHAPE_BASIC = 0, SHAPE_TRACK = 1 };   // enumerator names descriptive (values from the switch)
+ 
+-class CBasicShape : public CClosedShapeBase {       // 0x2C bytes
+-public:
+-    CBasicShape(CTCShapeManager& owner, const std::vector<C3DVector>& points);   // 0x00762440
+-    virtual bool IsPosInShape(const C3DVector& pos) const;
+-    unsigned char _own[0x2c - 0x20];
+-};
++
++// The two base destructors are visible inline bodies in retail: the deleting destructors 0x00764FC0 and 0x00765080 have them expanded.
++inline CShape::~CShape() { }                       // 0x00764F70
++inline CClosedShapeBase::~CClosedShapeBase() { }
+ 
+ class CTrack : public CShape {                     // 0x28 bytes
+ public:
+     CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points);        // 0x00761F40
++    virtual ~CTrack() { }
+     virtual EShape GetType() const;
+     virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&, const CWorldMap&, const C3DVector&, const CRGBColour&);
+     virtual bool IsPosInShape(const C3DVector& pos) const;
+-    unsigned char _own[0x28 - 0x20];
++    long  TrackTraverser;                              // +0x20
++    float TrackLength;                                 // +0x24
+ };
++CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points)
++    : CShape(owner, points), TrackTraverser(0), TrackLength(0)
++{
++    if (Points.size() > 1) {
++        const C3DVector* it = Points.begin();
++        C3DVector previous = *it;
++        ++it;
++        while (it != Points.end()) {
++            const C3DVector& point = *it++;
++            float dx = point.X - previous.X;
++            float dy = point.Y - previous.Y;
++            float dz = point.Z - previous.Z;
++            TrackLength += (float)sqrt(dx * dx + dy * dy + dz * dz);
++            previous = point;
++        }
++    }
++}
+ } // namespace NShape
+ 
+-CCPPointerInfo* __fastcall ResetBlock_NoEscape(NShape::CShape* object, NShape::CShape* oldObject, CCPPointerInfo* oldBlock);   // stand-in callee
+-// Stand-in body (the real Reset is out of line in retail, 0x007642C0): it touches the two words only inline, so VC7.1 knows the
+-// local's address does not escape the call (the landed 0x008C4170 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) void CCountedPointer<NShape::CShape>::Reset(NShape::CShape* object)
++namespace NShape {
++bool CShape::UpdateDisplacePoints(const C3DVector& delta)
+ {
+-    Info = ResetBlock_NoEscape(object, Data, Info);
+-    Data = object;
++    bool moved = false;
++    for (std::vector<C3DVector*>::iterator it = SelectedPoints.begin(); it != SelectedPoints.end(); ++it) {
++        moved = true;
++        **it += delta;
++    }
++    return moved;
++}
+ }
+-#pragma auto_inline(on)
+-
+ CCountedPointer<NShape::CShape> CTCShapeManager::GetInstantiationFromEnum(NShape::EShape type, std::vector<C3DVector>& points)
+ {
+     CCountedPointer<NShape::CShape> shape;
+@@ -75,3 +89,22 @@ CCountedPointer<NShape::CShape> CTCShapeManager::GetInstantiationFromEnum(NShape
+     }
+     return shape;
+ }
++
++void CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement)
++{
++    C3DVector delta(displacement.X, displacement.Y, 0.0f);
++    if (SelectedShape != PersistantShapes.end()) {
++        NShape::CShape* shape = SelectedShape->Data;
++        std::vector<C3DVector> points;
++        if (shape->UpdateDisplacePoints(delta)) {
++            points = shape->GetPoints();
++        } else {
++            points = shape->GetPoints();
++            for (std::vector<C3DVector>::iterator p = points.begin(); p != points.end(); ++p)
++                *p += delta;
++        }
++        NShape::EShape type = shape->GetType();
++        SelectedShape = PersistantShapes.erase(SelectedShape);
++        AddNewShape(GetInstantiationFromEnum(type, points));
++    }
++}
+diff --git a/rebuild/src/compiled/00/76/NShapeCBasicShape_UpdateSubdivisions_007634e0.cpp b/rebuild/src/compiled/00/76/NShapeCBasicShape_UpdateSubdivisions_007634e0.cpp
+index c37dc9db4a..1f79e6c573 100644
+--- a/rebuild/src/compiled/00/76/NShapeCBasicShape_UpdateSubdivisions_007634e0.cpp
++++ b/rebuild/src/compiled/00/76/NShapeCBasicShape_UpdateSubdivisions_007634e0.cpp
+@@ -1,4 +1,5 @@
+ // 007634e0 NShape::CBasicShape::UpdateSubdivisions
++#define FABLE_RETAIL_NSHAPE_COPY_PICKANY
+ #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_COMPARE
+ #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_BODY
+ #define FABLE_RETAIL_STLP_FIND_IF_INPUT
+diff --git a/rebuild/src/compiled/00/76/NShapeCShape_UpdateDisplacePoints_00761200.cpp b/rebuild/src/compiled/00/76/NShapeCShape_UpdateDisplacePoints_00761200.cpp
+index 1ea2de89ce..93447bebd6 100644
+--- a/rebuild/src/compiled/00/76/NShapeCShape_UpdateDisplacePoints_00761200.cpp
++++ b/rebuild/src/compiled/00/76/NShapeCShape_UpdateDisplacePoints_00761200.cpp
+@@ -1,39 +1,4 @@
+-// NShape::CShape::UpdateDisplacePoints(const C3DVector& delta) -- adds delta to every selected point (the selection is a vector of point pointers at +0x14) and reports whether any point moved
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00761200, length 61 bytes.
+-// Leaf: UpdateDisplacePoints
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Layout as the landed NShape::CShape destructor 0x00761BD0: vptr, owner +4, points vector +8, selected-point vector +0x14
+-// (retail VC6 vectors are 12 bytes; the PDB's sit 4 bytes high).
+-// Shape: `xor al,al` before the empty test, `mov al,1` re-done at the head of every iteration, the end pointer
+-// re-read from the member after the three x87 adds (the stores may alias it), `ret 4`.
+-#include "engine/C3DVector.h"
+-
+-template <class T> struct CRetailVector {       // VC6-era vector: first, last, end
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T* begin() { return m_pFirst; }
+-    T* end() { return m_pLast; }
+-};
+-
+-class CTCShapeManager;
+-
+-namespace NShape {
+-class CShape { public:                                 // vtable 0x0126A208
+-    virtual void v00();
+-    CTCShapeManager*          Owner;            // +0x04
+-    CRetailVector<C3DVector>  Points;           // +0x08
+-    CRetailVector<C3DVector*> SelectedPoints;   // +0x14
+-    bool UpdateDisplacePoints(const C3DVector& delta);
+-};
+-}
+-
+-bool NShape::CShape::UpdateDisplacePoints(const C3DVector& delta)
+-{
+-    bool moved = false;
+-    for (C3DVector** it = SelectedPoints.begin(); it != SelectedPoints.end(); ++it) {
+-        moved = true;
+-        **it += delta;
+-    }
+-    return moved;
+-}
+\ No newline at end of file
++// NShape::CShape::UpdateDisplacePoints(const C3DVector&)
++// Leaf: ?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
++// Option S thin row: the body is in the unit owner 0x007624E0.
++#include "../src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp"
+diff --git a/rebuild/src/compiled/00/76/NShapeCTrack_CTrack_00761f40.cpp b/rebuild/src/compiled/00/76/NShapeCTrack_CTrack_00761f40.cpp
+index a774bb1a29..b10dfd0390 100644
+--- a/rebuild/src/compiled/00/76/NShapeCTrack_CTrack_00761f40.cpp
++++ b/rebuild/src/compiled/00/76/NShapeCTrack_CTrack_00761f40.cpp
+@@ -1,63 +1,4 @@
+-// NShape::CTrack::CTrack(CTCShapeManager& owner, const vector<C3DVector>& points) -- shape base (owner, copied point list, empty selection), zero traverser and length, then sum the segment lengths into TrackLength
++// NShape::CTrack::CTrack(CTCShapeManager&, const std::vector<C3DVector>&)
+ // Leaf: ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+-// Naming (NF536 / NF538, 2026-11-30; F534-2, NF532-4, NF536-1): Ego_r.pdb and FableWin.pdb name this constructor
+-//   ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z, the spelling reloc_bindings
+-//   already binds here through the binder 0x007624E0 (`new NShape::CTrack(*this, points)`), which until now had no definer. The row moves onto
+-//   the shared engine/NShape_CClosedShapeBase.h: NShape::CShape is the header class (owner reference +0x04, STLport vector<C3DVector> Points
+-//   +0x08, SelectedPoints +0x14; virtual ~CShape 0x00764F70; its inline constructor under FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26), and
+-//   NShape::CTrack is modelled exactly as the landed 0x007650D0 models it (no engine header), plus this constructor. The vector copy
+-//   constructor is declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): retail calls 0x006F0810 out of line. Slot 0 of both emitted
+-//   vftables is now the deleting destructor (??_ECShape@NShape@@UAEPAXI@Z, ??_ECTrack@NShape@@UAEPAXI@Z) where the old row-local model had a
+-//   `virtual void v00()` placeholder (F534-2). Was self ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z over the local
+-//   CPointVector / CSelectionVector stand-ins.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00761F40, length 208 bytes (`ret 8`).
+-// Callees: vector<C3DVector>::vector(const vector&) @ 0x006F0810.
+-// Identity: vtables 0x0126A208 (NShape::CShape) then 0x0126A288 (NShape::CTrack) per rtti-vtables.tsv.
+-// Shape: the CShape constructor is inline (its vtable store first, the owner, the out-of-line point-list copy, the empty
+-// selection vector); the derived zero initialisers share the selection's zero register before the CTrack vtable store;
+-// the body walks the points with post-incremented iterator reads (`*it++`, so the step sits at the loop top) and the
+-// previous point copied into a local, and accumulates `TrackLength += |p - prev|`
+-// (`fsqrt` intrinsic; the squares are written x, y, z so VC7.1's right-first FPU order loads z first).
+-#include <math.h>
+-#pragma intrinsic(sqrt)
+-#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+-#define FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
+-#include "engine/NShape_CClosedShapeBase.h"
+-
+-// Inline (NF538, NF536-1 / NF532-1): ~CShape is inline in retail (three copies 0x00761BD0 / 0x00764F70 / 0x00765050, no out-of-line ??1 in
+-// Ego_r.pdb; F532-9). The header declares it without a body, so the row carries the inline body as the landed 0x00764F70 does: the
+-// deleting destructor this TU emits beside CShape's vftable then inlines it (retail 0x00764FC0) instead of calling it.
+-inline NShape::CShape::~CShape()
+-{
+-}
+-
+-namespace NShape {
+-class CTrack : public CShape {                                       // vtable 0x0126A288, 0x28 bytes
+-public:
+-    CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points);
+-    virtual ~CTrack() { }
+-    virtual EShape GetType() const;                                                     // 0x007650C0
+-    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&, const CWorldMap&, const C3DVector&, const CRGBColour&);   // 0x00761620
+-    virtual bool IsPosInShape(const C3DVector&) const;                                  // 0x00761740
+-    long  TrackTraverser;                                                               // +0x20
+-    float TrackLength;                                                                  // +0x24
+-};
+-}
+-
+-NShape::CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points)
+-    : CShape(owner, points), TrackTraverser(0), TrackLength(0)
+-{
+-    if (Points.size() > 1) {
+-        const C3DVector* it = Points.begin();
+-        C3DVector previous = *it;
+-        ++it;
+-        while (it != Points.end()) {
+-            const C3DVector& point = *it++;
+-            float dx = point.X - previous.X;
+-            float dy = point.Y - previous.Y;
+-            float dz = point.Z - previous.Z;
+-            TrackLength += (float)sqrt(dx * dx + dy * dy + dz * dz);
+-            previous = point;
+-        }
+-    }
+-}
++// Option S thin row: the body is in the unit owner 0x007624E0.
++#include "../src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp"
+diff --git a/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp b/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
+index 3286d63154..184e4a1529 100644
+--- a/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
++++ b/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
+@@ -13,6 +13,8 @@
+ // Text: Codex pass 26 (in 0x007634E0's TU). AUTH8 (VC10 odall10 --stl against Ego_d.pdb): lines 195-241 and all 23 named locals Ego_d-exact.
+ // Leaf: ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z
+ // Flags: /Gr
++#define FABLE_RETAIL_NSHAPE_COPY_PICKANY
++#define FABLE_RETAIL_NSHAPE_DESTROY_AUX_PICKANY
+ #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_COMPARE
+ #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_BODY
+ #define FABLE_RETAIL_STLP_FIND_IF_INPUT
+diff --git a/rebuild/src/compiled/00/76/global_Find007640f0_007640f0.cpp b/rebuild/src/compiled/00/76/global_Find007640f0_007640f0.cpp
+index 4725846d6e..1a19396a9a 100644
+--- a/rebuild/src/compiled/00/76/global_Find007640f0_007640f0.cpp
++++ b/rebuild/src/compiled/00/76/global_Find007640f0_007640f0.cpp
+@@ -1,41 +1,12 @@
+-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007640F0, oracle length 112 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
+-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
+-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
+-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
+-// remaining elements. Written out by hand because the DDK headers are a different revision.
+-// One of 23 bodies of this shape.
+-struct CIteratorTag { };
+-
+-long* __fastcall Find_007640f0(long* first, long* last, const long& value, CIteratorTag tag)
+-{
+-    long count;
+-    for (count = (last - first) >> 2; 0 < count; --count) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        break;
+-    }
+-    return last;
+-}
+\ No newline at end of file
++// std::__find(CTCShapeManager** first, CTCShapeManager** last, CTCShapeManager* const& value, const random_access_iterator_tag&) -- STLport 4.6 search in fours, for the list of all shape managers
++// Leaf: ??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007640F0, 112 bytes, __fastcall (first in ecx, last in edx), `ret 8`.
++// Identity: called by the landed destructor ??1CTCShapeManager 0x00762110 at 0x0076213C on RegisteredInstantiations 0x013BAD80
++//   (vector<CTCShapeManager*>) through std::remove and std::find. The text is that of the shared stlport/fable_algorithm.h.
++// Form: explicit instantiation of the shared template.
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++class CTCShapeManager;
++template CTCShapeManager** __fastcall std::__find(CTCShapeManager**, CTCShapeManager**, CTCShapeManager* const&, const std::random_access_iterator_tag&);
+diff --git a/rebuild/src/compiled/00/76/global_MoveCountedPointer00764bc0_00764bc0.cpp b/rebuild/src/compiled/00/76/global_MoveCountedPointer00764bc0_00764bc0.cpp
+index 07c6a76b37..d478b0c572 100644
+--- a/rebuild/src/compiled/00/76/global_MoveCountedPointer00764bc0_00764bc0.cpp
++++ b/rebuild/src/compiled/00/76/global_MoveCountedPointer00764bc0_00764bc0.cpp
+@@ -1,51 +1,7 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00764BC0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 14 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00764bc0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++namespace NShape { class CSubdivisionTriangle; }
++typedef CCountedPointer<NShape::CSubdivisionTriangle> CTrianglePtr;
++template CTrianglePtr* __fastcall std::__copy<CTrianglePtr*, CTrianglePtr*, int>(CTrianglePtr*, CTrianglePtr*, CTrianglePtr*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp b/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp
+index 1bfa633da3..90513f25ae 100644
+--- a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp
++++ b/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp
+@@ -1,6 +1,5 @@
+ // CHitParameters::CHitParameters(CHitLocation* hitLocation, CThing* thingHitting, CThing* weapon, const C3DVector& position, const C3DVector& direction, bool knockDown, bool blockable, bool flourish, bool blockCounter) -- a localised, directional hit: position/direction copied, the four caller flags, play-response / move-back / particle defaults, empty damage map and augmentation list, the hit location, no material, the hitting thing and weapon pointers
+-// Leaf: ??0CHitParameters
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00789238, 178 bytes, `ret 24h` (nine arguments).
+ // Callees: map<EDamageAttribute, float>::map() @ 0x00453554 (out of line; the propagated label "CopyBackBufferToTexture"
+ //   is wrong), CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0 (x2).
+@@ -11,108 +10,34 @@
+ //   before ShotBuildupTime.
+ // Shape: every member is an initialiser in declaration order; the float zero is `fldz ; fstp`, the byte constants are
+ //   immediates or the shared `bl` zero, the vector is three null words, the intelligent pointers are out-of-line ctors.
+-// Pragma: frame-pointer size TU (`push dword ptr [ebp+0Ch]`, fldz zero): `optimize("y", off)` + `optimize("s", on)`.
+-#pragma optimize("y", off)
++// Form: the inline body of engine/CHitParameters.h (opt-in FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY), as 0x007C3220 compiles it: size
++//   optimisation with a frame pointer (`push dword ptr [ebp+0Ch]`, the zero through fldz).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
++#define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
++#define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_map.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThing.h"
++#ifdef _MSC_VER
+ #pragma optimize("s", on)
+-class CThing;
+-struct CHitLocation;
+-class CMaterialDef;
+-
+-#pragma pack(push, 1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-struct CDamageMap {                                // map<EDamageAttribute, float> (12 bytes in retail)
+-    void*         _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_key_compare;
+-    CDamageMap();                                  // 0x00453554
+-};
+-
+-template <class T> struct allocator { allocator() { } };
+-template <class T, class A> struct _STLP_alloc_proxy : A {
+-    T _M_data;
+-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+-};
+-template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
+-    CRetailVector() : _Vector_base<T>(allocator<T>()) { }
+-};
+-
+-struct CDefPointer {                               // CDefPointer<const CMaterialDef>
+-    const CMaterialDef* Object;
+-    CDefPointer() : Object(0) { }
+-};
+-
+-struct CIntelligentPointer {                       // CIntelligentPointer<CThing>: vptr + item
+-    void* __vftable;
+-    void* m_pItem;
+-    CIntelligentPointer(CThing* thing);            // 0x004A96F0
+-};
+-
+-#pragma pack(push, 1)
+-class CHitParameters { public:
+-    bool          Localised;                       // +0x00
+-    bool          Directional;                     // +0x01
+-    C3DVector     Position;                        // +0x02
+-    C3DVector     Direction;                       // +0x0e
+-    bool          KnockDown;                       // +0x1a
+-    bool          Decapitate;                      // +0x1b
+-    bool          Blockable;                       // +0x1c
+-    bool          Flourish;                        // +0x1d
+-    bool          EpicSpell;                       // +0x1e
+-    bool          BlockCounter;                    // +0x1f
+-    bool          PlayHitResponse;                 // +0x20
+-    bool          PlayHitResponseOverrideSet;      // +0x21
+-    bool          MoveBack;                        // +0x22
+-    bool          CreateParticleEffectOnHit;       // +0x23
+-    bool          CreateDustParticleEffectOnHit;   // +0x24
+-    bool          GuaranteeHit;                    // +0x25
+-    bool          Blocked;                         // +0x26
+-    bool          HitNegated;                      // +0x27
+-    bool          CauseRecoil;                     // +0x28
+-    unsigned char _pad29[3];
+-    float         ShotBuildupTime;                 // +0x2c
+-    CDamageMap    DamageMap;                       // +0x30
+-    CRetailVector<long> Augmentations;             // +0x3c vector<EObjectAugmentationType>
+-    CHitLocation* PHitLocation;                    // +0x48
+-    CDefPointer   PHitMaterialDef;                 // +0x4c
+-    CIntelligentPointer PThingHitting;             // +0x50
+-    CIntelligentPointer PWeapon;                   // +0x58
+-    CHitParameters(CHitLocation* hitLocation, CThing* thingHitting, CThing* weapon, const C3DVector& position,
+-                   const C3DVector& direction, bool knockDown, bool blockable, bool flourish, bool blockCounter);
+-};
+-#pragma pack(pop)
+-
+-CHitParameters::CHitParameters(CHitLocation* hitLocation, CThing* thingHitting, CThing* weapon, const C3DVector& position,
+-                               const C3DVector& direction, bool knockDown, bool blockable, bool flourish, bool blockCounter)
+-    : Localised(true)
+-    , Directional(true)
+-    , Position(position)
+-    , Direction(direction)
+-    , KnockDown(knockDown)
+-    , Decapitate(false)
+-    , Blockable(blockable)
+-    , Flourish(flourish)
+-    , EpicSpell(false)
+-    , BlockCounter(blockCounter)
+-    , PlayHitResponse(true)
+-    , PlayHitResponseOverrideSet(false)
+-    , MoveBack(true)
+-    , CreateParticleEffectOnHit(true)
+-    , CreateDustParticleEffectOnHit(true)
+-    , GuaranteeHit(false)
+-    , Blocked(false)
+-    , HitNegated(false)
+-    , CauseRecoil(false)
+-    , ShotBuildupTime(0.0f)
+-    , PHitLocation(hitLocation)
+-    , PThingHitting(thingHitting)
+-    , PWeapon(weapon)
+-{
+-}
+\ No newline at end of file
++#pragma optimize("y", off)
++#endif
++#include "engine/CHitParameters.h"
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++inline void* operator new(unsigned int, CHitParameters* where) { return where; }
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler emit the constructor.
++void EmitHitParameters(CHitParameters* where, const C3DVector& vector) { new (where) CHitParameters(0, 0, 0, vector, vector, false, false, false, false); }
++}
+diff --git a/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp b/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
+index 0fd9e9a646..d5136babbd 100644
+--- a/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
++++ b/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
+@@ -37,7 +37,7 @@
+ // Fidelity: the row object also carries GetAllThingsInRoughArea<CThingGameObject, std::list<CThingGameObject*>, CFilter_Bind2<
+ //   CThingFilter_In2DRange, CThingFilter_CanBeHitByEpicSpell>> (retail 0x0078DB20, 596 bytes, compiled next to this row; the define
+ //   set of the landed row of that address) and the std::list destructor (retail 0x006FE660, 62 bytes, a folded COMDAT): both grade
+-//   RELOCATION_MATCH from this file (tools/gother.py). Its copy of the nine-argument CHitParameters constructor is 242 bytes, not
++//   RELOCATION_MATCH from this file (tools/gother.py). Its copy of the nine-argument CHitParameters constructor equals
+ //   retail's 178-byte 0x00789238: that address is not 16-aligned, i.e. the copy the linker kept comes from a size-optimised TU.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+@@ -78,6 +78,8 @@
+ #define FABLE_RETAIL_C2DBOXI_GETWIDTH
+ #define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+ #define FABLE_RETAIL_CTCENEMY_QUERIES
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
+ #define FABLE_RETAIL_CHITPARAMETERS_CTOR
+@@ -119,7 +121,18 @@ class CTCMapwho;
+ #include "engine/CThingFilter_CanBeHitByEpicSpell.h"
+ #include "engine/CThingSearchTools.h"
+ #include "engine/CTCEnemy.h"
++#include "engine/CDefPointer.h"
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_map.h"
++// The nine-argument constructor 0x00789238 is size-optimised in retail with a frame pointer: its copy here equals it.
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
+ #include "engine/CHitParameters.h"
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CTCHeroMorph.h"
+ #include "engine/CRGBColour.h"
+@@ -236,4 +249,4 @@ void CTCBerserk::FrameUpdate()
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/map_operator_0082fb90.cpp b/rebuild/src/compiled/00/82/map_operator_0082fb90.cpp
+index b37fa4b3c6..87ed639704 100644
+--- a/rebuild/src/compiled/00/82/map_operator_0082fb90.cpp
++++ b/rebuild/src/compiled/00/82/map_operator_0082fb90.cpp
+@@ -1,100 +1,26 @@
+ // map::operator[](const unsigned __int64& k) -- STLport map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation> subscript: find the key's slot, inserting a default-constructed movement when it is missing
+ // Leaf: ??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Grade: RELOCATION_MATCH -- chunk-422 recipe: insert_unique(hint, v) 0x0082F930 receives the pair temporary's address; a same-TU noinline stand-in that READS v but never keeps its address lets VC7.1 schedule the default value's stores as retail (the parked "pair zero-store scheduling" residue). A stand-in that ignores v lets VC drop the pair stores (101 bytes).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0082FB90, 192 bytes (+2 int3), thiscall `ret 4`, 0x50-byte frame.
+ // Identity: the brush's ThingsToMove map (callers 0x0082EA5B / 0x0082EA7B in SetThingToMove); the catalog label
+ //   "CThing_CalculateMovementTiming" is an autoname.
+ // Callees: _Rb_tree::_M_lower_bound(const key&) 0x0082F0D0 (STLport 4.6: the inline lower_bound wraps it, the node in
+ //   eax), __default_constructed((CThingPosAndOrientation*)0) 0x0082F5C0 (STLport's _STLP_DEFAULT_CONSTRUCTED: link-time
+ //   __fastcall, the null type pointer in ecx, the value through the hidden pointer), map::insert(iterator, const
+-//   value_type&) 0x0082F930 (the iterator through the hidden pointer).
++//   value_type&) 0x0082F930 (the iterator through the hidden pointer). Its body has to be visible: VC7.1 then knows that the pair
++//   temporary does not escape and schedules the default value's stores as retail does.
+ // Shape: STLport 4.x verbatim -- `iterator i = lower_bound(k); if (i == end() || key_comp()(k, (*i).first)) i =
+ //   insert(i, value_type(k, _STLP_DEFAULT_CONSTRUCTED(_Tp))); return (*i).second;` -- the u64 compare high dword first,
+ //   the 32-byte pair built in the frame (key, the C3DVector's memberwise copy, the angles), the hint iterator copied
+ //   into its argument slot, the result iterator on the dead `k` slot; `.second` is node + 0x18.
+-namespace std {
+-template <class _Tp> _Tp __fastcall __default_constructed(_Tp* __p);   // 0x0082F5C0 (`return _Tp();`)
+-
+-template <class T> struct less { bool operator()(const T& a, const T& b) const { return a < b; } };
+-template <class A, class B> struct pair {
+-    typedef A first_type;
+-    typedef B second_type;
+-    A first;
+-    B second;
+-    pair(const A& a, const B& b) : first(a), second(b) { }
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-template <class _Pair> struct _Select1st { const typename _Pair::first_type& operator()(const _Pair& x) const { return x.first; } };
+-template <class T> class allocator { };
+-
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;                                 // +0x00
+-    _Base_ptr _M_parent;                                // +0x04
+-    _Base_ptr _M_left;                                  // +0x08
+-    _Base_ptr _M_right;                                 // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value> iterator;
+-    _Link_type   _M_header;                             // +0x00
+-    unsigned int _M_node_count;                         // +0x04
+-    _Compare     _M_key_compare;                        // +0x08
+-    _Compare key_comp() const { return _M_key_compare; }
+-    iterator end() { return iterator(_M_header); }
+-    _Link_type _M_lower_bound(const _Key& k) const;   // 0x0082F0D0
+-    iterator lower_bound(const _Key& k) { return iterator(_M_lower_bound(k)); }
+-    iterator insert_unique(iterator position, const _Value& v);   // 0x0082F930
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-in for insert_unique(hint, v) 0x0082F930 (reads v, never keeps its address).
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-__declspec(noinline) typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator position, const _Value& v)
+-{
+-    _M_node_count += *(const unsigned char*)&v.first + *(const unsigned char*)&v.second;
+-    return position;
+-}
+-#pragma auto_inline(on)
+-
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef _Key key_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    _Compare key_comp() const { return _M_t.key_comp(); }
+-    iterator end() { return _M_t.end(); }
+-    iterator lower_bound(const key_type& x) { return _M_t.lower_bound(x); }
+-    iterator insert(iterator position, const value_type& x) { return _M_t.insert_unique(position, x); }
+-    _Tp& operator[](const key_type& __k)
+-    {
+-        iterator __i = lower_bound(__k);
+-        if (__i == end() || key_comp()(__k, (*__i).first))
+-            __i = insert(__i, value_type(__k, __default_constructed((_Tp*)0)));
+-        return (*__i).second;
+-    }
+-};
+-}
+-
++// Flags: /Gr
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#include "stlport/fable_map.h"
+ #include "engine/C3DVector.h"
+ class C3DAngles {                                       // trivially copyable
+ public:
+@@ -109,5 +35,54 @@ public:
+     };
+ };
+ 
++typedef std::pair<const unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation> CThingsToMoveEntry;
++// Fidelity: scaffolding, not retail. Two member instances written out as inline full specializations, only so that this file's copies
++//   equal the landed homes 0x004294E2 (_M_decrement, a size-optimised TU) and 0x0082F860 (insert_unique). The bodies are those of
++//   stlport/fable_map.h with the types filled in. FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ is needed for the __default_constructed
++//   call of operator[], but it gives both members a different text (64 and 168 bytes). Failed: `extern template` of the two (the row
++//   needs both bodies visible, 192 bytes with another store order), the landed opt-in FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++//   (off under the define above), a header instance (one row).
++namespace std {
++#pragma optimize("s", on)
++template<> inline _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_decrement(_Rb_tree_node_base* _M_node)
++{
++  if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
++    _M_node = _M_node->_M_right;
++  else if (_M_node->_M_left != 0) {
++    _Base_ptr __y = _M_node->_M_left;
++    while (__y->_M_right != 0)
++      __y = __y->_M_right;
++    _M_node = __y;
++  }
++  else {
++    _Base_ptr __y = _M_node->_M_parent;
++    while (_M_node == __y->_M_left) {
++      _M_node = __y;
++      __y = __y->_M_parent;
++    }
++    _M_node = __y;
++  }
++  return _M_node;
++}
++#pragma optimize("", on)
++template<> inline pair<_Rb_tree_iterator<CThingsToMoveEntry,_Nonconst_traits<CThingsToMoveEntry> >,bool> _Rb_tree<unsigned __int64,CThingsToMoveEntry,_Select1st<CThingsToMoveEntry>,less<unsigned __int64>,allocator<CThingsToMoveEntry> >::insert_unique(const CThingsToMoveEntry& v) {
++    _Link_type y=this->_M_header._M_data;
++    _Link_type x=_M_root();
++    bool comp=true;
++    while(x!=0) {
++        y=x;
++        comp=_M_key_compare(_Select1st<CThingsToMoveEntry>()(v),_S_key(x));
++        x=comp?_S_left(x):_S_right(x);
++    }
++    iterator j=iterator(y);
++    if(comp)
++        if(j==begin()) return pair<iterator,bool>(_M_insert(y,y,v),true);
++        else --j;
++    if(_M_key_compare(_S_key(j._M_node),_Select1st<CThingsToMoveEntry>()(v)))
++        return pair<iterator,bool>(_M_insert(x,y,v),true);
++    return pair<iterator,bool>(j,false);
++}
++}
++
+ template CScriptedMapBrush::CThingPosAndOrientation&
+-std::map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation>::operator[](const unsigned __int64&);
+\ No newline at end of file
++std::map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation>::operator[](const unsigned __int64&);
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_PerformAction_00854dd0.cpp b/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_PerformAction_00854dd0.cpp
+index 1d71d09170..bcbb0d3db4 100644
+--- a/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_PerformAction_00854dd0.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_PerformAction_00854dd0.cpp
+@@ -46,6 +46,8 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX
+ #define FABLE_RETAIL_CHITPARAMETERS_CTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
+ #define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
+@@ -59,7 +61,18 @@
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CTCTargetingBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_map.h"
++// The nine-argument constructor 0x00789238 is size-optimised in retail with a frame pointer: its copy here equals it.
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
+ #include "engine/CHitParameters.h"
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ #define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_TYPED
+ #define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_PERFORMACTION
+ #include "engine/CCreatureAction_SpiritAttack.h"
+@@ -123,4 +136,4 @@ void CCreatureAction_SpiritAttack::PerformAction()
+     CTCCoopSpirit* tc_strike;
+     PCreature->GetTC(&tc_strike);
+     tc_strike->OnStrike();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupThunder_IsRunnable_0096c2e0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupThunder_IsRunnable_0096c2e0.cpp
+index d2fdf02dec..b901d4b743 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupThunder_IsRunnable_0096c2e0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupThunder_IsRunnable_0096c2e0.cpp
+@@ -1,11 +1,14 @@
+ // CAIStateGroup_Thunder::IsRunnable() -- when the creature's target (interface 8) is a creature: on a fresh hit, latch the "ThunderArenaCentre" thing and count the hit, and once the count reaches the def's threshold latch the target; otherwise latch the target when the creature's interface-0xAD value exceeds the def's limit
+ // Leaf: ?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ
++// Pick-any: this TU also carries an unused copy of ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
++// Pick-any: (retail 0x0048550C, size mode; here /O2), byte for byte that of the landed row 0x007677E0.
++// Pick-any: this TU also carries an unused copy of ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
++// Pick-any: (retail 0x00485033, size mode; here /O2), byte for byte that of the landed row 0x007677E0.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096C2E0, length 524 bytes (plain `ret`).
+ // Callees: CVectorMap::LowerBound @ 0x0040F020 (non-const; interfaces 8 and 0xAD, inlined GetInterface ternary form),
+-//          interface 8 slot 29 (+0x74, the current target), CDefClassBase::GetSubDef @ 0x008E3240 (manifest
+-//          GetSubDef<CAICreatureWillPowerIndicatorDef> label is propagated: this def reads +0x3c/+0x40), FindHitEvent
++//          interface 8 slot 29 (+0x74, the current target), CDefClassBase::GetSubDef @ 0x008E3240 (CThunderBattleDef: +0x3c, +0x40), FindHitEvent
+ //          @ 0x0096C250 (labelled CAIStateGroup_JackDragon), CCharString 0x0099EBF0/0x0099EC30/0x0099EAE0,
+ //          PeekThingSearchTools 0x008FD000, GetPFirstThing<HasScriptName> 0x0056D050, CBaseIntelligentPointer
+ //          0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) 0x00668B60,
+@@ -19,16 +22,19 @@
+ // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
+ #include "fable_compiler.h"
+ class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CTHUNDERBATTLEDEF_TYPENAME_INLINE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThunderBattleDef.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+ class CThingFilter_HasScriptName {
+ public:
+     CCharString ScriptName;
+@@ -50,30 +56,6 @@ template<class F, class T> __declspec(noinline) bool CThingSearchTools::GetPFirs
+     return true;
+ }
+ #pragma auto_inline(on)
+-struct CDefVirtual {
+-    virtual ~CDefVirtual();
+-    virtual void Destroy();                            // slot 1
+-};
+-struct CThunderDef : CDefVirtual {
+-    long          RefCount;                            // +0x04
+-    unsigned char _pad08[0x3c - 0x08];
+-    long          HitsBeforeTarget;                    // +0x3c
+-    long          EnvironmentThreshold;                // +0x40
+-};
+-class CDefClassBase { public:
+-    template <class T> bool GetSubDef(T** out);        // 0x008E3240
+-};
+-void* Find_CDefClassBase_GetSubDef(const void* owner);
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(T** out)
+-{
+-    void* def = Find_CDefClassBase_GetSubDef(this);
+-    if (!def)
+-        return false;
+-    *out = (T*)def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+ class CThing { public:
+     unsigned char _pad00[0x10];
+     unsigned char ThingClass;                   // +0x10 (2: creature)
+@@ -162,7 +144,7 @@ bool CAIStateGroup_Thunder::IsRunnable()
+     }
+     if (target == 0 || target->ThingClass != 2)
+         return false;
+-    CThunderDef* def = 0;
++    CDefPointer<const CThunderBattleDef> def;
+     PBrain->PCreature->m_pDef->GetSubDef(&def);
+     if (FindHitEvent()) {
+         CThing* arena = 0;
+@@ -171,25 +153,19 @@ bool CAIStateGroup_Thunder::IsRunnable()
+             PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arena);
+         }
+         PArenaCentre = CIntelligentPointerThing(arena);
+-        if (++HitCount == def->HitsBeforeTarget) {
++        if (++HitCount == def->NumGetHitsBeforeStormAttack) {
+             {
+                 CIntelligentPointer<CThingCreatureBase> targetPointer((CThingCreatureBase*)target);
+                 PTargetThing = targetPointer;
+             }
+-            if (--def->RefCount == 0)
+-                def->Destroy();
+             return true;
+         }
+     }
+     CTCEnvironmentValue* env;
+     PBrain->PCreature->GetInterface(&env, 0xad);
+-    if (env->GetValue() > def->EnvironmentThreshold) {
++    if (env->GetValue() > def->NumMissesBeforeStormAttack) {
+         PTargetThing = CIntelligentPointerCreature(target);
+-        if (--def->RefCount == 0)
+-            def->Destroy();
+         return true;
+     }
+-    if (--def->RefCount == 0)
+-        def->Destroy();
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
+index 05b18d648b..a7231b53e2 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
+@@ -10,23 +10,23 @@
+ //   EmitterPosParam/DirectionParamName +0x20/+0x24, unsigned long bit-field words +0x30..+0x44, the unsigned short
+ //   NonUniformScalingZ:11 at +0x48. CCardinalSpline: retail CArray<C3DVector> is 12 bytes (begin/end/capacity, the
+ //   PDB says 16), so Tension sits at +0x0c (retail reads [Data+0xc]).
+-// Shape: the copy constructor needs a same-TU auto_inline(off) stand-in (VC7.1 then keeps the copy's _M_start in ebp
+-//   across the loop and the free); one stream call per member; the spline flag is a named bool (kept in bl, stored to the dead argument slot
++// Shape: the copy constructor's body has to be visible and out of line (FABLE_RETAIL_STLP_VECTOR_COPY_NOINLINE; VC7.1 then keeps the
++//   copy's _M_start in ebp across the loop and the free); one stream call per member; the spline flag is a named bool (kept in bl, stored to the dead argument slot
+ //   for the push); the points are written from a local copy of the control-point vector over the count read first.
+ // Leaf: ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+ // P4A_R11B5: the PDB's const virtual with a stream reference (Ego_r + FableWin ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z; R11b + R11c: vftable 0x012A002C slot 16,
+ //   common base NParticleEngine::CPSCBase slot 16 = _purecall, sibling anchor 0x00AFEE00 ?WriteBinary@CPSCRenderMesh@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z); was the stand-in QAEXPAV. The 12-byte
+ //   CPSCBase block is a polymorphic local base (retail's vptr at +0x00).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CDataOutputStream.h"
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ #include "engine/C3DVector.h"
+-struct CPointVector {
+-    C3DVector* _M_start; C3DVector* _M_finish; C3DVector* _M_end_of_storage;
+-    CPointVector(const CPointVector& other);            // 0x006F0810
+-    ~CPointVector() { if (_M_start) free(_M_start); }
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    C3DVector& operator[](unsigned long i) { return _M_start[i]; }
+-};
++typedef std::vector<C3DVector> CPointVector;            // copy constructor 0x006F0810, kept out of line
+ class CCardinalSpline { public:
+     CPointVector ControlPoints;                         // +0x00 (12 bytes in retail)
+     float Tension;                                      // +0x0c
+@@ -34,12 +34,6 @@ class CCardinalSpline { public:
+ };
+ struct CCountedPointerInfo;
+ #include "engine/CCountedPointer.h"
+-#pragma auto_inline(off)
+-CPointVector::CPointVector(const CPointVector& other)   // same-TU stand-in for 0x006F0810: reads the source, writes only *this
+-{
+-    _M_start = other._M_start; _M_finish = other._M_finish; _M_end_of_storage = other._M_end_of_storage;
+-}
+-#pragma auto_inline(on)
+ namespace NParticleEngine {
+ struct CParticleUpdateParamDesc { unsigned long Param; unsigned long Name; unsigned long Type; };
+ struct CPSCBase_00b12ef0 {                       // CPSCBase block (vptr, ParticleSystem, flags), 12 bytes
+@@ -132,7 +126,7 @@ void CPSCEmitterGeneric::WriteBinary(CDataOutputStream& destination) const
+         out->WriteULONG(count);
+         CPointVector points(Spline->ControlPoints);
+         for (unsigned long i = 0; i < count; ++i)
+-            out->Write3DVector(points._M_start[i]);
++            out->Write3DVector(points[i]);
+     }
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/78/CTCBerserk_FrameUpdate_0078d250_test.cpp b/rebuild/tests/00/78/CTCBerserk_FrameUpdate_0078d250_test.cpp
+index 9ed9d32b4e..5878a5463e 100644
+--- a/rebuild/tests/00/78/CTCBerserk_FrameUpdate_0078d250_test.cpp
++++ b/rebuild/tests/00/78/CTCBerserk_FrameUpdate_0078d250_test.cpp
+@@ -182,6 +182,9 @@ extern "C" void __fastcall StubAddDamage(void*, int, long attribute, float damag
+ #pragma comment(linker, "/alternatename:?AddDamageWithAttribute@CHitParameters@@QAEXW4EDamageAttribute@@M@Z=@StubAddDamage@16")
+ extern "C" void __fastcall StubHitDtor(void*) { Log('x'); }
+ #pragma comment(linker, "/alternatename:??1CHitParameters@@QAE@XZ=@StubHitDtor@4")
++// the damage map's constructor (declared only in the row object since the CHitParameters constructor carries its own name): empty map
++extern "C" void* __fastcall StubMapCtor(void* map) { memset(map, 0, 8); return map; }
++#pragma comment(linker, "/alternatename:??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ=@StubMapCtor@4")
+ extern "C" void __fastcall StubOnHit(void* self, int, void* hit)
+ {
+     unsigned long flags = 0; int i;

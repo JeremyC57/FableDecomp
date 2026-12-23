@@ -1,0 +1,29 @@
+# Rows outside B_BANKTREES_1 that bind another name of a function the kit names (state: FullDecomp 5181238fad)
+# row	address called	old name	right name
+0042adb6	0042a34e	_EraseTreeNode	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+004c36c0	0042a34e	?Helper_0042a34e@@YAPAXPAXPAPAX11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+00519560	0042a34e	_Unlink_0042a34e	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+0052d940	0042a34e	?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+0056a980	0042a34e	?_Rebalance_for_erase@@YAPAU_Rb_tree_node_base@@PAU1@AAPAU1@11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+00694020	0042a34e	?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+00783240	0042a34e	?_Rebalance_for_erase@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@AAPAU2@11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+0070b8f0	0070b8a0	?CActiveFile_base@@YIXPAUCActiveFile@@@Z	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b910	0070b8a0	?CActiveFile_base@@YIXPAUCActiveFile@@@Z (in its source; no table line)	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b930	0070b8a0	?clear@CAnimSetList@@QAEXXZ (in its source; no table line)	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b990	0070b8a0	@base_70b8a0@4	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b9b0	0070b8a0	?clear@CAnimSetList@@QAEXXZ	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b9e0	0070b8a0	@CActiveFile_base_Cleanup@4	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070ba00	0070b8a0	?clear@CRetailList_NavigatorQueue@@QAEXXZ	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070ec30	0070b8a0	?clear@?$_List_base@VCAnimSet@@@@QAEXXZ	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+009ac870	009a7b70	?Dtor@CBankFileManager@@QAEXXZ	??1CBankFileManager@@UAE@XZ
+0122a6a0	009a7b70	?Invoke_009a7b70@AutoTinyThunkTarget@@QAEXXZ	??1CBankFileManager@@UAE@XZ
+00af1600	009d6490	??1CBankFile@N_009d6490@@UAE@XZ	??1CBankFileAsync@@UAE@XZ
+00b43320	009d6490	?Dtor@CStaticMapBankFile@@QAEXXZ	??1CBankFileAsync@@UAE@XZ
+009b02e0	009b40f0	?Erase@?$CRetailMap@UCRecompiledDefNode@@@@QAEXPAUCRecompiledDefNode@@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@Z
+009ab750	009aae50	?clear@list_T_009ab750@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@V?$allocator@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@@std@@@std@@QAEXXZ
+009ac2b0	009aae50	?clear@list_T_009ac2b0@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@V?$allocator@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@@std@@@std@@QAEXXZ
+# Self names: three village tasks still have a non-virtual member with a CBaseObject* parameter; B_BANKTREES_1 gives CVillageTaskPickCrops 0x00860C00 the right form
+00860750	self	?AssignCreatureToTask@CVillageTaskHorn@@QAEXPAVCBaseObject@@@Z	?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z
+00860560	self	?AssignCreatureToTask@CVillageTaskTorch@@QAEXPAVCBaseObject@@@Z	?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z
+00860e20	self	?AssignCreatureToTask@CVillageTaskSecuritySweep@@QAEXPAVCBaseObject@@@Z	?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z
+# Their constructors 0065edba (Horn), 0065ed08 (Torch), 0065dce8 (SecuritySweep) bind the class tables; same form as 0065eeff in the kit.

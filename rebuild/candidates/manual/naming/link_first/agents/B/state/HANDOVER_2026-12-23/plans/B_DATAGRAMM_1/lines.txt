@@ -1,0 +1,14 @@
+CATALOG_EDITS: 0090ba20	Module	CDualArrayRecord	LHNetworkLib::DatagrammPacket
+CATALOG_EDITS: 0090ba50	Module	SVectorPair_0090ba50	LHNetworkLib::DatagrammPacket
+HAND: 0090ba20	??1CDualArrayRecord@@QAE@XZ	??1DatagrammPacket@LHNetworkLib@@QAE@XZ	0090ba20
+HAND: 0090ba50	??_GSVectorPair_0090ba50@@QAEPAXI@Z	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z	0090ba50
+KIT: 0090ba20	LAST1	self	self	hand_port	??1DatagrammPacket@LHNetworkLib@@QAE@XZ	0090ba20	
+KIT: 0090ba50	LAST1	self	self	hand_port	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z	0090ba50	
+LABELS: 0090ba50	LHNetworkLib::DatagrammPacket::`scalar deleting destructor'	FableWin.pdb LServerSocket.obj ??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z (one PDB; placed)
+LABELS: 0090ba20	LHNetworkLib::DatagrammPacket::~DatagrammPacket	FableWin.pdb LServerSocket.obj ??1DatagrammPacket@LHNetworkLib@@QAE@XZ (one PDB; placed)
+MANIFEST_RELABEL: 0090ba50	LHNetworkLib::DatagrammPacket	`scalar deleting destructor'	`scalar deleting destructor'	SVectorPair_0090ba50
+MANIFEST_RELABEL: 0090ba20	LHNetworkLib::DatagrammPacket	~DatagrammPacket	~CDualArrayRecord	CDualArrayRecord
+MOVES: 0090ba20	standin	agree_pdb
+MOVES: 0090ba50	standin	agree_pdb
+own: 0090ba50	??_GSVectorPair_0090ba50@@QAEPAXI@Z	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z
+own: 0090ba20	??1CDualArrayRecord@@QAE@XZ	??1DatagrammPacket@LHNetworkLib@@QAE@XZ

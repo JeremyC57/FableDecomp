@@ -1,0 +1,4 @@
+address	from	to	rule
+0041c090	NODUPLICATES	ANY	inline in the shared header: ui_sprite.obj supplies it, 0x00A69F70 (lib_texture_manager_2.obj) and 0x00B2D330 (engine_surface_composition_manager.obj) have it expanded; MAY list, coordinator 2026-12-23
+0041c150	NODUPLICATES	ANY	inline in the shared header: ui_sprite.obj supplies it, 0x00A69F70 (lib_texture_manager_2.obj) and 0x00B2D330 (engine_surface_composition_manager.obj) have it expanded; MAY list, coordinator 2026-12-23
+0041c700	NODUPLICATES	ANY	inline in the shared header: ui_sprite.obj supplies it, 0x00A69F70 (lib_texture_manager_2.obj) and 0x00B2D330 (engine_surface_composition_manager.obj) have it expanded; MAY list, coordinator 2026-12-23

@@ -1,0 +1,15 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -437,7 +437,11 @@
+         for p in (sp, tp):
+             if p not in changed: continue
+             hb = head_bytes(p).decode('utf-8', 'replace'); nt = open(p, encoding='utf-8', errors='replace').read()
+-            gained += sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
++            new_ = sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
++            if p == tp:   # a note for a test, as in the gate (kit/hdr_gate.py: the verifier's policy covers row sources, tests model fixtures)
++                for g_ in new_: print('test note: %s: %s' % (o, g_))
++                continue
++            gained += new_
+         # owner cleanup exception (EXTRA_RULES 2026-12-21, generator rows; hdr_gate.cleanup_exception, one implementation with the gate): a
+         # gained SHARED_HEADER_AVAILABLE for a class the kit's LOCAL_MODEL_CLEANUP.tsv lists for this address is allowed and printed
+         _hm = HG.cleanup_pairs(os.path.dirname(os.path.abspath(a.kit)), a.out)

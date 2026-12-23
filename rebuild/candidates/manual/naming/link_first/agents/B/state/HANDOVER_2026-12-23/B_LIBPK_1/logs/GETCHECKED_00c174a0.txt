@@ -1,0 +1,31 @@
+pointer null | report function null | same | instructions run: home 49 copy 74 (constructor included)
+     home << text 0x139c8f8 '' d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h
+     home << text 0x139c8f8 '' (
+     home << long 0x139c8f8 32
+     home << text 0x139c8f8 '' ) : 
+     home << text 0x139c8f8 '' Should have checked first...
+     home << text 0x139c8f8 '' 
+
+     home ~CString 0x139c8f8
+     home break
+     copy: the same 8 calls with the same values; eax 0x0 stack 4
+pointer null | report function set | same | instructions run: home 52 copy 77 (constructor included)
+     home << text 0x139c8f8 '' d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h
+     home << text 0x139c8f8 '' (
+     home << long 0x139c8f8 32
+     home << text 0x139c8f8 '' ) : 
+     home << text 0x139c8f8 '' Should have checked first...
+     home << text 0x139c8f8 '' 
+
+     home report ''
+     home ~CString 0x139c8f8
+     home break
+     copy: the same 9 calls with the same values; eax 0x0 stack 4
+pointer set | report function null | same | instructions run: home 16 copy 16 (constructor included)
+     copy: the same 0 calls with the same values; eax 0x40000100 stack 4
+pointer set | report function set | same | instructions run: home 16 copy 16 (constructor included)
+     copy: the same 0 calls with the same values; eax 0x40000100 stack 4
+RESULT same in all 4 cases
+control, deliberate mistake (line number at +56): RESULT DIFFERS
+control, deliberate mistake (null test jne to je at +1f): RESULT DIFFERS
+control, deliberate mistake (first branch after the report test at +8c): RESULT DIFFERS

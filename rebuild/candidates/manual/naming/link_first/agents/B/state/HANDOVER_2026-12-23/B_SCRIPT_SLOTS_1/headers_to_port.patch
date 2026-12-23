@@ -1,0 +1,68 @@
+--- a/rebuild/include/engine/CV_TravellingHeroesScript.h
++++ b/rebuild/include/engine/CV_TravellingHeroesScript.h
+@@ -63,9 +63,18 @@
+     class CTH_SnowTroll : public CEntityScriptBase {
+     public:
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TravellingHeroesScript&, CScriptDataBase*, const CScriptThing&);
++#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
++        // Opt-in (row 0x00EE02C0): ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z (both PDBs).
++        CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
++#endif
+         virtual CScriptBase* GetParentScript() const;
+     private:
+         virtual void Main();
++#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
++        // The overrides of vtable 0x012F42B0: slot 2 0x00EE0340 ?Init@..@@EAEXXZ, slot 5 0x00EE0350 ?OnPredicateFail@..@@EAEXXZ. Declarations only.
++        virtual void Init();
++        virtual void OnPredicateFail();
++#endif
+     protected:
+         NScript::CV_TravellingHeroesScript & ParentClass;
+     protected:
+--- a/rebuild/include/engine/CV_BookCollectingScript.h
++++ b/rebuild/include/engine/CV_BookCollectingScript.h
+@@ -31,6 +31,15 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
++#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
++    // Opt-in (rows 0x00E57AA0 / 0x00E57A80): the constructor and the four overrides of vftable 0x012E5EFC (Ego_r.pdb and FableWin.pdb), and the two
++    // vector<bool> members as the 12-byte STLport vector (retail size 0xB8: the Alloc 0x00E57A50 pushes it).
++    CV_BookCollectingScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E54310
++    virtual void RegisterMain();                                         // slot 1 0x00E543B0
++    virtual void Main();                                                 // slot 2 0x00E54450
++    virtual void Init();                                                 // slot 3 0x00E54990
++    virtual void OnPersist(CPersistContext&);                            // slot 4 0x00E54880
++#endif
+     void AddGossip(CCharString category, CCharString rumour, CCharString village, CCharString faction);   // 0x00E55C60
+     void BookReaction(long book);                                        // 0x00E566F0
+     bool ReadingBook;                                                    // +0x48
+@@ -47,8 +56,13 @@
+     long LastBookRequested;                                              // +0x8c
+     long BooksInGame;                                                    // +0x90
+     std::vector<CCharString> BookDef;                                    // +0x94
++#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
++    std::vector<bool> BookDonated;                                       // +0xa0
++    std::vector<bool> BookOwned;                                         // +0xac
++#else
+     unsigned char BookDonated[0x14];                                     // +0xa0 vector<bool> (opaque, header debt)
+     unsigned char BookOwned[0x14];                                       // +0xb4 vector<bool> (opaque, header debt)
++#endif
+     class CBS_Teacher : public CEntityScriptBase {
+     public:
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BookCollectingScript&, CScriptDataBase*, const CScriptThing&);   // 0x00E54580
+@@ -72,8 +86,12 @@
+     };
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript) == 0xc8);
+-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript::CBS_Teacher) == 0x44);
++#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
++FABLE_STATIC_ASSERT_AT(75, sizeof(NScript::CV_BookCollectingScript) == 0xb8);
++#else
++FABLE_STATIC_ASSERT_AT(75, sizeof(NScript::CV_BookCollectingScript) == 0xc8);
++#endif
++FABLE_STATIC_ASSERT_AT(76, sizeof(NScript::CV_BookCollectingScript::CBS_Teacher) == 0x44);
+ 
+ #endif // FABLE_RETAIL_NSCRIPT
+ #endif // FABLE_ENGINE_CV_BOOKCOLLECTINGSCRIPT_H

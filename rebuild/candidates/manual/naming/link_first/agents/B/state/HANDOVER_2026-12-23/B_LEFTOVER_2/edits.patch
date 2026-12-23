@@ -1,0 +1,3399 @@
+diff --git a/rebuild/include/engine/CRegion.h b/rebuild/include/engine/CRegion.h
+index 8df204ba72..63ef3bc1ce 100644
+--- a/rebuild/include/engine/CRegion.h
++++ b/rebuild/include/engine/CRegion.h
+@@ -74,6 +74,12 @@ public:
+ public:
+     void SaveBinary(class CDataOutputStream& stream);        // 0x006BBFD0
+ #endif
++#ifdef FABLE_RETAIL_CREGION_TRANSFERGAMESTATE_DECL
++    // Opt-in (rows 0x004FDE80 CWorldMap::SaveGameState, 0x005079C0 CWorldMap::LoadGameState): Ego_r.pdb / FableWin.pdb
++    // ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z, out of line in retail (0x006BC290). Declaration only.
++public:
++    void TransferGameState(class CPersistContext& context);  // 0x006BC290
++#endif
+ public: const CCharString& GetName() const { return Name; }
+     // Codex pass 13 (rows 0x004FD040 / 0x00501450): Ego_r / FableWin accessors; GetDisplayName, GetWorldMapOffset and
+     // GetNameGraphicOffset out of line, the rest inline in retail.
+diff --git a/rebuild/include/engine/CTCHeroOnlineScoreboard.h b/rebuild/include/engine/CTCHeroOnlineScoreboard.h
+index cba03032e5..95c8b80a65 100644
+--- a/rebuild/include/engine/CTCHeroOnlineScoreboard.h
++++ b/rebuild/include/engine/CTCHeroOnlineScoreboard.h
+@@ -112,7 +112,13 @@ public:
+ #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
+         CClanMember() : MemberID(-1) { }
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES
++        // Opt-in (rows 0x00567240 std::__find over list<CClanMember> and its caller 0x00563920): the same comparison through two named references.
++        // Without them VC7.1 loads the two string starts into each other's register in 0x00567240 (91 bytes both ways).
++        bool operator==(const CWideString& name) { const CWideString& own_name = Name; const CWideString& other_name = name; return own_name == other_name; }
++#else
+         bool operator==(const CWideString& name) { return Name == name; }
++#endif
+     };
+ #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
+     typedef std::pair<TActivityScore,CWideString> TOnlineSingleScore;
+diff --git a/rebuild/src/compiled/00/40/Global_MemCmpUnsigned16_00403c60.cpp b/rebuild/src/compiled/00/40/Global_MemCmpUnsigned16_00403c60.cpp
+index c70dc4641e..0e1d86a61c 100644
+--- a/rebuild/src/compiled/00/40/Global_MemCmpUnsigned16_00403c60.cpp
++++ b/rebuild/src/compiled/00/40/Global_MemCmpUnsigned16_00403c60.cpp
+@@ -1,7 +1,7 @@
+ // std::__char_traits_base<wchar_t, wint_t>::compare(const wchar_t* lhs, const wchar_t* rhs, size_t count) -- compare two runs of 16-bit characters, memcmp-style
+ // Leaf: ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z (STLport 4.6 char_traits.h: char_traits<wchar_t> inherits the static
+ //   __cdecl compare from __char_traits_base<wchar_t, wint_t>; wchar_t == wint_t == unsigned short without /Zc:wchar_t;
+-//   catalogued as MemCmp_Unsigned16)
++//   catalogued as MemCmp_Unsigned16). One instance of the shared header body, a pick-any function as in every other landed object that holds it
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00403C60, 75 bytes. Callees: none.
+ //
+ // Element-wise comparison for wide strings: walks `count` 16-bit units and returns -1 / 1 at the first
+@@ -9,24 +9,8 @@
+ // behind CWideString equality and ordering, so it deliberately compares code units, not bytes, and
+ // never stops at a NUL; the caller decides the length. A zero count compares equal.
+ //
+-// Matching: single indexed loop with the compare written as `!=` then `<`, which gives the
+-// `jae`/`sbb`-free two-branch body; `index` is the loop variable rather than advancing pointers.
+-namespace std {
+-template <class _CharT, class _IntT> class __char_traits_base {
+-public:
+-    static int __cdecl compare(const _CharT* __s1, const _CharT* __s2, unsigned int __n);
+-};
+-}
++// Text: stlport/fable_string.h (STLport 4.6.2 char_traits.h), opt-in FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE; the explicit instantiation writes it out.
++#define FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE
++#include "stlport/fable_string.h"
+ 
+-template <> int __cdecl std::__char_traits_base<unsigned short, unsigned short>::compare(
+-    const unsigned short* lhs, const unsigned short* rhs, unsigned int count)
+-{
+-    unsigned int index;
+-    for (index = 0; index < count; ++index)
+-    {
+-        // First difference decides the order.
+-        if (lhs[index] != rhs[index])
+-            return lhs[index] < rhs[index] ? -1 : 1;
+-    }
+-    return 0;
+-}
++template int __cdecl std::__char_traits_base<unsigned short, unsigned short>::compare(const unsigned short*, const unsigned short*, std::size_t);
+diff --git a/rebuild/src/compiled/00/41/CStringParser_CStringParser_00414e30.cpp b/rebuild/src/compiled/00/41/CStringParser_CStringParser_00414e30.cpp
+index 1da3f12021..bfbf5415ad 100644
+--- a/rebuild/src/compiled/00/41/CStringParser_CStringParser_00414e30.cpp
++++ b/rebuild/src/compiled/00/41/CStringParser_CStringParser_00414e30.cpp
+@@ -1,72 +1,19 @@
+ // CStringParser::CStringParser(char*, void (*)(CCharString*), const CCharString&, long) -- constructs the parser members and initialises it over the given text
+-// Leaf: ??0CStringParser@@
++// Leaf: ??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00414E30, 88 bytes. Callees: CBaseClass::CBaseClass @ 0x0099A2D0,
+ // CCharString::CCharString() @ 0x0099E4B0 (Filename, TempCharString), malloc @ 0x00BFEA0E (the comment list's head
+ // node), CStringParser::Init(char*, callback, const CCharString&, long) @ 0x009B9530. Manifest label
+ // "CStringParser::ConstructorInitialize".
+-// Layout: retail CStringParser is 0x28 bytes, not the PDB's 0x30 (engine/CStringParser.h): the comment list is ONE word
+-// here (head pointer, 16-byte self-linked head node) where the PDB has 12 bytes, so ErrorCallback sits at +0x18 and
+-// CursorPos (InQuotes, StringPos, Line) at +0x1C. The header disagrees with the bytes, so the class is modelled locally
+-// with the PDB member names (CBase root with the vtable 0x0122D874).
++// Text: engine/CStringParser.h, opt-in FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30 (the inline body that other landed objects compile
++// too); the helper below makes this object write it out as the pick-any function it is.
+ // Shape: the comment list's inline constructor zeroes the head, allocates the 16-byte node, self-links it and stores it
+ // after the `add esp,4` (as the landed default constructor 0x00485C90); ErrorCallback and CursorPos are left to Init.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CCharStringData { public:
+-    char*         PData;                           // +0x0
+-    unsigned long Length;                          // +0x4
+-};
+-extern char g_emptyLiteral_0129aaf4[];             // 0x0129AAF4: ""
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                                 // 0x0099E4B0
+-    CCharString(const CCharString& other);         // 0x0099EC30
+-    CCharString(const char* text, long length);    // 0x0099EBF0 (-1 = strlen)
+-    ~CCharString();                                // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
+-};
+-
+-struct CStringParserCommentList {                  // retail list<CStringParserCommentBoundaries>: the head pointer only
+-    struct SNode { SNode* Next; SNode* Prev; char* PStart; char* PEnd; };
+-    SNode* m_pHead;
+-    CStringParserCommentList() : m_pHead(0)
+-    {
+-        SNode* node = (SNode*)malloc(sizeof(SNode));
+-        node->Next = node;
+-        node->Prev = node;
+-        m_pHead = node;
+-    }
+-    CStringParserCommentList(const CStringParserCommentList& other);   // 0x00463871
+-};
+-
+-struct CCursorPos {
+-    bool          InQuotes;                        // +0x0
+-    unsigned long StringPos;                       // +0x4
+-    unsigned long Line;                            // +0x8
+-};
+-
+-class CParsedItem;
+-typedef void (__fastcall* TStringParserErrorCallback)(const CCharString&);
+-
+-class CStringParser : public CBaseClass {               // vtable 0x0122D874
+-public:
+-    char*                      String;             // +0x04
+-    unsigned long              BaseLineOffset;     // +0x08
+-    CCharString                Filename;           // +0x0C
+-    CCharString                TempCharString;     // +0x10
+-    CStringParserCommentList   Comments;           // +0x14
+-    TStringParserErrorCallback ErrorCallback;      // +0x18
+-    CCursorPos                 CursorPos;          // +0x1C
+-    CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);
+-    void Init(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);   // 0x009B9530
+-};
+-
+-CStringParser::CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset)
+-{
+-    Init(text, errorCallback, filename, baseLineOffset);
+-}
+\ No newline at end of file
++// Pick-any: ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ (home 0x004046B0) is unused here; the copy is byte for byte that of the landed row 0x004A0D90.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#include "engine/CStringParser.h"
++
++namespace {   // Fidelity: scaffolding, not retail: one use makes this object emit the inline constructor; never called
++void EmitTextConstructor(const char* text, const CCharString& filename) { CStringParser parser(text, 0, filename, 0); }
++}
+diff --git a/rebuild/src/compiled/00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp b/rebuild/src/compiled/00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp
+index a5269958e9..2d2f532633 100644
+--- a/rebuild/src/compiled/00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp
++++ b/rebuild/src/compiled/00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp
+@@ -1,5 +1,5 @@
+ // CCountedPointer::ReleaseData() -- drop one reference (delete the pointee and the count block at zero), then zero Data and Info (T = NPlayerGui::CDrawQuestInfo::CQuestInfoElement)
+-// Leaf: ?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
++// Leaf: ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0043E1C0, 53 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
+ // Was landed as _global::CCountedPointer_Release_0043e1c0 (stand-in name).
+ // T = NPlayerGui::CDrawQuestInfo::CQuestInfoElement, proven by: CDrawQuestInfo::AddElement 0x0064A3ED and list<CCountedPointer<CQuestInfoElement>>::erase 0x00655EEA (both size TUs: the destructor expands to a ReleaseData call) release the element pointer here (Elements is std::list<CCountedPointer<CQuestInfoElement>>, engine header + Ego_r _Node); the list erase binds CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>; FableWin.pdb ReleaseData name.
+@@ -16,4 +16,4 @@
+ #define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+ #define FABLE_RETAIL_CDRAWQUESTINFO_COUNTER
+ #include "engine/NPlayerGui_CDrawQuestInfo.h"
+-template void CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::ReleaseData();
++template CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer();
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
+index cb8d3707bf..ccf4efb631 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
+@@ -2,35 +2,21 @@
+ // Leaf: ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0043314A, 67 bytes, `ret 4`; ecx = the context, one pushed field address.
+-// Identity (T = bool): 249 callers pass bool members (CControlsDef::Transfer +0x48..+0x4D, CEngineVideoOptionsDef, CInventoryCategoryDef ...); the binary-in is the landed CPersistTraits<bool>::TransferBinaryIn 0x00403EB0 (also called by the three-argument Transfer<bool> 0x004045C0) and the writer CDataOutputStream::WriteEBOOL 0x00993E30 (FableWin.pdb ?TransferBinaryOut@?$CPersistTraits@_N@@ inline, engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYOUT). Row already named; respelled onto the shared headers.
++// Identity (T = bool): 249 callers pass bool members (CControlsDef::Transfer +0x48..+0x4D, CEngineVideoOptionsDef, CInventoryCategoryDef ...); the binary-in is the landed CPersistTraits<bool>::TransferBinaryIn 0x00403EB0 (also called by the three-argument Transfer<bool> 0x004045C0) and the writer CDataOutputStream::WriteEBOOL 0x00993E30 (FableWin.pdb ?TransferBinaryOut@?$CPersistTraits@_N@@ inline, engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYOUT).
+ //   The one-argument parameter list is the established descriptive spelling of the unnamed retail-only transfer family
+ //   (engine/CPersistContext.h `Transfer(T&)`; landed 0x00431020 / 0x00431061 / 0x00431143): no PDB carries it (descriptive, NOTES).
+ // Body: CheckCRC("") (0x00404500, the pooled empty literal 0x0122D70E); a CPersistTraits<bool> (DefaultVal zeroed, `mov byte [ebp-4],0`);
+ //   Mode 2: traits.TransferBinaryIn(*PLoadStream, value) (0x00403EB0); Mode 3: the traits' inline TransferBinaryOut =
+ //   PSaveStream->WriteEBOOL(value).
+-// Replaces a pad-model stand-in (fake `Prep` callee for CheckCRC, local helper structs) with the shared headers.
++// Text: engine/CPersistContext.h, opt-in FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY; the explicit instantiation writes it out as the pick-any function it is.
+ // Shape: size TU with frame pointers (`optimize("s", on)` + `("y", off)`).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTTRAITS
+-#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYOUT
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CPersistContext.h"
+-#include "engine/CPersistTraits.h"
+-
+-template <> void CPersistContext::Transfer<bool>(bool& value)
+-{
+-    CheckCRC("");
+-    CPersistTraits<bool> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY:
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    case MODE_SAVE_BINARY:
+-        traits.TransferBinaryOut(*PSaveStream, value);
+-        break;
+-    }
+-}
++#pragma optimize("s", on)   // a template member is compiled in the setting that holds at the end of the unit
++#pragma optimize("y", off)
++template void CPersistContext::Transfer(bool&);
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
+index daffe14c03..a90b9f0b68 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
+@@ -8,46 +8,15 @@
+ // `and [ebp-4],0`); Mode (+0x18) 2 = binary load: traits.TransferBinaryIn(*PLoadStream (+0x24), value) (0x0040FE60);
+ // 3 = binary save: PSaveStream (+0x28)->WriteSLONG(value) (0x00993EB0; landed TUs bind 0x00993EA0 = WriteULONG and
+ // 0x00993EB0 = WriteSLONG, and both the long and the unsigned long instantiation call 0x00993EB0).
+-// Replaces a pack(1) `struct T::UpdateShadowScene` model with fake profiler names (FINDINGS chunk 382).
+ // Layout: Ego_r.pdb CPersistContext -- Mode +0x18, PLoadStream +0x24, PSaveStream +0x28.
++// Text: engine/CPersistContext.h, opt-in FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY; the explicit instantiation writes it out as the pick-any function it is.
+ // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`).
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s", on)   // a template member is compiled in the setting that holds at the end of the unit
+ #pragma optimize("y", off)
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040FE60 for long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<long>(long& value)
+-{
+-    CheckCRC("");
+-    CPersistTraits<long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
+-        break;
+-    }
+-}
++template void CPersistContext::Transfer(long&);
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
+index 8601c57dfd..2ae387454c 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
+@@ -10,44 +10,14 @@
+ // 0x00993EB0 = WriteSLONG, and both the long and the unsigned long instantiation call 0x00993EB0).
+ // Replaces a pack(1) `struct T::UpdateShadowScene` model with fake profiler names (FINDINGS chunk 382).
+ // Layout: Ego_r.pdb CPersistContext -- Mode +0x18, PLoadStream +0x24, PSaveStream +0x28.
++// Text: engine/CPersistContext.h, opt-in FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY; the explicit instantiation writes it out as the pick-any function it is.
+ // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`).
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s", on)   // a template member is compiled in the setting that holds at the end of the unit
+ #pragma optimize("y", off)
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040F8A0 for unsigned long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<unsigned long>(unsigned long& value)
+-{
+-    CheckCRC("");
+-    CPersistTraits<unsigned long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
+-        break;
+-    }
+-}
++template void CPersistContext::Transfer(unsigned long&);
+diff --git a/rebuild/src/compiled/00/47/stdvector_erase_0047616e.cpp b/rebuild/src/compiled/00/47/stdvector_erase_0047616e.cpp
+index 8bf54e3e47..c5678bc4e3 100644
+--- a/rebuild/src/compiled/00/47/stdvector_erase_0047616e.cpp
++++ b/rebuild/src/compiled/00/47/stdvector_erase_0047616e.cpp
+@@ -33,8 +33,9 @@ public:
+ };
+ template <class _InputIter, class _OutputIter>
+ _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&);   // 0x004761AA
+-template <class _Tp>
+-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&);   // 0x00450A3C (defined below, ahead of erase)
++template <class _Tp> FABLE_FORCEINLINE void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _ForwardIterator>
++void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x00450A3C (defined below, ahead of erase)
+ template <class _Tp>
+ FABLE_FORCEINLINE void __destroy(_Tp* __first, _Tp* __last, _Tp*)
+ {
+@@ -98,12 +99,12 @@ public:
+     C2DVector Offset;                                  // +0x48 (Ego_r +0x4C)
+ };
+ namespace std {
+-template <class _Tp>
+-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&)
++template <class _ForwardIterator>
++void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+ {
+     for (; __first != __last; ++__first)
+-        __first->~_Tp();
++        _Destroy(&*__first);
+ }
+-template void __destroy_aux<CQuickAccessItemButtonGuiDef >(CQuickAccessItemButtonGuiDef*, CQuickAccessItemButtonGuiDef*, const __false_type&);
++template void __destroy_aux<CQuickAccessItemButtonGuiDef*>(CQuickAccessItemButtonGuiDef*, CQuickAccessItemButtonGuiDef*, const __false_type&);
+ template vector<CQuickAccessItemButtonGuiDef >::iterator vector<CQuickAccessItemButtonGuiDef >::erase(iterator, iterator);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedHighlightTags_00491ad2.cpp b/rebuild/src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedHighlightTags_00491ad2.cpp
+index 773a156369..60edfb28a9 100644
+--- a/rebuild/src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedHighlightTags_00491ad2.cpp
++++ b/rebuild/src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedHighlightTags_00491ad2.cpp
+@@ -42,11 +42,12 @@
+ #pragma optimize("t", on)
+ #endif
+ // Inline-budget: keep the original separately callable wide comparison visible at 00491D10.
++// Pick-any (B_LEFTOVER_2): the home 0x00403C60 is pick-any, and this copy has the same bytes.
+ namespace std {
+ #ifdef _MSC_VER
+ #pragma auto_inline(off)
+ #endif
+-template<> int __cdecl __char_traits_base<unsigned short,unsigned short>::compare(const unsigned short* left, const unsigned short* right, size_t n)
++template<> inline int __cdecl __char_traits_base<unsigned short,unsigned short>::compare(const unsigned short* left, const unsigned short* right, size_t n)
+ {
+     for (size_t i=0; i<n; ++i)
+         if (left[i] != right[i]) return left[i] < right[i] ? -1 : 1;
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp b/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
+index ffab6493d6..3a207fe41c 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
+@@ -1,5 +1,5 @@
+ // CWorldMap::SaveGameState(CPersistContext& context) -- persists the region game state: in the binary modes it transfers the region count and, for every region after the first, its name and region state; in the text modes it writes each region (from the second) between a `REGION "name"` header and an END_REGION line; each region ticks the loading-progress display
+-// Leaf: SaveGameState
++// Leaf: ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FDE80, 429 bytes (+ int3 padding), `ret 4`. PDB ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z.
+ // Callees: CPersistContext::CheckCRC 0x00404500, CPersistTraits<unsigned long>::TransferBinaryIn 0x0040F8A0 (label
+ //   <float> is a byte twin), CDataOutputStream::WriteSLONG 0x00993EB0, CCharString copy ctor 0x0099EC30,
+@@ -14,109 +14,64 @@
+ // Naming (NF129, 2026-11-20, q4213): 0x009BAB50 is CPersistContext::WriteString(const CCharString&) (Ego_r.pdb 0x00B0F550 + FableWin.pdb
+ //   0x02FEA160 ?WriteString@CPersistContext@@QAEXABVCCharString@@@Z; engine/CPersistContext.h); respelled in place in the local
+ //   CPersistContext model (was the stand-in WriteText).
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
+-CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
+-namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString&, float, bool, bool); }   // 0x009E9F40   // 0x009E9F40
+-
+-class CDataOutputStream { public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
+-};
+-
+-template <class T> struct CPersistTraits;
+-class CMemoryDataInputStream;
+-extern "C" int StandInSink(int, int);
+-#pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY
++#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CREGION_LOADBINARY
++#define FABLE_RETAIL_CREGION_LOADFROMFILE
++#define FABLE_RETAIL_CREGION_TRANSFERGAMESTATE_DECL
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_SAVEGAMESTATE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
++#include "engine/NProgressDisplay.h"
++// Pick-any: ??$Transfer@K@CPersistContext@@QAEXAAK@Z is unused here (expanded in place); the copy equals the ones of the landed rows 0x00520670,
++// 0x00521620 and 0x00524EC0 byte for byte.
++template <> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)   // 0x00431020
+ {
+-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
+-}
+-#pragma auto_inline(on)
+-class CPersistContext { public:
+-    unsigned char           _pad00[0x18];
+-    long                    Mode;                        // +0x18
+-    unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);                   // 0x00431143
+-    void WriteString(const CCharString& string);             // 0x009BAB50
+-    bool IsBinary() const { return Mode == 2 || Mode == 3; }
+-    FABLE_FORCEINLINE void TransferBinary(unsigned long& value)
+-    {
+-        CheckCRC("");
+-        CPersistTraits<unsigned long> traits;
+-        switch (Mode) {
+-        case 3:
+-            PSaveStream->WriteSLONG(value);
+-            break;
+-        case 2:
+-            traits.TransferBinaryIn(PLoadStream, &value);
+-            break;
+-        }
++    CheckCRC("");
++    CPersistTraits<unsigned long> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
++        traits.TransferBinaryIn(*PLoadStream, value);
++        break;
++    case MODE_SAVE_BINARY:
++        PSaveStream->WriteSLONG(value);
++        break;
+     }
+-};
+-
+-class CRegion { public:                                         // 0x58 bytes
+-    unsigned char _pad00[0x18];
+-    CCharString   Name;                                  // +0x18
+-    unsigned char _rest[0x58 - 0x1c];
+-    void TransferGameState(CPersistContext& context);    // 0x006BC290
+-};
+-template <class T> struct CRetailVector {
+-    T* Start;                                   // +0x00
+-    T* Finish;                                  // +0x04
+-    T* EndOfStorage;                            // +0x08
+-    unsigned long size() const { return Finish - Start; }
+-    T* begin() { return Start; }
+-    T& operator[](unsigned long i) { return *(begin() + i); }
+-};
+-
+-class CWorldMap { public:
+-    unsigned char          _pad[0x2c];
+-    CRetailVector<CRegion> Regions;             // +0x2C
+-    void SaveGameState(CPersistContext& context);
+-};
++}
+ 
+ void CWorldMap::SaveGameState(CPersistContext& context)
+ {
+     unsigned long count = Regions.size();
+     if (context.IsBinary()) {
+-        context.TransferBinary(count);
++        context.Transfer(count);
+         for (unsigned long i = 1; i < count; ++i) {
+-            CCharString name(Regions[i].Name);
++            CCharString name(Regions[i].GetName());
+             context.Transfer(name);
+             Regions[i].TransferGameState(context);
+-            {
+-                CCharString text("");
+-                NProgressDisplay::DisplayProgress(text, -1.0f, false, false);
+-            }
++            NProgressDisplay::DisplayProgress("", -1.0f, false, false);
+         }
+     } else {
+         for (unsigned long i = 1; i < count; ++i) {
+-            context.WriteString("REGION \"" + Regions[i].Name + "\"\r\n");
++            context.WriteString("REGION \"" + Regions[i].GetName() + "\"\r\n");
+             Regions[i].TransferGameState(context);
+-            {
+-                CCharString end("END_REGION\r\n\r\n");
+-                context.WriteString(end);
+-            }
+-            {
+-                CCharString text("");
+-                NProgressDisplay::DisplayProgress(text, -1.0f, false, false);
+-            }
++            context.WriteString("END_REGION\r\n\r\n");
++            NProgressDisplay::DisplayProgress("", -1.0f, false, false);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp b/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
+index 86ce186444..1dd70926d4 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
+@@ -1,5 +1,6 @@
+ // CWorldMap::LoadGameState(CPersistContext& context) -- restore the region game state: binary modes read the region count, resize Regions and transfer each region (from the second) by name; text modes parse REGION "name" ... END_REGION blocks, each known region loading its block through a nested text context (unknown regions are skipped)
+ // Leaf: ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
++// Pick-any: ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ (home 0x004046B0) is unused here; the copy is byte for byte that of the landed row 0x004A0D90.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005079C0, 612 bytes (+ int3 padding), `ret 4`. PDB ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+ //   (the counterpart of the landed CWorldMap::SaveGameState 0x004FDE80).
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0, CPersistTraits<unsigned
+@@ -19,167 +20,68 @@
+ //   inlined (STLport clear + node free).
+ // Naming (NF129, 2026-11-20, q6340): ReadNextItemAsQuotedString returns bool (Ego_r.pdb 0x00B0ECB0 + FableWin.pdb 0x03056EF0
+ //   ?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z, the landed 0x009BA1D0 definition); respelled in place in the local model.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                      // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_node : public _List_node_base {
+-    T _M_data;
+-};
+-template <class T> class list {
+-public:
+-    _List_node<T>* _M_node;
+-    void clear()
+-    {
+-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
+-        while (cur != _M_node) {
+-            _List_node<T>* tmp = cur;
+-            cur = (_List_node<T>*)cur->_M_next;
+-            free(tmp);
+-        }
+-        _M_node->_M_next = _M_node;
+-        _M_node->_M_prev = _M_node;
+-    }
+-    ~list()
+-    {
+-        clear();
+-        if (_M_node)
+-            free(_M_node);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY
++#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CREGION_LOADBINARY
++#define FABLE_RETAIL_CREGION_LOADFROMFILE
++#define FABLE_RETAIL_CREGION_TRANSFERGAMESTATE_DECL
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_LOADGAMESTATE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CSTRINGPARSER_READQUOTED
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
++#include "engine/CStringParser.h"
++// Pick-any: ??$Transfer@K@CPersistContext@@QAEXAAK@Z is unused here (expanded in place); the copy equals the ones of the landed rows 0x00520670,
++// 0x00521620 and 0x00524EC0 byte for byte.
++template <> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)   // 0x00431020
++{
++    CheckCRC("");
++    CPersistTraits<unsigned long> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
++        traits.TransferBinaryIn(*PLoadStream, value);
++        break;
++    case MODE_SAVE_BINARY:
++        PSaveStream->WriteSLONG(value);
++        break;
+     }
+-};
+ }
+-class CStringParser : public CBaseClass {            // retail 0x28 bytes
+-public:
+-    char*                    String;                    // +0x04
+-    unsigned long            BaseLineOffset;            // +0x08
+-    CCharString              Filename;                  // +0x0c
+-    CCharString              TempCharString;            // +0x10
+-    std::list<long>         Comments;                  // +0x14
+-    void (*ErrorCallback)(CCharString*);                // +0x18
+-    long                     CursorPos[3];              // +0x1c (Pos +0x20)
+-    CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename,
+-                  long baseLineOffset);                 // 0x00404720
+-    bool SkipPastString(const CCharString& text);      // 0x009B9BA0 (label NextItemIs)
+-    long SkipWhitespace();                              // 0x009B9C60
+-    bool ReadNextItemAsQuotedString(CCharString& text);   // 0x009BA1D0 (Ego_r / FableWin _N: returns bool; the result is unused here)
+-    CCharString ReadAsStringUntilPastString(const CCharString& end);   // 0x009BA3E0
+-    CCharString ReadAsStringUntilWhitespace();         // 0x009BA4A0
+-    bool IsAtEnd() const { return String[CursorPos[1]] == 0; }
+-    bool SkipPastText(const char* text)
+-    {
+-        CCharString item(text);
+-        return SkipPastString(item);
+-    }
+-    CCharString ReadUntilPastText(const char* text)
+-    {
+-        CCharString item(text);
+-        return ReadAsStringUntilPastString(item);
+-    }
+-};
+ 
+-class CDataOutputStream {
+-public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
+-};
+-extern "C" int StandInSink(int, int);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for 0x0040F8A0 (as the landed SaveGameState): with the body visible VC7.1 keeps the count in a
+-// register and only homes it around this call.
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
++namespace {
++inline CCharString ReadUntilPastText(CStringParser& parser, const char* text)
+ {
+-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
++    CCharString item(text);
++    return parser.ReadAsStringUntilPastString(item);
++}
++inline bool SkipPastText(CStringParser& parser, const char* text)
++{
++    CCharString item(text);
++    return parser.SkipPastString(item);
++}
+ }
+-#pragma auto_inline(on)
+-class CDefinitionManager;
+-class CSymbolMap;
+-class CPersistContext {
+-public:
+-    CDefinitionManager*     PDefinitionManager;         // +0x00
+-    CSymbolMap*             PSymbolMap;                 // +0x04
+-    CStringParser*          PParser;                    // +0x08
+-    void (*ErrorCallback)(CCharString*);                // +0x0c
+-    CCharString*            PStringToClean;             // +0x10
+-    bool                    UseDefaults;                // +0x14
+-    bool                    UseCRCCheck;                // +0x15
+-    bool                    SingleTransfer;             // +0x16
+-    bool                    Finished;                   // +0x17
+-    long                    Mode;                       // +0x18
+-    bool                    Binary;                     // +0x1c
+-    CCharString*            PStringToSaveTo;            // +0x20
+-    CMemoryDataInputStream* PLoadStream;                // +0x24
+-    CDataOutputStream*      PSaveStream;                // +0x28
+-    CPersistContext(CStringParser& parser, void (__fastcall* errorCallback)(const CCharString&), bool useDefaults,
+-                    const CDefinitionManager* definitionManager, const CSymbolMap* symbolMap, CCharString* stringToClean);   // 0x009BADD0
+-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
+-    template <class T> void Transfer(T& value);                  // 0x00431143
+-    bool IsBinary() const { return Mode == 2 || Mode == 3; }
+-    FABLE_FORCEINLINE void TransferBinary(unsigned long& value)
+-    {
+-        CheckCRC("");
+-        CPersistTraits<unsigned long> traits;
+-        switch (Mode) {
+-        case 3:
+-            PSaveStream->WriteSLONG(value);
+-            break;
+-        case 2:
+-            traits.TransferBinaryIn(PLoadStream, &value);
+-            break;
+-        }
+-    }
+-};
+-
+-class CRegion {                                         // 0x58 bytes
+-public:
+-    unsigned char _pad00[0x18];
+-    CCharString   Name;                                  // +0x18
+-    unsigned char _rest[0x58 - 0x1c];
+-    CRegion();                                           // 0x006BC410
+-    ~CRegion();                                          // 0x0051A110
+-    void TransferGameState(CPersistContext& context);    // 0x006BC290
+-};
+-template <class T> struct CRetailVector {
+-    T* Start;                                   // +0x00
+-    T* Finish;                                  // +0x04
+-    T* EndOfStorage;                            // +0x08
+-    void resize(unsigned long n, const T& x);   // 0x0051D350
+-    T* begin() { return Start; }
+-    T& operator[](unsigned long i) { return *(begin() + i); }
+-};
+-
+-class CWorldMap {
+-public:
+-    unsigned char          _pad[0x2c];
+-    CRetailVector<CRegion> Regions;             // +0x2C
+-    long GetRegionNumberFromName(const CCharString& name) const;   // 0x004FC210
+-    void LoadGameState(CPersistContext& context);
+-};
+-
+ void CWorldMap::LoadGameState(CPersistContext& context)
+ {
+     if (context.IsBinary()) {
+         unsigned long count = 0;
+-        context.TransferBinary(count);
++        context.Transfer(count);
+         Regions.resize(count, CRegion());
+         for (unsigned long i = 1; i < count; ++i) {
+             CCharString name;
+@@ -189,22 +91,22 @@ void CWorldMap::LoadGameState(CPersistContext& context)
+         }
+         return;
+     }
+-    CStringParser* parser = context.PParser;
+-    parser->SkipWhitespace();
+-    while (!parser->IsAtEnd()) {
+-        CCharString keyword = parser->ReadAsStringUntilWhitespace();
+-        parser->SkipWhitespace();
++    CStringParser& parser = *context.GetPParser();
++    parser.SkipWhitespace();
++    while (!parser.AtEnd()) {
++        CCharString keyword = parser.ReadAsStringUntilWhitespace();
++        parser.SkipWhitespace();
+         CCharString name;
+-        parser->ReadNextItemAsQuotedString(name);
++        parser.ReadNextItemAsQuotedString(name);
+         long index = GetRegionNumberFromName(name);
+         if (index > 0) {
+-            CCharString body = parser->ReadUntilPastText("END_REGION");
+-            CStringParser regionParser(body, 0, CCharString(""), 0);
+-            CPersistContext regionContext(regionParser, 0, true, 0, 0, 0);
+-            Regions[index].TransferGameState(regionContext);
++            CCharString region_text = ReadUntilPastText(parser, "END_REGION");
++            CStringParser region_parser(region_text, 0, CCharString(""), 0);
++            CPersistContext region_context(region_parser, 0, true, 0, 0, 0);
++            Regions[index].TransferGameState(region_context);
+         }
+         else
+-            parser->SkipPastText("END_REGION");
+-        parser->SkipWhitespace();
++            SkipPastText(parser, "END_REGION");
++        parser.SkipWhitespace();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/56/CTCCameraPointScripted_GetLookDirection_00567a40.cpp b/rebuild/src/compiled/00/56/CTCCameraPointScripted_GetLookDirection_00567a40.cpp
+index 1a479296ed..7c875e5236 100644
+--- a/rebuild/src/compiled/00/56/CTCCameraPointScripted_GetLookDirection_00567a40.cpp
++++ b/rebuild/src/compiled/00/56/CTCCameraPointScripted_GetLookDirection_00567a40.cpp
+@@ -1,5 +1,5 @@
+-// CTCCameraPointScripted::GetLookDirection(...) -- catalog label; the body is the SGI `find(first, last, value)` front end over list iterators with a user copy constructor
+-// Leaf: FindInListRange
++// std::find(list<CTCHeroOnlineScoreboard::CClanMember>::iterator first, last, const CWideString& val) -- STLport 4.6 front end: forwards to __find(input_iterator_tag) 0x00567240
++// Leaf: ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@@Z
+ //
+ // Retail 0x00567A40, 39 bytes (`ret 8`). Callee: the list-iterator `__find` @ 0x00567240 (manifest
+ // "DataList_FindEqualNode"): it walks the nodes from `first` to `last` comparing each node's +8
+@@ -10,30 +10,17 @@
+ // passed through, the iterator classes on the stack), but this iterator has a USER COPY CONSTRUCTOR:
+ // each by-value iterator is built in its reserved argument slot (`push ecx ; mov eax,esp ;
+ // mov [eax],ecx`), and the empty tag's address (`last`'s own slot) is taken before either copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_FIND_INPUT
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
+ 
+-class CWideString;
+-
+-struct SListNode
+-{
+-    SListNode*   _M_next;                           // +0x00
+-    SListNode*   _M_prev;                           // +0x04
+-    CWideString* _M_data;                           // +0x08
+-};
+-
+-struct SListIterator                                // the list's 4-byte iterator class
+-{
+-    SListNode* _M_node;
+-    SListIterator() {}
+-    SListIterator(SListNode* node) : _M_node(node) {}
+-    SListIterator(const SListIterator& other) : _M_node(other._M_node) {}
+-};
+-
+-struct SInputIteratorTag { SInputIteratorTag() {} };   // input_iterator_tag
+-
+-SListIterator __fastcall FindInListRangeTagged(SListIterator first, SListIterator last, CWideString* const& value,
+-                                               const SInputIteratorTag& tag);   // 0x00567240
+-
+-SListIterator __fastcall FindInListRange(SListIterator first, SListIterator last, CWideString* const& value)
+-{
+-    return FindInListRangeTagged(first, last, value, SInputIteratorTag());
+-}
+\ No newline at end of file
++typedef std::list<CTCHeroOnlineScoreboard::CClanMember>::iterator CClanMemberIterator;
++extern template CClanMemberIterator FABLE_FASTCALL std::__find<CClanMemberIterator, CWideString>(CClanMemberIterator, CClanMemberIterator, const CWideString&, const std::input_iterator_tag&);
++template CClanMemberIterator FABLE_FASTCALL std::find<CClanMemberIterator, CWideString>(CClanMemberIterator, CClanMemberIterator, const CWideString&);
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp
+index b6db47c538..131613a5cc 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp
+@@ -41,6 +41,8 @@
+ //   pair<float, CWideString> copy-constructed from element 0 and re-assigned in the inner loop (fld / fstp + CWideString::operator=).
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES         // the copies of std::__find 0x00567240 and
++#define FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE          //   of the traits compare 0x00403C60 equal their homes
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+diff --git a/rebuild/src/compiled/00/56/std_find_00567240.cpp b/rebuild/src/compiled/00/56/std_find_00567240.cpp
+index 15d9efdfa6..aaec96ed36 100644
+--- a/rebuild/src/compiled/00/56/std_find_00567240.cpp
++++ b/rebuild/src/compiled/00/56/std_find_00567240.cpp
+@@ -1,5 +1,5 @@
+-// std::__find(list<CWideString>::iterator first, list<CWideString>::iterator last, const CWideString& val, const input_iterator_tag&) -- STLport input-iterator find over a list of wide strings
+-// Leaf: ??$__find
++// std::__find(list<CTCHeroOnlineScoreboard::CClanMember>::iterator first, last, const CWideString& val, const input_iterator_tag&) -- STLport input-iterator find of a clan member by name
++// Leaf: ??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00567240, 91 bytes, /Gr `__fastcall` returning the iterator class through
+ //   the hidden pointer (ecx), `val` in edx, first / last / the tag on the stack (`ret 0Ch`). Callers: the
+ //   `find(first, last, val)` front end 0x00567A40 (landed; it builds both iterators with the user copy ctor and
+@@ -9,98 +9,20 @@
+ //   out-of-line static traits compare, `__cdecl`, tested against 0).
+ // Layout: STLport list node {_M_next, _M_prev, _M_data}; CWideString = one CWideStringData* whose first 12
+ //   bytes are an STLport basic_string<unsigned short> (start, finish, end of storage), NoRefs at +0xC.
+-// Shape: `while (first != last && !(*first == val)) ++first; return first;` with CWideString::operator==
+-//   inline in the landed form (0x00639BA0): same block -> equal, either null -> unequal, other's begin read
+-//   before ours, lengths, then `if (compare(..) != 0) return false; return true;` (a `== 0` return adds
+-//   neg/sbb). The traits compare's read-only body sits in the TU (`__declspec(noinline)`), which is what
+-//   lets VC7.1 keep val's block pointer in esi across the call; `last` stays in its stack slot.
+-namespace std {
+-
+-struct input_iterator_tag { };
+-
+-template <class _CharT, class _IntT> struct __char_traits_base {   // STLport 4.6 char_traits.h; wint_t == unsigned short
+-    static bool eq(const _CharT& __c1, const _CharT& __c2) { return __c1 == __c2; }
+-    static bool lt(const _CharT& __c1, const _CharT& __c2) { return __c1 < __c2; }
+-    static __declspec(noinline) int __cdecl compare(const _CharT* __s1, const _CharT* __s2,
+-                                                    unsigned int __n)        // 0x00403C60
+-    {
+-        for (unsigned int __i = 0; __i < __n; ++__i)
+-            if (!eq(__s1[__i], __s2[__i]))
+-                return lt(__s1[__i], __s2[__i]) ? -1 : 1;
+-        return 0;
+-    }
+-};
+-
+-class basic_string_ushort {                    // STLport basic_string<unsigned short>
+-public:
+-    unsigned short* _M_start;
+-    unsigned short* _M_finish;
+-    unsigned short* _M_end_of_storage;
+-};
+-
+-}
+-
+-class CWideStringData { public:
+-    std::basic_string_ushort Data;             // +0x00
+-    long NoRefs;                               // +0x0C
+-};
+-
+-class CWideString {
+-public:
+-    CWideStringData* PStringData;
+-    bool operator==(const CWideString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData == 0 || other.PStringData == 0)
+-            return false;
+-        const unsigned short* otherBegin = other.PStringData->Data._M_start;
+-        const unsigned short* begin = PStringData->Data._M_start;
+-        unsigned int length = PStringData->Data._M_finish - begin;
+-        if (length != (unsigned int)(other.PStringData->Data._M_finish - otherBegin))
+-            return false;
+-        if (std::__char_traits_base<unsigned short, unsigned short>::compare(begin, otherBegin, length) != 0)
+-            return false;
+-        return true;
+-    }
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator_base() { }
+-    void _M_incr() { _M_node = _M_node->_M_next; }
+-    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Tp> struct _List_iterator : public _List_iterator_base {
+-    _List_iterator(_List_node<_Tp>* __x) : _List_iterator_base(__x) { }
+-    _List_iterator() { }
+-    _List_iterator(const _List_iterator& __x) : _List_iterator_base(__x._M_node) { }
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { this->_M_incr(); return *this; }
+-};
+-
+-template <class _InputIter, class _Tp>
+-_InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val, const input_iterator_tag&)
+-{
+-    while (__first != __last && !(*__first == __val))
+-        ++__first;
+-    return __first;
+-}
+-
+-template _List_iterator<CWideString> __fastcall __find<_List_iterator<CWideString>, CWideString>(
+-    _List_iterator<CWideString>, _List_iterator<CWideString>, const CWideString&, const input_iterator_tag&);
+-
+-}
+\ No newline at end of file
++// Shape: STLport's `while (first != last && !(*first == val)) ++first; return first;` on the shared headers. The body of the traits compare is in view and stays a
++//   call: only then the compiler knows that it writes nothing and keeps val's block pointer in esi across the loop. Its copy equals 0x00403C60.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES
++#define FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE   // the body is visible, the call stays: 0x00403C60
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_FIND_INPUT
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++
++typedef std::list<CTCHeroOnlineScoreboard::CClanMember>::iterator CClanMemberIterator;
++template CClanMemberIterator FABLE_FASTCALL std::__find<CClanMemberIterator, CWideString>(CClanMemberIterator, CClanMemberIterator, const CWideString&, const std::input_iterator_tag&);
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp
+index 284e5cb145..9e96eeeabb 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp
+@@ -12,6 +12,23 @@
+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+ #include "engine/NPlayerGui_CDrawQuestInfo.h"
+ #include "engine/CQuestManager.h"
++// Fidelity: scaffolding, not retail. The body of the shared ~CCountedPointer (engine/CCountedPointer.h) in the speed setting of its home 0x0043E1C0; the row itself is size
++// code, and a template member takes the setting at the end of the unit. Its body has to be in view (extern template: 104 bytes in place of 99);
++// `#pragma optimize("", on)` at the end of the unit instead changes the shared push_back (0x00656197, 26 bytes) as well.
++#pragma optimize("", on)
++template<> inline CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer()
++{
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
++    }
++    Data = 0;
++    Info = 0;
++}
++#pragma optimize("s", on)
+ namespace NPlayerGui {
+ void CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement> pelement)
+ {
+@@ -26,4 +43,4 @@ void CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement> pelement)
+     pelement->Scale*=0.7f;
+     Elements.push_back(pelement);
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/65/stdlist_erase_00655eea.cpp b/rebuild/src/compiled/00/65/stdlist_erase_00655eea.cpp
+index 04c6ecb25e..c88d5cc24c 100644
+--- a/rebuild/src/compiled/00/65/stdlist_erase_00655eea.cpp
++++ b/rebuild/src/compiled/00/65/stdlist_erase_00655eea.cpp
+@@ -16,6 +16,7 @@ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ 
+ namespace NPlayerGui { class CDrawQuestInfo { public: class CQuestInfoElement; }; }
+ #include "engine/CCountedPointer.h"
++extern template CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer();   // 0x0043E1C0, emitted by its own unit
+ 
+ namespace std {
+ 
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp b/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
+index f89cabec01..663d2ee596 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
+@@ -28,7 +28,7 @@
+ #include "engine/CPersistContext.h"
+ #include "engine/CMemoryDataInputStream.h"
+ 
+-template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
++template<> inline void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+     CheckCRC("");
+     CPersistTraits<CWoundMorphs> traits;
+     switch (Mode) {
+@@ -36,7 +36,7 @@ template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
++template<> inline void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
+     CheckCRC("");
+     CPersistTraits<CExpressionSet> traits;
+     switch (Mode) {
+@@ -44,7 +44,13 @@ template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value)
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<long>(long& value) {
++// Expanded below. Compiled at their own point with the settings of the homes 0x00431102 (long), 0x00431020 (unsigned long) and 0x0043314A (bool), so that the
++// unused pick-any copies equal them.
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
++template<> inline void CPersistContext::Transfer<long>(long& value) {
+     CheckCRC("");
+     CPersistTraits<long> traits;
+     switch (Mode) {
+@@ -52,7 +58,7 @@ template<> void CPersistContext::Transfer<long>(long& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
++template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+     CheckCRC("");
+     CPersistTraits<unsigned long> traits;
+     switch (Mode) {
+@@ -60,7 +66,7 @@ template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<bool>(bool& value) {
++template<> inline void CPersistContext::Transfer<bool>(bool& value) {
+     CheckCRC("");
+     CPersistTraits<bool> traits;
+     switch (Mode) {
+@@ -68,7 +74,14 @@ template<> void CPersistContext::Transfer<bool>(bool& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++// The same for the home 0x0045228F, which has no frame pointer.
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value) {
+     CheckCRC("");
+     CPersistTraits<CDefString> traits;
+     switch (Mode) {
+@@ -76,6 +89,9 @@ template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ 
+ void CCreatureDef::Transfer(CPersistContext& persist)
+ {
+diff --git a/rebuild/src/compiled/00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3.cpp b/rebuild/src/compiled/00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3.cpp
+index 5f0080a7b2..bbf43623a5 100644
+--- a/rebuild/src/compiled/00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3.cpp
++++ b/rebuild/src/compiled/00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3.cpp
+@@ -1,3 +1,8 @@
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ // CTCDPhysicalObstruction::SetThingToIgnoreObstruction(CThing*) -- appends an intelligent pointer to the thing to the ThingsToIgnoreObstruction vector at +0x2C
+@@ -9,41 +14,29 @@
+ //   ThingsToIgnoreObstruction (vector<CIntelligentPointer<CThing> >) at +0x2C. The argument is a pointer (same bytes as a reference).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007898A3, length 41 bytes. Frame-pointer size TU (`push ebp ; mov ebp,esp`,
+ // `push dword ptr [ebp+8]` pass-through, `leave`): `optimize("y",off)` + `("s",on)`.
+-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
++// Callees: CIntelligentPointer<CThing>::CIntelligentPointer<CThing>(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
+ // push_back(const T&) @ 0x004AD520, ~CBaseIntelligentPointer @ 0x00A01C10.
+ // Label: the catalog/manifest name is the propagated CTCTrapBase one; the only callers (e.g. the trap's activation
+ // code at 0x0078836B) call it on the thing component fetched from the trap's obstruction thing (GetTC @ 0x007890EA),
+ // passing each of the trap's own ImmuneThings. So this is SetThingAsImmune of the obstruction's component class,
+ // whose ImmuneThings vector sits at +0x2C (the trap's own is at +0x18, see 0x0078839A). The model keeps the catalog
+ // class name with a descriptive layout.
+-// Shape: the bare temporary `CIntelligentPointer(&thing)` in the 8-byte frame, the constructor's returned `this` (eax)
++// Shape: the bare temporary `CIntelligentPointer<CThing>(&thing)` in the 8-byte frame, the constructor's returned `this` (eax)
+ // pushed straight into push_back; the temporary dies after the call.
+-class CThing;
+-
+-struct CBaseIntelligentPointer {
+-    void* PData;                            // +0x04
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    CIntelligentPointer(CThing* thing);     // 0x004A96F0
+-};
+-
+-struct CIntelligentPointerVector {          // retail STLport vector, 12 bytes
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    void push_back(const CIntelligentPointer& value);   // 0x004AD520
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++class CThing;
++#include "engine/CIntelligentPointer.h"
+ 
+ class CTCDPhysicalObstruction { public:
+     void*                     __vftable;    // +0x00
+     unsigned char             _pad_0x04[0x28];
+-    CIntelligentPointerVector ThingsToIgnoreObstruction; // +0x2C
++    std::vector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction; // +0x2C
+     void SetThingToIgnoreObstruction(CThing* thing);
+ };
+ 
+ void CTCDPhysicalObstruction::SetThingToIgnoreObstruction(CThing* thing)
+ {
+-    ThingsToIgnoreObstruction.push_back(CIntelligentPointer(thing));
++    ThingsToIgnoreObstruction.push_back(CIntelligentPointer<CThing>(thing));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp b/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp
+index bc69d877d6..d08a4e4ed4 100644
+--- a/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp
++++ b/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp
+@@ -12,8 +12,12 @@
+ // the 4-byte-lower packed pointer before it).
+ // Shape: the radius is read through an inline GetPhysics() accessor (ecx reused as the base, GOTCHAS 24k); the barrier's driver is a named local (read before the argument temporary is built) from an inline accessor
+ // returning an unset local when the thing has no 0xed driver; the
+-// caster is wrapped in a CIntelligentPointer temporary (the thing read before the base ctor) for the out-of-line push_back;
++// caster is wrapped in a CIntelligentPointer<CThing> temporary (the thing read before the base ctor) for the out-of-line push_back;
+ // the obstruction pointer is set through a second temporary and the inline operator= (`SetPItem(other.GetPItem())`).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CTCPhysicsBase { public:
+@@ -39,38 +43,24 @@ class CThing { public:
+     }
+     const C3DVector& GetPos() const;               // 0x004C73D0
+ };
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                    // +0x04
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+-    CBaseObject* GetPItem() const;                           // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                        // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+-struct CIntelligentPointerVector {                            // STLport vector<CIntelligentPointer<CThing>>
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    void push_back(const CIntelligentPointer& value);   // 0x004AD520
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++class CThing;
++#include "engine/CIntelligentPointer.h"
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ class CTCDPhysicalObstruction { public:
+     // NF123 (2026-11-20, q6402): Ego_r.pdb 0x007F8750 + FableWin.pdb ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+     // (was the free CreatePhysicalBarrierThing): in-place respell into this row's own model.
+     static CThing* __fastcall Create(const C3DVector& start, const C3DVector& end, float radius);   // 0x007FD4B0
+     unsigned char _pad00[0x2c];
+-    CIntelligentPointerVector ThingsToIgnoreObstruction;      // +0x2c
++    std::vector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction;      // +0x2c
+ };
+ class CTCDivineWrath { public:
+     virtual void v00();
+     CThing* ParentThing;                                // +0x04 (CTCBase)
+     unsigned char _pad08[0xc0 - 0x08];
+-    CIntelligentPointer PObstruction;                   // +0xc0 (PDB +0xcc)
++    CIntelligentPointer<CThing> PObstruction;                   // +0xc0 (PDB +0xcc)
+     CTCPhysicsBase* GetPhysics() const { return ParentThing->PhysicsTC; }
+     virtual void OnCreate();
+ };
+@@ -81,7 +71,7 @@ void CTCDivineWrath::OnCreate()
+     CThing* barrier = CTCDPhysicalObstruction::Create(position, position, GetPhysics()->Radius);
+     if (barrier && !(barrier->Flags91 & 1)) {
+         CTCDPhysicalObstruction* driver = barrier->GetObstructionDriver();
+-        driver->ThingsToIgnoreObstruction.push_back(CIntelligentPointer(ParentThing));
+-        PObstruction = CIntelligentPointer(barrier);
++        driver->ThingsToIgnoreObstruction.push_back(CIntelligentPointer<CThing>(ParentThing));
++        PObstruction = CIntelligentPointer<CThing>(barrier);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp
+index 8663492263..5913c2f5e2 100644
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp
+@@ -1,41 +1,35 @@
++// Leaf: ?SetThingAsImmune@CTCTrapBase@@QAEXAAVCThing@@@Z
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ // CTCTrapBase::SetThingAsImmune(CThing&) -- appends an intelligent pointer to the thing to the trap's ImmuneThings vector
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0078839A, length 41 bytes. Frame-pointer size TU (`push ebp ; mov ebp,esp`,
+ // `push dword ptr [ebp+8]` pass-through, `leave`): `optimize("y",off)` + `("s",on)`.
+-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
++// Callees: CIntelligentPointer<CThing>::CIntelligentPointer<CThing>(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
+ // push_back(const T&) @ 0x004AD520, ~CBaseIntelligentPointer @ 0x00A01C10.
+-// Shape: the bare temporary `CIntelligentPointer(&thing)` lives in the 8-byte frame (`push ecx ; push ecx`) and the
++// Shape: the bare temporary `CIntelligentPointer<CThing>(&thing)` lives in the 8-byte frame (`push ecx ; push ecx`) and the
+ // constructor's returned `this` (eax) is pushed straight into push_back; the temporary dies after the call.
+ // Layout: the engine header CTCTrapBase.h is the PDB layout (12+16-byte vectors); the retail constructor 0x0078918D
+ // shows 12-byte STLport vectors (HitThings +0x0C, ImmuneThings +0x18), so a local model is used.
+-class CThing;
+-
+-struct CBaseIntelligentPointer {
+-    void* PData;                            // +0x04
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    CIntelligentPointer(CThing* thing);     // 0x004A96F0
+-};
+-
+-struct CIntelligentPointerVector {          // retail STLport vector, 12 bytes
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    void push_back(const CIntelligentPointer& value);   // 0x004AD520
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++class CThing;
++#include "engine/CIntelligentPointer.h"
+ 
+ class CTCTrapBase { public:
+     void*                     __vftable;    // +0x00
+     unsigned char             _pad_0x04[0x8];
+-    CIntelligentPointerVector HitThings;    // +0x0C (pair<CIntelligentPointer, long> elements)
+-    CIntelligentPointerVector ImmuneThings; // +0x18
++    std::vector<CIntelligentPointer<CThing> > HitThings;    // +0x0C (pair<CIntelligentPointer<CThing>, long> elements)
++    std::vector<CIntelligentPointer<CThing> > ImmuneThings; // +0x18
+     void SetThingAsImmune(CThing& thing);
+ };
+ 
+ void CTCTrapBase::SetThingAsImmune(CThing& thing)
+ {
+-    ImmuneThings.push_back(CIntelligentPointer(&thing));
++    ImmuneThings.push_back(CIntelligentPointer<CThing>(&thing));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/79/CTCUnholyPower_OnCreate_007949f0.cpp b/rebuild/src/compiled/00/79/CTCUnholyPower_OnCreate_007949f0.cpp
+index e91bf91445..dd9cca5b7a 100644
+--- a/rebuild/src/compiled/00/79/CTCUnholyPower_OnCreate_007949f0.cpp
++++ b/rebuild/src/compiled/00/79/CTCUnholyPower_OnCreate_007949f0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?OnCreate@CTCUnholyPower@@UAEXXZ
+ // CTCUnholyPower::OnCreate() -- raise a physical barrier on the owner's position, register the owner with the barrier's driver and keep the barrier as PObstruction
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007949F0, length 193 bytes (+ int3 padding). __fastcall, `ret`.
+@@ -11,48 +12,29 @@
+ //        its result unset when the bit is clear; both intelligent-pointer temporaries share the accessor's frame word.
+ // Layout: retail CThing PTCDriver +0x5C, PhysicsTC +0x60 (PDB +0x6C/+0x70); retail CTCUnholyPower::PObstruction +0xC8
+ //         (PDB +0xD4: two 12-byte STLport containers and the 4-byte-short timer above it).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ class CTCBase;
+-class CBaseObject;
+ class CThing;
+ 
+ class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+-    {
+-        CThing* item = other.GetPItem();
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ 
+ template <class T> struct SRetailAllocProxy {       // STLport _STLP_alloc_proxy: the end-of-storage pointer
+     T* _M_data;
+ };
+-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    SRetailAllocProxy<T> _M_end_of_storage;
+-    void push_back(const T& value);                 // 0x004AD520
+-};
+ 
+ #include "engine/C3DVector.h"
+ 
+ class CTCDriverBase { public:
+     unsigned char _pad00[0x2c];
+-    CRetailVector< CIntelligentPointer<CThing> > Passengers;   // +0x2C (descriptive: the things riding/blocked by it)
++    std::vector<CIntelligentPointer<CThing> > Passengers;   // +0x2C (descriptive: the things riding/blocked by it)
+ };
+ 
+ class CTCPhysicsBase { public:
+diff --git a/rebuild/src/compiled/00/7c/CTCBurntEffect_Reset_007cdd10.cpp b/rebuild/src/compiled/00/7c/CTCBurntEffect_Reset_007cdd10.cpp
+index b10c530dc3..84362f164c 100644
+--- a/rebuild/src/compiled/00/7c/CTCBurntEffect_Reset_007cdd10.cpp
++++ b/rebuild/src/compiled/00/7c/CTCBurntEffect_Reset_007cdd10.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: Reset
++// Leaf: ?Reset@CTCBurntEffect@@QAEXXZ
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+ // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+@@ -17,6 +17,10 @@
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013BAC34 SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME (global, const; initializer 0x0121E620), was g_BurntHelperB.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ // NF49 (round 7): the def classes come from the shared headers (were local CCharString / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up LookupEffectStandIn / FindDef_CDefClassBase_GetSubDef_0 callees): the call at
+ // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+@@ -45,29 +49,12 @@ class CSpecialAbilitiesBurntEffectDef : public CDefClassBase { public:
+     float FadeOutTime;                                // +0x44
+ };
+ class CThing;
+-class CBaseObject;
+ class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer(T* item) { SetPItem(item); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-template <class T> struct CRetailVector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void push_back(const T& value);                   // 0x004AD520
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ struct CTCBaseX;
+ class CTCDParticleEmitter {
+ public:
+@@ -117,13 +104,11 @@ class CTCBurntEffect : public CTCBase { public:
+     long FadeInTime;                                  // +0x14
+     long FadeOutTimeStart;                            // +0x18
+     long FadeOutTime;                                 // +0x1c
+-    CRetailVector< CIntelligentPointer<CThing> > Effects;   // +0x20
++    std::vector<CIntelligentPointer<CThing> > Effects;   // +0x20
+     CSpecialAbilitiesBurntEffectDef* GetDef() const { return PDef; }
+     void Reset();
+ };
+ 
+-
+-
+ void CTCBurntEffect::Reset()
+ {
+     CurTime = 0;
+diff --git a/rebuild/src/compiled/00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0.cpp b/rebuild/src/compiled/00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0.cpp
+index 3c94147a82..36f698c872 100644
+--- a/rebuild/src/compiled/00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0.cpp
+@@ -20,10 +20,13 @@
+ //   destructor in bl).
+ // Layout: Ego_r.pdb CTCMultiArrow with the retail 12-byte vector (as the landed siblings 0x007CC230 / 0x007CC060):
+ //   PDef +0x0C, CreateAmmoEffectCount +0x24, AmmoEffects +0x30.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CThing;
+-class CBaseObject;
+ class CTCBase;
+ // NF49 (round 7): the def classes come from the shared headers (were local CCharString / CDefPointeeBase / CDefPointer /
+ // CSpecialEffectsDef / CDefClassBase models with same-TU stand-in GetSubDef / GetEffectFromString bodies over made-up
+@@ -83,19 +86,12 @@ public:
+ };
+ 
+ #pragma pack(push, 1)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                   // +0x04
+-    CBaseIntelligentPointer();                         // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                        // 0x00A01C10
+-    CBaseObject* GetPItem() const;                          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                  // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
+ #pragma pack(pop)
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -105,13 +101,6 @@ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+     return false;
+ }
+ 
+-template <class T> struct CRetailVector {              // STLport vector<T> (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void push_back(const T& x);                        // 0x004AD520
+-};
+-
+ class CTCMultiArrow {
+ public:
+     void*         __vftable;                           // +0x00
+@@ -126,7 +115,7 @@ public:
+     long          CreateAmmoEffectCount;               // +0x24
+     long          CreateAmmoEffectDelay;               // +0x28
+     long          CreateAmmoEffectTimer;               // +0x2c
+-    CRetailVector<CIntelligentPointer<CThing> > AmmoEffects;   // +0x30
++    std::vector<CIntelligentPointer<CThing> > AmmoEffects;   // +0x30
+     protected:
+     void CreateAmmoEffect();
+     public:
+diff --git a/rebuild/src/compiled/00/7f/CTCParticleAttacher_AttachParticles_007f8890.cpp b/rebuild/src/compiled/00/7f/CTCParticleAttacher_AttachParticles_007f8890.cpp
+index 9b58732499..6edbb71363 100644
+--- a/rebuild/src/compiled/00/7f/CTCParticleAttacher_AttachParticles_007f8890.cpp
++++ b/rebuild/src/compiled/00/7f/CTCParticleAttacher_AttachParticles_007f8890.cpp
+@@ -18,6 +18,10 @@
+ //   is a named local (loaded before the DummyObject test); attachType is `1; if (oriented) attachType = 9;`; the
+ //   intelligent-pointer temporary is a named block local; the helper loop is `if (count > 0) for (i = 0; i != count; ++i)`
+ //   (entry jle, loop jne).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include <string.h>
+ #pragma pack(push, 1)
+@@ -55,7 +59,6 @@ extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDef
+ 
+ #include "engine/C3DVector.h"
+ class CThing;
+-class CBaseObject;
+ 
+ class CTCDParticleEmitter {
+ public:
+@@ -63,11 +66,11 @@ public:
+     static CThing* __fastcall Create(long particleIndex, const C3DVector& position, bool flag);   // 0x006E0880
+ };
+ 
+-class CTCGraphicAppearance {
++namespace NGraphicAppearance { class CTCGraphicAppearance {
+ public:
+-    long GetNoDummyObjects(const CCharString& name, float scale);   // 0x004BE000
+-    long GetNoHelperPoints(const CCharString& name, float scale);   // 0x004BDE90
+-};
++    long GetNoDummyObjects(const CCharString& name, float scale) const;   // 0x004BE000
++    long GetNoHelperPoints(const CCharString& name, float scale) const;  // 0x004BDE90
++}; }
+ 
+ struct CParticleAttachmentInfo {                       // NParticleAttachment::CParticleAttachmentInfo, 0x10
+     long  ParticleIndex;                               // +0x00
+@@ -101,7 +104,7 @@ public:
+     unsigned char         _pad44[0x5c - 0x44];
+     CTCDParticleEmitter*  PTCDriver;                   // +0x5c
+     unsigned char         _pad60[0x64 - 0x60];
+-    CTCGraphicAppearance* PTCGraphicAppearance;        // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;        // +0x64
+     unsigned char         _pad68[0x6c - 0x68];
+     unsigned long         _tt0 : 3;                    // +0x6c ThingTypeFlags
+     unsigned long         ThingTypeBit3 : 1;
+@@ -119,25 +122,12 @@ public:
+ };
+ 
+ #pragma pack(push, 1)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;
+-    CBaseIntelligentPointer();                         // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                        // 0x00A01C10
+-    void SetPItem(CBaseObject* item);                  // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing> vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
+ #pragma pack(pop)
+-
+-struct CParticleList {
+-    CIntelligentPointer<CThing>* First;
+-    CIntelligentPointer<CThing>* Last;
+-    CIntelligentPointer<CThing>* End;
+-    void push_back(const CIntelligentPointer<CThing>& item);   // 0x004AD520
+-};
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ 
+ class CTCParticleAttacher {
+ public:
+@@ -145,7 +135,7 @@ public:
+     CThing*                     ParentThing;           // +0x04
+     unsigned char               _pad08[4];
+     CDefPointer<const CParticleAttacherDef> PDef;      // +0x0c
+-    CParticleList               ParticleList;          // +0x10
++    std::vector<CIntelligentPointer<CThing> >               ParticleList;          // +0x10
+     void AttachParticles();
+ };
+ 
+@@ -160,7 +150,7 @@ void CTCParticleAttacher::AttachParticles()
+         bool oriented = parent->ThingTypeBit3;
+         if (!oriented)
+             oriented = parent->m_presentBitFields.HasTC47;
+-        CTCGraphicAppearance* appearance = parent->PTCGraphicAppearance;
++        NGraphicAppearance::CTCGraphicAppearance* appearance = parent->PTCGraphicAppearance;
+         long count;
+         if (info->DummyObject)
+             count = appearance->GetNoDummyObjects(name, 1.0f);
+diff --git a/rebuild/src/compiled/00/80/CTCDExplosion_GiveDamageToThing_0080ca20.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_GiveDamageToThing_0080ca20.cpp
+index 2cbb1b04a1..84e50bbc94 100644
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_GiveDamageToThing_0080ca20.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_GiveDamageToThing_0080ca20.cpp
+@@ -23,11 +23,14 @@
+ //         DamageFalloffWithRadius +0x38, CauseFireEffectOnHitCreatures +0x65 (PDB +0x69, ExplosionRings 12 bytes in
+ //         retail). Retail CThing: interface bitset +0x20 (TC 0x89 = CTCBurntEffect: word +0x30 bit 9), map +0x44,
+ //         ThingTypeFlags +0x6C (bit 3 tested here).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include "engine/EDamageAttribute.h"                // NF70 (round 7, q10800): the attribute parameter is the PDB enum, as engine/CHitParameters.h declares it
+ class CTCBase;
+ class CTCParamsBase;
+-class CBaseObject;
+ class CThing;
+ namespace NHitLocations { class CHitLocation; }
+ 
+@@ -105,23 +108,11 @@ namespace NPhysicsHelpers { C3DVector __fastcall GetClosestPointOnFiniteLineToPo
+ // Naming (NF439 gen, 2026-11-25): callee 0x008F5BA0 binds its PDB spelling ?GetPerpendicularDistanceFromFiniteLine@NPhysicsHelpers@@YIMABVC3DVector@@00@Z (T1 target; was the free stand-in ?Geometry_DistancePointToLineSegment@@YIMABVC3DVector@@00@Z).
+ namespace NPhysicsHelpers { float __fastcall GetPerpendicularDistanceFromFiniteLine(C3DVector const& lineStart, C3DVector const& lineEnd, C3DVector const& point); }
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                // +0x04
+-    CBaseIntelligentPointer();                      // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+-    void SetPItem(CBaseObject* item);               // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void push_back(const T& value);                 // 0x004AD520
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ 
+ class CExplosionDef { public:
+     unsigned char _pad00[0x38];
+@@ -150,7 +141,7 @@ public:
+     unsigned char Emitters[12];                     // +0x40
+     long ExplosionEvolutionTimer;                   // +0x4c
+     long CurrentExplosionRing;                      // +0x50
+-    CRetailVector<CIntelligentPointer<CThing> > HitThings;   // +0x54
++    std::vector<CIntelligentPointer<CThing> > HitThings;   // +0x54
+     float GetDistanceFromMeAsRatioOfDamageRadius(const CThing* thing) const
+     {
+         return NPhysicsHelpers::GetPerpendicularDistanceFromFiniteLine(StartPos, EndPos, thing->GetPos()) / DamageRadius;
+diff --git a/rebuild/src/compiled/00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp b/rebuild/src/compiled/00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp
+index 15707ce4cf..99b6bdcd71 100644
+--- a/rebuild/src/compiled/00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp
+@@ -15,43 +15,33 @@
+ //   offset is added in place (operator+=) and C3DVector needs its user copy ctor or the Y add keeps t.Y on the x87 stack.
+ // Layout: local model -- retail CThing PTCDriver +0x5C, PhysicsTC +0x60, PTCGraphicAppearance +0x64 (PDB +0x6C/+0x70/
+ //   +0x74, as in the landed CTCUnholyPower::OnCreate and CActionEventExplosion::Dispatch); the action's PCreature +0x08.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ class CTCBase;
+-class CBaseObject;
+ class CThing;
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                             // 0x0099EAE0
+ };
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ template <class T> struct SRetailAllocProxy { T* _M_data; };
+-template <class T> struct CRetailVector {
+-    T* _M_start;
+-    T* _M_finish;
+-    SRetailAllocProxy<T> _M_end_of_storage;
+-    void push_back(const T& value);             // 0x004AD520
+-};
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up, Forward; };
+ class CTCDriverBase { public:
+     unsigned char _pad00[0x2c];
+-    CRetailVector< CIntelligentPointer<CThing> > Passengers;   // +0x2c
+-};
+-struct CTCGraphicAppearance {
+-    bool GetDummyObject(const CCharString& name, long zero1, unsigned long zero2, C3DVector* position, CRightHandedSet* orientation, float scale); // 0x004C08C0
++    std::vector<CIntelligentPointer<CThing> > Passengers;   // +0x2c
+ };
++namespace NGraphicAppearance { class CTCGraphicAppearance { public:
++    bool GetDummyObject(const CCharString& name, long zero1, unsigned long zero2, C3DVector& position, CRightHandedSet& orientation, float scale) const; // 0x004C08C0
++}; }
+ class CTCPhysicsBase { public:
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+@@ -68,10 +58,10 @@ class CThing { public:
+     unsigned char _pad44[0x5c - 0x44];
+     CTCDriverBase* PTCDriver;                   // +0x5c
+     CTCPhysicsBase* PhysicsTC;                  // +0x60
+-    CTCGraphicAppearance* PTCGraphicAppearance; // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance; // +0x64
+     const C3DVector& GetPos() const;       // 0x004C73D0
+     FABLE_FORCEINLINE CTCPhysicsBase* GetPhysics() const { return PhysicsTC; }
+-    FABLE_FORCEINLINE CTCGraphicAppearance* GetGraphicAppearance() const { return PTCGraphicAppearance; }
++    FABLE_FORCEINLINE NGraphicAppearance::CTCGraphicAppearance* GetGraphicAppearance() const { return PTCGraphicAppearance; }
+     CTCDriverBase* GetDriver() const
+     {
+         CTCDriverBase* driver = 0;
+@@ -80,7 +70,6 @@ class CThing { public:
+         return driver;
+     }
+ };
+-CThing* __fastcall CreatePhysicalBarrierThing(const C3DVector& start, const C3DVector& end, float radius);   // 0x007FD4B0
+ 
+ class CCreatureAction_DragonRoar { public:
+     virtual void v00();
+@@ -92,18 +81,19 @@ class CCreatureAction_DragonRoar { public:
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x007FD3D0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z (was ?SetLifetime@CTCDriverBase@@QAEXM@Z)
+-class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float); };
++class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float);
++    static CThing* __fastcall Create(const C3DVector& start, const C3DVector& end, float radius); };   // 0x007FD4B0
+ void CCreatureAction_DragonRoar::PerformAction()
+ {
+     C3DVector position = ((CThing*)PCreature.GetPItem())->GetPos();
+     CRightHandedSet orientation;
+     {
+         CCharString name("DRAGON_MOUTH_DUMMY");
+-        ((CThing*)PCreature.GetPItem())->GetGraphicAppearance()->GetDummyObject(name, 0, 0, &position, &orientation, 1.0f);
++        ((CThing*)PCreature.GetPItem())->GetGraphicAppearance()->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
+     }
+     position.Z = ((CThing*)PCreature.GetPItem())->GetPos().Z;
+     position += ((CThing*)PCreature.GetPItem())->GetPhysics()->GetFacing() * 2.0f;
+-    CThing* barrier = CreatePhysicalBarrierThing(position, ((CThing*)PCreature.GetPItem())->GetPos(), 2.0f);
++    CThing* barrier = CTCDPhysicalObstruction::Create(position, ((CThing*)PCreature.GetPItem())->GetPos(), 2.0f);
+     if (barrier) {
+         CTCDriverBase* driver = barrier->GetDriver();
+         reinterpret_cast<CTCDPhysicalObstruction*>(driver)->SetLifeTimeSeconds(3.0f);
+diff --git a/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp b/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp
+index dcf033d236..e9658aa35a 100644
+--- a/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp
+@@ -13,6 +13,10 @@
+ //          create @ 0x007FD4B0 (__fastcall), driver SetValue @ 0x007FD3D0, intelligent pointer @ 0x00A01B10 / 0x00A01B90 /
+ //          0x00A01C10, push_back @ 0x004AD520, CGameDefinitionManager::Get @ 0x0044C6B0, GetDefGlobalIndexFromName
+ //          @ 0x009AD410, thing create @ 0x0080C500 (__fastcall), SetOwner @ 0x0080CBF0. Globals: 1.5f 0x0125AADC, 2.5f 0x01241D68.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+@@ -27,10 +31,10 @@ struct CPhysicsBody {                                 // the thing's physics bod
+     VF10(0) VF10(1) VF10(2) VF10(3) VF10(4) VF10(5) VF10(6)
+     virtual C3DVector GetFacing() const;              // slot 70 (+0x118)
+ };
+-struct CTCGraphicAppearance {
+-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
+-                        CRightHandedSet* orientation, float scale);   // 0x004C08C0
+-};
++namespace NGraphicAppearance { class CTCGraphicAppearance { public:
++    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position,
++                        CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
++}; }
+ class CTCBase;
+ class CThing {
+ public:
+@@ -39,12 +43,12 @@ public:
+     unsigned char  _pad44[0x5c - 0x44];
+     CTCBase*       PTCDriver;                         // +0x5c (the cached driver component)
+     CPhysicsBody*  PhysicsBody;                       // +0x60
+-    CTCGraphicAppearance* GraphicAppearance;          // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* GraphicAppearance;          // +0x64
+     CPhysicsBody* GetPhysics() const { return PhysicsBody; }
+     const C3DVector& GetPos() const;             // 0x004C73D0
+     bool GetDummyObject(const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
+     {
+-        return GraphicAppearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
++        return GraphicAppearance->GetDummyObject(name, 0, 0, *position, *orientation, 1.0f);
+     }
+     FABLE_FORCEINLINE bool HasTC(long type) const
+     {
+@@ -53,25 +57,18 @@ public:
+         return false;
+     }
+ };
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++class CThing;
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointer<CThing>>, 12 bytes in retail
+-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    void push_back(const CIntelligentPointerThing& value);   // 0x004AD520
+-};
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ struct CTCDriverED {                                  // driver of interface 0xED (the obstruction)
+     unsigned char _pad00[0x2c];
+-    CIntelligentPointerVector IgnoredThings;          // +0x2c
++    std::vector<CIntelligentPointer<CThing> > IgnoredThings;          // +0x2c
+ };
+ struct CTCDriver41 {                                  // driver of interface 0x41
+ };
+-CThing* __fastcall CreateObstruction(const C3DVector* a, const C3DVector* b, float radius);   // 0x007FD4B0
+-CThing* __fastcall CreateThing(long defIndex, const C3DVector* position, const C3DVector* lookAt);   // 0x0080C500
+ class CDefinitionManager { public:
+     long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
+ };
+@@ -92,8 +89,10 @@ class CCreatureAction_SnapDragonFast : public CCreatureActionBase { public:
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z)
+ //   0x007FD3D0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z (was ?SetValue@CTCDriverED@@QAEXM@Z)
+-class CTCDExplosion { public: void SetThingAsImmune(CThing&); };
+-class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float); };
++class CTCDExplosion { public: void SetThingAsImmune(CThing&);
++    static CThing* __fastcall Create(long defIndex, const C3DVector& position, const C3DVector& lookAt); };   // 0x0080C500
++class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float);
++    static CThing* __fastcall Create(const C3DVector& start, const C3DVector& end, float radius); };   // 0x007FD4B0
+ void CCreatureAction_SnapDragonFast::PerformAction()
+ {
+     C3DVector mouth = GetCreature()->GetPos();
+@@ -102,17 +101,17 @@ void CCreatureAction_SnapDragonFast::PerformAction()
+     mouth.Z = GetCreature()->GetPos().Z;
+     C3DVector offset = GetCreature()->GetPhysics()->GetFacing() * 1.5f;
+     mouth += offset;
+-    CThing* obstruction = CreateObstruction(&mouth, &GetCreature()->GetPos(), 1.5f);
++    CThing* obstruction = CTCDPhysicalObstruction::Create(mouth, GetCreature()->GetPos(), 1.5f);
+     if (obstruction) {
+         CTCDriverED* driver = 0;
+         if (obstruction->HasTC(0xed))
+             driver = (CTCDriverED*)obstruction->PTCDriver;
+         reinterpret_cast<CTCDPhysicalObstruction*>(driver)->SetLifeTimeSeconds(1.5f);
+-        driver->IgnoredThings.push_back(CIntelligentPointerThing(GetCreature()));
++        driver->IgnoredThings.push_back(CIntelligentPointer<CThing>(GetCreature()));
+     }
+     long explosion = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
+     C3DVector position = mouth - GetCreature()->GetPhysics()->GetFacing() * 2.5f;
+-    CThing* bite = CreateThing(explosion, &position, &GetCreature()->GetPos());
++    CThing* bite = CTCDExplosion::Create(explosion, position, GetCreature()->GetPos());
+     if (bite) {
+         CTCDriver41* driver;
+         if (bite->HasTC(0x41))
+diff --git a/rebuild/src/compiled/00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp b/rebuild/src/compiled/00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp
+index e97d0bcfc6..a970f01998 100644
+--- a/rebuild/src/compiled/00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp
+@@ -8,6 +8,10 @@
+ //   +0x64; the 0xED driver's ignore list (vector<CIntelligentPointer<CThing>>) at +0x2c.
+ // Shape: the dummy lookup goes through an inline CThing wrapper (so the name temporary and GetPItem run before the six
+ //   pushes); operator* / operator- are the constructor forms.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+@@ -22,10 +26,10 @@ struct CPhysicsBody {                                 // the thing's physics bod
+     VF10(0) VF10(1) VF10(2) VF10(3) VF10(4) VF10(5) VF10(6)
+     virtual C3DVector GetFacing() const;              // slot 70 (+0x118)
+ };
+-struct CTCGraphicAppearance {
+-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
+-                        CRightHandedSet* orientation, float scale);   // 0x004C08C0
+-};
++namespace NGraphicAppearance { class CTCGraphicAppearance { public:
++    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position,
++                        CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
++}; }
+ class CTCBase;
+ class CThing {
+ public:
+@@ -34,12 +38,12 @@ public:
+     unsigned char  _pad44[0x5c - 0x44];
+     CTCBase*       PTCDriver;                         // +0x5c (the cached driver component)
+     CPhysicsBody*  PhysicsBody;                       // +0x60
+-    CTCGraphicAppearance* GraphicAppearance;          // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* GraphicAppearance;          // +0x64
+     CPhysicsBody* GetPhysics() const { return PhysicsBody; }
+     const C3DVector& GetPos() const;             // 0x004C73D0
+     bool GetDummyObject(const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
+     {
+-        return GraphicAppearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
++        return GraphicAppearance->GetDummyObject(name, 0, 0, *position, *orientation, 1.0f);
+     }
+     FABLE_FORCEINLINE bool HasTC(long type) const
+     {
+@@ -48,20 +52,15 @@ public:
+         return false;
+     }
+ };
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++class CThing;
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointer<CThing>>, 12 bytes in retail
+-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    void push_back(const CIntelligentPointerThing& value);   // 0x004AD520
+-};
++// The local CThing model has no base class, so the item is handed over by a cast (the shared body converts to the base).
++template<> inline CIntelligentPointer<CThing>::CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }   // 0x004A96F0
+ struct CTCDriverED {                                  // driver of interface 0xED (the obstruction)
+     unsigned char _pad00[0x2c];
+-    CIntelligentPointerVector IgnoredThings;          // +0x2c
++    std::vector<CIntelligentPointer<CThing> > IgnoredThings;          // +0x2c
+ };
+ struct CTCDriver41 {                                  // driver of interface 0x41
+ };
+@@ -103,7 +102,7 @@ void CCreatureAction_SnapDragon::PerformAction()
+         if (obstruction->HasTC(0xed))
+             driver = (CTCDriverED*)obstruction->PTCDriver;
+         reinterpret_cast<CTCDPhysicalObstruction*>(driver)->SetLifeTimeSeconds(1.5f);
+-        driver->IgnoredThings.push_back(CIntelligentPointerThing(GetCreature()));
++        driver->IgnoredThings.push_back(CIntelligentPointer<CThing>(GetCreature()));
+     }
+     long explosion = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
+     C3DVector position = mouth - GetCreature()->GetPhysics()->GetFacing() * 2.5f;
+diff --git a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp
+index c3dab9b656..48a5522af6 100644
+--- a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp
++++ b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp
+@@ -2,30 +2,255 @@
+ // Leaf: ?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ
+ // Identity: Own CBankFile::PostInitEntries009cfb70 trims SymbolCRCIndices; reserve009b4eb0, rangeinsert009b54e0, DeallocateMemory009b5fb0. PDB original CArray method and real STLport base templates.
+ // Layout: CArray inherits twelve-byte vector; each type and stride derived independently from own callers.
+-#include <new>
+-#include <stdlib.h>
+-#ifndef _MSC_VER
+-#define __declspec(x)
+-#endif
+-namespace std{
+-struct forward_iterator_tag{forward_iterator_tag(){}};
+-template<class A,class B>struct pair{A first;B second;pair(){}pair(const pair& x):first(x.first),second(x.second){}};
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(V p):_M_data(p){}};
+-template<class T,class A>class _Vector_base{public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;_Vector_base():_M_start(0),_M_finish(0),_M_end_of_storage(0){}~_Vector_base(){if(_M_start)free(_M_start);}};
+-template<class T>inline void swap(T& a,T& b){T temp=a;a=b;b=temp;}
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:
+-unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}
+-T* begin(){return this->_M_start;}T* end(){return this->_M_finish;}
+-__declspec(noinline) void reserve(unsigned int n){if(capacity()<n){unsigned int used=size();T* p=(T*)malloc(n*sizeof(T));for(unsigned int i=0;i<used;++i)new(p+i)T(this->_M_start[i]);if(this->_M_start)free(this->_M_start);this->_M_start=p;this->_M_finish=p+used;this->_M_end_of_storage._M_data=p+n;}}
+-// Stand-in for the range helper: this caller inserts only at end into sufficient reserved space; all input elements are read, tag untouched.
+-template<class Iter>__declspec(noinline) void _M_range_insert(T* position,Iter first,Iter last,const forward_iterator_tag&){for(;first!=last;++first,++this->_M_finish)new(this->_M_finish)T(*first);}
+-void insert(T* position,const T* first,const T* last){_M_range_insert(position,first,last,forward_iterator_tag());}
+-void swap(vector& other){std::swap(this->_M_start,other._M_start);std::swap(this->_M_finish,other._M_finish);std::swap(this->_M_end_of_storage._M_data,other._M_end_of_storage._M_data);}
+-};}
+-template<class T>class CArray:public std::vector<T>{public:
+-__declspec(noinline) void DeallocateMemory(){if(this->capacity()>0){for(T* p=this->begin();p!=this->end();++p)p->~T();this->_M_finish=this->_M_start;CArray<T>().swap(*this);}}
+-void DeallocateUnusedMemory(){if(this->capacity()>this->size()){CArray<T> temp;temp.reserve(this->size());temp.insert(temp.begin(),this->begin(),this->end());DeallocateMemory();this->swap(temp);}}
++// Model: the std text of the 0x009B54E0 row, whose _M_range_insert is visible here and called out of line; as are reserve and DeallocateMemory (the bodies of 0x009B4EB0 and 0x009B5FB0).
++#include "fable_compiler.h"
++extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
++extern "C" void __cdecl free(void* block);            // 0x00BFEA14
++
++inline void* operator new(unsigned int, void* p) { return p; }
++
++namespace std {
++struct __false_type { __false_type() { } };
++struct input_iterator_tag { input_iterator_tag() { } };
++struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
++struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
++struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
++
++template <class _T1, class _T2> struct pair {
++    _T1 first;
++    _T2 second;
++    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+ };
+-typedef std::pair<unsigned long,unsigned long> Element;
+-template void CArray<Element>::DeallocateUnusedMemory();
+\ No newline at end of file
++
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    allocator(const allocator&) { }
++    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
++};
++
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
++};
++
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                 // 0x009B2620
++    _ForwardIter __cur = __result;
++    for ( ; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
++                                                 const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
++
++template <class _BidirectionalIter1, class _BidirectionalIter2>
++__declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
++                                                                         _BidirectionalIter2 __result, const __false_type&)
++{                                                                                 // 0x009B2830
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
++                                 const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++
++template <class _InputIter, class _OutputIter>
++FABLE_FORCEINLINE _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
++{
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++
++template <class _InputIter, class _OutputIter>
++__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
++{                                                                                 // 0x009B3A10
++    return __copy_ptrs(__first, __last, __result, __false_type());
++}
++#pragma auto_inline(on)
++
++template <class _ForwardIterator>
++inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{
++    for ( ; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
++{
++    __destroy_aux(__first, __last, __false_type());
++}
++
++template <class _RandomAccessIterator, class _Distance>
++inline void distance(const _RandomAccessIterator& __first, const _RandomAccessIterator& __last, _Distance& __n)
++{
++    __n += __last - __first;
++}
++
++template <class _RandomAccessIterator, class _Distance>
++inline void advance(_RandomAccessIterator& __i, _Distance __n)
++{
++    __i += __n;
++}
++
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                          // +0x00
++    _Tp* _M_finish;                                         // +0x04
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
++    _Vector_base() : _M_start(0), _M_finish(0), _M_end_of_storage(_Alloc(), (_Tp*)0) { }
++    ~_Vector_base() { if (_M_start) free(_M_start); }
++};
++
++template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
++
++// Fidelity: scaffolding, not retail: the text of __uninitialized_copy, which this unit calls in _M_range_insert and expands in _M_allocate_and_copy.
++template <class _InputIter, class _ForwardIter>
++inline _ForwardIter __uninitialized_copy_expanded(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
++{
++    _ForwardIter __cur = __result;
++    for ( ; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    typedef _Tp* iterator;
++    typedef __false_type _IsPODType;
++    typedef __false_type _TrivialAss;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
++    iterator begin() { return this->_M_start; }
++    iterator end() { return this->_M_finish; }
++    template <class _ForwardIterator>
++    __declspec(noinline) pointer _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last)   // 0x009B27E0
++    {
++        pointer __result = this->_M_end_of_storage.allocate(__n);
++        __uninitialized_copy_expanded(__first, __last, __result, __false_type());
++        return __result;
++    }
++    __declspec(noinline) void reserve(size_type __n)        // 0x009B4EB0
++    {
++        if (capacity() < __n) {
++            const size_type __old_size = size();
++            pointer __tmp;
++            if (this->_M_start) {
++                __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
++                if (this->_M_start)
++                    free(this->_M_start);
++            } else {
++                __tmp = this->_M_end_of_storage.allocate(__n);
++            }
++            this->_M_start = __tmp;
++            this->_M_finish = __tmp + __old_size;
++            this->_M_end_of_storage._M_data = __tmp + __n;
++        }
++    }
++    template <class _InputIterator>
++    void insert(iterator __position, _InputIterator __first, _InputIterator __last)
++    {
++        _M_range_insert(__position, __first, __last, forward_iterator_tag());
++    }
++    void swap(vector& __x)
++    {
++        std::swap(this->_M_start, __x._M_start);
++        std::swap(this->_M_finish, __x._M_finish);
++        std::swap(this->_M_end_of_storage._M_data, __x._M_end_of_storage._M_data);
++    }
++
++    template <class _ForwardIterator>                      // 0x009B54E0, the body of that row
++    __declspec(noinline) void _M_range_insert(iterator __position, _ForwardIterator __first, _ForwardIterator __last,
++                         const forward_iterator_tag&)
++    {
++        if (__first != __last) {
++            size_type __n = 0;
++            distance(__first, __last, __n);
++
++            if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
++                const size_type __elems_after = this->_M_finish - __position;
++                pointer __old_finish = this->_M_finish;
++                if (__elems_after > __n) {
++                    __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
++                    this->_M_finish += __n;
++                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
++                    copy(__first, __last, __position);
++                } else {
++                    _ForwardIterator __mid = __first;
++                    advance(__mid, __elems_after);
++                    __uninitialized_copy(__mid, __last, this->_M_finish, _IsPODType());
++                    this->_M_finish += __n - __elems_after;
++                    __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
++                    this->_M_finish += __elems_after;
++                    copy(__first, __mid, __position);
++                }
++            } else {
++                const size_type __old_size = size();
++                const size_type __len = __old_size + (max)(__old_size, __n);
++                pointer __new_start = this->_M_end_of_storage.allocate(__len);
++                pointer __new_finish = __new_start;
++                __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, _IsPODType());
++                __new_finish = __uninitialized_copy(__first, __last, __new_finish, _IsPODType());
++                __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, _IsPODType());
++                _Destroy(this->_M_start, this->_M_finish);
++                this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++                this->_M_start = __new_start;
++                this->_M_finish = __new_finish;
++                this->_M_end_of_storage._M_data = __new_start + __len;
++            }
++        }
++    }
++};
++
++}
++
++template <class T> class CArray : public std::vector<T> {
++public:
++    __declspec(noinline) void DeallocateMemory()            // 0x009B5FB0
++    {
++        if (this->capacity() > 0) {
++            T* result = std::__copy(this->_M_finish, this->_M_finish, this->_M_start, std::random_access_iterator_tag(), (int*)0);   // clear()
++            this->_M_finish = result;
++            CArray<T>().swap(*this);
++        }
++    }
++    void DeallocateUnusedMemory()
++    {
++        if (this->capacity() > this->size()) {
++            CArray<T> temp;
++            temp.reserve(this->size());
++            temp.insert(temp.begin(), this->begin(), this->end());
++            DeallocateMemory();
++            this->swap(temp);
++        }
++    }
++};
++template void CArray<std::pair<unsigned long, unsigned long> >::DeallocateUnusedMemory();
+diff --git a/rebuild/src/compiled/00/9b/std_copy_009b3a10.cpp b/rebuild/src/compiled/00/9b/std_copy_009b3a10.cpp
+index 6aa9647b81..c2441035b7 100644
+--- a/rebuild/src/compiled/00/9b/std_copy_009b3a10.cpp
++++ b/rebuild/src/compiled/00/9b/std_copy_009b3a10.cpp
+@@ -1,7 +1,7 @@
+-// std::copy(const std::pair<unsigned long, unsigned long>* first, const std::pair<unsigned long, unsigned long>* last, std::pair<unsigned long, unsigned long>* result) -- STLport copy: __copy_ptrs and the random-access __copy inlined -- assign last - first elements forward, return the end of the output
+-// Leaf: ??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z
++// std::copy(std::pair<unsigned long, unsigned long>* first, std::pair<unsigned long, unsigned long>* last, std::pair<unsigned long, unsigned long>* result) -- STLport copy: __copy_ptrs and the random-access __copy inlined -- assign last - first elements forward, return the end of the output
++// Leaf: ??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009b3a10, 38 bytes, __fastcall (first in ecx, last in edx, result on the stack), `ret 4`.
+-// Identity (proven): bound (reloc_bindings) ??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z (three arguments: `ret 4`); its callers are the landed vector<pair<unsigned long, unsigned long> >::_M_range_insert 0x009B54E0 (twice).
++// Identity (proven): bound (reloc_bindings) ??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z (three arguments: `ret 4`); its callers are the landed vector<pair<unsigned long, unsigned long> >::_M_range_insert 0x009B54E0 (twice).
+ // Callees: none.
+ // Shape (family L045, the three-argument member of the family): the same loop as the __copy_ptrs rows; only the return
+ //   pops one stack argument.
+@@ -36,4 +36,4 @@ _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter _
+     return __copy_ptrs(__first, __last, __result, __false_type());
+ }
+ }
+-template std::pair<unsigned long, unsigned long>* __fastcall std::copy(const std::pair<unsigned long, unsigned long>*, const std::pair<unsigned long, unsigned long>*, std::pair<unsigned long, unsigned long>*);
+\ No newline at end of file
++template std::pair<unsigned long, unsigned long>* __fastcall std::copy(std::pair<unsigned long, unsigned long>*, std::pair<unsigned long, unsigned long>*, std::pair<unsigned long, unsigned long>*);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
+index 3d63ac2851..921a42db8b 100644
+--- a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
++++ b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b54e0.cpp
+@@ -1,8 +1,10 @@
+-// std::vector::_M_range_insert(pair* pos, const pair* first, const pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, unsigned long> >) STLport vector insert(pos, first, last) of 8-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
+-// Leaf: ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z
++// std::vector::_M_range_insert(pair* pos, pair* first, pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, unsigned long> >) STLport vector insert(pos, first, last) of 8-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
++// Leaf: ??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009B54E0, 400 bytes, thiscall `ret 10h` (pos, first, last, the tag reference).
+ //   Callers: the inline insert(pos, first, last) wrapper 0x009B6828 (jmp), 0x009B72E4 and 0x009B7B63. The catalog label
+ //   "Vector_InsertRange_8byte_Pair" is descriptive.
++// Identity: retail calls one __uninitialized_copy (0x009B2620) for the own elements (pair*) and for the inserted range, so the iterator of the range
++//   is pair* as well: CArray<pair>::DeallocateUnusedMemory 0x009B7B10 passes its own begin() and end().
+ // Callees: __uninitialized_copy(first, last, result, const __false_type&) @ 0x009B2620 (`__fastcall`, `ret 8`),
+ //   __copy_backward_ptrs(first, last, result, const __false_type&) @ 0x009B2830 (landed: element pair<unsigned long,
+ //   unsigned long>, the random-access __copy_backward inlined), copy(first, last, result) @ 0x009B3A10 (`__fastcall`,
+@@ -13,6 +15,7 @@
+ //   12-byte sibling 0x009B5310 and the landed CMapInfo instantiation 0x00519CD0). For this element VC7.1 kept
+ //   __copy_backward_ptrs and copy out of line instead of __copy_backward / __copy; each is a same-TU noinline body under
+ //   `auto_inline(off)` that never touches its tag, so every tag temporary is homed on the live `first` argument slot.
++#include "fable_compiler.h"
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+ 
+@@ -63,17 +66,24 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
+     return __cur;
+ }
+ 
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
++                                                 const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
++
+ template <class _BidirectionalIter1, class _BidirectionalIter2>
+ __declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+                                                                          _BidirectionalIter2 __result, const __false_type&)
+ {                                                                                 // 0x009B2830
+-    for (int __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+ }
+ 
+ template <class _InputIter, class _OutputIter>
+-_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result);   // landed row 0x009B3A10
++_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result);                     // 0x009B3A10
+ #pragma auto_inline(on)
+ 
+ template <class _ForwardIterator>
+@@ -161,6 +171,6 @@ public:
+ };
+ 
+ typedef pair<unsigned long, unsigned long> _HandlePair;
+-template void vector<_HandlePair>::_M_range_insert<const _HandlePair*>(_HandlePair*, const _HandlePair*, const _HandlePair*,
+-                                                                       const forward_iterator_tag&);
++template void vector<_HandlePair>::_M_range_insert<_HandlePair*>(_HandlePair*, _HandlePair*, _HandlePair*,
++                                                                 const forward_iterator_tag&);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+index 478c9dd63d..56498b5977 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindowToFront(CGuiWindow* window) -- insert the window at the head of the manager's doubly linked window list (+0xc20 head, +0xc1c tail; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00, length 64 bytes.
+-// Callees: none. Shape: the head re-read from `this` after every store through the window (no alias analysis), the empty test taken before the head store and resolved after it.
+-// The twin @ 0x00A65EC0 (the chunk's "AddWindow") links at the tail. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindowToFront(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindowToFront(CGuiWindow* window)
+-{
+-    window->PNextWindow = PFirstWindow;
+-    if (PFirstWindow)
+-        PFirstWindow->PPrevWindow = window;
+-    window->PPrevWindow = 0;
+-    CGuiWindow* first = PFirstWindow;
+-    PFirstWindow = window;
+-    if (!first)
+-        PLastWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk*) -- links a chunk at the tail of the chunk list
++// Leaf: ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+index be515689a9..66f7c5c0d3 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindow(CGuiWindow* window) -- append the window to the tail of the manager's doubly linked window list (+0xc1c tail, +0xc20 head; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0, length 64 bytes.
+-// Callees: none. Shape: the tail re-read from `this` after every store through the window (no alias analysis), the empty test taken before the tail store and resolved after it.
+-// The twin @ 0x00A65F00 links at the head instead. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindow(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindow(CGuiWindow* window)
+-{
+-    window->PPrevWindow = PLastWindow;
+-    if (PLastWindow)
+-        PLastWindow->PNextWindow = window;
+-    window->PNextWindow = 0;
+-    CGuiWindow* last = PLastWindow;
+-    PLastWindow = window;
+-    if (!last)
+-        PFirstWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk*) -- links a chunk at the head of the chunk list
++// Leaf: ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+index 91fb69d36a..f583eab932 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+@@ -1,48 +1,141 @@
+-// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- remove a free area and link it allocated.
+-// Native 0x00a66450, 250 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
++// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- hands out an area of the current chunk
++// Leaf: ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66450.
++// Unit: the chunk-list half of retail's CMemoryAllocatorFixedSize unit, in retail's order: RemoveChunkFromList 0x00A65E70, InsertChunkAtListHead 0x00A65EC0,
++//   InsertChunkAtListTail 0x00A65F00, DeleteChunk 0x00A66160, Deallocate 0x00A662A0, NewChunk 0x00A663D0, Allocate 0x00A66450. The other six rows include this file.
++// Names: Ego_r.pdb has all seven with the nested types CMemoryArea and CMemoryAreaChunk; the class, its two nested records and the protected methods stand in
++//   engine/CMemoryAllocatorFixedSize.h (opt-ins _CLASS and _CHUNKS).
++// Shape: retail calls the three list functions from Deallocate and Allocate (auto_inline off keeps the calls) but has the insertion expanded in NewChunk and the
++//   removal expanded in DeleteChunk; both are written out there.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
+ #include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID; };
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void* Allocate(unsigned long);
+-};
++#include "engine/CMemoryAllocator.h"
++extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
++extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+ #pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
++
++void CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk* chunk)      // 0x00A65E70
++{
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk* chunk)    // 0x00A65EC0
++{
++    chunk->PNextChunk = PFirstChunk;
++    if (PFirstChunk)
++        PFirstChunk->PPreviousChunk = chunk;
++    chunk->PPreviousChunk = 0;
++    CMemoryAreaChunk* first = PFirstChunk;
++    PFirstChunk = chunk;
++    if (!first)
++        PLastChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk* chunk)    // 0x00A65F00
++{
++    chunk->PPreviousChunk = PLastChunk;
++    if (PLastChunk)
++        PLastChunk->PNextChunk = chunk;
++    chunk->PNextChunk = 0;
++    CMemoryAreaChunk* last = PLastChunk;
++    PLastChunk = chunk;
++    if (!last)
++        PFirstChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)              // 0x00A66160: retail has the list removal expanded here
++{
++    if (PCurrentAllocatorChunk == chunk)
++        PCurrentAllocatorChunk = 0;
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
++}
++void CMemoryAllocatorFixedSize::Deallocate(void* p)                               // 0x00A662A0
++{
++    CMemoryArea* a = (CMemoryArea*)p - 1;
++    CMemoryAreaChunk* c = !a ? 0 : (CMemoryAreaChunk*)((char*)a - a->AreaID * StatAreaSize - ChunkHeaderSize);
++    if (a->PreviousAreaID != 255) {
++        a->GetPrevious(StatAreaSize)->SetNextAreaID(a->NextAreaID);
++    } else
++        c->PFirstAllocatedArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++    if (a->NextAreaID != 255)
++        a->GetNext(StatAreaSize)->SetPreviousAreaID(a->PreviousAreaID);
++    if (c->PFirstFreeArea) {
++        c->PFirstFreeArea->PreviousAreaID = a->AreaID;
++        a->NextAreaID = c->PFirstFreeArea->AreaID;
++    } else
++        a->NextAreaID = 255;
++    c->PFirstFreeArea = a;
++    --c->NoAllocatedAreas;
++    if (NoAreasPerChunk - c->NoAllocatedAreas == 1 && PFirstChunk != c) {
++        RemoveChunkFromList(c);
++        InsertChunkAtListHead(c);
++    }
++    if (c->NoAllocatedAreas == 0 && ++NoEmptyChunks > 1)
++        DeleteChunk(c);
++}
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::NewChunk()   // 0x00A663D0: the insertion at the head is expanded here
++{
++    void* mem;
++    if (InternalAlloc(ChunkSize, &mem)) {
++        CMemoryAreaChunk* chunk = CreateChunk(mem);
++        chunk->PNextChunk = PFirstChunk;
++        if (PFirstChunk)
++            PFirstChunk->PPreviousChunk = chunk;
++        chunk->PPreviousChunk = 0;
++        if (!PFirstChunk)
++            PLastChunk = chunk;
++        PFirstChunk = chunk;
++        ++NoEmptyChunks;
++        return chunk;
++    }
++    CMemoryAllocator::Get()->OnFailedAllocation();
++    return 0;
++}
++void* CMemoryAllocatorFixedSize::Allocate(unsigned long)                          // 0x00A66450
++{
++    if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++        PCurrentAllocatorChunk = PFirstChunk;
++        if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            NewChunk();
++            PCurrentAllocatorChunk = PFirstChunk;
++        }
++    }
++    CMemoryAreaChunk* c = PCurrentAllocatorChunk;
++    CMemoryArea* a = c->PFirstFreeArea;
++    long previous = c->NoAllocatedAreas;
++    if (a) {
++        c->PFirstFreeArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++        if (c->PFirstAllocatedArea) {
++            a->NextAreaID = c->PFirstAllocatedArea->AreaID;
++            c->PFirstAllocatedArea->PreviousAreaID = a->AreaID;
++        } else
++            a->NextAreaID = 255;
++        c->PFirstAllocatedArea = a;
++        ++c->NoAllocatedAreas;
++        a->PreviousAreaID = 255;
++        if (!previous)
++            --NoEmptyChunks;
++        if (NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            RemoveChunkFromList(PCurrentAllocatorChunk);
++            InsertChunkAtListTail(PCurrentAllocatorChunk);
++        }
++        PCurrentAllocatorChunk = PFirstChunk;
++        return a + 1;
++    }
++    return 0;
+ }
+-void* FixedSizeAllocator::Allocate(unsigned long) {
+- if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  PCurrentAllocatorChunk=PFirstChunk;
+-  if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-   NewChunk(); PCurrentAllocatorChunk=PFirstChunk;
+-  }
+- }
+- CMemoryAreaChunk* c=PCurrentAllocatorChunk;
+- CMemoryArea* a=c->PFirstFreeArea;
+- long previous=c->NoAllocatedAreas;
+- if (a) {
+- c->PFirstFreeArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if (c->PFirstAllocatedArea) {
+-  a->NextAreaID=c->PFirstAllocatedArea->AreaID;
+-  c->PFirstAllocatedArea->PreviousAreaID=a->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstAllocatedArea=a; ++c->NoAllocatedAreas; a->PreviousAreaID=255;
+- if (!previous) --NoEmptyChunks;
+- if (NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  UnlinkChunk(PCurrentAllocatorChunk); AppendChunk(PCurrentAllocatorChunk);
+- }
+- PCurrentAllocatorChunk=PFirstChunk;
+- return a+1;
+- }
+- return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+index 8cd075de5f..5a1a9d570b 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+@@ -1,37 +1,17 @@
+ // CMemoryAllocatorFixedSize::CreateChunk(void* mem) -- carve a chunk out of a raw heap block: align the header up to the allocator's alignment, clear it, then thread every area of the chunk onto the chunk's free list (each new area pushed at the head; area header = own index, next index, previous index, allocated flag; 0xFF ends a chain); returns the chunk
++// Leaf: ?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A661D0, length 137 bytes. No callees.
+ // Layout (PDB): CMemoryAllocatorBase Alignment +0xc14, AlignmentShift +0xc18; CMemoryAllocatorFixedSize StatAreaSize +0xc2c (the area stride,
+ //   as in the landed GetAllocatedArea 0x00A66100), ChunkHeaderSize +0xc30, NoAreasPerChunk +0xc34; CMemoryAreaChunk (0x18) as in DeleteChunk.
+ // Shape: the header address is `(mem + Alignment - 1) >> shift << shift`; the area's four header bytes are stored next, previous, own index,
+ //   flag (in that source order); the head's own index is read into the next byte through an if/else, and ebx doubles as the zero register.
+-struct CMemoryArea {
+-    unsigned char Index;                           // +0 the area's index within its chunk
+-    unsigned char NextIndex;                       // +1 next area on the free/allocated chain (0xFF = none)
+-    unsigned char PrevIndex;                       // +2 previous area on the chain
+-    unsigned char Allocated;                       // +3
+-};
+-struct CMemoryAreaChunk {
+-    void* ThisChunkMem;
+-    long NoAllocatedAreas;
+-    CMemoryAreaChunk* PNextChunk;
+-    CMemoryAreaChunk* PPreviousChunk;
+-    CMemoryArea* PFirstFreeArea;
+-    CMemoryArea* PFirstAllocatedArea;
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char _base[0xc14];                    // vptr + CPerformanceStats
+-    unsigned long Alignment;          // +0xc14
+-    unsigned long AlignmentShift;     // +0xc18
+-    CMemoryAreaChunk* PFirstChunk;
+-    CMemoryAreaChunk* PLastChunk;
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;
+-    unsigned long AreaSize;           // +0xc28 (PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24 above)
+-    unsigned long StatAreaSize;       // +0xc2c
+-    unsigned long ChunkHeaderSize;    // +0xc30
+-    unsigned long NoAreasPerChunk;    // +0xc34
+-    CMemoryAreaChunk* CreateChunk(void* mem);
+-};
+-CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
++#include "engine/CMemoryAllocatorFixedSize.h"
++
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+ {
+     CMemoryAreaChunk* chunk = (CMemoryAreaChunk*)((((unsigned long)mem + Alignment - 1) >> AlignmentShift) << AlignmentShift);
+     chunk->ThisChunkMem = mem;
+@@ -42,18 +22,18 @@ CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+     chunk->NoAllocatedAreas = 0;
+     CMemoryArea* area = (CMemoryArea*)((unsigned char*)chunk + ChunkHeaderSize);
+     for (unsigned long i = 0; i < NoAreasPerChunk; ++i) {
+-        area->NextIndex = 0xff;
+-        area->PrevIndex = 0xff;
+-        area->Index = (unsigned char)i;
+-        area->Allocated = 0;
++        area->NextAreaID = 0xff;
++        area->PreviousAreaID = 0xff;
++        area->AreaID = (unsigned char)i;
++        area->AllocatorID = 0;
+         if (chunk->PFirstFreeArea == 0)
+-            area->NextIndex = 0xff;
++            area->NextAreaID = 0xff;
+         else
+-            area->NextIndex = chunk->PFirstFreeArea->Index;
++            area->NextAreaID = chunk->PFirstFreeArea->AreaID;
+         if (chunk->PFirstFreeArea)
+-            chunk->PFirstFreeArea->PrevIndex = (unsigned char)i;
++            chunk->PFirstFreeArea->PreviousAreaID = (unsigned char)i;
+         chunk->PFirstFreeArea = area;
+         area = (CMemoryArea*)((unsigned char*)area + StatAreaSize);
+     }
+     return chunk;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+index d440eb90eb..e3e8d68f6c 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+@@ -1,51 +1,5 @@
+-// CMemoryAllocatorFixedSize::Deallocate(void*) -- return an area to its chunk free list.
+-// Native 0x00a662a0, 242 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
+-#include "fable_compiler.h"
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID;
+- FABLE_FORCEINLINE CMemoryArea* GetNext(unsigned long size) { return NextAreaID!=255 ? (CMemoryArea*)((char*)this+(NextAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE CMemoryArea* GetPrevious(unsigned long size) { return PreviousAreaID!=255 ? (CMemoryArea*)((char*)this+(PreviousAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE void SetNext(unsigned char id) { NextAreaID=id; }
+- FABLE_FORCEINLINE void SetPrevious(unsigned char id) { PreviousAreaID=id; }
+-};
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void Deallocate(void*);
+- void PrependChunk(CMemoryAreaChunk*); // 0x00a65ec0
+- void DeleteEmptyChunk(CMemoryAreaChunk*); // 0x00a66160
+-};
+-#pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
+-}
+-void FixedSizeAllocator::PrependChunk(CMemoryAreaChunk* c) {
+- c->PNextChunk=PFirstChunk; if(PFirstChunk) PFirstChunk->PPreviousChunk=c;
+- c->PPreviousChunk=0; CMemoryAreaChunk* oldFirst=PFirstChunk; PFirstChunk=c; if(!oldFirst) PLastChunk=c;
+-}
+-void FixedSizeAllocator::Deallocate(void* p) {
+- CMemoryArea* a=(CMemoryArea*)p-1;
+- CMemoryAreaChunk* c=!a ? 0 : (CMemoryAreaChunk*)((char*)a-a->AreaID*StatAreaSize-ChunkHeaderSize);
+- if(a->PreviousAreaID!=255) {
+-  a->GetPrevious(StatAreaSize)->SetNext(a->NextAreaID);
+- } else c->PFirstAllocatedArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if(a->NextAreaID!=255) {
+-  a->GetNext(StatAreaSize)->SetPrevious(a->PreviousAreaID);
+- }
+- if(c->PFirstFreeArea) {
+-  c->PFirstFreeArea->PreviousAreaID=a->AreaID;
+-  a->NextAreaID=c->PFirstFreeArea->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstFreeArea=a; --c->NoAllocatedAreas;
+- if(NoAreasPerChunk-c->NoAllocatedAreas==1 && PFirstChunk!=c) { UnlinkChunk(c); PrependChunk(c); }
+- if(c->NoAllocatedAreas==0 && ++NoEmptyChunks>1) DeleteEmptyChunk(c);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::Deallocate(void*) -- gives an area back to its chunk
++// Leaf: ?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A662A0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+index ef6f1d3d5e..44b831bade 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+@@ -1,30 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(SChunk* chunk) -- unlink a chunk from the allocator's doubly linked chunk list (+8 prev, +0xc next): the neighbours re-linked, then the head (+0xc1c) and tail (+0xc20) advanced when they pointed at it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70, length 80 bytes.
+-// Leaf: DeleteChunk
+-// Shape: no frame, the chunk in eax, `ret 4`.
+-struct SFixedChunk_00a65e70 {                      // a chunk of the fixed-size allocator: a doubly linked list (+8 prev, +0xc next), areas at +0x14
+-    unsigned char       _pad00[8];
+-    SFixedChunk_00a65e70* m_pPrev;                 // +0x08
+-    SFixedChunk_00a65e70* m_pNext;                 // +0x0c
+-    unsigned char       _pad10[4];
+-    unsigned char*      m_pFirstArea;              // +0x14
+-};
+-
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char       _pad00[0xc1c];
+-    SFixedChunk_00a65e70* m_pFirstChunk;           // +0xc1c
+-    SFixedChunk_00a65e70* m_pLastChunk;            // +0xc20
+-    void DeleteChunk(SFixedChunk_00a65e70* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(SFixedChunk_00a65e70* chunk)
+-{
+-    if (chunk->m_pPrev)
+-        chunk->m_pPrev->m_pNext = chunk->m_pNext;
+-    if (chunk->m_pNext)
+-        chunk->m_pNext->m_pPrev = chunk->m_pPrev;
+-    if (m_pFirstChunk == chunk)
+-        m_pFirstChunk = chunk->m_pPrev;
+-    if (m_pLastChunk == chunk)
+-        m_pLastChunk = chunk->m_pNext;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk*) -- unlinks a chunk from the chunk list
++// Leaf: ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+index 59c00a658e..b0660417ad 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+@@ -1,41 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk) -- retire one chunk: clear the current-allocation chunk if it is this one, unlink it from the doubly linked chunk list (head/tail advanced), and return its raw block to the process heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160, length 105 bytes.
+-// Callees: KERNEL32 GetProcessHeap (IAT 0x0143FD3C), HeapFree (IAT 0x0143FE8C) -- HeapFree(GetProcessHeap(), HEAP_NO_SERIALIZE, chunk->ThisChunkMem).
+-// Layout (PDB): CMemoryAreaChunk (fixed-size flavour, 0x18) ThisChunkMem +0, NoAllocatedAreas +4, PNextChunk +8, PPreviousChunk +0xc,
+-//   PFirstFreeArea +0x10, PFirstAllocatedArea +0x14; CMemoryAllocatorFixedSize PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24.
+-//   (engine/CMemoryAllocatorFixedSize.h is all padding for this range, so the PDB members are modelled locally.)
+-// Shape: member-first compares (`cmp [ecx+0C24h],eax`), the imports through their IAT slots (`__declspec(dllimport)`), `ret 4`.
+-extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
+-extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+-
+-struct CMemoryArea;
+-struct CMemoryAreaChunk {
+-    void*             ThisChunkMem;                // +0x00 the raw heap block the chunk was carved from
+-    long              NoAllocatedAreas;            // +0x04
+-    CMemoryAreaChunk* PNextChunk;                  // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;              // +0x0c
+-    CMemoryArea*      PFirstFreeArea;              // +0x10
+-    CMemoryArea*      PFirstAllocatedArea;         // +0x14
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char     _base[0xc1c];                // CMemoryAllocatorBase (vptr, CPerformanceStats, Alignment, AlignmentShift)
+-    CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+-    CMemoryAreaChunk* PLastChunk;                  // +0xc20
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;      // +0xc24
+-    void DeleteChunk(CMemoryAreaChunk* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)
+-{
+-    if (PCurrentAllocatorChunk == chunk)
+-        PCurrentAllocatorChunk = 0;
+-    if (chunk->PNextChunk)
+-        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
+-    if (chunk->PPreviousChunk)
+-        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
+-    if (PFirstChunk == chunk)
+-        PFirstChunk = chunk->PNextChunk;
+-    if (PLastChunk == chunk)
+-        PLastChunk = chunk->PPreviousChunk;
+-    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk*) -- unlinks a chunk and gives its block back to the process heap
++// Leaf: ?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+index bdd0c467d4..e624f7dee3 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+@@ -1,58 +1,5 @@
+-// CMemoryAllocatorFixedSize::NewChunk() -- allocate ChunkSize bytes from the OS, build a chunk in them and link it at the head of the chunk list as one more empty chunk; on failure poke the global memory manager's out-of-memory hook and return 0
+-// Leaf: NewChunk
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0, 122 bytes, plain `ret` (PDB ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ).
+-// Callees: CMemoryAllocatorFixedSize::InternalAlloc(unsigned long, void**) @ 0x00A65F40, CreateChunk(void*) @ 0x00A661D0,
+-//   the global memory manager (pointer @ 0x013CAA90) hook @ 0x009F1F00 (an empty `ret` in the retail build).
+-//   Caller: CMemoryAllocatorFixedSize::Allocate @ 0x00A66450 (landed, which names this NewChunk too).
+-// Layout: engine/CMemoryAllocatorFixedSize.h (PFirstChunk +0xc1c, PLastChunk +0xc20, ChunkSize +0xc38, NoEmptyChunks
+-//   +0xc48); the fixed-size CMemoryAreaChunk is the PDB's 24-byte record (PNextChunk +8, PPreviousChunk +0xc).
+-// Shape: `void* mem; if (InternalAlloc(ChunkSize, &mem)) { chunk = CreateChunk(mem); InsertChunkAtListHead(chunk);
+-//   ++NoEmptyChunks; return chunk; }` with the list insert inline (PFirstChunk re-read after each store); the out-of-
+-//   memory hook path returns 0 at the end.
+-// Naming (NF161, 2026-11-20, q4196): the global allocator 0x013CAA90 is the protected static ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+-//   (Ego_r.pdb / FableWin.pdb / Ego_d.pdb), reached through the public inline ?Get@CMemoryAllocator@@SIPAV1@XZ (FableWin.pdb / Ego_d.pdb) of
+-//   the shared engine/CMemoryAllocator.h; the out-of-memory hook 0x009F1F00 is ?OnFailedAllocation@CMemoryAllocator@@QAEXXZ (the header's VARIABLESIZE spelling, bound by
+-//   the landed 0x00A65720). Was ?OnOutOfMemory@CGlobalMemoryManager@@QAEXXZ on ?g_pGlobalMemoryManager@@3PAUCGlobalMemoryManager@@A.
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-
+-struct CMemoryAreaChunk {                               // CMemoryAllocatorFixedSize::CMemoryAreaChunk (24 bytes)
+-    void*             ThisChunkMem;                     // +0x00
+-    long              NoAllocatedAreas;                 // +0x04
+-    CMemoryAreaChunk* PNextChunk;                       // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;                   // +0x0c
+-    void*             PFirstFreeArea;                   // +0x10
+-    void*             PFirstAllocatedArea;              // +0x14
+-};
+-
+-#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+-#include "rebuild_abi.h"
+-#include "engine/CMemoryAllocator.h"   // NF161 (q4196): was the stand-in CGlobalMemoryManager + extern g_pGlobalMemoryManager
+-
+-struct CMemoryAllocatorFixedSizeChunks : CMemoryAllocatorFixedSize {
+-    unsigned long InternalAlloc(unsigned long size, void** mem);    // 0x00A65F40
+-    CMemoryAreaChunk* CreateChunk(void* mem);                        // 0x00A661D0
+-    void InsertChunkAtListHead(CMemoryAreaChunk* chunk)
+-    {
+-        chunk->PNextChunk = PFirstChunk;
+-        if (PFirstChunk)
+-            PFirstChunk->PPreviousChunk = chunk;
+-        chunk->PPreviousChunk = 0;
+-        if (!PFirstChunk)
+-            PLastChunk = chunk;
+-        PFirstChunk = chunk;
+-    }
+-    CMemoryAreaChunk* NewChunk();
+-};
+-
+-CMemoryAreaChunk* CMemoryAllocatorFixedSizeChunks::NewChunk()
+-{
+-    void* mem;
+-    if (InternalAlloc(ChunkSize, &mem)) {
+-        CMemoryAreaChunk* chunk = CreateChunk(mem);
+-        InsertChunkAtListHead(chunk);
+-        ++NoEmptyChunks;
+-        return chunk;
+-    }
+-    CMemoryAllocator::Get()->OnFailedAllocation();
+-    return 0;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::NewChunk() -- allocates a chunk and links it at the head
++// Leaf: ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/STL_fill_00a6b000.cpp b/rebuild/src/compiled/00/a6/STL_fill_00a6b000.cpp
+index 7a3252e65c..6c4526f76c 100644
+--- a/rebuild/src/compiled/00/a6/STL_fill_00a6b000.cpp
++++ b/rebuild/src/compiled/00/a6/STL_fill_00a6b000.cpp
+@@ -1,49 +1,17 @@
+-// std::fill(CIVCountedPointer<CLocalDetailPlacementGrid>* first, CIVCountedPointer<CLocalDetailPlacementGrid>* last, const CIVCountedPointer<CLocalDetailPlacementGrid>& val) -- assign val to every intrusive pointer of [first, last)
+-// Leaf: ??$fill@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B000, 66 bytes, `ret 4`: __fastcall (first ecx -> esi, last edx -> ebx,
+-//   the value reference on the stack -> edi).
+-// Caller: 0x00A6BDA8 (the local-detail placement-grid vector fill). Callees: the grid's virtual destroy (vtable slot 1)
+-//   when its intrusive reference count (+4) drops to zero.
+-// Label: the manifest's `_Fill<CIVCountedPointer<CLocalDetailPlacementGrid>*, ...>` is the Dinkumware spelling; STLport 4.6
+-//   `fill`. Same body as the landed std::fill<CDataBankTextEntry> @ 0x00A43890 (CIVCountedPointer::operator= inline).
+-class CIVCountedPointeeBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04 IVRefCount
+-};
+-
+-template <class T>
+-class CIVCountedPointer {
+-public:
+-    T* Object;                                  // +0x00
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            T* object = Object;
+-            if (object) {
+-                if (--object->m_count == 0)
+-                    object->Destroy();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CLocalDetailPlacementGrid : public CIVCountedPointeeBase {
+-};
+-
+-namespace std {
+-template <class _ForwardIter, class _Tp>
+-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-template void __fastcall fill(CIVCountedPointer<CLocalDetailPlacementGrid>*, CIVCountedPointer<CLocalDetailPlacementGrid>*,
+-                              const CIVCountedPointer<CLocalDetailPlacementGrid>&);
+-}   // namespace std
+\ No newline at end of file
++// std::fill<CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData> >(first, last, val) -- assign val to every counted pointer of [first, last)
++// Leaf: ??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B000, 66 bytes, `ret 4`: __fastcall (first ecx -> esi, last edx -> ebx, the value reference on the stack -> edi).
++// Identity: its one caller is vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert 0x00A6BCD0 (0x00A6BDA8); the element is the one of CPreallocTexturePool::Textures
++//   (Ego_r.pdb). The old element CLocalDetailPlacementGrid came from a propagated label.
++// Callees: the pointee's virtual destroy (vtable slot 1) when its reference count reaches zero. Body: stlport/fable_containers.h with engine/CIVCountedPointer.h.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/CIVCountedPointer.h"
++class CManagedTextureData;
++template void __fastcall std::fill(CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, const CIVCountedPointer<CManagedTextureData>&);
+diff --git a/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp b/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
+index e6c54a55ca..63cefbdc96 100644
+--- a/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
++++ b/rebuild/src/compiled/00/a8/STL_copyptrs_00a82ac0.cpp
+@@ -1,144 +1,17 @@
+-// std::__copy_ptrs(const CLineList* first, const CLineList* last, CLineList* result, const __false_type&) -- assign a range of lists of lines forward into existing lists (list operator= each), return the advanced result
+-// Leaf: ??$__copy_ptrs@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A82AC0, 47 bytes, `ret 8` (/Gr: first in ecx, last in edx;
+-//   result and the __false_type reference on the stack).
+-// Callees: list<C2DLineF>::operator= 0x00517720.
+-// Identity: element = list<C2DLineF> (CNavigationLayer::LineLists, Ego_r.pdb vector<list<C2DLineF> >). Callers: the
+-//   vector<list<C2DLineF> >::operator= at 0x00A83E18 / 0x00A83E48 (`__copy_ptrs(x.begin(), x.end() | x.begin() + size(),
+-//   _M_start, _TrivialAss())`, followed by the __destroy_aux 0x00A827D0 of this chunk). Catalog
+-//   "Vector_AssignUninit_DestroyElements" is descriptive.
+-// Shape: STLport 4.6 -- `__copy_ptrs(first, last, result, const __false_type&)` forwarding to the random-access
+-//   `__copy(first, last, result, random_access_iterator_tag(), (int*)0)`, both inline: `for (n = last - first; n > 0;
+-//   --n) { *result = *first; ++first; ++result; } return result;` (the source walked as result + (first - result)).
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }   // placement new (null test on the target)
+-
+-class C2DVector {
+-public:
+-    float X;                                                // +0
+-    float Y;                                                // +4
+-};
+-class C2DLineF {                                            // 16 bytes
+-public:
+-    C2DVector Start;                                        // +0x0
+-    C2DVector End;                                          // +0x8
+-};
+-
+-namespace std {
+-class __false_type { public: __false_type() { } };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp& reference; };
+-template <class _Tp> struct _Const_traits { typedef const _Tp& reference; };
+-
+-template <class _Tp, class _Traits>
+-struct _List_iterator : public _List_iterator_base {
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_node<_Tp> _Node;
+-    _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
+-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }   // the copy ctor of `iterator`
+-};
+-
+-template <class _Tp, class _Alloc>
+-class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef allocator<_Tp> allocator_type;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-    _List_base(const allocator_type&) : _M_node(allocator<_Node>(), (_List_node_base*)0)
+-    {
+-        _Node* __n = _M_node.allocate(1);
+-        __n->_M_next = __n;
+-        __n->_M_prev = __n;
+-        _M_node._M_data = __n;
+-    }
+-    ~_List_base();                                          // 0x005127A0 (clear, then free the sentinel)
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    typedef _List_base<_Tp, _Alloc> _Base;
+-    typedef typename _Base::allocator_type allocator_type;
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_iterator<_Tp, _Const_traits<_Tp> >    const_iterator;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+-    const_iterator begin() const { return const_iterator(this->_M_node._M_data->_M_next); }
+-    const_iterator end() const { return const_iterator(this->_M_node._M_data); }
+-    template <class _InputIter>
+-    void _M_insert_dispatch(iterator __pos, _InputIter __first, _InputIter __last, const __false_type&);   // 0x005152C0
+-    template <class _InputIter>
+-    void insert(iterator __pos, _InputIter __first, _InputIter __last) { _M_insert_dispatch(__pos, __first, __last, __false_type()); }
+-    list(const list<_Tp, _Alloc>& __x) : _List_base<_Tp, _Alloc>(__x.get_allocator()) { insert(begin(), __x.begin(), __x.end()); }
+-    list<_Tp, _Alloc>& operator=(const list<_Tp, _Alloc>& __x);   // 0x00517720
+-};
+-
+-template <class _T1, class _T2> class pair {
+-public:
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess {
+-public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef std::list<C2DLineF>                                    CLineList;            // 4 bytes (0x18-byte nodes)
+-typedef std::pair<unsigned __int64, CLineList>                 SSwitchableLineList;  // 16 bytes
+-typedef CKeyPairCompareLess<unsigned __int64, CLineList>        CSwitchableLineListLess;
+-
+-namespace std {
+-class random_access_iterator_tag { public: random_access_iterator_tag() { } };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                          const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template <class _InputIter, class _OutputIter>
+-_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template CLineList* __fastcall __copy_ptrs(const CLineList*, const CLineList*, CLineList*, const __false_type&);
+-}
+\ No newline at end of file
++// std::__copy_ptrs<const std::list<C2DLineF>*, std::list<C2DLineF>*>(first, last, result, const __false_type&) -- assign a range of lists of lines forward into existing lists
++// Leaf: ??$__copy_ptrs@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A82AC0, 47 bytes, `ret 8` (/Gr: first in ecx, last in edx; result and the __false_type reference on the stack).
++// Callees: list<C2DLineF>::operator= 0x00517720. Callers: vector<list<C2DLineF> >::operator= 0x00A83D70 (0x00A83E18, 0x00A83E48).
++// Identity: element = list<C2DLineF> (CNavigationLayer::LineLists, Ego_r.pdb vector<list<C2DLineF> >). Body: the shared stlport/fable_containers.h, as its unit mate
++//   std::fill<list<C2DLineF>*> 0x00A82620.
++#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
++#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C2DLineF.h"
++
++typedef std::list<C2DLineF> Lines;
++template Lines* __fastcall std::__copy_ptrs(const Lines*, const Lines*, Lines*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp b/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp
+index fe94cd346c..b4cf583272 100644
+--- a/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp
+@@ -6,108 +6,18 @@
+ //   list<C2DLineF> helpers __uninitialized_copy 0x00A82730, __destroy_aux 0x00A827D0, __copy_ptrs 0x00A82AC0.
+ // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the inline _M_allocate_and_copy / _M_clear), the three helpers above
+ //   (__fastcall first/last + result/tag on the stack).
+-// Shape: STLport 4.6 vector.c `operator=` verbatim; the tag-taking helpers are same-TU noinline stand-ins that never
+-//   read their tags, so the tags are homed on x's argument slot as in retail.
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-class C2DVector { public: float X, Y; };
+-class C2DLineF {                                           // 16 bytes
+-public:
+-    C2DVector Start;                                       // +0x0
+-    C2DVector End;                                         // +0x8
+-};
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    void* _M_node;                                         // +0x00 (4-byte STLport list: the sentinel pointer)
+-};
++// Shape: STLport 4.6 vector.c `operator=` of the shared stlport/fable_containers.h; the three helpers are __fastcall and called out of line.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/C2DLineF.h"
+ 
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{   // stand-in for 0x00A82730 (only the operator= is graded)
+-    for (; __first != __last; ++__first, ++__result)
+-        __result->_M_node = __first->_M_node;
+-    return __result;
+-}
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{   // stand-in for 0x00A827D0
+-    for (; __first != __last; ++__first)
+-        __first->_M_node = 0;
+-}
+-template <class _InputIter, class _OutputIter>
+-__declspec(noinline) _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+-{   // stand-in for 0x00A82AC0
+-    for (; __first != __last; ++__first, ++__result)
+-        __result->_M_node = __first->_M_node;
+-    return __result;
+-}
+-#pragma auto_inline(on)
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef const _Tp* const_pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+-    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);
+-protected:
+-    pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
+-    {
+-        pointer __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-};
+-template <class _Tp, class _Alloc>
+-vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
+-{
+-    if (&__x != this) {
+-        const size_type __xlen = __x.size();
+-        if (__xlen > capacity()) {
+-            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
+-            _M_clear();
+-            this->_M_start = __tmp;
+-            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
+-        }
+-        else if (size() >= __xlen) {
+-            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0, (pointer)this->_M_start, __false_type());
+-            _Destroy(__i, this->_M_finish);
+-        }
+-        else {
+-            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start, __false_type());
+-            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0, this->_M_finish, __false_type());
+-        }
+-        this->_M_finish = this->_M_start + __xlen;
+-    }
+-    return *this;
+-}
+-}
+-template class std::vector<std::list<C2DLineF> >;
+\ No newline at end of file
++typedef std::list<C2DLineF> Lines;
++template std::vector<Lines>& std::vector<Lines>::operator=(const std::vector<Lines>&);
+diff --git a/rebuild/src/compiled/00/f3/std_copybackwardptrs_00f37d30.cpp b/rebuild/src/compiled/00/f3/std_copybackwardptrs_00f37d30.cpp
+index 423087dbfc..9d348d1e8b 100644
+--- a/rebuild/src/compiled/00/f3/std_copybackwardptrs_00f37d30.cpp
++++ b/rebuild/src/compiled/00/f3/std_copybackwardptrs_00f37d30.cpp
+@@ -1,6 +1,7 @@
+-// std::__copy_backward_ptrs(iterator first, iterator last, iterator result) -- copy the range backward and return its new beginning.
+-// Leaf: ??$__copy_backward_ptrs@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+-// Identity: probable helper spelling; proven mutable element: own resource44 fillinsert00F381F0 and resize00F385A0 <- AllocResourceEntry00F372B0, hand953J101/J102 confirm. First row has three arguments; latter two also receive the trivial-assignment tag reference, as shown in their actual fill-insert callers.
++// std::__copy_backward_ptrs<CResourceEntry*, CResourceEntry*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: copy the range backward and return its new beginning.
++// Leaf: ??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
++// Identity: STLport 4.6 _algobase.h has two parameters here, <_BidirectionalIter1,_BidirectionalIter2>, and the one caller, vector<CResourceEntry>::_M_fill_insert 0x00F381F0 (0x00F3827E), binds this name.
++// The shared stlport/fable_containers.h has the same body, but VC7.1 does not expand its plain inline __copy_backward for this 44-byte record (25 bytes and a call); the loop is forced inline here.
+ // Layout: real PDB record fields/class keys and sizes40/44/44; shared CPixelFormat reused. No matching record header; outer classes supply actual nested naming scope only. Ordinary trivial assignment emits rep movsd per record.
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+@@ -12,6 +13,6 @@ class CGPUScratchBufferTextureManager{public:struct CResourceEntry{EResourceType
+ #ifndef _MSC_VER
+ #define __forceinline inline
+ #endif
+-namespace std{struct __false_type{};struct random_access_iterator_tag{};template<class Iter,class Out,class Distance>FABLE_FORCEINLINE Out __fastcall __copy_backward(Iter first,Iter last,Out result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n)*--result=*--last;return result;}template<class T>T* __fastcall __copy_backward_ptrs(T* first,T* last,T* result,const __false_type&){return __copy_backward(first,last,result,random_access_iterator_tag(),(int*)0);}}
++namespace std{struct __false_type{};struct random_access_iterator_tag{};template<class Iter,class Out,class Distance>FABLE_FORCEINLINE Out __fastcall __copy_backward(Iter first,Iter last,Out result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n)*--result=*--last;return result;}template<class I,class O>O __fastcall __copy_backward_ptrs(I first,I last,O result,const __false_type&){return __copy_backward(first,last,result,random_access_iterator_tag(),(int*)0);}}
+ typedef CGPUScratchBufferTextureManager::CResourceEntry Element;
+-template Element* __fastcall std::__copy_backward_ptrs<Element>(Element*,Element*,Element*,const std::__false_type&);
+\ No newline at end of file
++template Element* __fastcall std::__copy_backward_ptrs<Element*,Element*>(Element*,Element*,Element*,const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp b/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
+index d720afe1a3..a5034983eb 100644
+--- a/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
++++ b/rebuild/src/compiled/00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp
+@@ -55,6 +55,23 @@ public:
+     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+ };
+ template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++// Fidelity: scaffolding, not retail: the memberwise copy of 0x00F37970 written out, so that the two helpers below equal their homes
++// while the copy constructor itself stays opaque to _M_fill_insert (see Shape above).
++FABLE_FORCEINLINE void _Construct(CGPUScratchBufferTextureManager::CResourceEntry* __p, const CGPUScratchBufferTextureManager::CResourceEntry& __val)
++{
++    if (__p) {
++        __p->ResourceType = __val.ResourceType;
++        __p->Texture = __val.Texture;
++        __p->Surface = __val.Surface;
++        __p->PageIndex = __val.PageIndex;
++        __p->Dimensions = __val.Dimensions;
++        __p->NoLevels = __val.NoLevels;
++        __p->PixelFormat = __val.PixelFormat;
++        __p->MultiSampleType = __val.MultiSampleType;
++        __p->UseageFlags = __val.UseageFlags;
++        __p->MemoryPool = __val.MemoryPool;
++    }
++}
+ template <class _InputIter, class _ForwardIter>
+ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x00F37CC0
+ {
+@@ -77,7 +94,7 @@ inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const
+     return __uninitialized_fill_n(__first, __n, __x, __false_type());
+ }
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-inline _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
++FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+                                           const random_access_iterator_tag&, _Distance*)
+ {
+     for (_Distance __n = __last - __first; __n > 0; --__n)

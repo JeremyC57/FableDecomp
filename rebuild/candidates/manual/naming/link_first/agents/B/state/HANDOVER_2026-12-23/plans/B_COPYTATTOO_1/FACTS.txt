@@ -1,0 +1,7 @@
+B_COPYTATTOO_1 (00721f70 + 00768210), out of B_SH_MORPHS 2026-12-22; both wait.
+- 00721f70.cpp: matches, explicit instance of the shared __copy; IDENTICAL to the copy in 0071de20.
+- 00768210, row-local model (00768210.cpp): matches, its __copy copy is IDENTICAL to the home; gains an unreached 57-byte push_back copy (home 005b3325 has 56, size setting). FABLE_FORCEINLINE, an explicit instance and an out-of-class definition under optimize("s") do not change it.
+- 00768210 on the shared class (mk.py -> t.cpp; hdr.py is a header opt-out that is NOT needed for the match): matches; every tattoo-vector copy equals its home, three of which differ at HEAD.
+  Left: vector<ParticleAndEndPoints>::operator= 0076b1e0 (332 v home, reached through __copy 0076ba70; the home calls _Destroy(range), our copy expands it) is gained; 0076bd70 as at HEAD.
+  Needed: a declaration-only operator= opt-in, or _Destroy(range) called in that one instance.
+- 00721f70 cannot go alone: 00768210's own differing copy of it is called, and would clash with the respelt home.
