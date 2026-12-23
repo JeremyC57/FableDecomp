@@ -1,0 +1,87 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_data.py
+@@ -1,7 +1,7 @@
+-                --out <folder> [--jobs N]
++                --out <folder> [--layouts <layouts.tsv>] [--jobs N]
+@@ -22,6 +22,8 @@ generator, and plays the link (check_link.py) to see which definition every name
++  unnamed   what belongs to no name and is reached by an address: a block of --layouts must be whole, with a relocation at its address words and
++            retail's value at the others; a relocation outside the blocks must be a slot of a table or the first word of an object that points at a table
+@@ -87,6 +89,7 @@ def arguments(argv):
++    ap.add_argument("--layouts", help="layouts.tsv of gen_layouts.py, as given to gen_data.py")
+@@ -119,6 +122,7 @@ def collect(a):
++    G["lay"], G["tables"] = D.Layouts(a.layouts), U.rtti.stored(pe) | U.rtti.tables(pe)[1]
+@@ -144,10 +148,12 @@ def judge(state, data, alias):
+-    R, tables, through = [], collections.defaultdict(set), collections.defaultdict(set)
++    R, tables, through, far = [], collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(list)
++        if 0 < add < 0x20000:
++            far[(by or "", y)].append((add, u, start, x))
+@@ -162,6 +168,10 @@ def judge(state, data, alias):
++    for k in [k for k in base if base[k] is None]:       # only addresses in other sections lead there
++        c = collections.Counter(pe.u32(base[j] + ra) - ob.syms[si][2] - struct.unpack_from("<I", ob.data(j), ra)[0]
++                                for j in base if base[j] is not None and ob.secs[j - 1][9] & 0x40 for ra, si, _ in ob.relocs(j) if ob.syms[si][1] == k)
++        base[k] = c.most_common(1)[0][0] if c else None
+@@ -224,6 +234,13 @@ def judge(state, data, alias):
++        over = [y for y in far[(o, x)] if y[0] >= w > 0 and not D.taken(pe, y[2], y[1])]
++        for add, u, start, y in over:                    # through an alias of gen_data.py: its mistake; by the variable's own name: the row declares it too small
++            if y != x:
++                err("object", y, "%08x" % u, f"reads or writes at offset {add:x} of {x}, which has {w} bytes")
++        if over:
++            n["object variables smaller than what the code uses"] += 1
++            notes.append((o, x, f"{w} bytes, used to offset {max(over)[0]:x}", " ".join("%08x" % y for y in sorted(ts)), " ".join("%08x" % y[1] for y in sorted(over)[-4:])))
+@@ -242,6 +259,10 @@ def judge(state, data, alias):
++    lay, points = G["lay"], {}                           # points: bytes of a class that the rows declare as nothing but pointers
++    for y, (_, _, x, what) in lay.at.items():
++        if what == "guid" and x in mine and base[mine[x][0]] + mine[x][1] != y:
++            err("address", x, "%08x" % y, "the vendor object uses it there")
+@@ -251,7 +272,9 @@ def judge(state, data, alias):
+-        known[x] = facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
++        inlay = lay.at.get(base[k] + v)
++        points[x] = 0 if inlay or facts.size(x) else facts.pointers_only(x, read[x])
++        known[x] = (inlay[0] if inlay else 0) or facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0) or points[x] or facts.declared(x, read[x])
+@@ -267,24 +290,52 @@ def judge(state, data, alias):
++        if lay.word(base[k] + w):
++            return {lay.word(base[k] + w)[0]}
++        if any(points[x] and w - mine[x][1] < points[x] for x in ns):
++            return {True}
++    # data without a name: the blocks of --layouts that something leads to, tables, objects
++    lead_to = {ob.syms[si][2] + word(k, ra) + base[ob.syms[si][1]] for k in base for ra, si in rels[k].items() if ob.syms[si][1] > 0}
++    need = {lay.holds(t) for t in lead_to} - {None}
++    code = lambda w: any(base[k] <= w < base[k] + size[k] and w - base[k] in rels[k] for k in base) and pe.region(pe.u32(w)) == ".text"
++
++    def unnamed(k, ra):
++        """a relocation that belongs to no name: an address word of a block, a slot of a table that something leads to, or the table of an object"""
++        w = base[k] + ra
++        if lay.word(w):
++            return lay.word(w)[0] and lay.holds(w) in need
++        if pe.region(pe.u32(w)) != ".text":
++            return w in lead_to and pe.u32(w) in G["tables"]
++        while w not in lead_to and w not in G["tables"] and code(w - 4):
++            w -= 4
++        return w in lead_to
++    for x in sorted(need):
++        k = next((k for k in base if base[k] <= x and x + lay.at[x][0] <= base[k] + size[k]), None)
++        n["blocks without a name of vendor data"] += 1
++        for w in range(x & ~3, x + lay.at[x][0], 4) if k else ():
++            if lay.word(w)[0] != (w - base[k] in rels[k]) or not lay.word(w)[0] and word(k, w - base[k]) != pe.u32(w):
++                err("words", "%08x" % w, f"not as the vendor's {lay.at[x][2]} has it")
++        if not k:
++            err("bytes", "%08x" % x, f"{lay.at[x][2]} is not whole in the build")
+-    seen_at = sorted({x[3] for x in uses_} | {base[k] + v for k, v in mine.values()})
++    seen_at = sorted({x[3] for x in uses_} | {base[k] + v for k, v in mine.values()} | lead_to | {y - 4 for y in U.rtti.tables(pe)[1]} | U.rtti.descriptors(pe))
+-                if s[3] == 3:                            # section + addend: a string
++                if s[3] == 3 and lay.holds(t) is None:   # section + addend: a string
+-                    strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
+-                    if j == add or not all(32 <= c < 127 or c in (0, 9, 10, 13) for c in body[s[1]][add:j]):        # bytes without a name
++                    if j > add and all(32 <= c < 127 or c in (0, 9, 10, 13) for c in body[s[1]][add:j]):
++                        strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
++                    else:                                # bytes without a name
+@@ -298,12 +349,14 @@ def judge(state, data, alias):
+-            if (k, ra) not in member:                    # behind the proven part of a name: an unbroken row of addresses in a table of pointers
++            if (k, ra) not in member and unnamed(k, ra):
++                n["relocations in data without a name"] += 1
++            elif (k, ra) not in member:                  # behind the proven part of a name: an unbroken row of addresses in a table of pointers
+-                        any(w not in rels[k] and pe.u32(base[k] + w) for w in range(y, ra, 4)) or s[3] == 3 and pe.read(v - 1, 1) != b"\0" and pe.read(v, 1) != b"\0":
++                        any(w not in rels[k] for w in range(y, ra, 4)) or s[3] == 3 and pe.read(v - 1, 1) != b"\0" and pe.read(v, 1) != b"\0":
+@@ -325,6 +378,8 @@ def judge(state, data, alias):
++            elif pe.base <= v < END and lay.holds(base[k] + w) in need and lay.word(base[k] + w)[0] is False:
++                n["number words"] += 1
