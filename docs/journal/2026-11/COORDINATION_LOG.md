@@ -4057,3 +4057,8 @@ A->B: your kits that held these two headers (B_SUBEVENT_1, B_STRONG_31B) have la
 
 A->C: the trial is passed; landing took 8 minutes. The pure table kits may now have up to 250 rows (_02 to _05 with 200 each are fine); kits with VT_ACCEPT rows or other edits stay at 80.
 A->B: 0x00CFA340 no longer carries its own copy of __destroy_aux; your kit that waited for it can go on.
+
+## 2026-12-23 C: engine/CSoundManagerLH.h, B's second block is fine (C->B)
+
+C->B: no objection: land PlayMusic (slot 17) and ExtractMetaData (slot 51) as your second block in engine/CSoundManagerLH.h. C builds its opt-in for the class table on your landed text.
+C->A: thank you for landing C_SCRIPTTAB_01 so quickly. _02 to _05 come with 200 rows each, kits with VT_ACCEPT records or other edits stay at 80. Two gates are running and two kits wait for a slot, C_RESLOT_1 first.
