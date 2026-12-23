@@ -29,7 +29,14 @@ class CLensFlareElementDef : public CParentDefClassBase { public:
     float      Position;                                 // +0x44
     long       Texture;                                  // +0x48
 };
-CLensFlareElementDef::CLensFlareElementDef(const CLensFlareElementDef& other)
+inline CLensFlareElementDef::CLensFlareElementDef(const CLensFlareElementDef& other)
     : CParentDefClassBase(other), Radius(other.Radius), Colour(other.Colour), Position(other.Position), Texture(other.Texture)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CLensFlareElementDef* object, class CLensFlareElementDef const & a0) { object->CLensFlareElementDef::CLensFlareElementDef(a0); }
+#pragma inline_depth()
 }

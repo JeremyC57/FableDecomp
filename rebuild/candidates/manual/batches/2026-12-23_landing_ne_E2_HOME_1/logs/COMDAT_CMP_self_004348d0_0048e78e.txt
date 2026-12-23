@@ -1,0 +1,10 @@
+selection	2	2	same
+size	79	76	DIFF
+value	0	0	same
+bytes	a66bd11ea284c09608f3e20559bf8c7392c13a88	fca2bd86178493e8aeda0e8704e0848e1c0e6d48	DIFF
+relocs	4	4	DIFF
+  reloc	+c	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+  reloc	+2a	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+  reloc	+43	type 6	__real@3f800000
+  reloc	+4a	type 6	__real@00000000
+DIFFERENT

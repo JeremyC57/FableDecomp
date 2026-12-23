@@ -1,0 +1,8 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	792605c277272fb45743099e4ed80a9ab0c109d5	792605c277272fb45743099e4ed80a9ab0c109d5	same
+relocs	2	2	same
+  reloc	+12	type 20	??0?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
+  reloc	+1e	type 20	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+IDENTICAL

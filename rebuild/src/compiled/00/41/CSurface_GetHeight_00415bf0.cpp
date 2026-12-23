@@ -11,7 +11,13 @@
 #include "engine/C2DExtentsI.h"
 #include "engine/CSurface.h"
 
-unsigned long CSurface::GetHeight() const
+inline unsigned long CSurface::GetHeight() const
 {
     return GetDimensions().Y;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef unsigned long (CSurface::*FunctionPtr)() const;
+FunctionPtr AddressOfFunction() { return &CSurface::GetHeight; }
 }

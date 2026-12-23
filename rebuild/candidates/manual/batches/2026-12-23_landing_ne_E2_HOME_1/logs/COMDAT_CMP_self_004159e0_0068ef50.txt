@@ -1,0 +1,7 @@
+selection	2	2	same
+size	15	15	same
+value	0	0	same
+bytes	ee7db0d682998ecff60c0c9bbb9a0e579a1e9e89	ee7db0d682998ecff60c0c9bbb9a0e579a1e9e89	same
+relocs	1	1	same
+  reloc	+8	type 20	?AddData@CGameEvent@@QAEXJPBX@Z
+IDENTICAL

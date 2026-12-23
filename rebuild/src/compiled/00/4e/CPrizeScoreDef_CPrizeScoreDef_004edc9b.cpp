@@ -1,3 +1,4 @@
+// Leaf: ??0CPrizeScoreDef@@QAE@ABV0@@Z
 #pragma optimize("s", on)
 // CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef&) -- copy constructor: CDefClassBase copy, this vtable,
 // then Score and Mult copied.
@@ -19,7 +20,14 @@ class CPrizeScoreDef : public CDefClassBase { public:
     CPrizeScoreDef(const CPrizeScoreDef& other);
 };
 
-CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef& other)
+inline CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef& other)
     : CDefClassBase(other), Score(other.Score), Mult(other.Mult)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CPrizeScoreDef const & a0) { return new CPrizeScoreDef(a0); }
+#pragma inline_depth()
 }

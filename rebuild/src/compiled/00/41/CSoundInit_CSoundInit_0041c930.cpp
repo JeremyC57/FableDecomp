@@ -26,8 +26,15 @@ public:
     CSoundInit();
 };
 
-CSoundInit::CSoundInit()
+inline CSoundInit::CSoundInit()
     : Volume(1.0f), Pitch(1.0f), Pan(0.0f), NoPlays(1), GainFaderBits(0), PitchFaderBits(0), OverrideID(-1)
 {
     PlaybackType = SOUND_PLAYBACK_1;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CSoundInit(); }
+#pragma inline_depth()
 }

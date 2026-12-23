@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	24	DIFF
+value	0	0	same
+bytes	1525ae3f4bb19043b504b1c99426d733e45231ca	9e7a4190518a7d6e58e6da3a32cf390b88abf1db	DIFF
+relocs	1	0	DIFF
+  reloc	+8	type 20	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+DIFFERENT

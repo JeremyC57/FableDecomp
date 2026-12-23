@@ -54,7 +54,7 @@ class CEnginePrimitiveText : public CEnginePrimitive { public:
                          const CFontBank& font, const CRGBColour& colour, bool scaleIn3D, EEngineInterpolationSet interpolationSet);
 };
 
-CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVector& pos, float scale,
+inline CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVector& pos, float scale,
                                            const CWideString& text, const CFontBank& font,
                                            const CRGBColour& colour, bool scaleIn3D, EEngineInterpolationSet interpolationSet)
     : CEnginePrimitive(5, interpolationSet)              // ENGINE_PRIMITIVE_TEXT
@@ -65,4 +65,11 @@ CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVec
     , PFont(const_cast<CFontBank*>(&font))
     , ScaleIn3D(scaleIn3D)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, float a2, class CWideString const & a3, class CFontBank const & a4, class CRGBColour const & a5, bool a6, enum EEngineInterpolationSet a7) { return new CEnginePrimitiveText(a0, a1, a2, a3, a4, a5, a6, a7); }
+#pragma inline_depth()
 }

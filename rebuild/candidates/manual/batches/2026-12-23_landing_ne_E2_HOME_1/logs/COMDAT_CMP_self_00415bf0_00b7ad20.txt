@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	1525ae3f4bb19043b504b1c99426d733e45231ca	1525ae3f4bb19043b504b1c99426d733e45231ca	same
+relocs	1	1	same
+  reloc	+8	type 20	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+IDENTICAL

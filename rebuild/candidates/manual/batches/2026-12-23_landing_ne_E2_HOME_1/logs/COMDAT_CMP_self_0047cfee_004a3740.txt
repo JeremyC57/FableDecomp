@@ -1,0 +1,7 @@
+selection	2	2	same
+size	16	12	DIFF
+value	0	0	same
+bytes	9f8d31e5f6f0da3d52b146ac262829d7892f1e39	d1dc18f2de139a1546165763e9eaaee12e5ab884	DIFF
+relocs	1	1	DIFF
+  reloc	+4	type 20	?GetFrame@CWorld@@SIJXZ
+DIFFERENT

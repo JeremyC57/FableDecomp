@@ -1,3 +1,4 @@
+// Leaf: ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
 // CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString&) -- own vtable, Group default-built then assigned, GroupCRC = CRC of the group name
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E8F0, length 80 bytes.
 // Callees: CCharString::CCharString() @ 0x0099E4B0, CCharString::operator=(const CCharString&)
@@ -34,9 +35,16 @@ class CAnimFilterOfGroup { public:
     CAnimFilterOfGroup(const CCharString& name);
 };
 
-CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString& name)
+inline CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString& name)
     : Group()
 {
     Group = name;
     GroupCRC = CCRC::Calc(0, name.GetPString(), name.GetLength());
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CCharString const & a0) { return new CAnimFilterOfGroup(a0); }
+#pragma inline_depth()
 }

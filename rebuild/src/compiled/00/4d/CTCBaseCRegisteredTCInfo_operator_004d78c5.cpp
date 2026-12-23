@@ -25,10 +25,16 @@ public:
         CCharString Name;                                 // +0x8
     };
 };
-CTCBase::CRegisteredTCInfo& CTCBase::CRegisteredTCInfo::operator=(const CRegisteredTCInfo& other)
+inline CTCBase::CRegisteredTCInfo& CTCBase::CRegisteredTCInfo::operator=(const CRegisteredTCInfo& other)
 {
     AllocFunc = other.AllocFunc;
     DriverType = other.DriverType;
     Name = other.Name;
     return *this;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef class CTCBase::CRegisteredTCInfo & (CTCBase::CRegisteredTCInfo::*FunctionPtr)(class CTCBase::CRegisteredTCInfo const &);
+FunctionPtr AddressOfFunction() { return &CTCBase::CRegisteredTCInfo::operator=; }
 }

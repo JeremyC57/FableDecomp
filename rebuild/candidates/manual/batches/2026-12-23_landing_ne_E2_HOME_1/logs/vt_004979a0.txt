@@ -1,0 +1,3 @@
+004979a0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

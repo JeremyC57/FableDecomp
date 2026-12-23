@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	32	DIFF
+value	0	0	same
+bytes	233aac164b66e4bbf9e55ee67ada652d65c94516	22d0f7627c26fe87619b2c6fd3447d6150e9a837	DIFF
+relocs	1	1	DIFF
+  reloc	+1c	type 20	?Initialise@CPixelFormat@@QAEXJJJJ_N@Z
+DIFFERENT

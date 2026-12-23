@@ -19,7 +19,7 @@ class CFadeInFadeOutBase { public:
     float GetFadeInOutAlpha() const;
 };
 
-float CFadeInFadeOutBase::GetFadeInOutAlpha() const
+inline float CFadeInFadeOutBase::GetFadeInOutAlpha() const
 {
     if (m_fadingOut) {
         if (m_fadeOutDuration < DELTA_NOTIONAL_ZERO)
@@ -34,4 +34,10 @@ float CFadeInFadeOutBase::GetFadeInOutAlpha() const
     if (m_active)
         return 1.0f;
     return 0.0f;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef float (CFadeInFadeOutBase::*FunctionPtr)() const;
+FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::GetFadeInOutAlpha; }
 }

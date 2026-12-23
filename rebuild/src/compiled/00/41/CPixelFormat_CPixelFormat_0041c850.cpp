@@ -18,7 +18,14 @@ public:
     void Initialise(long rBits, long gBits, long bBits, long aBits, bool option);   // 0x009E3790 (fifth argument: meaning unproven)
     long FormatIndex;                                    // +0x00
 };
-CPixelFormat::CPixelFormat(long rBits, long gBits, long bBits, long aBits)
+inline CPixelFormat::CPixelFormat(long rBits, long gBits, long bBits, long aBits)
 {
     Initialise(rBits, gBits, bBits, aBits, false);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(long a0, long a1, long a2, long a3) { return new CPixelFormat(a0, a1, a2, a3); }
+#pragma inline_depth()
 }

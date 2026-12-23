@@ -1,0 +1,7 @@
+selection	2	2	same
+size	16	16	same
+value	0	0	same
+bytes	9f8d31e5f6f0da3d52b146ac262829d7892f1e39	9f8d31e5f6f0da3d52b146ac262829d7892f1e39	same
+relocs	1	1	same
+  reloc	+4	type 20	?GetFrame@CWorld@@SIJXZ
+IDENTICAL

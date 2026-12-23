@@ -1,0 +1,3 @@
+# leaf ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?OverlapsFootprint@@YA_NABVC3DVector@@PBVCTCPhysicsBase@@0ABM@Z

@@ -21,6 +21,13 @@ public:
 FABLE_STATIC_ASSERT(sizeof(CGameEvent) == sizeof(CGameEventLayout));
 FABLE_STATIC_ASSERT(offsetof(CGameEvent, Replacement) == offsetof(CGameEventLayout, Replacement));
 
-CGameEvent::CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false)
+inline CGameEvent::CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(long a0) { return new CGameEvent(a0); }
+#pragma inline_depth()
 }

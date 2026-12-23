@@ -19,8 +19,14 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCHaste.h"
 
-void CTCHaste::SetActionSpeedMultiplier(void* key, float multiplier)
+inline void CTCHaste::SetActionSpeedMultiplier(void* key, float multiplier)
 {
     Multipliers.insert(std::map<void*, float>::value_type(key, multiplier));
     UpdateActionSpeedMultiplier();
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CTCHaste::*FunctionPtr)(void *, float);
+FunctionPtr AddressOfFunction() { return &CTCHaste::SetActionSpeedMultiplier; }
 }

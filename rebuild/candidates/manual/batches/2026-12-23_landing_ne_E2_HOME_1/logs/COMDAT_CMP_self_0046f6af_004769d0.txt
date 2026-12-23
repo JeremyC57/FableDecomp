@@ -1,0 +1,7 @@
+selection	2	2	same
+size	45	48	DIFF
+value	0	0	same
+bytes	2d14662e2561f4c2eee26e3330a72e355a1c1669	9e4040bfe03485436989caef8b9b1590e94d50f1	DIFF
+relocs	1	1	DIFF
+  reloc	+a	type 20	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+DIFFERENT
