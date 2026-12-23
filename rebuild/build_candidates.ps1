@@ -129671,7 +129671,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00afe480'
-        Module = '_global'
+        Module = 'NParticleEngine::CPSCRenderSprite'
         Source = '00/af/global_GetNameSpriteRenderer_00afe480.cpp'
         TestSource = '00/af/global_GetNameSpriteRenderer_00afe480_test.cpp'
         PassPattern = '00afe480_TEST PASS'

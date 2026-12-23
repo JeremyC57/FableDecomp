@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	007f5070	standin	->	agree_pdb	1	?FrameUpdate@CTCStockItem@@UAEXXZ
+MOVE	00af29c0	agree_unverified	->	agree_pdb	1	?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z
+MOVE	00af29d0	agree_unverified	->	agree_pdb	1	?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+MOVE	00afe480	standin	->	agree_pdb	1	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b1b810	agree_unverified	->	agree_pdb	1	?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+MOVE	00b1ba10	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b1d790	split_unknown	->	agree_std	1	?PoolDecal@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@AAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z
+MOVE	00b1db00	agree_unverified	->	agree_pdb	1	?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

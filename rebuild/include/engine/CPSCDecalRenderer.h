@@ -77,6 +77,16 @@ public:
     virtual CCharString GetGUIName() const;
     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
 #endif
+#ifdef FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
+    // Opt-in (row 0x00B1DFD0, which emits the vftable 0x012A09BC): the destructor and the overrides of the slots 9, 23 and 28 that no other opt-in declares.
+    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
+    // With FABLE_RETAIL_CPSCDECALRENDERER_ALLOC and _ADDTOBOUNDINGSPHERE every override of the table is declared.
+    virtual ~CPSCDecalRenderer();                                        //  0 0x00B1FFA0 (deleting); 0x00B1FFC0
+    virtual void Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, bool& alive);   //  9 0x00B1DB00
+    virtual bool GetDecalLifeSecs(float& life_secs);                     // 23 0x00B1FF70
+    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
+                            CEnginePrimitiveHandle& handle);             // 28 0x00B1B710
+#endif
     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
                                    const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& handle);

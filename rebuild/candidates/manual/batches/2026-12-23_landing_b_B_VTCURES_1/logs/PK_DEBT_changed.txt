@@ -1,0 +1,8 @@
+004dc737 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+004dc737 no-home debt copy changed: ??_GCTCStockItem@@UAEPAXI@Z
+00afb7c0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00afb7c0 no-home debt copy changed: ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+00b012e0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00b012e0 no-home debt copy changed: ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+00b1dfd0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00b1dfd0 no-home debt copy changed: ??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z

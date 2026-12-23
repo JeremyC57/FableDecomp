@@ -1,0 +1,25 @@
+addr       parity           behav  name
+004dc737   RELOCATION_MATCH PASS   CTCStockItem
+00afb7c0   RELOCATION_MATCH PASS   CPSCRenderSprite
+00b1ba10   RELOCATION_MATCH PASS   WriteBinary
+
+WINS: 3
+  004dc737 RELOCATION_MATCH CTCStockItem::??0CTCStockItem@@QAE@AAVCThing@@@Z
+  00afb7c0 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::??0CPSCRenderSprite@NParticleEngine@@QAE@XZ
+  00b1ba10 RELOCATION_MATCH NParticleEngine::CPSCDecalRenderer::?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+addr       parity           behav  name
+00af29c0   MATCH            PASS   StartUpdate
+00b012e0   RELOCATION_MATCH PASS   CPSCRenderMesh
+00b1db00   RELOCATION_MATCH PASS   Update
+
+WINS: 3
+  00af29c0 MATCH NParticleEngine::CPSCBase::?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z
+  00b012e0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::??0CPSCRenderMesh@NParticleEngine@@QAE@XZ
+  00b1db00 RELOCATION_MATCH NParticleEngine::CPSCDecalRenderer::?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+addr       parity           behav  name
+00af29d0   MATCH            PASS   Update
+00b1b810   MATCH            PASS   DatabaseCopy
+
+WINS: 2
+  00af29d0 MATCH NParticleEngine::CPSCBase::?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+  00b1b810 MATCH NParticleEngine::CPSCDecalRenderer::?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z

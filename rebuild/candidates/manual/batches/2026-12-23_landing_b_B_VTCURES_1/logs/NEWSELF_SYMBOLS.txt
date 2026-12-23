@@ -1,0 +1,11 @@
+??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ
+??0CPSCRenderMesh@NParticleEngine@@QAE@XZ
+??0CPSCRenderSprite@NParticleEngine@@QAE@XZ
+??0CTCStockItem@@QAE@AAVCThing@@@Z
+?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+?FrameUpdate@CTCStockItem@@UAEXXZ
+?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z
+?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z

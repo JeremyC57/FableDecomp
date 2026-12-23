@@ -2027,7 +2027,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@	01271bac	007f06d0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@	01271a64	007f06d0
 ?ReturnToDesiredPos@CTCKrakenTentacle@@AAEX_N@Z	007f0f40	007f15d0
-?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0	007f5070
 ??$GetSubDef@VCSoundAtmospheresDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
 ??_7CTCTargetingBase@@6B@	01271e74	007f58e0
 ?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z	007ea960	007f59c0
@@ -4873,8 +4872,6 @@ __wcsupr	00f3fb8a	00557a10
 ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z	00accbf0	00acd840
 ??0?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	00ad4210	00ad77f0
 ??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	00ad3a10	00ad77f0
-?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z	00af5690	00b1db00
-?PoolDecal@CPSCDecalRenderer@@QAE_NPAVCParticleSystem@@AAU?$_List_iterator@PAUCDecal@@@@@Z	00b1d790	00b1db00
 ??0CBankFileAsync@@QAE@XZ	009d5f80	00b423f0
 ??_7CEngineWorldMap@@6B@	012a1f50	00b423f0
 ?SetIsStaticMap@CBankFileAsync@@QAEX_N@Z	009d5230	00b423f0
@@ -47498,3 +47495,12 @@ __ehhandler$??0CFloatReverbEngine@@QAE@XZ	0121671e	00c6afc0
 __ehhandler$??1CSalOpenALReverb@@UAE@XZ	01216738	00c71cf0
 ??3CCodaObjectBase@@SAXPAX@Z	00c33100	01216230
 ?IsPlaying@CMovie@NUISystem@@UAE_NXZ	00548520	00548520
+?FrameUpdate@CTCStockItem@@UAEXXZ	007f5070	007f5070
+?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z	00af29c0	00af29c0
+?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00af29d0	00af29d0
+?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00afe480	00afe480
+?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b1b810	00b1b810
+?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b1ba10	00b1ba10
+?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00b1db00	00b1db00
+?PoolDecal@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@AAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	00b1d790	00b1db00
+?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z	00af5690	00b1db00

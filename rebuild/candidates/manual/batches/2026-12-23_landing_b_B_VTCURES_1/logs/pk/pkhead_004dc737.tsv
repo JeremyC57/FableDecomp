@@ -1,0 +1,6 @@
+# leaf ??0CTCStockItem@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CIVCountedPointer@@QAE@XZ
+NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	28	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOHOME_NEQ	NOHOME_NEQ	004de431	nohome	pickany	38	28	n	y	??_GCTCStockItem@@UAEPAXI@Z

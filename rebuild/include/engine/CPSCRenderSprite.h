@@ -66,6 +66,15 @@ public:
     virtual void DatabaseCopy(const CPSCBase&);
     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
 #endif
+#ifdef FABLE_RETAIL_CPSCRENDERSPRITE_OVERRIDES
+    // Opt-in (row 0x00AFB7C0, which emits the vftable 0x0129F67C): the destructor and the overrides of the slots 17 and 28 that no other opt-in declares.
+    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
+    // With FABLE_RETAIL_CPSCRENDERSPRITE_ALLOC and _BOUNDING_PASS24 every override of the table is declared.
+    virtual ~CPSCRenderSprite();                                         //  0 0x00AFE5A0 (deleting); 0x00AFBBD0
+    virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 17 0x00AFBCE0
+    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
+                            CEnginePrimitiveHandle& handle);             // 28 0x00AF9310
+#endif
     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
                                    const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& handle);

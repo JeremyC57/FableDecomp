@@ -1,96 +1,89 @@
-// NParticleEngine::CPSCDecalRenderer::Update(CParticleSystem*, float, bool&) -- age the particle system's decals: give fresh decals their life (or pool them into an existing one), delete expired and inactive decals, reset a decal's collision state on its update tick, and report whether any decal is still alive
-// Leaf: ?Update@CPSCDecalRenderer
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1DB00, 219 bytes (+ int3 padding; `ret 0Ch`).
-// Callees: the update-rate query 0x00AEA9F0 (a long; manifest "GFGetPreMainMemoryUsed" is propagated), CPSCDecalRenderer::
-//   PoolDecal(CParticleSystem*, iterator&) 0x00B1D790, CParticleSystem::DeleteDecal(iterator&) 0x00AF5690 (the next iterator
-//   returned through the hidden pointer); __ftol2 0x00BFEA70.
-// Layout: Ego_r.pdb CPSCDecalRenderer {DecalLifeSecs +0xc, PoolingEnable bit 4 of +0x34}; CParticleSystem Decals
-//   (list<CDecal*>, a 4-byte STLport header pointer) at retail +0x20; CDecal {Lifetimer +0x28, MaxLife +0x30, SizeFactor[2]
-//   +0x38, AlphaFactor[2] +0x40, UpdateTimer +0x4c, Active / SizeCollisionThisFrame / AlphaCollisionThisFrame bits 0-2 of
-//   +0x58} at retail offsets.
-// Shape: the decal life in frames is a long local; the walk's iterator lives in the dead system-argument slot; the three
-//   `it = DeleteDecal(it)` exits share one call site (each with its own temporary slot for the hidden result).
-struct CDecal;
-template <class T> struct _List_node {
-    _List_node* _M_next;
-    _List_node* _M_prev;
-    T           _M_data;                           // +0x08
-};
-template <class T> struct _List_iterator {
-    _List_node<T>* _M_node;
-    _List_iterator(_List_node<T>* n) : _M_node(n) { }
-    T& operator*() const { return _M_node->_M_data; }
-    void operator++() { _M_node = _M_node->_M_next; }
-};
-typedef _List_iterator<CDecal*> CDecalIterator;
-struct CDecal {
-    void*         __vftable;                       // +0x00
-    unsigned char _pad04[0x24];                    // Position, RHSet
-    long          Lifetimer;                       // +0x28
-    float         CreationTime;                    // +0x2c
-    long          MaxLife;                         // +0x30
-    unsigned char FlickerIndex;                    // +0x34
-    unsigned char FlickerTimeOffset;               // +0x35
-    float         SizeFactor[2];                   // +0x38
-    float         AlphaFactor[2];                  // +0x40
-    float         GraphicFrame;                    // +0x48
-    long          UpdateTimer;                     // +0x4c
-    float         MinLife;                         // +0x50
-    float         MinSize;                         // +0x54
-    bool          Active : 1;                      // +0x58 bit 0
-    bool          SizeCollisionThisFrame : 1;      // +0x58 bit 1
-    bool          AlphaCollisionThisFrame : 1;     // +0x58 bit 2
-    bool          LandscapeOnlyDecal : 1;          // +0x58 bit 3
-};
-class CParticleSystem {
-public:
-    unsigned char           _pad00[0x20];
-    _List_node<CDecal*>*    Decals;                // +0x20 list<CDecal*> header node
-    CDecalIterator DeleteDecal(CDecalIterator& it);   // 0x00AF5690
-};
-namespace NParticleEngine { long __fastcall GetTickRate(); }   // 0x00AEA9F0, FableWin.pdb ?GetTickRate@NParticleEngine@@YIJXZ
-class CPSCDecalRenderer {
-public:
-    void*         __vftable;                       // +0x00
-    unsigned char _pad04[8];
-    float         DecalLifeSecs;                   // +0x0c
-    unsigned char _pad10[0x24];
-    unsigned char AlphaFadeEnable : 1;             // +0x34 bit 0
-    unsigned char SizeFadeEnable : 1;              // +0x34 bit 1
-    unsigned char ForceAnimationTime : 1;          // +0x34 bit 2
-    unsigned char FlickerEnable : 1;               // +0x34 bit 3
-    unsigned char PoolingEnable : 1;               // +0x34 bit 4
-    bool PoolDecal(CParticleSystem* system, CDecalIterator& it);   // 0x00B1D790
-    void Update(CParticleSystem* system, float timeDelta, bool& anyAlive);
-};
+// NParticleEngine::CPSCDecalRenderer::Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long,unsigned long>&, bool&) -- age the particle system's decals: give fresh decals their life (or pool them into an existing one), delete expired and inactive decals, reset a decal's collision state on its update tick, and report whether any decal is still alive
+// Leaf: ?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1DB00, 219 bytes (+ int3 padding; `ret 0Ch`). Slot 9 of the vftable 0x012A09BC, its only reference.
+// Name: Ego_r.pdb + FableWin.pdb. Was ?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z over local models of the four classes (the unread second parameter taken for a float).
+// Shape: FableWin.pdb's /Od body 0x02F57730, statement for statement. The CDecal members (GetMaxLife, SetMaxLife, IsActive, GetLifetimer, Update, IncrementLifetimer) are expanded.
+// Callees: NParticleEngine::GetTickRate 0x00AEA9F0, PoolDecal 0x00B1D790, CParticleSystem::DeleteDecal 0x00AF5690 (hidden result pointer), _ftol2 0x00BFEA70.
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_GETDECALLIST
+#define FABLE_RETAIL_CDECAL
+#define FABLE_RETAIL_CDECAL_PREPARE
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+#define FABLE_RETAIL_CDECAL_ISACTIVE_MAXLIFE
+#define FABLE_RETAIL_CDECAL_GETSIZEFACTOR_NOARG
+#define FABLE_RETAIL_CDECAL_POOLING
+#define FABLE_RETAIL_CDECAL_UPDATE
+#define FABLE_RETAIL_CPSCDECALRENDERER_DECALCOLLIDES
+#define FABLE_RETAIL_CPSCDECALRENDERER_POOLDECAL
+#define FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
+#define FABLE_RETAIL_CDECAL_AGE
+#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPSCDecalRenderer.h"
+#include "engine/CDecal.h"
+#include "engine/CParticleSystem.h"
+#include "engine/CParticleEmitterManager.h"
 
-void CPSCDecalRenderer::Update(CParticleSystem* system, float timeDelta, bool& anyAlive)
+namespace NParticleEngine {
+
+long FABLE_FASTCALL GetTickRate();   // 0x00AEA9F0 ?GetTickRate@NParticleEngine@@YIJXZ
+
+void CPSCDecalRenderer::Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool& alive)
 {
-    long lifeFrames = (long)(NParticleEngine::GetTickRate() * DecalLifeSecs);
-    for (CDecalIterator it(system->Decals->_M_next); it._M_node != system->Decals; ) {
-        CDecal* decal = *it;
-        if (decal->MaxLife < 0) {
-            if (PoolingEnable && PoolDecal(system, it)) {
-                it = system->DeleteDecal(it);
+    const long max_life = (long)(GetTickRate() * DecalLifeSecs);
+    for (std::list<CDecal*>::iterator it_decal = system.GetDecalList().begin(); it_decal != system.GetDecalList().end(); ) {
+        CDecal* decal = *it_decal;
+        if (decal->GetMaxLife() < 0) {
+            if (PoolingEnable && PoolDecal(system, it_decal)) {
+                it_decal = system.DeleteDecal(it_decal);
                 continue;
             }
-            decal->MaxLife = lifeFrames;
+            decal->SetMaxLife(max_life);
         }
-        if (decal->MaxLife > -1 && decal->Active) {
-            if (decal->Lifetimer >= decal->MaxLife) {
-                it = system->DeleteDecal(it);
+        if (decal->IsActive()) {
+            if (decal->GetLifetimer() >= decal->GetMaxLife()) {
+                it_decal = system.DeleteDecal(it_decal);
                 continue;
             }
-            if (decal->UpdateTimer == decal->Lifetimer) {
-                decal->AlphaFactor[1] = decal->AlphaFactor[0];
-                decal->SizeFactor[1] = decal->SizeFactor[0];
-                decal->SizeCollisionThisFrame = false;
-                decal->AlphaCollisionThisFrame = false;
-            }
-            ++decal->Lifetimer;
-            ++it;
-            anyAlive = true;
+            decal->Update();
+            decal->IncrementLifetimer();
+            ++it_decal;
+            alive = true;
         } else
-            it = system->DeleteDecal(it);
+            it_decal = system.DeleteDecal(it_decal);
     }
+}
+
 }

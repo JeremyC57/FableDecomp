@@ -1,0 +1,46 @@
+004dc737	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+004dc737	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+004dc737	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	listed: unbooked, unreached
+004dc737	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+004dc737	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+004dc737	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	listed: unbooked, unreached
+004dc737	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+004dc737	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+004dc737	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+004dc737	??_GCTCStockItem@@UAEPAXI@Z	booked addr EQ (004de431, reached)
+007f5070	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	listed: unbooked, unreached
+007f5070	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	listed: unbooked, unreached
+007f5070	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	listed: unbooked, unreached
+00afb7c0	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+00afb7c0	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+00afb7c0	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	listed: unbooked, unreached
+00afb7c0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00afb7c0	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+00afb7c0	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00afb7c0	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	listed: unbooked, unreached
+00afb7c0	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00afb7c0	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+00afb7c0	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00afb7c0	??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z	booked addr EQ (00afe5a0, reached)
+00b012e0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00b012e0	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+00b012e0	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+00b012e0	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00b012e0	??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	booked addr EQ (00b05ad0, reached)
+00b1db00	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00b1db00	??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ	listed: unbooked, unreached
+00b1db00	??E?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00b1db00	?GetDecalList@CParticleSystem@NParticleEngine@@QAEAAV?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@XZ	listed: unbooked, unreached
+00b1db00	?GetLifetimer@CDecal@NParticleEngine@@QBEJXZ	listed: unbooked, unreached
+00b1db00	?GetMaxLife@CDecal@NParticleEngine@@QBEJXZ	listed: unbooked, unreached
+00b1db00	?IncrementLifetimer@CDecal@NParticleEngine@@QAEXXZ	listed: unbooked, unreached
+00b1db00	?IsActive@CDecal@NParticleEngine@@QBE_NXZ	listed: unbooked, unreached
+00b1db00	?SetMaxLife@CDecal@NParticleEngine@@QAEXJ@Z	listed: unbooked, unreached
+00b1db00	?Update@CDecal@NParticleEngine@@QAEXXZ	listed: unbooked, unreached
+00b1db00	?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	listed: unbooked, unreached
+00b1db00	?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	listed: unbooked, unreached
+00b1dfd0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00b1dfd0	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+00b1dfd0	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+00b1dfd0	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00b1dfd0	??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z	booked addr EQ (00b1ffa0, reached)

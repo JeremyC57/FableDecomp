@@ -1,0 +1,10 @@
+?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b1b810
+?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z	00af5690
+?FrameUpdate@CTCStockItem_Methods@@QAEXXZ	007f5070
+?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ	00afe480
+?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0
+?PoolDecal@CPSCDecalRenderer@@QAE_NPAVCParticleSystem@@AAU?$_List_iterator@PAUCDecal@@@@@Z	00b1d790
+?StartUpdate@CPSCBase@@QAEXH@Z	00af29c0
+?Update@CPSCBase@@QAEXHHH@Z	00af29d0
+?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z	00b1db00
+?WriteBinary@CPSCDecalRenderer@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b1ba10

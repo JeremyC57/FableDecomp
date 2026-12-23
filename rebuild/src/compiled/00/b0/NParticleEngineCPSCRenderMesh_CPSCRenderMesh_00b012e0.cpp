@@ -12,8 +12,7 @@
 //   GetParticleEmitterDatabase 0x00AEAAE0 and GetPSCManager 0x00AEAB00 as in the Ego_r TU order; manifest "GFGetPreMainMemoryUsed"
 //   is propagated) -- called four times for its inline const GetDefaultBlendMode / GetDefaultBlendOp
 //   (FableWin.pdb, return type `const long`), whose results fold to constants.
-// Layout: Ego_r.pdb CPSCRenderMesh (100 bytes, as CPSCRenderMesh::GetComponentCost 0x00B00DB0; no shared header, so the class is
-//   declared here on the shared CPSCBase / CRGBColour / CEnginePrimitiveHandle); RenderSizeParam (+0x48) is not initialised.
+// Layout: the shared engine/CPSCRenderMesh.h (Ego_r.pdb members, every override of the vftable, which this unit emits); RenderSizeParam (+0x48) is not initialised.
 //   Header opt-in FABLE_RETAIL_CPSCBASE_CTOR (hand3c overlay) declares the out-of-line CPSCBase() 0x00AF2620.
 // Shape: every member, the bit fields included, is in the mem-initialiser list (the handles are built after the packed fields);
 //   the blend defaults are assigned in the body. Each packed float is the engine's GFPackFloat(value, bits, min, max, 2)
@@ -28,65 +27,16 @@
 #define FABLE_RETAIL_CPSCBASE_CTOR
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_BULLETTIME_PASS23
 #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTBLEND
 #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
-#include "engine/CRGBColour.h"
-#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CPSCRenderMesh.h"
 #include "engine/CParticleEmitterManager.h"
-#include "engine/CPSCBase.h"
 #include "engine/GFPackFloat.h"
 
 namespace NParticleEngine {
-
-class CPSCRenderMesh : public CPSCBase { public:
-    long          BankIndex;                    // +0x0c
-    long          TrailBankIndex;               // +0x10
-    CRGBColour    TrailStartColour;             // +0x14
-    CRGBColour    TrailMidColour;               // +0x18
-    CRGBColour    TrailEndColour;               // +0x1c
-    CRGBColour    StartColour;                  // +0x20
-    CRGBColour    MidColour;                    // +0x24
-    CRGBColour    EndColour;                    // +0x28
-    unsigned long BlendMode : 3;                // +0x2c
-    unsigned long TrailBlendMode : 3;
-    unsigned long BlendOp : 3;
-    unsigned long TrailBlendOp : 3;
-    unsigned long FadeInEndInteger : 10;
-    unsigned long FadeOutBeginInteger : 10;
-    unsigned long TrailLengthInteger : 12;      // +0x30
-    unsigned long FlickerMinAlphaInteger : 10;
-    unsigned long FlickerMinSizeInteger : 10;
-    unsigned long StartRenderSizeX : 11;        // +0x34
-    unsigned long StartRenderSizeY : 11;
-    unsigned long StartRenderSizeZ : 11;        // +0x38
-    unsigned long CentredOnPos : 1;
-    unsigned long AlphaFadeEnable : 1;
-    unsigned long EndRenderSizeX : 11;          // bit 13
-    unsigned long EndRenderSizeY : 11;          // +0x3c
-    unsigned long EndRenderSizeZ : 11;
-    unsigned long SizeFadeEnable : 1;
-    unsigned long FlickerEnable : 1;
-    unsigned long TrailUseStartColour : 1;
-    unsigned long TrailUseMidColour : 1;
-    unsigned long TrailUseEndColour : 1;
-    unsigned long UseRenderSizeParam : 1;
-    unsigned long FlickerBias : 8;              // +0x40
-    unsigned long FlickerSpeed : 12;
-    unsigned long AlphaFadeMinimum : 7;
-    unsigned long UseStartColour : 1;
-    unsigned long SizeFadeMinimum : 7;          // +0x44
-    unsigned long UseMidColour : 1;
-    unsigned long TrailWidth : 10;              // bit 8
-    unsigned long UseEndColour : 1;
-    unsigned long RenderSizeParam;              // +0x48
-    CEnginePrimitiveHandle PrimHandle;          // +0x4c
-    long          ChildPrimIndex;               // +0x54
-    CEnginePrimitiveHandle TrailPrimHandle;     // +0x58
-    long          ChildTrailPrimIndex;          // +0x60
-    CPSCRenderMesh();
-};
 
 CPSCRenderMesh::CPSCRenderMesh()
     : BankIndex(0), TrailBankIndex(0),
