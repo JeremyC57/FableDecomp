@@ -1,3 +1,5 @@
+# THE LIST WENT TO ACCOUNT B (owner, 2026-12-23): 1,133 rows, see name_risk/research/editors/TABLES_TO_B.md. ED3 has no rows left; do not go on with the steps below.
+
 # ED3: where I stopped (2026-12-23 16:50 UTC, paused on main's word)
 Nothing of mine runs. Worktree $S/wt_ed3 is clean at df5e062e11. `. $S/lanes/ED3.env` first.
 

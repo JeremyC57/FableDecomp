@@ -2,7 +2,7 @@
 SPEC lines: HOME <tab> OBJ <tab> SET <tab> STUB <tab> SYMBOL or nothing
   SET   word=v1/v2/...;word=...   word: hex offset from `this`, or a0, a1 .. (stack argument) or edx. In run n each word takes value n modulo the number of its values; f1.0 = a float; * leaves the random word;
         @in = pointer to a memory input stream (position +4, data +0xc, bytes left +0x14); @obj = pointer to 0x100 random words inside the arena; @null0 = 0
-  STUB  addresses of called functions, comma separated, or -: their first bytes become "store ecx and edx in the arena, return, take N bytes off" (addr:N): what is passed is compared, the body is not run
+  STUB  addresses of called functions, comma separated, or -: their first bytes become "store ecx, edx and, when N is given, the first stack argument in the arena, return, take N bytes off" (addr:N): what is passed is compared, the body is not run
 Prints emu_valid's table. All 90 general runs are used, with the words set."""
 import sys,os,struct
 S=os.environ['S']; sys.path[:0]=[S+'/research/RS4/work/py',os.environ['W']+'/rebuild/candidates/manual/naming/link_first/agents/B/state']; sys.dont_write_bytecode=True
@@ -32,5 +32,5 @@ for l in open(sys.argv[1]):
     SET[:]=[(x.split('=')[0],x.split('=')[1].split('/')) for x in q[2].split(';') if x and x!='-']; V.mem('-'); V.SD=90; E.seed=None; E.fc.clear(); E.F=V.funcs(q[1]); h=int(q[0],16)
     E.u.mem_write(V.IB,E.im)
     for t in q[3].split(','):
-        if t and t!='-': a,n=(t.split(':')+['0'])[:2]; E.u.mem_write(int(a,16),b'\x89\x0d'+struct.pack('<I',A+0x3f000)+b'\x89\x15'+struct.pack('<I',A+0x3f004)+(b'\xc3' if not int(n) else b'\xc2'+struct.pack('<H',int(n))))
+        if t and t!='-': a,n=(t.split(':')+['0'])[:2]; E.u.mem_write(int(a,16),b'\x89\x0d'+struct.pack('<I',A+0x3f000)+b'\x89\x15'+struct.pack('<I',A+0x3f004)+(b'\x8b\x44\x24\x04\xa3'+struct.pack('<I',A+0x3f008) if int(n) else b'')+(b'\xc3' if not int(n) else b'\xc2'+struct.pack('<H',int(n))))
     V.show(E,q[1],h,q[4] or V.pick(E.F,h),True,True)

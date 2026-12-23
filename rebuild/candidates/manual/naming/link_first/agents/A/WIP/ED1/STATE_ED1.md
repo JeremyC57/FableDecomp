@@ -94,3 +94,5 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - E1_TYPED_1: trial 45/45 equal, order right for the three clear pairs, cures measured (HARMLESS/cures.py), harmless/ + proofs.py, README filled except HOMES TESTS CHECKS; build running (go5.sh, log run_T1.log, 45 rows)
 - 00c46c40 and 00c46c60 belong to account B now: NEVER in my kits (with 005359a0 0057ae53 of B, 00741db0 008ddfb0 008e1580 of ED2).
 - E1_TYPED_1: 46 rows (00784180 taken: unclaimed, thin on 007837c0; tell main). First build took 37 of 45; causes fixed: pragma s behind the six pointer constructors, INCREMENT_SIZE_BODY in 007832b0, 0073d860 over the shared classes, implicit ~CTCBoastingCrowdControl (header opt-in). After every trial.sh: append TYPED_1/HAND_SELF.tsv to HAND.tsv.
+- 00b29720 and 00b36ce0 go to account C: never in my kits again (NEVER.txt)
+- plan after TABDTOR_1: 210 'pointer tables' rows; ~190 have RS3 full texts (research/RS3/rows/<file>, compile-proven, unchanged since snapshot); 71 need no other list (42 clean, 29 'copy differs' = ??_G copy in speed form: pragma s behind the function as in E1_TYPED_1). Then + RS2 R_ACTION (31), RS6 HU/HR/G032 hand.
