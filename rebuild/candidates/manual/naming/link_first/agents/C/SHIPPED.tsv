@@ -10,7 +10,7 @@ C_RESLOT_1	f8d65c4609	landed 37e6395f34
 C_LOCALBODIES_1	48250cf95e	handed over
 C_LOCALBODIES_1	a3a640d62c	landed fc5c37f09b
 C_PREDBASE_1	72da0926f1	handed over
-C_PREDBASE_1	0982c0399e	queued
+C_PREDBASE_1	0982c0399e	held on request of C, version 2 follows
 C_COUNTEDPTR_2	1bc8fec8c1	handed over
 C_COUNTEDPTR_2	08e2524366	queued
 C_SCRIPTTAB_02	63c06d9dfa	handed over
