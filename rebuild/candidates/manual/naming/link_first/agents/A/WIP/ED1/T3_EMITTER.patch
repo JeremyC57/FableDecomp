@@ -1,0 +1,29 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 18:22:23.246442984 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 18:22:23.304563978 +0000
+@@ -1061,8 +1061,8 @@
+     if pkd:
+         W('PK_DEBT.tsv', 'address\tsymbol\temitter\n', [(o, s, e) for o, s, e, _ in pkd])
+         W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
+-          '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
+-          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
++          '(only its own .debug$F / associative sections refer to it), emitted by 1 row(s): %s, comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
++          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), o.lower(), e.upper())) for o, s, e, t in pkd])
+     harm = [d for d in getattr(a, '_harm', []) if d[0] in ok]   # --harmless: copies of rows that proved; a home of this kit must have proved too
+     lost = sorted({t for _, _, t in harm if t in {l['owner'] for l in L} and t not in ok})
+     if lost: sys.exit('--harmless: the home did not prove, so its copy has no landed function of the name: ' + ', '.join(lost))
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_pk_debt_flag.py	2026-12-23 18:22:23.248163004 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_pk_debt_flag.py	2026-12-23 18:22:23.304853788 +0000
+@@ -104,6 +104,13 @@
+         self.assertIn("pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]", t)
+         self.assertIn("W('PK_DEBT.tsv', 'address\\tsymbol\\temitter\\n'", t)
+         self.assertIn("a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]", t)
++    def test_P6_debt_line_names_the_emitting_row(self):
++        # strongdef_check.py reads the emitters of a T3 line from `emitted by N row(s): ...`; without it a debt whose home is a row of the same kit stops there (E1_CLEAR_1)
++        import re
++        t = open(os.path.join(HERE, 'respell_batch.py')).read(); i = t.index("        W('T3_ADD.tsv', 'source"); j = t.index('for o, s, e, t in pkd])', i) + len('for o, s, e, t in pkd])'); got = []
++        exec(t[i:j].strip(), dict(W=lambda n, h, rows: got.extend(rows), kid='K', pkd=[('0067b160', COPY, '00678460', '0045110c')]))
++        rx = re.search(r"m = re\.search\(r'([^']*emitted by[^']*)', q\[3\]\)", open(os.path.join(LT, 'coordinator', 'kit', 'strongdef_check.py')).read()).group(1)
++        self.assertEqual(got[0][1], '0x0045110C'); self.assertEqual(re.search(rx, got[0][3]).group(1).split(), ['0067b160'])
+     def test_P5_booked_copy_is_not_excused(self):
+         # a copy with a --pk-debt line goes to pk_debt_check, whatever retired_copy would say of it (first case 0x0055CBE0 ~list<CObserver *>)
+         t = open(os.path.join(HERE, 'respell_batch.py')).read()
