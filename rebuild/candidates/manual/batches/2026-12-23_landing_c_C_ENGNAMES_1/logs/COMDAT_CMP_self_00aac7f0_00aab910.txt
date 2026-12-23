@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	c29aa5adc56db16694f4a06872bfb1976906a297	c29aa5adc56db16694f4a06872bfb1976906a297	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CCharString@@QAE@XZ
+  reloc	+e	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

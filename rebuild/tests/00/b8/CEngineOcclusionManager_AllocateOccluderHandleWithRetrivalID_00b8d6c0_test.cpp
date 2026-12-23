@@ -1,23 +1,36 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+namespace std {
+template <class, class> struct pair;
+}
 struct COccluderEntry {
     unsigned long PixelCount;                   // +0x00
     unsigned long Bits;                         // +0x04 SlotID:30, Testing:1, Completed:1
 };
 
-struct SHandlePair {                            // std::pair<unsigned long, unsigned long>
+namespace std {
+template <> struct pair<unsigned long, unsigned long> {   // std::pair<unsigned long, unsigned long>
     unsigned long first;
     unsigned long second;
-    SHandlePair(unsigned long a, unsigned long b) : first(a), second(b) { }
+    pair(unsigned long a, unsigned long b) : first(a), second(b) { }
 };
+}
+typedef std::pair<unsigned long, unsigned long> SHandlePair;
 
-struct CHandleMapper {                          // STLport vector<pair<unsigned long, unsigned long> >
+namespace std {
+template <class, class> struct pair;
+template <class> class allocator;
+template <class, class> class vector;
+template <> class vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > {   // STLport vector<pair<unsigned long, unsigned long> >
+public:
     SHandlePair* _M_start;
     SHandlePair* _M_finish;
     SHandlePair* _M_end_of_storage;
     SHandlePair* insert(SHandlePair* position, const SHandlePair& value);   // 0x00B8F650
 };
+}
+typedef std::vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > CHandleMapper;
 
 static inline SHandlePair* LowerBound(SHandlePair* first, SHandlePair* last, unsigned long key)
 {
@@ -71,7 +84,7 @@ unsigned long CEngineOcclusionManager::AllocateOccluderHandleWithRetrivalID(unsi
 
 static unsigned long g_raw[32];
 static SHandlePair* const g_storage = (SHandlePair*)g_raw;
-SHandlePair* CHandleMapper::insert(SHandlePair* position, const SHandlePair& value)
+std::pair<unsigned long, unsigned long>* std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > >::insert(SHandlePair* position, const SHandlePair& value)
 {
     long at = position - _M_start;
     long n = _M_finish - _M_start;

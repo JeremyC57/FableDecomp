@@ -1,0 +1,8 @@
+selection	2	2	same
+size	84	84	same
+value	0	0	same
+bytes	3c456baf968094758e0e0252e832b2d4eae7a469	e59cca2884a2ae4f6f67f5164016776bdba73387	DIFF
+relocs	2	2	same
+  reloc	+5	type 20	??0CDynamicObjectHeapBase@@QAE@XZ
+  reloc	+20	type 6	??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@
+DIFFERENT

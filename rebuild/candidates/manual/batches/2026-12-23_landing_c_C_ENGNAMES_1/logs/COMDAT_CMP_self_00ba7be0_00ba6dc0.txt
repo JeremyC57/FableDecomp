@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	0e40df4c60cc5247634a7d242c54f102bbd3f907	0e40df4c60cc5247634a7d242c54f102bbd3f907	same
+relocs	2	2	same
+  reloc	+4	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+12	type 20	??3CEngineSubPrimitiveBase@@SIXPAX@Z
+IDENTICAL

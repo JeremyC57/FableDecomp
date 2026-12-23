@@ -48,6 +48,7 @@ namespace N3DPrimitive {
 class CTriangleList : public CIVCountedPointeeBase {                 // vtable 0x0129DF7C, 0x20 bytes
 public:
     CTriangleList() { }
+    virtual ~CTriangleList();              // 0x00A97850. Compiler-generated in both PDBs; declared only as an interim form, because retail's 0x00A97830 calls it out of line
     void ResizeTriangleList(unsigned long count) { Triangles.resize(count); }
     void SetTriangle(unsigned long index, const C3DTriangle2& triangle) { Triangles[index] = triangle; }
     void ResizeStrip(unsigned long count) { StripIndices.resize(count); }

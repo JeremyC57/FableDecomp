@@ -3,7 +3,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BE79D0, 526 bytes (+ int3 padding), `ret 8`.
 // Callees: CLandscapeBackgroundPatch::Render(bool) 0x00BE6F70; on the occlusion manager global 0x01436E5C: BeginQuery 0x00B8D090 and
-//   EndQuery(long) 0x00B8D0A0 (empty in retail; byte-identical bodies carry propagated labels), GetQueryResult(long, bool)
+//   EndQuery(long) 0x00B8D0A0 (empty in retail; byte-identical bodies carry propagated labels), GetResult(unsigned long, bool)
 //   0x00B8D0B0 (manifest label "CEngineInternalPrimitiveBase::AddChildPrimitive" is propagated), RenderOcclusionBox(const
 //   CMatrix3x4&) 0x00B8D420; CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain(bool) 0x00BF7370; the engine
 //   global 0x01436EA8 (+0x63E occlusion-enabled flag).
@@ -29,7 +29,7 @@ class CEngineOcclusionManager { public:
     unsigned long    QueryCount;                    // +0x401C
     void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
     void EndOcclusionTest(unsigned long handle);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
-    unsigned long GetQueryResult(long handle, bool wait);   // 0x00B8D0B0
+    unsigned long GetResult(unsigned long handle, bool wait);   // 0x00B8D0B0
     unsigned long RenderOcclusionBox(const CMatrix3x4& box); // 0x00B8D420 (Ego_r + FableWin QAEK)
     FABLE_FORCEINLINE long AddQuery()
     {
@@ -79,7 +79,7 @@ void CLandscapeBackgroundPatch::RenderWithOcclusion(long& queryHandle, bool& occ
 {
     if (g_pEngine->OcclusionEnabled) {
         if (queryHandle >= 0) {
-            if (NEngineInternal::GPOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
+            if (NEngineInternal::GPOcclusionManager->GetResult(queryHandle, true) == 0) {
                 float y = (float)((Parent->Map->Header)->OriginY + MapY);
                 float x = (float)((Parent->Map->Header)->OriginX + MapX);
                 CMatrix3x4 box;

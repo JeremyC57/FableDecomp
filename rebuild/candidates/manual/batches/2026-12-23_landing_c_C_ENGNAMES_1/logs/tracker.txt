@@ -1,0 +1,37 @@
+moves 34 expected 34
+
+MOVE	00a7a7f0	split_fixable	->	agree_pdb	1	??1CNavQuadTree@@UAE@XZ
+MOVE	00a84cf0	split_unknown	->	agree_std	1	??$sort@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
+MOVE	00a85e20	rtti_identified	->	agree_pdb	1	??_GCNavQuadTree@@UAEPAXI@Z
+MOVE	00a97830	agree_unverified	->	agree_pdb	1	??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z
+MOVE	00a97850	split_unknown	->	agree_pdb	1	??1CTriangleList@N3DPrimitive@@UAE@XZ
+MOVE	00aa4150	rtti_identified	->	agree_pdb	1	??_GC3DAnimationManager@@UAEPAXI@Z
+MOVE	00aa4170	split_fixable	->	agree_pdb	1	??1C3DAnimationManager@@UAE@XZ
+MOVE	00aa9330	split_fixable	->	agree_pdb	1	??4?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00aac7f0	agree_unverified	->	agree_std	1	??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
+MOVE	00adf2a0	split_fixable	->	agree_pdb	1	?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z
+MOVE	00aee560	split_fixable	->	agree_pdb	1	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	00af88f0	split_unknown	->	agree_unverified	1	?CreateMoreBlocks@?$CDynamicObjectHeap@$0JM@$0IDE@@@QAEXXZ
+MOVE	00af8c00	split_unknown	->	agree_unverified	1	?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@QAEXXZ
+MOVE	00b3ab10	split_fixable	->	agree_pdb	1	??1CEngineInternalAttachedPrimitiveInfo@@UAE@XZ
+MOVE	00b3ab80	rtti_identified	->	agree_pdb	1	??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
+MOVE	00b49010	split_unknown	->	agree_unverified	1	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ
+MOVE	00b49660	agree_unverified	->	agree_pdb	1	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
+MOVE	00b564c0	split_fixable	->	agree_pdb	1	??1CVertexBufferWin32@@UAE@XZ
+MOVE	00b8d0b0	split_fixable	->	agree_pdb	1	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z
+MOVE	00b8f650	split_unknown	->	agree_std	1	?insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@ABU32@@Z
+MOVE	00b92d10	split_fixable	->	agree_pdb	1	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z
+MOVE	00b9c150	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+MOVE	00b9c170	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+MOVE	00ba7be0	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+MOVE	00bb17b0	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
+MOVE	00bb6c20	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+MOVE	00bbbb60	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
+MOVE	00bcc4f0	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+MOVE	00bd7cb0	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+MOVE	00bdbf20	rtti_identified	->	agree_pdb	1	??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z
+MOVE	00be2520	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+MOVE	00bf3490	agree_unverified	->	agree_pdb	1	??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z
+MOVE	00bfc410	split_fixable	->	agree_pdb	1	??1CPatchTesselationEdgeStrip@@UAE@XZ
+MOVE	00bfc860	rtti_identified	->	agree_pdb	1	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

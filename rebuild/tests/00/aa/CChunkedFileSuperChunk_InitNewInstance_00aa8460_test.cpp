@@ -8,7 +8,14 @@ struct CChunkedFileChunk_Retail {
     char ChunkType[5]; unsigned char _pad_0x09[3]; CChunkedFileSuperChunk_Retail* Parent;
 };
 struct CCountedChunk { void* m_pObject; void* m_pCount; };
-struct CRetailChunkArray { CCountedChunk* first; CCountedChunk* last; CCountedChunk* end_of_storage; CRetailChunkArray& operator=(const CRetailChunkArray& o) { first = o.first; last = o.last; end_of_storage = o.end_of_storage; ++g_assigns; return *this; } };
+template <class> class CCountedPointer;
+class CChunkedFileChunk;
+namespace std {
+template <class> class allocator;
+template <class, class> class vector;
+template <> class vector<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > { public: CCountedChunk* first; CCountedChunk* last; CCountedChunk* end_of_storage; vector& operator=(const vector& o) { first = o.first; last = o.last; end_of_storage = o.end_of_storage; ++g_assigns; return *this; } };
+}
+typedef std::vector<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > CRetailChunkArray;
 struct CChunkedFileSuperChunk_Retail : CChunkedFileChunk_Retail {
     CRetailChunkArray SubChunks; CRetailChunkArray RegisteredSubChunkTypes; unsigned long CurrentChunkIndex;
     virtual CChunkedFileSuperChunk_Retail* GetAsSuperChunk() { return this; }

@@ -1,0 +1,3 @@
+00be1ba0.obj ??_7CEngineSubPrimitive2DViewport@@6B@ retail 012a7ed0 slots 1 OK notes 0
+  0 OK 00be2520 ??_ECEngineSubPrimitive2DViewport@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

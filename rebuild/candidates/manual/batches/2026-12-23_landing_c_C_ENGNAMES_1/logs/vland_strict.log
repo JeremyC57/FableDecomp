@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00a84ff0   WARN STANDIN_LEAF ?Sort@CVectorMap_T_00a84ff0@@QAEXXZ (catalog CVectorMap<T_00a84ff0>::Sort; address-only name)
+00a84ff0   RELOCATION_MATCH PASS   Sort
+00b3ab80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6c20   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z (catalog CEngineSubPrimitiveWeatherMask::`scalar_deleting_destructor'; names another function)
+00bb6c20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be2520   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z (catalog CEngineSubPrimitive2DViewport::`scalar_deleting_destructor'; names another function)
+00be2520   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a90900   RELOCATION_MATCH PASS   AddTriangleList
+
+WINS: 5
+  00a84ff0 RELOCATION_MATCH CVectorMap<T_00a84ff0>::?Sort@CVectorMap_T_00a84ff0@@QAEXXZ
+  00b3ab80 RELOCATION_MATCH CEngineInternalAttachedPrimitiveInfo::??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
+  00bb6c20 RELOCATION_MATCH CEngineSubPrimitiveWeatherMask::??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+  00be2520 RELOCATION_MATCH CEngineSubPrimitive2DViewport::??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+  00a90900 RELOCATION_MATCH N3DPrimitive::CDeviceIndependent::?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z
+addr       parity           behav  name
+00aa8460   RELOCATION_MATCH PASS   InitNewInstance
+00b49660   RELOCATION_MATCH PASS   Alloc
+00bbbb60   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z (catalog CEngineSubPrimitiveDecal::`scalar_deleting_destructor'; names another function)
+00bbbb60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bf3490   WARN STANDIN_LEAF ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z (catalog CEngineDynamic3DResource<CVertexBufferWin32, 3>::`scalar_deleting_destructor'; names another function)
+00bf3490   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00aa8460 RELOCATION_MATCH CChunkedFileSuperChunk::?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z
+  00b49660 RELOCATION_MATCH CDynamicObjectHeap<56,16>::?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
+  00bbbb60 RELOCATION_MATCH CEngineSubPrimitiveDecal::??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
+  00bf3490 RELOCATION_MATCH CEngineDynamic3DResource<CVertexBufferWin32, 3>::??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z
+addr       parity           behav  name
+00aac7f0   WARN STANDIN_LEAF ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z (catalog CSoundEmitterLH::CActiveSound::`scalar_deleting_destructor'; names another function)
+00aac7f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b9c150   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z (catalog CEngineSubPrimitiveMeshBase::`scalar_deleting_destructor'; names another function)
+00b9c150   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcc4f0   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z (catalog CEngineSubPrimitiveWeaponTrail::`scalar_deleting_destructor'; names another function)
+00bcc4f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a97830   WARN STANDIN_LEAF ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z (catalog N3DPrimitive::CTriangleList::`scalar_deleting_destructor'; names another function)
+00a97830   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00aac7f0 RELOCATION_MATCH CSoundEmitterLH::CActiveSound::??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
+  00b9c150 RELOCATION_MATCH CEngineSubPrimitiveMeshBase::??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+  00bcc4f0 RELOCATION_MATCH CEngineSubPrimitiveWeaponTrail::??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+  00a97830 RELOCATION_MATCH N3DPrimitive::CTriangleList::??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z

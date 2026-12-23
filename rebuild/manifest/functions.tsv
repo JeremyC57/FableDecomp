@@ -38652,7 +38652,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a975e0	reserve	std::vector<CCountedPointer<C3DClothPrimitive>, std::allocator<CCountedPointer<C3DClothPrimitive>>>	unknown	undefined	0		0			discovered	gapscan							
 00a97690	operator=	std::vector<CCountedPointer<C3DGroup2>, std::allocator<CCountedPointer<C3DGroup2>>>	unknown	undefined	0		0	yes	accepted									
 00a97830	`scalar_deleting_destructor'	N3DPrimitive::CTriangleList	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a97830.cpp
-00a97850	~CCountedBufferPair_00a97850	CCountedBufferPair_00a97850	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
+00a97850	~CTriangleList	N3DPrimitive::CTriangleList	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00a978a0	`scalar_deleting_destructor'	N3DPrimitive::CAnimatedBlock::CDeviceIndependent	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a978a0.cpp
 00a978c0	~CDeviceIndependent	N3DPrimitive::CAnimatedBlock::CDeviceIndependent	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00a97a50	resize	std::vector<C3DTriangle2>	__thiscall	void	3	vector<CBrainBehaviour,std::allocator<CBrainBehaviour>_> *,uint,CBrainBehaviour	1	yes	accepted									
@@ -41556,7 +41556,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b495f0	CDynamicObjectHeap	CDynamicObjectHeap<72,16>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b4\CInputProcessManager_CInputProcessManager_00b495f0.cpp
 00b49610	Alloc	CDynamicObjectHeap<72, 16>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
 00b49640	~CDynamicObjectHeap	CDynamicObjectHeap<56,16>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b4\CInputProcessManager_CInputProcessManager_00b49640.cpp
-00b49660	Allocate	CDynamicObjectHeap_56_16	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
+00b49660	Alloc	CDynamicObjectHeap<56,16>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
 00b496b0	`scalar deleting destructor'	CDynamicObjectHeap<12, 16>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00b496e0	`scalar deleting destructor'	CDynamicObjectHeap<72, 16>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00b49710	`scalar deleting destructor'	CDynamicObjectHeap<56, 16>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
@@ -42124,7 +42124,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b8d040	AddFlareTest	CEngineOcclusionManager	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\E2_E2_00b8d040.cpp
 00b8d090	StartOcclusionTest	CEngineOcclusionManager	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\E2_E2_00b8d090.cpp
 00b8d0a0	EndOcclusionTest	CEngineOcclusionManager	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\E2_E2_00b8d0a0.cpp
-00b8d0b0	ReturnZero_ret8_00b8d0b0	_global	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\CEngineInternalPrimitiveBase_AddChildPrimitive_00b8d0b0.cpp
+00b8d0b0	GetResult	CEngineOcclusionManager	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\CEngineInternalPrimitiveBase_AddChildPrimitive_00b8d0b0.cpp
 00b8d0d0	CEngineOcclusionManager::InitializeOcclusionBuffers	CEngineOcclusionManager	unknown	undefined	0		0	yes	accepted									
 00b8d280	GetFlareTestResult	CEngineOcclusionManager	unknown	undefined	0		0			discovered	gapscan							
 00b8d2f0	GetPrevFrameFlareTestResult	CEngineOcclusionManager	unknown	undefined	0		0			discovered	gapscan							

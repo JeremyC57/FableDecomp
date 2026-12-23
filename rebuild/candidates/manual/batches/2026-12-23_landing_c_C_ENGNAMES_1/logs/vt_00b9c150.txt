@@ -1,0 +1,7 @@
+00b9c150.obj ??_7CEngineSubPrimitiveBase@@6B@ retail 012a3e7c slots 1 OK notes 0
+  0 OK 00b9c110 ??_ECEngineSubPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00b9c150.obj ??_7CEngineSubPrimitiveMeshBase@@6B@ retail 012a3e8c slots 1 OK notes 0
+  0 OK 00b9c150 ??_ECEngineSubPrimitiveMeshBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00b9c150.obj ??_7CEngineSubPrimitiveStaticMesh@@6B@ retail 012a41c8 slots 1 OK notes 0
+  0 OK 00ba7be0 ??_ECEngineSubPrimitiveStaticMesh@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

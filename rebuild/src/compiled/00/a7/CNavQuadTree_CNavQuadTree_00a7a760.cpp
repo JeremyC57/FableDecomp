@@ -1,5 +1,5 @@
 // CNavQuadTree::CNavQuadTree() -- empty navigation quad tree: not initialised/activated/initialising, empty layer/transition/topology/action-point/detailed-area/region-seed vectors, empty switchable-node and connector-node maps, empty region list
-// Leaf: ??0CNavQuadTree
+// Leaf: ??0CNavQuadTree@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7A760, length 136 bytes (padded to 144).
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, malloc @ 0x00BFEA0E (the region list's head node, 0x14 bytes).
 // Identity: the catalog label "CPSCOrbit::CPSCOrbit" is wrong: the vtable stored is 0x0129DE64 = CNavQuadTree
@@ -89,6 +89,7 @@ public:
     CRetailList<CNavRegion>             Regions;                // +0x74
     CVectorMap<long, CNavConnectorNodePointer> ConnectorNodes;  // +0x78
     CNavQuadTree();
+    virtual ~CNavQuadTree();                                      // 0x00A7A7F0
 };
 
 CNavQuadTree::CNavQuadTree()

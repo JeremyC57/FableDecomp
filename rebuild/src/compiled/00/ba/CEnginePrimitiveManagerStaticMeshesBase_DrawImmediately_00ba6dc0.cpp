@@ -56,6 +56,7 @@ class CEngineInternalPrimitiveOcclusionBase : public CEngineInternalPrimitiveBas
 class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveOcclusionBase { };
 class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
 public:
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
     unsigned long                 RenderFlags;      // +0x04
     unsigned char                 Alpha;            // +0x08
     CEngineInternalPrimitiveBase* Parent;           // +0x0c

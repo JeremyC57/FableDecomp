@@ -23,6 +23,7 @@ enum ERenderMode { };
 class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {
 public:
     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
     unsigned long RenderFlags;                       // +0x04
     unsigned char Alpha;                             // +0x08
     CEngineInternalPrimitiveBase* Parent;            // +0x0C
@@ -33,7 +34,6 @@ public:
 class CEngineSubPrimitiveMeshBase : public CEngineSubPrimitiveBase {
 public:
     CEngineSubPrimitiveMeshBase(CEngineInternalPrimitiveBase* parent, C3DPrimitive2* meshPrimitive, ERenderMode renderMode, bool isCloth);
-    virtual ~CEngineSubPrimitiveMeshBase();
     C3DPrimitive2* MeshPrimitive;                    // +0x18
     ERenderMode RenderMode;                          // +0x1C
     bool IsCloth;                                    // +0x20

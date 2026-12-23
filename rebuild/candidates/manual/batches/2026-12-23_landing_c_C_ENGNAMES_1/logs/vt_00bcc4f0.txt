@@ -1,0 +1,5 @@
+00bcc4f0.obj ??_7CEngineSubPrimitiveBase@@6B@ retail 012a3e7c slots 1 OK notes 0
+  0 OK 00b9c110 ??_ECEngineSubPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00bcc4f0.obj ??_7CEngineSubPrimitiveWeaponTrail@@6B@ retail 012a6ad0 slots 1 OK notes 0
+  0 OK 00bcc4f0 ??_ECEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

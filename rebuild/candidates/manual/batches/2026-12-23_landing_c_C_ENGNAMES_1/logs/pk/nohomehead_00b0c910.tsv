@@ -1,0 +1,11 @@
+??0iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAE@PAU?$SListNode@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+??9iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE_NABU01@@Z
+??Citerator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ
+??Eiterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAEAAU01@XZ
+?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsInitialised@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?begin@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE?AUiterator@1@XZ
+?end@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE?AUiterator@1@XZ
+?erase@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAE?AUiterator@1@U21@@Z
