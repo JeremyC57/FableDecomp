@@ -8,6 +8,7 @@
 #   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
 #   All paths absolute. Stops at the first step that fails.
 #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
+#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
 # `tests` runs the test programs on an existing $OUT, one after the other.
 set -u -o pipefail
 mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
@@ -30,6 +31,8 @@ loose() {
   done
   REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
   CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
+  COPIES=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --cut "$O/cut" --link "$O/link_reach")
+  FADDR=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp")
   DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
         --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
   CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
@@ -57,6 +60,10 @@ if [ "${1:-}" = tests ]; then
   py test_data --link "$LINKEXE" --work "$W/td" "${CDATA[@]}" --out "$W/cd" -- "${DATA[@]:2}"
   py test_blocks --work "$W/tb" "${CDATA[@]}" --out "$W/cd"
   py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
+  py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
+  py test_open_report
+  py test_addresses "${FADDR[@]}"
+  py test_copies --work "$W/tcopies" "${COPIES[@]}"
   echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
 fi
 mkdir -p "$O/trap"
@@ -87,6 +94,9 @@ py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp"
 LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
 py check_data "${CDATA[@]}" --out "$O/check_data"
 if [ -n "${BEFORE:-}" ]; then
-  py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} --out "$O/report"
+  TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
+    --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
 fi
+py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
+LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" --out "$O/copies"
 echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]

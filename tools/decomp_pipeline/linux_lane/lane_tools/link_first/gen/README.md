@@ -35,7 +35,13 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `chain.sh` | all steps in order, or `chain.sh tests` |
 | `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
 | `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
-| `open_report.py` | what became of each open name and table, and the list of what is still open with what to do |
+| `open_report.py` | what became of each open name and table, and the list of what is still open: what to do, the rows, the kit that is under way for it and who has claimed a row |
+| `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
+| `test_open_report.py` | the kit and claim columns on a made-up tree |
+| `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
+| `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
+| `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |
+| `test_copies.py` | six deliberate mistakes for it, each of which must be reported in its list, and nothing else |
 | `test_slots.py` | deliberate mistakes for the scripts of this step (changed byte, changed slot, second address, wrong alias) |
 | `rtti.py` | retail's virtual tables by class name, from the type information in the exe |
 | `vft_census.py` | counts, per table name, the object copies that equal retail's table (generates nothing) |
