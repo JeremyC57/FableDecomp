@@ -2,11 +2,8 @@ action	symbol	target	witness	note
 delete	??0C3DAnimFileHelpersChunk@N_008bfce0@@QAE@XZ	008bfce0	006f5610	respell_batch E2_HOME_2: every binder of this spelling is respelt (006f5610)
 delete	??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40	006f5650	respell_batch E2_HOME_2: every binder of this spelling is respelt (006f5650)
 delete	??0CAttackerMap@@QAE@ABU0@@Z	006f33a0	006f46d0	respell_batch E2_HOME_2: every binder of this spelling is respelt (006f46d0)
-delete	??0CBase_00993b20@@QAE@XZ	00993b20	00485400	respell_batch E2_HOME_2: every binder of this spelling is respelt (00485400)
 delete	??0CCombatRingVector@@QAE@ABU0@@Z	006f43c0	006f46d0	respell_batch E2_HOME_2: every binder of this spelling is respelt (006f46d0)
 delete	??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	006f19f0	006f4990	respell_batch E2_HOME_2: every binder of this spelling is respelt (006f4990)
-delete	??0CLongList@@QAE@ABU0@@Z	00579a1c	00579c35	respell_batch E2_HOME_2: every binder of this spelling is respelt (00579c35)
-add	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579a1c	00579c35	respell_batch E2_HOME_2: the PDB spelling, bound by 00579c35
 add	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z	006f33a0	006f46d0	respell_batch E2_HOME_2: the PDB spelling, bound by 006f46d0
 add	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f43c0	006f46d0	respell_batch E2_HOME_2: the PDB spelling, bound by 006f46d0
 add	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f19f0	006f4990	respell_batch E2_HOME_2: the PDB spelling, bound by 006f4990
