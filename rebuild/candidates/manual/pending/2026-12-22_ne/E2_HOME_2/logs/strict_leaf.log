@@ -1,90 +1,25 @@
 004131d0   RELOCATION_MATCH PASS   ~CMainGameComponentInit
-0043314a   RELOCATION_MATCH PASS   Transfer<bool>
+00455572   RELOCATION_MATCH PASS   CInventoryCategoryDef
+00457efd   RELOCATION_MATCH PASS   CSpecialAbilitiesDrunkennessDef
+00459537   RELOCATION_MATCH PASS   CThingGroupDef
+00487520   RELOCATION_MATCH PASS   IsMainPlayer
+0041c800   MATCH            PASS   _S_maximum
 0045686d   RELOCATION_MATCH PASS   CHeroPostcardGeneratorDef
 00458c87   RELOCATION_MATCH PASS   CMeleeCombatKnockdownEffects
 0045974e   RELOCATION_MATCH PASS   CEngineThemeGroupDef
 004b73a0   RELOCATION_MATCH PASS   CBoast
-0041c800   MATCH            PASS   _S_maximum
-00434870   RELOCATION_MATCH PASS   Update
+00431493   RELOCATION_MATCH PASS   TransferMap<long, CCharString>
 004579f7   RELOCATION_MATCH PASS   CSpecialAbilitiesGhostSwordDef
 0045933d   RELOCATION_MATCH PASS   CCreatureAbilityDef
 00466813   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z -> 00466848 labelled '_global::GFSerialiseMapBinaryOut<float,EHeroTrainableStatType,std::less<EHeroTrainableStatType>>'
 00466813   RELOCATION_MATCH PASS   TransferMap<float, EHeroTrainableStatType>
 004c4160   RELOCATION_MATCH PASS   ~CPrimitive
-00431493   RELOCATION_MATCH PASS   TransferMap<long, CCharString>
-00455572   RELOCATION_MATCH PASS   CInventoryCategoryDef
-00457efd   RELOCATION_MATCH PASS   CSpecialAbilitiesDrunkennessDef
-00459537   RELOCATION_MATCH PASS   CThingGroupDef
-00487520   RELOCATION_MATCH PASS   IsMainPlayer
-00579c35   RELOCATION_MATCH PASS   SExpSpendUndo
 004131a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponentInit (engine/CMainGameComponentInit.h)
 004131a0   RELOCATION_MATCH PASS   CMainGameComponentInit
 00431061   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
 00431061   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
 00431061   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
 00431061   RELOCATION_MATCH PASS   Transfer<float>
-00433f90   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
-00433f90   WARN SHARED_HEADER_AVAILABLE CEngineDef (engine/CEngineDef.h)
-00433f90   RELOCATION_MATCH PASS   CEngineDef
-00436d30   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
-00436d30   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
-00436d30   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
-00436d30   RELOCATION_MATCH PASS   CEngineManager
-00447bb0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
-00447bb0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
-00447bb0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
-00447bb0   WARN SHARED_HEADER_AVAILABLE CSavedInputEvent (engine/CSavedInputEvent.h)
-00447bb0   RELOCATION_MATCH PASS   CSavedInputEvent
-0044c317   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c317   RELOCATION_MATCH PASS   CSpecialAbilitiesForcePushDataDef
-0044c394   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c394   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
-0044c394   RELOCATION_MATCH PASS   CHeroTitleDef
-0044c5d3   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c5d3   RELOCATION_MATCH PASS   CDragonActionNapalmDef
-0044c615   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c615   RELOCATION_MATCH PASS   CAbilityDef
-0044c657   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c657   WARN SHARED_HEADER_AVAILABLE CSnowTrollDef (engine/CSnowTrollDef.h)
-0044c657   RELOCATION_MATCH PASS   CSnowTrollDef
-0044c699   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-0044c699   WARN SHARED_HEADER_AVAILABLE CExplosiveTrailDef (engine/CExplosiveTrailDef.h)
-0044c699   RELOCATION_MATCH PASS   CExplosiveTrailDef
-004556b8   WARN SHARED_HEADER_AVAILABLE CMessageEventDef (engine/CMessageEventDef.h)
-004556b8   RELOCATION_MATCH PASS   CMessageEventDef
-00456de3   WARN SHARED_HEADER_AVAILABLE CCombatDialogueDef (engine/CCombatDialogueDef.h)
-00456de3   RELOCATION_MATCH PASS   CCombatDialogueDef
-0045956c   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
-0045956c   RELOCATION_MATCH PASS   CPlayerDef
-00459783   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
-00459783   RELOCATION_MATCH PASS   CEngineThemeDef
-00473046   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeDef (engine/CEnvironmentThemeDef.h)
-00473046   RELOCATION_MATCH PASS   operator=
-0047bde0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
-0047bde0   RELOCATION_MATCH PASS   CQuestDesc
-004d324b   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-004d324b   WARN SHARED_HEADER_AVAILABLE CBuyHouseDef (engine/CBuyHouseDef.h)
-004d324b   RELOCATION_MATCH PASS   CBuyHouseDef
-0052ada0   WARN SHARED_HEADER_AVAILABLE CACompressor (engine/CACompressor.h)
-0052ada0   WARN SHARED_HEADER_AVAILABLE CCompressorZlib (engine/CCompressorZlib.h)
-0052ada0   RELOCATION_MATCH PASS   CCompressorZlib
-006f4990   RELOCATION_MATCH PASS   CCombatantInfo
-006f5ac0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
-006f5ac0   WARN RELOC_NAME: ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ -> 008bfa40 labelled 'CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon'
-006f5ac0   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterFire
-00434220   RELOCATION_MATCH PASS   `scalar deleting destructor'
-0052ae40   RELOCATION_MATCH PASS   `scalar deleting destructor'
-00415e50   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
-00415e50   RELOCATION_MATCH PASS   CNetworkServer
-00431102   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
-00431102   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
-00431102   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
-00431102   RELOCATION_MATCH PASS   Transfer<long>
 004340d0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
 004340d0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
 004340d0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
@@ -134,19 +69,20 @@
 0046a130   RELOCATION_MATCH PASS   CAppearanceDef
 0047318d   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeDef (engine/CEnvironmentThemeDef.h)
 0047318d   RELOCATION_MATCH PASS   CEnvironmentThemeDef
-00485400   RELOCATION_MATCH PASS   CMemoryDataInputStream
-004d3291   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-004d3291   WARN SHARED_HEADER_AVAILABLE CWifeDef (engine/CWifeDef.h)
-004d3291   RELOCATION_MATCH PASS   CWifeDef
-006e6b60   WARN SHARED_HEADER_AVAILABLE CScriptConversation (engine/CScriptConversation.h)
-006e6b60   RELOCATION_MATCH PASS   CScriptConversation
-006f5610   RELOCATION_MATCH PASS   CCreatureAction_ScreamerAdvance
-0070b930   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
-0070b930   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
-0070b930   RELOCATION_MATCH PASS   ~CCompleteAnimation
-00434340   RELOCATION_MATCH PASS   `scalar deleting destructor'
-0042f7c1   WARN SHARED_HEADER_AVAILABLE CEngineInit (engine/CEngineInit.h)
-0042f7c1   RELOCATION_MATCH PASS   ~CEngineInit
+004935f8   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004935f8   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+004935f8   MATCH            PASS   CEmbeddedGraphic
+0050b420   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
+0050b420   WARN RELOC_NAME: ??0CBase_009d5f80@@QAE@XZ -> 009d5f80 labelled 'CBankFileAsync::CBankFileAsync'
+0050b420   RELOCATION_MATCH PASS   CWADBank
+006f4990   RELOCATION_MATCH PASS   CCombatantInfo
+006f5ac0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+006f5ac0   WARN RELOC_NAME: ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ -> 008bfa40 labelled 'CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon'
+006f5ac0   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterFire
+00434220   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0052ae40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00415e50   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+00415e50   RELOCATION_MATCH PASS   CNetworkServer
 00431be0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
 00431be0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
 00431be0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
@@ -194,14 +130,68 @@
 0046f1b4   RELOCATION_MATCH PASS   CAbilityButtonGuiDef
 004784b3   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierScalingDef (engine/CAppearanceModifierScalingDef.h)
 004784b3   RELOCATION_MATCH PASS   CAppearanceModifierScalingDef
-004935f8   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
-004935f8   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
-004935f8   MATCH            PASS   CEmbeddedGraphic
-0050b420   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
-0050b420   WARN RELOC_NAME: ??0CBase_009d5f80@@QAE@XZ -> 009d5f80 labelled 'CBankFileAsync::CBankFileAsync'
-0050b420   RELOCATION_MATCH PASS   CWADBank
+004d324b   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d324b   WARN SHARED_HEADER_AVAILABLE CBuyHouseDef (engine/CBuyHouseDef.h)
+004d324b   RELOCATION_MATCH PASS   CBuyHouseDef
+0052ada0   WARN SHARED_HEADER_AVAILABLE CACompressor (engine/CACompressor.h)
+0052ada0   WARN SHARED_HEADER_AVAILABLE CCompressorZlib (engine/CCompressorZlib.h)
+0052ada0   RELOCATION_MATCH PASS   CCompressorZlib
+006f5610   RELOCATION_MATCH PASS   CCreatureAction_ScreamerAdvance
+0070b930   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+0070b930   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+0070b930   RELOCATION_MATCH PASS   ~CCompleteAnimation
+00434340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0042f7c1   WARN SHARED_HEADER_AVAILABLE CEngineInit (engine/CEngineInit.h)
+0042f7c1   RELOCATION_MATCH PASS   ~CEngineInit
+00433f90   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+00433f90   WARN SHARED_HEADER_AVAILABLE CEngineDef (engine/CEngineDef.h)
+00433f90   RELOCATION_MATCH PASS   CEngineDef
+00436d30   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00436d30   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00436d30   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00436d30   RELOCATION_MATCH PASS   CEngineManager
+00447bb0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00447bb0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00447bb0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00447bb0   WARN SHARED_HEADER_AVAILABLE CSavedInputEvent (engine/CSavedInputEvent.h)
+00447bb0   RELOCATION_MATCH PASS   CSavedInputEvent
+0044c317   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c317   RELOCATION_MATCH PASS   CSpecialAbilitiesForcePushDataDef
+0044c394   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c394   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
+0044c394   RELOCATION_MATCH PASS   CHeroTitleDef
+0044c5d3   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c5d3   RELOCATION_MATCH PASS   CDragonActionNapalmDef
+0044c615   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c615   RELOCATION_MATCH PASS   CAbilityDef
+0044c657   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c657   WARN SHARED_HEADER_AVAILABLE CSnowTrollDef (engine/CSnowTrollDef.h)
+0044c657   RELOCATION_MATCH PASS   CSnowTrollDef
+0044c699   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c699   WARN SHARED_HEADER_AVAILABLE CExplosiveTrailDef (engine/CExplosiveTrailDef.h)
+0044c699   RELOCATION_MATCH PASS   CExplosiveTrailDef
+004556b8   WARN SHARED_HEADER_AVAILABLE CMessageEventDef (engine/CMessageEventDef.h)
+004556b8   RELOCATION_MATCH PASS   CMessageEventDef
+00456de3   WARN SHARED_HEADER_AVAILABLE CCombatDialogueDef (engine/CCombatDialogueDef.h)
+00456de3   RELOCATION_MATCH PASS   CCombatDialogueDef
+0045956c   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
+0045956c   RELOCATION_MATCH PASS   CPlayerDef
+00459783   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+00459783   RELOCATION_MATCH PASS   CEngineThemeDef
+00473046   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeDef (engine/CEnvironmentThemeDef.h)
+00473046   RELOCATION_MATCH PASS   operator=
+0047bde0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+0047bde0   RELOCATION_MATCH PASS   CQuestDesc
+004d3291   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d3291   WARN SHARED_HEADER_AVAILABLE CWifeDef (engine/CWifeDef.h)
+004d3291   RELOCATION_MATCH PASS   CWifeDef
 006f46d0   RELOCATION_MATCH PASS   CDefendingCombatantInfo
 006f5650   RELOCATION_MATCH PASS   CCreatureAction_ScreamerBackOff
 004340b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
 00473496   RELOCATION_MATCH PASS   `scalar deleting destructor'
-strict leaf + headers: 85 / 85 MATCH or RELOCATION_MATCH with PASS
+strict leaf + headers: 79 / 79 MATCH or RELOCATION_MATCH with PASS

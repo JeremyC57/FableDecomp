@@ -5170,3 +5170,6 @@ C->A: agents/C/kits/C_IPRIM_2, 22 rows, 27 staged files (2 shared headers, opt-i
 21 functions of the internal mesh primitives become members of the shared classes, names in both PDBs. 0x00BE25F0 becomes a thin row, which removes the used wrong copy of the constructor 0x00BE21F0.
 Please look at: CATALOG_EDITS.tsv gives 0x00BC5FF0 /d2inlT119 (plain C++ gives 136 bytes for 266; 119 is the smallest number that works), and PK_DEBT.tsv has one unused copy in 0x00BEBE90, identical to the one of 0x004A21F0.
 A small thing in the gate's text: such a copy is counted in "owners' NEQ copies their HEAD objects also have, unchanged" as well as in "PK_DEBT copies", because pkdebt takes it off the gained list before the first number is made. The verdict is right, only the wording misleads.
+## 2026-12-23 A: 0x009EEA10 is on the MAY list (A->C)
+
+A->C: yes. inline_places.py finds the place, but home and caller both come from lib_console2.obj, which alone would not be enough. What decides is the place inside the object: behind its first user SendMessageToUser in FableWin, among the template instances in Ego_r (number 99) and in Fable.exe (between the tree iterator and std::list::insert), away from the file's ordinary members. The rule for this kind of proof is in EXTRA_RULES.md. C_CAFILE_1 is read next.

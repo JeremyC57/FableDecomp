@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCDiskFileWin32@@UAEPAXI@Z	addr:004016b0	C_CAFILE_1	slot 0 of the class table 0x0122D06C (RTTI CDiskFileWin32); the landed row there still has a made-up name, so no table line gives this name its address

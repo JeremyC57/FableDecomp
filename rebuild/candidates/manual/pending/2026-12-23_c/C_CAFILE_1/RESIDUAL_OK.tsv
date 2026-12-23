@@ -1,0 +1,2 @@
+symbol	reason
+??1CAFile@@UAE@XZ	the name stays and only its address changes (0x0099A300 to the new row 0x00401620). The hits are behaviour tests that define ~CAFile for their own model; none names an address. No landed source outside the kit spells it, and no landed object outside the kit refers to the symbol (11 objects did, all of them rows of this kit)
