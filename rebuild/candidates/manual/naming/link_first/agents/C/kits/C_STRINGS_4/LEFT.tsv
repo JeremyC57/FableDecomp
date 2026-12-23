@@ -1,0 +1,3 @@
+owner	target	X	P	reason
+006e68a0	006e68a0	?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e68a0@@PBU23@0PAU23@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z	residual text hit with no census proof (rebuild/src/compiled/00/6f/std_uninitializedcopy_006fbae0.cpp): table line kept
+009cb910	009cb910	?AddCombinationBlend@C3DAnimationBlendState@@QAEPAV1@PAVC3DAnimationStateAlpha@@@Z	??0CBankCreatorException@@QAE@ABVCCharString@@@Z	residual text hit with no census proof (rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_Cleanup_0097b780.cpp): table line kept
