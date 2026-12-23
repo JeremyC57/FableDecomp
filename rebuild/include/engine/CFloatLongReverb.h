@@ -14,7 +14,12 @@ private:
  int m_iMyFaderTokenMin; // +0x94
  int m_iMyFaderTokenMax; // +0x98
 public:
+#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+ // Retail opt-in: the constructor 0x00C75980, out of line in FloatLongReverb.obj; no destructor is declared (retail 0x00C6A340, virtual through the base class).
+ CFloatLongReverb();
+#else
  virtual ~CFloatLongReverb();
+#endif
 #ifdef FABLE_RETAIL_CFLOATLONGREVERB_CLEAR
  // Retail opt-in (NF105, q11544): SDK 2.10 CodeView public ?Clear@CFloatLongReverb@@QAEXXZ (native 0x00C75670; the release
  // CFloatReverbDspEngine::Clear 0x00C69B60 calls it at REL32 +0xe0).

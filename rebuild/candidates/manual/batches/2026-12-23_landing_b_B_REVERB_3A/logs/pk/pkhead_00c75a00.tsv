@@ -1,0 +1,10 @@
+# leaf ??_GCReverbDiffuser@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDspGain@@QAE@XZ
+NEQ	NEQ	00c5f51c	b	pickany	11	-	n	n	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	y	??_GCDspGain@@UAEPAXI@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??0CReverbDiffuser@@QAE@XZ
+NEQ	NEQ	00c6a340	a	pickany	80	109	y	y	??1CReverbDiffuser@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ

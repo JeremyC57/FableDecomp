@@ -7,7 +7,12 @@
 class CFloatReverbConstants : public CReverbConstants {
 public:
  CFloatShortReverbConstants m_ShortRvbConstants[4]; // +0x1c
+#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+ // Retail opt-in: the constructor 0x00C69840; the destructor 0x00C69870 is compiler-generated (SDK 2.10 type record).
+ CFloatReverbConstants() {}
+#else
  virtual ~CFloatReverbConstants();
+#endif
 };
 #if defined(_MSC_VER) && defined(_M_IX86)
 typedef char CFloatReverbConstantsSizePass22[(sizeof(CFloatReverbConstants)==44)?1:-1];

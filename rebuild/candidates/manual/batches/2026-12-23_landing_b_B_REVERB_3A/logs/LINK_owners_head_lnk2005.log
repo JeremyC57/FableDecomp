@@ -1,0 +1,194 @@
+00c696a0.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c69780.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+00c69800.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+00c698d0.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c698d0.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c69930.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c69930.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c69930.obj : error LNK2005: "public: __thiscall CReverbFilterTap::CReverbFilterTap(void)" (??0CReverbFilterTap@@QAE@XZ) already defined in 00c698d0.obj
+00c69990.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c69990.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a280.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a2e0.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a2e0.obj : error LNK2005: "public: __thiscall CReverbTapBank::CReverbTapBank(void)" (??0CReverbTapBank@@QAE@XZ) already defined in 00c6a280.obj
+00c6a340.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c6a340.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a3b0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c699f0.obj
+00c6a650.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+00c6a650.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c6a650.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a650.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+00c6a650.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+00c6a650.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+00c6a650.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+00c6a780.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+00c6a780.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c6a780.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+00c6a780.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+00c6a9f0.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+00c75530.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c75530.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c75530.obj : error LNK2005: "public: __thiscall CReverbDiffuserStage::CReverbDiffuserStage(void)" (??0CReverbDiffuserStage@@QAE@XZ) already defined in 00c69990.obj
+00c75590.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c699f0.obj
+00c75980.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c75980.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c75980.obj : error LNK2005: "public: __thiscall CReverbDiffuser::CReverbDiffuser(void)" (??0CReverbDiffuser@@QAE@XZ) already defined in 00c6a340.obj
+00c75a00.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+00c75a00.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+00c75a00.obj : error LNK2005: "class CReverbDiffuser * __cdecl Create_CReverbDiffuser(void)" (?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ) already defined in 00c6a340.obj
+00c775a0.obj : error LNK2005: "public: void __thiscall CVtable_012bf0c8::ReleaseBlock(void)" (?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ) already defined in 00c77470.obj
+00c775a0.obj : error LNK2005: "public: virtual __thiscall CVtable_012bf0c8::~CVtable_012bf0c8(void)" (??1CVtable_012bf0c8@@UAE@XZ) already defined in 00c77470.obj
+00c77650.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c69a10.obj
+012164e0.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012164e0.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012164e0.obj : error LNK2005: "public: __thiscall CReverbFilterTap::CReverbFilterTap(void)" (??0CReverbFilterTap@@QAE@XZ) already defined in 00c698d0.obj
+01216500.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216500.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216500.obj : error LNK2005: "public: __thiscall CReverbFilterTap::CReverbFilterTap(void)" (??0CReverbFilterTap@@QAE@XZ) already defined in 00c698d0.obj
+01216500.obj : error LNK2005: "class CReverbFilterTap * __cdecl Create_CReverbFilterTap(void)" (?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ) already defined in 00c69930.obj
+01216520.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216520.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216520.obj : error LNK2005: "class CReverbDiffuserStage * __cdecl Create_CReverbDiffuserStage(void)" (?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ) already defined in 00c69990.obj
+01216540.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216540.obj : error LNK2005: "public: __thiscall CReverbTapBank::CReverbTapBank(void)" (??0CReverbTapBank@@QAE@XZ) already defined in 00c6a280.obj
+01216560.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216560.obj : error LNK2005: "public: __thiscall CReverbTapBank::CReverbTapBank(void)" (??0CReverbTapBank@@QAE@XZ) already defined in 00c6a280.obj
+01216560.obj : error LNK2005: "class CReverbTapBank * __cdecl Create_CReverbTapBank(void)" (?Create_CReverbTapBank@@YAPAVCReverbTapBank@@XZ) already defined in 00c6a2e0.obj
+01216580.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216580.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216580.obj : error LNK2005: "class CReverbDiffuser * __cdecl Create_CReverbDiffuser(void)" (?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ) already defined in 00c6a340.obj
+01216588.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216588.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216588.obj : error LNK2005: "class CReverbDiffuser * __cdecl Create_CReverbDiffuser(void)" (?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ) already defined in 00c6a340.obj
+012165b0.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165b0.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165b0.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165b0.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165b0.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165b0.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165b0.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165b0.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165b8.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165b8.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165b8.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165b8.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165b8.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165b8.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165b8.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165b8.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165c3.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165c3.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165c3.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165c3.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165c3.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165c3.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165c3.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165c3.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165ce.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165ce.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165ce.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165ce.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165ce.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165ce.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165ce.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165ce.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165dc.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165dc.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165dc.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165dc.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165dc.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165dc.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165dc.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165dc.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165ea.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165ea.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165ea.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165ea.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165ea.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165ea.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165ea.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165ea.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+012165f8.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012165f8.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012165f8.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012165f8.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+012165f8.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012165f8.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+012165f8.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012165f8.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+01216606.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216606.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216606.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216606.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+01216606.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216606.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+01216606.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216606.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+0121661e.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+0121661e.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+0121661e.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+0121661e.obj : error LNK2005: "public: __thiscall CReverbPreDelay::CReverbPreDelay(void)" (??0CReverbPreDelay@@QAE@XZ) already defined in 00c697a0.obj
+0121661e.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+0121661e.obj : error LNK2005: "public: __thiscall CReverbDelay::CReverbDelay(void)" (??0CReverbDelay@@QAE@XZ) already defined in 00c69720.obj
+0121661e.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+0121661e.obj : error LNK2005: "public: __thiscall CReverbProcessor::CReverbProcessor(void)" (??0CReverbProcessor@@QAE@XZ) already defined in 00c6a650.obj
+01216640.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216640.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216640.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216640.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216640.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+01216648.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216648.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216648.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216648.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216648.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+01216653.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216653.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216653.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216653.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216653.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+0121665e.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+0121665e.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+0121665e.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+0121665e.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+0121665e.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+0121666c.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+0121666c.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+0121666c.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+0121666c.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+0121666c.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+0121667a.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+0121667a.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+0121667a.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+0121667a.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+0121667a.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+01216688.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216688.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216688.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216688.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216688.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+01216696.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+01216696.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216696.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+01216696.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+01216696.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+012166ae.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012166ae.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012166ae.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012166ae.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012166ae.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+012166bc.obj : error LNK2005: "public: virtual __thiscall CVtable_012b9584::~CVtable_012b9584(void)" (??1CVtable_012b9584@@UAE@XZ) already defined in 00c69870.obj
+012166bc.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012166bc.obj : error LNK2005: "public: virtual __thiscall CReverbPreDelay::~CReverbPreDelay(void)" (??1CReverbPreDelay@@UAE@XZ) already defined in 00c697c0.obj
+012166bc.obj : error LNK2005: "public: virtual __thiscall CReverbDelay::~CReverbDelay(void)" (??1CReverbDelay@@UAE@XZ) already defined in 00c69740.obj
+012166bc.obj : error LNK2005: "public: virtual __thiscall CReverbProcessor::~CReverbProcessor(void)" (??1CReverbProcessor@@UAE@XZ) already defined in 00c6a780.obj
+01216710.obj : error LNK2005: "public: __thiscall CSoundOutput00c6afc0::CSoundOutput00c6afc0(void)" (??0CSoundOutput00c6afc0@@QAE@XZ) already defined in 00c6afc0.obj
+012167f0.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+012167f0.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+012167f0.obj : error LNK2005: "public: __thiscall CReverbDiffuserStage::CReverbDiffuserStage(void)" (??0CReverbDiffuserStage@@QAE@XZ) already defined in 00c69990.obj
+01216810.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216810.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216810.obj : error LNK2005: "public: __thiscall CReverbDiffuser::CReverbDiffuser(void)" (??0CReverbDiffuser@@QAE@XZ) already defined in 00c6a340.obj
+01216818.obj : error LNK2005: "public: __thiscall CDspGain::CDspGain(void)" (??0CDspGain@@QAE@XZ) already defined in 00c69660.obj
+01216818.obj : error LNK2005: "public: virtual __thiscall CDspGain::~CDspGain(void)" (??1CDspGain@@UAE@XZ) already defined in 00c69680.obj
+01216818.obj : error LNK2005: "public: __thiscall CReverbDiffuser::CReverbDiffuser(void)" (??0CReverbDiffuser@@QAE@XZ) already defined in 00c6a340.obj

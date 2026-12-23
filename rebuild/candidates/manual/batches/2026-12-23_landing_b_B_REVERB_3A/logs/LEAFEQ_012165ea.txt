@@ -1,0 +1,22 @@
+LEAFEQ_EH funclet: label $L811 in HEAD, $L1326 in new, at section 1 (.text$x) +0x3a
+LEAFEQ_EH map line used: ??0CCombFilter@@QAE@XZ -> ??0CFloatReflection@@QAE@XZ
+LEAFEQ_EH map line used: ??0CReverbDiffuser@@QAE@XZ -> ??0CFloatLongReverb@@QAE@XZ
+LEAFEQ_EH map line used: ??0CReverbProcessor@@QAE@XZ -> ??0CFloatReverbDspEngine@@QAE@XZ
+LEAFEQ_EH map line used: ??0CReverbTapBank@@QAE@XZ -> ??0CFloatShortReverb@@QAE@XZ
+LEAFEQ_EH map line used: ??0CVtable_012bf0c8@@QAE@XZ -> ??0CReverbDspEngine@@QAE@XZ
+LEAFEQ_EH map line used: ??1CCombFilter@@UAE@XZ -> ??1CFloatReflection@@UAE@XZ
+LEAFEQ_EH map line used: ??1CDspGain@@UAE@XZ -> ??1CFloatFilter@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbDelay@@UAE@XZ -> ??1CFloatEcho@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbDiffuser@@QAE@XZ -> ??1CFloatLongReverb@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbPreDelay@@UAE@XZ -> ??1CFloatPitch@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbTapBank@@QAE@XZ -> ??1CFloatShortReverb@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b9584@@UAE@XZ -> ??1CFloatReverbConstants@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012bf0c8@@UAE@XZ -> ??1CReverbDspEngine@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CDspGain@@6B@ -> ??_7CFloatFilter@@6B@
+LEAFEQ_EH map line used: ??_7CReverbDelay@@6B@ -> ??_7CFloatEcho@@6B@
+LEAFEQ_EH map line used: ??_7CReverbPreDelay@@6B@ -> ??_7CFloatPitch@@6B@
+LEAFEQ_EH map line used: ??_7CReverbProcessor@@6B@ -> ??_7CFloatReverbDspEngine@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b9584@@6B@ -> ??_7CFloatReverbConstants@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CReverbProcessor@@QAE@XZ -> __ehhandler$??0CFloatReverbDspEngine@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 17 in HEAD, 49 in new
+LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 19 map lines used)

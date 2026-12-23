@@ -1,0 +1,55 @@
+orphan check: 50 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14302 live self addresses added)
+orphan check: 50 symbols lose their last address
+orphan check: 41 landed candidate objects
+orphan check: preprocessor cache 4 hits, 37 preprocessed, 4 hits repeated in full, 0 differ
+orphan check: symbol cache 41 hits, 0 compiled ($S/orphan_cache)
+  ??0CCombFilter@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CDspGain@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbDiffuser@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbDiffuserStage@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbFilterTap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbProcessor@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbTapBank@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012bf0c8@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCombFilter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDelay@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDiffuser@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDiffuser@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDiffuserStage@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbFilterTap@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbPreDelay@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbProcessor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbTapBank@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012bf0c8@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCombFilter@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDspGain@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbDelay@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbDiffuser@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbDiffuserStage@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbFilterTap@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbPreDelay@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbProcessor@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReverbTapBank@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSoundFormatBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b9584@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012bf0c8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AllocatePlanes@CMixerStream@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateStorage@@YAPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Backend_0143ccdc@@3PAUBackend@@A: 0 landed objects define or reference it, 0 not cleared
+  ?Build@BufferState@@QAEXPBUConfiguration@@PAXPAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c698a0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c69990@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6a2e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CacheEnabled_0143cce0@@3HA: 0 landed objects define or reference it, 0 not cleared
+  ?Configure@BufferState@@QAE_NPBUConfiguration@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c77590@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c69930@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c775a0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MixerAlloc@@YAPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReallocateStateBuffers@BufferState@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetSettings@CVtable_012bf0c8@@UAEXPBX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartBlend@CVtable_012bf0c8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopBlend@CVtable_012bf0c8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

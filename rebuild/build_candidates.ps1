@@ -56226,37 +56226,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69780'
-        Module = 'CReverbDelay'
+        Module = 'CFloatEcho'
         Source = '00/c6/CReverbDelay_scalardeletingdestructor_00c69780.cpp'
         TestSource = '00/c6/CReverbDelay_scalardeletingdestructor_00c69780_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c698b0'
-        Module = 'CVtable_012b9584'
+        Module = 'CFloatReverbConstants'
         Source = '00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0.cpp'
         TestSource = '00/c6/CVtable012b9584_scalardeletingdestructor_00c698b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c698b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c699f0'
-        Module = 'CVtable_012b9588'
+        Module = 'CFloatReflection'
         Source = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp'
         TestSource = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c699f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c6a3b0'
-        Module = 'CVtable_012b9590'
+        Module = 'CFloatShortReverb'
         Source = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp'
         TestSource = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c6a3b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c6a9f0'
-        Module = 'CReverbProcessor'
+        Module = 'CFloatReverbDspEngine'
         Source = '00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0.cpp'
         TestSource = '00/c6/CReverbProcessor_scalardeletingdestructor_00c6a9f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c6a9f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -56311,16 +56316,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c75590'
-        Module = 'CVtable_012bf07c'
+        Module = 'CFloatLongReverbModule'
         Source = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp'
         TestSource = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c75590_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c75a00'
-        Module = 'CReverbDiffuser'
+        Module = 'CFloatLongReverb'
         Source = '00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00.cpp'
         TestSource = '00/c7/CReverbDiffuser_scalardeletingdestructor_00c75a00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c75a00_TEST PASS'
     }
     [pscustomobject]@{
@@ -82719,23 +82726,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c696a0'
-        Module = 'CDspGain'
+        Module = 'CFloatFilter'
         Source = '00/c6/CDspGain_scalardeletingdestructor_00c696a0.cpp'
         TestSource = '00/c6/CDspGain_scalardeletingdestructor_00c696a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c696a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c69800'
-        Module = 'CReverbPreDelay'
+        Module = 'CFloatPitch'
         Source = '00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800.cpp'
         TestSource = '00/c6/CReverbPreDelay_scalardeletingdestructor_00c69800_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c69a10'
-        Module = 'CVtable_012b958c'
+        Module = 'CFloatShortReverbModule'
         Source = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp'
         TestSource = '00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c69a10'
     }
     [pscustomobject]@{
@@ -82778,9 +82788,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c77650'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp'
         TestSource = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c77650'
     }
     [pscustomobject]@{
@@ -94947,9 +94958,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69680'
-        Module = 'CDspGain'
+        Module = 'CFloatFilter'
         Source = '00/c6/CDspGain_CDspGain_00c69680.cpp'
         TestSource = '00/c6/CDspGain_CDspGain_00c69680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69680_TEST PASS'
     }
     [pscustomobject]@{
@@ -107732,9 +107744,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c77590'
-        Module = '_gapscan'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/gapscan_sub00c77590_00c77590.cpp'
         TestSource = '00/c7/gapscan_sub00c77590_00c77590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c77590'
     }
     [pscustomobject]@{
@@ -122762,16 +122775,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69870'
-        Module = 'CVtable_012b9584'
+        Module = 'CFloatReverbConstants'
         Source = '00/c6/CVtable012b9584_CVtable012b9584_00c69870.cpp'
         TestSource = '00/c6/CVtable012b9584_CVtable012b9584_00c69870_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69870_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c698a0'
-        Module = 'CCombFilter'
+        Module = 'CFloatReflection'
         Source = '00/c6/CCombFilter_CCombFilter_00c698a0.cpp'
         TestSource = '00/c6/CCombFilter_CCombFilter_00c698a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c698a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -134264,30 +134279,34 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69660'
-        Module = 'CDspGain'
+        Module = 'CFloatFilter'
         Source = '00/c6/CDspGain_CDspGain_00c69660.cpp'
         TestSource = '00/c6/CDspGain_CDspGain_00c69660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c69720'
-        Module = 'CReverbDelay'
+        Module = 'CFloatEcho'
         Source = '00/c6/CReverbDelay_CReverbDelay_00c69720.cpp'
         TestSource = '00/c6/CReverbDelay_CReverbDelay_00c69720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69720_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c697a0'
-        Module = 'CReverbPreDelay'
+        Module = 'CFloatPitch'
         Source = '00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0.cpp'
         TestSource = '00/c6/CReverbPreDelay_CReverbPreDelay_00c697a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c697a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c69880'
-        Module = 'CCombFilter'
+        Module = 'CFloatReflection'
         Source = '00/c6/CCombFilter_CCombFilter_00c69880.cpp'
         TestSource = '00/c6/CCombFilter_CCombFilter_00c69880_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69880_TEST PASS'
     }
     [pscustomobject]@{
@@ -184941,16 +184960,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69740'
-        Module = 'CReverbDelay'
+        Module = 'CFloatEcho'
         Source = '00/c6/CReverbDelay_CReverbDelay_00c69740.cpp'
         TestSource = '00/c6/CReverbDelay_CReverbDelay_00c69740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69740_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c697c0'
-        Module = 'CReverbPreDelay'
+        Module = 'CFloatPitch'
         Source = '00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0.cpp'
         TestSource = '00/c6/CReverbPreDelay_CReverbPreDelay_00c697c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c697c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -185752,7 +185773,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69930'
-        Module = 'CReverbFilterTap'
+        Module = 'CFloatShortReverbModule'
         Source = '00/c6/CReverbFilterTap_CReverbFilterTap_00c69930.cpp'
         TestSource = '00/c6/CReverbFilterTap_CReverbFilterTap_00c69930_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185760,7 +185781,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c69990'
-        Module = 'CReverbDiffuserStage'
+        Module = 'CFloatLongReverbModule'
         Source = '00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990.cpp'
         TestSource = '00/c6/CReverbDiffuserStage_CReverbDiffuserStage_00c69990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185882,7 +185903,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c698d0'
-        Module = 'CReverbFilterTap'
+        Module = 'CFloatShortReverbModule'
         Source = '00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp'
         TestSource = '00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185890,7 +185911,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c75530'
-        Module = 'CReverbDiffuserStage'
+        Module = 'CFloatLongReverbModule'
         Source = '00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp'
         TestSource = '00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186503,7 +186524,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a2e0'
-        Module = 'CReverbTapBank'
+        Module = 'CFloatShortReverb'
         Source = '00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0.cpp'
         TestSource = '00/c6/CReverbTapBank_CReverbTapBank_00c6a2e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186625,7 +186646,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a280'
-        Module = 'CReverbTapBank'
+        Module = 'CFloatShortReverb'
         Source = '00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp'
         TestSource = '00/c6/CReverbTapBank_CReverbTapBank_00c6a280_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188848,7 +188869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a340'
-        Module = 'CReverbDiffuser'
+        Module = 'CFloatLongReverb'
         Source = '00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340.cpp'
         TestSource = '00/c6/CReverbDiffuser_CReverbDiffuser_00c6a340_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189850,7 +189871,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c75980'
-        Module = 'CReverbDiffuser'
+        Module = 'CFloatLongReverb'
         Source = '00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp'
         TestSource = '00/c7/CReverbDiffuser_CReverbDiffuser_00c75980_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197197,7 +197218,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a780'
-        Module = 'CReverbProcessor'
+        Module = 'CFloatReverbDspEngine'
         Source = '00/c6/CReverbProcessor_CReverbProcessor_00c6a780.cpp'
         TestSource = '00/c6/CReverbProcessor_CReverbProcessor_00c6a780_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197469,7 +197490,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a650'
-        Module = 'CReverbProcessor'
+        Module = 'CFloatReverbDspEngine'
         Source = '00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp'
         TestSource = '00/c6/CReverbProcessor_CReverbProcessor_00c6a650_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -202829,9 +202850,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c77440'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp'
         TestSource = '00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c77440_TEST PASS'
     }
     [pscustomobject]@{
@@ -215447,9 +215469,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a3d0'
-        Module = 'CReverbProcessor'
+        Module = 'CFloatReverbDspEngine'
         Source = '00/c6/CReverbProcessor_Shutdown_00c6a3d0.cpp'
         TestSource = '00/c6/CReverbProcessor_Shutdown_00c6a3d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c6a3d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -274205,9 +274228,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6a8b0'
-        Module = 'NScript::CQ_GuildTrainingSkillScript'
+        Module = 'CFloatReverbDspEngine'
         Source = '00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp'
         TestSource = '00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c6a8b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -308886,9 +308910,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c775e0'
-        Module = 'CMixerStream'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp'
         TestSource = '00/c7/CMixerStream_AllocatePlanes_00c775e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c775e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -349968,9 +349993,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c774a0'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_SetSettings_00c774a0.cpp'
         TestSource = '00/c7/CVtable012bf0c8_SetSettings_00c774a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c774a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -352094,9 +352120,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c774f0'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0.cpp'
         TestSource = '00/c7/CVtable012bf0c8_CommitAndProcess00c774f0_00c774f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c774f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -375246,9 +375273,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c775a0'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0.cpp'
         TestSource = '00/c7/CVtable012bf0c8_CVtable012bf0c8_00c775a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c775a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -375919,9 +375947,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c77470'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_ReleaseBlock_00c77470.cpp'
         TestSource = '00/c7/CVtable012bf0c8_ReleaseBlock_00c77470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c77470_TEST PASS'
     }
     [pscustomobject]@{
@@ -389606,16 +389635,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c77410'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_StartBlend_00c77410.cpp'
         TestSource = '00/c7/CVtable012bf0c8_StartBlend_00c77410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c77410_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c77430'
-        Module = 'CVtable_012bf0c8'
+        Module = 'CReverbDspEngine'
         Source = '00/c7/CVtable012bf0c8_StopBlend_00c77430.cpp'
         TestSource = '00/c7/CVtable012bf0c8_StopBlend_00c77430_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c77430_TEST PASS'
     }
     [pscustomobject]@{

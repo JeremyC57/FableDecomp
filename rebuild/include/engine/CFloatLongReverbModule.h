@@ -11,7 +11,9 @@ private:
  CFloatFilter m_Filter; // +0x10
  int m_iMyFaderToken; // +0x24
 public:
+#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C75530 and the destructor 0x00C69990 are compiler-generated (SDK 2.10 type record)
  virtual ~CFloatLongReverbModule();
+#endif
 #ifdef FABLE_RETAIL_CFLOATLONGREVERBMODULE_TOKEN
  // Retail opt-in (NF109, q11604): SDK 2.10 CodeView public inline ?Token@CFloatLongReverbModule@@QBEHXZ (the CODAApiDbg.lib fading
  // CFloatLongReverb::Process calls it out of line; the release 0x00C75AB0 expands the m_iMyFaderToken load).

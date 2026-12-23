@@ -9,7 +9,9 @@ private:
  CFloatCyclicBuffer m_Buffer; // +0x4
  int m_iMyFaderToken; // +0x10
 public:
+#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C69880 and the destructor 0x00C698A0 are compiler-generated (SDK 2.10 type record)
  virtual ~CFloatReflection();
+#endif
 #ifdef FABLE_RETAIL_CFLOATREFLECTION_PROCESS
  // Retail opt-in (NF102, q11550): SDK 2.10 CodeView public
  // ?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z (native 0x00C75FF0).

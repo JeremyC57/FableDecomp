@@ -1,0 +1,11 @@
+# leaf ??0CReverbDiffuser@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	y	y	??0CDspGain@@QAE@XZ
+NEQ	NEQ	00c5f51c	b	pickany	11	-	y	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	82	-	y	y	??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L531
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L550
+NOADDR	NOADDR	-	-	static	22	-	n	n	$L551
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CReverbDiffuser@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCReverbDiffuser@@UAEPAXI@Z

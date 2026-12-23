@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01216540 of the reverb part constructor 0x00C6A280 (parent @ 0x00C6A280); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
+// EH unwind funclet @ 0x01216540 of CFloatShortReverb::CFloatShortReverb() (parent @ 0x00C6A280); it calls ~CReverbDspProcessor 0x00C74450: VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

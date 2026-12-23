@@ -11,7 +11,9 @@ private:
  CFloatCyclicBuffer m_Buffer; // +0x18
  int m_iMyFaderToken; // +0x24
 public:
+#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C698D0 and the destructor 0x00C69930 are compiler-generated (SDK 2.10 type record)
  virtual ~CFloatShortReverbModule();
+#endif
 #ifdef FABLE_RETAIL_CFLOATSHORTREVERBMODULE_PROCESSINPUT
  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public members the release CFloatShortReverb::Process 0x00C75CE0 uses (CODAApi.lib
  // FloatShortReverb.obj REL32: +0x5e GetFeedbackData 0x00C89B40, +0xe5 MixInputs 0x00C89B60, +0x14d ProcessInput 0x00C89750,

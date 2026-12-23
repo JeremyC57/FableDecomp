@@ -1,0 +1,45 @@
+orphan check: 41 symbols to census (--symbols)
+orphan check: 77 landed candidate objects
+orphan check: preprocessor cache 59 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 77 hits, 0 compiled ($S/orphan_cache)
+  ??0CFloatEcho@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatFilter@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatLongReverb@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatLongReverbModule@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatPitch@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatReflection@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatReverbDspEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatShortReverb@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatShortReverbModule@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CReverbDspEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatEcho@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatFilter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatLongReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatLongReverbModule@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatPitch@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatReflection@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatReverbConstants@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatReverbDspEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatShortReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatShortReverbModule@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDspEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatEcho@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatFilter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatLongReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatLongReverbModule@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatPitch@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatReflection@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatReverbConstants@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatReverbDspEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatShortReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFloatShortReverbModule@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReverbDspEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CReverbDspEngine@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Commit@CReverbDspEngine@@UAEXPAX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CFloatReverbDspEngine@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartFading@CReverbDspEngine@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopFading@CReverbDspEngine@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared

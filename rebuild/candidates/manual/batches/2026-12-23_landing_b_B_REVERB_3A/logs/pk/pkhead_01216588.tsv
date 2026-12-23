@@ -1,0 +1,19 @@
+# leaf ??0CReverbDiffuser@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	y	y	??0CDspGain@@QAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	00c5f51c	b	pickany	11	-	y	y	??1CDspGain@@UAE@XZ
+EQ	EQ	00c69680	a	pickany	11	11	y	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	82	-	y	y	??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L542
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L561
+NOADDR	NOADDR	-	-	static	22	-	n	n	$L562
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CReverbDiffuser@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCReverbDiffuser@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	109	-	n	y	??1CReverbDiffuser@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L575
+NOADDR	NOADDR	-	-	static	22	-	n	n	$L576
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CReverbDiffuser@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	89	-	n	n	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L590
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ

@@ -1,9 +1,6 @@
-// Leaf: ?DoNothing_00c77590@T@@QAEXXZ
-// Name: DoNothing_00c77590 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c77590(); };
-void T::DoNothing_00c77590() {}
+// CReverbDspEngine::Clear() -- empty
+// Leaf: ?Clear@CReverbDspEngine@@UAEXXZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C77590; name: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj.
+// Option S member of 00c77440. Build and link only one production object.
+#include "../src/compiled/00/c7/CVtable012bf0c8_CVtable012bf0c8_00c77440.cpp"

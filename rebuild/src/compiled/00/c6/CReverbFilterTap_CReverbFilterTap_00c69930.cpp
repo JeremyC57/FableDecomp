@@ -1,42 +1,6 @@
-// CReverbFilterTap::~CReverbFilterTap() -- the compiler-generated destructor of a reverb filtered tap: its CDspGain member at +4 (inline: the gain vtable 0x012B9578, then CReverbDspProcessor::~CReverbDspProcessor 0x00C74450; EH state 0), then the CReverbDspProcessor base (0x00C74450)
-// Leaf: ??1CReverbFilterTap@@UAE@XZ
-// Naming wave 31 (family libpk): the reverb DSP base (vtable 0x012BF050; ctor 0x00C74420, virtual dtor 0x00C74450) is GameCODA's CReverbDspProcessor (SDK 2.10:
-//   CODAApi.lib, ReverbDspModule.obj)
+// CFloatShortReverbModule::~CFloatShortReverbModule() -- destructor
+// Leaf: ??1CFloatShortReverbModule@@UAE@XZ
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C69930, 82 bytes, thiscall, plain `ret`.
-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC6A650/0xC6A780/0xC69930/0xC69990 (CTCKraken) ... are the libpk
-//   reverb (vtable 0x12B9594)"):
-//   - the scalar deleting destructor 0x00C69A10 (slot 0 of the CReverbFilterTap vtable 0x012B958C, stored by the
-//     constructor 0x00C698D0) calls this; the tap bank's constructor 0x00C6A280 and destructor 0x00C6A2E0 pass it to the
-//     `eh vector` iterators as the element destructor of the four taps;
-//   - the body destroys exactly the member the constructor builds: the CDspGain at +4 (agent444's layout: gain +4, delay
-//     memory +0x18, size +0x1c, position +0x20, line index +0x24).
-//   The landed unattributed CTCKraken (a `novtable` model) is a propagated label; descriptive names (libpk: no PDB/RTTI).
-// Shape: no vtable store of 0x012B958C because the destructor is IMPLICIT (a compiler-generated destructor does not reset
-//   the vptr) -- the class is not `novtable`, its constructor stores the vtable. CDspGain's destructor is a user-declared
-//   inline one (it stores 0x012B9578). The factory below emits the vtable and with it the `??_G` that references this COMDAT.
-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
-#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
-
-class CDspGain : public CReverbDspProcessor {                    // vtable 0x012B9578, 0x14 bytes
-public:
-    CDspGain() { }                                      // out of line at 0x00C69660
-    ~CDspGain() { }                                     // out of line at 0x00C69680
-    float m_gain[4];                                    // +0x04 running gains
-};
-
-class CReverbFilterTap : public CReverbDspProcessor {            // vtable 0x012B958C, 0x28 bytes
-public:
-    CReverbFilterTap() { }                              // out of line at 0x00C698D0
-    CDspGain     m_gain;                                // +0x04
-    float*       m_data;                                // +0x18 delay memory (from the reverb's pool)
-    unsigned int m_size;                                // +0x1c
-    unsigned int m_pos;                                 // +0x20
-    unsigned int m_index;                               // +0x24 line index
-};
-
-CReverbFilterTap* Create_CReverbFilterTap()
-{
-    return new CReverbFilterTap;
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C69930; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
+// Option S member of 00c6a650. Build and link only one production object.
+#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"

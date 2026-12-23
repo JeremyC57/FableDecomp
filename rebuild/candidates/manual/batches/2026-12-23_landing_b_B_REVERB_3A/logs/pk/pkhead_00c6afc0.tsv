@@ -1,0 +1,6 @@
+# leaf ??0CSoundOutput00c6afc0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSoundFormatBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CVtable_012b9584@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b9584@@QAE@XZ
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L365
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundOutput00c6afc0@@QAE@XZ

@@ -1,0 +1,8 @@
+LEAFEQ_EH HOME_CHANGE 00c698d0 NODUPLICATES -> ANY (EXTRA_RULES 2026-12-22, five reverb rows)
+LEAFEQ_EH funclet: label $L505 in HEAD, $L1168 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CReverbFilterTap@@QAE@XZ -> ??0CFloatShortReverbModule@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CDspGain@@6B@ -> ??_7CFloatFilter@@6B@
+LEAFEQ_EH map line used: ??_7CReverbFilterTap@@6B@ -> ??_7CFloatShortReverbModule@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CReverbFilterTap@@QAE@XZ -> __ehhandler$??0CFloatShortReverbModule@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 57 in new
+LEAFEQ PASS (--eh: leaf 84 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 4 map lines used)

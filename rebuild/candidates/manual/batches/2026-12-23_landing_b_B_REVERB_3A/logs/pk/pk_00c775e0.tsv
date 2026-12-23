@@ -1,0 +1,10 @@
+# leaf ?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ  source_a=yes  
+EQ	EQ	00c77410	b,c	strong	19	19	n	n	?StartFading@CReverbDspEngine@@AAEXXZ
+EQ	EQ	00c77430	b,c	strong	14	14	n	n	?StopFading@CReverbDspEngine@@AAEXXZ
+EQ	EQ	00c77440	b,c	strong	38	38	n	n	??0CReverbDspEngine@@QAE@XZ
+EQ	EQ	00c77470	b,c	strong	42	42	n	n	?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ
+EQ	EQ	00c774a0	b,c	strong	67	67	n	n	?Commit@CReverbDspEngine@@UAEXPAX_N@Z
+EQ	EQ	00c774f0	b,c	strong	160	160	n	n	?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z
+EQ	EQ	00c77590	b,c	strong	1	1	n	n	?Clear@CReverbDspEngine@@UAEXXZ
+EQ	EQ	00c775a0	a2,b,c	strong	54	54	n	n	??1CReverbDspEngine@@UAE@XZ
+EQ	EQ	00c77650	b,c	pickany	30	30	n	n	??_GCReverbDspEngine@@UAEPAXI@Z

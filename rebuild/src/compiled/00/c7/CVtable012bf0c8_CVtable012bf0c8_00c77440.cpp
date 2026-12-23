@@ -1,33 +1,99 @@
-// CVtable_012bf0c8::CVtable_012bf0c8() -- base constructor (vtable 0x012BF050, lazy global init @ 0x00C74420), then six members cleared in the body before the derived vtable store
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C77440, length 48 bytes.
-// Callees: base constructor @ 0x00C74420 (manifest label "CRefCountedObject_AddRef" is wrong: it stores vtable 0x012BF050 and
-// initialises a global on first use). Vtable 0x012BF0C8 has no RTTI locator (a no-RTTI module), hence the CVtable_<va> name;
-// manifest label "CGameJoystickManager::CGameJoystickManager" is propagated.
-// Shape: stores +0x10, +0x04, +0x08, +0x0c, byte +0x14, byte +0x24 in that order (not offset order) = body assignments in
-// source order; all before the vtable store.
-// Leaf: ??0CVtable_012bf0c8@@QAE@XZ
-// Naming wave 31 (family libpk): DECISIONS_W30 D7: class key `class` for CVtable_012bf0c8 (was struct); bare Leaf "??0CVtable_012bf0c8" -> the emitted symbol
+// CReverbDspEngine -- GameCODA's base of the reverb engines: three parameter blocks (current, new, incoming) and the fade between them (SDK 2.10 ReverbDspEngine.obj)
+// Leaf: ??0CReverbDspEngine@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1). One translation unit in the order of the SDK object: StartFading 0x00C77410, StopFading 0x00C77430, the constructor 0x00C77440
+//   (this row, 38 bytes), DestroyParameterBuffers 0x00C77470, Commit 0x00C774A0, Process 0x00C774F0, Clear 0x00C77590, the destructor 0x00C775A0,
+//   CreateParameterBuffers 0x00C775E0, the scalar deleting destructor 0x00C77650. Class table 0x012BF0C8.
+// Names: GameCODA SDK 2.10 CODAApi.lib ReverbDspEngine.obj; the bodies have the SDK's bytes with the relocations masked, except the deleting destructor, which
+//   calls the destructor here and has it expanded in the SDK build.
 #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
 #define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
-#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
+#define FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
+#include <string.h>
+#include "engine/CReverbDspEngine.h"
+#include "engine/CodaMemory.h"
 
-class CVtable_012bf0c8 : public CReverbDspProcessor { public:
-    long m_first;                                   // +0x04
-    long m_second;                                  // +0x08
-    long m_third;                                   // +0x0c
-    long m_count;                                   // +0x10
-    bool m_active;                                  // +0x14
-    unsigned char _pad15[0xf];                      // +0x15
-    bool m_dirty;                                   // +0x24
-    CVtable_012bf0c8();
-};
-
-CVtable_012bf0c8::CVtable_012bf0c8()
+void CReverbDspEngine::StartFading()                    // 0x00C77410
 {
-    m_count = 0;
-    m_first = 0;
-    m_second = 0;
-    m_third = 0;
-    m_active = false;
-    m_dirty = false;
+    m_iFaderToken = 0;
+    m_bIsFading = true;
+    m_iSamplesToFade = 0x200;
+}
+
+void CReverbDspEngine::StopFading()                     // 0x00C77430
+{
+    m_iFaderToken = -1;
+    m_bIsFading = false;
+    m_iSamplesToFade = -1;
+}
+
+CReverbDspEngine::CReverbDspEngine()                    // 0x00C77440
+{
+    m_uiSizeOfParams = 0;
+    m_pvParams = 0;
+    m_pvParamsNew = 0;
+    m_pvParamsIncoming = 0;
+    m_bIsFading = false;
+    m_bIncomingParameters = false;
+}
+
+void CReverbDspEngine::DestroyParameterBuffers()        // 0x00C77470
+{
+    if (m_pvParams) {
+        CodaFree(m_pvParams);
+        m_pvParams = 0;
+        m_pvParamsNew = 0;
+        m_pvParamsIncoming = 0;
+    }
+}
+
+void CReverbDspEngine::Commit(void* params, bool immediate)   // 0x00C774A0
+{
+    if (immediate) {
+        memcpy(m_pvParams, params, m_uiSizeOfParams);
+    } else {
+        memcpy(m_pvParamsIncoming, params, m_uiSizeOfParams);
+        m_bIncomingParameters = true;
+    }
+}
+
+bool CReverbDspEngine::Process(void* input, bool active, void** outputs, unsigned int count)   // 0x00C774F0
+{
+    if (m_bIncomingParameters && !m_bIsFading) {
+        memcpy(m_pvParamsNew, m_pvParamsIncoming, m_uiSizeOfParams);
+        m_bIncomingParameters = false;
+        StartFading();
+    }
+    bool result = ProcessReverb(input, active, outputs, count);
+    if (m_bIsFading) {
+        m_iSamplesToFade -= count;
+        if (m_iSamplesToFade <= 0) {
+            if (++m_iFaderToken == (int)m_uiNumComponents)
+                StopFading();
+            else
+                m_iSamplesToFade = 0x200;
+        }
+    }
+    return result;
+}
+
+void CReverbDspEngine::Clear()                          // 0x00C77590
+{
+}
+
+CReverbDspEngine::~CReverbDspEngine()                   // 0x00C775A0
+{
+    DestroyParameterBuffers();
+}
+
+bool CReverbDspEngine::CreateParameterBuffers()         // 0x00C775E0
+{
+    DestroyParameterBuffers();
+    m_pvParams = CodaMalloc(m_uiSizeOfParams * 3);
+    if (!m_pvParams)
+        return false;
+    m_pvParamsNew = (unsigned char*)m_pvParams + m_uiSizeOfParams;
+    m_pvParamsIncoming = (unsigned char*)m_pvParams + m_uiSizeOfParams * 2;
+    memset(m_pvParams, 0, m_uiSizeOfParams * 3);
+    return true;
 }

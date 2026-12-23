@@ -6,7 +6,13 @@
 #include "engine/CReverbDspProcessor.h"
 class CFloatEcho : public CReverbDspProcessor {
 public:
+#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+ // Retail opt-in: the constructor 0x00C69720 and the destructor 0x00C69740, inline as in the SDK 2.10 header.
+ CFloatEcho() {}
+ virtual ~CFloatEcho() {}
+#else
  virtual ~CFloatEcho();
+#endif
 #ifdef FABLE_RETAIL_CFLOATECHO_CLEAR
  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatEcho@@QAEXXZ (CODAApi.lib COMDAT: clears
  // its cyclic buffer), expanded by the release CFloatReverbDspEngine::Clear 0x00C69B60.

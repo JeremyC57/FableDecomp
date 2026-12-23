@@ -14,6 +14,11 @@
 #include "engine/CReverbDspEngine.h"
 class CFloatReverbDspEngine : public CReverbDspEngine {
 public:
+#ifdef FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
+ // Retail opt-in: SDK 2.10 members of FloatReverbDspEngine.obj, constructor 0x00C6A650 and Destroy 0x00C6A3D0.
+ CFloatReverbDspEngine();
+ void Destroy();
+#endif
  virtual ~CFloatReverbDspEngine();
  bool Create(CFloatReverbConstants *);
  virtual void Clear();

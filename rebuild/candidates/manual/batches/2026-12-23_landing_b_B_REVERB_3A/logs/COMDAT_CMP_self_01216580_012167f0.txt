@@ -1,0 +1,15 @@
+selection	2	2	same
+size	109	109	same
+value	0	0	same
+bytes	495766e19172094984a097d2c608952f7c53b45b	495766e19172094984a097d2c608952f7c53b45b	same
+relocs	9	9	same
+  reloc	+3	type 6	__ehhandler$??1CFloatLongReverb@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1e	type 6	??1CFloatLongReverbModule@@UAE@XZ
+  reloc	+33	type 20	??_M@YGXPAXIHP6EX0@Z@Z
+  reloc	+38	type 6	??1CFloatFilter@@UAE@XZ
+  reloc	+4a	type 20	??_M@YGXPAXIHP6EX0@Z@Z
+  reloc	+59	type 20	??1CReverbDspProcessor@@UAE@XZ
+  reloc	+65	type 6	__except_list
+IDENTICAL

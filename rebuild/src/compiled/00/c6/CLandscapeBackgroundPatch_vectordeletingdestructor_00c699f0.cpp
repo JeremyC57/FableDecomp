@@ -1,15 +1,6 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c698a0(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c698a0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CFloatReflection::`scalar deleting destructor'(unsigned int) -- calls the destructor, then ::operator delete
+// Leaf: ??_GCFloatReflection@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C699F0; name: GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj.
+// Option S member of 00c6a650. Build and link only one production object.
+#include "../src/compiled/00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp"

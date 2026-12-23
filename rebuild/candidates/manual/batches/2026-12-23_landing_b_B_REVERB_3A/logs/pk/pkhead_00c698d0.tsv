@@ -1,0 +1,10 @@
+# leaf ??0CReverbFilterTap@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDspGain@@QAE@XZ
+NEQ	NEQ	00c5f51c	b	pickany	11	-	n	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L504
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CReverbFilterTap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCReverbFilterTap@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	y	??1CReverbFilterTap@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L526
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CReverbFilterTap@@UAE@XZ

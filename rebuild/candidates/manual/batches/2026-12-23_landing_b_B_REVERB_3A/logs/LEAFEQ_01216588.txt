@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L576 in HEAD, $L1249 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CDspGain@@UAE@XZ -> ??1CFloatFilter@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbDiffuser@@UAE@XZ -> ??1CFloatLongReverb@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReverbDiffuserStage@@UAE@XZ -> ??1CFloatLongReverbModule@@UAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CReverbDiffuser@@UAE@XZ -> __ehhandler$??1CFloatLongReverb@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 11 in HEAD, 56 in new
+LEAFEQ PASS (--eh: leaf 109 bytes, 2 tied and 0 named sections, 84 bytes, 17 relocations, 4 map lines used)

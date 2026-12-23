@@ -47467,24 +47467,24 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c68a50	SetEnvironment	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68d70	SetReverbAllParameters	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68f90	EAX4FXSlot	CEAXListener	unknown	undefined	0		0	yes	accepted									
-00c69660	CDspGain	CDspGain	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c69680	~CDspGain	CDspGain	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CChunkedFileChunk_CChunkedFileChunk_00c69680.cpp
-00c696a0	`scalar deleting destructor'	CDspGain	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c696a0.cpp
-00c69720	CReverbDelay	CReverbDelay	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c69740	~CReverbDelay	CReverbDelay	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
-00c69780	`scalar deleting destructor'	CReverbDelay	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69780.cpp
-00c697a0	CReverbPreDelay	CReverbPreDelay	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c697c0	~CReverbPreDelay	CReverbPreDelay	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
-00c69800	`scalar deleting destructor'	CReverbPreDelay	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69800.cpp
-00c69870	~CVtable_012b9584	CVtable_012b9584	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c69870.cpp
-00c69880	CCombFilter	CCombFilter	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c698a0	~CCombFilter	CCombFilter	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CTCHeroStats_CTCHeroStats_00c698a0.cpp
-00c698b0	`scalar deleting destructor'	CVtable_012b9584	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c698b0.cpp
-00c698d0	CReverbFilterTap	CReverbFilterTap	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
-00c69930	~CReverbFilterTap	CReverbFilterTap	__thiscall	void	1	CTCKraken *	1	yes	accepted									
-00c69990	~CReverbDiffuserStage	CReverbDiffuserStage	__thiscall	void	1	CTCKraken *	1	yes	accepted									
-00c699f0	`scalar deleting destructor'	CVtable_012b9588	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
-00c69a10	`scalar deleting destructor'	CVtable_012b958c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
+00c69660	CFloatFilter	CFloatFilter	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c69680	~CFloatFilter	CFloatFilter	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CChunkedFileChunk_CChunkedFileChunk_00c69680.cpp
+00c696a0	`scalar deleting destructor'	CFloatFilter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c696a0.cpp
+00c69720	CFloatEcho	CFloatEcho	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c69740	~CFloatEcho	CFloatEcho	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c69780	`scalar deleting destructor'	CFloatEcho	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69780.cpp
+00c697a0	CFloatPitch	CFloatPitch	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c697c0	~CFloatPitch	CFloatPitch	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c69800	`scalar deleting destructor'	CFloatPitch	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69800.cpp
+00c69870	~CFloatReverbConstants	CFloatReverbConstants	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c69870.cpp
+00c69880	CFloatReflection	CFloatReflection	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c698a0	~CFloatReflection	CFloatReflection	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CTCHeroStats_CTCHeroStats_00c698a0.cpp
+00c698b0	`scalar deleting destructor'	CFloatReverbConstants	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c698b0.cpp
+00c698d0	CFloatShortReverbModule	CFloatShortReverbModule	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
+00c69930	~CFloatShortReverbModule	CFloatShortReverbModule	__thiscall	void	1	CTCKraken *	1	yes	accepted									
+00c69990	~CFloatLongReverbModule	CFloatLongReverbModule	__thiscall	void	1	CTCKraken *	1	yes	accepted									
+00c699f0	`scalar deleting destructor'	CFloatReflection	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
+00c69a10	`scalar deleting destructor'	CFloatShortReverbModule	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
 00c69a70	CreateReverbBuffers	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c69b60	Clear	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c69c60	ProcessReflectionsInputBuffer	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
@@ -47492,17 +47492,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6a080	ProcessShortReverbInputBuffer	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c6a180	ProcessShortReverb	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c6a200	ProcessLongReverb	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
-00c6a280	CReverbTapBank	CReverbTapBank	__thiscall	void	1	CArenaRoundDef *	1	yes	accepted									
-00c6a2e0	~CReverbTapBank	CReverbTapBank	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
-00c6a340	~CReverbDiffuser	CReverbDiffuser	__thiscall	void	1	WaypointData *	1	yes	accepted									
-00c6a3b0	`scalar deleting destructor'	CVtable_012b9590	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp
-00c6a3d0	Shutdown	CReverbProcessor	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
+00c6a280	CFloatShortReverb	CFloatShortReverb	__thiscall	void	1	CArenaRoundDef *	1	yes	accepted									
+00c6a2e0	~CFloatShortReverb	CFloatShortReverb	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
+00c6a340	~CFloatLongReverb	CFloatLongReverb	__thiscall	void	1	WaypointData *	1	yes	accepted									
+00c6a3b0	`scalar deleting destructor'	CFloatShortReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a3b0.cpp
+00c6a3d0	Destroy	CFloatReverbDspEngine	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 00c6a460	CreateComponents	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c6a5d0	ProcessReverb	CFloatReverbDspEngine	__thiscall	C2DBoxF *	1	CEditControlCentre *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CEditControlCentre_GetCurrentMask_00c6a5d0.cpp
-00c6a650	CReverbProcessor	CReverbProcessor	__thiscall	undefined	2	CTCKraken *,CThing *	0	yes	accepted									
-00c6a780	~CReverbProcessor	CReverbProcessor	__thiscall	void	1	CTCInventoryClothing *	1	yes	accepted									
-00c6a8b0	BeginScript	NScript::CQ_GuildTrainingSkillScript	unknown	undefined	0		0	yes	accepted									
-00c6a9f0	`scalar deleting destructor'	CReverbProcessor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a9f0.cpp
+00c6a650	CFloatReverbDspEngine	CFloatReverbDspEngine	__thiscall	undefined	2	CTCKraken *,CThing *	0	yes	accepted									
+00c6a780	~CFloatReverbDspEngine	CFloatReverbDspEngine	__thiscall	void	1	CTCInventoryClothing *	1	yes	accepted									
+00c6a8b0	Create	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
+00c6a9f0	`scalar deleting destructor'	CFloatReverbDspEngine	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a9f0.cpp
 00c6aa10	mmxMixUnaligned	_global	unknown	undefined	0		0	yes	accepted									
 00c6aae0	mmxMixFadeUnaligned	_global	unknown	undefined	0		0	yes	accepted									
 00c6abf0	SetFlagReturnZero_00c6abf0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -47731,14 +47731,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c75440	~CFloatDiffuser	CFloatDiffuser	__thiscall	CItem	2	CPersistTraits<NInventory::CItem> *,CMemoryDataInputStream *	1	yes	accepted									
 00c75470	`scalar deleting destructor'	CFloatAllpassSection	unknown	undefined	0		0			discovered	gapscan							
 00c754a0	`scalar deleting destructor'	CFloatDiffuser	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c754a0.cpp
-00c75530	CReverbDiffuserStage	CReverbDiffuserStage	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
-00c75590	`scalar deleting destructor'	CVtable_012bf07c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp
+00c75530	CFloatLongReverbModule	CFloatLongReverbModule	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
+00c75590	`scalar deleting destructor'	CFloatLongReverbModule	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c75590.cpp
 00c755b0	CQ_GuildTrainingSkillScript_InitializeSkillSlots	_global	unknown	undefined	0		0	yes	accepted									
 00c75670	Clear	CFloatLongReverb	unknown	undefined	0		0	yes	accepted									
 00c756c0	ProcessInputFilter	CFloatLongReverb	unknown	undefined	0		0	yes	accepted									
 00c75820	ProcessInputFilter	CFloatLongReverb	unknown	undefined	0		0	yes	accepted									
-00c75980	CReverbDiffuser	CReverbDiffuser	__thiscall	undefined	1	WaypointData *	0	yes	accepted									
-00c75a00	`scalar deleting destructor'	CReverbDiffuser	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c75a00.cpp
+00c75980	CFloatLongReverb	CFloatLongReverb	__thiscall	undefined	1	WaypointData *	0	yes	accepted									
+00c75a00	`scalar deleting destructor'	CFloatLongReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c75a00.cpp
 00c75a20	Process	CFloatLongReverb	unknown	undefined	0		0	yes	accepted									
 00c75ab0	Process	CFloatLongReverb	unknown	undefined	0		0	yes	accepted									
 00c75c30	Create	CFloatShortReverb	unknown	undefined	0		0	yes	accepted									
@@ -47765,16 +47765,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c76dd0	CQ_GuildTrainingSkillScript_DeactivateSkillByIndex	_global	unknown	undefined	0		0	yes	accepted									
 00c76e90	Process	CFloatPitch	unknown	undefined	0		0	yes	accepted									
 00c770b0	Process	CFloatPitch	unknown	undefined	0		0	yes	accepted									
-00c77410	sub_00c77410	_gapscan	unknown	undefined	0		0			discovered	boundary							
-00c77430	sub_00c77430	_gapscan	unknown	undefined	0		0			discovered	boundary							
-00c77440	CVtable_012bf0c8	CVtable_012bf0c8	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
-00c77470	ReleaseBlock	CVtable_012bf0c8	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
-00c774a0	SetSettings	CVtable_012bf0c8	unknown	undefined	0		0			discovered	gapscan							
-00c774f0	CommitAndProcess_00c774f0	CVtable_012bf0c8	unknown	undefined	0		0			discovered	gapscan							
-00c77590	sub_00c77590	_global	unknown	undefined	0		0			discovered	gapscan							
-00c775a0	~CVtable_012bf0c8	CVtable_012bf0c8	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
-00c775e0	AllocatePlanes	CMixerStream	unknown	undefined	0		0	yes	accepted									
-00c77650	`scalar deleting destructor'	CVtable_012bf0c8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
+00c77410	StartFading	CReverbDspEngine	unknown	undefined	0		0			discovered	boundary							
+00c77430	StopFading	CReverbDspEngine	unknown	undefined	0		0			discovered	boundary							
+00c77440	CReverbDspEngine	CReverbDspEngine	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
+00c77470	DestroyParameterBuffers	CReverbDspEngine	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
+00c774a0	Commit	CReverbDspEngine	unknown	undefined	0		0			discovered	gapscan							
+00c774f0	Process	CReverbDspEngine	unknown	undefined	0		0			discovered	gapscan							
+00c77590	Clear	CReverbDspEngine	unknown	undefined	0		0			discovered	gapscan							
+00c775a0	~CReverbDspEngine	CReverbDspEngine	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
+00c775e0	CreateParameterBuffers	CReverbDspEngine	unknown	undefined	0		0	yes	accepted									
+00c77650	`scalar deleting destructor'	CReverbDspEngine	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
 00c77690	Pow10_00c77690	_global	unknown	undefined	0		0	yes	accepted									
 00c77700	mBToLinear	_global	unknown	undefined	0		0	yes	accepted									
 00c77770	Clear	CGameEventPackage	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\Clear_Clear_00c77770.cpp

@@ -11,7 +11,9 @@ private:
  int m_iMyFaderTokenMin; // +0xa8
  int m_iMyFaderTokenMax; // +0xac
 public:
+#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C6A280 and the destructor 0x00C6A2E0 are compiler-generated (SDK 2.10 type record)
  virtual ~CFloatShortReverb();
+#endif
 #ifdef FABLE_RETAIL_CFLOATSHORTREVERB_PROCESS
  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public
  // ?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z (native 0x00C75CE0).
