@@ -4156,3 +4156,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	B_LEFTOVER_1: CThemeChannel for rows 0x006B6180 0x006B6560 0x006B6B30, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	claimed	B_LEFTOVER_1: one comment line (790)
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	released	stays with A (editor ED1), B's line above was a mistake; B_LEFTOVER_1 corrects one comment line (790) at A's request
+2026-12-23	B	009b54e0	naming	claimed	plan O2_12B, after C_LOCALBODIES_1 (fc5c37f09b)
