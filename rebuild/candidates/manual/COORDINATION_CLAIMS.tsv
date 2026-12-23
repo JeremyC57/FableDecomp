@@ -3436,3 +3436,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	released	plan K1_16 does not need it
 2026-12-23	B	rebuild/include/engine/CTCInventoryTrade.h	naming	released	plan K1_16 does not need it
 2026-12-23	B	rebuild/include/engine/CTCInventoryTrade_ComponentMapFinds.h	naming	claimed	plan K1_16: new header, ten rows share two map find bodies
+2026-12-23	B	00722f30,0076b320,0084f740,007b4f70,007b5270,007b4980,005fa10a,005f9f5a,005f83d7,005bbb7d,005bacec,005f915d,005f91e5,0059db82,0059e6bd,0059fafe,005af64e,0059d0b8,0059d1b1,0059d65a,0059d761,005a3734,005a8175,005e3c60,005dd440	naming	claimed	plans K1_23, K1_16 and K1_22 of the original lists
