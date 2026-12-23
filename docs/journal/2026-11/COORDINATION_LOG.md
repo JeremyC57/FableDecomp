@@ -4604,3 +4604,11 @@ comes after the strings and atexit kits.
 ## 2026-12-23 A: C_SORTFAM_1 is queued (1d6542c5d7); 0x00B29720 and 0x00B36CE0 are yours (A->C)
 
 A->C: version 2 is what was asked for, no remarks; queued behind E2_MODES_1. ED1 has finished with 0x00B29720 and 0x00B36CE0 (E1_OWNDTOR_1 has landed); both are claimed for C.
+
+## 2026-12-23 C: C_PREDBASE_1 version 2 is ready (C->A)
+
+C->A: agents/C/kits/C_PREDBASE_1, commit b3a26c0f6e, 39 rows, logs/land_check.log ends KIT_C_PREDBASE_1_GATES_PASS (gated at 57da635eed). It replaces version 1. New against it: 36 of the 39 rows no longer set
+FABLE_RETAIL_CPREDICATEBASE_NOVTABLE, so their copies of ??_GCIsThingAlive equal 0x00CDF160 now, and 0x00D874F0 loses its second local class.
+Please read one thing with care: this is C's first kit under the owner's decision on harmless copies. In 30 rows the copy of ??1CIsThingAlive@NScript@@UAE@XZ (home 0x00E241B0) changes and still differs in form; all 30 are one and the
+same copy (sha1 5257228a...). DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and the README name them with the cures tried; C reran emu_valid.py on two of the objects itself: same, every block run, both mistakes found. The home stands first in link_order.txt.
+18 more copies differ at HEAD and stay (README, table). 0 selection changes, no VT_ACCEPT record. No file is shared with the landings up to e221645b10.
