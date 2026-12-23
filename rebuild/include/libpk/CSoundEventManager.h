@@ -130,6 +130,9 @@ struct CVtable_012b401c;                                 // +0x7B8 helper: ctor 
 class CTimerHost;                                        // +0x7C4: ctor 0x00C25B10 (0x18 bytes), dtor 0x00C25C20
 struct CSoundEventManager {                              // vtable 0x012B2748
  virtual void SetHeadroomBits(unsigned int);             // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_UPDATEPLAYBACKS
+ void UpdatePlaybacks();                                              // 0x00C11F50 (row 0x00C1C110)
+#endif
  CSoundEventManager(CSoundSystem*,float,float,float,float,float,CSteeringWorldEntry*);   // 0x00C11D00
  ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
  void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)

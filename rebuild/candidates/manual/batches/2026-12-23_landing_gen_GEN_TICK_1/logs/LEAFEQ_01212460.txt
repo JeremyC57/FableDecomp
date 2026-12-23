@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L707 in HEAD, $L2729 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Close@CDevice_00c1c110@@QAEXXZ -> ?TimerUpdate@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: ?Release@COwner_00c1c110@@QAEXXZ -> ?UpdatePlaybacks@CSoundEventManager@@QAEXXZ
+LEAFEQ_EH map line used: ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ -> ?Tick@CAudioResources@@UAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ -> __ehhandler$?Tick@CAudioResources@@UAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 129 bytes, 2 tied and 0 named sections, 54 bytes, 18 relocations, 4 map lines used)

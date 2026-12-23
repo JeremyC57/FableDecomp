@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00c091f0	split_unknown	->	agree_unverified	1	?Update@CSoundSystem@@QAEXXZ
+MOVE	00c092d0	split_unknown	->	agree_descriptive	1	?TimerUpdate@CSoundSystem@@QAEXXZ
+MOVE	00c11f50	split_unknown	->	agree_unverified	1	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ
+MOVE	00c15c70	split_unknown	->	agree_descriptive	1	?Update@CSoundPlayer@@QAEXXZ
+MOVE	00c1c110	standin	->	agree_descriptive	1	?Tick@CAudioResources@@UAEXXZ
+MOVE	01210b6c	standin	->	agree_std	1	?TimerUpdate@CSoundSystem@@QAEXXZ
+MOVE	01211c18	standin	->	agree_std	1	?Update@CSoundPlayer@@QAEXXZ
+MOVE	01212460	standin	->	agree_std	1	?Tick@CAudioResources@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00c1c110   WARN RELOC_NAME: _CODA_Process@0 -> 00c336a0 labelled '_global::Static_UpdateRenderState_on_0143bb58_00c336a0'
+00c1c110   WARN RELOC_NAME: ?TimerUpdate@CSoundSystem@@QAEXXZ -> 00c092d0 labelled '_global::EventQueue_ProcessInventoryTimeout'
+00c1c110   WARN STANDIN_LEAF ?Tick@CAudioResources@@UAEXXZ (catalog CAIStateGroup_JackOfBladesBase::~CAIStateGroup_JackOfBladesBase; names another function)
+00c1c110   RELOCATION_MATCH PASS   ~CAIStateGroup_JackOfBladesBase
+01210b6c   RELOCATION_MATCH PASS   Unwind@01210b6c
+
+WINS: 2
+  00c1c110 RELOCATION_MATCH _unattributed::?Tick@CAudioResources@@UAEXXZ
+  01210b6c RELOCATION_MATCH _global::Unwind@01210b6c
+addr       parity           behav  name
+01212460   RELOCATION_MATCH PASS   Unwind@01212460
+00c15c70   RELOCATION_MATCH PASS   Update_00c15c70
+
+WINS: 2
+  01212460 RELOCATION_MATCH _global::Unwind@01212460
+  00c15c70 RELOCATION_MATCH _unattributed::?Update@CSoundPlayer@@QAEXXZ
+addr       parity           behav  name
+00c092d0   WARN STANDIN_LEAF ?TimerUpdate@CSoundSystem@@QAEXXZ (catalog _global::EventQueue_ProcessInventoryTimeout; names another function)
+00c092d0   RELOCATION_MATCH PASS   EventQueue_ProcessInventoryTimeout
+01211c18   RELOCATION_MATCH PASS   Unwind@01211c18
+
+WINS: 2
+  00c092d0 RELOCATION_MATCH _unattributed::?TimerUpdate@CSoundSystem@@QAEXXZ
+  01211c18 RELOCATION_MATCH _global::Unwind@01211c18

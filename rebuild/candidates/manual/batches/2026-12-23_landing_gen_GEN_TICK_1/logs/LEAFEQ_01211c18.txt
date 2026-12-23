@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L329 in HEAD, $L2382 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Update@CTCInventoryMagic_00c15c70@@QAEXXZ -> ?Update@CSoundPlayer@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?Update@CTCInventoryMagic_00c15c70@@QAEXXZ -> __ehhandler$?Update@CSoundPlayer@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 90 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 2 map lines used)

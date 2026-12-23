@@ -22086,7 +22086,7 @@ address	symbol	status	leaf_given
 00c09110	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	RELOCATION_MATCH	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
 00c091a0	?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
 00c09270	?Process@CSoundSystem@@UAEXXZ	RELOCATION_MATCH	?Process@CSoundSystem@@UAEXXZ
-00c092d0	?Close@CPixelShader_00c092d0@@QAEXXZ	RELOCATION_MATCH	EventQueue_ProcessInventoryTimeout
+00c092d0	?TimerUpdate@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	?TimerUpdate@CSoundSystem@@QAEXXZ
 00c09780	??_GCSystem@LHA@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSystem@LHA@@UAEPAXI@Z
 00c09860	??_GCRequest_00c09110@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRequest_00c09110@@UAEPAXI@Z
 00c09890	??_GCTypedListBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTypedListBase@@UAEPAXI@Z
@@ -22317,7 +22317,7 @@ address	symbol	status	leaf_given
 00c15b00	?HasAnimationTriggers@CAnimateThing_00c15b00@@QAE_NXZ	RELOCATION_MATCH	CAnimateThing_HasAnimationTriggers
 00c15b90	?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ	RELOCATION_MATCH	CComponent*>_>_>
 00c15c00	?Update@CTCGraphicAppearanceSprite_00c15c00@@QAEXXZ	RELOCATION_MATCH	Update_00c15c00
-00c15c70	?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	RELOCATION_MATCH	Update_00c15c70
+00c15c70	?Update@CSoundPlayer@@QAEXXZ	RELOCATION_MATCH	?Update@CSoundPlayer@@QAEXXZ
 00c15cd0	?Stop@CSoundPlayer@@UAEXI@Z	RELOCATION_MATCH	?Stop@CSoundPlayer@@UAEXI@Z
 00c15d50	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z	RELOCATION_MATCH	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
 00c15e30	?SetGlobalGain@CSoundPlayer@@UAEXM@Z	RELOCATION_MATCH	?SetGlobalGain@CSoundPlayer@@UAEXM@Z
@@ -22423,7 +22423,7 @@ address	symbol	status	leaf_given
 00c1c030	?GetDefaultRate@CAudioDevice@@QAEKXZ	RELOCATION_MATCH	GetDefaultRate
 00c1c070	?SwapYZ@C3DVector@@QBE?AV1@XZ	MATCH	SwapYZ
 00c1c0b0	?GetDefaultRateRatio@CAudioDevice@@QAEMXZ	RELOCATION_MATCH	GetDefaultRateRatio
-00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	RELOCATION_MATCH	??1CAIStateGroup_JackOfBladesBase@
+00c1c110	?Tick@CAudioResources@@UAEXXZ	RELOCATION_MATCH	?Tick@CAudioResources@@UAEXXZ
 00c1c1a0	?CreateCodaContext@@YIPAXPAXK@Z	RELOCATION_MATCH	?CreateCodaContext@@YIPAXPAXK@Z
 00c1c220	?Init@CAudioResources@@QAEXXZ	RELOCATION_MATCH	?Init@CAudioResources@@QAEXXZ
 00c1c230	??1CAudioResources@@QAE@XZ	RELOCATION_MATCH	??1CAudioResources@@QAE@XZ
@@ -25606,7 +25606,7 @@ address	symbol	status	leaf_given
 01210b36	?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	Unwind@01210b36
 01210b48	?Update@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	Unwind@01210b48
 01210b5a	?Process@CSoundSystem@@UAEXXZ	RELOCATION_MATCH	Unwind@01210b5a
-01210b6c	?Close@CPixelShader_00c092d0@@QAEXXZ	RELOCATION_MATCH	Unwind@01210b6c
+01210b6c	?TimerUpdate@CSoundSystem@@QAEXXZ	RELOCATION_MATCH	Unwind@01210b6c
 01210b7e	??1CSoundSystem@@UAE@XZ	RELOCATION_MATCH	Unwind@01210b7e
 01210b86	??1CSoundSystem@@UAE@XZ	RELOCATION_MATCH	Unwind@01210b86
 01210b91	??1CSoundSystem@@UAE@XZ	RELOCATION_MATCH	Unwind@01210b91
@@ -25838,7 +25838,7 @@ address	symbol	status	leaf_given
 01211be2	?HasAnimationTriggers@CAnimateThing_00c15b00@@QAE_NXZ	RELOCATION_MATCH	Unwind@01211be2
 01211bf4	?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ	RELOCATION_MATCH	Unwind@01211bf4
 01211c06	?Update@CTCGraphicAppearanceSprite_00c15c00@@QAEXXZ	RELOCATION_MATCH	Unwind@01211c06
-01211c18	?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	RELOCATION_MATCH	Unwind@01211c18
+01211c18	?Update@CSoundPlayer@@QAEXXZ	RELOCATION_MATCH	Unwind@01211c18
 01211c2a	?Stop@CSoundPlayer@@UAEXI@Z	RELOCATION_MATCH	Unwind@01211c2a
 01211c3c	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z	RELOCATION_MATCH	Unwind@01211c3c
 01211c4e	?SetGlobalGain@CSoundPlayer@@UAEXM@Z	RELOCATION_MATCH	Unwind@01211c4e
@@ -25955,7 +25955,7 @@ address	symbol	status	leaf_given
 01212400	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEPAUSFileRequest@@PAU2@@Z	RELOCATION_MATCH	Unwind@01212400
 01212420	??0CRequestQueue@@QAE@J@Z	RELOCATION_MATCH	Unwind@01212420
 01212440	?Create@CVtable_012b3224@@UAEPAUCVtable_012b4f60@@J@Z	RELOCATION_MATCH	Unwind@01212440
-01212460	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	RELOCATION_MATCH	Unwind@01212460
+01212460	?Tick@CAudioResources@@UAEXXZ	RELOCATION_MATCH	Unwind@01212460
 01212487	?SetHeadphones@CAudioResources@@QAEX_N@Z	RELOCATION_MATCH	Unwind@01212487
 01212499	?Update@CAudioResources@@QAEXXZ	RELOCATION_MATCH	Unwind@01212499
 012124b0	??1CPair_00c1d780@@QAE@XZ	RELOCATION_MATCH	Unwind@012124b0

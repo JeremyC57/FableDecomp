@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L341 in HEAD, $L2382 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Close@CPixelShader_00c092d0@@QAEXXZ -> ?TimerUpdate@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: ?Finish@CTarget_00c092d0@@QAEXXZ -> ?Update@CSoundPlayer@@QAEXXZ
+LEAFEQ_EH map line used: ?Shutdown@CPixelShader_00c092d0@@QAEXXZ -> ?Update@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?Close@CPixelShader_00c092d0@@QAEXXZ -> __ehhandler$?TimerUpdate@CSoundSystem@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 175 bytes, 2 tied and 0 named sections, 54 bytes, 19 relocations, 4 map lines used)

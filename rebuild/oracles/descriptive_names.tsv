@@ -5722,3 +5722,6 @@ address	symbol	basis	note
 00c62c20	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	style	libpk has no PDB. Returns the buffer (+0x14) that 0x00C62C70 allocates; its caller 0x00C4C8B0 hands it to the reader.
 00c62c30	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z	style	libpk has no PDB. Slot 1 of the class table 0x012B938C, the override of PKRASlaveObject::OnComplete 0x00C62E40.
 012b938c	??_7PKRASlaveObject_Local@@6B@	style	libpk has no PDB. The class table of PKRASlaveObject_Local, two slots; stored by 0x00C62C70 and 0x00C62BB0.
+00c1c110	?Tick@CAudioResources@@UAEXXZ	style	libpk has no PDB and no RTTI. The only slot of the class table 0x012B3290 of CAudioResources, which the landed rows 0x00C1C230 and 0x00C1C700 emit with the slot name Tick (libpk/CAudioResources.h): the target of the 50 Hz timer.
+00c092d0	?TimerUpdate@CSoundSystem@@QAEXXZ	style	libpk has no PDB and no RTTI. Called by CAudioResources::Tick with the owner of the event manager, a CSoundSystem; runs CSoundSystem::Update when the next update is due.
+00c15c70	?Update@CSoundPlayer@@QAEXXZ	style	libpk has no PDB and no RTTI. Called with the player of the sound system (+0x60); updates its instance manager (+0x08, as in the landed members of the class).

@@ -29,11 +29,21 @@ struct CVtable_012b1c98 : CSoundList {
 namespace LHA { class CMixer; class CEventTriggers; }
 #include "engine/LHA_CSystem.h"
 struct CSoundSystem;
+#ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+struct CInstanceManager;
+#endif
 class CSoundPlayer {
 public:
     CSoundPlayer(CSoundSystem*, const LHA::CInitialiseMusicOptions&, long);
     virtual ~CSoundPlayer();
+#ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+    void Update();                                                   // 0x00C15C70 (descriptive, libpk has no PDB)
+    long m_4;
+    CInstanceManager* Instances;                                     // +0x08
+    unsigned char State[0xc];
+#else
     unsigned char State[0x14];
+#endif
 };
 struct PKCDeferredBank {
     struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
@@ -116,6 +126,9 @@ struct CSoundSystem : LHA::CSystem {
     void ProcessAll();
     void ReleaseDevice();
     void Update();
+#ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+    void TimerUpdate();                                              // 0x00C092D0 (descriptive, libpk has no PDB)
+#endif
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
     void PurgeUnreferencedOwners();                                  // 0x00C091A0 (NE3, 2026-12-22; descriptive, declaration only)
 #endif
@@ -128,7 +141,13 @@ struct CSoundSystem : LHA::CSystem {
     LHA::CAtmosSystem* Atmos;
     CVtable_012b2f98* Triggers;
     PKCCustomDrivers* CustomDrivers;
+#ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+    float UpdateRate;                                                // +0x70 updates per second
+    long TimerDriven;                                                // +0x74 set: the timer updates the system, else Process does
+    unsigned long NextUpdate;                                        // +0x78 tick count of the next update
+#else
     int LimitA, LimitB, P78;
+#endif
     LHA::CDebugSystem* DebugSystem;
     unsigned int Capacity;
 };

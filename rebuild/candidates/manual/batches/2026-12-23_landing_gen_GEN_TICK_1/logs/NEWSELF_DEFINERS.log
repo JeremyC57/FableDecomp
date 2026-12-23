@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 249 landed candidate objects
+orphan check: preprocessor cache 249 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 249 hits, 0 compiled ($S/orphan_cache)
+  ?Tick@CAudioResources@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?TimerUpdate@CSoundSystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSoundPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

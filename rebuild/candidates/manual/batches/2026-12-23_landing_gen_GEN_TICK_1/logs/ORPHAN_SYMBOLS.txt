@@ -1,0 +1,7 @@
+?Close@CDevice_00c1c110@@QAEXXZ	00c092d0
+?Close@CPixelShader_00c092d0@@QAEXXZ	00c092d0,01210b6c
+?Finish@CTarget_00c092d0@@QAEXXZ	00c15c70
+?Release@COwner_00c1c110@@QAEXXZ	00c11f50
+?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	00c1c110,01212460
+?Shutdown@CPixelShader_00c092d0@@QAEXXZ	00c091f0
+?Update@CTCInventoryMagic_00c15c70@@QAEXXZ	00c15c70,01211c18

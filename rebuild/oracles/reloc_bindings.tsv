@@ -3978,8 +3978,6 @@ __except_list	00000000	00c088d0
 ?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z	00c172f0	00c09110
 ?Advance@CThird_00c091f0@@QAEXXZ	00c14dd0	00c091f0
 ?Update@CSoundEventManager@@QAEXXZ	00c12880	00c091f0
-?Finish@CTarget_00c092d0@@QAEXXZ	00c15c70	00c092d0
-?Shutdown@CPixelShader_00c092d0@@QAEXXZ	00c091f0	00c092d0
 ??1PKCCustomDrivers@@QAE@XZ	00c16580	00c09380
 ??1CPart3c_00c09380@@QAE@XZ	00c10320	00c09380
 ??1CAudioParamBlock@@QAE@XZ	00c0a9a0	00c09380
@@ -4131,8 +4129,6 @@ __imp__CreateThread@24	0143fe68	00c1ac40
 ??_7CVtable_012b3224@@6B@	012b3224	00c1b950
 ?g_defaultRangeMax@@3MA	0139c970	00c1bc90
 ?g_defaultRangeMin@@3MA	0139c96c	00c1bc90
-?Close@CDevice_00c1c110@@QAEXXZ	00c092d0	00c1c110
-?Release@COwner_00c1c110@@QAEXXZ	00c11f50	00c1c110
 ?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z	00c33400	00c1c030
 ?ReleaseC_00c334f0@@YGXPAX@Z	00c334f0	00c1c230
 ?Atan2@@YGMMM@Z	00c1cab0	00c1cc10
@@ -47493,3 +47489,7 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ??_7PKRASlaveObject_Local@@6B@	012b938c	00c62bb0
 ??_GPKRASlaveObject_Local@@UAEPAXI@Z	00c62df0	00c62df0
 ??_7PKRASlaveCallback@@6B@	012b93dc	00c62e60
+?UpdatePlaybacks@CSoundEventManager@@QAEXXZ	00c11f50	00c1c110
+?Tick@CAudioResources@@UAEXXZ	00c1c110	00c1c110
+?TimerUpdate@CSoundSystem@@QAEXXZ	00c092d0	00c1c110
+?Update@CSoundPlayer@@QAEXXZ	00c15c70	00c092d0
