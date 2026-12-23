@@ -1,0 +1,283 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/eqobj.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/eqobj.py
+new file mode 100644
+index 0000000..12b4d53
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/eqobj.py
+@@ -0,0 +1,153 @@
++#!/usr/bin/env python3
++"""eqobj.py : gate step 4b for the landed includers of a replaced shared header that are not rows of the kit and whose text differs under the kit's headers (2026-12-23, ED3).
++
++  eqobj.py gate EQROWS EQUIV KITROWS OLDINC NEWINC OUT   every row of EQROWS (the includers the gate found) is equal in text (no line in EQUIV), a kit row, or compiled
++                                here twice, with OLDINC (HEAD's include tree) and with NEWINC (the kit's), the same source path, flags and toolset, and the two objects
++                                are the same. Refused (exit 1): a difference, a failing compile, a timeout, a missing object, a row whose TEST text differs, a row
++                                that compiles another row's file which the kit changes, a line in EQUIV that is no plain `src DIFF`.
++                                OUT/EQOBJ.tsv has a line per compiled row, OUT/EQOBJ_rows.txt the rows that passed by their objects. Last line: the counts.
++  eqobj.py cmp A.obj B.obj      the comparison alone
++
++The same object means: the same sections in the same order (all but .debug*): name, characteristics, size, bytes (addends stand in them), COMDAT selection and the section it is
++associated with, every relocation (offset, type, target); and the same symbols (name, storage class, type, section, value). A target is a symbol with all its
++attributes, not a name alone. The time stamp, the `.file` record and debug sections are not read. A .sxdata section is read as the symbols it names.
++Only the names of `$L<number>` labels (static, defined) may differ, through one map that is one-to-one over the whole object: a label is paired by its place, and the
++relocations are compared under that map. Nothing else may be renumbered. ?A0x hashes are compared as they are, because both objects come from one path."""
++import collections, os, re, struct, subprocess, sys, time
++from concurrent.futures import ThreadPoolExecutor
++LAB = re.compile(r'\$L\d+'); SKIP = ('.debug',)
++HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.environ.get('FABLE_ROOT', os.getcwd())
++
++def read(p):
++    """(sections, symbols by index) of a COFF object; raises on a truncated file"""
++    d = open(p, 'rb').read(); _, nsec, _, ps, ns, opt, _ = struct.unpack_from('<HHIIIHH', d, 0); st = ps + 18 * ns; secs = []; syms = {}
++    def nm(b): return b.rstrip(b'\0').decode('latin1') if b[:4] != b'\0\0\0\0' else d[st + struct.unpack('<I', b[4:])[0]:d.index(b'\0', st + struct.unpack('<I', b[4:])[0])].decode('latin1')
++    for i in range(nsec):
++        o = 20 + opt + 40 * i; n = d[o:o + 8].rstrip(b'\0').decode('latin1'); _, _, sz, rp, pr, _, nr, _, ch = struct.unpack_from('<IIIIIIHHI', d, o + 8)
++        if n[:1] == '/' and n[1:].isdigit(): e = st + int(n[1:]); n = d[e:d.index(b'\0', e)].decode('latin1')
++        if ch & 0x01000000: raise ValueError('extended relocation count in section %d' % (i + 1))
++        raw = d[rp:rp + sz] if rp else b''
++        if rp and len(raw) != sz: raise ValueError('section %d is cut short' % (i + 1))
++        secs.append(dict(name=n, ch=ch, size=sz, raw=raw, rel=[struct.unpack_from('<IIH', d, pr + 10 * k) for k in range(nr)], sel=0, assoc=0))
++    i = 0
++    while i < ns:
++        o = ps + 18 * i; val, sec, typ, cls, aux = struct.unpack_from('<IhHBB', d, o + 8); n = nm(d[o:o + 8])
++        syms[i] = dict(name=n, value=val, sec=sec, typ=typ, cls=cls, aux=aux)
++        if cls == 3 and aux >= 1 and sec > 0 and val == 0 and n == secs[sec - 1]['name']: secs[sec - 1]['assoc'], secs[sec - 1]['sel'] = struct.unpack_from('<HB', d, o + 18 + 12)
++        i += 1 + aux
++    return secs, syms
++
++def compare(a, b):
++    """the reasons why the two objects are not the same; [] when they are"""
++    (sa, ya), (sb, yb) = read(a), read(b); bad = []
++    def places(secs):
++        out, k = {0: 'undefined', -1: 'absolute', -2: 'debug'}, 0
++        for i, s in enumerate(secs, 1):
++            if s['name'].startswith(SKIP): out[i] = 'debug'
++            else: out[i] = k; k += 1
++        return out
++    pa, pb = places(sa), places(sb)
++    def use(y): return not (y['cls'] == 103 or y['name'] in ('.file', '@comp.id'))
++    def lab(y, p): return y['cls'] == 3 and isinstance(p.get(y['sec']), int) and LAB.fullmatch(y['name'])
++    def by_place(ys, p):
++        d = collections.defaultdict(list)
++        for y in ys.values():
++            if lab(y, p): d[(p[y['sec']], y['value'], y['typ'])].append(y['name'])
++        return d
++    la, lb = by_place(ya, pa), by_place(yb, pb); m = {}; num = lambda n: int(n[2:])
++    for k in set(la) | set(lb):
++        x, y = sorted(la.get(k, []), key=num), sorted(lb.get(k, []), key=num)
++        if len(x) != len(y): bad.append('labels at section %d +0x%x: %d and %d' % (k[0], k[1], len(x), len(y))); continue
++        for s, t in zip(x, y):
++            if m.setdefault(s, t) != t: bad.append('label map: %s stands for %s and %s' % (s, m[s], t))
++    inv = collections.defaultdict(set)
++    for s, t in m.items(): inv[t].add(s)
++    bad += ['label map: %s is the target of %s' % (t, ' '.join(sorted(s))) for t, s in inv.items() if len(s) > 1]
++    def key(y, p, first):
++        n = y['name']; n = m.get(n, n) if first and lab(y, p) else n
++        return (n, y['cls'], y['typ'], p.get(y['sec'], y['sec']), y['value'] if y['sec'] != 0 or y['cls'] != 105 else 0)
++    ta, tb = (collections.Counter(key(y, p, f) for y in ys.values() if use(y) and p.get(y['sec']) != 'debug') for ys, p, f in ((ya, pa, 1), (yb, pb, 0)))
++    bad += ['symbol only in the first: %s' % (k,) for k in list((ta - tb))[:5]] + ['symbol only in the second: %s' % (k,) for k in list((tb - ta))[:5]]
++    ca, cb = ([s for s in x if not s['name'].startswith(SKIP)] for x in (sa, sb))
++    if len(ca) != len(cb): return bad + ['%d and %d sections' % (len(ca), len(cb))]
++    def rels(s, ys, p, f): return [(o, t, key(ys[i], p, f) if i in ys else ('no symbol', i)) for o, i, t in s['rel']]
++    def raw(s, ys, p, f):
++        if s['name'] == '.sxdata' and s['size'] % 4 == 0 and not s['rel']: return [key(ys[i], p, f) if i in ys else ('no symbol', i) for (i,) in struct.iter_unpack('<I', s['raw'])]
++        return s['raw']
++    for i, (x, y) in enumerate(zip(ca, cb)):
++        at = 'section %d %s' % (i, x['name'])
++        for f in ('name', 'ch', 'size', 'sel'):
++            if x[f] != y[f]: bad.append('%s: %s %s and %s' % (at, {'ch': 'characteristics', 'sel': 'selection'}.get(f, f), x[f], y[f]))
++        if x['sel'] == 5 and pa.get(x['assoc'], x['assoc']) != pb.get(y['assoc'], y['assoc']): bad.append(at + ': associated with another section')
++        if raw(x, ya, pa, 1) != raw(y, yb, pb, 0): bad.append(at + ': other bytes')
++        r, q = rels(x, ya, pa, 1), rels(y, yb, pb, 0)
++        if r != q: bad.append('%s: relocations: %s' % (at, next(('%s and %s' % z for z in zip(r, q) if z[0] != z[1]), '%d and %d' % (len(r), len(q)))))
++    return bad
++
++def verdict(rows, equiv, kit, thin, compiled):
++    """({row: reason} refused, [rows to compile], counts). equiv: the lines of EQUIV.tsv; thin: rows that compile a file the kit changes; compiled: row -> reasons, or None before"""
++    diff = collections.defaultdict(set); no = {}
++    for q in equiv: diff[q[0]].add((q[1], q[2], q[3] if len(q) > 3 else ''))
++    for a in sorted(set(diff) - set(rows)): no[a] = 'in EQUIV.tsv, not among the includers'
++    todo = []
++    for a in rows:
++        if a in kit or a not in diff: continue
++        if a in thin: no[a] = 'compiles a file the kit changes, and is no row of the kit'
++        elif any(k == 'test' for k, _, _ in diff[a]): no[a] = 'its test reads the changed header, and it is no row of the kit'
++        elif diff[a] != {('src', 'DIFF', '')}: no[a] = 'not a plain difference of the source: %s' % sorted(diff[a])
++        else: todo.append(a)
++    if compiled is None: return no, todo, None
++    for a in todo:
++        if a not in compiled: no[a] = 'not compared'
++        elif compiled[a]: no[a] = '; '.join(compiled[a][:3])
++    kitn = sum(a in kit for a in rows); same = sum(a not in kit and a not in diff for a in rows); obj = sum(a not in no for a in todo)
++    return no, todo, (same, obj, kitn, len(rows))
++
++def gate(eqrows, equiv, kitrows, oldinc, newinc, out, jobs=2):
++    t0 = time.time(); sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline')); import naming_status as NS, verify_and_land as V
++    T = int(os.environ.get('C32X_CC_TIMEOUT', '150'))
++    def run_tool(exe, args, e, _t=T):
++        c = ([V.WINE] if V.WINE else []) + [str(exe)] + V.tool_args(args)
++        try: return subprocess.run(c, capture_output=True, text=True, errors='replace', env=e, timeout=_t)
++        except subprocess.TimeoutExpired: return subprocess.CompletedProcess(c, 124, '', 'TIMEOUT after %d s' % _t)
++    V.run_tool = run_tool; ent = NS.landed_rows(); rows = sorted(set(open(eqrows).read().split())); kit = set(open(kitrows).read().lower().split())
++    eq = [l.split('\t') for l in open(equiv).read().splitlines() if l.strip()]
++    st = subprocess.run(['git', 'status', '--porcelain', '--', 'rebuild/src/compiled', 'rebuild/tests'], capture_output=True, text=True, cwd=ROOT, check=True).stdout.splitlines()
++    ch = {l[3:].split(' -> ')[-1].strip('"') for l in st}; thin = set()
++    for p in ch:
++        if p.startswith('rebuild/src/compiled/'): thin |= {x.lower() for x in NS.includers_of(p[len('rebuild/src/compiled/'):], ent)}
++    thin |= {a for a, kv in ent.items() if 'rebuild/src/compiled/' + kv['Source'] in ch}   # its own file changed: a kit row, or refused
++    _, todo, _ = verdict(rows, eq, kit, thin, None); D = os.path.join(out, 'eqobj'); os.makedirs(D, exist_ok=True)
++    old, new = os.path.abspath(oldinc), os.path.abspath(newinc); here = os.path.join(ROOT, 'rebuild', 'include')
++    for x in ('src', 'tests'):   # `#include "../src/compiled/..."` is read from the include tree; the files are the same ones for both (thin, above)
++        q = os.path.join(os.path.dirname(old), x)
++        if not os.path.exists(q): os.symlink(os.path.join(ROOT, 'rebuild', x), q)
++    def flags(kv): return V.BASE_FLAGS + [f for f in kv.get('CompilerFlags', '').split() if f not in ('/O2', '/Oy', '/W3')]
++    env = {}
++    for ts in sorted({ent[a].get('Compiler', '') for a in todo}):   # the toolset is a module state: one environment and one cl per toolset, made before the threads start
++        V.use_toolset(ts); e = V.toolset_env(V.env()); w = V.wpath(here); assert w in e['INCLUDE'].split(';'), 'rebuild/include is not in INCLUDE'
++        env[ts] = (V.CL_EXE, [{**e, 'INCLUDE': ';'.join(V.wpath(t) if x == w else x for x in e['INCLUDE'].split(';'))} for t in (old, new)])
++    def one(a):
++        kv = ent[a]; exe, es = env[kv.get('Compiler', '')]; src = os.path.join(ROOT, 'rebuild', 'src', 'compiled', kv['Source']); objs = []
++        for tag, e in zip(('head', 'kit'), es):
++            o = os.path.join(D, a + '.' + tag + '.obj'); objs.append(o)
++            if os.path.exists(o): os.remove(o)
++            fl = flags(kv); r = V.run_tool(exe, ['/nologo', '/c'] + fl + V.row_defines(fl) + ['/Fo' + o, src], e)
++            if r.returncode or not os.path.exists(o): return a, ['no object with the %s headers: rc %d %s' % (tag, r.returncode, (re.findall(r'[^\n]*(?:error|TIMEOUT)[^\n]*', r.stdout + r.stderr) or [''])[0][:200])]
++        try: why = compare(*objs)
++        except Exception as x: why = ['not read: %s %s' % (type(x).__name__, x)]
++        if not why: [os.remove(o) for o in objs]
++        return a, why
++    with ThreadPoolExecutor(jobs) as ex: done = dict(ex.map(one, todo))
++    no, _, (same, obj, kitn, n) = verdict(rows, eq, kit, thin, done)
++    open(os.path.join(out, 'EQOBJ.tsv'), 'w').write('address\tresult\treason\n' + ''.join('%s\t%s\t%s\n' % (a, 'refused' if a in no else 'same object', no.get(a, '')) for a in sorted(set(todo) | set(no))))
++    open(os.path.join(out, 'EQOBJ_rows.txt'), 'w').write(''.join(a + '\n' for a in todo if a not in no))
++    for a in sorted(no)[:40]: print('REFUSED', a, no[a][:300])
++    print('eqobj: equal in text %d + equal objects %d + kit rows %d = %d of %d includers, %d refused, %d s' % (same, obj, kitn, same + obj + kitn, n, len(no), time.time() - t0))
++    return 0 if not no and same + obj + kitn == n else 1
++
++if __name__ == '__main__':
++    if len(sys.argv) == 8 and sys.argv[1] == 'gate': sys.exit(gate(*sys.argv[2:]))
++    if len(sys.argv) == 4 and sys.argv[1] == 'cmp':
++        w = compare(*sys.argv[2:]); print('\n'.join(w[:20] + ['EQOBJ ' + ('DIFFERENT' if w else 'SAME')])); sys.exit(bool(w))
++    sys.exit(__doc__)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index a3249f2..2134fd5 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py eqobj.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -348,6 +348,9 @@ python3 -I $KT/rowdata.py $NR $L --exe "$FABLE_EXE" > $L/ROWDATA.txt 2>&1; rc=$?
+ step 4b
+ # 4b. header equivalence (lane_merge/equiv_check.py, exact text): every landed row whose source or test names a replaced header, or a
+ #     header that includes it, preprocesses to the same text against HEAD's and the kit's include trees, except the kit's own rows
++#     (2026-12-23, ED3, coordinator) an includer with another text that is no kit row passes only by its object: kit/eqobj.py compiles it here with both include
++#     trees, and every section (selection, bytes, relocations) and symbol must be the same, `$L` label names aside. The gate finds the includers itself; a row whose
++#     test text differs, that compiles a file the kit changes, or that gives no object stops the run. EQOBJ_rows.txt lists the rows passed that way.
+ if [ -n "$hdrs" ]; then python3 - $L/eqrows.txt $hdrs <<'PY' || stop eq_rows
+ import sys, re, os, subprocess
+ out = sys.argv[1]; hs = [os.path.basename(h) for h in sys.argv[2:]]
+@@ -361,11 +364,15 @@ ps = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); rows = s
+ for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
+     kv = dict(re.findall(r"(\w+) = '([^']*)'", blk))
+     if 'rebuild/src/compiled/' + kv.get('Source', '-') in files or 'rebuild/tests/' + kv.get('TestSource', '-') in files: rows.add(kv['Address'].lower())
++sys.path.insert(0, 'tools/decomp_pipeline'); import naming_status as NS; ent = NS.landed_rows()   # a thin row reads the header through another row's file (the builder adds them too)
++for f in files:
++    if f.startswith('rebuild/src/compiled/'): rows |= {x.lower() for x in NS.includers_of(f[len('rebuild/src/compiled/'):], ent)}
+ open(out, 'w').write('\n'.join(sorted(rows)) + '\n'); print('header includers to check', len(rows), 'via', len(names), 'headers')
+ PY
+   S=$S timeout 5400 python3 $LT/lane_merge/equiv_check.py $L/oldinc/rebuild/include rebuild/include $L/EQUIV.tsv $L/eqrows.txt > $L/equiv.log 2>&1 || stop equiv_check
+-  bad=$(cut -f1 $L/EQUIV.tsv | sort -u | grep -vxF -f $L/rows.txt | tr '\n' ' '); echo "header equivalence: $(cat $L/eqrows.txt | grep -c .) includers, $(cut -f1 $L/EQUIV.tsv | sort -u | grep -c .) differ (kit rows only: ${bad:-yes})"
+-  [ -z "$bad" ] || stop "header change reaches landed rows outside the kit: $bad"; rm -rf $L/oldinc; fi
++  bad=$(cut -f1 $L/EQUIV.tsv | sort -u | grep -vxF -f $L/rows.txt | tr '\n' ' '); echo "header equivalence: $(cat $L/eqrows.txt | grep -c .) includers, $(cut -f1 $L/EQUIV.tsv | sort -u | grep -c .) differ (outside the kit: $(echo $bad | wc -w))"
++  timeout 14400 python3 -I $KT/eqobj.py gate $L/eqrows.txt $L/EQUIV.tsv $L/rows.txt $L/oldinc/rebuild/include rebuild/include $L > $L/eqobj.log 2>&1; rc=$?; tail -41 $L/eqobj.log
++  [ $rc = 0 ] || stop "header change reaches landed rows outside the kit whose object is not the same (EQOBJ.tsv)"; rm -rf $L/oldinc $L/eqobj; fi
+ step 4w
+ # 4w. (P4B_TOOLS_DW, PLAN4 ruling R1b) DATUM_WITNESSES.tsv (row datum_target symbol row_sha1 note): rebuild/oracles/datum_witnesses.tsv lines
+ #     (naming_status R501-1: the row's compiled leaf binds that datum; one table witness per pair hides it). Each line is measured, never
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_eqobj.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_eqobj.py
+new file mode 100644
+index 0000000..61180dd
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_eqobj.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""test_eqobj.py : kit/eqobj.py (gate step 4b, includers passed by their object) must refuse what it should. Real landed rows, compiled here (lane env: S, FABLE_ROOT, wine).
++Comparison: 0x00605570 (jump tables with $L labels) and 0x005465C0 (class tables), 0x00A446A0 (exception data), their objects changed one place at a time. Gate mode: a scratch copy of the include tree with one
++changed line in the header the row reads. Last line: ALL PASS / FAILED."""
++import os, re, shutil, struct, subprocess, sys, tempfile
++HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.dirname(HERE); sys.path.insert(0, KIT); import eqobj as E
++R = os.environ['FABLE_ROOT']; os.chdir(R); CC = os.path.join(KIT, '..', '..', 'c32x', 'fx', 'cc.py'); ok = True
++sys.path.insert(0, 'tools/decomp_pipeline'); import naming_status as NS; ENT = NS.landed_rows(); T = tempfile.mkdtemp(dir=os.environ.get('S') or None)
++N = 0; WANT = 28   # a case that is lost must not read as a pass
++def t(what, cond):
++    global ok, N; N += 1; ok &= bool(cond); print(('PASS ' if cond else 'FAIL ') + what)
++def comp(a, o):
++    kv = ENT[a]; subprocess.run([sys.executable, '-I', CC, 'rebuild/src/compiled/' + kv['Source'], o] + [f for f in kv.get('CompilerFlags', '').split() if f not in ('/O2', '/Oy', '/W3')], check=True, capture_output=True)
++def walk(d):
++    """(offset of the record, name, section, storage class, aux) of every symbol"""
++    ps, ns = struct.unpack_from('<II', d, 8); st = ps + 18 * ns; i = 0
++    while i < ns:
++        o = ps + 18 * i; b = d[o:o + 8]
++        if b[:4] == b'\0\0\0\0': q = st + struct.unpack_from('<I', b, 4)[0]; n = d[q:d.index(b'\0', q)].decode('latin1')
++        else: n = b.rstrip(b'\0').decode('latin1')
++        yield o, n, struct.unpack_from('<h', d, o + 12)[0], d[o + 16], d[o + 17]; i += 1 + d[o + 17]
++def sect(d, i): return struct.unpack_from('<IIIIIIHHI', d, 20 + 40 * (i - 1) + 8)   # vsize va rawsize rawptr relptr lnptr nrel nln chars
++def cmpd(x, y):
++    p = [os.path.join(T, n) for n in ('x.obj', 'y.obj')]; [open(q, 'wb').write(z) for q, z in zip(p, (x, y))]; return E.compare(*p)
++def named(d, n, new):   # the symbol record at offset n gets a short name of its own
++    e = bytearray(d); e[n:n + 8] = new.encode().ljust(8, b'\0'); return bytes(e)
++o1, o2 = os.path.join(T, 'a.obj'), os.path.join(T, 'b.obj'); comp('00605570', o1); comp('005465c0', o2); A, B = open(o1, 'rb').read(), open(o2, 'rb').read()
++SA = list(walk(A)); SB = list(walk(B)); idx = lambda d, o: (o - struct.unpack_from('<I', d, 8)[0]) // 18
++t('untouched objects are the same', not cmpd(A, A) and not cmpd(B, B))
++e = bytearray(A); struct.pack_into('<I', e, 4, 12345); t('another time stamp only: same', not cmpd(A, bytes(e)))
++code = next(s for _, n, s, c, x in SA if c == 2 and s > 0 and sect(A, s)[8] & 0x20 and sect(A, s)[6] > 3); z = sect(A, code)
++rel = {struct.unpack_from('<I', A, z[4] + 10 * k)[0] + j for k in range(z[6]) for j in range(4)}; at = next(i for i in range(z[2]) if i not in rel)
++e = bytearray(A); e[z[3] + at] ^= 1; t('one code byte changed: refused', cmpd(A, bytes(e)))
++off = min(rel); e = bytearray(A); e[z[3] + off] ^= 1; t('one addend changed: refused', cmpd(A, bytes(e)))
++und = [idx(A, o) for o, n, s, c, x in SA if s == 0 and c == 2]; k = next(k for k in range(z[6]) if struct.unpack_from('<I', A, z[4] + 10 * k + 4)[0] in und)
++was = struct.unpack_from('<I', A, z[4] + 10 * k + 4)[0]; e = bytearray(A); struct.pack_into('<I', e, z[4] + 10 * k + 4, next(u for u in und if u != was)); t('a relocation to another name: refused', cmpd(A, bytes(e)))
++e = bytearray(A); struct.pack_into('<H', e, z[4] + 10 * k + 8, 6 if struct.unpack_from('<H', A, z[4] + 10 * k + 8)[0] != 6 else 20); t('a relocation of another type: refused', cmpd(A, bytes(e)))
++vt = next(s for _, n, s, c, x in SB if s > 0 and n.startswith('??_7') and len({struct.unpack_from('<I', B, sect(B, s)[4] + 10 * k + 4)[0] for k in range(sect(B, s)[6])}) > 1); v = sect(B, vt); r = [struct.unpack_from('<I', B, v[4] + 10 * k + 4)[0] for k in range(v[6])]; j = next(j for j in range(1, len(r)) if r[j] != r[j - 1])
++e = bytearray(B); struct.pack_into('<I', e, v[4] + 10 * j + 4, r[j - 1]); t('one class table slot changed: refused', cmpd(B, bytes(e)))
++# a symbol more: the string table moves back by one record, no index changes
++ps, ns = struct.unpack_from('<II', A, 8); en = ps + 18 * ns; e = bytearray(A[:en] + b'_extra\0\0' + struct.pack('<IhHBB', 0, 0, 0, 2, 0) + A[en:]); struct.pack_into('<I', e, 12, ns + 1); t('a symbol more: refused', cmpd(A, bytes(e)) and cmpd(bytes(e), A))
++c = next((o, s) for o, n, s, c, x in SB if c == 3 and x and s > 0 and B[o + 18 + 14] == 2); e = bytearray(B); e[c[0] + 18 + 14] = 1; t('a COMDAT selection changed: refused', cmpd(B, bytes(e)))
++o3 = os.path.join(T, 'c.obj'); comp('00a446a0', o3); D = open(o3, 'rb').read(); SD = list(walk(D)); a5, k5 = next((o, s) for o, n, s, c, x in SD if n == '.xdata$x' and c == 3 and x and D[o + 18 + 14] == 5)
++e = bytearray(D); w = struct.unpack_from('<H', D, a5 + 18 + 12)[0]; struct.pack_into('<H', e, a5 + 18 + 12, next(s for o, n, s, c, x in SD if c == 3 and x and s > 0 and s not in (w, k5) and not n.startswith('.debug')))
++t('the same EH object is the same', not cmpd(D, D)); t('exception data associated with another function: refused', cmpd(D, bytes(e)))
++e = bytearray(A); struct.pack_into('<I', e, 20 + 40 * (code - 1) + 36, z[8] ^ 0x02000000); t('other section characteristics: refused', cmpd(A, bytes(e)))
++lb = [(o, n, s) for o, n, s, c, x in SA if E.LAB.fullmatch(n) and c == 3 and s > 0 and len(n) < 8]; d = A
++for i, (o, n, s) in enumerate(lb): d = named(d, o, '$L%d' % (int(n[2:]) + 7))
++t('%d labels renumbered: same' % len(lb), len(lb) > 2 and not cmpd(A, d))
++t('two labels of the object under one name: refused', cmpd(A, named(A, lb[1][0], lb[0][1])))
++vals = {}; [vals.setdefault((s, struct.unpack_from('<I', A, o + 8)[0]), []).append(o) for o, n, s in lb]; one = [v[0] for v in vals.values() if len(v) == 1][:2]; e = bytearray(A); e[one[0] + 8:one[0] + 12], e[one[1] + 8:one[1] + 12] = A[one[1] + 8:one[1] + 12], A[one[0] + 8:one[0] + 12]
++t('two labels change places, the relocations do not follow: refused', cmpd(A, bytes(e)))
++o = next(o for o, n, s, c, x in SA if c == 2 and s > 0); t('a function under another name: refused', cmpd(A, named(A, o, '_other')))
++t('a label where the other object has a function: refused', cmpd(A, named(A, o, '$L1')))
++# gate mode
++HD = 'engine/CAIStateGroupBase.h'; a = '008ff247'; x = '008ff270' if '008ff270' in ENT else next(k for k in ENT if k != a)
++def tree(edit):
++    n = os.path.join(T, 'new%d' % len(os.listdir(T)), 'rebuild', 'include'); os.makedirs(os.path.dirname(n)); shutil.copytree('rebuild/include', n); os.symlink(os.path.abspath('rebuild/src'), n[:-7] + 'src')
++    p = os.path.join(n, HD); s = open(p).read(); q = edit(s); assert q != s; open(p, 'w').write(q); return n
++OLD = os.path.join(T, 'old', 'rebuild', 'include'); os.makedirs(os.path.dirname(OLD)); shutil.copytree('rebuild/include', OLD)
++def g(new, equiv, kit=(), rows=(a,), env=None):
++    o = tempfile.mkdtemp(dir=T); w = lambda n, s: open(os.path.join(o, n), 'w').write(s); w('eq.txt', '\n'.join(rows) + '\n'); w('E.tsv', ''.join(l + '\n' for l in equiv)); w('kit.txt', '\n'.join(kit) + '\n')
++    q = subprocess.run([sys.executable, '-I', os.path.join(KIT, 'eqobj.py'), 'gate', o + '/eq.txt', o + '/E.tsv', o + '/kit.txt', OLD, new, o], capture_output=True, text=True, env={**os.environ, **(env or {})}); L = q.stdout.splitlines(); print('    ' + (L or [q.stderr[-200:]])[-1]); return q.returncode, q.stdout + q.stderr, o
++src = a + '\tsrc\tDIFF\t\tx'; same = tree(lambda s: s.replace('class CAIStateGroupBase', 'class CEqobjUnused;\nclass CAIStateGroupBase', 1)); r = g(same, [src])
++t('an unused declaration in the header: passed by the object, listed', r[0] == 0 and 'equal objects 1' in r[1] and open(r[2] + '/EQOBJ_rows.txt').read().split() == [a])
++# the new virtual stands in a place the row sees: behind OnActivate it would be under a macro this row does not set, and the object would rightly be the same
++vb = tree(lambda s: s.replace('    CAIStateGroupBase();      ', '    virtual void EqobjExtra(); CAIStateGroupBase();      ', 1)); r = g(vb, [src]); t('a virtual function more, the includer outside the kit: refused', r[0] == 1 and 'REFUSED ' + a in r[1])
++r = g(vb, [src], kit=(a,)); t('the same includer as a kit row: not compiled here', r[0] == 0 and 'kit rows 1' in r[1])
++er = tree(lambda s: s + '\n#ifndef EQOBJ_X\n#define EQOBJ_X\nclass { broken\n#endif\n'); r = g(er, [src]); t('an includer that does not compile: refused', r[0] == 1 and 'no object with the kit headers' in r[1])
++r = g(same, [src], env={'C32X_CC_TIMEOUT': '0'}); t('a timeout: refused', r[0] == 1)
++r = g(same, [src, a + '\ttest\tDIFF\t\tx']); t('its test reads the header: refused', r[0] == 1 and 'its test' in r[1])
++r = g(same, [a + '\tsrc\tDIFF\tcpp-error-new\tx']); t('a preprocessor error only under the new header: refused', r[0] == 1)
++r = g(same, [x + '\t?\tERROR\tOSError\tx'], rows=(a, x)); t('a line that is no plain difference: refused', r[0] == 1)
++r = g(same, [src], rows=(x,)); t('a differing row that the gate did not list: refused', r[0] == 1)
++t('a row that compiles a file the kit changes: refused', E.verdict([a], [src.split('\t')], set(), {a}, {a: []})[0].get(a, '').startswith('compiles a file'))
++t('a row that was never compared: refused', a in E.verdict([a], [src.split('\t')], set(), set(), {})[0])
++shutil.rmtree(T); ok &= N == WANT; print('%d of %d cases' % (N, WANT), 'ALL PASS' if ok else 'FAILED'); sys.exit(not ok)

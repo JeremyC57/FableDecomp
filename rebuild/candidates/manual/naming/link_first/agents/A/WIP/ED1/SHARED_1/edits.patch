@@ -1,0 +1,2131 @@
+diff --git a/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp b/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
+index 6597fd39ab..54fdf9359e 100644
+--- a/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
++++ b/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
+@@ -1,10 +1,11 @@
+-class CLandscapeBackgroundPatch;
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_004133a0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int /*edx_pad*/, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_004133a0(void* self, int /*edx_pad*/, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1) {
+diff --git a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
+index b6a64116ba..3eebc16377 100644
+--- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
++++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
+@@ -1,10 +1,11 @@
+-class CLandscapeBackgroundPatch { public: void* vftable; };
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CWideString on this: the class itself and every class whose first member is a CWideString compile alike, so the class stays open.
+ class CWideString { public:
+     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+ };
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_dummy, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_0043dd40(void* self, int edx_dummy, unsigned int flags)
+ {
+     (void)edx_dummy;
+     ((CWideString*)self)->~CWideString();
+diff --git a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
+index 81861788a4..6d50ba4a28 100644
+--- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
++++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
+@@ -1,11 +1,13 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CWideString on this: the class itself and every class whose first member is a CWideString compile alike, so the class stays open.
+ class CWideString { public:
+     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+ };
+-struct T {  void* VecDel(unsigned flags); };
++struct T {  void* ScalarDeletingDestructor_0043f960(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
++void* T::ScalarDeletingDestructor_0043f960(unsigned flags) {
+     ((CWideString*)this)->~CWideString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+diff --git a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
+index d43b54e094..84db93a604 100644
+--- a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
++++ b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
+@@ -1,20 +1,12 @@
+ #pragma optimize("s",on)
+-// Leaf: `vector_deleting_destructor'
+-struct CInner { int a; };
+-class CLandscapeBackgroundPatch { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-    CInner inner;
+-    unsigned char _pad_0x10[0xa8];
+-    void* tex;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_004509f8(void* self, int edx, unsigned int flags)
+ {
+     (void)edx;
+     ((CCharString*)self)->~CCharString();
+diff --git a/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp b/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
+index 5b944da7f7..3897552e21 100644
+--- a/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
++++ b/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
+@@ -1,13 +1,15 @@
+ #pragma optimize("s",on)
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CWideString on this: the class itself and every class whose first member is a CWideString compile alike, so the class stays open.
+ // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+ // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+ class CWideString { public:
+     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+ };
+-struct T {  void* VecDel(unsigned flags); };
++struct T {  void* ScalarDeletingDestructor_004852d1(unsigned flags); };
+ void operator delete(void*);
+-void* T::VecDel(unsigned flags) {
++void* T::ScalarDeletingDestructor_004852d1(unsigned flags) {
+     ((CWideString*)this)->~CWideString();
+     if (flags & 1) operator delete(this);
+     return this;
+diff --git a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
+index 90b17a6d92..3238222a44 100644
+--- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
++++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_004b75e0(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
+index 90b17a6d92..df49d501ad 100644
+--- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
++++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_004b77e0(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp b/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
+index 5b944da7f7..6bfdc13da0 100644
+--- a/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
++++ b/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
+@@ -1,13 +1,15 @@
+ #pragma optimize("s",on)
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CWideString on this: the class itself and every class whose first member is a CWideString compile alike, so the class stays open.
+ // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+ // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+ class CWideString { public:
+     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+ };
+-struct T {  void* VecDel(unsigned flags); };
++struct T {  void* ScalarDeletingDestructor_005d8135(unsigned flags); };
+ void operator delete(void*);
+-void* T::VecDel(unsigned flags) {
++void* T::ScalarDeletingDestructor_005d8135(unsigned flags) {
+     ((CWideString*)this)->~CWideString();
+     if (flags & 1) operator delete(this);
+     return this;
+diff --git a/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp b/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
+index 9902834d51..5e7bfc106d 100644
+--- a/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
+@@ -1,13 +1,15 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
+-// Leaf: GetPointType
++// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
++// Leaf: ??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z
+ //
+ // Retail 0x005ECFD0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+ // template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+ // compared with the instantiation's type id (6 here), then `*out = this ; return true` or
+ // `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+-// across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 6 is what this
+-// body actually tests (the label is propagated, the T is not proven).
++// across the virtual call, so it is reused for the store.
++// Identity: type id 6 is CAMERA_POINT_TYPE_SCRIPTED (FableWin.pdb ECameraPointType); all three PDBs have this instance in
++// tc_tavern_game.obj (non-const in Ego_r's and FableWin's decorated names), whose functions stand on both sides of it in retail (0x005ECF70, 0x005ED070). Was
++// GetPointType<CTCCameraPointFixedPoint>, a label copied over equal bytes. The shared engine/CTCCameraPointGeneralCase.h has only the
++// const overload, so this row keeps its small local base class.
+ // No callees except the virtual slot.
+ 
+ class CTCCameraPointDefinitionBase
+@@ -33,10 +35,10 @@ public:
+     }
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointScripted : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 6 };
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted**);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp b/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
+index 90b17a6d92..eedeb74a54 100644
+--- a/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
++++ b/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_006f8fa0(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp b/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
+index 90b17a6d92..0be939eead 100644
+--- a/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
++++ b/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_0073d7a0(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp b/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
+index 185cb5b18e..1af25e4bd1 100644
+--- a/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
++++ b/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
+@@ -1,36 +1,16 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query through vtable slot 3: if the virtual type id is 1, store this in *out and return true
+-// Leaf: GetPointType
+-//
+-// Retail 0x00737160, 31 bytes. Same template shape as the CTCCameraPointDefinitionBase::GetPointType<T>
+-// twins (0x005ECFD0 and friends), but the type getter sits in vtable slot 3 (`call [eax+0Ch]`),
+-// so this instantiation belongs to a different polymorphic root than the camera-point classes (whose
+-// getter is slot 28): the manifest label is propagated over the byte-identical shape and the real
+-// class is unproven. The instantiation tests type id 1; because eax already holds 1 on the taken
+-// branch VC7.1 writes the `true` result as `mov al,al` instead of `mov al,1` (same source as the
+-// `mov al,1` twins, only the constant differs). `ret 4`: the out pointer is the only argument.
+-// No callees except the virtual slot.
++// bool CCombatAbilityData::GetDataType<CCombatAbilityBlockingData>(CCombatAbilityBlockingData** result) -- checked cast to the blocking data
++// Leaf: ??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00737160, 31 bytes, thiscall `ret 4`; no code refers to it.
++// Identity: the compare is slot 3 (`call [eax+0Ch]`) == 1; slot 3 of CCombatAbilityData is GetCombatAbilityDataType and 1 is
++//   COMBAT_ABILITY_DATA_BLOCK. FableWin.pdb and Ego_d.pdb have this one instance of GetDataType, in tc_combat.obj; retail's neighbours are tc_combat.obj's
++//   functions (0x00737370, 0x007374F0). Was CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>, whose getter is slot 28.
++// Bytes: eax already holds 1 on the taken branch, so VC7.1 writes the `true` result as `mov al,al`.
++#define FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_MUTABLE_ITERATOR_OWNER_PASS30
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CCombatAbilityBlockingData.h"
+ 
+-class CTCCameraPointDefinitionBase
+-{
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual long GetPointTypeID() const;            // slot 3 (+0x0c)
+-
+-    template <class T> bool GetPointType(T** out)
+-    {
+-        if (GetPointTypeID() == T::POINT_TYPE_ID)
+-        {
+-            *out = static_cast<T*>(this);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+-{
+-public:
+-    enum { POINT_TYPE_ID = 1 };
+-};
+-
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CCombatAbilityData::GetDataType<CCombatAbilityBlockingData>(CCombatAbilityBlockingData** result);
+diff --git a/rebuild/src/compiled/00/76/global_FindThingInList_0076d850.cpp b/rebuild/src/compiled/00/76/global_FindThingInList_0076d850.cpp
+index 36ff707328..8b60d9875b 100644
+--- a/rebuild/src/compiled/00/76/global_FindThingInList_0076d850.cpp
++++ b/rebuild/src/compiled/00/76/global_FindThingInList_0076d850.cpp
+@@ -1,26 +1,20 @@
+-// _global::FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value) -- SGI/STLport `find` front end over a list of CIntelligentPointer<const CThing>: forwards to the `__find` loop with an iterator-category tag
+-// Leaf: FindThingInList
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076D850, length 31 bytes.
+-// Callees: the `__find` loop @ 0x0076D760 (manifest "_Find<_List_unchecked_iterator<..CIntelligentPointer<CThing const>..>,CThing*>";
+-// `__fastcall`: hidden result in ecx, value reference in edx, first/last/tag on the stack, `ret 0Ch`).
+-// Label: the manifest's "CTCCameraPointScripted::GetLookDirection" is propagated and rejected.
+-// Shape: as 0x0076D6F0, but this iterator has only a default constructor (non-POD, so it still returns
+-// through the hidden pointer) and the implicit copy: both iterators are pushed straight from their
+-// slots, the value reference passes through edx, and the empty tag temporary (user constructor:
+-// no zero store) is homed in the dead `last` argument slot (`lea eax,[esp+0Ch]`).
+-class CThing;
+-struct SThingListNode;
++// std::find over std::list<CIntelligentPointer<const CThing> >::const_iterator, value const CThing* -- STLport 4.6 _algo.h: forwards to __find with the iterator category
++// Leaf: ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076D850, 31 bytes, __fastcall: hidden result in ecx, the value reference in edx, the iterators on the stack; no code refers to it.
++// Callee: std::__find 0x0076D760 over the same const_iterator (landed name); the iterator has no user copy constructor (the non-const twin is 0x0076D6F0),
++//   so both iterators are pushed straight from their slots. FableWin.pdb's CTCEnemy unit has find over this list's const_iterator with const CThing*.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ 
+-struct CThingListIterator {
+-    SThingListNode* m_pNode;
+-    CThingListIterator() { }
+-};
+-
+-struct CIteratorTag { CIteratorTag() { } };
+-
+-CThingListIterator __fastcall FindThingInListImpl_0076d760(CThingListIterator first, CThingListIterator last, CThing* const& value, const CIteratorTag& tag);   // 0x0076D760
+-
+-CThingListIterator __fastcall FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value)
+-{
+-    return FindThingInListImpl_0076d760(first, last, value, CIteratorTag());
+-}
+\ No newline at end of file
++typedef std::list<CIntelligentPointer<const CThing> >::const_iterator EnemyConstIterator;
++template EnemyConstIterator __fastcall std::find<EnemyConstIterator, const CThing*>(EnemyConstIterator, EnemyConstIterator, const CThing* const&);
+diff --git a/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp b/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
+index 90b17a6d92..8325ef83fc 100644
+--- a/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
++++ b/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_0077e0a0(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp b/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp
+index c0f1ee687b..d99479947e 100644
+--- a/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp
++++ b/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp
+@@ -1,43 +1,21 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 0, store this in *out and return true
+-// Leaf: GetPointType
+-//
+-// Retail 0x00850780, 30 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+-// template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+-// compared with the instantiation's type id (0 here), then `*out = this ; return true` or
+-// `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+-// across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 0 is what this
+-// body actually tests (the label is propagated, the T is not proven). A zero id compiles to
+-// `test eax,eax ; jne` (and the retail body is one byte shorter, 30 bytes).
+-// No callees except the virtual slot.
++// bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(const CTCCameraPointFixedPoint** point) const -- checked cast to the fixed point
++// Leaf: ??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00850780, 30 bytes, thiscall `ret 4`; no code refers to it.
++// Identity: the compare value 0 is CAMERA_POINT_TYPE_FIXED_POINT (FableWin.pdb ECameraPointType). FableWin.pdb and Ego_d.pdb have this instance in cm_snap_to_point.obj
++//   (const in FableWin's decorated name), and in retail it stands behind that object's functions (0x00850700 and others). Was GetPointType<CTCCameraPointFixedPoint>, a label
++//   copied over equal bytes.
++// Model: engine/CTCCameraPointGeneralCase.h, as the landed 0x0085A680; the leaf has no shared header, and only its type constant is used here.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
++#include "engine/CTCCameraPointGeneralCase.h"
+ 
+-class CTCCameraPointDefinitionBase
+-{
++class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase {
+ public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+-    virtual long GetPointTypeID() const;            // slot 28 (+0x70)
+-
+-    template <class T> bool GetPointType(T** out)
+-    {
+-        if (GetPointTypeID() == T::POINT_TYPE_ID)
+-        {
+-            *out = static_cast<T*>(this);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+-{
+-public:
+-    enum { POINT_TYPE_ID = 0 };
++    static ECameraPointType __fastcall StatGetCameraPointType() { return CAMERA_POINT_TYPE_FIXED_POINT; }   // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointFixedPoint@@SI?AW4ECameraPointType@@XZ
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(const CTCCameraPointFixedPoint** point) const;
+diff --git a/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp b/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp
+index 8e20a3e336..0465c5cc63 100644
+--- a/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp
++++ b/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp
+@@ -1,43 +1,22 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 1, store this in *out and return true
+-// Leaf: GetPointType
+-//
+-// Retail 0x0087B7E0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+-// template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+-// compared with the instantiation's type id (1 here), then `*out = this ; return true` or
+-// `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+-// across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 1 is what this
+-// body actually tests (the label is propagated, the T is not proven). With id 1, eax already holds
+-// 1 on the taken branch, so VC7.1 writes the `true` result as `mov al,al` (same source, no `mov al,1`).
+-// No callees except the virtual slot.
++// bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedDolly>(const CTCCameraPointFixedDolly** point) const -- checked cast to the fixed dolly
++// Leaf: ??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0087B7E0, 31 bytes, thiscall `ret 4`; no code refers to it.
++// Identity: the compare value 1 is CAMERA_POINT_TYPE_FIXED_DOLLY (FableWin.pdb ECameraPointType). FableWin.pdb and Ego_d.pdb have this instance in cm_fixed_dolly.obj
++//   (const in FableWin's decorated name), and in retail it stands behind that object's functions (0x0087B770 and others). Was GetPointType<CTCCameraPointFixedPoint>, a label
++//   copied over equal bytes.
++// Model: engine/CTCCameraPointGeneralCase.h, as the landed 0x0085A680; the leaf has no shared header, and only its type constant is used here.
++// Bytes: eax already holds 1 on the taken branch, so VC7.1 writes the `true` result as `mov al,al`.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
++#include "engine/CTCCameraPointGeneralCase.h"
+ 
+-class CTCCameraPointDefinitionBase
+-{
++class CTCCameraPointFixedDolly : public CTCCameraPointDefinitionBase {
+ public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+-    virtual long GetPointTypeID() const;            // slot 28 (+0x70)
+-
+-    template <class T> bool GetPointType(T** out)
+-    {
+-        if (GetPointTypeID() == T::POINT_TYPE_ID)
+-        {
+-            *out = static_cast<T*>(this);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+-{
+-public:
+-    enum { POINT_TYPE_ID = 1 };
++    static ECameraPointType __fastcall StatGetCameraPointType() { return CAMERA_POINT_TYPE_FIXED_DOLLY; }   // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointFixedDolly@@SI?AW4ECameraPointType@@XZ
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedDolly>(const CTCCameraPointFixedDolly** point) const;
+diff --git a/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0.cpp b/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0.cpp
+index 100bf742a9..8aa86907b3 100644
+--- a/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0.cpp
++++ b/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0.cpp
+@@ -1,42 +1,21 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 3, store this in *out and return true
+-// Leaf: GetPointType
+-//
+-// Retail 0x0087B9F0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+-// template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+-// compared with the instantiation's type id (3 here), then `*out = this ; return true` or
+-// `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+-// across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 3 is what this
+-// body actually tests (the label is propagated, the T is not proven).
+-// No callees except the virtual slot.
++// bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointTrack>(const CTCCameraPointTrack** point) const -- checked cast to the camera track
++// Leaf: ??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0087B9F0, 31 bytes, thiscall `ret 4`; no code refers to it.
++// Identity: the compare value 3 is CAMERA_POINT_TYPE_TRACK (FableWin.pdb ECameraPointType). FableWin.pdb and Ego_d.pdb have this instance in cm_camera_track.obj
++//   (const in FableWin's decorated name), and in retail it stands behind that object's functions (0x0087B910 and others). Was GetPointType<CTCCameraPointFixedPoint>, a label
++//   copied over equal bytes.
++// Model: engine/CTCCameraPointGeneralCase.h, as the landed 0x0085A680; the leaf has no shared header, and only its type constant is used here.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
++#include "engine/CTCCameraPointGeneralCase.h"
+ 
+-class CTCCameraPointDefinitionBase
+-{
++class CTCCameraPointTrack : public CTCCameraPointDefinitionBase {
+ public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+-    virtual long GetPointTypeID() const;            // slot 28 (+0x70)
+-
+-    template <class T> bool GetPointType(T** out)
+-    {
+-        if (GetPointTypeID() == T::POINT_TYPE_ID)
+-        {
+-            *out = static_cast<T*>(this);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+-{
+-public:
+-    enum { POINT_TYPE_ID = 3 };
++    static ECameraPointType __fastcall StatGetCameraPointType() { return CAMERA_POINT_TYPE_TRACK; }   // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointTrack@@SI?AW4ECameraPointType@@XZ
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointTrack>(const CTCCameraPointTrack** point) const;
+diff --git a/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp b/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp
+index cb48361ff3..f0f6ce3f1f 100644
+--- a/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp
++++ b/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp
+@@ -1,15 +1,11 @@
+-// CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const -- whether a creature-definition word (+0xe0 -> +0xc4) equals the filter's value (a second functor of the HasBuildingAsHome shape; propagated label)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982DB0, length 23 bytes.
+-// Leaf: ??RCThingFilter_HasBuildingAsHome
+-// Callees: the creature's definition getter @ 0x00662000 (`mov eax,[ecx+0E0h] ; mov eax,[eax+0C4h]`, a CThingCreatureBase
+-// accessor; manifest "CPixelShader::CountReferences" is propagated).
+-// Identity: the catalog label is propagated (the real HasBuildingAsHome is 0x00733020); no direct callers were found, so
+-// the class name is kept as catalogued.
+-// Layout (local model): the filter's value (long) at +0.
+-// Shape: `this` kept in esi across the call; `return creature.f() == m_value;` as `sub eax,[esi] ; neg ; sbb ; inc`.
+-// Name fix (NF93, round 8, q11293): 0x00662000 is CThingCreatureBase::GetCreatureType() const (Ego_r.pdb 0x0053CE50 / FableWin.pdb 0x01D9A450
+-//   ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ), not a made-up CThingAICreature::GetDefinitionValue: the local
+-//   CThingAICreature model replaced by the shared engine/CThingAICreature.h with engine/CThingCreatureBase.h's CREATURETYPE opt-in.
++// CThingFilter_IsCreatureType::operator()(const CThingCreatureBase& test_thing) const -- whether the creature's type is the filter's
++// Leaf: ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982DB0, 23 bytes; no code refers to it.
++// Callee: CThingCreatureBase::GetCreatureType() const 0x00662000 (Ego_r.pdb 0x0053CE50 / FableWin.pdb 0x01D9A450).
++// Identity: Ego_d.pdb and FableWin.pdb have ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z, a compare of GetCreatureType with the
++//   filter's one member. Both have it in ai_state_group_opinion_reaction_behaviours.obj, and in retail it stands directly before that object's
++//   functions (0x00982DD0 HeroImitationPlayIsRunnable). Was CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature&), a copied label.
++// Pick-any form: the shared header defines operator() in the class, so the copy is pick-any, as retail's is.
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+@@ -20,14 +16,13 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CThing.h"
+ #include "engine/CThingCreatureBase.h"
+-#include "engine/CThingAICreature.h"                // GetCreatureType 0x00662000 through CThingCreatureBase (CREATURETYPE opt-in)
++#include "engine/CThingFilter_IsCreatureType.h"
+ 
+-class CThingFilter_HasBuildingAsHome { public:
+-    long m_value;                               // +0x00
+-    bool operator()(const CThingAICreature& creature) const;
+-};
+-
+-bool CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const
++namespace {
++// Fidelity: scaffolding, not retail: the address of the class-inline operator(), so this unit emits it out of line. Internal to this unit.
++typedef bool (CThingFilter_IsCreatureType::*TIsCreatureTypeCall)(const CThingCreatureBase&) const;
++TIsCreatureTypeCall ReferenceIsCreatureTypeCall()
+ {
+-    return creature.GetCreatureType() == m_value;
+-}
+\ No newline at end of file
++    return &CThingFilter_IsCreatureType::operator();
++}
++}
+diff --git a/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp b/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
+index 90b17a6d92..7a8c5d8992 100644
+--- a/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
++++ b/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_009a9940(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp b/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp
+index 0faa057531..097d62c08a 100644
+--- a/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp
++++ b/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp
+@@ -1,13 +1,15 @@
+-// GFXToY(float) -- convert an X-axis length into the matching Y-axis length: x * render-target height / render-target width
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E23F0, length 64 bytes. PDB: ?GFXToY@@YIMM@Z (float __fastcall GFXToY(float)).
++// GFYToX(float) -- convert a length in virtual Y units into virtual X units for the current render target: y * render-target height / render-target width
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E23F0, length 64 bytes.
++// Leaf: ?GFYToX@@YIMM@Z
++// Identity: Ego_r.pdb and FableWin.pdb have GFYToX directly after GFXToY in lib_global_tools.obj, between GFVCoordToACoord and GFGet2DDistance; retail
++//   has the same order (0x009E2330, GFXToY 0x009E23A0, this one, 0x009E2430). This is the inverse of 0x009E23A0. Was GFXToY, the name of its neighbour.
+ // Callees: GFGetSystemManager @ 0x009A4EC0 (twice), CDisplayManager::GetRenderTargetDimensions @ 0x009BEDC0 (twice,
+ //          returns a C2DExtentsI {X = width, Y = height} through the hidden pointer).
+ // Shape: both GFGetSystemManager() calls run before either dimensions call, the first result kept in esi for the
+-//   height and the second used straight away for the width (`fild [height] ; fmul x ; fidiv [width]`): two named
++//   height and the second used straight away for the width (`fild [height] ; fmul y ; fidiv [width]`): two named
+ //   display-manager locals, fetched height-source first. The single-expression form interleaves the calls instead.
+ //   The system manager keeps its display manager at +0x60 (same view as the landed GFAXToVX 0x009E1DA0); no engine
+ //   header exists for CSystemManager / CDisplayManager, so both are local views.
+-// Leaf: ?GFXToY@@YIMM@Z
+ class C2DExtentsI                                    // PDB: 8 bytes {X, Y}
+ {
+ public:
+@@ -28,10 +30,10 @@ class CSystemManager
+ 
+ CSystemManager* __fastcall GFGetSystemManager();     // 0x009A4EC0
+ 
+-float __fastcall GFXToY(float x)
++float __fastcall GFYToX(float y)
+ {
+     CDisplayManager* heightSource = GFGetSystemManager()->DisplayManager;
+     CDisplayManager* widthSource = GFGetSystemManager()->DisplayManager;
+-    return x * heightSource->GetRenderTargetDimensions().Y
++    return y * heightSource->GetRenderTargetDimensions().Y
+              / widthSource->GetRenderTargetDimensions().X;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp b/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
+index 90b17a6d92..a5d4c67a59 100644
+--- a/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
++++ b/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_00a3f730(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
+index 81861788a4..443bbe10f6 100644
+--- a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
++++ b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
+@@ -1,11 +1,13 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CWideString on this: the class itself and every class whose first member is a CWideString compile alike, so the class stays open.
+ class CWideString { public:
+     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+ };
+-struct T {  void* VecDel(unsigned flags); };
++struct T {  void* ScalarDeletingDestructor_00a606f0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
++void* T::ScalarDeletingDestructor_00a606f0(unsigned flags) {
+     ((CWideString*)this)->~CWideString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+diff --git a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
+index 90b17a6d92..16e278ee56 100644
+--- a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
++++ b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
+@@ -1,14 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: `vector_deleting_destructor'
+-    void* vftable;
+-};
+-
++// Leaf: ?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ void operator delete(void*);
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_00a6e570(void* self, int edx_unused, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
+index 076da62c23..8bcbf66e9f 100644
+--- a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
++++ b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
+@@ -1,9 +1,11 @@
+ #pragma optimize("s", on)
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z
++// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
++//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_00cd22a4(void* self, int, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1)
+diff --git a/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp b/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
+index 150756c30b..16106f85f5 100644
+--- a/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
++++ b/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
+@@ -1,30 +1,23 @@
++// Behaviour test for 0x004133A0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp"
+ #include <cstdio>
+-class CLandscapeBackgroundPatch { public: int x; };
+-static int g_dtor_called = 0;
+-static int g_delete_called = 0;
+-extern "C" void __fastcall CLandscapeBackgroundPatch_dtor(CLandscapeBackgroundPatch* self) { g_dtor_called++; (void)self; }
+-extern "C" void operator_delete_stub(void* p) { g_delete_called++; (void)p; }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int, unsigned int flags)
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004133a0(object, 0, flags); }
++int main()
+ {
+-    CLandscapeBackgroundPatch_dtor(self);
+-    if (flags & 1) {
+-        operator_delete_stub((void*)self);
+-    }
+-    return (void*)self;
+-}
+-
+-int main() {
+-    CLandscapeBackgroundPatch obj; obj.x = 7;
+-    g_dtor_called = 0; g_delete_called = 0;
+-    void* r1 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
+-    if (r1 != &obj) { std::printf("FAIL ret1\n"); return 1; }
+-    if (g_dtor_called != 1) { std::printf("FAIL dtor1\n"); return 1; }
+-    if (g_delete_called != 0) { std::printf("FAIL del1\n"); return 1; }
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
+-    if (r2 != &obj) { std::printf("FAIL ret2\n"); return 1; }
+-    if (g_dtor_called != 2) { std::printf("FAIL dtor2\n"); return 1; }
+-    if (g_delete_called != 1) { std::printf("FAIL del2\n"); return 1; }
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004133a0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004133a0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004133a0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("004133a0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_004133a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp b/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp
+index 847710fc93..8212a23442 100644
+--- a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp
++++ b/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp
+@@ -1,41 +1,23 @@
++// Behaviour test for 0x0043DD40, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public: void* vftable; };
+-
+-static int g_dtor_called = 0;
+-static int g_delete_called = 0;
+-static void* g_delete_arg = 0;
+-
+-extern "C" void __fastcall CLandscapeBackgroundPatch_scalar_dtor_0099b510(CLandscapeBackgroundPatch* self) { (void)self; g_dtor_called++; }
+-extern "C" void __cdecl CLandscapeBackgroundPatch_op_delete(void* p) { g_delete_called++; g_delete_arg = p; }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_dummy, unsigned int flags)
+-{
+-    (void)edx_dummy;
+-    CLandscapeBackgroundPatch_scalar_dtor_0099b510(self);
+-    if (flags & 1)
+-        CLandscapeBackgroundPatch_op_delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CWideString::~CWideString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_0043dd40(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch obj;
+-    obj.vftable = 0;
+-
+-    g_dtor_called = 0; g_delete_called = 0; g_delete_arg = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
+-    if (r != &obj) { std::printf("FAIL ret0\n"); return 1; }
+-    if (g_dtor_called != 1) { std::printf("FAIL dtor0\n"); return 1; }
+-    if (g_delete_called != 0) { std::printf("FAIL del0\n"); return 1; }
+-
+-    g_dtor_called = 0; g_delete_called = 0; g_delete_arg = 0;
+-    r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
+-    if (r != &obj) { std::printf("FAIL ret1\n"); return 1; }
+-    if (g_dtor_called != 1) { std::printf("FAIL dtor1\n"); return 1; }
+-    if (g_delete_called != 1) { std::printf("FAIL del1\n"); return 1; }
+-    if (g_delete_arg != &obj) { std::printf("FAIL delarg\n"); return 1; }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("0043dd40 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("0043dd40 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("0043dd40 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("0043dd40 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_0043dd40_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960_test.cpp b/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960_test.cpp
+index 872870e83f..d8641db44b 100644
+--- a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960_test.cpp
++++ b/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960_test.cpp
+@@ -1,2 +1,23 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_0043f960\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x0043F960, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp"
++#include <cstdio>
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CWideString::~CWideString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ((T*)object)->ScalarDeletingDestructor_0043f960(flags); }
++int main()
++{
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("0043f960 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("0043f960 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("0043f960 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("0043f960 FAIL storage\n"); return 1; }
++    std::printf("PASS_0043f960\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8_test.cpp b/rebuild/tests/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8_test.cpp
+index 2c7e1ea814..419fac083a 100644
+--- a/rebuild/tests/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8_test.cpp
++++ b/rebuild/tests/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8_test.cpp
+@@ -1,39 +1,23 @@
++// Behaviour test for 0x004509F8, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp"
+ #include <cstdio>
+-
+-struct CInner { int a; };
+-class CLandscapeBackgroundPatch { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-    CInner inner;
+-    unsigned char _pad_0x10[0xa8];
+-    void* tex;
+-};
+-
+-static int g_dtor_called = 0;
+-static int g_delete_called = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self) { (void)self; g_dtor_called++; }
+-void __cdecl operator_delete(void* p) { (void)p; g_delete_called++; }
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags)
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004509f8(object, 0, flags); }
++int main()
+ {
+-    (void)edx;
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1) {
+-        operator_delete(self);
+-    }
+-    return self;
+-}
+-
+-int main() {
+-    CLandscapeBackgroundPatch obj;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
+-    if (r != &obj || g_dtor_called != 1 || g_delete_called != 0) { std::printf("FAIL case0\n"); return 1; }
+-    r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
+-    if (r != &obj || g_dtor_called != 2 || g_delete_called != 1) { std::printf("FAIL case1\n"); return 1; }
+-    r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 2);
+-    if (r != &obj || g_dtor_called != 3 || g_delete_called != 1) { std::printf("FAIL case2\n"); return 1; }
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004509f8 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004509f8 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004509f8 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("004509f8 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_004509f8_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1_test.cpp b/rebuild/tests/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1_test.cpp
+index 59cb3cff5e..33ea63cab3 100644
+--- a/rebuild/tests/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1_test.cpp
++++ b/rebuild/tests/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1_test.cpp
+@@ -1,2 +1,23 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_004852d1\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x004852D1, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp"
++#include <cstdio>
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CWideString::~CWideString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ((T*)object)->ScalarDeletingDestructor_004852d1(flags); }
++int main()
++{
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004852d1 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004852d1 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004852d1 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("004852d1 FAIL storage\n"); return 1; }
++    std::printf("PASS_004852d1\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0_test.cpp b/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0_test.cpp
+index a5d1c5fb7f..8408fc6ee7 100644
+--- a/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0_test.cpp
++++ b/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x004B75E0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004b75e0(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004b75e0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004b75e0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004b75e0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("004b75e0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_004b75e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0_test.cpp b/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0_test.cpp
+index 4e0443bb21..a74ea46864 100644
+--- a/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0_test.cpp
++++ b/rebuild/tests/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x004B77E0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004b77e0(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004b77e0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004b77e0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004b77e0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("004b77e0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_004b77e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135_test.cpp b/rebuild/tests/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135_test.cpp
+index e454f83ac8..3da0e78179 100644
+--- a/rebuild/tests/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135_test.cpp
++++ b/rebuild/tests/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135_test.cpp
+@@ -1,2 +1,23 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_005d8135\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x005D8135, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp"
++#include <cstdio>
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CWideString::~CWideString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ((T*)object)->ScalarDeletingDestructor_005d8135(flags); }
++int main()
++{
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("005d8135 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("005d8135 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("005d8135 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("005d8135 FAIL storage\n"); return 1; }
++    std::printf("PASS_005d8135\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0_test.cpp b/rebuild/tests/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0_test.cpp
+index 15f8c1d95f..b89d02578a 100644
+--- a/rebuild/tests/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0_test.cpp
++++ b/rebuild/tests/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 005ecfd0 GetPointType<T>: type id 6 stores this and returns true, any other id returns false and leaves *out alone.
++// Behaviour test for 005ecfd0 GetPointType<CTCCameraPointScripted>: type id 6 stores this and returns true, any other id returns false and leaves *out alone.
+ #include <cstdio>
+ 
+ class CTCCameraPointDefinitionBase
+@@ -20,17 +20,17 @@ public:
+     long m_id;
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointScripted : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 6 };
+-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
++    CTCCameraPointScripted(long id) : CTCCameraPointDefinitionBase(id) {}
+ };
+ 
+ int main()
+ {
+-    CTCCameraPointFixedPoint hit(6), miss(6 + 1);
+-    CTCCameraPointFixedPoint* out = 0;
++    CTCCameraPointScripted hit(6), miss(6 + 1);
++    CTCCameraPointScripted* out = 0;
+     if (!hit.GetPointType(&out) || out != &hit) { std::printf("005ecfd0_TEST FAIL\n"); return 1; }
+     out = 0;
+     if (miss.GetPointType(&out) || out != 0) { std::printf("005ecfd0_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0_test.cpp b/rebuild/tests/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0_test.cpp
+index 985442ef17..565a3de90c 100644
+--- a/rebuild/tests/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0_test.cpp
++++ b/rebuild/tests/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x006F8FA0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_006f8fa0(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("006f8fa0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("006f8fa0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("006f8fa0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("006f8fa0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_006f8fa0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0_test.cpp b/rebuild/tests/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0_test.cpp
+index f9a5eff782..fd6f2989aa 100644
+--- a/rebuild/tests/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0_test.cpp
++++ b/rebuild/tests/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x0073D7A0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_0073d7a0(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("0073d7a0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("0073d7a0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("0073d7a0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("0073d7a0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_0073d7a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160_test.cpp b/rebuild/tests/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160_test.cpp
+index 7cbd6dd0c4..c35443eb0e 100644
+--- a/rebuild/tests/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160_test.cpp
++++ b/rebuild/tests/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160_test.cpp
+@@ -1,39 +1,24 @@
+-// Behaviour test for 00737160 GetPointType<T>: type id 1 stores this and returns true, any other id returns false and leaves *out alone.
++// Behaviour test for 0x00737160, on the row's own code: it asks slot 3 of the object's class table; type 1 stores this and returns true, any other type returns false and leaves *result alone.
++#include "../src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp"
+ #include <cstdio>
+-
+-class CTCCameraPointDefinitionBase
+-{
+-public:
+-    CTCCameraPointDefinitionBase(long id) : m_id(id) {}
+-    virtual ~CTCCameraPointDefinitionBase() {}
+-    virtual long GetPointTypeID() const { return m_id; }
+-
+-    template <class T> bool GetPointType(T** out)
+-    {
+-        if (GetPointTypeID() == T::POINT_TYPE_ID)
+-        {
+-            *out = static_cast<T*>(this);
+-            return true;
+-        }
+-        return false;
+-    }
+-    long m_id;
+-};
+-
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+-{
+-public:
+-    enum { POINT_TYPE_ID = 1 };
+-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
+-};
+-
++#include <cstdlib>
++static int g_type = 0, g_calls = 0;
++static void* g_askedOf = 0;
++static int __fastcall AnswerType(void* self) { ++g_calls; g_askedOf = self; return g_type; }
++static void __fastcall WrongSlot(void*) { std::printf("00737160 FAIL wrong slot\n"); std::exit(1); }
+ int main()
+ {
+-    CTCCameraPointFixedPoint hit(1), miss(1 + 1);
+-    CTCCameraPointFixedPoint* out = 0;
+-    if (!hit.GetPointType(&out) || out != &hit) { std::printf("00737160_TEST FAIL\n"); return 1; }
+-    out = 0;
+-    if (miss.GetPointType(&out) || out != 0) { std::printf("00737160_TEST FAIL\n"); return 1; }
++    void* table[8]; for (int i = 0; i < 8; ++i) table[i] = (void*)&WrongSlot;
++    table[3] = (void*)&AnswerType;
++    void* storage[8] = { table };
++    CCombatAbilityData* data = (CCombatAbilityData*)storage;
++    CCombatAbilityBlockingData* const untouched = (CCombatAbilityBlockingData*)&g_type;
++    for (int type = -1; type < 6; ++type) {
++        CCombatAbilityBlockingData* result = untouched;
++        g_type = type; g_calls = 0; g_askedOf = 0;
++        const bool found = data->GetDataType(&result);
++        if (found != (type == 1) || (void*)result != (type == 1 ? (void*)storage : (void*)untouched) || g_calls != 1 || g_askedOf != storage) { std::printf("00737160 FAIL type %d\n", type); return 1; }
++    }
+     std::printf("00737160_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/76/global_FindThingInList_0076d850_test.cpp b/rebuild/tests/00/76/global_FindThingInList_0076d850_test.cpp
+index c5110cd105..dfa8fed834 100644
+--- a/rebuild/tests/00/76/global_FindThingInList_0076d850_test.cpp
++++ b/rebuild/tests/00/76/global_FindThingInList_0076d850_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0076d850 (_global::FindThingInList): the find front end forwards to the tagged loop and returns the first node holding the thing, or last.
++// Behaviour test for 0076d850 (std::find over a const_iterator): the find front end forwards to the tagged loop and returns the first node holding the thing, or last.
+ #include <cstdio>
+ 
+ class CThing { public: long m_id; };
+@@ -17,16 +17,16 @@ struct CThingListIterator {
+ 
+ struct CIteratorTag { CIteratorTag() { } };
+ 
+-CThingListIterator FindThingInListImpl_0076d760(CThingListIterator first, CThingListIterator last, CThing* const& value, const CIteratorTag&)
++CThingListIterator __find(CThingListIterator first, CThingListIterator last, const CThing* const& value, const CIteratorTag&)
+ {
+     while (first.m_pNode != last.m_pNode && first.m_pNode->m_pItem != value)
+         first.m_pNode = first.m_pNode->m_pNext;
+     return first;
+ }
+ 
+-CThingListIterator FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value)
++CThingListIterator find(CThingListIterator first, CThingListIterator last, const CThing* const& value)
+ {
+-    return FindThingInListImpl_0076d760(first, last, value, CIteratorTag());
++    return __find(first, last, value, CIteratorTag());
+ }
+ 
+ int main()
+@@ -38,9 +38,9 @@ int main()
+     head.m_pItem = 0; n1.m_pItem = &a; n2.m_pItem = &b;
+     CThingListIterator first, last;
+     first.m_pNode = &n1; last.m_pNode = &head;
+-    CThing* pa = &a; CThing* pb = &b; CThing* pc = &c;
+-    if (FindThingInList(first, last, pb).m_pNode != &n2 || FindThingInList(first, last, pa).m_pNode != &n1
+-        || FindThingInList(first, last, pc).m_pNode != &head) { std::printf("0076d850_TEST FAIL\n"); return 1; }
++    const CThing* pa = &a; const CThing* pb = &b; const CThing* pc = &c;
++    if (find(first, last, pb).m_pNode != &n2 || find(first, last, pa).m_pNode != &n1
++        || find(first, last, pc).m_pNode != &head) { std::printf("0076d850_TEST FAIL\n"); return 1; }
+     std::printf("0076d850_TEST PASS\n");
+     return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0_test.cpp b/rebuild/tests/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0_test.cpp
+index ab923796ba..896523fb72 100644
+--- a/rebuild/tests/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0_test.cpp
++++ b/rebuild/tests/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x0077E0A0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_0077e0a0(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("0077e0a0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("0077e0a0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("0077e0a0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("0077e0a0 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_0077e0a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780_test.cpp b/rebuild/tests/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780_test.cpp
+index bde1ff11a4..8a5bfffd6d 100644
+--- a/rebuild/tests/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780_test.cpp
++++ b/rebuild/tests/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 00850780 GetPointType<T>: type id 0 stores this and returns true, any other id returns false and leaves *out alone.
++// Behaviour test for 00850780 GetPointType<CTCCameraPointFixedPoint> const: type id 0 stores this and returns true, any other id returns false and leaves *out alone.
+ #include <cstdio>
+ 
+ class CTCCameraPointDefinitionBase
+@@ -8,11 +8,11 @@ public:
+     virtual ~CTCCameraPointDefinitionBase() {}
+     virtual long GetPointTypeID() const { return m_id; }
+ 
+-    template <class T> bool GetPointType(T** out)
++    template <class T> bool GetPointType(const T** out) const
+     {
+         if (GetPointTypeID() == T::POINT_TYPE_ID)
+         {
+-            *out = static_cast<T*>(this);
++            *out = static_cast<const T*>(this);
+             return true;
+         }
+         return false;
+@@ -30,7 +30,7 @@ public:
+ int main()
+ {
+     CTCCameraPointFixedPoint hit(0), miss(0 + 1);
+-    CTCCameraPointFixedPoint* out = 0;
++    const CTCCameraPointFixedPoint* out = 0;
+     if (!hit.GetPointType(&out) || out != &hit) { std::printf("00850780_TEST FAIL\n"); return 1; }
+     out = 0;
+     if (miss.GetPointType(&out) || out != 0) { std::printf("00850780_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0_test.cpp b/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0_test.cpp
+index 477facac67..7c50e8ed42 100644
+--- a/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0_test.cpp
++++ b/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0087b7e0 GetPointType<T>: type id 1 stores this and returns true, any other id returns false and leaves *out alone.
++// Behaviour test for 0087b7e0 GetPointType<CTCCameraPointFixedDolly> const: type id 1 stores this and returns true, any other id returns false and leaves *out alone.
+ #include <cstdio>
+ 
+ class CTCCameraPointDefinitionBase
+@@ -8,11 +8,11 @@ public:
+     virtual ~CTCCameraPointDefinitionBase() {}
+     virtual long GetPointTypeID() const { return m_id; }
+ 
+-    template <class T> bool GetPointType(T** out)
++    template <class T> bool GetPointType(const T** out) const
+     {
+         if (GetPointTypeID() == T::POINT_TYPE_ID)
+         {
+-            *out = static_cast<T*>(this);
++            *out = static_cast<const T*>(this);
+             return true;
+         }
+         return false;
+@@ -20,17 +20,17 @@ public:
+     long m_id;
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointFixedDolly : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 1 };
+-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
++    CTCCameraPointFixedDolly(long id) : CTCCameraPointDefinitionBase(id) {}
+ };
+ 
+ int main()
+ {
+-    CTCCameraPointFixedPoint hit(1), miss(1 + 1);
+-    CTCCameraPointFixedPoint* out = 0;
++    CTCCameraPointFixedDolly hit(1), miss(1 + 1);
++    const CTCCameraPointFixedDolly* out = 0;
+     if (!hit.GetPointType(&out) || out != &hit) { std::printf("0087b7e0_TEST FAIL\n"); return 1; }
+     out = 0;
+     if (miss.GetPointType(&out) || out != 0) { std::printf("0087b7e0_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0_test.cpp b/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0_test.cpp
+index 4b206c30cf..ae04949988 100644
+--- a/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0_test.cpp
++++ b/rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0087b9f0 GetPointType<T>: type id 3 stores this and returns true, any other id returns false and leaves *out alone.
++// Behaviour test for 0087b9f0 GetPointType<CTCCameraPointTrack> const: type id 3 stores this and returns true, any other id returns false and leaves *out alone.
+ #include <cstdio>
+ 
+ class CTCCameraPointDefinitionBase
+@@ -8,11 +8,11 @@ public:
+     virtual ~CTCCameraPointDefinitionBase() {}
+     virtual long GetPointTypeID() const { return m_id; }
+ 
+-    template <class T> bool GetPointType(T** out)
++    template <class T> bool GetPointType(const T** out) const
+     {
+         if (GetPointTypeID() == T::POINT_TYPE_ID)
+         {
+-            *out = static_cast<T*>(this);
++            *out = static_cast<const T*>(this);
+             return true;
+         }
+         return false;
+@@ -20,17 +20,17 @@ public:
+     long m_id;
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointTrack : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 3 };
+-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
++    CTCCameraPointTrack(long id) : CTCCameraPointDefinitionBase(id) {}
+ };
+ 
+ int main()
+ {
+-    CTCCameraPointFixedPoint hit(3), miss(3 + 1);
+-    CTCCameraPointFixedPoint* out = 0;
++    CTCCameraPointTrack hit(3), miss(3 + 1);
++    const CTCCameraPointTrack* out = 0;
+     if (!hit.GetPointType(&out) || out != &hit) { std::printf("0087b9f0_TEST FAIL\n"); return 1; }
+     out = 0;
+     if (miss.GetPointType(&out) || out != 0) { std::printf("0087b9f0_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/98/CThingFilterHasBuildingAsHome_operator_00982db0_test.cpp b/rebuild/tests/00/98/CThingFilterHasBuildingAsHome_operator_00982db0_test.cpp
+index 05a89f8c5c..b984beab99 100644
+--- a/rebuild/tests/00/98/CThingFilterHasBuildingAsHome_operator_00982db0_test.cpp
++++ b/rebuild/tests/00/98/CThingFilterHasBuildingAsHome_operator_00982db0_test.cpp
+@@ -1,21 +1,19 @@
+-// Behaviour test for CThingFilter_HasBuildingAsHome::operator() (definition word) (0x00982DB0)
++// Behaviour test for 0x00982DB0, on the row's own code: true exactly when GetCreatureType of the thing is the filter's type.
++#include "../src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp"
+ #include <cstdio>
+-#include <cstring>
+-
+-struct CDef { long m_value; };
+-class CThingAICreature { public: CDef* m_pDef; long GetDefinitionValue() const { return m_pDef->m_value; } };
+-class CThingFilter_HasBuildingAsHome { public:
+-    long m_value;
+-    bool operator()(const CThingAICreature& creature) const { return creature.GetDefinitionValue() == m_value; }
+-};
+-#define CHECK(c) if (!(c)) { std::printf("00982db0_TEST FAIL\n"); return 1; }
++static int g_type = 0, g_calls = 0;
++static const void* g_askedOf = 0;
++ECreatureType CThingCreatureBase::GetCreatureType() const { ++g_calls; g_askedOf = this; return (ECreatureType)g_type; }
+ int main()
+ {
+-    CDef d = { 12 }; CThingAICreature c; c.m_pDef = &d;
+-    CThingFilter_HasBuildingAsHome f = { 12 };
+-    CHECK(f(c));
+-    d.m_value = 1;
+-    CHECK(!f(c));
++    static long storage[4];
++    const CThingCreatureBase& thing = *(const CThingCreatureBase*)storage;
++    for (int wanted = 0; wanted < 4; ++wanted)
++        for (int type = 0; type < 4; ++type) {
++            const CThingFilter_IsCreatureType filter((ECreatureType)wanted);
++            g_type = type; g_calls = 0; g_askedOf = 0;
++            if ((filter.*ReferenceIsCreatureTypeCall())(thing) != (type == wanted) || g_calls != 1 || g_askedOf != storage) { std::printf("00982db0 FAIL %d %d\n", wanted, type); return 1; }
++        }
+     std::printf("00982db0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940_test.cpp b/rebuild/tests/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940_test.cpp
+index ef42f9c28d..5f301605af 100644
+--- a/rebuild/tests/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940_test.cpp
++++ b/rebuild/tests/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x009A9940, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_009a9940(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("009a9940 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("009a9940 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("009a9940 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("009a9940 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_009a9940_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/9e/global_GFXToY_009e23f0_test.cpp b/rebuild/tests/00/9e/global_GFXToY_009e23f0_test.cpp
+index 8d15acee14..f1ee29e247 100644
+--- a/rebuild/tests/00/9e/global_GFXToY_009e23f0_test.cpp
++++ b/rebuild/tests/00/9e/global_GFXToY_009e23f0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x009E23F0 GFXToY: x * height / width of the render target.
++// Behaviour test for 0x009E23F0 GFYToX: y * height / width of the render target.
+ #include <cstdio>
+ 
+ class C2DExtentsI { public: int X; int Y; };
+@@ -16,11 +16,11 @@ static CDisplayManager gDisplay;
+ static CSystemManager gSystem = { &gDisplay };
+ static CSystemManager* GFGetSystemManager() { return &gSystem; }
+ 
+-static float GFXToY(float x)
++static float GFYToX(float y)
+ {
+     CDisplayManager* heightSource = GFGetSystemManager()->DisplayManager;
+     CDisplayManager* widthSource = GFGetSystemManager()->DisplayManager;
+-    return x * heightSource->GetRenderTargetDimensions().Y
++    return y * heightSource->GetRenderTargetDimensions().Y
+              / widthSource->GetRenderTargetDimensions().X;
+ }
+ 
+@@ -28,9 +28,9 @@ static bool Near(float a, float b) { float d = a - b; return d < 0.001f && d > -
+ 
+ int main()
+ {
+-    bool ok = Near(GFXToY(640.0f), 480.0f) && Near(GFXToY(100.0f), 75.0f) && gCalls == 4;
++    bool ok = Near(GFYToX(640.0f), 480.0f) && Near(GFYToX(100.0f), 75.0f) && gCalls == 4;
+     gWidth = 1280; gHeight = 720;
+-    ok = ok && Near(GFXToY(1280.0f), 720.0f) && Near(GFXToY(-64.0f), -36.0f);
++    ok = ok && Near(GFYToX(1280.0f), 720.0f) && Near(GFYToX(-64.0f), -36.0f);
+     if (!ok) { std::printf("009e23f0_TEST FAIL\n"); return 1; }
+     std::printf("009e23f0_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730_test.cpp b/rebuild/tests/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730_test.cpp
+index 1cf2562a50..974044855c 100644
+--- a/rebuild/tests/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730_test.cpp
++++ b/rebuild/tests/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x00A3F730, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_00a3f730(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a3f730 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a3f730 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("00a3f730 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("00a3f730 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00a3f730_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0_test.cpp b/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0_test.cpp
+index b675f8e5a2..3e2e1b9c51 100644
+--- a/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0_test.cpp
++++ b/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0_test.cpp
+@@ -1,2 +1,23 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00a606f0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00A606F0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp"
++#include <cstdio>
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CWideString::~CWideString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ((T*)object)->ScalarDeletingDestructor_00a606f0(flags); }
++int main()
++{
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a606f0 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a606f0 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("00a606f0 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("00a606f0 FAIL storage\n"); return 1; }
++    std::printf("PASS_00a606f0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570_test.cpp b/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570_test.cpp
+index aa26419005..e6a06bda15 100644
+--- a/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570_test.cpp
++++ b/rebuild/tests/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570_test.cpp
+@@ -1,55 +1,23 @@
++// Behaviour test for 0x00A6E570, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_00a6e570(object, 0, flags); }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a6e570 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("00a6e570 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("00a6e570 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("00a6e570 FAIL storage\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00a6e570_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4_test.cpp b/rebuild/tests/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4_test.cpp
+index c49adc9596..f596299f3d 100644
+--- a/rebuild/tests/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4_test.cpp
++++ b/rebuild/tests/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4_test.cpp
+@@ -1,32 +1,23 @@
++// Behaviour test for 0x00CD22A4, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
++#include "../src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp"
+ #include <cstdio>
+-static int g_AutoTinyScalarDestructorCalls = 0;
+-static int g_AutoTinyScalarDeleteCalls = 0;
+-void __fastcall AutoTinyScalarDestructor_0099eae0(void*)
+-{
+-    ++g_AutoTinyScalarDestructorCalls;
+-}
+-void __cdecl AutoTinyScalarDelete(void*)
+-{
+-    ++g_AutoTinyScalarDeleteCalls;
+-}
+-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyScalarDestructor_0099eae0(self);
+-    if (flags & 1)
+-        AutoTinyScalarDelete(self);
+-    return self;
+-}
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_destroyedAt = 0;
++static void* g_freedAt = 0;
++static void* g_watched = 0;
++CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
++static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_00cd22a4(object, 0, flags); }
+ int main()
+ {
+-    int object = 0;
+-    if (CLandscapeBackgroundPatch_ScalarDeletingDestructor(&object, 0, 0) != &object ||
+-        g_AutoTinyScalarDestructorCalls != 1 ||
+-        g_AutoTinyScalarDeleteCalls != 0)
+-        return 1;
+-    CLandscapeBackgroundPatch_ScalarDeletingDestructor(&object, 0, 1);
+-    if (g_AutoTinyScalarDestructorCalls != 2 ||
+-        g_AutoTinyScalarDeleteCalls != 1)
+-        return 1;
++    long storage[2] = { 1, 2 };
++    g_watched = storage;
++    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("00cd22a4 FAIL flags 0\n"); return 1; }
++    g_destroyedAt = 0;
++    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("00cd22a4 FAIL flags 2\n"); return 1; }
++    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("00cd22a4 FAIL flags 3\n"); return 1; }
++    if (storage[0] != 1 || storage[1] != 2) { std::printf("00cd22a4 FAIL storage\n"); return 1; }
+     std::printf("AUTO_TINY_00cd22a4_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,3 @@
+owner	old	new	target
+009e23f0	?GFXToY@@YIMM@Z	?GFYToX@@YIMM@Z	009e23f0
+0076d850	?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	0076d760

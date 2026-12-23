@@ -1,0 +1,16 @@
+ok  00c0a220 'return a == b' -> 'return a != b' | fails
+ok  00c0a220 'return a == b' -> 'return 1' | fails
+ok  00c0a240 'return a < b' -> 'return a > b' | fails
+ok  00c0a240 'return a < b' -> 'return a <= b' | fails
+ok  00c0a240 'return a < b' -> 'return (long)a < (long)b' | fails
+ok  00c0a250 '(long)39' -> '(long)44' | fails
+ok  00c0a250 '    CDebugBreak();\n' -> '' | fails
+ok  00c0a250 'return 0;' -> 'return 1;' | fails
+ok  00c0a250 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c0a250 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c0a250 '<< "\\n"' -> '<< ""' | fails
+ok  00c0a300 '(long)44' -> '(long)39' | fails
+ok  00c0a300 '    CDebugBreak();\n' -> '' | fails
+ok  00c0a300 'return 0;' -> 'return 1;' | fails
+ok  00c0a300 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c0a300 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails

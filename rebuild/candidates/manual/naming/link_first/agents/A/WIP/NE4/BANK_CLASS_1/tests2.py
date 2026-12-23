@@ -61,7 +61,7 @@ static CDriver* AddDriver(CStreamSoundBank* bank) { CDriver* driver = static_cas
 '''
 MS='''static CSoundSystem* NewSystem()        // the sound system: its list of banks is built, the rest is zero
 {
-    CSoundSystem* system = static_cast<CSoundSystem*>(std::calloc(1, sizeof(CSoundSystem))); new (&system->m_banks) CSoundSystemList(); return system;
+    CSoundSystem* system = static_cast<CSoundSystem*>(std::calloc(1, sizeof(CSoundSystem))); new (&system->m_banks) CSoundSystemList(0); return system;
 }
 '''
 def fix2(a,visit='{ }',more=()):
@@ -96,19 +96,20 @@ void CStreamBlockReader::Close() { }  bool CStreamBlockReader::Read(unsigned lon
     if (bank->m_bufferedSamples.GetCount() || bank->m_drivers.GetCount() || bank->m_deferredTriggers.GetCount() || bank->m_groups.GetCount()) return 5;
     if (system->m_banks.GetCount() != 1 || system->m_banks.GetFirst() != bank) return 6;
 ''')
-    GONE='groups:0 drivers:0 samples:0 triggers:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c '
+    DA='void __cdecl operator delete[](void* block) throw() { if (block == (void*)0x88) Log("[]"); }\n'
+    GONE='groups:0 drivers:0 samples:0 triggers:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c ~list:24 ~list:14 '
     dt='''    CSoundSystem* system = NewSystem(); CStreamSoundBank* bank = new CStreamSoundBank(system); CStreamSoundBank* other = NewBank(); g_base = (char*)bank; system->m_banks.Add(other); system->m_banks.Add(bank); g_log[0] = 0; g_nFreed = 0; g_nMode = 0;
 '''
-    B('00c0ece0','the bank deletes its groups, drivers, samples and lookup table in this order, leaves the list of the system and destroys its lists from the last to the first.',dt+'''    static int freed = 0; bank->m_samples.m_data = 0;
+    B('00c0ece0','the bank deletes its groups, drivers, samples and lookup table in this order, leaves the list of the system and destroys its lists from the last to the first.',dt+'''    bank->m_samples.m_data = reinterpret_cast<CSample**>(0x88);
     bank->CStreamSoundBank::~CStreamSoundBank();
     if (!Said("%s")) return 1;
     if (system->m_banks.GetCount() != 1 || system->m_banks.GetFirst() != other || g_nFreed) return 2;
-'''%GONE)
+'''%GONE.replace('~list:40 ','~list:40 [] '),DA)
     B('00c0ffa0','through slot 6 the destructor of the bank runs, and the block is freed only when it is deleted.',dt+'''    LHA::CBank* base = bank; base->~CBank();
     if (!Said("%s") || g_nFreed || system->m_banks.GetCount() != 1) return 1;
     bank = new CStreamSoundBank(system); g_base = (char*)bank; g_log[0] = 0; base = bank; delete base;
     if (!Said("%s") || g_nFreed != 1 || g_freed != bank) return 2;
-'''%(GONE,GONE))
+'''%(GONE,GONE),DA)
     B('00c0e970','DeleteMe hands the bank to the DeleteBank of its system and does nothing else.',NB+'''bank->m_pSystem = NewSystem(); g_log[0] = 0;
     bank->CStreamSoundBank::DeleteMe();
     if (!Said("DeleteBank ") || g_a[0] != bank->m_pSystem || g_a[1] != bank || g_nFreed) return 1;
@@ -161,6 +162,53 @@ void CStreamBlockReader::Close() { }  bool CStreamBlockReader::Read(unsigned lon
     CDeferredTrigger* line = bank->m_deferredTriggers.GetFirst();
     if (bank->m_deferredTriggers.GetCount() != 2 || g_size != 12 || line->m_key != 3 || line->m_offset != 0x40 || line->m_size != 0x99 || bank->m_drivers.GetCount()) return 1;
 ''')
+    # the custom drivers (table 0x012B2AB0) and the destructor of a driver
+    CD=[('PKCCustomDrivers::PKCCustomDrivers','PKCCustomDrivers::PKCCustomDrivers(void* source) : m_pSource(source), m_pHelper(0) { }'),('PKCCustomDrivers::~PKCCustomDrivers','PKCCustomDrivers::~PKCCustomDrivers() { }'),
+     ('PKCCustomDrivers::Add16BitDriver','LHA::CDriver* PKCCustomDrivers::Add16BitDriver(void*, const LHA::C16BitDescriptor&, const LHA::CResourceOptions&) { Log("slot0"); return 0; }'),('PKCCustomDrivers::RemoveDriver','int PKCCustomDrivers::RemoveDriver(LHA::CDriver*) { Log("slot1"); return 5; }')]
+    def C_(a,what,chk,more=()): own=code(a); B(a,what,chk,more=[x for x in CD if x[0]+'(' not in own]+list(more))
+    SET=[('Gain','float'),('Pitch','float'),('PitchVar','float'),('MinDist','float'),('MaxDist','float'),('Priority','unsigned int'),('LoopCount','int'),('GainSendFaders','unsigned short'),('PitchSendFaders','unsigned short'),('Group','unsigned int'),('Interruptable','bool'),('Probability','float')]
+    C_('00c16310','every length, loop and channel count: the format and the twelve options arrive as they were given, a loop outside the data is dropped, and all of it happens under the lock.',NB+"""int source = 0, data = 0, cases = 0; PKCCustomDrivers drivers(&source); drivers.m_pHelper = bank; LHA::CCustomDrivers* api = &drivers;
+    static const unsigned int lengths[] = { 0, 1, 3, 4, 8, 18, 0xffffffff }, offsets[] = { 0, 1, 4, 0x7fffffff, 0xffffffff }, channels[] = { 1, 2, 0x10001 };
+    for (int c = 0; c < 3; ++c) for (int l = 0; l < 7; ++l) for (int x = 0; x < 5; ++x) for (int y = 0; y < 5; ++y) for (int none = 0; none < 2; ++none) {
+        LHA::C16BitDescriptor d; d.NumChannels = channels[c]; d.ByteSize = lengths[l]; d.ContainsRiffEncoding = c & 1; d.SampleRate = 22050 + c; d.LoopStart = offsets[x]; d.LoopLength = offsets[y];
+        LHA::CResourceOptions o; o.Gain = 0.125f; o.Pitch = 0.25f; o.PitchVar = 0.375f; o.MinDist = -1.0f; o.MaxDist = 12.0f; o.Priority = 0xffffffff; o.LoopCount = -11; o.GainSendFaders = 0x102; o.PitchSendFaders = 0xff00; o.Group = lengths[l]; o.Interruptable = c != 0; o.Probability = 0.75f;
+        g_sample = none ? 0 : (CSample*)&source; g_seen = 0; g_opts = &o; LHA::CDriver* driver = api->Add16BitDriver(&data, d, o);
+        if (!Said("( bytes bytes memory driver ) ") || g_nLocks || driver != (LHA::CDriver*)&g_driver || g_seen != 0xfff || g_a[0] != bank || g_a[1] != &data || g_a[2] != bank || g_a[3] != g_sample || g_a[4] != g_params || g_n[0] != (c & 1)) return 1;
+        unsigned long wide = 2 * (unsigned short)channels[c], first = offsets[x] * wide, last = (offsets[x] + offsets[y]) * wide; bool keep = first <= last && first < lengths[l] && last < lengths[l];
+        if (g_format.m_length != lengths[l] || g_format.m_channels != (unsigned short)channels[c] || g_format.m_codec != 0 || g_format.m_sampleRate != 22050 + c) return 2;
+        if (g_format.m_loopStart != (keep ? first : 0) || g_format.m_loopEnd != (keep ? last : 0)) return 3;
+        ++cases;
+    }
+    if (cases != 1050) return 4;
+""",[('CAudioFormat::SamplesToBytes','unsigned long CAudioFormat::SamplesToBytes(unsigned long n) { Log("bytes"); return n * 2 * m_channels; }\nstatic CSample* g_sample = 0; static CAudioFormat g_format; static int g_driver = 0; static unsigned g_seen = 0; static const void* g_params = 0; static const LHA::CResourceOptions* g_opts = 0;'),
+     ('CStreamSoundBank::CreateMemorySample','CSample* CStreamSoundBank::CreateMemorySample(const CAudioFormat& format, void* data, unsigned int riff) { Log("memory"); g_a[0] = this; g_a[1] = data; g_n[0] = riff; std::memcpy(&g_format, &format, sizeof(format)); return g_sample; }'),
+     ('CStreamSoundBank::CreateDriver','CDriver* CStreamSoundBank::CreateDriver(CSample* sample, const CSoundPlayParameters& params) { Log("driver"); g_a[2] = this; g_a[3] = sample; g_a[4] = &params; return (CDriver*)&g_driver; }')]
+     +[('CSoundPlayParameters::Set'+n,'void CSoundPlayParameters::Set%s(%s value) { if (g_seen == %d && value == g_opts->%s) g_seen |= %d; g_params = this; }'%(n,ty,(1<<i)-1,n,1<<i)) for i,(n,ty) in enumerate(SET)])
+    C_('00c164b0','no driver, or one whose sample is of another bank, gives -1 and nothing goes; else the driver goes before its sample; always under the lock.',NB+"""PKCCustomDrivers drivers(0); drivers.m_pHelper = bank; LHA::CCustomDrivers* api = &drivers;
+    CDriver* driver = static_cast<CDriver*>(std::calloc(1, sizeof(CDriver))); static long room[8]; CSample* sample = reinterpret_cast<CSample*>(room); driver->m_pSample = sample;
+    if (api->RemoveDriver(0) != -1 || !Said("( ) ") || g_nLocks) return 1;
+    if (api->RemoveDriver(driver) != -1 || !Said("( ) ") || g_nLocks) return 2;
+    sample->m_pHost = bank + 1; if (api->RemoveDriver(driver) != -1 || !Said("( ) ") || g_nLocks) return 3;
+    sample->m_pHost = bank; if (api->RemoveDriver(driver) != 0 || !Said("( -driver -sample ) ") || g_nLocks || g_a[0] != bank || g_a[1] != driver || g_a[2] != bank || g_a[3] != sample) return 4;
+""",[('CStreamSoundBank::DeleteDriver','void CStreamSoundBank::DeleteDriver(CDriver* driver) { Log("-driver"); g_a[0] = this; g_a[1] = driver; }'),('CStreamSoundBank::DeleteSample','void CStreamSoundBank::DeleteSample(CSample* sample) { Log("-sample"); g_a[2] = this; g_a[3] = sample; }')])
+    C_('00c16580','the bank that it made goes through its slot 0 and is forgotten; without one nothing happens.',NB+"""int source = 0; static double room[2]; PKCCustomDrivers* drivers = new (room) PKCCustomDrivers(&source);
+    drivers->~PKCCustomDrivers(); if (!Said("") || drivers->m_pSource != &source || drivers->m_pHelper) return 1;
+    drivers->m_pHelper = new CStreamSoundBank(0); CStreamSoundBank* own = drivers->m_pHelper; (void)bank; g_log[0] = 0;
+    drivers->~PKCCustomDrivers(); if (!Said("DeleteMe ") || g_a[0] != own || drivers->m_pHelper || drivers->m_pSource != &source || g_nFreed) return 2;
+""",[('CStreamSoundBank::DeleteMe','void CStreamSoundBank::DeleteMe() { Log("DeleteMe"); g_a[0] = this; }')])
+    C_('00c165a0','the sound system is kept and a new bank of 0xA4 bytes is made for it; both slots are those of the class.',"""    static int source; PKCCustomDrivers drivers(&source); LHA::CCustomDrivers* api = &drivers;
+    if (!Said("items bank ") || g_size != 0xa4 || drivers.m_pSource != &source || !drivers.m_pHelper || (void*)drivers.m_pHelper->m_pSystem != &source) return 1;
+    if (api->RemoveDriver(0) != 5 || !Said("slot1 ")) return 2;
+""",[('CItemDispatcher::CItemDispatcher','CItemDispatcher::CItemDispatcher() : m_items(7), m_names(7) { Log("items"); g_nMode = 0; }')])
+    B('00c1e260','a driver leaves the list of the bank that its sample belongs to; the other drivers stay and nothing is freed.',NB+"""CStreamSoundBank* other = NewBank(); g_base = (char*)bank; static long room[8]; CSample* sample = reinterpret_cast<CSample*>(room); sample->m_pHost = bank;
+    CDriver* driver[8]; for (int i = 0; i < 8; ++i) { driver[i] = AddDriver(bank); driver[i]->m_pSample = sample; other->m_drivers.Add(driver[i]); } g_nFreed = 0;
+    static const int order[8] = { 3, 0, 7, 1, 6, 2, 5, 4 };
+    for (int n = 0; n < 8; ++n) {
+        CDriver* gone = driver[order[n]]; gone->CDriver::~CDriver();
+        if (bank->m_drivers.GetCount() != 7 - n || other->m_drivers.GetCount() != 8 || g_nFreed || gone->m_pSample != sample) return 1;
+        for (int j = 0; j < 7 - n; ++j) if (bank->m_drivers.GetItemByIndex(j) == gone) return 2;
+    }
+""")
     SM='static CAudioFormat format; '; ST_=NB+SM+'static CStreamedSample* sample = new CStreamedSample(bank, 0x1234, format); g_log[0] = 0; '; BU_=NB+SM+'static CBufferedSample* sample = new CBufferedSample(bank, 0x1234, 0x24, 7, format); g_log[0] = 0; '
     B('00c1d880','the bank and the format go to the base class, the position is kept.',NB+SM+'''CStreamedSample* sample = new CStreamedSample(bank, 0x1234, format);
     if (!Said("sample ") || sample->m_pHost != bank || g_a[7] != &format || sample->m_position != 0x1234) return 1;
@@ -201,11 +249,12 @@ void CStreamBlockReader::Close() { }  bool CStreamBlockReader::Read(unsigned lon
     sample->CBufferedSample::~CBufferedSample();
     if (!Said("~sample ") || bank->m_bufferedSamples.GetCount() != 1 || bank->m_bufferedSamples.GetFirst() != other || g_nFreed) return 1;
 ''')
-    B('00c1ec40','through slot 0 the destructor of the class runs, and the block is freed only when it is deleted.',NB+'''static CAudioFormat format; CSample* sample = new SBare(bank, format); long before = ((long*)sample)[0]; sample->~CSample();
-    if (!Said("~sample ") || g_nFreed || before == 0) return 1;
-    sample = new SBare(bank, format); g_log[0] = 0; delete sample;
+    B('00c1ec40','through slot 0 the destructor of the class runs, and the block is freed only when it is deleted.',NB+'''static CAudioFormat format; bank->m_samples.m_data = static_cast<CSample**>(std::calloc(8, 4)); bank->m_samples.m_capacity = 8;
+    CSample* sample = new SBare(bank, format); g_log[0] = 0;
+    if (reinterpret_cast<SSlots*>(sample)->Destroy(0) != sample || !Said("~sample ") || g_nFreed) return 1;
+    sample = new SBare(bank, format); g_log[0] = 0; if (reinterpret_cast<SSlots*>(sample)->Destroy(1) != sample) return 3;
     if (!Said("~sample ") || g_nFreed != 1 || g_freed != sample) return 2;
-''','struct __declspec(novtable) SBare : public CSample { SBare(CStreamSoundBank* bank, const CAudioFormat& format) : CSample(bank, format) { }  virtual long CopyData(void*) { return 0; }  virtual long IsStreamed() { return 0; }  virtual long IsCompressed() { return 0; } };      // keeps the table its base stored\n')
+''','template <class T> void CPtrArray<T>::Grow(unsigned long) { }\n'+'struct SSlots { virtual void* Destroy(unsigned int flags) = 0; };\nstruct __declspec(novtable) SBare : public CSample { SBare(CStreamSoundBank* bank, const CAudioFormat& format) : CSample(bank, format) { }  virtual long CopyData(void*) { return 0; }  virtual long IsStreamed() { return 0; }  virtual long IsCompressed() { return 0; } };      // keeps the table its base stored\n')
     DI='    static CItemDispatcher items; g_base = (char*)&items; g_log[0] = 0; '
     B('00c10100','the list by key and then the list by name become trees.',DI+'items.Lock();\n    if (!Said("tree:0 tree:10 ")) return 1;\n')
     B('00c100f0','retail\'s own order: the list by key becomes an array and a tree again, the list by name is left alone.',DI+'items.Unlock();\n    if (!Said("array:0 tree:0 ")) return 1;\n')
@@ -224,25 +273,82 @@ void CStreamBlockReader::Close() { }  bool CStreamBlockReader::Read(unsigned lon
     DestroyVisitor(reinterpret_cast<CFindDriverByIndex*>(raw));
     if (raw[0] == own || raw[0] == 0 || raw[1] != 4 || raw[2] != 6 || raw[3] != 5 || g_nFreed) return 1;
 ''',VV)
-    B('00c0f4b0','through slot 1 the destructor runs, and the block is freed only when it is deleted.','''    CDriverVisitor* base = static_cast<CDriverVisitor*>(MakeOne()); long own = *(long*)base; base->~CDriverVisitor();
-    if (*(long*)base == own || g_nFreed) return 1;
-    base = static_cast<CDriverVisitor*>(MakeOne()); delete base; if (g_nFreed != 1 || g_freed != base) return 2;
-''',VV)
-    B('00c0f010','through slot 1 the destructor of the class runs, and the block is freed only when it is deleted.','''    CDriverVisitor* base = new SBare; base->~CDriverVisitor(); if (g_nFreed) return 1;
-    base = new SBare; delete base; if (g_nFreed != 1 || g_freed != base || !MakeOne()) return 2;
-''','namespace { void CAnyDriverVisitor::Visit(CDriver*) { } }\nstruct __declspec(novtable) SBare : public CDriverVisitor { SBare() { }  virtual void Visit(CDriver*) { } };      // keeps the table its base stored\n')
+    B('00c0f4b0','through slot 1 the destructor runs, and the block is freed only when it is deleted.','''    CDriverVisitor* base = static_cast<CDriverVisitor*>(MakeOne()); long own = *(long*)base;
+    if (reinterpret_cast<SSlots*>(base)->Destroy(0) != base || *(long*)base == own || g_nFreed) return 1;
+    base = static_cast<CDriverVisitor*>(MakeOne()); if (reinterpret_cast<SSlots*>(base)->Destroy(1) != base || g_nFreed != 1 || g_freed != base) return 2;
+''',VV+'struct SSlots { virtual void Visit(void* item) = 0;  virtual void* Destroy(unsigned int flags) = 0; };\n')
+    B('00c0f010','through slot 1 the destructor of the class runs, and the block is freed only when it is deleted.','''    CDriverVisitor* base = new SBare; if (reinterpret_cast<SSlots*>(base)->Destroy(0) != base || g_nFreed) return 1;
+    base = new SBare; if (reinterpret_cast<SSlots*>(base)->Destroy(1) != base || g_nFreed != 1 || g_freed != base || !MakeOne()) return 2;
+''','namespace { void CAnyDriverVisitor::Visit(CDriver*) { } }\nstruct SSlots { virtual void Visit(void* item) = 0;  virtual void* Destroy(unsigned int flags) = 0; };\nstruct __declspec(novtable) SBare : public CDriverVisitor { SBare() { }  virtual void Visit(CDriver*) { } };      // keeps the table its base stored\n')
     SY='void CSoundEventManager::ReleaseBank(CStreamSoundBank* bank) { Log("events"); g_a[2] = this; g_a[3] = bank; }\nvoid CItemDispatcher::ReleaseBank(CStreamSoundBank* bank) { Log("triggers"); g_a[4] = this; g_a[5] = bank; }\n'
     B('00c08940','the atmosphere system if there is one, the event manager and the item dispatcher release the bank; then its file is closed and the bank is deleted, all under the lock.','''    CSoundSystem* system = NewSystem(); CStreamSoundBank* bank = new CStreamSoundBank(system); g_base = (char*)bank; static SFile file; static long manager, atmos; g_log[0] = 0;
     system->EventManager = reinterpret_cast<CSoundEventManager*>(&manager); system->Atmos = reinterpret_cast<LHA::CAtmosSystem*>(&atmos); bank->m_pStream = reinterpret_cast<CStreamBlockReader*>(static_cast<CAudioFile*>(&file));
     static_cast<CSoundSystem*>(system)->DeleteBank(bank);
-    if (!Said("( atmos events triggers close ~bank:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c ) ")) return 1;
+    if (!Said("( atmos events triggers close ~bank:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c ~list:24 ~list:14 ) ")) return 1;
     if (g_a[0] != &atmos || g_a[6] != bank || g_a[2] != &manager || g_a[3] != bank || g_a[4] != &system->m_items || g_a[5] != bank || g_a[1] != &file || bank->m_pStream != 0 || g_nFreed != 1 || g_freed != bank || g_nLocks) return 2;
     bank = new CStreamSoundBank(system); g_base = (char*)bank; system->Atmos = 0; g_log[0] = 0;
     system->DeleteBank(bank);
-    if (!Said("( events triggers ~bank:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c ) ") || g_nFreed != 2) return 3;
+    if (!Said("( events triggers ~bank:0 ~list:7c ~list:68 ~list:58 ~list:40 ~items:c ~list:24 ~list:14 ) ") || g_nFreed != 2) return 3;
 ''',SY+FILE.split('struct SFiles')[0]+'void PKCDeferredBank::DeleteBankChannels(LHA::CBank* bank) { Log("atmos"); g_a[0] = this; g_a[6] = bank; }\n')
     B('00c08a00','every bank of the list is deleted, the first one first, under the lock.','''    CSoundSystem* system = NewSystem(); CStreamSoundBank* one = NewBank(); CStreamSoundBank* two = NewBank(); system->m_banks.Add(one); system->m_banks.Add(two); g_log[0] = 0;
     system->DeleteAllBanks();
     if (!Said("( delete delete ) ") || g_nOrder != 2 || g_order[0] != one || g_order[1] != two || system->m_banks.GetCount() || g_nLocks) return 1;
     system->DeleteAllBanks(); if (!Said("( ) ")) return 2;
 ''','static void* g_order[4]; static int g_nOrder = 0; void CSoundSystem::DeleteBank(CStreamSoundBank* bank) { Log("delete"); g_order[g_nOrder++ & 3] = bank; m_banks.Remove(bank); }\n')
+    STR='''static char g_nil[1]; char* _afxPchNil = g_nil; static char g_said[256]; static int g_nBreaks = 0, g_nHooks = 0; static void __fastcall Hook(const char* text) { std::strcpy(g_said, text); ++g_nHooks; }
+PFNASSERTHOOK g_pfnAssertHook = Hook; CDebugBreak::CDebugBreak() { ++g_nBreaks; }
+static void Append(CString* to, const char* text) { char* fresh = static_cast<char*>(std::malloc(std::strlen(to->m_pchData) + std::strlen(text) + 1)); std::strcpy(fresh, to->m_pchData); std::strcat(fresh, text); to->m_pchData = fresh; }
+CString::~CString() { }  CString& __fastcall CString::operator<<(const char* text) { Append(this, text); return *this; }  CString& __fastcall CString::operator<<(long value) { char s[16]; std::sprintf(s, "%ld", value); Append(this, s); return *this; }
+'''
+    for a,n,w,l,keep in(('00c09920','GetChecked','Should',32,True),('00c099f0','Release','Shouls',42,False)):
+        B(a,'the owned pointer comes back%s; an empty owner reports file, line and text once, stops and gives 0.'%('' if keep else ' and the owner is empty then'),NB+'''typedef PKCAutoDelete<CStreamSoundBank> TOwner; void* raw = bank; TOwner* owner = reinterpret_cast<TOwner*>(&raw);
+    if (owner->%s() != bank || raw != %s || g_nHooks || g_nBreaks) return 1;
+    raw = 0; if (owner->%s() != 0 || raw != 0 || g_nHooks != 1 || g_nBreaks != 1) return 2;
+    if (std::strcmp(g_said, "d:\\\\dev\\\\audio\\\\ver_fable_1.5_b\\\\libpk\\\\PKCAutoDelete.h(%d) : %s have checked first...\\n") || g_nFreed) return 3;
+    g_pfnAssertHook = 0; if (owner->%s() != 0 || g_nHooks != 1 || g_nBreaks != 2) return 4;
+'''%(n,'bank' if keep else '0',n,l,w,n),STR)
+    B('00c08d40','the options choose the dispatchers and the flags of the request, the chunk is the buffer size rounded up to the block size, dispatchers and bank are locked round the load, a fault or a file that will not open deletes the bank, and a .lug or .lut bank keeps its file open.','''    CSoundSystem* system = NewSystem(); static SFiles files; static long stream; files.give = &stream; system->Loader = &files; system->Capacity = 0x1000; static const unsigned short lug[] = { 'a', '.', 'L', 'u', 'G', 0 }, lut[] = { 'b', '.', 'l', 'u', 't', 0 }, met[] = { 'c', '.', 'm', 'e', 't', 0 };
+    LHA::CLoadBankOptions options; std::memset(&options, 0, sizeof(options)); g_log[0] = 0; g_bLoads = true;
+    LHA::CBank* bank = system->CSoundSystem::LoadBank(met, options);
+    if (!bank || bank != g_bank || !Said("( bank alignment bank.Lock load bank.Unlock ) ") || g_request.CriteriaTriggers || g_request.NumberTriggers || g_request.Chunk != 0x1200 || g_a[0] != met || g_a[1] != &files || g_bank->m_pStream || g_bank->m_pSystem != system || g_nFreed || g_nLocks) return 1;
+    if (g_request.SampleNameTriggers || g_request.NamedTriggers || g_request.Option76 || g_request.Option74 || g_request.Option75 || g_request.EnableBothExtra) return 2;
+    options.TextEventTriggerScope = LHA::CLoadBankOptions::E_SCOPE_GLOBAL; options.NumericEventTriggerScope = LHA::CLoadBankOptions::E_SCOPE_LOCAL; system->Capacity = 0x1200;
+    bank = system->CSoundSystem::LoadBank(lug, options);
+    if (!bank || !Said("( bank alignment Lock Lock bank.Lock load bank.Unlock Unlock Unlock open ) ") || g_request.CriteriaTriggers != &system->m_items || g_request.NumberTriggers != &g_bank->m_items || g_request.Chunk != 0x1200 || (void*)g_bank->m_pStream != &stream || g_a[2] != &g_bank->m_items || g_a[3] != &g_bank->m_items) return 3;
+    options.TextEventTriggerScope = LHA::CLoadBankOptions::E_SCOPE_LOCAL; options.NumericEventTriggerScope = LHA::CLoadBankOptions::E_SCOPE_GLOBAL;
+    bank = system->CSoundSystem::LoadBank(lut, options);
+    if (!bank || g_request.CriteriaTriggers != &g_bank->m_items || g_request.NumberTriggers != &system->m_items || (void*)g_bank->m_pStream != &stream || g_nFreed) return 4;
+    bool* flags[6] = { &options.GenerateEventTriggersFromWavNames, &options.StoreFullText, &options.AllowSubEventDecoding, &options.ProcessGainSendFaderFlags, &options.ProcessPitchSendFaderFlags, &options.ProcessEnvironmentFlags };
+    for (int i = 0; i < 6; ++i) {
+        *flags[i] = true; if (!system->CSoundSystem::LoadBank(met, options)) return 5; *flags[i] = false;
+        const bool got[6] = { g_request.SampleNameTriggers, g_request.NamedTriggers, g_request.Option76, g_request.Option74, g_request.Option75, g_request.EnableBothExtra };
+        for (int j = 0; j < 6; ++j) if (got[j] != (i == j)) return 6;
+    }
+    files.give = 0; g_log[0] = 0; std::memset(&options, 0, sizeof(options));
+    if (system->CSoundSystem::LoadBank(lut, options) || g_nFreed != 1 || g_freed != g_bank || !std::strstr(g_log, "open ~bank")) return 7;
+    g_log[0] = 0; g_bLoads = false; if (system->CSoundSystem::LoadBank(lug, options) || g_nFreed != 2 || g_freed != g_bank || std::strstr(g_log, "open") || g_nHooks || g_nBreaks || g_nLocks) return 8;
+''',STR+FILE.split('CAudioFile::~CAudioFile() { }\n')[1]+'''CString::CString(const CString& other) { m_pchData = other.m_pchData; }  const CString& CString::operator=(const char* text) { m_pchData = g_nil; Append(this, text); return *this; }
+CString CString::Right(int count) const { CString tail; size_t size = std::strlen(m_pchData); tail.m_pchData = m_pchData + (size > (size_t)count ? size - count : 0); return tail; }  int CString::CompareNoCase(const char* text) const { return _stricmp(m_pchData, text); }
+void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize) { int i = 0; for (; source[i] && i < destSize - 1; ++i) dest[i] = (char)source[i]; dest[i] = 0; }
+static SBankRequest g_request; static CStreamSoundBank* g_bank; static bool g_bLoads;
+bool __fastcall OpenBankFile(PKCFileManager* files, const unsigned short* path, CStreamSoundBank* bank, const SBankRequest* request) { Log("load"); g_a[1] = files; g_a[0] = path; g_bank = bank; g_request = *request; return g_bLoads; }
+void CItemDispatcher::Lock() { Log("Lock"); g_a[2] = this; }  void CItemDispatcher::Unlock() { Log("Unlock"); g_a[3] = this; }
+''',more=[('CItemDispatcher::CItemDispatcher','CItemDispatcher::CItemDispatcher() : m_items(7), m_names(7) { }'),('CItemDispatcher::~CItemDispatcher','CItemDispatcher::~CItemDispatcher() { }')])
+    F0='struct SFile : public CAudioFile { int closed; virtual bool GetSize(unsigned long*) { return false; }  virtual bool Read(unsigned long, long, void*, void*, void*, void*) { return false; }  virtual unsigned long GetUnitSize() { return 0; }  virtual void Close() { ++closed; } };\nCAudioFile::~CAudioFile() { }\n'
+    O['00c31d90']=T('00c31d90','the file is closed once, the holder keeps the pointer; an empty holder does nothing.',F0+'''static int Check()
+{
+    static SFile file; void* raw = static_cast<CAudioFile*>(&file); PKCAutoFile* holder = reinterpret_cast<PKCAutoFile*>(&raw);
+    holder->~PKCAutoFile(); if (file.closed != 1 || raw != static_cast<CAudioFile*>(&file)) return 1;
+    raw = 0; holder->~PKCAutoFile(); if (file.closed != 1 || raw != 0) return 2;
+    return 0;
+}
+''')
+    O['00c31db0']=T('00c31db0','the open file comes back; an empty holder reports file, line and text once, stops and gives 0.',F0+STR+'''static int Check()
+{
+    static SFile file; void* raw = static_cast<CAudioFile*>(&file); PKCAutoFile* holder = reinterpret_cast<PKCAutoFile*>(&raw);
+    if (holder->GetChecked() != &file || g_nHooks || g_nBreaks || file.closed) return 1;
+    raw = 0; if (holder->GetChecked() != 0 || g_nHooks != 1 || g_nBreaks != 1 || std::strcmp(g_said, ".\\\\PKCAutoFile.cpp(26) : Should have checked first...\\n")) return 2;
+    g_pfnAssertHook = 0; if (holder->GetChecked() != 0 || g_nHooks != 1 || g_nBreaks != 2) return 3;
+    return 0;
+}
+''')

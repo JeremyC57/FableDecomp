@@ -11,6 +11,21 @@ def sub(p,*q):
     wrp(p,t)
 INC='rebuild/include/libpk/'
 def headers():
+    p='rebuild/include/engine/CString.h'; f=rd(p); u='    CString& __fastcall operator<<(const unsigned short* text); // Native C0DF20 wide appender.\n'; assert f.count(u)==1; wrp(p,f.replace(u,'    CString& __fastcall operator<<(const void* pointer);       // 0x00C0DF20: appends the pointer itself with "%p"\n'))
+    p=INC+'CBankProcessor.h'; f=rd(p); u=' CBankProcessor(CBankData*,void*,CLoadLog*);~CBankProcessor();\n'; assert f.count(u)==1; wrp(p,f.replace(u,' CBankProcessor(CBankData*,class CStreamSoundBank*,CLoadLog*);~CBankProcessor();\n'))
+    p=INC+'CAudioFormat.h'; f=rd(p); u='    unsigned long SamplesToBytes(unsigned long samples);\n'; assert f.count(u)==1
+    wrp(p,f.replace(u,'''#ifdef FABLE_RETAIL_CAUDIOFORMAT_CTOR            // CBankProcessor::AddSample 0x00C2E190 stores the codec before the channels
+    CAudioFormat(unsigned long length, unsigned short channels, unsigned long sampleRate)
+    {
+        m_length = length;
+        m_loopStart = 0;
+        m_loopEnd = 0;
+        m_codec = 0;
+        m_channels = channels;
+        m_sampleRate = sampleRate;
+    }
+#endif
+'''+u))
     old=rd(INC+'CScriptHost.h'); i=old.index('struct CLoadMessage {'); j=old.index('#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS\n// NE3 opt-in'); log=old[i:j]
     s=log.index('#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33'); e=log.index('#endif\n',s)+7                  # nobody set that opt-in
     b=log[s:e]; log=log.replace(b,b[b.index('#else\n')+6:-7])
@@ -121,8 +136,8 @@ struct CFindDriverByIndex : public CDriverVisitor {            // 0x10 bytes
 class CStreamSoundBank;
 class CSoundSystemList : public PKCTRUnkeyedList<CStreamSoundBank> {
 public:
-    CSoundSystemList() : PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_tree(0) { }
-    virtual ~CSoundSystemList() { }
+    CSoundSystemList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_tree(allocator) { }      // 0x00C0A660
+    virtual ~CSoundSystemList() { }                                  // 0x00C0A160
     PKCTRRedblackTree m_tree;                                        // +0x08
 };
 
@@ -143,6 +158,10 @@ def code(p):
     t=re.sub(r'#define FABLE_RETAIL_(SCRIPT_HOST_DRIVER_GROUPS|CSCRIPTHOST_CREATESAMPLE)\n','',t)
     t=t.replace('#define FABLE_RETAIL_CSTREAMSOUNDBANK_SAMPLE_ARRAY\n','#define FABLE_RETAIL_BANK_CLASS\n')
     t=re.sub(r'\bCScriptHost\b','CStreamSoundBank',t).replace('VCScriptHost@@','VCStreamSoundBank@@')
+    if re.search(r'_00c2e(190|2b0|5a0)\.cpp$|_00c2e2b0_test\.cpp$',p) and 'BANK_CLASS' not in t: t=t.replace('#define FABLE_RETAIL_BANK_','#define FABLE_RETAIL_BANK_CLASS\n#define FABLE_RETAIL_BANK_',1)       # they call the bank's members
+    if p.endswith('_00c2e190.cpp'):
+        i=t.index('struct CAudioFormat {'); j=t.index('void CBankProcessor::AddSample('); t=t[:i]+t[j:]; t=t.replace('struct CAudioFormat;\n','#define FABLE_RETAIL_CAUDIOFORMAT_CTOR\n')
+    if re.search(r'_00c2e(0c0|140)\.cpp$',p): t=t.replace('class CBankData;\n','struct CBankData;\n').replace('PAVCBankData@@','PAUCBankData@@')       # one spelling of the constructor, that of the shared header
     n=t.count('#define FABLE_RETAIL_BANK_CLASS\n')
     if n and t.index('#define FABLE_RETAIL_BANK_CLASS\n')>t.index('#include'):                                 # the opt-in goes before the first header
         t=t.replace('#define FABLE_RETAIL_BANK_CLASS\n',''); i=re.search(r'^#(include|define)',t,re.M).start(); t=t[:i]+'#define FABLE_RETAIL_BANK_CLASS\n'+t[i:]
@@ -163,6 +182,7 @@ def chain():
     """the six functions of the load chain have one text: that of 0x00C17400"""
     src=rd(row('00c17400')); b=src[src.index('#define'):]
     b=b.replace('CriteriaTriggers=settings->CriteriaTriggers','CriteriaTriggers=reinterpret_cast<CNamedSet*>(settings->CriteriaTriggers)'); u='#include "libpk/PKCAutoFile.h"\n'
+    v='<<"Could not open "<<path;return;}'; assert b.count(v)==1; b=b.replace(v,v+'        // retail\'s own slip: the operator for pointers takes the path, the message shows an address')
     for a,leaf,line,ident in CHAIN:
         nm='' if OLD.get(a)==leaf else '// Naming (%s): the self was %s.\n'%(K,OLD.get(a))
         wrp(row(a),'// %s\n// Leaf: %s\n// Flags: %s\n// Retail: Fable.exe (TLC, VC7.1) @ 0x%s, %s bytes.\n// Identity: %s\n// Unit: the text of the whole load chain, the same in the rows 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and 0x00C17640: the compiler gives the file-local\n//   functions private conventions that depend on their callers and callees.\n%s%s'%(line,leaf,FLAG[a],a.upper(),LEN.get(a,0),ident,nm,b))
@@ -182,6 +202,7 @@ if __name__=='__main__':
         code(p); mem(p)
     hand(); chain()
     p=row('00c165a0'); sub(p,('new CStreamSoundBank(m_pSource)','new CStreamSoundBank(static_cast<CSoundSystem*>(m_pSource))'))
+    p=glob.glob('rebuild/tests/*/*/*_00c2c7e0_test.cpp')[0]; sub(p,('*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank','*reinterpret_cast<V*>(reinterpret_cast<CSoundAtmosChannel*>(this->GetItemByIndex(i))->m_pGroup) == bank'))      # the class of the bank brings other keyed lists into this unit
     p=row('00c091a0'); sub(p,('    Tree.ForEach(','    m_banks.ForEach('))
     p=row('00c09380'); wrp(p,rd(p).replace('ProcessAll','DeleteAllBanks'))
     print(len(U),'files')

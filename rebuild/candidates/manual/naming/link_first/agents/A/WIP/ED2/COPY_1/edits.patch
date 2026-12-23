@@ -1,0 +1,430 @@
+diff --git a/rebuild/src/compiled/00/40/CCountedPointerCAProgressDisplay_CCountedPointer_00403d20.cpp b/rebuild/src/compiled/00/40/CCountedPointerCAProgressDisplay_CCountedPointer_00403d20.cpp
+index 5ba439c1c3..194cd5e83f 100644
+--- a/rebuild/src/compiled/00/40/CCountedPointerCAProgressDisplay_CCountedPointer_00403d20.cpp
++++ b/rebuild/src/compiled/00/40/CCountedPointerCAProgressDisplay_CCountedPointer_00403d20.cpp
+@@ -5,6 +5,7 @@
+ // T = CAProgressDisplay, proven by: CGameInitialiser::SetupProgressDisplay and CWorld::StartAutoSaveProgress wrap a new progress display in it before NProgressDisplay::SetProgressDisplay(CCountedPointer<CAProgressDisplay>&) (FableWin.pdb); 0x0049E7C0 binds it with a CAProgressDisplay* parameter; FableWin.pdb ??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z (and the WinMain TU's COMDAT set holds CAProgressDisplay).
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00403600
+ #include "engine/CCountedPointer.h"
+ class CAProgressDisplay;
+ template CCountedPointer<CAProgressDisplay>::CCountedPointer(CAProgressDisplay*);
+diff --git a/rebuild/src/compiled/00/40/CCountedPointer_Reset_0040f1b0.cpp b/rebuild/src/compiled/00/40/CCountedPointer_Reset_0040f1b0.cpp
+index 3d2496d366..410ea11060 100644
+--- a/rebuild/src/compiled/00/40/CCountedPointer_Reset_0040f1b0.cpp
++++ b/rebuild/src/compiled/00/40/CCountedPointer_Reset_0040f1b0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z; the body stores CCountedPointer<CUserProfileManager>::DeleteData 0x0040D830 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0040D830
+ #include "engine/CCountedPointer.h"
+ class CUserProfileManager;
+ template void CCountedPointer<CUserProfileManager>::Reset(CUserProfileManager*);
+diff --git a/rebuild/src/compiled/00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp b/rebuild/src/compiled/00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp
+index d30f1c3474..6e29886ec0 100644
+--- a/rebuild/src/compiled/00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp
++++ b/rebuild/src/compiled/00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp
+@@ -5,6 +5,7 @@
+ // T = CCodeSectionManager, proven by: every caller resets the static at 0x013CAA68 that CCodeSectionManagerSingleton::Get 0x00414CE0 returns, with `new CCodeSectionManager` (ctor 0x009F0320) or 0; CXMVPlayer::StaticLoadXMVCode 0x009BCF70 binds ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z; FableWin.pdb Reset name.
+ // Member: the in-class Reset of engine/CCountedPointer.h (ReleaseData expanded; its Data store dies under Data = data), own COMDAT.
+ // The count block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00413300
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ class CCodeSectionManager;
+diff --git a/rebuild/src/compiled/00/41/CCountedPointerCTexture_CCountedPointer_0041c030.cpp b/rebuild/src/compiled/00/41/CCountedPointerCTexture_CCountedPointer_0041c030.cpp
+index 186336985a..a2aee757e1 100644
+--- a/rebuild/src/compiled/00/41/CCountedPointerCTexture_CCountedPointer_0041c030.cpp
++++ b/rebuild/src/compiled/00/41/CCountedPointerCTexture_CCountedPointer_0041c030.cpp
+@@ -5,6 +5,7 @@
+ // T = CTexture, proven by: NUISystem::CManager::Action 0x0041E6D3 binds ??0?$CCountedPointer@VCTexture@@@@QAE@PAVCTexture@@@Z (engine/CCountedPointer.h: the CTexture ctor COMDAT 0x0041C030 in LOAD_PHOTO); the same function assigns it through operator=<CTexture> 0x00429A62 and releases it through ReleaseData<CTexture> 0x0041BB30; FableWin.pdb (T*) ctor name.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0041BD80
+ #include "engine/CCountedPointer.h"
+ class CTexture;
+ template CCountedPointer<CTexture>::CCountedPointer(CTexture*);
+diff --git a/rebuild/src/compiled/00/41/CCountedPointer_Reset_004195af.cpp b/rebuild/src/compiled/00/41/CCountedPointer_Reset_004195af.cpp
+index a5914e5491..939646dc54 100644
+--- a/rebuild/src/compiled/00/41/CCountedPointer_Reset_004195af.cpp
++++ b/rebuild/src/compiled/00/41/CCountedPointer_Reset_004195af.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z; the body stores CCountedPointer<CPlayerGui>::DeleteData 0x00419091 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: size-optimised TU (odd entry): ReleaseData<CPlayerGui> 0x0041915A is called out of line (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY),
+ //   then Data = data and the count block for a non-null data (Data re-read through `this`).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00419091
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+diff --git a/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd04.cpp b/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd04.cpp
+index 7d619ae1d1..2d4037d6ab 100644
+--- a/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd04.cpp
++++ b/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd04.cpp
+@@ -7,6 +7,7 @@
+ // Callees: ReleaseData() 0x0042F974 (this instantiation's own COMDAT), operator new 0x00BFEA1A (12-byte count block);
+ //   DeleteData 0x0042F887 (static __fastcall deleter stored in the block).
+ // Shape: Data is stored before the null test; the block takes Data re-read through `this`; a failed new stores 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0042F887
+ #pragma optimize("s", on)
+ void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+ class CIEngine;
+diff --git a/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd6f.cpp b/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd6f.cpp
+index 842bad9045..d599788dee 100644
+--- a/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd6f.cpp
++++ b/rebuild/src/compiled/00/42/CCountedPointer_Reset_0042fd6f.cpp
+@@ -7,6 +7,7 @@
+ // Callees: ReleaseData() 0x0042F9A0 (this instantiation's own COMDAT), operator new 0x00BFEA1A (12-byte count block);
+ //   DeleteData 0x0042F8A4 (static __fastcall deleter stored in the block).
+ // Shape: Data is stored before the null test; the block takes Data re-read through `this`; a failed new stores 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0042F8A4
+ #pragma optimize("s", on)
+ void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+ class CASoundBank;
+diff --git a/rebuild/src/compiled/00/45/CCountedPointerCGameDefinitionManager_Reset_00450142.cpp b/rebuild/src/compiled/00/45/CCountedPointerCGameDefinitionManager_Reset_00450142.cpp
+index ea5c27458e..f461d1ecbf 100644
+--- a/rebuild/src/compiled/00/45/CCountedPointerCGameDefinitionManager_Reset_00450142.cpp
++++ b/rebuild/src/compiled/00/45/CCountedPointerCGameDefinitionManager_Reset_00450142.cpp
+@@ -6,6 +6,7 @@
+ // T = CGameDefinitionManager, proven by: it calls ReleaseData<CGameDefinitionManager> 0x0044F3DE first; its caller 0x0044C71F resets the static 0x013B879C that CGameDefinitionManager::Get 0x0044C6B0 returns; FableWin.pdb ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z.
+ // Member: the in-class Reset of engine/CCountedPointer.h (ReleaseData expanded; its Data store dies under Data = data), own COMDAT.
+ // The count block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0044EAFD
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ class CGameDefinitionManager;
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_AddLogBookSaveInfo_005fd9c0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_AddLogBookSaveInfo_005fd9c0.cpp
+index 351971f30c..acf916c2d7 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_AddLogBookSaveInfo_005fd9c0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_AddLogBookSaveInfo_005fd9c0.cpp
+@@ -11,8 +11,7 @@
+ // Model: local retail-layout model of CTCInventoryMap (no engine header; the PDB's 16-byte containers put the vectors
+ //   0x20 higher); the vectors are STLport 4.6 templates.
+ // Shape: four STLport `push_back`s inlined; VC7.1 hoists the `++_M_finish` element size into ebx; the growth members are
+-//   same-TU noinline stand-ins (auto_inline off) that read x through its reference and never touch the empty tag, so
+-//   the `__false_type()` temporaries are homed in the dead `name` argument slot, as retail.
++//   only declared (they are other landed rows); the `__false_type()` temporaries are homed in the dead `name` argument slot, as retail.
+ inline void* operator new(unsigned int, void* __p) throw() { return __p; }
+ 
+ class CWideStringData;
+@@ -72,15 +71,6 @@ public:
+     }
+ };
+ 
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                                                  size_type __fill_len, bool __atend)
+-{                                    // stand-in for 0x00412330 / 0x00618200: reads x, never touches the tag
+-    if (__atend && __fill_len == 1)
+-        this->_M_finish = __position + (*(const char*)&__x != 0);
+-}
+-#pragma auto_inline(on)
+ }
+ 
+ class CTCInventoryMap {
+diff --git a/rebuild/src/compiled/00/66/CCountedPointer_Reset_00668d90.cpp b/rebuild/src/compiled/00/66/CCountedPointer_Reset_00668d90.cpp
+index 5a0ff49e10..49ca589008 100644
+--- a/rebuild/src/compiled/00/66/CCountedPointer_Reset_00668d90.cpp
++++ b/rebuild/src/compiled/00/66/CCountedPointer_Reset_00668d90.cpp
+@@ -10,6 +10,7 @@
+ //   0x00713140 (NF79) binds this address as ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z.
+ //   Was the stand-in CCountedPointer_00668610::Reset(void*) over a local SCountBlock model.
+ // Port (NF83): one explicit instantiation of the shared engine/CCountedPointer.h Reset (the 0x009EE540 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00668610
+ #include "engine/CCountedPointer.h"
+ class CCreatureActionBase;
+ template void CCountedPointer<CCreatureActionBase>::Reset(CCreatureActionBase*);
+diff --git a/rebuild/src/compiled/00/69/CCountedPointerCCreatureActionBase_CCountedPointer_00695880.cpp b/rebuild/src/compiled/00/69/CCountedPointerCCreatureActionBase_CCountedPointer_00695880.cpp
+index c194acceb7..3c89811ec0 100644
+--- a/rebuild/src/compiled/00/69/CCountedPointerCCreatureActionBase_CCountedPointer_00695880.cpp
++++ b/rebuild/src/compiled/00/69/CCountedPointerCCreatureActionBase_CCountedPointer_00695880.cpp
+@@ -5,6 +5,7 @@
+ // T = CCreatureActionBase, proven by: 0x00692E50 binds ??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@PAVCCreatureActionBase@@@Z; callers wrap new creature actions (CCreatureActionBase::GetPActionFromEnum, CActionFireProjectileWeapon::OnAdd, CAIStateGroup_WhisperRetreat::UseWill) whose locals the same functions release with ~CCountedPointer<CCreatureActionBase> 0x0048C5C0; FableWin.pdb (T*) ctor name.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00668610
+ #include "engine/CCountedPointer.h"
+ class CCreatureActionBase;
+ template CCountedPointer<CCreatureActionBase>::CCountedPointer(CCreatureActionBase*);
+diff --git a/rebuild/src/compiled/00/6c/stdbackinsertiteratorvectorpairlongCOpinionDeed_operator_006c8730.cpp b/rebuild/src/compiled/00/6c/stdbackinsertiteratorvectorpairlongCOpinionDeed_operator_006c8730.cpp
+index b43cbeacdd..a2e5373feb 100644
+--- a/rebuild/src/compiled/00/6c/stdbackinsertiteratorvectorpairlongCOpinionDeed_operator_006c8730.cpp
++++ b/rebuild/src/compiled/00/6c/stdbackinsertiteratorvectorpairlongCOpinionDeed_operator_006c8730.cpp
+@@ -8,8 +8,8 @@
+ //   arguments). No direct caller survives (the COMDAT is emitted for the copy instances).
+ // Callees: vector<pair<long, COpinionDeed*> >::_M_insert_overflow(pos, x, __false_type, 1, true) 0x006C80E0.
+ // Shape: STLport 4.6 push_back inline (placement copy behind the null test: the pair's user copy constructor copies the
+-//   two words through edi/edx; else the out-of-line overflow with the tag homed in the value's argument slot, which
+-//   needs the overflow's same-TU noinline stand-in that never reads the tag).
++//   two words through edi/edx; else the out-of-line overflow with the tag homed in the value's argument slot;
++//   the overflow is only declared, it is the landed row 0x006C80E0).
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+ class COpinionDeed;
+@@ -62,17 +62,6 @@ public:
+     }
+ };
+ 
+-// Same-TU stand-in for the out-of-line overflow 0x006C80E0 (landed elsewhere): never reads the tag.
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
+-                                             unsigned int __fill_len, bool __atend)
+-{
+-    if (__atend && __fill_len == 1)
+-        this->_M_finish = __position + (&__x != 0);
+-}
+-#pragma auto_inline(on)
+-
+ template <class _Container> class back_insert_iterator {
+ protected:
+     _Container* container;                                  // +0x00
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetMeleeStrikeAnimationSpeedMultiplier_006d6870.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetMeleeStrikeAnimationSpeedMultiplier_006d6870.cpp
+index 167eefbf17..d9497366e8 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetMeleeStrikeAnimationSpeedMultiplier_006d6870.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetMeleeStrikeAnimationSpeedMultiplier_006d6870.cpp
+@@ -148,19 +148,6 @@ class CHeroAbilityStatWeight { public:
+     unsigned char StatWeights[0xc];
+     float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+ };
+-void* FindRef_CHeroAbilityStatWeight_GetParameter_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) float CHeroAbilityStatWeight::GetParameter(const CTCHeroExperience& experience) const
+-{
+-    void* p = FindRef_CHeroAbilityStatWeight_GetParameter_1();
+-    if (!p)
+-        return 0.0f;
+-    *(void**)&experience = p;
+-    return 0.0f;
+-}
+-#pragma auto_inline(on)
+ 
+ class CAttackHistoryCombo { public:
+     CRetailVector<long> AttackCombo;            // +0x00
+diff --git a/rebuild/src/compiled/00/6d/CThingSearchTools_GetAllThings_006dfa50.cpp b/rebuild/src/compiled/00/6d/CThingSearchTools_GetAllThings_006dfa50.cpp
+index c20734549c..4e5a3e944a 100644
+--- a/rebuild/src/compiled/00/6d/CThingSearchTools_GetAllThings_006dfa50.cpp
++++ b/rebuild/src/compiled/00/6d/CThingSearchTools_GetAllThings_006dfa50.cpp
+@@ -6,6 +6,7 @@
+ //   instantiation, with the define set of its landed caller 0x006DDD30 (same retail TU) and that row's row-local filter classes, plus
+ //   STLP_LIST_PUSHBACK_NOINLINE (push_back called at 0x006DFB14), CTHINGAICREATURE_STATTYPEFLAGS (`and edx,1Fh`, 0x006DFAA5) and
+ //   CTHING_SCANINCLUSION_ISALIVE (`not cl ; test cl,1`, 0x006DFA8F).
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared: push_back is 0x006604EB
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/75/CCountedPointer_Reset_0075fa30.cpp b/rebuild/src/compiled/00/75/CCountedPointer_Reset_0075fa30.cpp
+index 160928c211..a8e8f7915f 100644
+--- a/rebuild/src/compiled/00/75/CCountedPointer_Reset_0075fa30.cpp
++++ b/rebuild/src/compiled/00/75/CCountedPointer_Reset_0075fa30.cpp
+@@ -7,6 +7,7 @@
+ //   with this spelling (RELOCATION_MATCH).
+ // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 recipe): ReleaseData expanded (its trailing Data store is dead), Data = data, then
+ //   the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0075F830
+ #include "engine/CCountedPointer.h"
+ class CCardinalSpline;
+ template void CCountedPointer<CCardinalSpline>::Reset(CCardinalSpline*);
+diff --git a/rebuild/src/compiled/00/76/CCountedPointer_Reset_007642c0.cpp b/rebuild/src/compiled/00/76/CCountedPointer_Reset_007642c0.cpp
+index 4caab34a1f..4a3282d597 100644
+--- a/rebuild/src/compiled/00/76/CCountedPointer_Reset_007642c0.cpp
++++ b/rebuild/src/compiled/00/76/CCountedPointer_Reset_007642c0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z; the body stores CCountedPointer<NShape::CShape>::DeleteData 0x00763A10 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00763A10
+ #include "engine/CCountedPointer.h"
+ namespace NShape { class CShape; }
+ template void CCountedPointer<NShape::CShape>::Reset(NShape::CShape*);
+diff --git a/rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp b/rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp
+index f58a4ebee7..3901cc3df0 100644
+--- a/rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp
++++ b/rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp
+@@ -34,14 +34,6 @@ class CThingPlayerCreature : public CThing { };
+ class CTCLook { public:
+     void LookAtPos(const C3DVector& position, long priority);   // 0x00753E90
+ };
+-void LookAtSink_s7(CTCLook* look, float x, long priority);   // stand-in: the look update (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for CTCLook::LookAtPos (0x00753E90): reads the position through its const reference, lets nothing escape.
+-__declspec(noinline) void CTCLook::LookAtPos(const C3DVector& position, long priority)
+-{
+-    LookAtSink_s7(this, *(const float*)&position, priority);
+-}
+-#pragma auto_inline(on)
+ class CPlayer { public:
+     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
+ };
+diff --git a/rebuild/src/compiled/00/78/CTCSkeletalMorph_ForceSkeletalMorph_007864c0.cpp b/rebuild/src/compiled/00/78/CTCSkeletalMorph_ForceSkeletalMorph_007864c0.cpp
+index 52c814a31e..8e0f4635d5 100644
+--- a/rebuild/src/compiled/00/78/CTCSkeletalMorph_ForceSkeletalMorph_007864c0.cpp
++++ b/rebuild/src/compiled/00/78/CTCSkeletalMorph_ForceSkeletalMorph_007864c0.cpp
+@@ -14,6 +14,7 @@
+ //   sibling CalculateSkeletalMorph 0x00786700. Were local CCPPointerInfo / CCountedPointer<T> models and the stand-in deleter Destroy_00786a30.
+ //   The local C3DSkeletalMorphParameter / C3DSkeletalMorph / CTCSkeletalMorph models are pre-existing.
+ // Naming (NF491 sr491): self ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXPAVC3DSkeletalMorphTarget@@@Z -> ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00786A30
+ #include "engine/CCountedPointer.h"
+ class C3DSkeletalMorphTarget;
+ class C3DSkeletalMorphParameter { public:
+diff --git a/rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp b/rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp
+index 31e0336e34..8a43b3b1cb 100644
+--- a/rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp
++++ b/rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp
+@@ -13,19 +13,6 @@
+ // Layout: Ego_r.pdb CTCWobble (0x30): ParentThing +0x04, ParentRHSet +0x0c (Up +0x0c, Forward +0x18), FramesOfWobbleRemaining
+ //         +0x24, DirectionLastRotated +0x28, AngleOfWobble +0x2c. CThing PhysicsTC +0x60.
+ #include "engine/C3DVector.h"
+-void* FindRef_C3DVector_Rotate_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) void C3DVector::Rotate(const C3DVector& axis, float angle)
+-{
+-    void* p = FindRef_C3DVector_Rotate_0();
+-    if (!p)
+-        return;
+-    *(void**)&axis = p;
+-    
+-}
+-#pragma auto_inline(on)
+ class CRightHandedSet { public:
+     C3DVector Up;                                  // +0x00
+     C3DVector Forward;                             // +0x0c
+diff --git a/rebuild/src/compiled/00/7f/CCountedPointer_CCountedPointer_007f3f60.cpp b/rebuild/src/compiled/00/7f/CCountedPointer_CCountedPointer_007f3f60.cpp
+index bfea87ae74..b9b8b0ed9d 100644
+--- a/rebuild/src/compiled/00/7f/CCountedPointer_CCountedPointer_007f3f60.cpp
++++ b/rebuild/src/compiled/00/7f/CCountedPointer_CCountedPointer_007f3f60.cpp
+@@ -7,6 +7,7 @@
+ //   CCountedPointer<CCreatureActionBase> 0x00695880): Ego_r.pdb 0x007ED280 / FableWin.pdb 0x027B0EB0
+ //   ??0?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@PAVCLightningBranch@CTCLightningNode@@@Z; FrameUpdate 0x007F2DC0 wraps the
+ //   new branch with it before push_back and binds this symbol. The nested class comes from engine/CTCLightningNode.h.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x007F3F00
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/7f/CCountedPointer_Reset_007f4780.cpp b/rebuild/src/compiled/00/7f/CCountedPointer_Reset_007f4780.cpp
+index a63070584e..9e30c68557 100644
+--- a/rebuild/src/compiled/00/7f/CCountedPointer_Reset_007f4780.cpp
++++ b/rebuild/src/compiled/00/7f/CCountedPointer_Reset_007f4780.cpp
+@@ -6,6 +6,7 @@
+ //   engine/CCountedPointer.h Reset (the same source as the landed CCountedPointer<CAIBrain>::Reset 0x00834E40): LABELS.tsv / the queue
+ //   claim ?Reset@?$CCountedPointer@VCLinearSpline@NBBBMaths@@@@QAEXPAVCLinearSpline@NBBBMaths@@@Z (CTCLightningOrb's
+ //   CCountedPointer<NBBBMaths::CLinearSpline> +0x2C, engine/CTCLightningOrb.h); its landed caller binds this symbol.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x007F3FB0
+ #include "engine/CCountedPointer.h"
+ namespace NBBBMaths { class CLinearSpline; }
+ template void CCountedPointer<NBBBMaths::CLinearSpline>::Reset(NBBBMaths::CLinearSpline*);
+diff --git a/rebuild/src/compiled/00/83/CCountedPointer_Reset_00834e40.cpp b/rebuild/src/compiled/00/83/CCountedPointer_Reset_00834e40.cpp
+index bf41f47e52..efbc48bb48 100644
+--- a/rebuild/src/compiled/00/83/CCountedPointer_Reset_00834e40.cpp
++++ b/rebuild/src/compiled/00/83/CCountedPointer_Reset_00834e40.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z; the body stores CCountedPointer<CAIBrain>::DeleteData 0x00834A10 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00834A10
+ #include "engine/CCountedPointer.h"
+ class CAIBrain;
+ template void CCountedPointer<CAIBrain>::Reset(CAIBrain*);
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCFixedDolly_GetPhysicsMode_0087b770.cpp b/rebuild/src/compiled/00/87/NCameraModesCFixedDolly_GetPhysicsMode_0087b770.cpp
+index fe9cee71d2..91be169f71 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCFixedDolly_GetPhysicsMode_0087b770.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCFixedDolly_GetPhysicsMode_0087b770.cpp
+@@ -19,6 +19,7 @@ class CPhysicsTargetModelGoTo;
+ class CPhysicsForceModelRigid;
+ class CPhysicsCoordRigid;
+ }
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00850000
+ #include "engine/CCountedPointer.h"
+ namespace NCameraModes {
+ class CSubComponentBase {
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCSACCombat_SetUpPhysics_008732d0.cpp b/rebuild/src/compiled/00/87/NCameraModesCSACCombat_SetUpPhysics_008732d0.cpp
+index 00561b6d54..0de7c0047a 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCSACCombat_SetUpPhysics_008732d0.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCSACCombat_SetUpPhysics_008732d0.cpp
+@@ -23,6 +23,7 @@ class CPhysicsTargetModelGoTo;
+ class CPhysicsForceModelRigid;
+ class CPhysicsCoordRigid;
+ }
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00850000
+ #include "engine/CCountedPointer.h"
+ namespace NCameraModes {
+ class CSubComponentBase {
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCStringAndCage_SetUpPhysics_00873250.cpp b/rebuild/src/compiled/00/87/NCameraModesCStringAndCage_SetUpPhysics_00873250.cpp
+index 4fc21d094c..83f51edfdc 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCStringAndCage_SetUpPhysics_00873250.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCStringAndCage_SetUpPhysics_00873250.cpp
+@@ -23,6 +23,7 @@ class CPhysicsTargetModelGoTo;
+ class CPhysicsForceModelRigid;
+ class CPhysicsCoordRigid;
+ }
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00850000
+ #include "engine/CCountedPointer.h"
+ namespace NCameraModes {
+ class CSubComponentBase {
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
+index e9f2a5e201..a935b64de6 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
+@@ -9,6 +9,7 @@
+ // Callees: std::vector<CThemeWeight>::resize(size_type, const CThemeWeight&) 0x00889440 (STLport; the inline resize(n)
+ //   passes a value-initialised CThemeWeight). The landed 0x00889440 is bound as vector<CBrainBehaviour>::resize (the
+ //   hand953 J112 correction: it is vector<CThemeWeight>::resize).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared: resize is 0x00889440
+ #include "engine/CArray.h"
+ namespace NEnvironmentInternal {
+ class CEnvironmentThemePriorityStackEntry {
+diff --git a/rebuild/src/compiled/00/8a/CCountedPointer_CCountedPointer_008ab380.cpp b/rebuild/src/compiled/00/8a/CCountedPointer_CCountedPointer_008ab380.cpp
+index ae2f771ff8..f467170648 100644
+--- a/rebuild/src/compiled/00/8a/CCountedPointer_CCountedPointer_008ab380.cpp
++++ b/rebuild/src/compiled/00/8a/CCountedPointer_CCountedPointer_008ab380.cpp
+@@ -12,6 +12,7 @@
+ //   they are <CModeSitFloor>.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT; the count block stores
+ //   CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x008AA810
+ #include "engine/CCountedPointer.h"
+ namespace NCreatureMode { class CModeSitFloor; }
+ template CCountedPointer<NCreatureMode::CModeSitFloor>::CCountedPointer(NCreatureMode::CModeSitFloor*);
+diff --git a/rebuild/src/compiled/00/8e/CCountedPointerNCreatureModeCModeHoverBaseCHoverAnim_CCountedPointer_008ebe90.cpp b/rebuild/src/compiled/00/8e/CCountedPointerNCreatureModeCModeHoverBaseCHoverAnim_CCountedPointer_008ebe90.cpp
+index 200e319b13..1af4de761a 100644
+--- a/rebuild/src/compiled/00/8e/CCountedPointerNCreatureModeCModeHoverBaseCHoverAnim_CCountedPointer_008ebe90.cpp
++++ b/rebuild/src/compiled/00/8e/CCountedPointerNCreatureModeCModeHoverBaseCHoverAnim_CCountedPointer_008ebe90.cpp
+@@ -6,6 +6,7 @@
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
+ // Header port (DEF66, 2026-12-09, PRIORITY beh71 rest): the row-local class models are replaced by engine/NCreatureMode_CModeHoverBase.h and the STLport headers.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x008EBDD0
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+diff --git a/rebuild/src/compiled/00/93/CCountedPointer_Reset_00938070.cpp b/rebuild/src/compiled/00/93/CCountedPointer_Reset_00938070.cpp
+index e9746eca6e..9cbc30ae11 100644
+--- a/rebuild/src/compiled/00/93/CCountedPointer_Reset_00938070.cpp
++++ b/rebuild/src/compiled/00/93/CCountedPointer_Reset_00938070.cpp
+@@ -10,6 +10,7 @@
+ //   (CModeSitChairBored / CModeSitChairSleeping ctors, CAIStateGroup_UsesSeat::AllocChairSittingMode).
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00938060
+ #include "engine/CCountedPointer.h"
+ namespace NCreatureMode { class CModeSitBase; }
+ template void CCountedPointer<NCreatureMode::CModeSitBase>::Reset(NCreatureMode::CModeSitBase*);
+diff --git a/rebuild/src/compiled/00/94/CCountedPointer_CCountedPointer_0094b3a0.cpp b/rebuild/src/compiled/00/94/CCountedPointer_CCountedPointer_0094b3a0.cpp
+index 55f695a4ea..edb97d9b40 100644
+--- a/rebuild/src/compiled/00/94/CCountedPointer_CCountedPointer_0094b3a0.cpp
++++ b/rebuild/src/compiled/00/94/CCountedPointer_CCountedPointer_0094b3a0.cpp
+@@ -12,6 +12,7 @@
+ //   they are <CModeSitFloor>.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT; the count block stores
+ //   CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00938060
+ #include "engine/CCountedPointer.h"
+ namespace NCreatureMode { class CModeSitBase; }
+ template CCountedPointer<NCreatureMode::CModeSitBase>::CCountedPointer(NCreatureMode::CModeSitBase*);

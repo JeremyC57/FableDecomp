@@ -1,0 +1,22 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c098d0	PKCTRList<CStreamSoundBank>	~PKCTRList	SetMemberConst_00c098d0	_global
+00c09db0	PKCTRUnkeyedList<CStreamSoundBank>	~PKCTRUnkeyedList	SetMemberConst_00c09db0	_global
+00c09e40	PKCTRList<CStreamSoundBank>	MorphToArray	sub_00c09e40	_global
+00c09e50	PKCTRList<CStreamSoundBank>	MorphToTree	sub_00c09e50	_global
+00c09e60	PKCTRList<CStreamSoundBank>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c09ea0	PKCTRList<CStreamSoundBank>	Add	vfunc_9	CVtable_012b1c00
+00c09ec0	PKCTRList<CStreamSoundBank>	GetFirst	sub_00c09ec0	_gapscan
+00c09ed0	PKCTRList<CStreamSoundBank>	GetLast	GetLast	PKCTRList<CUnprovenListItem_012b1c00>
+00c09ee0	PKCTRList<CStreamSoundBank>	GetItemByIndex	GetItemByIndex	PKCTRList<CUnprovenListItem_012b1c00>
+00c09ef0	PKCTRList<CStreamSoundBank>	Reserve	Reserve	PKCTRList<CUnprovenListItem_012b1c00>
+00c09f00	PKCTRList<CStreamSoundBank>	GetCount	GetCount	PKCTRList<CUnprovenListItem_012b1c00>
+00c09f10	PKCTRList<CStreamSoundBank>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1c00
+00c0a160	CSoundSystemList	~CSoundSystemList	~CVtable_012b1c98	CVtable_012b1c98
+00c0a1b0	PKCTRUnkeyedList<CStreamSoundBank>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c0a1b0	_unattributed
+00c0a220	PKCTRUnkeyedList<CStreamSoundBank>	IsEqual	sub_00c0a220	_global
+00c0a240	PKCTRUnkeyedList<CStreamSoundBank>	IsLess	sub_00c0a240	_global
+00c0a250	PKCTRUnkeyedList<CStreamSoundBank>	IsKeyEqual	PKCTRList_ErrorHandler_00c0a250	_global
+00c0a300	PKCTRUnkeyedList<CStreamSoundBank>	IsKeyLess	PKCTRList_ErrorHandler_2_00c0a300	_global
+00c0a470	CSoundSystemList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1c98
+00c0a530	PKCTRUnkeyedList<CStreamSoundBank>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1de0
+00c0a660	CSoundSystemList	CSoundSystemList	CVtable_012b1c98	CVtable_012b1c98

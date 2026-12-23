@@ -1,0 +1,14 @@
+?Callback_OnChar@CIME@NUISystem@@SIX_W@Z | 00404f00 00405650 reloc_bindings:00404f00 self_symbols:00404f00 4
+?GetCharWidthW@CMovieSubtitles@@SII_W@Z | 009bcef0 009bd460 reloc_bindings:009bcef0 self_symbols:009bcef0 4
+?GetCharWidthW@CProgressDisplay@@CII_W@Z | 00498410 00498490 reloc_bindings:00498410 self_symbols:00498410 4
+?GetCharWidthW@CSubtitleRenderer@@CII_W@Z | 0048e012 0048f50c 004900f5 reloc_bindings:0048e012 self_symbols:0048e012 5
+?GetCharWidthW@CText@NUISystem@@SII_W@Z | 00540320 00540980 0054f4b0 0054f8e0 0054fb10 reloc_bindings:0054f4b0 self_symbols:0054f4b0 7
+?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z | 00ab7b00 1
+?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z | 009a14e0 009a3c20 2
+?GetWidthW@@3P6II_W@ZA | 00a0fd90 00a10390 00a10560 reloc_bindings:013ce758 4
+?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z | 00a0ccd0 1
+?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z | 0048dc8b 004900f5 00497a60 0054f8e0 009bc900 00a10390 00a10560 reloc_bindings:00a10390 self_symbols:00a10390 9
+?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z | 00a10310 00a10390 reloc_bindings:00a10310 self_symbols:00a10310 4
+?WordWrap_SetCallback@@YIXP6II_W@ZP6IIXZ@Z | 0048f50c 004900f5 00498490 0054f8e0 009bd460 00a0fd90 reloc_bindings:00a0fd90 self_symbols:00a0fd90 8
+?g_szUniErrChar@@3PA_WA | 00a0fdb0 00a10560 reloc_bindings:013ce768 3
+?szTemp@?1??WordWrap_FindNextLineA@@YIPBDPBDIPAPBD@Z@4PA_WA | 00a10560 reloc_bindings:013ce770 2

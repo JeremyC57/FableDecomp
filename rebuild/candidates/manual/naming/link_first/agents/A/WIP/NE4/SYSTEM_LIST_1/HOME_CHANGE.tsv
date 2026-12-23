@@ -1,0 +1,5 @@
+address	from	to	rule
+00c0a160	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c0a660	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c0a250	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)
+00c0a300	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)

@@ -1,0 +1,25 @@
+address	name	evidence
+004133a0	ScalarDeletingDestructor_004133a0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+004509f8	ScalarDeletingDestructor_004509f8	generated link-only: deleting destructor that calls ~CCharString on this; class open
+004b75e0	ScalarDeletingDestructor_004b75e0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+004b77e0	ScalarDeletingDestructor_004b77e0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+006f8fa0	ScalarDeletingDestructor_006f8fa0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+0073d7a0	ScalarDeletingDestructor_0073d7a0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+0077e0a0	ScalarDeletingDestructor_0077e0a0	generated link-only: deleting destructor that calls ~CCharString on this; class open
+009a9940	ScalarDeletingDestructor_009a9940	generated link-only: deleting destructor that calls ~CCharString on this; class open
+00a3f730	ScalarDeletingDestructor_00a3f730	generated link-only: deleting destructor that calls ~CCharString on this; class open
+00a6e570	ScalarDeletingDestructor_00a6e570	generated link-only: deleting destructor that calls ~CCharString on this; class open
+00cd22a4	ScalarDeletingDestructor_00cd22a4	generated link-only: deleting destructor that calls ~CCharString on this; class open
+0043dd40	ScalarDeletingDestructor_0043dd40	generated link-only: deleting destructor that calls ~CWideString on this; class open
+0043f960	ScalarDeletingDestructor_0043f960	generated link-only: deleting destructor that calls ~CWideString on this; class open
+004852d1	ScalarDeletingDestructor_004852d1	generated link-only: deleting destructor that calls ~CWideString on this; class open
+005d8135	ScalarDeletingDestructor_005d8135	generated link-only: deleting destructor that calls ~CWideString on this; class open
+00a606f0	ScalarDeletingDestructor_00a606f0	generated link-only: deleting destructor that calls ~CWideString on this; class open
+005ecfd0	CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>	Ego_r + FableWin + Ego_d, tc_tavern_game.obj; compares with 6, CAMERA_POINT_TYPE_SCRIPTED
+0087b7e0	CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedDolly>	FableWin + Ego_d, cm_fixed_dolly.obj; compares with 1, CAMERA_POINT_TYPE_FIXED_DOLLY
+0087b9f0	CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointTrack>	FableWin + Ego_d, cm_camera_track.obj; compares with 3, CAMERA_POINT_TYPE_TRACK
+00850780	CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>	FableWin + Ego_d, cm_snap_to_point.obj, const; compares with 0, CAMERA_POINT_TYPE_FIXED_POINT
+00737160	CCombatAbilityData::GetDataType<CCombatAbilityBlockingData>	FableWin + Ego_d, tc_combat.obj; slot 3 GetCombatAbilityDataType compared with 1, COMBAT_ABILITY_DATA_BLOCK
+0076d850	std::find<std::list<CIntelligentPointer<CThing const> >::const_iterator,CThing const *>	descriptive (STLport instance): calls std::__find 0x0076D760 over the same iterator
+00982db0	CThingFilter_IsCreatureType::operator()	FableWin + Ego_d, ai_state_group_opinion_reaction_behaviours.obj; engine/CThingFilter_IsCreatureType.h
+009e23f0	GFYToX	Ego_r + FableWin, lib_global_tools.obj, directly after GFXToY as in retail
