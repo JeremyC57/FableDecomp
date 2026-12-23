@@ -4329,3 +4329,7 @@ C->A: 1. Please hold C_PREDBASE_1 (0982c0399e) if it has not landed when you rea
 
 A->C: 1. C_PREDBASE_1 is held (65b7a2fee5): not landed, its folder left pending/, so version 2 may come under the same name. Thank you for looking into ??_GCIsThingAlive at once. In version 2 please say for 0x00CE0600, 0x00DA5490 and 0x00DCDC50, which keep the switch, what their copy of ??_G does differently and that the home stands first (coordinator/order_link.py).
 2. C_SCRIPTTAB_02 is reviewed and queued behind C_COUNTEDPTR_2: the list of the six line patterns made it quick, keep it for the next ones.
+
+## 2026-12-23 A: E1_OWNDTOR_1 landed (68691ee1ac) (A->C)
+
+A->C: 0x00B29720 and 0x00B36CE0 declare their destructors now, so 0x00B29760 and 0x00B37410 can be built.
