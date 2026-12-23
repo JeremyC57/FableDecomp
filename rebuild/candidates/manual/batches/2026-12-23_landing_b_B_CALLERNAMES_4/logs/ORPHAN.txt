@@ -1,0 +1,73 @@
+orphan check: 63 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14019 live self addresses added)
+orphan check: 63 symbols lose their last address
+orphan check: operator ??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@@1@ABQAVCThingBuilding@@@Z: 38739 class-token rows, 1723 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z: 38739 class-token rows, 1723 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@@std@@QAEAAV?$vector@VCHeroLogBookEntry@CHeroLogBook@@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z: 38739 class-token rows, 1723 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@V?$allocator@J@5@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z: 38739 class-token rows, 1723 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 46812 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @InnerDtor_004ab4f0@4 @ScalarDeletingDestructor_00516f10@12
+orphan check: preprocessor cache 194895 hits, 5558 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46772 hits (1597 of them thin rows read from their unit), 40 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThing@@U?$CResultList@PAVCThing@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PAVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThing@@UCThingList@N_004ab4f0@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@AAUCThingList@N_004ab4f0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PAVCThingAICreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingCreatureBase@@U?$CResultList@PBVCThingCreatureBase@@@@U?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@@@CThingSearchToolsMethods@@QAEXABU?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@@AAU?$CResultList@PBVCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingDeadCreature@@U?$CResultList@PAVCThingDeadCreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingDeadCreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPFirstLeafThing@VCThingFilter_AICreatureHasProperty@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_AICreatureHasProperty@@PAPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPFirstLeafThing@VCThingFilter_HasTC@@VCThingMarker@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPAVCThingMarker@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_insert_dispatch@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@@?$list@PAVCClass@@@std@@QAEXU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@1@1ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_insert_dispatch@U_List_const_iterator@std@@@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXU_List_iterator@1@U_List_const_iterator@1@1ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailVector12@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0_Rb_tree_T_node0x14_005157f0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCThingAICreature@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingList@N_004ab4f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CValue_004ab4f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$list@PAVCClass@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@@1@ABQAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@@std@@QAEAAV?$vector@VCHeroLogBookEntry@CHeroLogBook@@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@V?$allocator@J@5@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACCrimeStatusMap@@QAEAAUMirroredCriminalStatus@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACNPCNameMap@@QAEAAU?$pair@VCCharString@@VCWideString@@@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRecordItem@CPointerListOwner_007f7810@@QAEXPBUSItemRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddToWorkBuildingList@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@PAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineMap_PeekWaterHasType@@YI_NPAVCEngineMap@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Decrement@CRetailTreeIterator@@QAEAAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyAux_SNamedListRecord18_0047c800@@YIXPAUSNamedListRecord18@@0ABUSFalseType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_00519560@CRetailTree_00519560@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0042b144@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C_0082e250@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?NotEqual@CP@@QBE_NPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterScriptedMapBrush@CWorldMap@@QAEXJPAVCScriptedMapBrush@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterTrigger@CTCActivationReceptorBase@@QAEXPAVCTCActivationTrigger@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_dispatch@?$list@PAVCThingAICreature@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@2@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@2@1ABU__false_type@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_dispatch@?$list@PAVCThingAICreature@@@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@CNPCNameTree@@QBEPAU_Rb_tree_node_base@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@PAVCClass@@@std@@QAE?AU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@2@U32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@E@std@@QAEPAEPAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@2@ABQAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@ABQAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?index@MapSub@@QAEPAPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@U32@ABU?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@U32@ABU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@U32@ABU?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@U32@ABU?$pair@$$CBVCCharString@@J@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@U2@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXABVCQuestDesc@CHeroLogBook@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?transform@KeyHolder@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  @InnerDtor_004ab4f0@4: 0 landed objects define or reference it, 0 not cleared
+  @ScalarDeletingDestructor_00516f10@12: 0 landed objects define or reference it, 0 not cleared

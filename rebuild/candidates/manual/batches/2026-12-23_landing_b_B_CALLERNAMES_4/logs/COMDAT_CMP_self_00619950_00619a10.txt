@@ -1,0 +1,8 @@
+selection	2	2	same
+size	67	67	same
+value	0	0	same
+bytes	b443d1d4af5d62617b6fd94e0a7ba1813f354781	b443d1d4af5d62617b6fd94e0a7ba1813f354781	same
+relocs	2	2	same
+  reloc	+9	type 20	_malloc
+  reloc	+26	type 20	??0?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

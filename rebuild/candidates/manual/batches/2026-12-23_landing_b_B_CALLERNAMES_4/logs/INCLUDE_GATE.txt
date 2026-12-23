@@ -1,0 +1,2 @@
+includer	004fb310	rebuild/src/compiled/00/4f/CWorldMap_PeekDefinitionManager_004fb310.cpp	../src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp	rebuild/src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp	carried
+include_gate: 80 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 163 file(s)

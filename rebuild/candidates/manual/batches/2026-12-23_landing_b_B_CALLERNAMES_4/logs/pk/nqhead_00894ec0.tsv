@@ -1,0 +1,4 @@
+004acd70	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008ac5d0	??$GetAllThings@VCThingDeadCreature@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008ac660	??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefName@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefName@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008ac700	??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

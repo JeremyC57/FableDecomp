@@ -25,6 +25,13 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING_NAVIGATION
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCPHYSICSBASE
@@ -48,10 +55,17 @@
 #define FABLE_RETAIL_CTCDRIVERBASE_ISDRIVERTYPE
 #define FABLE_RETAIL_CTCD_STATGETDRIVERTYPE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_MINIMAP_AREA_FILTER_PASS31
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_NAVIGATION_FILTERS_PASS33   // the filter body, expanded in the four searches
 #define FABLE_RETAIL_CTHINGOBJECT_STATGETTYPE
 #define FABLE_RETAIL_CTHINGVILLAGE_STATGETTYPE
 #define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CNAVIGATIONPOSITION_CTORS
 #include "engine/CMapInfo.h"
 #include "engine/CWorldMap.h"
@@ -75,6 +89,7 @@ class CTCMapwho;
 #include "engine/CThingFilter_HasTC.h"
 
 #include "engine/CFilter_Bind2.h"
+#include "engine/CThingFilter_OverlappingArea.h"
 
 #include "engine/CNavigationPosition.h"
 #include "engine/C2DBoxF.h"
@@ -84,12 +99,6 @@ public:
     CThingFilter_IsInQuestOrNullQuest(const CCharString& name) : QuestSectionName(name) { }
     bool operator()(const CThing& thing) const;                          // 0x006A7C60
     CCharString QuestSectionName;                                        // +0x00
-};
-class CThingFilter_OverlappingArea {
-public:
-    CThingFilter_OverlappingArea(const C2DBoxI& area) : Area(&area) { }
-    bool operator()(const CThing& thing) const;
-    const C2DBoxI* Area;                                                 // +0x00
 };
 class CThingFilter_InArea {
 public:

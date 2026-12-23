@@ -1,0 +1,19 @@
+# leaf ??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+EQ	EQ	004fa9a0	c	pickany	58	58	n	n	?GFFloatToLongCeil@@YIJM@Z
+EQ	EQ	0050ef30	b,c	pickany	242	242	n	n	??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$CResultList@PBVCThingPhysical@@@@QAEPAUSNode@1@ABQBVCThingPhysical@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CResultList@PBVCThingPhysical@@@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	252	-	n	n	??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@U21@ABQBVCThingPhysical@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$CResultList@PBVCThingPhysical@@@@QAEXABQBVCThingPhysical@@@Z

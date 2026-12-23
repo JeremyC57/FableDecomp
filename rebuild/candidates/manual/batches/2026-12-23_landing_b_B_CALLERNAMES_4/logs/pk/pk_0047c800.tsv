@@ -1,0 +1,16 @@
+# leaf ??$__destroy_aux@PAVCQuestDesc@CHeroLogBook@@@std@@YIXPAVCQuestDesc@CHeroLogBook@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAEXPAVCQuestObjectiveDesc@CHeroLogBook@@I@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestObjectiveDesc@CHeroLogBook@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCQuestObjectiveDesc@CHeroLogBook@@V12@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCQuestObjectiveDesc@CHeroLogBook@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCQuestObjectiveDesc@CHeroLogBook@@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy_aux@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1CQuestDesc@CHeroLogBook@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??_GCQuestDesc@CHeroLogBook@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$_Destroy@VCQuestDesc@CHeroLogBook@@@std@@YAXPAVCQuestDesc@CHeroLogBook@@@Z

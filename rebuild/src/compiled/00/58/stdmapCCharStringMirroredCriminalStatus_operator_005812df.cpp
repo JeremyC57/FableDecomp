@@ -1,5 +1,5 @@
 // std::map<CCharString, MirroredCriminalStatus>::operator[](const CCharString& k) -- STLport subscript on the hero's per-region criminal records: lower_bound, insert (k, MirroredCriminalStatus()) when absent, return the record
-// Leaf: ??A?$map
+// Leaf: ??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005812DF, 111 bytes, `ret 4`.
 // Callees: _M_lower_bound(k) @ 0x0057FE4A (node pointer in eax), less<CCharString>::operator() @ 0x0042AAB3 (landed),
 // CTCHeroStats::MirroredCriminalStatus::MirroredCriminalStatus() @ 0x0057A5DD (landed), pair<const CCharString,
@@ -88,7 +88,8 @@ template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
     _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
     V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
 };
-template <class K, class T, class C = less<K> > class map {
+template <class T> class allocator;
+template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
 public:
     typedef pair<const K, T> value_type;
     typedef _Rb_tree_iterator<value_type> iterator;

@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/57/CTCHeroStats_SetHeroKickPositionForCurrentRegion_0057d990.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header
+NOTE	rebuild/src/compiled/00/57/CTCHeroStats_UpdateOutstandingCrimes_0057d9fd.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header
+NOTE	rebuild/src/compiled/00/57/CTCHeroStats_GetOutstandingFineAndFramesLeft_0057daf5.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header

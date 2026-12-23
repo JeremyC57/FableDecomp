@@ -1,5 +1,5 @@
 // CTCHeroStats::GetOutstandingFineAndFramesLeft(const CCharString& region, long& fine, long& framesLeft) -- after expiring old crimes, the region's total outstanding fine (count times the deed's fine) and the most frames left before any of its crimes is forgotten
-// Leaf: GetOutstandingFineAndFramesLeft
+// Leaf: ?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 //
@@ -32,6 +32,7 @@ class CCharString { public:
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
+#include "stlport/fable_map.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing {
@@ -88,22 +89,6 @@ class CTCHeroOpinionDeedLog { public:
     CDefPointer<const COpinionDeedEffectsDef> PeekPDeedEffectsDef(EOpinionDeedType deedType) const;   // 0x006C5630 Ego_r/FableWin ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z (agentNF16: was GetDeedEffectsDef)
 };
 
-struct MirroredCriminalStatus {
-    long  Crimes[10];                                       // +0x00
-    long  LastTimeSeenByGuard;                              // +0x28
-    long  LastTimeExited;                                   // +0x2C
-    bool  ExitedUsingTeleporter;                            // +0x30
-    float EntrancePosX;                                     // +0x34
-    float EntrancePosY;                                     // +0x38
-    float EntrancePosZ;                                     // +0x3C
-    float EntranceAngle;                                    // +0x40
-};
-struct CCrimeStatusMap {                                    // std::map<CCharString, MirroredCriminalStatus> (retail 0x0C bytes)
-    void* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_compare;
-    MirroredCriminalStatus& operator[](const CCharString& key);  // 0x005812DF
-};
 
 class CWorld { public:
     static long __fastcall GetFrame();                            // 0x0049D870
@@ -116,10 +101,20 @@ protected:
 };
 
 class CTCHeroStats : public CTCBase { public:
+    struct MirroredCriminalStatus {
+        long  Crimes[10];                                       // +0x00
+        long  LastTimeSeenByGuard;                              // +0x28
+        long  LastTimeExited;                                   // +0x2C
+        bool  ExitedUsingTeleporter;                            // +0x30
+        float EntrancePosX;                                     // +0x34
+        float EntrancePosY;                                     // +0x38
+        float EntrancePosZ;                                     // +0x3C
+        float EntranceAngle;                                    // +0x40
+    };
     void*           __vftable;                              // +0x00
     CThing*         ParentThing;                            // +0x04 CTCBase
     unsigned char   _pad_0x08[0x4];
-    CCrimeStatusMap OutstandingCrimes;                      // +0x0C
+    std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0x0C, operator[] 0x005812DF
     void UpdateOutstandingCrimes(const CCharString& region);   // 0x0057D9FD
     void GetOutstandingFineAndFramesLeft(const CCharString& region, long& fine, long& framesLeft);
 };

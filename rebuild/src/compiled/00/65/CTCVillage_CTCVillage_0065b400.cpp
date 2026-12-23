@@ -1,5 +1,6 @@
 // CTCVillage::CTCVillage(CThing* parent) -- village component ctor: CTCBase(parent), cleared frame counters, seventeen empty retail 4-byte lists and the crime set, cleared state flags/frames, the two guard intelligent pointers, then InitialiseSecuritySweeps()
 // Leaf: ??0CTCVillage@@QAE@AAVCThing@@@Z
+// Pick-any: ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ (home 0x004AC8A0) is emitted here but not referenced; the copy is the one the landed 0x0065B598 emits (PK_DEBT).
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCVillage@@QAE@AAVCThing@@@Z).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -60,10 +61,11 @@ typedef std::list<CCountedPointer<CVillageTaskPickCrops> > CCropTaskList; // _Li
 typedef std::list<CCountedPointer<CVillageTaskSecuritySweep> > CSweepTaskList; // _List_base ctor 0x0065F2AF
 typedef std::list<CCountedPointer<CVillageTaskCarryCrate> > CCrateTaskList; // _List_base ctor 0x0065F2CA
 typedef std::list<CIntelligentPointer<CThingMarker> > CMarkerList; // _List_base ctor 0x0065F2E5
-struct CLongSet {                               // set<long> (retail 12 bytes)
-    void* _M_header; long _M_node_count; long _M_key_compare;
-    CLongSet();                                 // 0x005157F0
-};
+#define FABLE_RETAIL_STLP_SET
+#include "stlport/fable_map.h"
+extern template std::set<long>::set();   // 0x005157F0
+extern template std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::~_Rb_tree();   // 0x004AC140
+typedef std::set<long> CLongSet;
 class CVillageDef;
 struct CVillageDefPointer {
     const CVillageDef* Object;

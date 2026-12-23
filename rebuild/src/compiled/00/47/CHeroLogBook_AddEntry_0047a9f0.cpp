@@ -1,5 +1,16 @@
 // CHeroLogBook::AddEntry(CWideString const &,CWideString const &,CWideString const &,CHeroLogBook::CHeroLogBookEntry::ECategory,bool) -- add a unique hero-log entry and notify sound/map interfaces.
 // Leaf: ?AddEntry@CHeroLogBook@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@1@_N@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY   // __uninitialized_copy 0x0047B710, __fastcall
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N   // __uninitialized_fill_n likewise, so that the copy of _M_insert_overflow is 0x0047C140's
+#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE   // copy 0x0047BB90 stays a call, body visible
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -35,55 +46,15 @@
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 
 #pragma auto_inline(off)
-namespace std {
-// Original STLport4.6.2 _tree.c345..421; native47c500/47c720.
-template<class K,class V,class KeyOfValue,class Compare,class A>
-typename _Rb_tree<K,V,KeyOfValue,Compare,A>::iterator
-_Rb_tree<K,V,KeyOfValue,Compare,A>::_M_insert(_Rb_tree_node_base* x0,_Rb_tree_node_base* y0,const V& value,_Rb_tree_node_base* w0) {
-    _Link_type w=(_Link_type)w0,x=(_Link_type)x0,y=(_Link_type)y0,z;
-    if(y==this->_M_header._M_data || (w==0 && (x!=0 || _M_key_compare(KeyOfValue()(value),_S_key(y))))) {
-        z=_M_create_node(value);_S_left(y)=z;
-        if(y==this->_M_header._M_data){_M_root()=z;_M_rightmost()=z;}
-        else if(y==_M_leftmost())_M_leftmost()=z;
-    } else {
-        z=_M_create_node(value);_S_right(y)=z;
-        if(y==_M_rightmost())_M_rightmost()=z;
-    }
-    _S_parent(z)=y;_S_left(z)=0;_S_right(z)=0;
-    _Rb_global_inst::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;
-    return iterator(z);
-}
-template<class K,class V,class KeyOfValue,class Compare,class A>
-pair<_Rb_tree_iterator<V,_Nonconst_traits<V> >,bool>
-_Rb_tree<K,V,KeyOfValue,Compare,A>::insert_unique(const V& value) {
-    _Link_type y=this->_M_header._M_data,x=_M_root();bool comp=true;
-    while(x!=0){y=x;comp=_M_key_compare(KeyOfValue()(value),_S_key(x));x=comp?_S_left(x):_S_right(x);}
-    iterator j=iterator(y);
-    if(comp) {if(j==begin())return pair<iterator,bool>(_M_insert(y,y,value),true);else --j;}
-    if(_M_key_compare(_S_key(j._M_node),KeyOfValue()(value)))return pair<iterator,bool>(_M_insert(x,y,value),true);
-    return pair<iterator,bool>(j,false);
-}
-}
 // Original UnassignString body is inlined by native99b510; NoStrings decrements at99b54c.
 CWideString::~CWideString(){UnassignString();--NoStrings;}
-template<class K,class V,class C,class A> V& std::map<K,V,C,A>::operator[](const K& key) {
-    iterator i=lower_bound(key);
-    if(i==end() || key_comp()(key,i->first))i=insert(i,value_type(key,V()));
-    return i->second;
-}
-template<> __declspec(noinline) void std::__destroy_aux<CHeroLogBook::CHeroLogBookEntry*>(CHeroLogBook::CHeroLogBookEntry* first,CHeroLogBook::CHeroLogBookEntry* last,const std::__false_type&) {
-    for(;first!=last;++first)std::_Destroy(&*first);
-}
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-template<> std::vector<CHeroLogBook::CHeroLogBookEntry>::vector(const std::vector<CHeroLogBook::CHeroLogBookEntry>& other)
- : std::_Vector_base<CHeroLogBook::CHeroLogBookEntry,std::allocator<CHeroLogBook::CHeroLogBookEntry> >(other.size(),other.get_allocator()) {
-    this->_M_finish=std::__uninitialized_copy(other.begin(),other.end(),this->_M_start,std::__false_type());
-}
 template<class C,class I> int __cdecl std::__char_traits_base<C,I>::compare(const C* first,const C* second,size_t count) {
     for(size_t i=0;i<count;++i)if(first[i]!=second[i])return first[i]<second[i]?-1:1;
     return 0;
 }
 #pragma auto_inline(on)
+
 
 void CHeroLogBook::AddEntry(const CWideString& name_tag,const CWideString& abbreviated_name,const CWideString& text_tag,CHeroLogBookEntry::ECategory log_category,bool add_to_map)
 {

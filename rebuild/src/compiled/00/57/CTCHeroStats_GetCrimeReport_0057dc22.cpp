@@ -24,6 +24,7 @@
 #define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING_LONGS
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_LIST
 #include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"

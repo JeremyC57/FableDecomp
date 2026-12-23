@@ -90,6 +90,32 @@ namespace NGlobalConsole { extern long NoMapCellsToLoadPerSuspend; }   // 0x0137
 
 class CSoundThemeDef;
 
+// Pick-any: ??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z. Fidelity: scaffolding, not retail:
+// the shared template's body with T = CDefClassBase, token for token, in the size mode of the landed 0x0042B144, so that this unit's copy equals
+// it (98 bytes; the plain instance here has 108). An `extern template` line and a declared specialization of this member template end VC7.1
+// with C1001; the shared header has size bodies for four other def classes only; without the visible body the row does not match.
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefinitionManager::GetDef<CDefClassBase>(long index, CDefPointer<const CDefClassBase>* out) const
+{
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+
 void CMap::LoadFromFile(CAFile& file, CASuspendableProcess* psuspendable_process)
 {
     CGameDefinitionManager& def_manager = CGameDefinitionManager::Get();

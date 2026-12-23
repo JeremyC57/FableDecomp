@@ -8,6 +8,7 @@
 #define FABLE_RETAIL_CTHINGMANAGER_NPCNAMES
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY   // 0x0052B8B0
 #include "stlport/fable_map.h"
 #include "engine/CThingManager.h"
 void CThingManager::SetNameForThing(unsigned __int64 uid,const CWideString& new_name)

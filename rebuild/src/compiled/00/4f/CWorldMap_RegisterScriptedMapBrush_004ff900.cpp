@@ -1,24 +1,21 @@
-// Leaf: ?CWorldMap_RegisterScriptedMapBrush@@YIXPAVCWorldMap@@HPAVCScriptedMapBrush@@J@Z
-class CScriptedMapBrush;
+// CWorldMap::RegisterScriptedMapBrush(long map, const CScriptedMapBrush& brush) -- remember under the brush's name on which map it stands
+// Leaf: ?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004FF900, 31 bytes, `ret 8`. Name: Ego_r.pdb 0x004D2EC0; its only caller is CMap::CreateScriptedMapBrush 0x00820F80.
+// Callees: CScriptedMapBrush::GetName 0x0082E250, std::map<CCharString, long>::operator[] 0x00519230.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_REGISTERSCRIPTEDMAPBRUSH
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CScriptedMapBrush.h"
+#include "engine/CWorldMap.h"
+extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, emitted by its own unit
 
-// 0x82e250: thiscall-style, ecx = key, returns transformed key in eax
-struct KeyHolder {
-    int transform();
-};
-
-// 0x519230: thiscall, ecx = self, one stack arg, returns void** (slot)
-struct MapSub {
-    void** index(int k);
-};
-
-class CWorldMap { public:
-    char pad[0x14];
-    MapSub sub;
-};
-
-void __fastcall CWorldMap_RegisterScriptedMapBrush(CWorldMap* self, int edx, CScriptedMapBrush* brush, long key)
+void CWorldMap::RegisterScriptedMapBrush(long map, const CScriptedMapBrush& brush)
 {
-    int k = ((KeyHolder*)key)->transform();
-    void** slot = self->sub.index(k);
-    *slot = (void*)brush;
+    LoadedScriptedMapBrushes[brush.GetName()] = map;
 }

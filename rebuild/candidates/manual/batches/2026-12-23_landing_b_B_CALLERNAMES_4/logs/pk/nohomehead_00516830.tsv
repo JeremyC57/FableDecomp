@@ -1,0 +1,14 @@
+??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThingAICreature@@@Z
+??0C2DBoxI@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0iterator@?$CResultList@PBVCThingPhysical@@@@QAE@PAUSNode@1@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_create_node@?$CResultList@PBVCThingPhysical@@@@QAEPAUSNode@1@ABQBVCThingPhysical@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@U21@ABQBVCThingPhysical@@@Z
+?push_back@?$CResultList@PBVCThingPhysical@@@@QAEXABQBVCThingPhysical@@@Z

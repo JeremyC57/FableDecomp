@@ -1,7 +1,7 @@
 // Leaf: ?RegisterTimer@CGameScriptInterface@@UAEJXZ
 #pragma auto_inline(off)
 #include <cstddef>
-#include <map>
+#include "stlport/fable_map.h"
 
 namespace NUISystem
 {
@@ -44,12 +44,12 @@ struct CGameScriptInterface_TimerMapOverlay
 struct CGameScriptInterface_TimerStdMapOverlay
 {
     char pad_00[0x3C];
-    std::map<NUISystem::CManager::EUsedKeys, long> timerMap;
+    std::map<long, long> timerMap;
 };
 
 long CGameScriptInterface::RegisterTimer()
 {
-    typedef std::map<NUISystem::CManager::EUsedKeys, long> Map;
+    typedef std::map<long, long> Map;
     Map* const pMap =
         reinterpret_cast<Map*>(reinterpret_cast<char*>(this) + 0x3C);
 
@@ -93,7 +93,6 @@ long CGameScriptInterface::RegisterTimer()
         }
     }
 
-    const long nextKey = highestUsedKey + 1;
-    (*pMap)[static_cast<NUISystem::CManager::EUsedKeys>(nextKey)] = 0;
-    return nextKey;
+    (*pMap)[highestUsedKey + 1] = 0;
+    return highestUsedKey + 1;
 }

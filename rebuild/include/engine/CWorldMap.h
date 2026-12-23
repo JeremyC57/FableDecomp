@@ -41,6 +41,11 @@ public:
     // FableWin 01C83300 and the call at 00642B3F both take the three-component position.
     C3DVector ConvertLocalCoordsToWorldMapCoords(long map, const C3DVector& pos) const;
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_REGISTERSCRIPTEDMAPBRUSH
+    // Opt-in (row 0x004FF900): Ego_r.pdb ?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z; its caller is CMap::CreateScriptedMapBrush
+    // 0x00820F80. Declaration only: no layout change.
+    void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_SETREGIONSASCONNECTED
     // Opt-in (NF433, row 0x0088E3D0 CGameScriptInterface::MiniMapAllowRouteBetweenRegions): Ego_r.pdb / FableWin.pdb
     // ?SetRegionsAsConnectedInGraph@CWorldMap@@QAEXABVCCharString@@0_N@Z, out of line in retail at 0x004FC970 (the row's call on

@@ -15,8 +15,17 @@
 //   one condition `!(work || live) || size < (work ? WorkSpaces : LiveSpaces)` guarding the best test (that nesting is what puts the
 //   map in edi and the def in esi as retail); `!best ||` short-circuits into the two operator[] sizes (0x0051BF90, already bound
 //   from 0x00502B00 with the same spelling).
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base 0x004AB4F0 stays a call, body visible
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // the unused copies of Release 0x00485033 and the destructor 0x0048550C equal their homes
 #include "engine/CParentDefClassBase.h"
 #include "engine/CDefPointer.h"
 #include "stlport/fable_map.h"
@@ -36,18 +45,6 @@ public:
     CDefPointer<const CSimBuildingDef> PeekPSimDefinition() const;  // 0x0082D2D0
 };
 class CThingAICreature;
-// STLport 4.6 _map.h map::operator[] (retail's out-of-line COMDAT 0x0051BF90 for this map), same-TU body under auto_inline(off).
-namespace std {
-#pragma auto_inline(off)
-template <class K, class V, class C, class A> __declspec(noinline) V& map<K, V, C, A>::operator[](const K& __k)
-{
-    iterator __i = lower_bound(__k);
-    if (__i == end() || key_comp()(__k, (*__i).first))
-        __i = insert(__i, value_type(__k, V()));
-    return (*__i).second;
-}
-#pragma auto_inline(on)
-}
 enum ESimBuildingProperty { };                                      // flag values unused here
 
 CThingBuilding* __fastcall GetRelevantBuilding(

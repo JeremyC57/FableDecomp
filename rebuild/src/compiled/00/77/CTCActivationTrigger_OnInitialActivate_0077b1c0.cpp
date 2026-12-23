@@ -1,5 +1,5 @@
 // CTCActivationTrigger::OnInitialActivate() -- when a receptor UID is set, look the receptor thing up by UID, take its activation-receptor component (interface 0x65) when present, and register this trigger with the receptor
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCActivationTrigger@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0077B1C0, length 97 bytes (+15 int3 padding). Vtable slot 6 of CTCActivationTrigger
 // (0x0123BBAC; catalog "vfunc_6"; slot 6 is the CTCBase OnInitialActivate slot, as CTCFlammable 0x00780D20).
@@ -23,7 +23,7 @@ class CThingManager { public:
 class CTCActivationTrigger;
 class CTCActivationReceptorBase {
 public:
-    void RegisterTrigger(CTCActivationTrigger* trigger);   // 0x007F7810
+    void AddTrigger(CTCActivationTrigger& trigger);   // 0x007F7810
 };
 
 class CTCBase {
@@ -48,6 +48,6 @@ void CTCActivationTrigger::OnInitialActivate()
     if (ReceptorUID > 0) {
         CThing* receptor = GetThingManager().GetPThingWithUID(ReceptorUID);
         receptor->GetTC(TCI_ACTIVATION_RECEPTOR, &PTCReceptor);
-        PTCReceptor->RegisterTrigger(this);
+        PTCReceptor->AddTrigger(*this);
     }
 }

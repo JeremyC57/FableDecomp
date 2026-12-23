@@ -1,0 +1,14 @@
+??0?$_List_base@PAVCThingAICreature@@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@1@@Z
+??0?$_STLP_alloc_proxy@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@1@PAU?$_List_node@PAVCThingAICreature@@@1@@Z
+??0?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+??0?$list@PAVCThingAICreature@@@std@@QAE@ABV01@@Z
+??0_List_const_iterator@std@@QAE@PAU_List_node_base@1@@Z
+??0_List_iterator@std@@QAE@ABU01@@Z
+??0_List_iterator@std@@QAE@PAU_List_node_base@1@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAEPAU?$_List_node@PAVCThingAICreature@@@2@I@Z
+?begin@?$list@PAVCThingAICreature@@@std@@QAE?AU_List_iterator@2@XZ
+?begin@?$list@PAVCThingAICreature@@@std@@QBE?AU_List_const_iterator@2@XZ
+?end@?$list@PAVCThingAICreature@@@std@@QBE?AU_List_const_iterator@2@XZ
+?get_allocator@?$list@PAVCThingAICreature@@@std@@QBE?AV?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@2@XZ
+?insert@?$list@PAVCThingAICreature@@@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1@Z

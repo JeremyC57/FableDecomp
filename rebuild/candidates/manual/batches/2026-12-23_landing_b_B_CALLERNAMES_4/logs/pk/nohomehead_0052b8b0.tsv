@@ -1,0 +1,17 @@
+??0?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@QAE@AB_KABU?$pair@VCCharString@@VCWideString@@@@@Z
+??0?$pair@VCCharString@@VCWideString@@@@QAE@ABU0@@Z
+??0?$pair@VCCharString@@VCWideString@@@@QAE@XZ
+??0_Rb_tree_iterator@@QAE@ABU0@@Z
+??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+??1?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@QAE@XZ
+??1?$pair@VCCharString@@VCWideString@@@@QAE@XZ
+??8_Rb_tree_iterator@@QBE_NABU0@@Z
+??D_Rb_tree_iterator@@QBEAAU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@XZ
+??R?$less@_K@@QBE_NAB_K0@Z
+?end@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@XZ
+?end@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@XZ
+?insert@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@U2@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@@Z
+?key_comp@CNPCNameMap@@QBE?AU?$less@_K@@XZ
+?key_comp@CNPCNameTree@@QBE?AU?$less@_K@@XZ
+?lower_bound@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@AB_K@Z
+?lower_bound@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@AB_K@Z

@@ -1,0 +1,15 @@
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CThingFilter_AICreatureHasProperty@@QAE@K@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??D?$scoped_ptr@VCPlayerManager@@@boost@@QBEAAVCPlayerManager@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+?AddFloat@CGameEvent@@QAEXM@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+?IsDead@CThing@@QBE_NXZ
+?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ
+?SetPlayer@CGameEvent@@QAEXJ@Z
+?StatGetType@CThingAICreature@@SIJXZ
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ

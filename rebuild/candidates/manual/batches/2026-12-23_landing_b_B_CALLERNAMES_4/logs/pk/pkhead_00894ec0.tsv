@@ -1,0 +1,12 @@
+# leaf ?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CThingFilter_HasDefName@@QAE@ABVCCharString@@@Z
+NEQ	NEQ	008ac5d0	a,b,c	strong	19	129	y	y	??$GetAllThings@VCThingDeadCreature@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+NEQ	NEQ	004acd70	a,b,c	strong	24	133	y	y	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+NEQ	NEQ	008ac660	a,b	strong	24	146	y	y	??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefName@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefName@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+NEQ	NEQ	008ac700	a,b	strong	24	146	y	y	??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingFilter_HasDefName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ

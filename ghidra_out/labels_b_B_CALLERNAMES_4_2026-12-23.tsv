@@ -1,0 +1,41 @@
+address	name	evidence
+004a9da0	CThingSearchTools::GetPBestThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InRegion>, CThingCompare_Nearest, CThing>	Ego_r.pdb and FableWin.pdb
+004a9e50	CThingSearchTools::GetPBestThing<CFilter_Bind3<CThingFilter_HasTC, CThingFilter_InRegion, CThingFilter_IsRegionEntranceActive>, CThingCompare_Nearest, CThing>	Ego_r.pdb and FableWin.pdb
+004acd70	CThingSearchTools::GetAllThings<CThing, std::list<CThing*>, CThingFilter_HasTC>	Ego_r.pdb and FableWin.pdb
+004acf90	CThingSearchTools::GetAllThings<CThingAICreature, std::list<CThingAICreature*>, CThingFilter_HasTC>	Ego_r.pdb and FableWin.pdb
+00516830	CThingSearchTools::GetAllLeafThings<CThingAICreature, std::list<CThingPhysical const*>, CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest, CThingFilter_OverlappingArea>>	Ego_r.pdb and FableWin.pdb
+006156e0	CThingSearchTools::GetPFirstLeafThing<CThingFilter_HasTC, CThingMarker>	Ego_r.pdb and FableWin.pdb
+00615750	CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>, CThing>	Ego_r.pdb and FableWin.pdb
+00617b20	CThingSearchTools::GetAllThings<CThingCreatureBase, std::list<CThingCreatureBase const*>, std::const_mem_fun_ref_t<bool, CThingCreatureBase>>	Ego_r.pdb and FableWin.pdb
+008ac5d0	CThingSearchTools::GetAllThings<CThingDeadCreature, std::list<CThing*>, CThingFilter_None>	Ego_r.pdb and FableWin.pdb
+0042dae0	CDefClassInit::CDefClassInit	FableWin.pdb (one PDB)
+0053c7ef	std::vector<bool>::erase	the shared STLport instance on the element type of its callers
+00443540	CCountedPointer<NPlayerGui::CDrawCombatMultiplier>::DeleteData	FableWin.pdb (one PDB)
+00614a10	std::_Rb_tree<long, long, std::_Identity<long>>::_M_find<long>	the shared STLport instance on the element type of its callers
+005157f0	std::set<long>::set	FableWin.pdb (one PDB)
+0047cb50	std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry>>::operator[]	Ego_r.pdb and FableWin.pdb
+0051bf90	std::map<CThingBuilding*, std::list<CThingAICreature*>>::operator[]	Ego_r.pdb and FableWin.pdb
+0052b8b0	std::map<unsigned __int64, std::pair<CCharString, CWideString>>::operator[]	Ego_r.pdb and FableWin.pdb
+005812df	std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>::operator[]	Ego_r.pdb and FableWin.pdb
+00517130	std::list<CIntelligentPointer<CThingAICreature>>::_M_insert_dispatch<std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature>>>>	the shared STLport instance on the element type of its callers
+00517590	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>::pair	the shared STLport instance on the element type of its callers
+0050f850	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>::operator++	the shared STLport instance on the element type of its callers
+0050e0b0	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>::operator--	the shared STLport instance on the element type of its callers
+0047c500	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>::_M_insert	the shared STLport instance on the element type of its callers
+00619950	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>::_M_clone_node	the shared STLport instance on the element type of its callers
+00a37800	std::list<CClass*>::_M_insert_dispatch<std::_List_iterator<CClass*, std::_Const_traits<CClass*>>>	the shared STLport instance on the element type of its callers
+00a37940	std::list<CClass*>::operator=	FableWin.pdb (one PDB)
+00516f10	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>::`scalar deleting destructor'	FableWin.pdb (one PDB)
+0051a2f0	std::map<CThingBuilding*, std::list<CThingAICreature*>>::erase	the shared STLport instance of map::erase(iterator); called by AddToWorkBuildingList 0x005003E0 and by 0x00500490; 0x00519560 is the erase of the tree
+00519560	std::_Rb_tree<CThingBuilding*, std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>::erase	the shared STLport instance on the element type of its callers
+005003e0	global::AddToWorkBuildingList	Ego_r.pdb and FableWin.pdb
+0047c800	std::__destroy_aux<CHeroLogBook::CQuestDesc*>	the shared STLport instance on the element type of its callers
+0047cde0	std::vector<CHeroLogBook::CQuestDesc>::push_back	Ego_r.pdb and FableWin.pdb
+0047ccd0	std::vector<CHeroLogBook::CQuestDesc>::_M_insert_overflow	the shared STLport instance on the element type of its callers
+00401490	_global::GFStringsAreEqual	Ego_r.pdb and FableWin.pdb; bound by CManager::Action 0x0041E6D3
+0042b144	CDefinitionManager::GetDef<CDefClassBase>	FableWin.pdb; called by CManager::Action 0x0041E6D3
+0041c830	std::_Rb_tree_base_iterator::operator!=	shared STLport member; called by CManager::Action 0x0041E6D3
+00519230	std::map<CCharString, long>::operator[]	FableWin.pdb has the instance under this name; fifteen callers
+004ff900	CWorldMap::RegisterScriptedMapBrush	Ego_r.pdb and FableWin.pdb; the only caller is CMap::CreateScriptedMapBrush 0x00820F80
+007f7810	CTCActivationReceptorBase::AddTrigger	Ego_r.pdb and FableWin.pdb; the caller 0x0077B1C0 passes itself as the trigger
+0082e250	CScriptedMapBrush::GetName	Ego_r.pdb and FableWin.pdb; BrushName is at +0x48

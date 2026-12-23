@@ -1,0 +1,8 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0041c820	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0042aab3	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+0057a2d0	?ceil@@YAMM@Z
+0057ed6c	??0?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@QAE@ABVCCharString@@ABUMirroredCriminalStatus@CTCHeroStats@@@Z
+005812df	??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z

@@ -67,6 +67,11 @@ public:
     void SetThingToMove(unsigned __int64,const C3DVector&,const C3DAngles&);
     void SetThingToDelete(unsigned __int64);
     void SetThingToAdd(unsigned __int64);
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
+    // Opt-in (row 0x004FF900 CWorldMap::RegisterScriptedMapBrush): Ego_r.pdb ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ, out of line in retail
+    // (0x0082E250). Declaration only: no layout change.
+    const CCharString& GetName() const;                         // 0x0082E250
+#endif
 #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
     // FIX1 opt-in: Ego_r.pdb ?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z (retail 0x0082E3D0; caller 0x008203A0 binds it).
     unsigned char GetThemeBlend(long,long,unsigned long) const;

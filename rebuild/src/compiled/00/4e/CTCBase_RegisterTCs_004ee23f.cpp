@@ -49,7 +49,9 @@
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x004E3526 is called out of line
 #include "engine/CTCBase.h"
 #include "engine/CGameDefinitionManager.h"
-#include "engine/CDefClassInit.h"
+#pragma optimize("", on)
+#include "engine/CDefClassInit.h"   // its constructor 0x0042DAE0 is speed code
+#pragma optimize("s", on)
 #include "engine/NHitLocations_CHitLocation.h"
 
 class CThing;

@@ -40,7 +40,8 @@ template <class T, class Traits> struct _List_iterator {
     _List_iterator(_List_node_base* x) : _M_node(x) { }
     _List_iterator(const iterator& x) : _M_node(x._M_node) { }      // the non-const iterator's user copy ctor
 };
-template <class T> class list {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class list {
 public:
     typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
     typedef _List_iterator<T, _Const_traits<T> >    const_iterator;

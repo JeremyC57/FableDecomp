@@ -1,0 +1,27 @@
+# leaf ?GetCrimeReport@CTCHeroStats@@QAEXABVCCharString@@AAVCWideString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	y	_ceilf
+NEQ	NEQ	0057a2d0	a,b	pickany	18	19	y	y	?ceil@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?StatGetInterfaceType@CTCHeroOpinionDeedLog@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@J@std@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NEQ	NEQ	0040f020	a,a2,b	pickany	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	y	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	00410de0	a,a2,b,c	pickany	34	63	y	y	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroOpinionDeedLog@@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NPAPAVCTCHeroOpinionDeedLog@@@Z
+EQ	EQ	0057daf5	a,b,c	strong	301	301	y	y	?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z

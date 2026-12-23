@@ -1,0 +1,13 @@
+0043f9b0	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z
+00440260	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00440d70	?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z
+004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+004a9760	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+004aa610	??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+004ac0f0	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+004ad520	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+005943a2	??$GetTC@VCTCBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBase@@@Z
+006a2ba0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080dec0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080e1a0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+00a01c50	??_GCBaseIntelligentPointer@@UAEPAXI@Z

@@ -1,0 +1,4 @@
+?_M_create_node@CBrushList@@QAEPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+?back@CBrushList@@QAEAAVCScriptedMapBrush@@XZ
+?insert@CBrushList@@QAEXPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+?push_back@CBrushList@@QAEXABVCScriptedMapBrush@@@Z

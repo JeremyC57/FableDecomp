@@ -1,0 +1,16 @@
+selection	2	2	same
+size	178	178	same
+value	0	0	same
+bytes	98bedb1b5a1c3a982f1004c23539c052ee818fad	98bedb1b5a1c3a982f1004c23539c052ee818fad	same
+relocs	10	10	same
+  reloc	+e	type 20	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U?$_Select1st@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@AB_K@Z
+  reloc	+32	type 20	??0CCharString@@QAE@XZ
+  reloc	+3b	type 20	??0CWideString@@QAE@XZ
+  reloc	+56	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+64	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+7a	type 20	?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U?$_Select1st@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@2@U32@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@2@@Z
+  reloc	+87	type 20	??1CWideString@@QAE@XZ
+  reloc	+90	type 20	??1CCharString@@QAE@XZ
+  reloc	+99	type 20	??1CWideString@@QAE@XZ
+  reloc	+a2	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_copy@PAVCQuestDesc@CHeroLogBook@@PAV12@@std@@YIPAVCQuestDesc@CHeroLogBook@@PAV12@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0047bde0	c	pickany	49	49	n	n	??0CQuestDesc@CHeroLogBook@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z

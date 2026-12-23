@@ -1,0 +1,12 @@
+??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingBuilding@@@Z
+??0iterator@?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_create_node@?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAEPAU?$_List_node@PBVCThingBuilding@@@2@ABQBVCThingBuilding@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE?AUiterator@12@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE?AUiterator@12@U312@ABQBVCThingBuilding@@@Z
+?push_back@?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAEXABQBVCThingBuilding@@@Z

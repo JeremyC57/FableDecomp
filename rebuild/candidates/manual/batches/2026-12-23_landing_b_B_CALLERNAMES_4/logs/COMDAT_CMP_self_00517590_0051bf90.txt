@@ -1,0 +1,8 @@
+selection	2	2	same
+size	73	73	same
+value	0	0	same
+bytes	e2966e9e1138db10ad99e9d5f5ccb7f988a55827	e2966e9e1138db10ad99e9d5f5ccb7f988a55827	same
+relocs	2	2	same
+  reloc	+19	type 20	_malloc
+  reloc	+3d	type 20	??$_M_insert_dispatch@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@std@@@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@1@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@1@1ABU__false_type@1@@Z
+IDENTICAL

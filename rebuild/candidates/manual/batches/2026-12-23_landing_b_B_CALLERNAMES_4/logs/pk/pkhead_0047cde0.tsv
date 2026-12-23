@@ -1,0 +1,5 @@
+# leaf ?push_back@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXABVCQuestDesc@CHeroLogBook@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0047bde0	c	pickany	49	49	n	n	??0CQuestDesc@CHeroLogBook@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z

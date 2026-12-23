@@ -1,0 +1,18 @@
+# leaf ??ACNPCNameMap@@QAEAAU?$pair@VCCharString@@VCWideString@@@@AB_K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0_Rb_tree_iterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_Rb_tree_iterator@@QBEAAU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8_Rb_tree_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?lower_bound@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@CNPCNameTree@@QBE?AU?$less@_K@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?lower_bound@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?insert@CNPCNameMap@@QAE?AU_Rb_tree_iterator@@U2@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@CNPCNameMap@@QBE?AU?$less@_K@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$pair@VCCharString@@VCWideString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$pair@VCCharString@@VCWideString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??R?$less@_K@@QBE_NAB_K0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0?$pair@VCCharString@@VCWideString@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@QAE@AB_KABU?$pair@VCCharString@@VCWideString@@@@@Z

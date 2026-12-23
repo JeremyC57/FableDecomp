@@ -8,7 +8,7 @@
 // the vector copy constructor); the node goes left when y is the header, or (w null) when x is set or v's key orders
 // before y's (signed `jl`: the enum key). Speed TU (the CHeroLogBook module, map CHeroLogBook::LogEntries).
 // Label correction: catalog "ListNode_Insert" is a guess.
-// Leaf: ?_M_insert@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@2@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@0@Z
 #include <new>
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
 
@@ -29,12 +29,16 @@ public:
 };
 
 namespace std {
+template <class _Tp> class allocator;
+template <class _Tp> struct less;
+template <class _Pair> struct _Select1st;
+template <class _Tp> struct _Nonconst_traits;
 template <class _Value, class _Tp> class _STLP_alloc_proxy {
 public:
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     _Tp* _M_start;                                          // +0x00
     _Tp* _M_finish;                                         // +0x04
@@ -62,17 +66,17 @@ template <class _Dummy> struct _Rb_global {
     static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);   // 0x0042971D
 };
 
-template <class _Value> struct _Rb_tree_iterator {
+template <class _Value, class _Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }   // user ctor: returned through a hidden pointer
 };
 
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
-template <class _Key, class _Value> class _Rb_tree {
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree {
 public:
     typedef _Rb_tree_node<_Value>* _Link_type;
-    typedef _Rb_tree_iterator<_Value> iterator;
+    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
 
     _STLP_alloc_proxy<_Link_type, _Rb_tree_node<_Value> > _M_header;   // +0x00
     unsigned int _M_node_count;                                         // +0x04
@@ -89,9 +93,9 @@ private:
                        _Rb_tree_node_base* __w = 0);
 };
 
-template <class _Key, class _Value>
-typename _Rb_tree<_Key, _Value>::iterator
-_Rb_tree<_Key, _Value>::_M_insert(_Rb_tree_node_base* __x_, _Rb_tree_node_base* __y_, const _Value& __v,
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_insert(_Rb_tree_node_base* __x_, _Rb_tree_node_base* __y_, const _Value& __v,
                                   _Rb_tree_node_base* __w_)
 {
     _Link_type __w = (_Link_type)__w_;
@@ -125,7 +129,8 @@ _Rb_tree<_Key, _Value>::_M_insert(_Rb_tree_node_base* __x_, _Rb_tree_node_base* 
 }
 
 typedef pair<const CHeroLogBook::CHeroLogBookEntry::ECategory, vector<CHeroLogBook::CHeroLogBookEntry> > _LogValue;
-template _Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, _LogValue>::iterator
-_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, _LogValue>::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*,
+typedef _Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, _LogValue, _Select1st<_LogValue>, less<CHeroLogBook::CHeroLogBookEntry::ECategory>, allocator<_LogValue> > _LogTree;
+template _LogTree::iterator
+_LogTree::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*,
                                                                            const _LogValue&, _Rb_tree_node_base*);
 }

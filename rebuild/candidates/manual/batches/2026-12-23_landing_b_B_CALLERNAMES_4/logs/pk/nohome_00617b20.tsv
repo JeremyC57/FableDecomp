@@ -1,0 +1,15 @@
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@PBVCThingCreatureBase@@U?$_Nonconst_traits@PBVCThingCreatureBase@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+??R?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@std@@QBE_NABVCThingCreatureBase@@@Z
+?GetTypeFlags@CThing@@QBEKXZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThingCreatureBase@@SIKXZ
+?_M_create_node@?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAU?$_List_node@PBVCThingCreatureBase@@@2@ABQBVCThingCreatureBase@@@Z
+?allocate@?$allocator@U?$_List_node@PBVCThingCreatureBase@@@std@@@std@@QAEPAU?$_List_node@PBVCThingCreatureBase@@@2@IPBX@Z
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingCreatureBase@@U?$_Nonconst_traits@PBVCThingCreatureBase@@@std@@@2@XZ
+?insert@?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingCreatureBase@@U?$_Nonconst_traits@PBVCThingCreatureBase@@@std@@@2@U32@ABQBVCThingCreatureBase@@@Z
+?push_back@?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z

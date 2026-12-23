@@ -1,0 +1,7 @@
+??$GetTC@VCTCCreatureGenerator@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureGenerator@@@Z
+??0C2DBoxI@@QAE@ABV0@@Z
+?GetTypeFlags@CThing@@QBEKXZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThing@@SIKXZ
+??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@QBE_NABVCThing@@@Z
+??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThingAICreature@@@Z

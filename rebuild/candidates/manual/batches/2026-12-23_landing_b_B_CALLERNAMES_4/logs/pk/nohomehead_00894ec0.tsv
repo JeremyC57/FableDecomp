@@ -1,0 +1,7 @@
+??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??0CThingFilter_HasDefName@@QAE@ABVCCharString@@@Z
+??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??1CThingFilter_HasDefName@@QAE@XZ
+?IsDead@CThing@@QBE_NXZ
+?clear@?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXXZ

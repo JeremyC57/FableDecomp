@@ -109,6 +109,7 @@
 #include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CDisplayEngine.h"
 #include "stlport/fable_map.h"
+extern template std::set<long>::set();   // 0x005157F0
 // The copies this file shows of the Tattoos vector helpers take the bodies of their size-mode homes.
 #pragma optimize("", on)
 #define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	af2bdc3cea95b18a5f72c39a80da791486f3b366	af2bdc3cea95b18a5f72c39a80da791486f3b366	same
+relocs	2	2	same
+  reloc	+7	type 20	??1?$_List_base@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+  reloc	+14	type 20	??3@YAXPAX@Z
+IDENTICAL

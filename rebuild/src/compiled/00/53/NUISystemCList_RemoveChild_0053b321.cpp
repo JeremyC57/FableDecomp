@@ -50,6 +50,7 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE   // 0x00405BA0
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
@@ -60,6 +61,9 @@
 #include "engine/NUISystem_CDeletion.h"
 #include "engine/NUISystem_CListArrow.h"
 #include "stlport/fable_algorithm.h"
+
+extern template bool* std::vector<bool>::erase(bool*);                                                   // 0x0053C7EF
+extern template NUISystem::CComponent** std::vector<NUISystem::CComponent*>::erase(NUISystem::CComponent**);   // 0x00485468
 
 namespace NUISystem {
 

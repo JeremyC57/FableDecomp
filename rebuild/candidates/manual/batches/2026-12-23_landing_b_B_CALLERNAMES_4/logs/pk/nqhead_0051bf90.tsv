@@ -1,0 +1,3 @@
+004ab4f0	??1?$list@PAVCThingAICreature@@@std@@QAE@XZ
+00513b60	?_M_insert_dispatch@?$list@PAVCThingAICreature@@@std@@QAEXU?$_List_iterator@PAVCThingAICreature@@U?$_Nonconst_traits@PAVCThingAICreature@@@std@@@2@U?$_List_iterator@PAVCThingAICreature@@U?$_Const_traits@PAVCThingAICreature@@@std@@@2@1ABU__false_type@2@@Z
+0051b1e0	?insert_unique@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@U32@ABU?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@2@@Z

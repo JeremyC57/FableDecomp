@@ -63,6 +63,12 @@ public:
     unsigned char _pad_0x21[0x3];                            // +0x21
     unsigned long FramesAfterActivationToDeactivate;         // +0x24
     unsigned long FrameAtLastActivation;                     // +0x28
+#ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
+// Opt-in (row 0x007F7810): Ego_r.pdb / FableWin.pdb ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z; CTCActivationTrigger::OnInitialActivate
+// 0x0077B1C0 calls it with the trigger. Declaration only: no layout change.
+public:
+    void AddTrigger(class CTCActivationTrigger& trigger);                 // 0x007F7810
+#endif // FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
 #ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_REMOVETRIGGER
 // agentFAM05 (2026-11-11): Ego_r.pdb / FableWin.pdb ?RemoveTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z, out of line at
 // 0x007F7750 (CTCActivationTrigger::OnKill 0x0077B0B0 calls it with the trigger). Declaration only: no layout change.

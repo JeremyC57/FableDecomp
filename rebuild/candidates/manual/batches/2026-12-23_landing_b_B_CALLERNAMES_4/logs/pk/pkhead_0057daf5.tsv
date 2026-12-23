@@ -1,0 +1,12 @@
+# leaf ?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasTC@CThing@@QAE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@COpinionDeedEffectsDef@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$Max@J@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NEQ	NEQ	0040f020	a,b	pickany	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z

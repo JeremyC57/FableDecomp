@@ -1,0 +1,9 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	2e345a68de448f5767d73e9226a8e37948c8be7c	2e345a68de448f5767d73e9226a8e37948c8be7c	same
+relocs	3	3	same
+  reloc	+18	type 20	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+  reloc	+25	type 20	??1?$_List_base@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+  reloc	+2f	type 20	_free
+IDENTICAL

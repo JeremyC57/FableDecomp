@@ -7,8 +7,8 @@
 // men_shuffled copy and the house-loop SetHomeBuilding calls out of line, as retail.
 // Inferred: FableWin's four message-only DoErrorMessage arms (lines 4608 / 4613 / 4620 / 4898: no condition string) are spelled
 // FABLE_RETAIL_ASSERT(!"<message>") (a constant-false dead arm). Their IL counts toward the caller size above; no bytes.
-// Shared helper texts defined in this TU (same-TU COMDAT / strong copies, see NOTES): GetRelevantBuilding 0x005029A0, AddToWorkBuildingList
-// 0x005003E0, AddToRelevantBuilding 0x00502B00, CreateRelevantPersonAndUpdateStats 0x004FF750 (FableWin form: village->GetParentThing()),
+// Shared helper texts defined in this TU (same-TU COMDAT / strong copies, see NOTES): AddToRelevantBuilding 0x00502B00,
+// CreateRelevantPersonAndUpdateStats 0x004FF750 (FableWin form: village->GetParentThing()),
 // STLport random_shuffle 0x005131D0 / 0x00513210 / 0x00513270 and __find 0x00511BF0.
 // Pick-any: the STLport opt-ins STLP_TREE_ERASE_BODY + STLP_TREE_POSTINC (range erase 0x0051AF80), STLP_TREE_INSERT_UNIQUE_HINT_BODY +
 // STLP_MAP_ORIGINAL_INSERT_BODY (map::operator[] 0x0051BF90) and STLP_RB_GLOBAL_{IN,DE}CREMENT_SIZE_BODY (0x004292C0) make every emitted
@@ -16,12 +16,14 @@
 // Pick-any: debt -- the vftable-only ??_G of CIntelligentPointer<CThingAICreature> is emitted /O2 here; its retail owner 0x004D6931 comes
 // from a size-optimised TU (`pop ecx`), so it differs by that one cleanup; every /O2 TU that constructs that pointer emits the same copy.
 // Leaf: ?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // the unused copies of Release 0x00485033 and the destructor 0x0048550C equal their homes
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_STLP_FIND_IF_INPUT
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -68,6 +70,7 @@
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_CWORLDMAP_POPULATE
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE     // the tree find 0x00513420, STLport member template
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_ERASE
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
@@ -222,41 +225,14 @@ inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBu
 inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
 
 typedef std::map<CThingBuilding*, std::list<CThingAICreature*> > CBuildingCreatureMap;
-// 0x005029A0 (same TU; text = the landed row global_GetRelevantBuilding_005029a0.cpp on the shared headers): the building of the
-// wanted kind with room left and the fewest occupants.
+// 0x005029A0 (same TU in retail; defined in its own row global_GetRelevantBuilding_005029a0.cpp, only declared here: one definition in the link):
+// the building of the wanted kind with room left and the fewest occupants.
 CThingBuilding* __fastcall GetRelevantBuilding(
-    std::map<CThingBuilding*, std::list<CThingAICreature*> >& buildings, ESimBuildingProperty property, bool work, bool live)
-{
-    CThingBuilding* best = 0;
-    std::map<CThingBuilding*, std::list<CThingAICreature*> >::iterator end = buildings.end();
-    for (std::map<CThingBuilding*, std::list<CThingAICreature*> >::iterator it = buildings.begin(); it != end; ++it)
-    {
-        CDefPointer<const CSimBuildingDef> def = it->first->PeekPSimDefinition();
-        if (!def.IsNull() && (def->Property & property))
-        {
-            if (!(work || live) || it->second.size() < (work ? def->WorkSpaces : def->LiveSpaces))
-            {
-                if (!best || buildings[it->first].size() < buildings[best].size())
-                    best = it->first;
-            }
-        }
-    }
-    return best;
-}
-// 0x005003E0 (same TU; text = the landed row global_AddToWorkBuildingList_005003e0.cpp on the shared headers): register a worker
-// with its work building, or drop a full building from the map.
+    std::map<CThingBuilding*, std::list<CThingAICreature*> >& buildings, ESimBuildingProperty property, bool work, bool live);
+// 0x005003E0 (same TU in retail; defined in its own row global_AddToWorkBuildingList_005003e0.cpp, only declared here: one definition in the link):
+// register a worker with its work building, or drop a full building from the map.
 void __fastcall AddToWorkBuildingList(CThingAICreature* creature,
-    std::map<CThingBuilding*, std::list<CThingAICreature*> >& buildings, CThingBuilding* building)
-{
-    std::map<CThingBuilding*, std::list<CThingAICreature*> >::iterator it = buildings.find(building);
-    CDefPointer<const CSimBuildingDef> def = it->first->PeekPSimDefinition();
-    if (!def.IsNull()) {
-        if (it->second.size() + 1 < (unsigned int)def->WorkSpaces)
-            it->second.push_back(creature);
-        else
-            buildings.erase(it);
-    }
-}
+    std::map<CThingBuilding*, std::list<CThingAICreature*> >& buildings, CThingBuilding* building);
 // 0x00502B00 (same TU, defined above the row in retail; text = the landed row global_AddToRelevantBuilding_00502b00.cpp on the shared
 // headers): give a villager a home. Its body is visible here so that VC7.1 sees it keeps neither the map nor the vector.
 void __fastcall AddToRelevantBuilding(CThingAICreature* creature,

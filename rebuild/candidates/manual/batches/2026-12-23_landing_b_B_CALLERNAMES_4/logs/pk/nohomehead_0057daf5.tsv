@@ -1,0 +1,10 @@
+??$Max@J@@YAABJABJ0@Z
+??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QAE_NJ@Z
+?ReleaseTemporary@COpinionDeedEffectsDef@@QBEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

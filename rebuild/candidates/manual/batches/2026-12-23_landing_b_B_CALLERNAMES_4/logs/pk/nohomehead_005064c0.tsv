@@ -1,0 +1,16 @@
+??$GetTC@VCTCVillage@@@CThing@@QAE_NPAPAVCTCVillage@@@Z
+??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??0?$allocator@J@std@@QAE@XZ
+??0?$allocator@PAVCThing@@@std@@QAE@XZ
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ
+?clear@?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXXZ
+?end@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@XZ
+?push_back@?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ

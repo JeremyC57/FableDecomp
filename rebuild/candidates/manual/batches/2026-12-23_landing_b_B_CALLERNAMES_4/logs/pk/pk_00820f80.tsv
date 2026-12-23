@@ -1,0 +1,6 @@
+# leaf ?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?_M_create_node@CBrushList@@QAEPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?insert@CBrushList@@QAEXPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?push_back@CBrushList@@QAEXABVCScriptedMapBrush@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@CBrushList@@QAEAAVCScriptedMapBrush@@XZ

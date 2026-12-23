@@ -1,0 +1,3 @@
+?_M_create_node@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@IAEPAU?$_List_node@PAVCClass@@@2@ABQAVCClass@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCClass@@@std@@@std@@QAEPAU?$_List_node@PAVCClass@@@2@IPBX@Z
+?insert@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE?AU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@2@U32@ABQAVCClass@@@Z

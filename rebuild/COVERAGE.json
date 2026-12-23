@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:13:47+00:00",
+  "generated_at": "2026-12-23T22:37:22+00:00",
   "catalog_functions": 49568,
   "manifest_rows": 57097,
   "modules": 3433,
@@ -43,8 +43,8 @@
   "landed_interior_of_parent": 35,
   "landed_interior_of_parent_known": 35,
   "landed_interior_of_parent_original": 33,
-  "landed_genuine": 58104,
-  "landed_retail_asm": 357,
+  "landed_genuine": 58105,
+  "landed_retail_asm": 356,
   "landed_toolchain_library": 498,
   "landed_asm_bake": 0,
   "landed_library_source": 8,

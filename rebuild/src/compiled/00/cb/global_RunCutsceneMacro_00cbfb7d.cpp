@@ -48,7 +48,9 @@
 #define FABLE_RETAIL_CUTSCENE_SET_INSERT_PASS30
 #define FABLE_RETAIL_CUTSCENE_SET_CONSTRUCTION_PASS30
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // the tree erase functions are called out of line (0x00CD29F0, 0x007ACC50, 0x00CD344A)
+#pragma optimize("t", on)
 #include "stlport/fable_map.h"
+#pragma optimize("s", on)
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE
 #include "engine/C3DVector.h"
@@ -100,6 +102,7 @@ typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsc
 template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
 template<> std::vector<CScreenFilterSThingByPass>::~vector();                    // 0x00CD3C8B, for the same reason
 
+extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, called out of line
 CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
 extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
 extern long g_CutsceneSoundFrame;                                                 // 0x013B83C8 (descriptive)

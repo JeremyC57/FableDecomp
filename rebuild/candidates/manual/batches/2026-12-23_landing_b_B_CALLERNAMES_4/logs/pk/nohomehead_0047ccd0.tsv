@@ -1,0 +1,11 @@
+??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z
+??$_Destroy@PAVCQuestDesc@CHeroLogBook@@@std@@YAXPAVCQuestDesc@CHeroLogBook@@0@Z
+??$_Destroy@VCQuestDesc@CHeroLogBook@@@std@@YAXPAVCQuestDesc@CHeroLogBook@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??1CQuestDesc@CHeroLogBook@@QAE@XZ
+??_GCQuestDesc@CHeroLogBook@@QAEPAXI@Z
+?_M_clear@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXXZ
+?_M_set@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXPAVCQuestDesc@CHeroLogBook@@00@Z
+?allocate@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEPAVCQuestDesc@CHeroLogBook@@I@Z
+?size@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QBEIXZ

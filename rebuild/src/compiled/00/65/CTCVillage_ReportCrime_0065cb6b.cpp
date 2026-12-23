@@ -48,6 +48,7 @@
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // _M_find 0x00614A10 is speed code of another unit
 #define FABLE_RETAIL_CTCVILLAGE
 #define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
 #define FABLE_RETAIL_CTCVILLAGE_CRIMES
@@ -110,7 +111,8 @@ void CTCVillage::ReportCrime(long deed_handle)
                 } else if (deed->DeedType == OPINION_DEED_TYPE_CRIME_ASSAULT || deed->DeedType == OPINION_DEED_TYPE_CRIME_GBH) {
                     long old_crime = ptc_deed_log->FindCriminalDeed(OPINION_DEED_TYPE_CRIME_MURDER, deed->PTarget.Get());
                     if (old_crime != -1) {
-                        if (PlayersCrimes.find(old_crime) == PlayersCrimes.end())
+                        std::set<long>::iterator it = PlayersCrimes.find(old_crime);
+                        if (it == PlayersCrimes.end())
                             ReportCrime(old_crime);
                         RemoveCrime(deed_handle);
                         deed_handle = -1;

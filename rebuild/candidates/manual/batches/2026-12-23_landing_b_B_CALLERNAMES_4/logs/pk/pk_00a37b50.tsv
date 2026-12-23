@@ -1,0 +1,10 @@
+# leaf ??0CClassTypeInfo@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE?AU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$insert@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEXU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@1@1@Z
+EQ	EQ	00a37a00	c	pickany	63	63	n	n	??0?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@ABV01@@Z

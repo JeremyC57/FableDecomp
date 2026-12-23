@@ -4,7 +4,7 @@
 //   initialiser's GameArea (its four longs) and installs vtable 0x01272518), malloc @ 0x00BFEA0E (the STLport list node, 0x5c bytes), the copy constructor
 //   @ 0x00827040, ~CScriptedMapBrush @ 0x0082E780 (manifest label ~CPatchTesselationEdgeStrip is a byte-twin), the world's virtual slots
 //   13 (+0x34, the map registry) and 12 (+0x30, the world map), the registry's slot 17 (+0x44, map ID at a world position),
-//   CWorldMap::RegisterScriptedMapBrush(long, CScriptedMapBrush*) @ 0x004FF900.
+//   CWorldMap::RegisterScriptedMapBrush(long, const CScriptedMapBrush&) @ 0x004FF900.
 // Layout (retail CMap): ScriptedMapBrushes (STLport list, header node pointer) +0x0c, World +0x20, WorldPos +0x1d24; retail CScriptedMapBrush 0x54 bytes.
 // Shape: STLport push_back = insert(end(), x): the end node is read before the allocation, `_Construct` is a placement new with its null test,
 //   the previous node is read once into a local before the links are written; the new entry is kept as its NODE pointer (`&node->_M_data`
@@ -53,7 +53,7 @@ struct CBrushList {
     CScriptedMapBrush& back() { return _M_node->_M_prev->_M_data; }
 };
 class CWorldMap { public:
-    void RegisterScriptedMapBrush(long id, CScriptedMapBrush* brush);   // 0x004FF900
+    void RegisterScriptedMapBrush(long map, const CScriptedMapBrush& brush);   // 0x004FF900
 };
 struct CMapRegistry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -81,6 +81,6 @@ CScriptedMapBrush& CMap::CreateScriptedMapBrush(const CScriptedMapBrushInit& ini
     ScriptedMapBrushes.push_back(CScriptedMapBrush(init));
     SBrushNode* last = ScriptedMapBrushes._M_node->_M_prev;
     long mapID = World->GetMapRegistry()->GetMapIDAt(WorldPos);
-    World->GetWorldMap()->RegisterScriptedMapBrush(mapID, &last->_M_data);
+    World->GetWorldMap()->RegisterScriptedMapBrush(mapID, last->_M_data);
     return ScriptedMapBrushes.back();
 }

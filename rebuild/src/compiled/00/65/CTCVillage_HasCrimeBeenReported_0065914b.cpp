@@ -20,7 +20,7 @@
 namespace std {
 template <class T> struct less;
 template <class T> struct _Identity;
-template <class T> struct allocator;
+template <class T> class allocator;
 struct _Rb_tree_node_base;
 template <class _Value> struct _Rb_tree_node;
 
@@ -29,7 +29,9 @@ class _Rb_tree {
 public:
     _Rb_tree_node<_Value>* _M_header;                        // +0x00 (the header node: end())
     unsigned int           _M_node_count;                    // +0x04
-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;   // 0x00614A10 for set<long>
+    template <class _KT> _Rb_tree_node<_Value>* find(const _KT& __k) const { return _M_find(__k); }
+private:
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;   // 0x00614A10 for set<long>
 };
 
 template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
@@ -39,7 +41,7 @@ public:
     typedef _Rb_tree_node<_Key>* iterator;                   // the STLport iterator wraps the node pointer
     _Rep_type _M_t;
     iterator end() { return _M_t._M_header; }
-    iterator find(const _Key& __x) { return _M_t._M_find(__x); }
+    iterator find(const _Key& __x) { return _M_t.find(__x); }
 };
 }
 

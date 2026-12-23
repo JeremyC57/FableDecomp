@@ -1,43 +1,16 @@
-// CRetailTree_00519560::Erase(SNode*) -- unlink through the __cdecl helper @ 0x0042A34E (node, &head->parent, &head->left, &head->right), destroy the CValue_004ab4f0 value at +0x14, free the node, return the decremented size
+// std::map<CThingBuilding*, std::list<CThingAICreature*> >: the erase(iterator) of its _Rb_tree -- unlink the node, destroy its list, free it, count down
+// Leaf: ?erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00519560, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; push edi ; lea ecx,[eax+0Ch] ; push ecx ; lea edx,[eax+8] ; push edx ; add eax,4 ; push eax ; mov eax,[where] ; push eax ; call Unlink ; mov edi,eax ; add esp,10h ; lea ecx,[edi+0x14] ; call CValue_004ab4f0::~CValue_004ab4f0 ; test edi,edi ; je F ; push edi ; call free ; add esp,4 ; F: mov eax,[esi+4] ; dec eax ; mov [esi+4],eax ; pop edi ; pop esi ; ret 4
-// Dinkumware-style tree erase: the __cdecl unlink helper @ 0x0042A34E takes the node and the
-// addresses of the head's parent/left/right links (formed in place with `add eax,4` for the
-// last) and returns the unlinked node, whose CValue_004ab4f0 value at +0x14 is destroyed
-// (@ 0x004AB4F0) before the node is freed through the null-tested deallocate (free @
-// 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
-// is propagated; the tree is named descriptively. One of 13 bodies of this shape.
-extern "C" void __cdecl free(void* block);
-
-struct CValue_004ab4f0 {
-    void* m_data;
-    ~CValue_004ab4f0();                             // 0x004AB4F0
-};
-
-struct CRetailTree_00519560 {
-    struct SNode {
-        SNode* left;                       // +0
-        SNode* parent;                     // +4
-        SNode* left2;                      // +8  (head->left)
-        SNode* right;                      // +0xC (head->right)
-        unsigned char _pad[0x4];
-        CValue_004ab4f0 value;                      // +0x14
-    };
-    SNode* head;                           // +0
-    unsigned long size;                    // +4
-    unsigned long Erase_CRetailTree_00519560(SNode* where);
-};
-
-extern "C" CRetailTree_00519560::SNode* __cdecl Unlink_0042a34e(CRetailTree_00519560::SNode* where, CRetailTree_00519560::SNode** root, CRetailTree_00519560::SNode** leftmost, CRetailTree_00519560::SNode** rightmost);   // 0x0042A34E
-
-unsigned long CRetailTree_00519560::Erase_CRetailTree_00519560(SNode* where)
-{
-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
-    victim->value.~CValue_004ab4f0();
-    if (victim)
-        free(victim);
-    return --size;
-}
+// Callees: _Rb_global::_Rebalance_for_erase 0x0042A34E (__cdecl: node, &header->parent, &header->left, &header->right), ~list 0x004AB4F0 on the
+//   list at node +0x14, free 0x00BFEA14.
+// Identity: the tree's own copy. Nothing in retail refers to it: map::erase(iterator) 0x0051A2F0 holds this body inlined, and the compiler
+//   emits both (see 0x0051A2F0; the landed pairs 0x007921C0 / 0x00792640 and 0x00797760 / 0x00797A60 are the same).
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#include "stlport/fable_map.h"
+class CThingBuilding;
+class CThingAICreature;
+typedef std::map<CThingBuilding*, std::list<CThingAICreature*> > TMap;
+template void TMap::erase(TMap::iterator);

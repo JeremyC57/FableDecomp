@@ -1,0 +1,1 @@
+0057dc22.obj : error LNK2005: "public: void __thiscall CTCHeroStats::GetOutstandingFineAndFramesLeft(class CCharString const &,long &,long &)" (?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z) already defined in 0057daf5.obj

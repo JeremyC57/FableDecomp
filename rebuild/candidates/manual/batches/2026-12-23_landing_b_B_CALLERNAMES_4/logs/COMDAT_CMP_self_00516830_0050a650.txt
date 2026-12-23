@@ -1,0 +1,16 @@
+selection	2	2	same
+size	370	370	same
+value	0	0	same
+bytes	419d2f5d0f09190759a61e0c703111f8b2db6e1a	419d2f5d0f09190759a61e0c703111f8b2db6e1a	same
+relocs	10	10	same
+  reloc	+c	type 20	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+  reloc	+5d	type 20	??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z
+  reloc	+80	type 20	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+  reloc	+db	type 20	__ftol2
+  reloc	+e8	type 20	__ftol2
+  reloc	+f5	type 20	__ftol2
+  reloc	+103	type 20	__ftol2
+  reloc	+10e	type 20	__ftol2
+  reloc	+118	type 20	__ftol2
+  reloc	+136	type 20	_malloc
+IDENTICAL

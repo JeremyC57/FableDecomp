@@ -2453,7 +2453,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00401490'
-        Module = 'CEngineMap'
+        Module = '_global'
         Source = '00/40/CEngineMap_PeekWaterHasType_00401490.cpp'
         TestSource = '00/40/CEngineMap_PeekWaterHasType_00401490_test.cpp'
         PassPattern = 'CEngineMap_00401490_TEST PASS'
@@ -74484,7 +74484,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041c830'
-        Module = '_Tree_const_iterator<std::_Tree_val<std::_Tmap_traits<CCharString'
+        Module = 'std::_Rb_tree_base_iterator'
         Source = '00/41/TreeconstiteratorstdTreevalstdTmaptraitsCCharString_operator_0041c830.cpp'
         TestSource = '00/41/TreeconstiteratorstdTreevalstdTmaptraitsCCharString_operator_0041c830_test.cpp'
         PassPattern = 'PASS_0041c830'
@@ -90537,7 +90537,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00516f10'
-        Module = '_global'
+        Module = 'std::pair<CThingBuilding* const, std::list<CThingAICreature*>>'
         Source = '00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00516f10.cpp'
         TestSource = '00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00516f10_test.cpp'
         PassPattern = 'PASS_00516f10'
@@ -124316,7 +124316,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443540'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDrawCombatMultiplier>'
         Source = '00/44/global_Catch0047e8cc_00443540.cpp'
         TestSource = '00/44/global_Catch0047e8cc_00443540_test.cpp'
         PassPattern = 'CATCH_DTOR_FAMILY_PASS'
@@ -152640,7 +152640,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050e0b0'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>'
         Source = '00/50/CRetailTreeIterator_Decrement_0050e0b0.cpp'
         TestSource = '00/50/CRetailTreeIterator_Decrement_0050e0b0_test.cpp'
         PassPattern = '0050e0b0_TEST PASS'
@@ -168501,7 +168501,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050f850'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>'
         Source = '00/50/CRetailTreeIterator_Increment_0050f850.cpp'
         TestSource = '00/50/CRetailTreeIterator_Increment_0050f850_test.cpp'
         PassPattern = '0050f850_TEST PASS'
@@ -172454,7 +172454,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005157f0'
-        Module = 'std::_Rb_tree<T_node0x14_005157f0>'
+        Module = 'std::set<long>'
         Source = '00/51/std__Rb_tree_T_node0x14_005157f0__Rb_tree_005157f0.cpp'
         TestSource = '00/51/std__Rb_tree_T_node0x14_005157f0__Rb_tree_005157f0_test.cpp'
         PassPattern = '005157f0_TEST PASS'
@@ -174832,7 +174832,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00519560'
-        Module = '_unattributed'
+        Module = 'std::_Rb_tree<CThingBuilding*, std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>'
         Source = '00/51/unattributed_EraseCRetailTree00519560_00519560.cpp'
         TestSource = '00/51/unattributed_EraseCRetailTree00519560_00519560_test.cpp'
         PassPattern = '00519560_TEST PASS'
@@ -220535,7 +220535,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c7ef'
-        Module = 'std::vector<unsigned char>'
+        Module = 'std::vector<bool>'
         Source = '00/53/stdvectorunsignedchar_erase_0053c7ef.cpp'
         TestSource = '00/53/stdvectorunsignedchar_erase_0053c7ef_test.cpp'
         PassPattern = '0053c7ef_TEST PASS'
@@ -251174,7 +251174,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f7810'
-        Module = 'CPointerListOwner_007f7810'
+        Module = 'CTCActivationReceptorBase'
         Source = '00/7f/CPointerListOwner007f7810_AddRecordItem_007f7810.cpp'
         TestSource = '00/7f/CPointerListOwner007f7810_AddRecordItem_007f7810_test.cpp'
         PassPattern = '007f7810_TEST PASS'
@@ -267224,7 +267224,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00619950'
-        Module = 'CLongToVectorMap'
+        Module = 'std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>'
         Source = '00/61/CLongToVectorMap_Mclonenode_00619950.cpp'
         TestSource = '00/61/CLongToVectorMap_Mclonenode_00619950_test.cpp'
         PassPattern = '00619950_TEST PASS'
@@ -285045,7 +285045,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047c800'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_DestroyAuxSNamedListRecord180047c800_0047c800.cpp'
         TestSource = '00/47/global_DestroyAuxSNamedListRecord180047c800_0047c800_test.cpp'
         PassPattern = '0047c800_TEST PASS'
@@ -289099,7 +289099,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047c500'
-        Module = 'std::_Rb_tree<ECategory, pair<const ECategory, vector<CHeroLogBookEntry> >, _Select1st, less<ECategory> >'
+        Module = 'std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>'
         Source = '00/47/stdRbtreeECategorypairconstECategoryvectorCHeroLogBookEntrySelect1stlessECategor_Minsert_0047c500.cpp'
         TestSource = '00/47/stdRbtreeECategorypairconstECategoryvectorCHeroLogBookEntrySelect1stlessECategor_Minsert_0047c500_test.cpp'
         PassPattern = '0047c500_TEST PASS'
@@ -289113,7 +289113,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047cb50'
-        Module = 'std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry> >'
+        Module = 'std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry>>'
         Source = '00/47/stdmapCHeroLogBookCHeroLogBookEntryECategorystdvectorCHeroLogBookCHeroLogBookEnt_operator_0047cb50.cpp'
         TestSource = '00/47/stdmapCHeroLogBookCHeroLogBookEntryECategorystdvectorCHeroLogBookCHeroLogBookEnt_operator_0047cb50_test.cpp'
         PassPattern = '0047cb50_TEST PASS'
@@ -290141,7 +290141,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005003e0'
-        Module = '_global'
+        Module = 'global'
         Source = '00/50/global_AddToWorkBuildingList_005003e0.cpp'
         TestSource = '00/50/global_AddToWorkBuildingList_005003e0_test.cpp'
         PassPattern = '005003e0_TEST PASS'
@@ -290302,7 +290302,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00517130'
-        Module = 'list<CIntelligentPointer<CThingAICreature> >'
+        Module = 'std::list<CIntelligentPointer<CThingAICreature>>'
         Source = '00/51/listCIntelligentPointerCThingAICreature_Minsertdispatch_00517130.cpp'
         TestSource = '00/51/listCIntelligentPointerCThingAICreature_Minsertdispatch_00517130_test.cpp'
         PassPattern = '00517130_TEST PASS'
@@ -290324,7 +290324,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00517590'
-        Module = 'pair<CThingBuilding* const, list<CThingAICreature*> >'
+        Module = 'std::pair<CThingBuilding* const, std::list<CThingAICreature*>>'
         Source = '00/51/pairCThingBuildingconstlistCThingAICreature_pair_00517590.cpp'
         TestSource = '00/51/pairCThingBuildingconstlistCThingAICreature_pair_00517590_test.cpp'
         PassPattern = '00517590_TEST PASS'
@@ -290870,7 +290870,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005812df'
-        Module = 'std::map<CCharString, MirroredCriminalStatus>'
+        Module = 'std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>'
         Source = '00/58/stdmapCCharStringMirroredCriminalStatus_operator_005812df.cpp'
         TestSource = '00/58/stdmapCCharStringMirroredCriminalStatus_operator_005812df_test.cpp'
         PassPattern = '005812df_TEST PASS'
@@ -291171,7 +291171,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052b8b0'
-        Module = 'std::map<unsigned __int64, pair<CCharString, CWideString> >'
+        Module = 'std::map<unsigned __int64, std::pair<CCharString, CWideString>>'
         Source = '00/52/STLmapunsignedint64pairCCharStringCWideString_operator_0052b8b0.cpp'
         TestSource = '00/52/STLmapunsignedint64pairCCharStringCWideString_operator_0052b8b0_test.cpp'
         PassPattern = '0052b8b0_TEST PASS'
@@ -292110,7 +292110,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00614a10'
-        Module = 'std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >'
+        Module = 'std::_Rb_tree<long, long, std::_Identity<long>>'
         Source = '00/61/stdRbtreelonglongIdentitylonglesslongallocatorlong_Mfind_00614a10.cpp'
         TestSource = '00/61/stdRbtreelonglongIdentitylonglesslongallocatorlong_Mfind_00614a10_test.cpp'
         PassPattern = '00614a10_TEST PASS'
@@ -311259,7 +311259,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00519230'
-        Module = 'std::map'
+        Module = 'std::map<CCharString, long>'
         Source = '00/51/STLmap_operator_00519230.cpp'
         TestSource = '00/51/STLmap_operator_00519230_test.cpp'
         PassPattern = '00519230_TEST PASS'
@@ -313183,7 +313183,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051bf90'
-        Module = 'std::map<CThingBuilding*, list<CThingAICreature*> >'
+        Module = 'std::map<CThingBuilding*, std::list<CThingAICreature*>>'
         Source = '00/51/stdmapCThingBuildinglistCThingAICreature_operator_0051bf90.cpp'
         TestSource = '00/51/stdmapCThingBuildinglistCThingAICreature_operator_0051bf90_test.cpp'
         PassPattern = '0051bf90_TEST PASS'
@@ -315759,7 +315759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047ccd0'
-        Module = 'std::vector'
+        Module = 'std::vector<CHeroLogBook::CQuestDesc>'
         Source = '00/47/stdvector_Minsertoverflow_0047ccd0.cpp'
         TestSource = '00/47/stdvector_Minsertoverflow_0047ccd0_test.cpp'
         PassPattern = '0047ccd0_TEST PASS'
@@ -327123,7 +327123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051a2f0'
-        Module = 'std::_Rb_tree'
+        Module = 'std::map<CThingBuilding*, std::list<CThingAICreature*>>'
         Source = '00/51/stdRbtree_erase_0051a2f0.cpp'
         TestSource = '00/51/stdRbtree_erase_0051a2f0_test.cpp'
         PassPattern = '0051a2f0_TEST PASS'

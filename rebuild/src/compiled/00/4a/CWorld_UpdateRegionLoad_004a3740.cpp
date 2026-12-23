@@ -42,7 +42,10 @@
 #define FABLE_RETAIL_CWORLD_SETASPAUSED_OUTOFLINE   // HP2: SetAsPaused in the retail operand order of 0x0049D8F0 (its unreferenced pick-any copy is EQ there)
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 #define FABLE_RETAIL_CWORLD_SETKICKPOS
 #define FABLE_RETAIL_CTCPHYSICSBASE
@@ -152,6 +155,8 @@
 #define FABLE_RETAIL_CTCTARGETINGPLAYER_FORCENOTARGET
 #define FABLE_RETAIL_CTHINGCREATUREBASE_ISFOLLOWINGTELEPORTERS
 #define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
@@ -261,12 +266,8 @@ public:
 };
 
 // Same-TU callees defined above the row in retail's World.cpp (bodies = the landed rows' text / the retail bytes), so VC7.1 can expand
-// them as retail does: GetFrame 0x0049D870 (landed text; expanded in SetAsStarting3DRendering, 0x004A5058), SetGuildSealRecallPos
+// them as retail does: SetGuildSealRecallPos
 // 0x0049C9B0 (expanded at 0x004A42xx, called at 0x004A45E7), SetGuildSealRecallAngleXY 0x0049C9D0 (expanded at 0x004A45F7).
-long __fastcall CWorld::GetFrame()
-{
-    return Frame;
-}
 void CWorld::SetGuildSealRecallPos(const C3DVector& pos)
 {
     GuildSealRecallPos = pos;
@@ -737,7 +738,7 @@ void CWorld::UpdateRegionLoad()
         if (phero->GetTC(TCI_APPEARANCE_MORPH, &pappearance_morph))
             pappearance_morph->UploadTextureMorphsToEngine(Component->GetDisplayEngine().Get3DEngine(), 0, true, 3.0f);
         Component->GetDisplayEngine().Get3DEngine().Enable3DSceneRendering(true);
-        SetAsStarting3DRendering();
+        FrameStarted3DRendering = Frame;   // SetAsStarting3DRendering, GetFrame 0x0049D870 expanded (0x004A5058)
         Component->GetDisplayEngine().Get3DEngine().StartNewScene(4, 10.0f);
         NProgressDisplay::StopProgress(true, false);
         return;

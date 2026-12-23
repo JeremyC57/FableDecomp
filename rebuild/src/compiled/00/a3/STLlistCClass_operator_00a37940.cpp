@@ -1,5 +1,5 @@
 // std::list<CClass*>::operator=(const list& x) -- STLport list assignment: overwrite the common prefix element by element, then erase this list's surplus or append the rest of x
-// Leaf: ??4?$list@
+// Leaf: ??4?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37940, 117 bytes (+ int3 padding), `ret 4`.
 // Identity: the 4-byte-element list of the CClassFactory module (12-byte nodes, value at +8); callees are this list's
 //   out-of-line erase(first, last) 0x00A37720 (unlink + free, iterator result through a hidden pointer) and
@@ -37,7 +37,8 @@ template <class T, class Traits> struct _List_iterator {
     bool operator==(const _List_iterator& x) const { return _M_node == x._M_node; }
     bool operator!=(const _List_iterator& x) const { return _M_node != x._M_node; }
 };
-template <class T> class list {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class list {
 public:
     typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
     typedef _List_iterator<T, _Const_traits<T> >    const_iterator;
@@ -57,8 +58,8 @@ public:
     list& operator=(const list& x);
 };
 
-template <class T>
-list<T>& list<T>::operator=(const list<T>& x)
+template <class T, class A>
+list<T, A>& list<T, A>::operator=(const list<T, A>& x)
 {
     if (this != &x) {
         iterator first1 = begin();

@@ -49,6 +49,8 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // the copies equal 0x0042AF3C, 0x0042B040 and 0x0042B144
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CLIST
@@ -66,6 +68,7 @@
 #define FABLE_RETAIL_CACTIONPARAMEBOOL
 #define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
 #define FABLE_RETAIL_CWIDESTRING_TEXT_EQ_HELPER
+#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33     // operator!= of the tree iterator: the copy equals 0x0041C830
 #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
 #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_DATA_TEXT_EQ
 #define FABLE_RETAIL_STLP_LIST_NOINLINE_NE
@@ -86,6 +89,11 @@
 #define FABLE_RETAIL_CACTION_ISVALID
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+#include "stlport/fable_string.h"
+#include "engine/CArray.h"
+#pragma optimize("t", on)                                    // GFStringsAreEqual in fable_string.h: the copy equals 0x00401490
+#include "fable_string.h"
+#pragma optimize("s", on)
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CSubDefClassBase.h"
@@ -199,16 +207,6 @@ template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter fir
 // Same-TU bodies of the def lookups retail emits in this TU's COMDATs and calls out of line (GetDef 0x0042AF3C, GetSubDef
 // 0x0042AF9E ...): with them visible VC7.1 knows the def handles' addresses do not escape.
 #pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.IsNull())
-        return false;
-    out->SetDynamicCast(def);
-    return true;
-}
 template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCharString("CObjectAugmentationsDef"));
@@ -468,12 +466,13 @@ public:
     unsigned char _pad_0x000[0x94c];
     std::map<CCharString, long> MiniMapGraphics;                     // +0x94c
 };
+enum EXboxControllerButton;
 class CPlayerGui : public CTBaseSingletonNoDefaultAlloc<CPlayerGui> {
 public:
     static const CPlayerGuiDef& __fastcall PeekGuiDef();             // 0x00438570
     bool IsLiveGUIMode() const { return LiveGuiMode; }
     void ToggleLiveGui();                                            // 0x00438310
-    void FlashQuickAccessDPadIcon(long button, bool flash);          // 0x00437A30 (W4EX.. button enum, spelled long)
+    void FlashQuickAccessDPadIcon(EXboxControllerButton button, bool flash);   // 0x00437A30
     unsigned char _pad_0x000[0x2be];
     bool LiveGuiMode;                                                // +0x2be
 };
@@ -1431,19 +1430,19 @@ void CManager::Action(CCountedPointer<CAction>& action)
         break;
     }
     case UI_ACTION_TYPE_FLASH_DPAD_DOWN:
-        CPlayerGui::Get().FlashQuickAccessDPadIcon(0xe, true);
+        CPlayerGui::Get().FlashQuickAccessDPadIcon((EXboxControllerButton)0xe, true);
         break;
     case UI_ACTION_TYPE_FLASH_DPAD_UP:
-        CPlayerGui::Get().FlashQuickAccessDPadIcon(0xd, true);
+        CPlayerGui::Get().FlashQuickAccessDPadIcon((EXboxControllerButton)0xd, true);
         break;
     case UI_ACTION_TYPE_FLASH_DPAD_LEFT:
-        CPlayerGui::Get().FlashQuickAccessDPadIcon(0xf, true);
+        CPlayerGui::Get().FlashQuickAccessDPadIcon((EXboxControllerButton)0xf, true);
         break;
     case UI_ACTION_TYPE_FLASH_DPAD_RIGHT:
-        CPlayerGui::Get().FlashQuickAccessDPadIcon(0x10, true);
+        CPlayerGui::Get().FlashQuickAccessDPadIcon((EXboxControllerButton)0x10, true);
         break;
     case UI_ACTION_TYPE_STOP_DPAD_FLASHING:
-        CPlayerGui::Get().FlashQuickAccessDPadIcon(0, false);
+        CPlayerGui::Get().FlashQuickAccessDPadIcon((EXboxControllerButton)0, false);
         break;
     case UI_ACTION_TYPE_RESTORE_DEFAULTS_GAMEPLAY:
         CUserProfileManager::Get().SetDefaultValuesGameplay();

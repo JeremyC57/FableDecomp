@@ -1,0 +1,7 @@
+# leaf ?AddRecordItem@CPointerListOwner_007f7810@@QAEXPBUSItemRecord@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetItem@SItemRecord@@QBEPAUCListItem@@XZ
+NEQ	NEQ	00436ac0	a	pickany	29	216	y	y	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z
+NEQ	ADDR_CONFLICT(NEQ)	0049c370	b	pickany	29	216	y	y	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CRetailVector@PAUCListItem@@@@QAEXABQAUCListItem@@@Z

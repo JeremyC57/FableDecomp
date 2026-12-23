@@ -1,0 +1,7 @@
+selection	2	2	same
+size	16	16	same
+value	0	0	same
+bytes	328a47e304523397d5239c09b51ebfb8503910bb	328a47e304523397d5239c09b51ebfb8503910bb	same
+relocs	1	1	same
+  reloc	+3	type 20	_wcscmp
+IDENTICAL

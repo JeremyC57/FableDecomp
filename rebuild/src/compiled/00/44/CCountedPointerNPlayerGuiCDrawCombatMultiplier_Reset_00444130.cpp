@@ -6,6 +6,13 @@
 // Member: the in-class Reset of engine/CCountedPointer.h (ReleaseData expanded; its Data store dies under Data = data), own COMDAT.
 // The count block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_HUD_COMBAT_MULTIPLIER_PASS30
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/NPlayerGui_CDrawCombatMultiplier.h"
 #include "engine/CCountedPointer.h"
-namespace NPlayerGui { class CDrawCombatMultiplier; }
 template void CCountedPointer<NPlayerGui::CDrawCombatMultiplier>::Reset(NPlayerGui::CDrawCombatMultiplier*);

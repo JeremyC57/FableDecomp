@@ -1,0 +1,26 @@
+# leaf ?AddToWorkBuildingList@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@PAVCThingBuilding@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CSimBuildingDef@@QBEXXZ
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@std@@QBEPAU?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@1@XZ
+NEQ	NEQ	0050f890	b,c	pickany	25	27	n	n	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCThingAICreature@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCThingAICreature@@@std@@@std@@QAEPAU?$_List_node@PAVCThingAICreature@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCThingAICreature@@PAV1@@std@@YAXPAPAVCThingAICreature@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCThingAICreature@@@std@@QBE?AU?$_List_iterator@PAVCThingAICreature@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCThingAICreature@@@std@@QBE?AU?$_List_iterator@PAVCThingAICreature@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVCThingAICreature@@@std@@QAEPAU?$_List_node@PAVCThingAICreature@@@2@ABQAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$list@PAVCThingAICreature@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$list@PAVCThingAICreature@@@std@@QAE?AU?$_List_iterator@PAVCThingAICreature@@@2@U32@ABQAVCThingAICreature@@@Z
+NEQ	NEQ	00513420	a	pickany	71	71	y	y	?find@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@ABQAVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@std@@YAXPAU?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$list@PAVCThingAICreature@@@std@@QAEXABQAVCThingAICreature@@@Z
+EQ	EQ	0051a2f0	a	pickany	66	66	y	y	?erase@?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@@2@@Z

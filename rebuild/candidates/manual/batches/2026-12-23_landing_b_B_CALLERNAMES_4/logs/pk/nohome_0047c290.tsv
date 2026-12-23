@@ -1,0 +1,13 @@
+??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z
+??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z
+??$_Destroy@VCQuestObjectiveDesc@CHeroLogBook@@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@@Z
+??$__destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@00@Z
+??$__destroy_aux@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCQuestObjectiveDesc@CHeroLogBook@@V12@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+??1?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAE@XZ
+??1?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@XZ
+??1CQuestObjectiveDesc@CHeroLogBook@@QAE@XZ
+??_GCQuestObjectiveDesc@CHeroLogBook@@QAEPAXI@Z
+?deallocate@?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAEXPAVCQuestObjectiveDesc@CHeroLogBook@@I@Z

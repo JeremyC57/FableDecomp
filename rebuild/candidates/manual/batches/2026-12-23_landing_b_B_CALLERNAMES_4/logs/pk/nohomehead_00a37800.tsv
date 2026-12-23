@@ -1,0 +1,7 @@
+??0?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??9?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBE_NABU01@@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+?_M_create_node@?$list@PAVCClass@@@std@@QAEPAU?$_List_node@PAVCClass@@@2@ABQAVCClass@@@Z
+?insert@?$list@PAVCClass@@@std@@QAE?AU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@2@U32@ABQAVCClass@@@Z

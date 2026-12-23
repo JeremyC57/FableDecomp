@@ -1,0 +1,7 @@
+?GetTypeFlags@CThing@@QBEKXZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThingCreatureBase@@SIKXZ
+??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingAICreature@@@Z
+??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingBuilding@@@Z
+??$?RVCThingCreatureBase@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingCreatureBase@@@Z
+??$?RVCThingMarker@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingMarker@@@Z
