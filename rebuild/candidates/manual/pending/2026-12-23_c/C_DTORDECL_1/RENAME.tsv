@@ -1,0 +1,4 @@
+old	new	address	note
+??1CScriptGameResourceObjectMovieFull@@UAE@XZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	00d37530	the call / reference to 0x006E7B80 (respell_batch)
+??1CScriptGameResourceObjectMovieFull@@UAE@XZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	00dc3fc0	the call / reference to 0x006E7B80 (respell_batch)
+??1CScriptGameResourceObjectMovieFull@@UAE@XZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	00e1b1f0	the call / reference to 0x006E7B80 (respell_batch)

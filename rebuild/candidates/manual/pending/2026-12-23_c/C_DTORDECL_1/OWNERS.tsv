@@ -1,0 +1,7 @@
+address	leaf
+00d02b80	?Main@CGate1GuardInner@CQ_BanditCampScript@NScript@@EAEXXZ
+00d37530	?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+00dc3fc0	?Main@CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00def6a0	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e1b1f0	?Main@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@EAEXXZ
+00e7e640	?Main@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@EAEXXZ
