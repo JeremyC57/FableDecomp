@@ -1,0 +1,384 @@
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_GetGraphicIndex_0041c6b0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_GetGraphicIndex_0041c6b0.cpp
+index 8b2c97dcba..7a040c7574 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_GetGraphicIndex_0041c6b0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_GetGraphicIndex_0041c6b0.cpp
+@@ -8,6 +8,7 @@
+ // TU: the ~CSprite translation unit, as the landed siblings 0x0041C6C0 GetWidth / 0x0041C6D0 GetHeight: defining the virtual destructor
+ //   makes VC7.1 emit CSprite's vtables here, and with them the inline virtuals of engine/NUISystem_CSprite.h (slots 142..148) as COMDATs;
+ //   retail places them together after the class's code (0x0041C680..0x0041C6F0).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_GetHeight_0041c6d0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_GetHeight_0041c6d0.cpp
+index 7df844cbdb..695b9a2718 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_GetHeight_0041c6d0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_GetHeight_0041c6d0.cpp
+@@ -10,6 +10,7 @@
+ // and the inline virtuals of engine/NUISystem_CSprite.h (SetAngle .. GetHeight, slots 142..148) as COMDATs; retail places them
+ // together after the class's code (0x0041C680..0x0041C6F0). Precedent: the CText / CMesh / CTextSlider thunks (chunk 749).
+ // Header: engine/NUISystem_CSprite.h (new, chunk 753).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_GetWidth_0041c6c0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_GetWidth_0041c6c0.cpp
+index 9ea89555e1..08915b246c 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_GetWidth_0041c6c0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_GetWidth_0041c6c0.cpp
+@@ -14,6 +14,7 @@
+ // and the inline virtuals of engine/NUISystem_CSprite.h (SetAngle .. GetHeight, slots 142..148) as COMDATs; retail places them
+ // together after the class's code (0x0041C680..0x0041C6F0). Precedent: the CText / CMesh / CTextSlider thunks (chunk 749).
+ // Header: engine/NUISystem_CSprite.h (new, chunk 753).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_SetAngle_0041c680.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_SetAngle_0041c680.cpp
+index aa3ee8db56..ee990875de 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_SetAngle_0041c680.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_SetAngle_0041c680.cpp
+@@ -8,6 +8,7 @@
+ // TU: the ~CSprite translation unit, as the landed siblings 0x0041C6C0 GetWidth / 0x0041C6D0 GetHeight: defining the virtual destructor
+ //   makes VC7.1 emit CSprite's vtables here, and with them the inline virtuals of engine/NUISystem_CSprite.h (slots 142..148) as COMDATs;
+ //   retail places them together after the class's code (0x0041C680..0x0041C6F0).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_SetHeight_0041c6a0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_SetHeight_0041c6a0.cpp
+index 5ebef1b491..2d3315a2de 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_SetHeight_0041c6a0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_SetHeight_0041c6a0.cpp
+@@ -8,6 +8,7 @@
+ // TU: the ~CSprite translation unit, as the landed siblings 0x0041C6C0 GetWidth / 0x0041C6D0 GetHeight: defining the virtual destructor
+ //   makes VC7.1 emit CSprite's vtables here, and with them the inline virtuals of engine/NUISystem_CSprite.h (slots 142..148) as COMDATs;
+ //   retail places them together after the class's code (0x0041C680..0x0041C6F0).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_SetWidth_0041c690.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_SetWidth_0041c690.cpp
+index 1b17a3bf25..6232ae32f1 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_SetWidth_0041c690.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_SetWidth_0041c690.cpp
+@@ -8,6 +8,7 @@
+ // TU: the ~CSprite translation unit, as the landed siblings 0x0041C6C0 GetWidth / 0x0041C6D0 GetHeight: defining the virtual destructor
+ //   makes VC7.1 emit CSprite's vtables here, and with them the inline virtuals of engine/NUISystem_CSprite.h (slots 142..148) as COMDATs;
+ //   retail places them together after the class's code (0x0041C680..0x0041C6F0).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6e0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6e0.cpp
+index f22f34263a..87d229f914 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6e0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6e0.cpp
+@@ -10,6 +10,7 @@
+ // and the inline virtuals of engine/NUISystem_CSprite.h (SetAngle .. GetHeight, slots 142..148) as COMDATs; retail places them
+ // together after the class's code (0x0041C680..0x0041C6F0). Precedent: the CText / CMesh / CTextSlider thunks (chunk 749).
+ // Header: engine/NUISystem_CSprite.h (new, chunk 753).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6f0.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6f0.cpp
+index 92d31ce38e..eba4c83772 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6f0.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_vectordeletingdestructor_0041c6f0.cpp
+@@ -9,6 +9,7 @@
+ // and the inline virtuals of engine/NUISystem_CSprite.h (SetAngle .. GetHeight, slots 142..148) as COMDATs; retail places them
+ // together after the class's code (0x0041C680..0x0041C6F0). Precedent: the CText / CMesh / CTextSlider thunks (chunk 749).
+ // Header: engine/NUISystem_CSprite.h (new, chunk 753).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/44/stdvector_resize_00443f90.cpp b/rebuild/src/compiled/00/44/stdvector_resize_00443f90.cpp
+index a3cc03c288..2016f30ab3 100644
+--- a/rebuild/src/compiled/00/44/stdvector_resize_00443f90.cpp
++++ b/rebuild/src/compiled/00/44/stdvector_resize_00443f90.cpp
+@@ -10,6 +10,9 @@
+ //   (NotifyReleased slot 3 when the count is 1, the counted release, Delete slot 1 at zero).
+ // Shape: STLport 4.6.2 `void resize(size_type n) { resize(n, _Tp()); }` over the inline two-argument resize, emitted by an explicit
+ //   instantiation on the shared headers.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+ #include "stlport/fable_containers.h"
+diff --git a/rebuild/src/compiled/00/48/STLvector_vector_00485d30.cpp b/rebuild/src/compiled/00/48/STLvector_vector_00485d30.cpp
+index 9250451d37..353e43dfdf 100644
+--- a/rebuild/src/compiled/00/48/STLvector_vector_00485d30.cpp
++++ b/rebuild/src/compiled/00/48/STLvector_vector_00485d30.cpp
+@@ -16,59 +16,24 @@
+ //   the counted-pointer helpers need `__forceinline` (plain inline: all out of line, 61v135), and the uniqueness test
+ //   reads the count through a null-tested ternary (`(Object ? Object->RefCount : 0) == 1`: the `xor eax,eax` arm, only
+ //   here and in 0x005BBFD6 in retail), unlike the `Object != 0 && RefCount == 1` of 0x00BBDCB0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the handle's constructor is expanded in place
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
+ #include "fable_compiler.h"
++#pragma optimize("t", on)      // the handle's inline functions are speed code
++#include "engine/CEnginePrimitiveHandle.h"
+ #pragma optimize("s", on)
+ 
+ extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
+-class CEnginePrimitiveHandle;
+-
+-class CEnginePersistentPrimitiveBase {
+-public:
+-    virtual void v000();
+-    virtual void Destroy();                                          // slot 1 (+0x04)
+-    virtual void v002();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
+-    long RefCount;                                                   // +0x04
+-    FABLE_FORCEINLINE void DecRef() { --RefCount; }
+-    FABLE_FORCEINLINE long GetRefCount() const { return RefCount; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CIVCountedPointer {
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    FABLE_FORCEINLINE CIVCountedPointer() : Object(0) { }
+-    FABLE_FORCEINLINE CEnginePersistentPrimitiveBase* operator->() const { return Object; }
+-    FABLE_FORCEINLINE long GetRefCount() const { return Object ? Object->RefCount : 0; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer()
+-    {
+-        if (Object)
+-            Object->Release();
+-        Object = 0;
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
+-public:
+-    CIVCountedPointer Data;                        // +0x04
+-    virtual void v001();
+-    FABLE_FORCEINLINE CEnginePrimitiveHandle() { }
+-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& x);   // inline in retail's 0x0043F6C0
+-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
+-    {
+-        if (Data.GetRefCount() == 1)
+-            Data->OnLastHandleReleased(this);
+-    }
+-};
+ 
+ namespace std {
+ 
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_scalardeletingdestructor_00543c70.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_scalardeletingdestructor_00543c70.cpp
+index cdfc9b3a44..a4fdcfba8a 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_scalardeletingdestructor_00543c70.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_scalardeletingdestructor_00543c70.cpp
+@@ -10,6 +10,9 @@
+ // TU: the vtables, the ??_G and both adjustor thunks are emitted where the vtable is first needed; the definer here is the constructor
+ //   CIconText(long) (landed row 0x00542330, its body as there), on the shared engine/NUISystem_CIconText.h. The constructor is not graded
+ //   here (it is its own row); only the ??_G is this row. ~CIconText stays declared only, so the ??_G calls it out of line, as retail does.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CICONTEXT_VSLOTS
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_vectordeletingdestructoradjustor24_00543b40.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_vectordeletingdestructoradjustor24_00543b40.cpp
+index 78b7d60482..9df4abfb21 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_vectordeletingdestructoradjustor24_00543b40.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_vectordeletingdestructoradjustor24_00543b40.cpp
+@@ -12,6 +12,9 @@
+ // TU: as 0x00543C70: the vtables, the ??_G and both adjustor thunks are emitted where the vtable is first needed; the definer is the
+ //   constructor CIconText(long) (landed row 0x00542330, its body as there) on the shared engine/NUISystem_CIconText.h. The constructor is
+ //   not graded here (it is its own row); only the thunk is this row.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CICONTEXT_VSLOTS
+diff --git a/rebuild/src/compiled/00/54/NUISystemCViewport_scalardeletingdestructor_0054ec70.cpp b/rebuild/src/compiled/00/54/NUISystemCViewport_scalardeletingdestructor_0054ec70.cpp
+index 1f27015abf..cd95caddd2 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCViewport_scalardeletingdestructor_0054ec70.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCViewport_scalardeletingdestructor_0054ec70.cpp
+@@ -11,6 +11,11 @@
+ // TU: the vtables, the thunks and this ??_G are emitted where the vtable is first needed, the constructor's TU (CViewport(long)
+ //   0x0054EA00); this source is that TU, as for the landed twins 0x0054EC50 / 0x0054EC60 (the constructor itself is not graded here).
+ // Header: engine/NUISystem_CViewport.h.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #include "engine/NUISystem_CViewport.h"
+ namespace NUISystem {
+ CViewport::CViewport(long def)
+diff --git a/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec50.cpp b/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec50.cpp
+index ea21651611..8d595ae5c0 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec50.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec50.cpp
+@@ -11,6 +11,11 @@
+ // Callees: ??_GCViewport@NUISystem@@UAEPAXI@Z 0x0054EC70 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CViewport.h.
+ // Twin: 0x0054EC60 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #include "engine/NUISystem_CViewport.h"
+ namespace NUISystem {
+ CViewport::CViewport(long def)
+diff --git a/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec60.cpp b/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec60.cpp
+index d27330ea71..de916e61fb 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec60.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCViewport_vectordeletingdestructor_0054ec60.cpp
+@@ -11,6 +11,11 @@
+ // Callees: ??_GCViewport@NUISystem@@UAEPAXI@Z 0x0054EC70 (bound as its ??_E alias).
+ // Header: engine/NUISystem_CViewport.h.
+ // Twin: 0x0054EC50 is the other adjustor thunk of the same vtable set (same TU).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #include "engine/NUISystem_CViewport.h"
+ namespace NUISystem {
+ CViewport::CViewport(long def)
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c10.cpp b/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c10.cpp
+index 59f47a8d30..0b38451230 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c10.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c10.cpp
+@@ -9,6 +9,7 @@
+ // user body is `Handle.Clear();`) defined here makes the compiler emit ??_G and both thunks.
+ // Callees: ??_GCMesh@NUISystem@@UAEPAXI@Z 0x00550C30.
+ // Header: engine/NUISystem_CMesh.h (new).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c20.cpp b/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c20.cpp
+index 9a30f514bb..f7167148fd 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c20.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMesh_vectordeletingdestructor_00550c20.cpp
+@@ -9,6 +9,7 @@
+ // user body is `Handle.Clear();`) defined here makes the compiler emit ??_G and both thunks.
+ // Callees: ??_GCMesh@NUISystem@@UAEPAXI@Z 0x00550C30.
+ // Header: engine/NUISystem_CMesh.h (new).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+index 694baa118a..e4e5ae6b8e 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+@@ -10,6 +10,7 @@
+ // the compiler emit ??_G and both thunks.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+ // Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+index fe6f8f72e4..919ba838ab 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+@@ -10,6 +10,7 @@
+ // the compiler emit ??_G and both thunks.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+ // Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/5b/stdpair_pair_005bb37d.cpp b/rebuild/src/compiled/00/5b/stdpair_pair_005bb37d.cpp
+index fca2c84700..b1c20d46d3 100644
+--- a/rebuild/src/compiled/00/5b/stdpair_pair_005bb37d.cpp
++++ b/rebuild/src/compiled/00/5b/stdpair_pair_005bb37d.cpp
+@@ -4,6 +4,9 @@
+ // NF64 (round 7, q10679): an explicit instantiation of the stlport/fable_containers.h pair constructor (STLport 4.6 _pair.h); the landed
+ //   caller binds this spelling (see the entry). Was the generated stand-in `SPairLongCSecond_0043f450::SPairLongCSecond_0043f450`. Descriptive-by-library (retail is STLport 4.6; both
+ //   PDBs are Dinkumware builds).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
+diff --git a/rebuild/src/compiled/00/5e/CEnginePrimitiveHandleVector_AddPrimitive_005ed940.cpp b/rebuild/src/compiled/00/5e/CEnginePrimitiveHandleVector_AddPrimitive_005ed940.cpp
+index 84fc5e08e3..3465324796 100644
+--- a/rebuild/src/compiled/00/5e/CEnginePrimitiveHandleVector_AddPrimitive_005ed940.cpp
++++ b/rebuild/src/compiled/00/5e/CEnginePrimitiveHandleVector_AddPrimitive_005ed940.cpp
+@@ -1,34 +1,15 @@
+ // CEnginePrimitiveHandleVector::AppendDefault -- append a default handle with placement-copy or004413c0 overflow helper. Retail005ed940 complete181bytes+11int3. OriginalAddPrimitive label is propagated; shared persistent headers and genuine polymorphic lifetime model from00443f90. Handles8bytes. Copy construction increments refcount; default temporary cleanup notifies last-reference before rereading its current pointee. Flags[].
++// Leaf: ?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+ #define __forceinline inline
+ #endif
+-#ifdef _MSC_VER
+-#include "engine/CEnginePersistentPrimitiveBase.h"
+-#include "engine/CIVCountedPointeeBase.h"
+-#endif
+-class CEnginePrimitiveHandle;
+-struct CPersistentPrimitiveMethods {
+- virtual ~CPersistentPrimitiveMethods();
+- virtual void Delete()const;
+- virtual void ReservedSlot2();
+- virtual void NotifyReleased(const CEnginePrimitiveHandle&);
+- unsigned long IVRefCount;
+- long Type;
+- FABLE_FORCEINLINE unsigned long RemoveReference(){return --IVRefCount;}
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-struct CHandlePointer {
+- CPersistentPrimitiveMethods* Object;
+- CHandlePointer():Object(0){}
+- CHandlePointer(const CHandlePointer& p):Object(p.Object){if(Object)++Object->IVRefCount;}
+- FABLE_FORCEINLINE ~CHandlePointer(){if(Object){CPersistentPrimitiveMethods* p=Object;if(!p->RemoveReference())p->Delete();}Object=0;}
+-};
+-class CEnginePrimitiveHandle:public CBaseClass { public:
+- CHandlePointer Data;
+- CEnginePrimitiveHandle():CBaseClass(),Data(){}
+- FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle(){if(Data.Object && Data.Object->IVRefCount==1)Data.Object->NotifyReleased(*this);}
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ struct CFalseType {CFalseType(){}};
+ struct CEnginePrimitiveHandleVector {
+  CEnginePrimitiveHandle* First;CEnginePrimitiveHandle* Last;CEnginePrimitiveHandle* End;
+diff --git a/rebuild/src/compiled/00/74/stdlist_insert_007464a0.cpp b/rebuild/src/compiled/00/74/stdlist_insert_007464a0.cpp
+index 671fcb87e9..3aac3d94de 100644
+--- a/rebuild/src/compiled/00/74/stdlist_insert_007464a0.cpp
++++ b/rebuild/src/compiled/00/74/stdlist_insert_007464a0.cpp
+@@ -9,6 +9,9 @@
+ // Callees: CBaseClass::CBaseClass() 0x0099A2D0 / ~CBaseClass() 0x0099A2E0, the CRT malloc import 0x00BFEA0E (STLport's
+ //   __malloc_alloc node allocator), the CEnginePrimitiveHandle vtable 0x0122F598 and its pointee's NotifyReleased / Delete slots.
+ // Was the descriptive stand-in CEnginePrimitiveHandleList::InsertDefault over local CEnginePrimitiveHandle / list-node models.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_COUNTED_COPY
