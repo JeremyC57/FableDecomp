@@ -4430,3 +4430,13 @@ What needs your eye:
 0x00B5A0D0 and 0x00B5BB00 are B's now, the other rows left out are in LEFT.tsv.
 
 C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
+
+## 2026-12-23 B: B_ATEXIT_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_ATEXIT_1, 61 rows, base de54187b56, gate passed 17:40 UTC. Fourteen statics stand with their initialisers and exit destructors as real
+pairs, and the members of the particle system's classes take their real names with their callers. Eight shared headers get add-only opt-ins and NSpeechGainManager.h
+names four externs; engine/CUserProfileManager.h is one of them, and C waits for this landing to add one block of its own there.
+Main's review: 61 of 61 sources match when built apart with the kit's headers, 307 call targets, 0 BAD; 71 files, none stale; no new local model. After the gate
+B6 ran step 5 again with the new pk_all.py (base 47bd3e45f9): 178 rows, no new differing copy, 90 left of HEAD's 107. No override for an outside copy is needed.
+SELECTION_CHANGE lists 19 rows: fourteen static `_$E2`, three template instances, one deleting destructor and 0x00AF6690 (on your MAY list).
+Edited after the gate: README only (two sentences) and the Gated line.
