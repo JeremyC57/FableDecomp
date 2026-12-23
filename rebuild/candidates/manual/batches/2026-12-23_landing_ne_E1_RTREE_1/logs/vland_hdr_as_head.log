@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004ae3b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+004ae3b0   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphResourceManager (engine/CSkeletalMorphResourceManager.h)
+004ae3b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  004ae3b0 RELOCATION_MATCH CSkeletalMorphResourceManager::??_GCSkeletalMorphResourceManager@@UAEPAXI@Z
+addr       parity           behav  name
+004c5da0   RELOCATION_MATCH PASS   ~CTCGraphicAppearance
+
+WINS: 1
+  004c5da0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::??1CTCGraphicAppearance@NGraphicAppearance@@UAE@XZ
+addr       parity           behav  name
+00756cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00756cc0 RELOCATION_MATCH CTCHeroRememberCrimes::?CTCHeroRememberCrimes_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z

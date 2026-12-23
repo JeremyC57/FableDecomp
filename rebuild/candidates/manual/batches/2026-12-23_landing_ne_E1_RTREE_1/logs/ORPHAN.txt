@@ -1,0 +1,43 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14098 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: preprocessor cache 3 hits, 0 preprocessed, 3 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CComponentListObject@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase004ad690@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase004c2950@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase004c4490@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00527950@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase005286d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00553690@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00567980@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase0056d440@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase006196d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00630a10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00696970@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00738eb0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00755e80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00792300@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00797840@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase007e8fe0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00869bb0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00756ab0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase004ad690@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase004c2950@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase004c4490@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00527950@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase005286d0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00553690@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00567980@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase0056d440@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase006196d0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00630a10@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00696970@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00738eb0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00755e80@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00792300@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00797840@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase007e8fe0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00869bb0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CPrimitiveListObject@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_004c3550@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared

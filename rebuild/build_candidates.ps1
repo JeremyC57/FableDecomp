@@ -87741,7 +87741,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c3550'
-        Module = '_global'
+        Module = 'std::_List_base'
         Source = '00/4c/CGuiControlTreePane_SortTreeRecursively_004c3550.cpp'
         TestSource = '00/4c/CGuiControlTreePane_SortTreeRecursively_004c3550_test.cpp'
         PassPattern = 'PASS_004c3550'
@@ -151092,7 +151092,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004adff0'
-        Module = 'CRetailTree_erase004ad690'
+        Module = 'std::_Rb_tree'
         Source = '00/4a/CRetailTreeerase004ad690_CRetailTreeerase004ad690_004adff0.cpp'
         TestSource = '00/4a/CRetailTreeerase004ad690_CRetailTreeerase004ad690_004adff0_test.cpp'
         PassPattern = '004adff0_TEST PASS'
@@ -151120,7 +151120,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c5840'
-        Module = 'CRetailTree_erase004c4490'
+        Module = 'std::map'
         Source = '00/4c/CRetailTreeerase004c4490_CRetailTreeerase004c4490_004c5840.cpp'
         TestSource = '00/4c/CRetailTreeerase004c4490_CRetailTreeerase004c4490_004c5840_test.cpp'
         PassPattern = '004c5840_TEST PASS'
@@ -151197,7 +151197,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00529ee0'
-        Module = 'CRetailTree_erase00527950'
+        Module = 'std::map'
         Source = '00/52/CRetailTreeerase00527950_CRetailTreeerase00527950_00529ee0.cpp'
         TestSource = '00/52/CRetailTreeerase00527950_CRetailTreeerase00527950_00529ee0_test.cpp'
         PassPattern = '00529ee0_TEST PASS'
@@ -151232,7 +151232,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00553c00'
-        Module = 'CRetailTree_erase00553690'
+        Module = 'std::_Rb_tree'
         Source = '00/55/CRetailTreeerase00553690_CRetailTreeerase00553690_00553c00.cpp'
         TestSource = '00/55/CRetailTreeerase00553690_CRetailTreeerase00553690_00553c00_test.cpp'
         PassPattern = '00553c00_TEST PASS'
@@ -151253,7 +151253,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00569260'
-        Module = 'CRetailTree_erase00567980'
+        Module = 'std::map'
         Source = '00/56/CRetailTreeerase00567980_CRetailTreeerase00567980_00569260.cpp'
         TestSource = '00/56/CRetailTreeerase00567980_CRetailTreeerase00567980_00569260_test.cpp'
         PassPattern = '00569260_TEST PASS'
@@ -151267,7 +151267,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056de00'
-        Module = 'CRetailTree_erase0056d440'
+        Module = 'std::map'
         Source = '00/56/CRetailTreeerase0056d440_CRetailTreeerase0056d440_0056de00.cpp'
         TestSource = '00/56/CRetailTreeerase0056d440_CRetailTreeerase0056d440_0056de00_test.cpp'
         PassPattern = '0056de00_TEST PASS'
@@ -151302,7 +151302,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00619d00'
-        Module = 'CRetailTree_erase006196d0'
+        Module = 'std::_Rb_tree'
         Source = '00/61/CRetailTreeerase006196d0_CRetailTreeerase006196d0_00619d00.cpp'
         TestSource = '00/61/CRetailTreeerase006196d0_CRetailTreeerase006196d0_00619d00_test.cpp'
         PassPattern = '00619d00_TEST PASS'
@@ -151316,14 +151316,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00630d00'
-        Module = 'CRetailTree_erase00630a10'
+        Module = 'std::_Rb_tree'
         Source = '00/63/CRetailTreeerase00630a10_CRetailTreeerase00630a10_00630d00.cpp'
         TestSource = '00/63/CRetailTreeerase00630a10_CRetailTreeerase00630a10_00630d00_test.cpp'
         PassPattern = '00630d00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00630f90'
-        Module = 'CRetailTree_erase00630a10'
+        Module = 'std::map'
         Source = '00/63/CRetailTreeerase00630a10_CRetailTreeerase00630a10_00630f90.cpp'
         TestSource = '00/63/CRetailTreeerase00630a10_CRetailTreeerase00630a10_00630f90_test.cpp'
         PassPattern = '00630f90_TEST PASS'
@@ -151379,7 +151379,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00696eb0'
-        Module = 'CRetailTree_erase00696970'
+        Module = 'std::map'
         Source = '00/69/CRetailTreeerase00696970_CRetailTreeerase00696970_00696eb0.cpp'
         TestSource = '00/69/CRetailTreeerase00696970_CRetailTreeerase00696970_00696eb0_test.cpp'
         PassPattern = '00696eb0_TEST PASS'
@@ -151456,7 +151456,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00739ab0'
-        Module = 'CRetailTree_erase00738eb0'
+        Module = 'std::multimap'
         Source = '00/73/CRetailTreeerase00738eb0_CRetailTreeerase00738eb0_00739ab0.cpp'
         TestSource = '00/73/CRetailTreeerase00738eb0_CRetailTreeerase00738eb0_00739ab0_test.cpp'
         PassPattern = '00739ab0_TEST PASS'
@@ -151498,7 +151498,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007e99a0'
-        Module = 'CRetailTree_erase007e8fe0'
+        Module = 'std::_Rb_tree'
         Source = '00/7e/CRetailTreeerase007e8fe0_CRetailTreeerase007e8fe0_007e99a0.cpp'
         TestSource = '00/7e/CRetailTreeerase007e8fe0_CRetailTreeerase007e8fe0_007e99a0_test.cpp'
         PassPattern = '007e99a0_TEST PASS'
@@ -151547,7 +151547,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00869e70'
-        Module = 'CRetailTree_erase00869bb0'
+        Module = 'std::_Rb_tree'
         Source = '00/86/CRetailTreeerase00869bb0_CRetailTreeerase00869bb0_00869e70.cpp'
         TestSource = '00/86/CRetailTreeerase00869bb0_CRetailTreeerase00869bb0_00869e70_test.cpp'
         PassPattern = '00869e70_TEST PASS'
@@ -151883,28 +151883,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ae200'
-        Module = 'CRetailTree_erase004ad690'
+        Module = 'std::map'
         Source = '00/4a/CRetailTreeerase004ad690_CRetailTreeerase004ad690_004ae200.cpp'
         TestSource = '00/4a/CRetailTreeerase004ad690_CRetailTreeerase004ad690_004ae200_test.cpp'
         PassPattern = '004ae200_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004c3f10'
-        Module = 'CRetailTree_erase004c2950'
+        Module = 'std::_Rb_tree'
         Source = '00/4c/CRetailTreeerase004c2950_CRetailTreeerase004c2950_004c3f10.cpp'
         TestSource = '00/4c/CRetailTreeerase004c2950_CRetailTreeerase004c2950_004c3f10_test.cpp'
         PassPattern = '004c3f10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004c4310'
-        Module = 'CRetailTree_erase004c2950'
+        Module = 'std::map'
         Source = '00/4c/CRetailTreeerase004c2950_CRetailTreeerase004c2950_004c4310.cpp'
         TestSource = '00/4c/CRetailTreeerase004c2950_CRetailTreeerase004c2950_004c4310_test.cpp'
         PassPattern = '004c4310_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004c53b0'
-        Module = 'CRetailTree_erase004c4490'
+        Module = 'std::_Rb_tree'
         Source = '00/4c/CRetailTreeerase004c4490_CRetailTreeerase004c4490_004c53b0.cpp'
         TestSource = '00/4c/CRetailTreeerase004c4490_CRetailTreeerase004c4490_004c53b0_test.cpp'
         PassPattern = '004c53b0_TEST PASS'
@@ -151946,7 +151946,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00528e90'
-        Module = 'CRetailTree_erase00527950'
+        Module = 'std::_Rb_tree'
         Source = '00/52/CRetailTreeerase00527950_CRetailTreeerase00527950_00528e90.cpp'
         TestSource = '00/52/CRetailTreeerase00527950_CRetailTreeerase00527950_00528e90_test.cpp'
         PassPattern = '00528e90_TEST PASS'
@@ -151960,28 +151960,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00529fb0'
-        Module = 'CRetailTree_erase005286d0'
+        Module = 'std::_Rb_tree'
         Source = '00/52/CRetailTreeerase005286d0_CRetailTreeerase005286d0_00529fb0.cpp'
         TestSource = '00/52/CRetailTreeerase005286d0_CRetailTreeerase005286d0_00529fb0_test.cpp'
         PassPattern = '00529fb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0052af40'
-        Module = 'CRetailTree_erase005286d0'
+        Module = 'std::map'
         Source = '00/52/CRetailTreeerase005286d0_CRetailTreeerase005286d0_0052af40.cpp'
         TestSource = '00/52/CRetailTreeerase005286d0_CRetailTreeerase005286d0_0052af40_test.cpp'
         PassPattern = '0052af40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00553f20'
-        Module = 'CRetailTree_erase00553690'
+        Module = 'std::map'
         Source = '00/55/CRetailTreeerase00553690_CRetailTreeerase00553690_00553f20.cpp'
         TestSource = '00/55/CRetailTreeerase00553690_CRetailTreeerase00553690_00553f20_test.cpp'
         PassPattern = '00553f20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005689c0'
-        Module = 'CRetailTree_erase00567980'
+        Module = 'std::_Rb_tree'
         Source = '00/56/CRetailTreeerase00567980_CRetailTreeerase00567980_005689c0.cpp'
         TestSource = '00/56/CRetailTreeerase00567980_CRetailTreeerase00567980_005689c0_test.cpp'
         PassPattern = '005689c0_TEST PASS'
@@ -152009,7 +152009,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056dd20'
-        Module = 'CRetailTree_erase0056d440'
+        Module = 'std::_Rb_tree'
         Source = '00/56/CRetailTreeerase0056d440_CRetailTreeerase0056d440_0056dd20.cpp'
         TestSource = '00/56/CRetailTreeerase0056d440_CRetailTreeerase0056d440_0056dd20_test.cpp'
         PassPattern = '0056dd20_TEST PASS'
@@ -152058,7 +152058,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00619e70'
-        Module = 'CRetailTree_erase006196d0'
+        Module = 'std::map'
         Source = '00/61/CRetailTreeerase006196d0_CRetailTreeerase006196d0_00619e70.cpp'
         TestSource = '00/61/CRetailTreeerase006196d0_CRetailTreeerase006196d0_00619e70_test.cpp'
         PassPattern = '00619e70_TEST PASS'
@@ -152093,7 +152093,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00696d60'
-        Module = 'CRetailTree_erase00696970'
+        Module = 'std::_Rb_tree'
         Source = '00/69/CRetailTreeerase00696970_CRetailTreeerase00696970_00696d60.cpp'
         TestSource = '00/69/CRetailTreeerase00696970_CRetailTreeerase00696970_00696d60_test.cpp'
         PassPattern = '00696d60_TEST PASS'
@@ -152163,21 +152163,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00739910'
-        Module = 'CRetailTree_erase00738eb0'
+        Module = 'std::_Rb_tree'
         Source = '00/73/CRetailTreeerase00738eb0_CRetailTreeerase00738eb0_00739910.cpp'
         TestSource = '00/73/CRetailTreeerase00738eb0_CRetailTreeerase00738eb0_00739910_test.cpp'
         PassPattern = '00739910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00756720'
-        Module = 'CRetailTree_erase00755e80'
+        Module = 'std::_Rb_tree'
         Source = '00/75/CRetailTreeerase00755e80_CRetailTreeerase00755e80_00756720.cpp'
         TestSource = '00/75/CRetailTreeerase00755e80_CRetailTreeerase00755e80_00756720_test.cpp'
         PassPattern = '00756720_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00756ab0'
-        Module = 'CRetailTree_erase00755e80'
+        Module = 'std::map'
         Source = '00/75/CRetailTreeerase00755e80_CRetailTreeerase00755e80_00756ab0.cpp'
         TestSource = '00/75/CRetailTreeerase00755e80_CRetailTreeerase00755e80_00756ab0_test.cpp'
         PassPattern = '00756ab0_TEST PASS'
@@ -152198,28 +152198,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00792880'
-        Module = 'CRetailTree_erase00792300'
+        Module = 'std::_Rb_tree'
         Source = '00/79/CRetailTreeerase00792300_CRetailTreeerase00792300_00792880.cpp'
         TestSource = '00/79/CRetailTreeerase00792300_CRetailTreeerase00792300_00792880_test.cpp'
         PassPattern = '00792880_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00792b70'
-        Module = 'CRetailTree_erase00792300'
+        Module = 'std::map'
         Source = '00/79/CRetailTreeerase00792300_CRetailTreeerase00792300_00792b70.cpp'
         TestSource = '00/79/CRetailTreeerase00792300_CRetailTreeerase00792300_00792b70_test.cpp'
         PassPattern = '00792b70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00797c20'
-        Module = 'CRetailTree_erase00797840'
+        Module = 'std::_Rb_tree'
         Source = '00/79/CRetailTreeerase00797840_CRetailTreeerase00797840_00797c20.cpp'
         TestSource = '00/79/CRetailTreeerase00797840_CRetailTreeerase00797840_00797c20_test.cpp'
         PassPattern = '00797c20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00797e70'
-        Module = 'CRetailTree_erase00797840'
+        Module = 'std::map'
         Source = '00/79/CRetailTreeerase00797840_CRetailTreeerase00797840_00797e70.cpp'
         TestSource = '00/79/CRetailTreeerase00797840_CRetailTreeerase00797840_00797e70_test.cpp'
         PassPattern = '00797e70_TEST PASS'
@@ -152254,7 +152254,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007e9d00'
-        Module = 'CRetailTree_erase007e8fe0'
+        Module = 'std::map'
         Source = '00/7e/CRetailTreeerase007e8fe0_CRetailTreeerase007e8fe0_007e9d00.cpp'
         TestSource = '00/7e/CRetailTreeerase007e8fe0_CRetailTreeerase007e8fe0_007e9d00_test.cpp'
         PassPattern = '007e9d00_TEST PASS'
@@ -152275,7 +152275,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00869f00'
-        Module = 'CRetailTree_erase00869bb0'
+        Module = 'std::multimap'
         Source = '00/86/CRetailTreeerase00869bb0_CRetailTreeerase00869bb0_00869f00.cpp'
         TestSource = '00/86/CRetailTreeerase00869bb0_CRetailTreeerase00869bb0_00869f00_test.cpp'
         PassPattern = '00869f00_TEST PASS'

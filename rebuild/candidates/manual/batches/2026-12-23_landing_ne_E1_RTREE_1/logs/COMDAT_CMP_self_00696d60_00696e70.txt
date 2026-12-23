@@ -1,0 +1,8 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	78d41f36614f931207f32569298fdcc9238ffe8a	78d41f36614f931207f32569298fdcc9238ffe8a	same
+relocs	2	2	same
+  reloc	+13	type 20	?_M_erase@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@Z
+  reloc	+39	type 20	_free
+IDENTICAL

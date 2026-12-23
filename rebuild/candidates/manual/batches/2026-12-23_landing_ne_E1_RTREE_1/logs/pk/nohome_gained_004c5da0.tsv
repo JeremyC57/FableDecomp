@@ -1,0 +1,14 @@
+??1?$_Rb_tree_base@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@QAXVCRGBColour@@@std@@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@U12@V?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@std@@@std@@QAE@XZ
+??1?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAE@XZ
+?clear@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAEXXZ
+?clear@?$_Rb_tree@PAXU?$pair@QAXVCRGBColour@@@std@@U?$_Select1st@U?$pair@QAXVCRGBColour@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXPAU?$_List_node@VCPrimitive@NGraphicAppearance@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@2@I@Z

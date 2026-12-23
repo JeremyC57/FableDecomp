@@ -1,33 +1,182 @@
-// CRetailTree_erase00792300::~CRetailTree_erase00792300() -- std::map/set destructor: erase all nodes through 0x00792300, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00792880, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00792300 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree::~_Rb_tree() -- STLport 4.6 tree destructor: when the tree holds nodes _M_erase 0x00792300 on the root, header reset, count zeroed;
+//   then the header node freed
+// Leaf: ??1?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00792880, 66 bytes; unreferenced (no call, jump or address in Fable.exe).
+// Type: std::_Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>,
+//   std::_Select1st<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> >, std::less<CThingCreatureBase*>,
+//   std::allocator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >, the type of the landed callee 0x00792300 (_M_erase).
+// Order: of the two bodies over this callee the higher one, 0x00792B70, directly follows the container's constructor 0x00792B30 and is ~map; this one
+//   is the tree's (ruling R-B1-2). _Rb_tree instances are in no PDB name set: descriptive_names.tsv.
+// Was the stand-in ??1CRetailTree_erase00792300@@QAE@XZ, shared with 0x00792B70.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "fable_compiler.h"
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORCEINLINE_PASS25
+#define FABLE_RETAIL_EPIC_SPELL_FRAME_PASS31
+#define FABLE_RETAIL_NYMPH_ATTACK_PASS27
+#define FABLE_RETAIL_SPELL_CREATURE_INFO_DEFAULT_PASS31
+#define FABLE_RETAIL_SPELL_EFFECT_COPY_PASS31
+#define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+#define FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_SQUARE_PAREN
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
+#define FABLE_RETAIL_C3DVECTOR_SQUARE_ORIGINAL_FORMAL
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_GROUPED_SUM
+#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_XYZ
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+#define FABLE_RETAIL_DIVINE_FINALCLEANUP
+#define FABLE_RETAIL_CTCDIVINEWRATH_INLINE_ACCESSORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS
+#define FABLE_RETAIL_CWILLBUTTONHELPERTIMER_STATE_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING_ADDANDCOPYTC
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_HEIGHTZBELOW
+#define FABLE_RETAIL_CTHINGCREATUREBASE_LEAVEORBS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_LIGHTINGCHANNEL
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
+#define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
+#define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
+#define FABLE_RETAIL_CHITPARAMETERS_DAMAGEMAP
+#define FABLE_RETAIL_CHITPARAMETERS_AUGMENTATIONS
+#define FABLE_RETAIL_FLASH_HIT_CTOR_OWNER_PASS30
+#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_CHITPARAMETERS_CTOR
+#define FABLE_RETAIL_CHITPARAMETERS_EPICSPELL_SETTERS
+#define FABLE_RETAIL_CTCWILLRESPONSE_THINGQUERIES
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SETPITEMREMOVED
+#define FABLE_RETAIL_CCREATUREACTION_DIVINEWRATH
+#define FABLE_RETAIL_EXPERIENCE_ORB_CREATE_PASS29
+#define FABLE_RETAIL_NCREATUREMODE_QUERIES
+#define FABLE_RETAIL_CTCENEMY_FACTION
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ADDDEFMESSAGE
+#define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
+#define FABLE_RETAIL_C2DBOXI_CTORS
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS_FIRST
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_MODIFYSTAMINA
+#define FABLE_RETAIL_CTCHEROSTATS_STAMINA
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCWIFE_MARRIAGEEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#include "fable_assert.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCDivineWrath.h"
+#include "engine/CTCSpecialAbilities.h"
+#include "engine/CSpecialAbilitiesDivineWrathDef.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CHitParameters.h"
+#include "engine/CCreatureAction_BuildUpDivineWrathSpell.h"
+#include "engine/CCreatureAction_ReleaseDivineWrathSpell.h"
+#include "engine/CCreatureAction_ReleaseAndLoopDivineWrathSpell.h"
+#include "engine/CTCWillResponse.h"
+#include "engine/NCreatureMode.h"
+#include "engine/C2DCoordI.h"
+#include "engine/C2DExtentsI.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_OverlappingCircle.h"
+#include "engine/CFilter_Bind2.h"
+#include "engine/C2DCoordI.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTCHeroExperience.h"
+#include "engine/CHeroAbilityDef.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/CTCWife.h"
+#include "engine/CTCContainerRewardHero.h"
+#include "engine/CTCEnemy.h"
+#include "engine/CTCDExperienceOrb.h"
+#include "engine/CWorld.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCVolumeContainmentTracker.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingFilter_CanBeHitByEpicSpell.h"
+#include "engine/CTCDRumble.h"
+#include "engine/CTCNymph.h"
+#include "engine/NEntityEvents_CEventHitBy.h"
+#include "engine/NEntityEvents_CEventKilledCreature.h"
+#include "engine/NEntityEvents_CEventDied.h"
+#include "engine/CTCCreatureTintEffect.h"
+#include "engine/CMessageEventDef.h"
+#include "stlport/fable_map.h"
 
-struct CRetailTree_erase00792300 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00792300
-    ~CRetailTree_erase00792300();
-};
-
-CRetailTree_erase00792300::~CRetailTree_erase00792300()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template std::_Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo >, std::_Select1st<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo > >, std::less<CThingCreatureBase* >, std::allocator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo > > >::~_Rb_tree();

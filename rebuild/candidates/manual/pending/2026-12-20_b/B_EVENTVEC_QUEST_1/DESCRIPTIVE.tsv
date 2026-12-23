@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	006fc620	?DeallocateMemory@?$CArray@USEventListPair@@@@QAEXXZ	retired	the name in Ego_r.pdb / FableWin.pdb takes its place; was:?DeallocateMemory@?$CArray@USEventListPair@@@@QAEXXZ
+delete	0042a1e3	?clear_0042a1e3@List@@QAEXXZ	retired	the STLport name takes its place; was:?clear_0042a1e3@List@@QAEXXZ
+delete	006f40f0	??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	retired	the STLport name with the real template arguments takes its place; was:??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z

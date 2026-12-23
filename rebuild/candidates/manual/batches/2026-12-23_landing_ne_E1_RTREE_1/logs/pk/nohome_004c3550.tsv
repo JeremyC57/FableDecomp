@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@U12@V?$allocator@U?$_List_node@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAEXPAU?$_List_node@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@2@I@Z
