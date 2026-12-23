@@ -1,0 +1,84 @@
+row	kind	address	old	new	note
+0080ad90	self	0080ad90	??$__adjust_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z	??$__adjust_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z	same
+0080ad90	source		00/80/STL_adjustheap_0080ad90.cpp	<plans>/src2/0080ad90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080ad90	test		00/80/STL_adjustheap_0080ad90_test.cpp	unchanged	not run
+0080bab0	self	0080bab0	??$__partial_sort@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@000VCThingCompare_BestForTargeting2@@@Z	??$__partial_sort@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@000VCThingCompare_BestForTargeting2@@@Z	same
+0080bab0	source		00/80/std_partialsort_0080bab0.cpp	<plans>/src2/0080bab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080bab0	test		00/80/std_partialsort_0080bab0_test.cpp	unchanged	not run
+0080bab0	call	008098b0	??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	evidence Ego_r+FableWin; is the self
+0080bd30	self	0080bd30	??$__introsort_loop@PAVCTargetPoint@NPlayerTargeting@@V12@HVCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@00HVCThingCompare_BestForTargeting2@@@Z	??$__introsort_loop@PAVCTargetPoint@NPlayerTargeting@@V12@HVCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@00HVCThingCompare_BestForTargeting2@@@Z	same
+0080bd30	source		00/80/std_introsortloop_0080bd30.cpp	<plans>/src2/0080bd30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080bd30	test		00/80/std_introsortloop_0080bd30_test.cpp	unchanged	not run
+0080bd30	call	008098b0	??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	evidence Ego_r+FableWin; is the self
+008098b0	self	008098b0	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	same
+008098b0	option_s		-	../src/compiled/00/80/STL_adjustheap_0080ad90.cpp	thin row
+008098b0	source		00/80/CThingCompareBestForTargeting2_operator_008098b0.cpp	<plans>/src2/008098b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008098b0	test		00/80/CThingCompareBestForTargeting2_operator_008098b0_test.cpp	unchanged	not run
+007f9e70	self	007f9e70	(no line)	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin
+007f9e70	option_s		-	../src/compiled/00/80/STL_adjustheap_0080ad90.cpp	thin row
+007f9e70	source		00/7f/CThingCompareBestForTargeting2_GetThingCompareMultiplier_007f9e70.cpp	<plans>/src2/007f9e70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f9e70	test		00/7f/CThingCompareBestForTargeting2_GetThingCompareMultiplier_007f9e70_test.cpp	unchanged	not run
+007f9f00	self	007f9f00	??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z	??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z	evidence FableWin
+007f9f00	source		00/7f/CThingCompareBestForTargeting2_operator_007f9f00.cpp	<plans>/src2/007f9f00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f9f00	test		00/7f/CThingCompareBestForTargeting2_operator_007f9f00_test.cpp	unchanged	not run
+007f9f00	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007f9ff0	self	007f9ff0	(no line)	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_BestForTargeting2@@@Z	evidence none
+007f9ff0	source		00/7f/std_unguardedpartition_007f9ff0.cpp	<plans>/src2/007f9ff0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f9ff0	test		00/7f/std_unguardedpartition_007f9ff0_test.cpp	unchanged	not run
+007f9ff0	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007fa0e0	self	007fa0e0	(no line)	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@Z	evidence none
+007fa0e0	source		00/7f/std_unguardedlinearinsert_007fa0e0.cpp	<plans>/src2/007fa0e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fa0e0	test		00/7f/std_unguardedlinearinsert_007fa0e0_test.cpp	unchanged	not run
+007fa0e0	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007fa160	self	007fa160	(no line)	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_BestForTargeting2@@@Z	evidence none
+007fa160	source		00/7f/std_pushheap_007fa160.cpp	<plans>/src2/007fa160.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fa160	test		00/7f/std_pushheap_007fa160_test.cpp	unchanged	not run
+007fa160	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007fa450	self	007fa450	??$__insertion_sort@PAPAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0VCThingCompare_BestForTargeting2@@@Z	??$__insertion_sort@PAPAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0VCThingCompare_BestForTargeting2@@@Z	same
+007fa450	source		00/7f/std_insertionsort_007fa450.cpp	<plans>/src2/007fa450.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fa450	test		00/7f/std_insertionsort_007fa450_test.cpp	unchanged	not run
+007fa450	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007faa20	self	007faa20	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@000VCThingCompare_BestForTargeting2@@@Z	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@000VCThingCompare_BestForTargeting2@@@Z	same
+007faa20	source		00/7f/std_partialsort_007faa20.cpp	<plans>/src2/007faa20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007faa20	test		00/7f/std_partialsort_007faa20_test.cpp	unchanged	not run
+007faa20	call	007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007fac80	self	007fac80	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00HVCThingCompare_BestForTargeting2@@@Z	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00HVCThingCompare_BestForTargeting2@@@Z	same
+007fac80	source		00/7f/std_introsortloop_007fac80.cpp	<plans>/src2/007fac80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fac80	test		00/7f/std_introsortloop_007fac80_test.cpp	unchanged	not run
+0080ac10	self	0080ac10	??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9d595fcd@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9d595fcd@@@Z	??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@Z	same
+0080ac10	source		00/80/std_partialsort_0080ac10.cpp	<plans>/src2/0080ac10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080ac10	test		00/80/std_partialsort_0080ac10_test.cpp	unchanged	not run
+0080ac10	call	008097d0	??$make_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@@Z	??$make_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@Z	evidence Ego_r+FableWin; is the self
+0080ac10	call	00808bd0	??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@PAH@Z	??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@PAH@Z	evidence none; is the self
+0080ac10	call	0080a3f0	??$sort_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b520a59@@@Z	??$sort_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x9bba0437@@@Z	evidence Ego_r+FableWin; is the self
+00807170	self	00807170	??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xadde9c21@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xadde9c21@@@Z	??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xb9c9681d@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xb9c9681d@@@Z	same
+00807170	source		00/80/std_median_00807170.cpp	<plans>/src2/00807170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00807170	test		00/80/std_median_00807170_test.cpp	unchanged	not run
+00807620	self	00807620	??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xad425270@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xad425270@@@Z	??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xbbffeffe@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xbbffeffe@@@Z	same
+00807620	source		00/80/std_pushheap_00807620.cpp	<plans>/src2/00807620.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00807620	test		00/80/std_pushheap_00807620_test.cpp	unchanged	not run
+00808aa0	self	00808aa0	(no line)	??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x54f371e6@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x54f371e6@@@Z	evidence none
+00808aa0	source		00/80/std_linearinsert_00808aa0.cpp	<plans>/src2/00808aa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00808aa0	test		00/80/std_linearinsert_00808aa0_test.cpp	unchanged	not run
+00807250	self	00807250	(no line)	??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x74e30030@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x74e30030@@@Z	evidence none
+00807250	source		00/80/std_unguardedpartition_00807250.cpp	<plans>/src2/00807250.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00807250	test		00/80/std_unguardedpartition_00807250_test.cpp	unchanged	not run
+008082c0	self	008082c0	(no line)	??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x86e81684@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x86e81684@@@Z	evidence none
+008082c0	source		00/80/std_adjustheap_008082c0.cpp	<plans>/src2/008082c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008082c0	test		00/80/std_adjustheap_008082c0_test.cpp	unchanged	not run
+0080a140	self	0080a140	??$__median@PAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIPAVCThing@@PAV1@00VCThingCompare_BestForTargeting2@@@Z	??$__median@VCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIABVCTargetPoint@NPlayerTargeting@@ABV12@00VCThingCompare_BestForTargeting2@@@Z	evidence none
+0080a140	source		00/80/std_medianCThingCThingCompareBestForTargeting2_0080a140.cpp	<plans>/src2/0080a140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080a140	test		00/80/std_medianCThingCThingCompareBestForTargeting2_0080a140_test.cpp	unchanged	not run
+0080a140	call	008098b0	??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	evidence Ego_r+FableWin; is the self
+007f9e70	move	007f9e70	split_fixable	agree_pdb	
+007f9f00	move	007f9f00	split_fixable	agree_pdb	
+007fa0e0	stays_open	007fa0e0	split_unknown	stays: 007fa290 binds ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThing	
+00807170	move	00807170	split_unknown	agree_std	
+008082c0	move	008082c0	split_unknown	agree_std	
+00808aa0	move	00808aa0	agree_unverified	agree_std	
+00808bd0	move	00808bd0	split_unknown	agree_std	
+008097d0	move	008097d0	agree_std	agree_pdb	
+008098b0	move	008098b0	split_fixable	agree_pdb	
+0080a140	move	0080a140	standin	agree_std	
+0080a3f0	move	0080a3f0	split_unknown	agree_pdb	
+0080ac10	move	0080ac10	split_unknown	agree_std	

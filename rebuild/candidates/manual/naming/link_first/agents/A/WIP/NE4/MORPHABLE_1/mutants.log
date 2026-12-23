@@ -1,0 +1,35 @@
+00c17b10 unchanged row: PASSED
+00c18a20 unchanged row: PASSED
+00c17ad0 unchanged row: PASSED
+00c17af0 unchanged row: PASSED
+00c185b0 unchanged row: PASSED
+ok  00c17b10 '        delete Implementation;\n' -> '' | fails: 00c17b10_TEST FAIL step 1
+ok  00c17b10 '        Implementation = 0;\n' -> '' | fails: 00c17b10_TEST FAIL step 3
+ok  00c17b10 '    if (Implementation) {' -> '    if (!Implementation) {' | fails: 00c17b10_TEST FAIL step 1
+ok  00c17b10 '        delete Implementation;\n' -> '        ::operator delete(Implementation);\n' | fails: 00c17b10_TEST FAIL step 1
+ok  00c17b10 '        delete Implementation;\n' -> '        Implementation->~PKCContainer_00c17b70();\n' | fails: 00c17b10_TEST FAIL step 2
+ok  00c18a20 '        delete Implementation;\n' -> '' | fails: 00c18a20_TEST FAIL step 1
+ok  00c18a20 '        Implementation = 0;\n' -> '' | fails: 00c18a20_TEST FAIL step 1
+ok  00c18a20 '    if (Implementation) {' -> '    if (!Implementation) {' | fails: 00c18a20_TEST FAIL step 1
+ok  00c18a20 '        delete Implementation;\n' -> '        ::operator delete(Implementation);\n' | fails: 00c18a20_TEST FAIL step 1
+ok  00c18a20 '        delete Implementation;\n' -> '        Implementation->~PKCContainer_00c17b70();\n' | fails: 00c18a20_TEST FAIL step 2
+ok  00c17b10 '        Implementation = 0;\n' -> '        Implementation = 0;\n        ::operator delete(this | fails: 00c17b10_TEST FAIL step 2
+ok  00c18a20 '        Implementation = 0;\n' -> '        Implementation = 0;\n        ::operator delete(this | fails: 00c18a20_TEST FAIL step 2
+ok  00c17ad0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails: 00c17ad0_TEST FAIL step 4
+ok  00c17ad0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails: 00c17ad0_TEST FAIL step 2
+ok  00c17af0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails: 00c17af0_TEST FAIL step 1
+ok  00c17af0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails: 00c17af0_TEST FAIL step 1
+ok  00c17ad0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails:     Host version: 6.18.44-fc-v5705
+ok  00c17ad0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails: 00c17ad0_TEST FAIL step 2
+ok  00c17af0 '#include "libpk/PKCTRMorphable.h"' -> '#ifndef FABLE_LIBPK_PKCTRMORPHABLE_H\n#define FABLE_LIBPK_P | fails:     Host version: 6.18.44-fc-v5705
+ok  00c185b0 'mode ? (' -> '!mode ? (' | fails: 00c185b0_TEST FAIL step 1
+ok  00c185b0 'new PKCTRRedblackTree(0)' -> 'new PKCTRRedblackTree((PKCTRAllocator*)4)' | fails: 00c185b0_TEST FAIL step 1
+ok  00c185b0 'new PKCTRArray(0)' -> 'new PKCTRArray(1)' | fails: 00c185b0_TEST FAIL step 2
+ok  00c185b0 '12L' -> '13L' | fails: 00c185b0_TEST FAIL step 5
+ok  00c185b0 'if (Implementation == 0)' -> 'if (Implementation != 0)' | fails: 00c185b0_TEST FAIL step 3
+ok  00c185b0 '            if (g_pfnAssertHook)\n' -> '' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c185b0 '        CDebugBreak();\n' -> '' | fails: 00c185b0_TEST FAIL step 4
+ok  00c185b0 'g_pfnAssertHook(line.m_pchData);' -> ';' | fails: 00c185b0_TEST FAIL step 4
+ok  00c185b0 'Error: EMEM' -> 'Error' | fails: 00c185b0_TEST FAIL step 5
+ok  00c185b0 '(PKCContainer_00c17b70*)new PKCTRArray(0)' -> '(PKCContainer_00c17b70*)new PKCTRRedblackTree(0)' | fails: 00c185b0_TEST FAIL step 2
+29 wrong bodies; 0 not caught

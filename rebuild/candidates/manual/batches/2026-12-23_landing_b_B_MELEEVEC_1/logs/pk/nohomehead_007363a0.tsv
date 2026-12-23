@@ -1,0 +1,14 @@
+??0?$CDefPointer@$$CBVCCombatTypeDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCCombatTypeDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCCombatTypeDef@@@@QBEPBVCCombatTypeDef@@XZ
+??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+?GetPHeroCombatDef@CTCCombat@@ABE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+?GetParentCreature@CTCCombat@@QBEABVCThingCreatureBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBE_NXZ
+?Release@CDefBase@@QAEXXZ
+?begin@CLongVector@@QBEPBJXZ
+?end@CLongVector@@QBEPBJXZ
+?push_back@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z

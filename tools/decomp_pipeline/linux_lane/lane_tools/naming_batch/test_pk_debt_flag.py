@@ -93,6 +93,18 @@ class Wiring(unittest.TestCase):
         self.assertIn("pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]", t)
         self.assertIn("W('PK_DEBT.tsv', 'address\\tsymbol\\temitter\\n'", t)
         self.assertIn("a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]", t)
+    def test_P5_booked_copy_is_not_excused(self):
+        # a copy with a --pk-debt line goes to pk_debt_check, whatever retired_copy would say of it (first case 0x0055CBE0 ~list<CObserver *>)
+        t = open(os.path.join(HERE, 'respell_batch.py')).read()
+        lo = t.index('        for g in gained:\n            if (o, g[1]) in PKD'); hi = t.index('        gained = keepr\n')
+        body = '\n'.join(l[8:] for l in t[lo:hi].splitlines()); g1, g2 = ('0042ac25', COPY), ('0042ac25', '?other@@YAXXZ')
+        class A: _retc = []
+        env = dict(gained=[g1, g2], o='0055cbe0', PKD={('0055cbe0', COPY): '0054a390'}, keepr=[], rwhy={}, a=A, retired_copy=lambda o, s, *r: ({s}, ''),
+                   mp=0, no=0, B=0, wit=0, P_=0, rows=0, L=0, hand=0)
+        exec(body, env)
+        self.assertEqual(env['keepr'], [g1]); self.assertEqual([d[1] for d in A._retc], ['?other@@YAXXZ'])
+        A._retc = []; env.update(PKD={}, keepr=[]); exec(body, env)
+        self.assertEqual(env['keepr'], []); self.assertEqual(len(A._retc), 2)                 # without a line the rows behave as before
 
 if __name__ == '__main__':
     unittest.main()

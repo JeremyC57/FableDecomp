@@ -1,0 +1,13 @@
+stand-in 006f9f90 -> 0099a300 ??1CAFile@@UAE@XZ | home self ??1CBaseClassNonCopyable@@MAE@XZ
+stand-in 00720cb0 -> 0071edd0 ??$__copy_backward@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12 | home self ?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAcc
+stand-in 00739030 -> 00738d10 ?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4EComba | home self ?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z
+stand-in 00739140 -> 00738d10 ?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4EComba | home self ?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z
+stand-in 00739250 -> 00738d10 ?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4EComba | home self ?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z
+stand-in 00739360 -> 00738d10 ?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4EComba | home self ?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z
+stand-in 00744d00 -> 006af520 ?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ | home self ??$GetPTarget@VCThingCreatureBase@@@CMessageEvent@@QBEPAVCThingCreatur
+stand-in 0076cc00 -> 0076d7b0 ?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV? | home self ?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CInte
+stand-in 008f4b00 -> 008e1150 ??0CModeDragonFlying@@QAE@PAVCThing@@ABUC3DVectorVector@@ABVC3DVector@ | home self ??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@
+stand-in 0090f110 -> 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ | home self ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+stand-in 0090f110 -> 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ | home self ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+stand-in 0090f110 -> 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ | home self ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+CALLTARGETS B_MELEEVEC_1: 250 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

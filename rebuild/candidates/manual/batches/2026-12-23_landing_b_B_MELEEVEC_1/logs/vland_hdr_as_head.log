@@ -1,0 +1,81 @@
+addr       parity           behav  name
+006f9f90   RELOCATION_MATCH PASS   LoadBinary
+007366c0   RELOCATION_MATCH PASS   RemoveMeleeFlourishAbility
+007380d0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityBlockUnarmedAttackDef>
+00738370   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityBlockProjectileWeaponAttackDef>
+00739140   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockLightWeaponAttackDef>
+00744d00   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+00744d00   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00744d00   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00744d00   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00744d00   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+00744d00   WARN RELOC_NAME: ?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ -> 006af520 labelled 'CMessageEvent::GetPTarget<CThingCreatureBase>'
+00744d00   RELOCATION_MATCH PASS   ReactToAlerts
+0076d1b0   RELOCATION_MATCH PASS   AddEnemyThing
+008f4b00   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008f4b00   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+008f4b00   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008f4b00   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008f4b00   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f4b00   RELOCATION_MATCH PASS   Initialise
+
+WINS: 8
+  006f9f90 RELOCATION_MATCH NAnimationEvents::CManager::?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
+  007366c0 RELOCATION_MATCH CTCCombat::?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z
+  007380d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z
+  00738370 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z
+  00739140 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+  00744d00 RELOCATION_MATCH CTCPerceiveThing::?ReactToAlerts@CTCPerceiveThing@@AAEXXZ
+  0076d1b0 RELOCATION_MATCH CTCEnemy::?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z
+  008f4b00 RELOCATION_MATCH CCreatureAction_DragonFlyInto::?Initialise@CCreatureAction_DragonFlyInto@@UAEXXZ
+addr       parity           behav  name
+0071f5e0   MATCH            PASS   CTextureLayer>*>
+00737f80   RELOCATION_MATCH PASS   GetDef<CMeleeCombatAbilityDef>
+007381f0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityBlockLightWeaponAttackDef>
+00738720   MATCH            PASS   remove_copy<CDefPointer<CMeleeCombatAbilityDef const>*>
+00739250   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockHeavyWeaponAttackDef>
+00746260   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00746260   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00746260   RELOCATION_MATCH PASS   FindMostRecentMessage
+0086d530   RELOCATION_MATCH PASS   CTextureMorph>> *>
+0090f110   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0090f110   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+0090f110   RELOCATION_MATCH PASS   FindAlertEvent
+
+WINS: 8
+  0071f5e0 MATCH std::??$__unguarded_linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00737f80 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+  007381f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z
+  00738720 MATCH std::??$remove_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z
+  00739250 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ
+  00746260 RELOCATION_MATCH CMessageEventManager::??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z
+  0086d530 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABU__false_type@0@@Z
+  0090f110 RELOCATION_MATCH CAIStateGroup_MinionReactToAlert::?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
+addr       parity           behav  name
+007363a0   RELOCATION_MATCH PASS   OnCreate
+00737ff0   RELOCATION_MATCH PASS   GetDef<CMeleeCombatAbilityDef>
+007382b0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityBlockHeavyWeaponAttackDef>
+00739030   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockUnarmedAttackDef>
+00739360   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockProjectileWeaponAttackDef>
+0076cc00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0076cc00   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+0076cc00   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+0076cc00   WARN RELOC_NAME: ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z -> 0076d6f0 labelled 'std::find<std::list<CIntelligentPointer<CThing const> >::iterator, CThing const*>'
+0076cc00   RELOCATION_MATCH PASS   RemoveEnemyThing
+0086ea80   WARN STANDIN_LEAF ?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z (catalog std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>, std::allocator<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>>>::resize; names another function)
+0086ea80   RELOCATION_MATCH PASS   resize
+
+WINS: 7
+  007363a0 RELOCATION_MATCH CTCCombat::?OnCreate@CTCCombat@@EAEXXZ
+  00737ff0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+  007382b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z
+  00739030 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ
+  00739360 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ
+  0076cc00 RELOCATION_MATCH CTCEnemy::?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z
+  0086ea80 RELOCATION_MATCH std::vector::?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z

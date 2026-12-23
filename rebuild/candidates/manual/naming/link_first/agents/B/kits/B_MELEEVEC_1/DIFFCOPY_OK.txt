@@ -1,0 +1,7 @@
+Step 6b, the owner's rule of 2026-12-23 on unused copies. Two homes become pick-any beside copies in the landed row 0076d270 (CTCEnemy::AddAllyThing) that differ from them. The kit does not edit this row, and it edits no header.
+1. Home 0065617d, list<CIntelligentPointer<const CThing> >::push_back (26 bytes). Copy of 73 bytes. Same body: insert before the sentinel; the copy has the node's allocation and the pointer's copy expanded, the home calls insert 00655f8b.
+2. Home 00655c13, _M_create_node of the same list (33 bytes). Copy of 58 bytes. Same body: allocate a node, copy the pointer into it; the copy has the copy constructor expanded, the home calls 00654d58.
+Nothing in the object refers to these copies: their only relocation against the symbol is the .debug$F record of the copy's own section; no .text or .data relocation names it.
+Each copy stands there at HEAD under exactly the name that the home now takes.
+Removing them was tried: with the member declared only, the row has 66 bytes (push_back) or 81 bytes (_M_create_node) against 122.
+The homes come first in link order (catalog lines 125981 and 158567 against 339662), so the link keeps the homes' bodies, which are retail's.

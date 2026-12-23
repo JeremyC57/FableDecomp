@@ -1,0 +1,17 @@
+??$_Destroy@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0@Z
+??$__destroy@PAPAVCAnimSet@@PAV1@@std@@YAXPAPAVCAnimSet@@00@Z
+??$__destroy_aux@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@PAPAVCAnimSet@@@Z
+??0?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z
+??0?$allocator@PAVCAnimSet@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCAnimSet@@@std@@QAE@XZ
+??0?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCAnimSet@@@std@@QAE@XZ
+??1?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+??A?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEAAPAVCAnimSet@@I@Z
+?begin@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ
+?deallocate@?$allocator@PAVCAnimSet@@@std@@QAEXPAPAVCAnimSet@@I@Z
+?size@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QBEIXZ

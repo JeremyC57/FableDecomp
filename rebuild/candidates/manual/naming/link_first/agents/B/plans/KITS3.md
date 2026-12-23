@@ -168,7 +168,7 @@ K3_5 STREAM / VERTEX DATA, K3_6 QUADRICS, K3_7 SCRIPT HEAPS, K3_8 LIPSYNC AND AN
 - Names of SR29 (K4_1, K4_2) are out. K3_10 takes 00b97cb0 from K4_1 and does not edit it.
 - 00b840a0 (mark 1, released by A): open. resize(n, T()) for CCountedPointer<CParticleSimulation> gives 77 bytes against 32, because retail
   does not destroy the temporary.
-- 00c18a80 00c18ad0: their callers 00c18b20 00c18c00 are held by A (GEN5).
+- 00c18a80 00c18ad0: out of K3_13; A does them in one unit with 00c18b20 00c18c00 (NE3_CONTAINERS_1).
 
 ## STATE (2026-12-23, SR30)
 Ready, in this order: K3_1 (14), K3_3A (7), K3_14 (0, after K3_4), K3_12 (2, last). K3_4 is with B7. The number is the closes.py count.

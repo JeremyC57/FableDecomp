@@ -17,34 +17,27 @@
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
-
-#include "fable_string.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // ~CDefPointer<CDefClassBase> / Release copies = owners 0x0048550C / 0x00485033
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_STATGETTYPENAME
+#include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefPointer.h"
-
-class CCombatAbilityBlockDefBase : public CSubDefClassBase { }; // RTTI .?AVCCombatAbilityBlockDefBase@@ : CSubDefClassBase (intermediate base)
-class CCombatAbilityBlockProjectileWeaponAttackDef : public CCombatAbilityBlockDefBase {                    // RTTI .?AVCCombatAbilityBlockProjectileWeaponAttackDef@@ : CCombatAbilityBlockDefBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CCombatAbilityBlockProjectileWeaponAttackDef", -1); }   // ?StatGetTypeName@CCombatAbilityBlockProjectileWeaponAttackDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CCombatAbilityBlockProjectileWeaponAttackDef>(CDefPointer<const CCombatAbilityBlockProjectileWeaponAttackDef>* out) const
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CCombatAbilityBlockProjectileWeaponAttackDef.h"
+namespace {
+bool (CDefClassBase::* ReferenceGetSubDefCCombatAbilityBlockProjectileWeaponAttackDef())(CDefPointer<const CCombatAbilityBlockProjectileWeaponAttackDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CCombatAbilityBlockProjectileWeaponAttackDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CCombatAbilityBlockProjectileWeaponAttackDef>;
+}
 }

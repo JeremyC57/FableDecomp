@@ -575,6 +575,9 @@ The row comment cites the measurement and the flags:
 - that the row has no CompilerFlags override;
 - that the tier-1 definers carry no size pragma.
 
+The narrower reset `#pragma optimize("y", on)` (after the row's own `optimize("y", off)`) is the same device under the same conditions and
+the same mark (coordinator, 2026-12-23, asked by account B; 0x0065FBA4 and 0x0066EAB7: with and without it only template instances differ).
+
 Example: 0x00656EAD's pick-any `~vector<CEnginePrimitiveHandle>` becomes EQ at 0x00440C40, while the row's own size-mode `??_G` is unchanged.
 
 Extension (2026-11-26, advisor decision (owner delegated), NF476 r476a): a changed COMDAT with no retail address of its own

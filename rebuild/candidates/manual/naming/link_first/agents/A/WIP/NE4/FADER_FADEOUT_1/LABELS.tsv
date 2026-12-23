@@ -1,0 +1,2 @@
+address	name	evidence
+00c25ea0	CFader::FadeOut	descriptive (libpk, no PDB or RTTI): sets the state in which CFader::Update 0x00C25F40 lowers the level; twin of FadeIn 0x00C25E00

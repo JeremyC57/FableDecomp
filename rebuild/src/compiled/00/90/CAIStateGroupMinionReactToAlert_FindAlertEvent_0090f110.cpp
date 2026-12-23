@@ -93,9 +93,9 @@ class CMessageEventFilter_HasExtraData { public:
     CMessageEventFilter_HasExtraData() { }
 };
 
-struct CMessageEventFilter_IsForThing {
+class CMessageEventFilter_CanBeSeenOrHeard { public:
     CThing* m_pThing;
-    CMessageEventFilter_IsForThing(CThing* thing) : m_pThing(thing) { }
+    CMessageEventFilter_CanBeSeenOrHeard(CThing* thing) : m_pThing(thing) { }
 };
 
 class CMessageEventFilter_IsOriginatedByThing { public:
@@ -138,10 +138,8 @@ public:
     CMessageEventManager* GetPMessageManager() const { return m_pMessageManager; }
 };
 
-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsForThing> CAlertFilter;
-
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CAlertFilter& filter);   // 0x00746260
+    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x00746260
 };
 
 struct CThingUpcast : CThing { };
@@ -167,8 +165,8 @@ private:
 class CTCEnemy { public: static bool __fastcall AreThingsAllies(CThing const&, CThing const&); };
 const CMessageEvent* CAIStateGroup_MinionReactToAlert::FindAlertEvent()
 {
-    CMessageEvent* event = PeekWorld().GetPMessageManager()->FindMostRecentMessage(
-        CMessageEventFilter_IsOfType(12) && CMessageEventFilter_IsForThing(PBrain->PCreature));
+    const CMessageEvent* event = PeekWorld().GetPMessageManager()->FindMostRecentMessage(
+        CMessageEventFilter_IsOfType(12) && CMessageEventFilter_CanBeSeenOrHeard(PBrain->PCreature));
     if (event) {
         CThing* originator = 0;
         if (event->POriginator.GetPItem() != 0 && IsThingOfType<CThing>(event->POriginator.GetPItem()))

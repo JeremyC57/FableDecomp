@@ -1,0 +1,24 @@
+00c25ea0 unchanged row: PASSED
+00c11860 unchanged row: PASSED
+ok  00c25ea0 'm_state != 2' -> 'm_state != 3' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 'm_state != 2' -> 'm_state == 3' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 'm_param.GetValue() == 0.0f' -> 'm_param.m_value == 0.0f' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == 0.0f && rest()
+ok  00c25ea0 'm_param.GetValue() == 0.0f' -> 'm_param.m_target == 0.0f' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 '== 0.0f' -> '<= 0.5f' | fails: 00c25ea0_TEST FAIL: f.m_state == (s == 2 ? 2 : 0) && f.m_level == 0.7f && rest()
+ok  00c25ea0 'm_level = 0.0f;' -> '' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 'm_level = 0.0f;' -> 'm_level = 1.0f;' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 'm_state = 2;' -> 'm_state = 0;' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c25ea0 '            m_state = 0;' -> '            m_state = 1;' | fails: 00c25ea0_TEST FAIL: f.m_state == (s == 2 ? 2 : 0) && f.m_level == 0.7f && rest()
+ok  00c25ea0 '            m_state = 0;' -> '            { m_state = 0; m_level = 0.0f; }' | fails: 00c25ea0_TEST FAIL: f.m_state == (s == 2 ? 2 : 0) && f.m_level == 0.7f && rest()
+ok  00c25ea0 'm_level = 0.0f;' -> 'm_level = 0.0f; m_silentTime = 0.0f;' | fails: 00c25ea0_TEST FAIL: f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest()
+ok  00c11860 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'ReverbParameters = parameters;' -> ';' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'ReverbParametersChanged = true;' -> 'ReverbParametersChanged = false;' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'ReverbParametersChanged = true;' -> '' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'm_fader.FadeOut();' -> '' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'm_fader.FadeOut();' -> 'm_fader.FadeOut(); m_fader.FadeOut();' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'return true' -> 'return false' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 '    ReverbParameters = parameters;\n    ReverbParametersChanged = tru -> '    m_fader.FadeOut();\n    ReverbParameters = parameters;\ | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+ok  00c11860 'ReverbParametersChanged = true;' -> 'ReverbParametersChanged = true; Member880 = 0;' | fails: 00c11860_TEST FAIL: p[i] == 0x55
+ok  00c11860 'm_fader.FadeOut();' -> 'reinterpret_cast<CFader*>(this)->FadeOut();' | fails: 00c11860_TEST FAIL: result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(f
+21 wrong bodies; 0 not caught

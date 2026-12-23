@@ -1,0 +1,9 @@
+??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@YA?AU?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+??$IsThingOfType@VCThing@@@@YA_NABQBVCThing@@@Z
+??0?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+??0CMessageEventFilter_CanBeSeenOrHeard@@QAE@PAVCThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+?GetPMessageEventManager@CWorld@@QBEPAVCMessageEventManager@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThing@@SIKXZ

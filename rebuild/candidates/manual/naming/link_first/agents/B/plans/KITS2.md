@@ -123,20 +123,20 @@ Risks: Element: std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 
 
 ## O2_4B (order 1): combat ring and prong vectors, augmentation particles, fire point
 
-Names closed (8): 006f3260 006f40a0 006f44e0 00721f70 0076bd70 0076bdd0 007ca250 0095d4c0
-Rows to edit (19):
+Names closed (6): 006f3260 006f40a0 006f44e0 00721f70 007ca250 0095d4c0
+Rows to edit (16):
 
 - <plans>/src2 [sheet COMBATRING]: 006f44e0 006f4750 006f4930 006f48a0 0095d310 006f4d00
 - <plans>/src2 [sheet OVF_PRONG]: 006f3260 006eb8a0
-- <plans>/src2 [sheet AUGMENTATION_VEC]: 0076bd70 0076bdd0 007674a0 007677e0
 - <plans>/src2 [sheet FIREPT]: 0095d4c0 0095d590 (thin row)
 - <plans>/src2 [sheet VECOVF_MEMBERS]: 007ca350
 - <plans>/src2 [sheet tattoo]: 00721f70 00768210
 - no text change, rebuild only [sheet COMBATRING]: 0076ba70 (text unchanged, includes an edited row) 0076bac0 (text unchanged, includes an edited row)
+- <plans>/src2 [sheet PRONG]: 006f40f0
 
 Headers: engine/CDefendingCombatantInfo.h: one add-only opt-in FABLE_RETAIL_CCOMBATRING_DEBUGPRONGVECTORS, text in <plans>/src2/O2_4_header.txt.
 Order: READY TO BUILD (2026-12-23). 19 rows, 8 names (006f40a0 and 007ca250 without an edit), claimed. Header line first. lmpre: 0 stops, one REVIEW (std::vector in 00721f70). Units: 0095d4c0 with thin row 0095d590; 00768210 with the landed thin rows 0076ba70 0076bac0 (text unchanged, recompile and compare them). Lines: O2_4B_lines.tsv. Tests: 18 landed tests pass unchanged; 007ca350 needs the new text in src2t (its landed test used the stand-in growth body of the old source).
-Checked: 17 of 19 rows graded in single compiles; the others are marked: not compiled, trial with its result, or no draft.
+Checked: 14 of 16 rows graded in single compiles; the others are marked: not compiled, trial with its result, or no draft.
 Risks: Copies: equal in every outside definer: 0076bd70 0076bdd0 in 007676a0, 007ca250 and the push_back 007ca350 in 007c99f0, 00721f70 in 0071de20. 006f4d00 is in the kit only for its used copy of ~CDefendingCombatantInfo (137 against 132 bytes): one opt-in line makes it equal to 006f48a0. 006f4a00 keeps an unused 8-byte stand-in of the same destructor, as at HEAD. 007677e0: the two explicit specialisations of __destroy_aux are gone (2026-12-23): `extern template` of the two instances gives the same match; the object no longer emits a copy of 0076bd70 or 0076bdd0, and its only differing copies are those of HEAD. 00721f70 and 00768210 write the body of push_back into the back inserter: a call would leave an unused copy that differs from the size-mode home 005b3325; for that reason 00721f70 keeps its local vector (the lmpre REVIEW line). Retired names: 14 checked, none bound outside. HEAD debt that stays: ~CDefPointer<CDefClassBase> and Release (unused) and _M_increment (used) in 007677e0; __destroy_aux<CDefPointer<const CThingBaseDef>*> (005b26e9, used) in 00768210 and its thin rows; 006ec7d0 binds 006f4930 by a private name.
 
 ## O2_5A (order 1): environment theme stacks, rough area filter
@@ -233,50 +233,6 @@ Checked: 10 of 27 rows graded in single compiles; the others are marked: not com
 Claims needed before the build (newest line is not "B claimed"): 009ecf30 009ed190 00a1d5d0 00b31700
 Risks: 0086ea80 (108 v 95) and 008001f0 do not fit yet.
 
-## O2_9 (order 2): targeting, creature and mini map searches
-
-Names closed (15): 007f9330 00806c00 00806e10 00806ea0 00807980 008098b0 0082c450 0082cb70 0084ba50 0085e570 008ac5d0 008c78f0 008c79b0 008fc430 0091ad70
-Rows to edit (36):
-
-- <plans>/src2 [sheet TARGETPOINT]: 00806c00 (draft, not compiled) 00806ea0 (draft, not compiled) 008092d0 (draft, not compiled)
-- <plans>/src2 [sheet TARGETSORT]: 0080ad90 (draft, not compiled) 0080bab0 (draft, not compiled) 0080bd30 (draft, not compiled) 0080a140 (draft, not compiled)
-- <plans>/src2 [sheet HDR_RANGE]: 00807980 (draft, not compiled) 008085c0 (draft, not compiled) 00806e10 (draft, not compiled) 00808520 (draft, not compiled)
-- <plans>/src2 [sheet hitoncollision]: 007f90b0 (draft, not compiled)
-- <plans>/src2 [sheet SEARCH_PERCEIVETC]: 0084a720 (draft, not compiled)
-- <plans>/src2 [sheet MINIMAPDATA]: 0082cb70 (draft, not compiled) 0082c450 (draft, not compiled) 0082cd80 (draft, not compiled) 0082c980 (draft, not compiled)
-- <plans>/src2 [sheet VECMEMBERS]: 0085e570 (draft, not compiled)
-- <plans>/src2 [sheet THINGSEARCH_LISTS]: 004acd70 (draft, not compiled) 008ac5d0 (draft, not compiled) 00894ec0 (draft, not compiled)
-- no draft, edit by <lane>/SHEET.md [sheet THINGSEARCH_LISTS]: 004a3740 006992a0 005064c0
-- <plans>/src2 [sheet troll]: 008c6b20 (draft, not compiled) 008c6ce0 (draft, not compiled) 008c74f0 (draft, not compiled) 0094d680 (draft, not compiled) 008c7bb0 (draft, not compiled)
-- <plans>/src2 [sheet SCAN_008FC430]: 008fadb0 (draft, not compiled) 008fc430 (draft, not compiled) 008fbb90 (draft, not compiled) 008fac30 (draft, not compiled)
-- no draft, edit by <lane>/SHEET.md [sheet SCAN_008FC430]: 008faa80
-- <plans>/src2 [sheet LIST_REMOVE]: 0091ad70 (draft, not compiled) 0091b010 (draft, not compiled)
-
-Headers: none
-Checked: 0 of 36 rows graded in single compiles; the others are marked: not compiled, trial with its result, or no draft.
-Claims needed before the build (newest line is not "B claimed"): 008092d0 0082cd80 008faa80 0091b010
-Risks: TARGETSORT needs the body of 007f9e70 in the header first (its SHEET.md).
-
-## O2_10 (order 2): shapes, bribes, particles, definitions
-
-Names closed (11): 006e2640 00755f40 007624e0 007640f0 00764bc0 00765210 00789238 007923c0 007b4be0 0082f930 008e3240
-Rows to edit (24):
-
-- <plans>/src2 [sheet SHAPEMANAGER]: 007624e0 (draft, not compiled) 00761200 (draft, not compiled) 00761f40 (draft, not compiled) 00762e10 (draft, not compiled)
-- no draft, edit by <lane>/SHEET.md [sheet FIND_SHAPE]: 007640f0 00762090 00762110
-- <plans>/src2 [sheet TRIANGLE]: 00764bc0 (draft, not compiled) 007634e0 (draft, not compiled) 00763060 (draft, not compiled)
-- <plans>/src2 [sheet PERSISTPAIR_LONGLONG]: 00755f40 (draft, not compiled)
-- no draft, edit by <lane>/SHEET.md [sheet HDR_DEFS]: 007923c0 007be0f9 00789238 0078d250 007a4660 007a56b0 007a7d20 00854dd0 0096c2e0
-- no draft, edit by <lane>/SHEET.md [sheet VECOVF_BRIBE]: 007b4f20 007b5030
-- <plans>/src2 [sheet PARTICLE_CREATE]: 006e11f0 (draft, not compiled)
-- <plans>/src2 [sheet TREE_INSHINT_MAPS]: 0082fb90 (draft, not compiled)
-
-Headers: TRIANGLE: FABLE_RETAIL_NSHAPE_COPY_PICKANY (new, text in its SHEET.md).
-Order: SHAPEMANAGER, FIND_SHAPE, TRIANGLE (same header); the rest stands alone.
-Checked: 0 of 24 rows graded in single compiles; the others are marked: not compiled, trial with its result, or no draft.
-Claims needed before the build (newest line is not "B claimed"): 007b4f20 007b5030
-Risks: VECOVF_BRIBE waited for the landing of 007b51b0 by A. HDR_DEFS 00789238: five callers carry a differing copy.
-
 ## O2_7A (order 1): danger status pairs, spline key cameras, string pointer vector, heap sorts
 
 Names closed (11): 00710980 00710f70 00748a40 00748aa0 00748af0 00749420 0075f860 0081c7d0 0086c890 00916d50 00916ef0
@@ -290,7 +246,6 @@ Rows to edit (20):
 Headers: engine/CTCCameraPointScriptedSpline.h: two add-only opt-ins (_KEYCAMERA_CTORS, _EDITUPDATEINSERT), off by default; <plans>/src2/O2_7A_header.patch.
 Order: READY TO BUILD (2026-12-23). 20 rows in four independent groups; 11 addresses of OPEN.tsv have one name after the kit, none is newly split (spl.py). All drafts in src2 match, all 20 landed tests PASS unchanged. lmpre: 0 new models. Lines: O2_7A_lines.tsv.
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Claims needed before the build (newest line is not "B claimed"): 00749280 0075e460 0075e4c0 0075ef00 0075f0e0 0075f130 0075f180 0075f1f0 0075f3e0 0081d580 00916ef0 00917130
 Risks: Used differing copies: 0 new, 0 changed; 7 stay byte for byte as at HEAD (uc.py, sizes and bytes). selpick: 0 STOP, 0 LOOK. 20 names retired, none bound outside. 0086da30 (introsort loop, own namespace) keeps its private name for 0086d0c0, as today: 0086d0c0 is not in OPEN.tsv. 0075e4c0 has no FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26 on purpose: it would change its used copy of 00433530. No template<> of a library template is added; the four template<> of CPersistContext in 0075e4c0 are HEAD's.
 
 ## O2_7B (order 1): hero appearance: modifier entries, mesh info, texture decals, texture layers
@@ -306,7 +261,80 @@ Rows to edit (14):
 Headers: engine/CTCHeroAttachableAppearanceModifiers.h (_ENTRY_ACCESS) and engine/NGraphicAppearance_CMeshInfo.h (FABLE_RETAIL_CMESHINFO_CTOR): add-only, off by default; <plans>/src2/O2_7B_header.patch.
 Order: READY TO BUILD (2026-12-23). 14 rows; 5 addresses of OPEN.tsv have one name after the kit, none is newly split. All drafts match, all 14 landed tests PASS unchanged. lmpre: OK, two REVIEW lines in 00706e00: CModifierEntry and CModifierGraphic are nested classes of the owner that HEAD models in this file already. Lines: O2_7B_lines.tsv.
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Claims needed before the build (newest line is not "B claimed"): 00709090 007092b0 007094d0 00709510 00709580 0070a860
 Risks: Used differing copies: 0 new, 0 changed, 1 as at HEAD. selpick: 0 STOP, 0 LOOK. Taken out: 0070aa50 (with 0070b240 0070b350 0070aaf0: 0070b240 calls 005bb346 while its copy of 0070aa50 must have it expanded; every text leaves a new used differing copy of 005bb346, 0070aa50 or 0070aaf0) and 00722130 (with 00722270 007222b0 00728d10: 00722270 matches only with a used 36 byte copy of 00722130, or with the name ~CArray<CEngineTextureMorph> at 005bc0d3, which would split that address).
+
+## O2_9 (order 1): target points, creature actions, mini map themes, search and scan callers
+
+Names closed (12): 007f9330 00806c00 00806e10 00806ea0 00807980 0082c450 0082cb70 0084ba50 008c78f0 008c79b0 008fc430 0091ad70
+Rows to edit (26):
+
+- <plans>/src2 [sheet TARGETPOINT]: 00806c00 00806ea0 00806e10 00807980 00808520 008085c0 008092d0
+- <plans>/src2 [sheet MINIMAPDATA]: 0082cb70 0082cd80 0082c450 0082c980
+- <plans>/src2 [sheet GETSUBDEF]: 0084a720 007f90b0
+- <plans>/src2 [sheet SEARCH_PERCEIVETC]: 008c6b20 008c6ce0 008c74f0 0094d680 008c7bb0
+- <plans>/src2 [sheet THINGSEARCH_LISTS]: 0091ad70 0091b010
+- <plans>/src2 [sheet SCAN_008FC430]: 008fadb0 008fac30 008fc430 008fbb90
+- <plans>/src2 [sheet ROCKTROLL]: 008c7d30 008c7e00
+
+Headers: none.
+Order: READY TO BUILD (2026-12-23). 26 rows; 12 addresses of OPEN.tsv have one name after the kit, none is newly split. All drafts match. Independent of O2_9S. Lines: O2_9_lines.tsv (013893ac takes ?UnitSet@@3QBVC3DVector@@B as descriptive name in 008fc430 and 008fbb90; g_ForceModelPotentialSampleOffsets goes).
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: 008c7d30 is a thin row of 008c74f0: its text does not change, only its object. 008c7e00 (Clone, new row) is in for the class table 0x0128154C: slot 11 bound a private spelling; with the MELEE header block the table is right in 008c74f0, 008c7bb0 and 008c7e00. 008fc430 and 008fbb90 are thin rows of 008fadb0 and carry its strong body, as at HEAD.
+
+## O2_9M (order 1): map levels and map cells of CThingMap
+
+Names closed (6): 0085de40 0085dfd0 0085e3e0 0085e440 0085e4c0 0085e570
+Rows to edit (15):
+
+- <plans>/src2 [sheet MAPCELL]: 0085d680 0085d7a0 0085d870 0085db50 0085e200 0085e570 0085d180 0085de40 0085e3e0 0085e440 0085e4c0 0085e410 0085e470 0085ebb0 0085dfd0
+
+Headers: none.
+Order: READY TO BUILD (2026-12-23). 15 rows; 5 addresses of OPEN.tsv have one name after the kit (0085e440 is HOT), none is newly split. 0085d180 takes `// Flags: /Gr`: with it every copy in that file, 0085e6c0 (272 bytes) and 0085ebb0 (308) among them, equals retail. Lines: O2_9M_lines.tsv.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: Evidence for /Gr on 0085d180. FableWin.pdb (ghidra_out/fablewin_obj_functions.tsv) has InitMapwhoLevels and every vector<CThingMapCell>, vector<vector<CThingMapCell> > and vector<CMapwhoLevelInfo> member in ONE object, debug/thing_map.obj (index 6 and 13 to 49). In retail these members call STLport's free helpers with the first two arguments in ecx and edx and the callee popping the rest: in 0085e6c0 at 0085e712 (push eax; push edi; mov edx,edi; mov ecx,ebx; call 0085dbd0 uninitialized_copy), 0085e748 (push ecx; mov ecx,ebp; call 0085d6c0 fill), 0085e761 (push edx; mov edx,ebx; mov ecx,edi; call 0085dc30 uninitialized_fill_n); the same in 0085ebb0 (0085e3e0 0085e4c0 0085e440 0085e410). The library declares them without a convention, so the unit had /Gr. 0085d180 itself calls members only (0085e870 0085ed20 0085e6c0 0085e8d0), so its own bytes do not show the flag. Flag at HEAD in the unit: 0085e6c0 0085d6c0 0085dbd0 0085dc30 (/O2 /Oy /W3 /Gr), 0085d6e0 0085d820 0085db50 (/Gr). Otherwise no risk known: no differing copy in any row, selpick 0 STOP.
+
+## O2_10 (order 1): shape manager, triangles, hit parameters, bribes, particles, map brush
+
+Names closed (10): 006e2640 00755f40 007624e0 007640f0 00764bc0 00765210 00789238 007b4be0 0082f930 008e3240
+Rows to edit (21):
+
+- <plans>/src2 [sheet SHAPEMANAGER]: 007624e0 00761200 00761f40 00762e10 00b12ef0
+- <plans>/src2 [sheet FIND_SHAPE]: 007640f0 00762090 00762110
+- <plans>/src2 [sheet TRIANGLE]: 00764bc0 007634e0 00763060
+- <plans>/src2 [sheet PERSISTPAIR_LONGLONG]: 00755f40 00756d00
+- <plans>/src2 [sheet HDR_DEFS]: 00789238 0078d250 00854dd0 0096c2e0
+- <plans>/src2 [sheet VECOVF_BRIBE]: 007b4f20 007b5030
+- <plans>/src2 [sheet PARTICLE_CREATE]: 006e11f0
+- <plans>/src2 [sheet TREE_INSHINT_MAPS]: 0082fb90
+
+Headers: engine/CTCShapeManager.h (FABLE_RETAIL_CTCSHAPEMANAGER_CTOR) and engine/NShape_STLHelpers.h (FABLE_RETAIL_NSHAPE_COPY_PICKANY): add-only, off by default; <plans>/src2/O2_10_header.patch. The patch is made on top of p9_b6/k73/hdr/3.patch (B_ATEXIT_1, which brings FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS): that kit first. stlport/fable_map.h is not touched any more.
+Order: READY TO BUILD after B_ATEXIT_1 and with or after the kit that has src2/007b3760.cpp. 21 rows; 10 addresses of OPEN.tsv have one name after the kit, none is newly split. 007b4f20 and 007b5030 (name 007b4be0) can be left out if 007b3760 is late. One new test text: src2t/0078d250_test.cpp. Lines: O2_10_lines.tsv.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: 00761200, 00761f40 and 00762e10 are thin rows of 007624e0 (one unit, four strong bodies). 0082fb90 has two marked member specializations (_M_decrement, insert_unique; rule A 10:15: inline, header text with the types filled in, copies equal to 004294e2 and 0082f860; extern template and the landed opt-in fail, reasons in the file) and `// Flags: /Gr`. 0096c2e0 gains unused copies of ~CDefPointer<CDefClassBase> and Release (27 bytes): DIFFCOPY_OK lines. lmpre: OK, one REVIEW line (_Deque_iterator_base in 007b5030, the row needs its own iterator text). 00b12ef0 replaces a wrong stand-in copy constructor by std::vector.
+
+## O2_9S (order 1): sorts of the targeting comparators
+
+Names closed (1): 008098b0
+Rows to edit (19):
+
+- <plans>/src2 [sheet TARGETSORT]: 0080ad90 0080bab0 0080bd30 008098b0 007f9e70 0080a140
+- <plans>/src2 [sheet FPTARGETSORT]: 007f9f00 007f9ff0 007fa0e0 007fa160 007fa450 007faa20 007fac80 0080ac10 00807170 00807620 00808aa0 00807250 008082c0
+
+Headers: engine/CThingCompare_BestForTargeting2.h (FABLE_RETAIL_CTHINGCOMPARE_BESTFORTARGETING2_BODIES, FABLE_RETAIL_TARGETING_THING_POINTER_ORDER_BODY) and engine/CVectorCompare_BestForTargeting.h (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER): add-only, off by default; <plans>/src2/O2_9S_header.patch.
+Order: READY TO BUILD (2026-12-23). 19 rows in one kit: at HEAD 007f9e70, 007fa450, 007faa20 and 007fac80 define the scorers strongly under old names; when those go, every row with an own stand-in copy has to use the header bodies. 007f9e70 and 008098b0 are thin rows of 0080ad90. Lines: O2_9S_lines.tsv.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: The copies of GetCompareValueForPoint become 130 bytes, equal to 0x007F9660, in all 13 rows that define it (126 at HEAD). The ?A0x hash of 0080ac10, 00807170 and the other pair<C3DVector,long> rows comes from the compiled object: take it from the build, not from the lines file. How the outside rows were found: bash <lane>/selpick.sh KITFOLDER (KITFOLDER/n/<addr>.obj and KITFOLDER/h/<addr>.obj, see the head of the script).
+
+## O2_4C (order 1): object augmentation particles: __destroy_aux of the two vectors of vectors
+
+Names closed (2): 0076bd70 0076bdd0
+Rows to edit (4):
+
+- <plans>/src2 [sheet AUGMENTATION_VEC]: 0076bd70 0076bdd0 007674a0 007677e0
+
+Headers: none.
+Order: READY TO BUILD (2026-12-23), after O2_4B (B_EVENTVEC_QUEST_1). 4 rows taken out of O2_4B by B4. All drafts match, tests pass.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: 007677e0 has a file-local overload of __destroy_aux (marked): the unused pick-any copy of 0076bd70 is gone, and every other copy (0076c470 206 bytes, 0076c590, 0076b760, 0076b850) stays byte for byte as at HEAD.
 
 

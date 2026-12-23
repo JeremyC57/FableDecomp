@@ -1,0 +1,12 @@
+# leaf ??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	005ba48a	a,b,c	pickany	91	91	y	y	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@QBE_NABU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextureLayer@CTCHeroMorph@@QAE@ABV01@@Z
+EQ	EQ	0071edd0	a,b	pickany	95	95	y	y	??$__copy_backward@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@H@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@@std@@YAPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00@Z

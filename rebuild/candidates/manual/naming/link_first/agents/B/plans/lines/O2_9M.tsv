@@ -1,0 +1,85 @@
+row	kind	address	old	new	note
+0085d680	self	0085d680	??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	??$fill@PAVCMapwhoLevelInfo@NThingMap@@V12@@std@@YIXPAVCMapwhoLevelInfo@NThingMap@@0ABV12@@Z	evidence none
+0085d680	source		00/85/std_fill_0085d680.cpp	<plans>/src2/0085d680.cpp	HEAD grade MATCH; new grade MATCH
+0085d680	test		00/85/std_fill_0085d680_test.cpp	unchanged	not run
+0085d7a0	self	0085d7a0	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCMapwhoLevelInfo@NThingMap@@IV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none
+0085d7a0	source		00/85/std_uninitializedfilln_0085d7a0.cpp	<plans>/src2/0085d7a0.cpp	HEAD grade MATCH; new grade MATCH
+0085d7a0	test		00/85/std_uninitializedfilln_0085d7a0_test.cpp	unchanged	not run
+0085d870	self	0085d870	?CopyBackward_SElement20_0085d870@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAVCMapwhoLevelInfo@NThingMap@@PAV12@H@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0085d870	source		00/85/global_CopyBackwardSElement200085d870_0085d870.cpp	<plans>/src2/0085d870.cpp	HEAD grade MATCH; new grade MATCH
+0085d870	test		00/85/global_CopyBackwardSElement200085d870_0085d870_test.cpp	unchanged	not run
+0085db50	self	0085db50	(no line)	??$__uninitialized_copy@PAVCMapwhoLevelInfo@NThingMap@@PAV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABU__false_type@0@@Z	evidence none
+0085db50	flags		/Gr	(default)	`// Flags:` line of the source
+0085db50	source		00/85/std_uninitializedcopyCTextureManagerPoolInfoCTextureManagerPoolInfo_0085db50.cpp	<plans>/src2/0085db50.cpp	HEAD grade MATCH; new grade MATCH
+0085db50	test		00/85/std_uninitializedcopyCTextureManagerPoolInfoCTextureManagerPoolInfo_0085db50_test.cpp	unchanged	not run
+0085e200	self	0085e200	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@IAEXPAVCMapwhoLevelInfo@NThingMap@@ABV34@ABU__false_type@2@I_N@Z	evidence none
+0085e200	source		00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp	<plans>/src2/0085e200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e200	test		00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200_test.cpp	unchanged	not run
+0085e200	call	0085db50	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCMapwhoLevelInfo@NThingMap@@PAV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+0085e200	call	0085d7a0	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCMapwhoLevelInfo@NThingMap@@IV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none; is the self
+0085e570	self	0085e570	?_M_fill_insert@?$vector@UElement@N0085e570@@@N0085e570@@QAEXPAUElement@2@IABU32@@Z	?_M_fill_insert@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEXPAVCMapwhoLevelInfo@NThingMap@@IABV34@@Z	evidence none
+0085e570	flags		/O2 /Oy /W3	(default)	`// Flags:` line of the source
+0085e570	source		00/85/stdvector_Resizewithvalue_0085e570.cpp	<plans>/src2/0085e570.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e570	test		00/85/stdvector_Resizewithvalue_0085e570_test.cpp	unchanged	not run
+0085e570	call	0085db50	??$__uninitialized_copy@UElement@N0085e570@@@N0085e570@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCMapwhoLevelInfo@NThingMap@@PAV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+0085e570	call	0085d870	??$__copy_backward@UElement@N0085e570@@@N0085e570@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAVCMapwhoLevelInfo@NThingMap@@PAV12@H@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0085e570	call	0085d680	??$fill@UElement@N0085e570@@@N0085e570@@YIXPAUElement@0@0ABU10@@Z	??$fill@PAVCMapwhoLevelInfo@NThingMap@@V12@@std@@YIXPAVCMapwhoLevelInfo@NThingMap@@0ABV12@@Z	evidence none; is the self
+0085e570	call	0085d7a0	??$__uninitialized_fill_n@UElement@N0085e570@@@N0085e570@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCMapwhoLevelInfo@NThingMap@@IV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none; is the self
+0085e570	call	0085e200	?_M_insert_overflow@?$vector@UElement@N0085e570@@@N0085e570@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@IAEXPAVCMapwhoLevelInfo@NThingMap@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+0085d180	self	0085d180	(no line)	?InitMapwhoLevels@CThingMap@NThingMap@@IAEXXZ	evidence Ego_r+FableWin
+0085d180	flags		none	/Gr	`// Flags:` line of the source
+0085d180	source		00/85/NThingMapCThingMap_InitMapwhoLevels_0085d180.cpp	<plans>/src2/0085d180.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(481v481)
+0085d180	test		00/85/NThingMapCThingMap_InitMapwhoLevels_0085d180_test.cpp	unchanged	not run
+0085de40	self	0085de40	??0?$vector@W4CUnprovenEnum4_0085de40@@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV01@@Z	evidence none
+0085de40	source		00/85/stdvectorCUnprovenEnum40085de40_vector_0085de40.cpp	<plans>/src2/0085de40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085de40	test		00/85/stdvectorCUnprovenEnum40085de40_vector_0085de40_test.cpp	unchanged	not run
+0085e3e0	self	0085e3e0	?UninitCopy_CElement12_0085de40_0085e3e0@@YIPAUCElement12_0085de40@@PAU1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABU__false_type@0@@Z	evidence none
+0085e3e0	source		00/85/global_UninitCopyCElement120085de400085e3e0_0085e3e0.cpp	<plans>/src2/0085e3e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e3e0	test		00/85/global_UninitCopyCElement120085de400085e3e0_0085e3e0_test.cpp	unchanged	not run
+0085e3e0	call	0085de40	??0CElement12_0085de40@@QAE@ABU0@@Z	??0?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV01@@Z	evidence none; is the self
+0085e440	self	0085e440	?UninitFillN_CElement12_0085de40_0085e440@@YIPAUCElement12_0085de40@@PAU1@KABU1@@Z	??$uninitialized_fill_n@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@IABV10@@Z	evidence none
+0085e440	source		00/85/global_UninitFillNCElement120085de400085e440_0085e440.cpp	<plans>/src2/0085e440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e440	test		00/85/global_UninitFillNCElement120085de400085e440_0085e440_test.cpp	unchanged	not run
+0085e440	call	0085de40	??0CElement12_0085de40@@QAE@ABU0@@Z	??0?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV01@@Z	evidence none; is the self
+0085e4c0	self	0085e4c0	?CopyBackward_CElement12_0085dfd0_0085e4c0@@YIPAUCElement12_0085dfd0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0085e4c0	source		00/85/global_CopyBackwardCElement120085dfd00085e4c0_0085e4c0.cpp	<plans>/src2/0085e4c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e4c0	test		00/85/global_CopyBackwardCElement120085dfd00085e4c0_0085e4c0_test.cpp	unchanged	not run
+0085e4c0	call	0085dfd0	??4CElement12_0085dfd0@@QAEAAU0@ABU0@@Z	??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+0085e410	self	0085e410	?Fill_CElement12_0085dfd0_0085e410@@YIXPAUCElement12_0085dfd0@@0ABU1@@Z	??$fill@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YIXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABV10@@Z	evidence none
+0085e410	source		00/85/global_FillCElement120085dfd00085e410_0085e410.cpp	<plans>/src2/0085e410.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e410	test		00/85/global_FillCElement120085dfd00085e410_0085e410_test.cpp	unchanged	not run
+0085e410	call	0085dfd0	??4CElement12_0085dfd0@@QAEAAU0@ABU0@@Z	??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+0085e470	self	0085e470	?Copy_CElement12_0085dfd0_0085e470@@YIPAUCElement12_0085dfd0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0085e470	source		00/85/global_CopyCElement120085dfd00085e470_0085e470.cpp	<plans>/src2/0085e470.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085e470	test		00/85/global_CopyCElement120085dfd00085e470_0085e470_test.cpp	unchanged	not run
+0085e470	call	0085dfd0	??4CElement12_0085dfd0@@QAEAAU0@ABU0@@Z	??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+0085ebb0	self	0085ebb0	?_M_fill_insert@?$vector@UElement@N0085ebb0@@@N0085ebb0@@QAEXPAUElement@2@IABU32@@Z	?_M_fill_insert@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@IABV32@@Z	evidence none
+0085ebb0	flags		/O2 /Oy /W3	(default)	`// Flags:` line of the source
+0085ebb0	source		00/85/stdvector_Resizewithfill_0085ebb0.cpp	<plans>/src2/0085ebb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085ebb0	test		00/85/stdvector_Resizewithfill_0085ebb0_test.cpp	unchanged	not run
+0085ebb0	call	0085de40	??0Buffer@N0085ebb0@@QAE@ABU01@@Z	??0?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV01@@Z	evidence none; is the self
+0085ebb0	call	0085e3e0	??$__uninitialized_copy@UElement@N0085ebb0@@@N0085ebb0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABU__false_type@0@@Z	evidence none; is the self
+0085ebb0	call	0085e4c0	??$__copy_backward@UElement@N0085ebb0@@@N0085ebb0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0085ebb0	call	0085e440	??$__uninitialized_fill_n@UElement@N0085ebb0@@@N0085ebb0@@YIPAUElement@0@PAU10@IABU10@@Z	??$uninitialized_fill_n@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@IABV10@@Z	evidence none; is the self
+0085ebb0	call	0085e410	??$fill@UElement@N0085ebb0@@@N0085ebb0@@YIXPAUElement@0@0ABU10@@Z	??$fill@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YIXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABV10@@Z	evidence none; is the self
+0085ebb0	call	0085eaa0	??$_M_insert_overflow@U__false_type@N0085ebb0@@@?$vector@UElement@N0085ebb0@@@N0085ebb0@@QAEXPAUElement@1@ABU21@ABU__false_type@1@I_N@Z	?_M_insert_overflow@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@IAEXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	evidence none; is the self
+0085dfd0	self	0085dfd0	??4?$vector@VCThingMapCell@NThingMap@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none
+0085dfd0	source		00/85/stdvectorCThingMapCell_operator_0085dfd0.cpp	<plans>/src2/0085dfd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085dfd0	test		00/85/stdvectorCThingMapCell_operator_0085dfd0_test.cpp	unchanged	not run
+0085dfd0	call	0085dca0	?_M_allocate_and_copy@?$vector@VCThingMapCell@NThingMap@@@std@@QAEPAVCThingMapCell@NThingMap@@IPBV34@0@Z	??$_M_allocate_and_copy@PBVCThingMapCell@NThingMap@@@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEPAVCThingMapCell@NThingMap@@IPBV23@0@Z	evidence none; self of target: none
+0085d680	move	0085d680	split_fixable	agree_std	
+0085d7a0	move	0085d7a0	split_unknown	agree_std	
+0085d870	move	0085d870	split_unknown	agree_std	
+0085db50	move	0085db50	split_unknown	agree_std	
+0085dca0	move	0085dca0	split_unknown	agree_std	
+0085de40	move	0085de40	split_unknown	agree_std	
+0085dfd0	move	0085dfd0	split_unknown	agree_std	
+0085e200	move	0085e200	split_unknown	agree_std	
+0085e3e0	move	0085e3e0	split_unknown	agree_std	
+0085e410	move	0085e410	split_unknown	agree_std	
+0085e440	move	0085e440	split_unknown	agree_std	
+0085e470	move	0085e470	split_unknown	agree_std	
+0085e4c0	move	0085e4c0	split_unknown	agree_std	
+0085e570	move	0085e570	split_unknown	agree_std	
+0085eaa0	move	0085eaa0	split_unknown	agree_std	
+0085ebb0	move	0085ebb0	split_unknown	agree_std	

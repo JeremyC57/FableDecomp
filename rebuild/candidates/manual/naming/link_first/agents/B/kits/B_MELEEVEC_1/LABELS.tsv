@@ -1,0 +1,15 @@
+address	name	evidence
+00655c13	std::list<CIntelligentPointer<CThing const> >::_M_create_node	allocates the 16-byte node and copies the value through 0x00654D58; called by insert 0x00655F8B (STLport 4.6 name; both PDBs are Dinkumware builds)
+00655f8b	std::list<CIntelligentPointer<CThing const> >::insert	calls _M_create_node 0x00655C13 and links the node; called by push_back 0x0065617D
+0065617d	std::list<CIntelligentPointer<CThing const> >::push_back	FableWin.pdb push_back of this list; called by CTCEnemy::AddEnemyThing 0x0076D1B0
+006fd170	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::resize	Ego_r.pdb / FableWin.pdb; the one-argument form, calls the two-argument resize 0x006FCF90 with a default pair
+0071f5e0	std::__unguarded_linear_insert<std::pair<long, CTCHeroMorph::CTextureLayer>*>	called by the landed std::__linear_insert 0x00720CB0 of the same elements (STLport 4.6 name; both PDBs are Dinkumware builds)
+00720cb0	std::__linear_insert<std::pair<long, CTCHeroMorph::CTextureLayer>*>	the landed self; calls 0x0071F5E0
+00738720	std::remove_copy<CDefPointer<CMeleeCombatAbilityDef const>*>	called by CTCCombat::RemoveMeleeFlourishAbility 0x007366C0 over AbilityList (STLport 4.6 name; both PDBs are Dinkumware builds)
+00738810	std::__find<CDefPointer<CMeleeCombatAbilityDef const>*>	called by CTCCombat::RemoveMeleeFlourishAbility 0x007366C0 over AbilityList (STLport 4.6 name; both PDBs are Dinkumware builds)
+00738c20	std::__destroy_aux<CDefPointer<CMeleeCombatAbilityDef const>*>	the landed self; called by 0x007366C0, 0x00736590 and 0x00739BC0
+00744d00	CTCPerceiveThing::ReactToAlerts	Ego_r.pdb / FableWin.pdb ?ReactToAlerts@CTCPerceiveThing@@AAEXXZ; called on its own this by CTCPerceiveThing::UpdateHearing 0x00744FB0, calls SetAsDirectlyAwareOfPerceivedThing 0x007449B0
+0076d6f0	std::find<std::list<CIntelligentPointer<CThing const> >::iterator, CThing const*>	forwards to std::__find 0x0076D5D0; called by CTCEnemy::RemoveEnemyThing 0x0076CC00 (STLport 4.6 name; both PDBs are Dinkumware builds)
+0086d5a0	std::__copy_backward<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>*>	called by 0x0086D960 and _M_fill_insert 0x0086E4B0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+0086e4b0	std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> >::_M_fill_insert	called by resize 0x0086EA80 (STLport 4.6 name; both PDBs are Dinkumware builds)
+008f4aa0	`anonymous namespace'::GetPActionAnimSet	Ego_r.pdb / FableWin.pdb, file-local; the same body as landed 0x00693250 in another unit, called by CCreatureAction_DragonFlyInto::Initialise 0x008F4B00

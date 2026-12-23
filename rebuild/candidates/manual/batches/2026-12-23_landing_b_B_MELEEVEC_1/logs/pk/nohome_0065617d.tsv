@@ -1,0 +1,3 @@
+??0?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@IPBX@Z
+?end@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ

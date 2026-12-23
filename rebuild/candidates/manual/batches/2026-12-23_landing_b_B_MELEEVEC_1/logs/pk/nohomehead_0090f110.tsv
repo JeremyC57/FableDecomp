@@ -1,0 +1,9 @@
+??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsForThing@@@Z
+??$IsThingOfType@VCThing@@@@YA_NABQBVCThing@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsForThing@@@Z
+??0CMessageEventFilter_IsForThing@@QAE@PAVCThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+?GetPMessageManager@CWorld@@QBEPAVCMessageEventManager@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThing@@SIKXZ

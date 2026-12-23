@@ -125685,7 +125685,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655f8b'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThing const> >'
         Source = '00/65/global_ListNodeInsertBefore00655f8b_00655f8b.cpp'
         TestSource = '00/65/global_ListNodeInsertBefore00655f8b_00655f8b_test.cpp'
         PassPattern = 'LISTINSERT_00655f8b_PASS'
@@ -125979,7 +125979,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065617d'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThing const> >'
         Source = '00/65/global_ListPushFrontWrapper0065617d_0065617d.cpp'
         TestSource = '00/65/global_ListPushFrontWrapper0065617d_0065617d_test.cpp'
         PassPattern = 'LISTPUSH_0065617d_PASS'
@@ -158565,7 +158565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655c13'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThing const> >'
         Source = '00/65/CRetailListnode0x10_Buynode_00655c13.cpp'
         TestSource = '00/65/CRetailListnode0x10_Buynode_00655c13_test.cpp'
         PassPattern = '00655c13_TEST PASS'
@@ -160455,7 +160455,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00738810'
-        Module = '_global'
+        Module = 'std'
         Source = '00/73/global_Find00738810_00738810.cpp'
         TestSource = '00/73/global_Find00738810_00738810_test.cpp'
         PassPattern = '00738810_TEST PASS'
@@ -201411,7 +201411,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f4aa0'
-        Module = '_global'
+        Module = '`anonymous namespace'''
         Source = '00/8f/global_GetSingleActionAnimSet_008f4aa0.cpp'
         TestSource = '00/8f/global_GetSingleActionAnimSet_008f4aa0_test.cpp'
         PassPattern = '008f4aa0_TEST PASS'
@@ -213626,7 +213626,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076d6f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_FindThingInList_0076d6f0.cpp'
         TestSource = '00/76/global_FindThingInList_0076d6f0_test.cpp'
         PassPattern = '0076d6f0_TEST PASS'
@@ -220385,7 +220385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006fd170'
-        Module = 'CThingPropertyDialog'
+        Module = 'std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >'
         Source = '00/6f/CThingPropertyDialog_SetAsAttachingWithMode_006fd170.cpp'
         TestSource = '00/6f/CThingPropertyDialog_SetAsAttachingWithMode_006fd170_test.cpp'
         PassPattern = '006fd170_TEST PASS'
@@ -265744,7 +265744,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00744d00'
-        Module = 'CTCPerceiveAlert'
+        Module = 'CTCPerceiveThing'
         Source = '00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp'
         TestSource = '00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp'
         PassPattern = '00744d00_TEST PASS'
@@ -265789,6 +265789,7 @@ $catalog = @(
         Module = 'CTCCombat'
         Source = '00/73/CTCCombat_OnCreate_007363a0.cpp'
         TestSource = '00/73/CTCCombat_OnCreate_007363a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007363a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -274840,7 +274841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086e4b0'
-        Module = 'STL::VectorElement16'
+        Module = 'std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> >'
         Source = '00/86/STLVectorElement16_FillInsert0086e4b0_0086e4b0.cpp'
         TestSource = '00/86/STLVectorElement16_FillInsert0086e4b0_0086e4b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -294454,7 +294455,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0071f5e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/71/global_unguardedlinearinsert_0071f5e0.cpp'
         TestSource = '00/71/global_unguardedlinearinsert_0071f5e0_test.cpp'
         PassPattern = '0071f5e0_TEST PASS'
@@ -294629,7 +294630,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00738720'
-        Module = '_global'
+        Module = 'std'
         Source = '00/73/global_removecopy_00738720.cpp'
         TestSource = '00/73/global_removecopy_00738720_test.cpp'
         PassPattern = '00738720_TEST PASS'

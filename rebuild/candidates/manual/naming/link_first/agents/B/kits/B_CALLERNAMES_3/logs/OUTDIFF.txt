@@ -1,0 +1,5 @@
+56 pick-any selves; 86 copies in 47 landed objects
+DIFF kit 0057fcdd home at HEAD any | 2 copies, 2 differ: 009cd620(size 60 107 DIFF) 00a8b990(size 60 107 DIFF) | ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z
+DIFF kit 006182f0 home at HEAD any | 2 copies, 2 differ: 005fe840(size 299 306 DIFF) 00603000(size 299 306 DIFF) | ?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCIn
+DIFF kit 00675980 home at HEAD any | 1 copies, 1 differ: 00675820(size 312 312 same) | ??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh
+strong at HEAD: {'kit': 17}
