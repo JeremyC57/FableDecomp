@@ -2876,3 +2876,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0053c9bc,006153c0,0090b7d0,00936910,009c6730,009c67d0,00a16cb0,01228e44,005fbd90,00936c70,0090aa40,009c6de0,00a175a0,00456dc0,00558b30,006fe780,004792cf,00729a00,007e7030,006866f0,0065b598,01229260,008faa80	naming	claimed	B_SH_LISTBASE_2: list base destructors and their callers
 2026-12-23	B	0064dd9a	naming	claimed	B_TREE_BOUNDS_1: calls its own differing copy of 004a93c0
 2026-12-23	B	0065f1fa,0065f300,00660611,005bb5ae,005f8908	naming	claimed	B_SH_LISTBASE_2: list base destructors
+2026-12-23	B	004545ca,00456389,0045bbb7,0046117a,0046324a,00471df4,004940e3,004e3088,004e60ca,004e70c1,004e740f,004f962f,00454467,0045baaa,00461017,00471cc5,004e2f56,004e5f70,004e6f74,004e72c8	naming	claimed	B_VECCLEAR_3: vector _M_clear homes and their assignments
