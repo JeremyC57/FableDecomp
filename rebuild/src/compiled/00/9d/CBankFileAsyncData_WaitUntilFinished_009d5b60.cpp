@@ -2,7 +2,7 @@
 // Leaf: ?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009D5B60, 130 bytes (+14 int3), __fastcall, no arguments, returns bool.
 // Callees: CCriticalSectionLock::CCriticalSectionLock(CRITICAL_SECTION*, bool) 0x00A62920, ~CCriticalSectionLock
-// 0x00A629A0, CCriticalSectionLock::Unlock 0x00A62960, CBankFileAsyncData::SetupBuffer(bool) 0x009D52D0, the
+// 0x00A629A0, CCriticalSectionLock::Release 0x00A62960, CBankFileAsyncData::SetupBuffer(bool) 0x009D52D0, the
 // bank's request kick 0x009D5A90 (label propagated), the threaded file's wait for a read UID 0x0098F370 (label
 // propagated).
 // Layout: as the landed CBankFileAsyncData::GetData 0x009D5580 (the bank at +0x28 with its critical section
@@ -11,17 +11,10 @@
 // Shape: the stack lock (8 bytes, `sub esp,8`) is taken first; the early-success tests share the final
 // `~lock ; return true` tail, the SetupBuffer failure has its own `~lock ; return false` exit; the lock is
 // released explicitly before the blocking wait and destroyed again (a no-op) on the way out.
-struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
-
-struct CCriticalSectionLock_Retail {     // 8 bytes on the stack (engine/CCriticalSectionLock.h layout)
-    CRITICAL_SECTION_Fable* CriticalSection;   // +0x00
-    bool                    Locked;            // +0x04
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-    void Unlock();                                                                // 0x00A62960
-};
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#define FABLE_RETAIL_CRITICAL_SECTION_LOCK_METHODS_PASS32
+#include "engine/Win32Types.h"
+#include "engine/CCriticalSectionLock.h"
 
 class CThreadedFile {
 public:
@@ -34,7 +27,7 @@ class CBankFileAsync { public:
     unsigned char _pad2[0x35];
     bool DisableAsync;                           // +0x149
     unsigned char _pad3[2];
-    CRITICAL_SECTION_Fable m_section;            // +0x14c
+    _RTL_CRITICAL_SECTION m_section;            // +0x14c
 private:
     friend class CBankFileAsyncData;
     void RestartAbortedReads();                  // 0x009D5A90 ?RestartAbortedReads@CBankFileAsync@@AAEXXZ (Ego_r.pdb / FableWin.pdb, private; NF28 was KickPendingReads)
@@ -61,13 +54,13 @@ class CBankFileAsyncData { public:
 
 bool CBankFileAsyncData::WaitUntilFinished()
 {
-    CCriticalSectionLock_Retail lock(&m_pBank->m_section, false);
+    CCriticalSectionLock lock(m_pBank->m_section, false);
     if (!m_pBank->DisableAsync && !Finished) {
         if (!SetupBuffer(true))
             return false;
         m_completionPending = false;
         m_pBank->RestartAbortedReads();
-        lock.Unlock();
+        lock.Release();
         m_pBank->ThreadedFile->WaitForRead(ThreadedFileUID);
     }
     return true;

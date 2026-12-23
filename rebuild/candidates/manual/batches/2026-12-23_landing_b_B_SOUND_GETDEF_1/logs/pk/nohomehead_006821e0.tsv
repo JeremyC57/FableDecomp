@@ -1,0 +1,14 @@
+??0?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAE@XZ
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_N@Z
+??1?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAE@XZ
+??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ
+??9?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBE_NABU01@@Z
+??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+??C?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QBEPBVCOpinionDeedMaskDef@@XZ
+??C?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBEPBU?$pair@$$CBW4EOpinionDeedType@@_N@1@XZ
+?assign@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+?begin@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+?end@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+?end@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ

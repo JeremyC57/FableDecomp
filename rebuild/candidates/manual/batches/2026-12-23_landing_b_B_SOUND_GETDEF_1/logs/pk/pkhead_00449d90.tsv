@@ -1,0 +1,7 @@
+# leaf ?InitPlayerCharacter@CPlayerManager@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDefinitionManager@CPlayerManager@@QBEPAVCGameDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@$$CBVCPlayerDef@@@@QAE@PBVCPlayerDef@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefHolder@$$CBVCPlayerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@$$CBVCPlayerDef@@@@QBEPBVCPlayerDef@@XZ
+NEQ	NEQ	0044ba90	a	pickany	51	108	y	y	??$GetDef@VCPlayerDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z

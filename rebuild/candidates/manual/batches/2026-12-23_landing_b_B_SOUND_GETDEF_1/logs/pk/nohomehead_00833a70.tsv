@@ -1,0 +1,7 @@
+??0?$CDefPointer@UCAIBrainDef@@@@QAE@XZ
+??1?$CDefPointer@UCAIBrainDef@@@@QAE@XZ
+??C?$CDefPointer@UCAIBrainDef@@@@QBEPAUCAIBrainDef@@XZ
+?AddSuspender@CThingAICreature@@QAEXPAX@Z
+?GetCreatureDef@CThingCreatureBase@@QBEPBVCThingCreatureDef@@XZ
+?Release@CAIBrainDef@@QAEXXZ
+?empty@CSuspenderSet@@QBE_NXZ

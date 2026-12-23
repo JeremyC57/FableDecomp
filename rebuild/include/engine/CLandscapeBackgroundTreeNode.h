@@ -110,6 +110,10 @@ private:
     bool StartPatchLoadTask(long band, CEngineStaticMapFileBlockManager* file_block_manager, bool is_preloading);   // 0x00BF65B0
 public:
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_ISATFULLDETAIL
+    // Opt-in (row 0x00BF6D50). Declaration only: no layout change.
+    bool IsBackgroundAtFullDetailInArea(long x, long y, long width, long height);
+#endif
 private:
     void CalculateCameraUpdateThreshold(long current_lod);
     CLODLoadInfo& GetLodBandInfo(long band) { return LODLoadInfo[band]; }

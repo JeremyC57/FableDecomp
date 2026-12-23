@@ -1,0 +1,5 @@
+# leaf ?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0CScopedCritical@@QAE@PAVCHandleBasedMemoryPool@@_N@Z
+EQ	EQ	00a03530	a,b,c	pickany	29	29	y	y	??1CScopedCritical@@QAE@XZ

@@ -1,0 +1,57 @@
+orphan check: 52 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14164 live self addresses added)
+orphan check: 52 symbols lose their last address
+orphan check: 31657 landed candidate objects
+orphan check: preprocessor cache 31542 hits, 745 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31535 hits (630 of them thin rows read from their unit), 122 compiled ($S/orphan_cache)
+  ??$GetDef@$$CBVCOpinionDeedMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QAE_NJAAPAVCEnvironmentThemeDaySetDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCPlayerDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCriticalSectionLock_Retail@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenObject_00c3d8b0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenObject_00c3d910@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiTarget_Set@@YIXPAUCGuiTarget@@H_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c554e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c55510@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c55540@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c55570@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c555a0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EndCritical@CHandleBasedMemoryPool@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CSuspenderSet@@QAEKABQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CTarget_00c1e500@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CGameDefinitionManager@@QAE_NJPAV?$CDefPointer@VCPlayerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0043ffa0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0044ba90@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_004aba00@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_005f8a57@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_005f8ab9@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_005f8b1b@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_00685e00@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0078b230@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0083cfa0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPatch@Tree@Native@@QAEPAUPatch@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShaderData@CShaderDataBank@@QAEPAUCPixelShaderData@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSplitBranch@Tree@Native@@QAEPAUSplit@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalSetResource@CHandleBasedMemoryPool@@QAEXJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsBackgroundAtFullDetailInArea@Tree@Native@@QAE_NJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PersistTraitsHelper@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetActionForMelee@CThingCreatureBase@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Unlock@CCriticalSectionLock_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy_range@@YIXPAUCParticleSimulationPointer@@0ABUSScalarTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__push_heap@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$CArray@VCComplexNumber@@@@QAEPAVCComplexNumber@@PAV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z: 0 landed objects define or reference it, 0 not cleared

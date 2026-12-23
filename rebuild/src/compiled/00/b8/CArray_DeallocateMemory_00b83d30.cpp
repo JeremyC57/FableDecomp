@@ -1,5 +1,5 @@
 // CArray::DeallocateMemory() -- (CArray<CCountedPointer<CParticleSimulation> >) release the array's storage: when it holds any capacity, erase every element and swap the storage out into an empty array, whose destructor destroys the detached range and frees the block
-// Leaf: ?DeallocateMemory@
+// Leaf: ?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83D30, 111 bytes. __fastcall, plain `ret`; a `push ecx` frame word that
 //   homes the one-byte iterator / __false_type tags.
@@ -16,14 +16,14 @@
 //   runs _Destroy over the detached range and _Vector_base's `if (_M_start) deallocate` (free).
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 
-struct __true_type { __true_type() {} };
-struct __false_type { __false_type() {} };
 
 #include "engine/CCountedPointer.h"
 class CParticleSimulation;
 typedef CCountedPointer<CParticleSimulation> CParticleSimulationPtr;
 
 namespace std {
+struct __true_type { __true_type() {} };
+struct __false_type { __false_type() {} };
 struct input_iterator_tag { input_iterator_tag() {} };
 struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
 struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };

@@ -1,0 +1,26 @@
+# leaf ??_GCEngineScreenEffectDisplacementRenderer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CVertexShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??4CVertexShader@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4CPixelShader@@QAEXABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CRenderStateCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+NEQ	NEQ	0041c9c0	c	pickany	30	36	n	n	??_GCSurface@@UAEPAXI@Z
+EQ	EQ	009f9cd0	c	pickany	43	43	n	n	??0CRenderTarget@@QAE@XZ
+NEQ	NEQ	004979a0	c	pickany	27	39	n	n	??1CRenderTarget@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetPShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@XZ
+NEQ	NEQ	009fbd00	c	pickany	48	60	n	n	??_GCRenderTarget@@UAEPAXI@Z
+EQ	EQ	00b86c00	b,c	strong	1181	1181	n	n	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+NEQ	NEQ	00b870a0	a,b,c	pickany	206	266	y	y	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ

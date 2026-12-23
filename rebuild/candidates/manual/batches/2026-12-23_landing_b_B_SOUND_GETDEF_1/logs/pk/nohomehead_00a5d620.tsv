@@ -1,0 +1,9 @@
+??0CPixelShader@@QAE@ABV0@@Z
+??0CShaderBase@@QAE@XZ
+??1CPixelShader@@UAE@XZ
+??1CShaderBase@@UAE@XZ
+?AddRef@CRefCount@@QAEXXZ
+?DecRef@CRefCount@@QAEXXZ
+?GetRefCount@CRefCount@@QBEJXZ
+?Release@CShaderData@@QAEXXZ
+?begin@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEPAPAVCShaderBase@@XZ

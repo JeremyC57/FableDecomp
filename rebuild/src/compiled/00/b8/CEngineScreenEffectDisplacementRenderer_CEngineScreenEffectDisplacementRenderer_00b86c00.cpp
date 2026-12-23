@@ -1,5 +1,5 @@
 // CEngineScreenEffectDisplacementRenderer::CEngineScreenEffectDisplacementRenderer(const CEngineInit& init) -- construct the screen displacement effect: the component base, the saved render target, the four shader wrappers and the capture block; the effect (and its 2D/3D switches) is supported only when the init flags carry both 0x80 and 8 (otherwise the component is disabled); when supported, create the textures, fill the three screen quads (back buffer -> texture, texture -> back buffer with a half-texel offset, displacement -> back buffer on the lower-left quarter) and look up the copy and displacement shaders; then the clear size 128 x 128 and displace amount 0.25
-// Leaf: ??0CEngineScreenEffectDisplacementRenderer
+// Leaf: ??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B86C00, length 1184 bytes, `ret 4`, no EH frame.
 // Label correction: catalogued "CEnginePrimitiveManager2DSprites::CEnginePrimitiveManager2DSprites" (propagated); the vtable
 //   stored is 0x012A3A94 = CEngineScreenEffectDisplacementRenderer (rtti-vtables.tsv), InitialiseTextures 0x00B86A70 is that

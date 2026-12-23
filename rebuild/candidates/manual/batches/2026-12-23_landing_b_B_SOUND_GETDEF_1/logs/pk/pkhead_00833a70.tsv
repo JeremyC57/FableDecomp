@@ -1,0 +1,9 @@
+# leaf ?OnCreate@CThingAICreature@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CAIBrainDef@@QAEXXZ
+NEQ	NEQ	0079bd80	a	strong	25	108	y	y	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CSuspenderSet@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreatureDef@CThingCreatureBase@@QBEPBVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?AddSuspender@CThingAICreature@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCAIBrainDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCAIBrainDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCAIBrainDef@@@@QBEPAUCAIBrainDef@@XZ

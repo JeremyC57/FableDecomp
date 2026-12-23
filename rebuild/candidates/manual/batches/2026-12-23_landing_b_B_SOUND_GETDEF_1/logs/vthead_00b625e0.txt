@@ -1,0 +1,25 @@
+00b625e0.obj ??_7CEngineSkyRenderer@@6B@ retail 012a293c slots 13 BAD notes 0
+  0 OK 00b66e70 ??_ECEngineSkyRenderer@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00b61db0 ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z want ?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z
+  3 BAD 00b63800 ?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z want ?LoadNewScene@CEngineSkyRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+  4 BAD 00b662f0 ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z want ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z;Render
+  7 BAD 00b62440 ?WorldFrameUpdate@CEngineComponent@@UAEX_N@Z want ?WorldFrameUpdate@CEngineSkyRenderer@@UAEX_N@Z
+  9 BAD 00b66dc0 ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ want ?GetConsoleEnableFunctionName@CEngineSkyRenderer@@UAE?AVCCharString@@XZ
+00b625e0.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00b625e0.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00b625e0.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b625e0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b625e0.obj ??_7CVertexBufferBase@@6B@ retail 0129ba08 slots 5 OK notes 0
+  0 OK 009e2b20 ??_ECVertexBufferBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00b625e0.obj ??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 5 OK notes 0
+  0 OK 009e2890 ??_ECVertexBufferWin32@@UAEPAXI@Z ??_G bytes EQ (43)
+00b625e0.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

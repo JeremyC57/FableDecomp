@@ -1,3 +1,5 @@
+// Leaf: ?GetValue@CReactionFrequency_00c1e500@@QAEMXZ
+// Flags: /O2 /Oy /W3 /EHsc
 // CReactionFrequency_00c1e500::GetValue() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the float query @ 0x00C2D9A0 on the member at +8 of the object at +4, the result parked in the frame across the lock's destructor
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E500, oracle length 101 bytes. Built under /EHsc.
@@ -9,13 +11,12 @@
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
 
-struct CTarget_00c1e500 {
-    float Get();                           // 0x00C2D9A0
-};
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#include "libpk/CAudioFormat.h"
 
 struct CTargetOwner_00c1e500 {
     unsigned char _pad[8];
-    CTarget_00c1e500 m_target;             // +8
+    CAudioFormat m_format;                 // +8
 };
 
 struct CReactionFrequency_00c1e500 {
@@ -27,5 +28,5 @@ struct CReactionFrequency_00c1e500 {
 float CReactionFrequency_00c1e500::GetValue()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    return m_pOwner->m_target.Get();
+    return m_pOwner->m_format.GetApproxDurationInSecs()             /* 0x00C2D9A0 */;
 }

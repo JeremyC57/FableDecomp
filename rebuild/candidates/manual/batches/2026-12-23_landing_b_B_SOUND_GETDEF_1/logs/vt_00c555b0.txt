@@ -1,0 +1,4 @@
+00c555b0.obj ??_7CSalRenderDisableMMX@@6B@ retail 012b8ac8 slots 5 OK notes 0
+  BOUND 012b8ac8 from the landed bindings; stored by the instruction at 00c55118
+  0 OK 00c555b0 ??_ECSalRenderDisableMMX@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,11 @@
+# leaf ?UseAbility@CThingCreatureBase@@QAEXJM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	13	-	n	y	?FindDef_s7r_0@@YAPAXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@$$CBVCHeroAbilityDef@@@@QAE@PBVCHeroAbilityDef@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefHolder@$$CBVCHeroAbilityDef@@@@QAE@XZ
+NEQ	NEQ	0043ffa0	a	pickany	51	108	y	y	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	?UseAbilityByIndex@CThingCreatureBase@@QAEXJ@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHeroRangedAttacks@@@CThing@@QAE_NPAPAVCTCHeroRangedAttacks@@J@Z

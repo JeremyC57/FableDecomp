@@ -1,0 +1,6 @@
+00b81e60.obj ??_7CEngineClothSimulationMeshBase@@6B@ retail 012a3924 slots 2 BAD notes 1
+  0 BAD 00b84120 ??_ECEngineClothSimulationMeshBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (77; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00b80f90 ?v00@CEngineClothSimulationMeshBase@@UAEXXZ want ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  RETAIL_LONGER next dword 00b80fe0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 2 emitted (our table is short)
+GATE2 BAD

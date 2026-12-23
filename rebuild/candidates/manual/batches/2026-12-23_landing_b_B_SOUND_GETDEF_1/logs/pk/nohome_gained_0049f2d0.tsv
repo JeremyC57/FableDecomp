@@ -1,0 +1,11 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QBEPBVCEnvironmentThemeDaySetDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QBEPBVCEnvironmentThemeDaySetDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@QAEXXZ

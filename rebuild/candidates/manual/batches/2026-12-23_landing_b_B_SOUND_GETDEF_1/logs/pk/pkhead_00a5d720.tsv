@@ -1,0 +1,7 @@
+# leaf ?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	n	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	n	??_GCPixelShader@@UAEPAXI@Z

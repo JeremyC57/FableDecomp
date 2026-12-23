@@ -1,0 +1,4 @@
+# leaf ??$__destroy_aux@PAV?$CCountedPointer@VCShaderResource@@@@@std@@YIXPAV?$CCountedPointer@VCShaderResource@@@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShaderResource@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Destroy@V?$CCountedPointer@VCShaderResource@@@@@std@@YIXPAV?$CCountedPointer@VCShaderResource@@@@@Z

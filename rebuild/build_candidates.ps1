@@ -47004,7 +47004,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bef810'
-        Module = '_global'
+        Module = 'CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >'
         Source = '00/be/CGuiVarTransferBool_TransferToGui_00bef810.cpp'
         TestSource = '00/be/CGuiVarTransferBool_TransferToGui_00bef810_test.cpp'
         PassPattern = 'TRANSFERTOGUI_OK'
@@ -56095,44 +56095,50 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c554c0'
-        Module = 'CVtable_012b8a64'
+        Module = 'CSalRenderPanDelaySSE2'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c554c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c554f0'
-        Module = 'CVtable_012b8a78'
+        Module = 'CSalRenderPanSSE2'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c554f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55520'
-        Module = 'CVtable_012b8a8c'
+        Module = 'CSalRenderDisableSSE2'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c55520_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55550'
-        Module = 'CVtable_012b8aa0'
+        Module = 'CSalRenderPanDelayMMX'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c55550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55580'
-        Module = 'CVtable_012b8ab4'
+        Module = 'CSalRenderPanMMX'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c55580_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c555b0'
-        Module = 'CVtable_012b8ac8'
+        Module = 'CSalRenderDisableMMX'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c555b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -66787,7 +66793,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5d4d0'
-        Module = '_global'
+        Module = 'CShaderResource'
         Source = '00/a5/AddExclusiveObserver_AddExclusiveObserver_00a5d4d0.cpp'
         TestSource = '00/a5/AddExclusiveObserver_AddExclusiveObserver_00a5d4d0_test.cpp'
         PassPattern = 'OK_00a5d4d0'
@@ -92908,7 +92914,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d9a0'
-        Module = 'CPersistTraits<CReactionFrequencyTraitsArray>'
+        Module = 'CAudioFormat'
         Source = '00/c2/CPersistTraitsCReactionFrequencyTraitsArray_CPersistTraitsCReactionFrequencyTraitsArray_00c2d9a0.cpp'
         TestSource = '00/c2/CPersistTraitsCReactionFrequencyTraitsArray_CPersistTraitsCReactionFrequencyTraitsArray_00c2d9a0_test.cpp'
         PassPattern = 'PASS_00c2d9a0'
@@ -166687,7 +166693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf5ea0'
-        Module = 'CArray'
+        Module = 'std::vector<CWaterPatchMesh*>'
         Source = '00/bf/global_PushBackdword00bf5ea0_00bf5ea0.cpp'
         TestSource = '00/bf/global_PushBackdword00bf5ea0_00bf5ea0_test.cpp'
         PassPattern = '00bf5ea0_TEST PASS'
@@ -285813,7 +285819,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a206f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a2/global_Pushheap_00a206f0.cpp'
         TestSource = '00/a2/global_Pushheap_00a206f0_test.cpp'
         PassPattern = '00a206f0_TEST PASS'
@@ -342198,7 +342204,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d8b0'
-        Module = 'CUnprovenObject_00c3d8b0'
+        Module = 'CCoda2DSource'
         Source = '00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0.cpp'
         TestSource = '00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -342206,7 +342212,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d910'
-        Module = 'CUnprovenObject_00c3d910'
+        Module = 'CCoda3DSource'
         Source = '00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp'
         TestSource = '00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

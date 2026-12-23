@@ -1,17 +1,3 @@
-// Leaf: ?CHandleBasedMemoryPool_EndCritical@@YIXPAVCHandleBasedMemoryPool@@@Z
-struct CRIT { int x; };
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);   // IAT 0x0143FE10 = KERNEL32.dll!LeaveCriticalSection
-
-class CHandleBasedMemoryPool { public:
-    char pad[0x24];
-    char flag;
-    char pad2[0x44c - 0x25];
-    CRIT cs;
-};
-
-void __fastcall CHandleBasedMemoryPool_EndCritical(CHandleBasedMemoryPool* self)
-{
-    if (self->flag) {
-        LeaveCriticalSection(&self->cs);
-    }
-}
+// Leaf: ?EndCritical@CHandleBasedMemoryPool@@AAEXXZ
+// Unit: the inline body of engine/CHandleBasedMemoryPool.h, emitted by the unit of 0x00A02DF0 (as 0x00A01F50 0x00A02020 0x00A02730).
+#include "../src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp"

@@ -1,0 +1,9 @@
+# leaf ?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?push_front@CPlayerModeList@@QAEXABW4EPlayerMode@@@Z
+NEQ	NEQ	00487520	b,c	pickany	23	19	n	n	?IsMainPlayer@CPlayer@@QBE_NXZ
+EQ	EQ	00487aa0	c	pickany	67	67	n	n	?InitJoystickDeviceNumber@CPlayer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+EQ	EQ	0048bd00	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+EQ	EQ	0048bd20	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z

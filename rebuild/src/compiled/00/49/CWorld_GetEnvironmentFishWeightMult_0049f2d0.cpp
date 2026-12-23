@@ -1,5 +1,5 @@
 // CWorld::GetEnvironmentFishWeightMult(const C3DVector&) -- the fishing weight multiplier at a position: the blend-weighted sum of the cell's three day-set themes' FishWeightMult, any unblended remainder counting 1.0; 1.0 off the game map
-// Leaf: GetEnvironmentFishWeightMult
+// Leaf: ?GetEnvironmentFishWeightMult@CWorld@@QAEMABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049F2D0, 283 bytes, __fastcall `ret 4`.
 // Callees: CWorld::PeekWorldMap (slot 13), CWorldMap::GetPGameMapCellAt @ 0x0063D8A0, CEnvironment::
@@ -9,39 +9,19 @@
 // (writes only the out slot), so the def stays in edi and the dead out slot's word is reused for the fild temporaries
 // (0x14 frame); the def is released by hand at the end of each iteration.
 #include "engine/C3DVector.h"
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                        // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_count;                                  // +0x04
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-class CEnvironmentThemeDaySetDef : public CDefBase { public:
-    unsigned char _pad08[0x68 - 0x08];
-    float FishWeightMult;                          // +0x68 (Ego_r.pdb +0x70)
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, T*& out);   // 0x004ABA00 (CEnvironmentThemeDaySetDef instantiation)
-};
-void* Lookup_CDefinitionManager_GetDef(const void* manager, long index);   // stand-in callee
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, T*& out)
-{
-    void* def = Lookup_CDefinitionManager_GetDef(this, index);
-    if (!def)
-        return false;
-    out = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CEnvironmentThemeDaySetDef.h"
 class CGameMapCell { public:
     unsigned char AtmosThemes[3];                  // +0x00
     unsigned char AtmosBlends[2];                  // +0x03
@@ -79,13 +59,11 @@ float CWorld::GetEnvironmentFishWeightMult(const C3DVector& pos)
     for (long i = 0; i != 3; ++i) {
         long theme = cell->AtmosThemes[i];
         long globalTheme = theme == 0 ? PEnvironment->RegionTheme : PEnvironment->GetGlobalEnvironmentThemeIndexFromLocal(theme);
-        CEnvironmentThemeDaySetDef* def = 0;
-        if (CGameDefinitionManager::Get().GetDef(globalTheme, def)) {
+        CDefPointer<const CEnvironmentThemeDaySetDef> def;
+        if (CGameDefinitionManager::Get().GetDef(globalTheme, &def)) {
             totalBlend += cell->GetAtmosBlend(i);
             mult += (float)cell->GetAtmosBlend(i) * def->FishWeightMult * (1.0f / 255.0f);
         }
-        if (def)
-            def->Release();
     }
     if (totalBlend < 255)
         mult += (float)(255 - totalBlend) * (1.0f / 255.0f);

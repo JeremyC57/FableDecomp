@@ -1,0 +1,24 @@
+# leaf ?OnCreate@CThingAICreature@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?erase@?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QAEIABQAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCBrainDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@U?$_Rb_tree_iterator@PAXU?$_Const_traits@PAX@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@PAXU?$_Const_traits@PAX@std@@@1@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@PAXU?$_Const_traits@PAX@std@@@std@@QAE@ABU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCBrainDef@@@@QBEPBVCBrainDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCBrainDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEABVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?insert@?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Const_traits@PAX@std@@@std@@_N@2@ABQAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCBrainDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCBrainDef@@@@QBEPBVCBrainDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBrainDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekDefinition@CThingCreatureBase@@IBEABVCThingCreatureDef@@XZ
+EQ	EQ	00833a10	b	pickany	91	91	n	n	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z
+EQ	EQ	0079bd80	a,b	pickany	108	108	y	y	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z

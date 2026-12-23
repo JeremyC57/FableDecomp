@@ -1,0 +1,8 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	1fc0d654747de1e3e46415f0b9eb9ec880439606	1fc0d654747de1e3e46415f0b9eb9ec880439606	same
+relocs	2	2	same
+  reloc	+18	type 6	__imp__TryEnterCriticalSection@4
+  reloc	+27	type 6	__imp__EnterCriticalSection@4
+IDENTICAL

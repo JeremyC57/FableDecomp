@@ -62,6 +62,7 @@ class CHandleBasedMemoryPool { public:
     void*                        Name;                       // +0x448 CCharString
     _RTL_CRITICAL_SECTION_Retail CriticalSection;            // +0x44c
 
+private:                                                     // both PDBs: BeginCritical / EndCritical are private (AAE)
     bool BeginCritical(bool tryOnly)
     {
         if (!MultiThreaded)
@@ -79,6 +80,7 @@ class CHandleBasedMemoryPool { public:
         if (MultiThreaded)
             LeaveCriticalSection(&CriticalSection);
     }
+public:
     void ClearFreeLists() { memset(FreeLists, 0, sizeof(FreeLists)); }
     bool BeginShutdown(float timeout);
 };

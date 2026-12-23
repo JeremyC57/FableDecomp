@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 33942 landed candidate objects
+orphan check: preprocessor cache 34774 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33941 hits (834 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$GetDef@VCCreatureAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureAbilityDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$GetDef@VCOpinionDeedMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCPlayerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCSpecialAbilitiesDivineWrathDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDivineWrathDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesUnholyPowerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$__push_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z: 9 landed objects define or reference it, 9 not cleared
+  ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_ECCoda2DSource@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_ECCoda3DSource@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCSalRenderDisableMMX@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ??_GCSalRenderDisableSSE2@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ??_GCSalRenderPanDelayMMX@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ??_GCSalRenderPanMMX@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ??_GCSalRenderPanSSE2@@UAEPAXI@Z: 15 landed objects define or reference it, 15 not cleared
+  ?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z: 4 landed objects define or reference it, 4 not cleared
+  ?EndCritical@CHandleBasedMemoryPool@@AAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAbleToUseAbility@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@_N@Z: 9 landed objects define or reference it, 9 not cleared
+  ?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSubShotTrigger@CTCShotDefinitionThrow@NThingShot@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetActionForMelee@CThingCreatureBase@@MAE_NABVCCreatureAbilityDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z: 89 landed objects define or reference it, 89 not cleared
+  ?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z: 0 landed objects define or reference it, 0 not cleared

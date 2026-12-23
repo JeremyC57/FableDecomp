@@ -17,6 +17,8 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -40,20 +42,6 @@
 #include "engine/CSpecialAbilitiesDivineWrathDef.h"
 #include "engine/CTCInventoryAbilities.h"
 
-// Same-TU body of the def lookup (retail instantiates CDefinitionManager::GetDef<T> in this TU and calls it out of line,
-// 0x005F8A57 / 0x005F8AB9 / 0x005F8B1B); the body is the one the landed rows of this TU carry (0x005F4C8F).
-#pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.IsNull())
-        return false;
-    out->SetDynamicCast(def);
-    return true;
-}
-#pragma auto_inline(on)
 
 bool CTCInventoryAbilities::IsAbleToUseAbility(EHeroAbility ability, bool checkCost) const
 {

@@ -1,5 +1,5 @@
 // CPriorityQueue<CNavigatorAStar::CAStarState*>::UpdateElement<CAStarStateTotalGreaterThan>(CNavigatorAStar::CAStarState* const&, const CAStarStateTotalGreaterThan&) -- find an element in the heap and sift it up after its key improved
-// Leaf: UpdateElement
+// Leaf: ??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A21C30, 73 bytes, `__fastcall`, `ret 8` (FableWin.pdb:
 //   ??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAV12@ABV3@@Z).
 // Callee: STLport __push_heap<CAStarState**, int, CAStarState*, CAStarStateTotalGreaterThan> @ 0x00A206F0 (`__fastcall`: first in
@@ -16,10 +16,9 @@ public:
     bool operator()(const CNavigatorAStar::CAStarState* a, const CNavigatorAStar::CAStarState* b) const;
 };
 
-void __fastcall __push_heap(CNavigatorAStar::CAStarState** first, int holeIndex, int topIndex,
-                            CNavigatorAStar::CAStarState* value, CAStarStateTotalGreaterThan comp);   // 0x00A206F0
 
 namespace std {
+template <class I, class D, class T, class C> void __fastcall __push_heap(I first, D holeIndex, D topIndex, T value, C comp);   // 0x00A206F0
 template <class RandomIt, class Compare, class Distance, class T>
 inline void __push_heap_aux(RandomIt first, RandomIt last, Compare comp, Distance*, T*)
 {

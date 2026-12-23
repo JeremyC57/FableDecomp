@@ -1,0 +1,14 @@
+00b99d90.obj ??_7CEnginePrimitiveManagerRepeatedStaticMeshes@@6B@ retail 012a3e9c slots 1 BAD notes 0
+  0 OK 00b9c6d0 ??_ECEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00b98e00 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+00b99d90.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b99d90.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b99d90.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

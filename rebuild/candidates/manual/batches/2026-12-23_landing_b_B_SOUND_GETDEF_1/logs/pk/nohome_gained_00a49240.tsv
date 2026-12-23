@@ -1,0 +1,6 @@
+??A?$CArray@VCComplexNumber@@@@QAEAAVCComplexNumber@@I@Z
+?begin@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@XZ
+?end@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@XZ
+?resize@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXI@Z
+?resize@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXIABVCComplexNumber@@@Z
+?size@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QBEIXZ

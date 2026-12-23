@@ -34,6 +34,7 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER_CLASSTYPENAME
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCBASE
@@ -106,3 +107,13 @@ void CTCShotDefinitionThrow::OnSubShotTrigger()
     }
 }
 }
+// Fidelity: scaffolding, not retail: the closing `#pragma optimize("", on)` restores the command-line mode at the end of the TU, where VC7.1 takes the
+//   optimize mode of template instances (ruling R-NF409-2, tier 1; this row has no CompilerFlags, so "" is /O2). Measured with and without it: the leaf and
+//   everything spelled out here are equal; GetDef<CThingShotDef>, the only instance the leaf calls, becomes equal to its home 0x0078B230 (108 bytes; 98 without the
+//   pragma, 101 at HEAD). Seven more shared-header instances change: CDefPointer<const CThingShotDef> (ENullDef and copy constructors, Release, destructor,
+//   SetDynamicCast<const CDefClassBase>) and CDefPointer<const CDefClassBase> (Release, destructor). No relocation of the object refers to them and no row is a
+//   bound home of one. Tier 1 rows, no size pragma, copies from the shared header, all seven byte- and reloc-identical: 0x007C0AD0, 0x008F3310, 0x008F3630.
+//   Emitters with other unused copies at HEAD: 0x005C6B26 (size mode) and 0x0078B070. The landed sibling 0x007BD527 ends the same way.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

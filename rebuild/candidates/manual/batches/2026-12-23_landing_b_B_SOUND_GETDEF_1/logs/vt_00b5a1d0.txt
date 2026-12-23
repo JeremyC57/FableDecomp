@@ -1,0 +1,20 @@
+00b5a1d0.obj ??_7CEngineScreenEffectColourFilter@@6B@ retail 012a25cc slots 14 BAD notes 0
+  0 OK 00b5bb00 ??_ECEngineScreenEffectColourFilter@@UAEPAXI@Z ??_G bytes EQ (30)
+  4 BAD 00b5af60 ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z want ?Render@CEngineScreenEffectColourFilter@@UAEXABVCEngineComponentRenderParams@@@Z
+  9 BAD 00b5bad0 ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ want ?GetConsoleEnableFunctionName@CEngineScreenEffectColourFilter@@UAE?AVCCharString@@XZ
+  10 BAD 00b5baf0 __purecall want ?PeekSceneFilterFlags@CEngineScreenEffectColourFilter@@UBEKXZ
+  13 BAD retail slot 62616e45 is not a code address in .text (our vftable longer than retail?)
+00b5a1d0.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b5a1d0.obj ??_7CRenderTarget@@6B@ retail 0129c800 slots 1 BAD notes 1
+  0 BAD 009fbd00 ??_ECRenderTarget@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00b5a1d0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b5a1d0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 BAD notes 1
+  0 BAD 0041c9c0 ??_ECSurface@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00b5a1d0.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

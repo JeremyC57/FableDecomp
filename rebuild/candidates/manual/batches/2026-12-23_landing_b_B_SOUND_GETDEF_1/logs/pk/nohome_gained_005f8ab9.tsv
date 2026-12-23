@@ -1,0 +1,7 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@QAEXXZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ

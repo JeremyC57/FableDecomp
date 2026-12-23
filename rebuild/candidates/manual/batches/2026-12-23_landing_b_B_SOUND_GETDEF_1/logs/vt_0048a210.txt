@@ -1,0 +1,4 @@
+0048a210.obj ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@ retail 01231c4c slots 2 BAD notes 0
+  0 BAD 0044aa60 ?v00@?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+  1 BAD retail slot 59414c50 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD
