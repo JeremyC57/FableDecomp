@@ -1,0 +1,3 @@
+009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ	RELOCATION_MATCH	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
+009f2390	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z	RELOCATION_MATCH	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z
+00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	RELOCATION_MATCH	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z

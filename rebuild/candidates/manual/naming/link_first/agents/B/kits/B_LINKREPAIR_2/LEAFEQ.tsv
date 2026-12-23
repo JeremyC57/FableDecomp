@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+009f2920	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z	?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A
+00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?g_RangeCompressorByteMasks@@3QBKB	?BlockSizeMasks@CRangeCompressor@@0PAKA
+00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?g_RangeDecompressTime@@3NA	?TotalDecompressTime@CRangeCompressor@@0NA
+00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	?g_RangeDecompressBytes@@3KA	?TotalDecompressData@CRangeCompressor@@0JA
+00f3a2e0	?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z	?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z	?g_RangeCompressorByteMasks@@3QBKB	?BlockSizeMasks@CRangeCompressor@@0PAKA
+00f3a5d0	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	?g_RangeCompressorByteMasks@@3QBKB	?BlockSizeMasks@CRangeCompressor@@0PAKA
+00f3a710	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	?g_RangeCompressorByteMasks@@3QBKB	?BlockSizeMasks@CRangeCompressor@@0PAKA
+009f2550	?GetNoAllocatedAreas@CMemoryAllocator@@QAEKXZ	?GetNoAllocatedAreas@CMemoryAllocator@@QAEKXZ
+009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
+009a0ae0	??_GCMemoryAllocator@@IAEPAXI@Z	??_GCMemoryAllocator@@IAEPAXI@Z
+009af7a0	?SaveBinaryDefinitions@CDefinitionManager@@QAEXAAVCDataOutputStream@@@Z	?SaveBinaryDefinitions@CDefinitionManager@@QAEXAAVCDataOutputStream@@@Z
+009f1f90	??3CMemoryAllocator@@KIXPAX@Z	??3CMemoryAllocator@@KIXPAX@Z
+0122a9a0	_$E2	_$E2
