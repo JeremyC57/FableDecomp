@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00ad1a00 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z
+SELECTION_CHANGE 00ad22c0 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
+SELECTION_CHANGE 00ad2e80 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
+SELECTION_CHANGE 00ad62b0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
+SELECTION_CHANGE 00ad6ae0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+SELECTION_CHANGE summary: 23 rows measured, 18 unchanged, 5 changed, 0 not measured

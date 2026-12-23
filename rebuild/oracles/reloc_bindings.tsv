@@ -4566,8 +4566,6 @@ __wcsupr	00f3fb8a	00557a10
 ?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	0070d8c0	008d88a0
 ?ManualReset@CTCTrapBase@@QAEXXZ	00787c0c	008d9650
 ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z	00accbf0	00acd840
-??0?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	00ad4210	00ad77f0
-??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	00ad3a10	00ad77f0
 ??0CBankFileAsync@@QAE@XZ	009d5f80	00b423f0
 ??_7CEngineWorldMap@@6B@	012a1f50	00b423f0
 ??_7CTCInventory@@6BCBase@NHeroInformationScreens@@@	01250dd0	00589c55
@@ -5873,19 +5871,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?SetAsSubString@CWideString@@QAEXPBGJ@Z	0099b770	009979e0
 ?GetAsCharArray@CWideString@@QBEPBGXZ	0099af10	009979e0
 ??0CCharString@N009efa50@@QAE@ABU01@@Z	0099ec30	009efa50
-??$__copy_backward@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@@Z	00ad19c0	00ad54f0
-??$fill@UElement@N00ad54f0@@@N00ad54f0@@YIXPAUElement@0@0ABU10@@Z	00ad04a0	00ad54f0
-??$_M_insert_overflow@U__false_type@N00ad54f0@@@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@1@ABU21@ABU__false_type@1@I_N@Z	00ad4100	00ad54f0
-??$__uninitialized_copy@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	00ad1990	00ad54f0
-??$__uninitialized_fill_n@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@IABU10@@Z	00ad1a00	00ad54f0
-??0Element@N00ad54f0@@QAE@ABU01@@Z	00ad0100	00ad54f0
-??$__copy_backward@UElement@N00ad7e80@@@N00ad7e80@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00ad6360	00ad7e80
-??$fill@UElement@N00ad7e80@@@N00ad7e80@@YIXPAUElement@0@0ABU10@@Z	00ad6b50	00ad7e80
-??$__uninitialized_copy@UElement@N00ad7e80@@@N00ad7e80@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	00ad6ae0	00ad7e80
-??$__uninitialized_fill_n@UElement@N00ad7e80@@@N00ad7e80@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z	00ad62e0	00ad7e80
-??0RetailSet@N00ad7e80@@QAE@ABU01@@Z	00ad3a10	00ad7e80
-??1Element@N00ad7e80@@QAE@XZ	00ad4a70	00ad7e80
-?_M_insert_overflow@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	00ad7c70	00ad7e80
 ??$__push_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@HU12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@HHU10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bed880	00bedd70
 ?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41320	00c41c40
 ?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41380	00c41c40
@@ -6115,7 +6100,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??0CThemeWeightArray@N006b6670@@QAE@ABU01@@Z	006b58f0	006b6670
 ??0CChildVector@N009f9a90@@QAE@ABU01@@Z	009f9930	009f9a90
 ??0CProfile@N009f9a90@@QAE@ABU01@@Z	009f9450	009f9a90
-??0CIndexList@N00ad62b0@@QAE@ABU01@@Z	00ad3a10	00ad62b0
 ??0CArrayLong@N00f38410@@QAE@ABU01@@Z	00514160	00f38410
 ??0CDefInfoContainer@@QAE@ABU0@@Z	0047ba50	0047c250
 ??4SVector_006741e0@@QAEAAU0@ABU0@@Z	006741e0	0086d5e0
@@ -6213,7 +6197,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?RotateLeft@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z	00c1b200	00c1b470
 ?RotateRight@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z	00c1b250	00c1b470
 ??0SVector_0086d870@@QAE@ABU0@@Z	00673e10	0086d870
-??0SRetailSet_00ad6ae0@@QAE@ABU0@@Z	00ad3a10	00ad6ae0
 __SEH_epilog	004013c7	00401312
 __SEH_prolog	0040138c	00401312
 ___rtc_taa	01369060	00401312
@@ -7122,7 +7105,7 @@ __imp__LocalFree@4	0143fe78	00a5ed60
 ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z	00a71550	00abcec0
 ?_M_insert_overflow@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEXPAVC3DVertexBlend2@@ABV3@ABU__false_type@2@I_N@Z	00abeb40	00ac4110
 ??$__set_intersection@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@U12@V?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@U?$less@K@2@@std@@YI?AV?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@0@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@0@000V10@U?$less@K@0@@Z	00ad59d0	00ac8960
-??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10	00ac8960
+??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10	00ad3a10
 ?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z	00ac92c0	00ac96e0
 ?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z	00ac8a60	00ac96e0
 ??$__set_union@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@U12@V?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@U?$less@K@2@@std@@YI?AV?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@0@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@0@000V10@U?$less@K@0@@Z	00ad6bc0	00aca2b0
@@ -7820,8 +7803,6 @@ _wcsstr	00bfeb2e	0099af20
 ??$__unguarded_linear_insert@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@V123@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@V123@P6I_NABV123@2@Z@Z	00ad08b0	00ad4880
 ??$__make_heap@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@ZV123@H@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z0PAH@Z	00ad2ce0	00ad5bc0
 ??$sort_heap@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z	00ad4960	00ad5bc0
-?_M_lower_bound@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABU?$pair@JJ@2@@Z	00ad24f0	00ad6740
-?insert_unique@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z	00ad5630	00ad6740
 ??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497160	00497310
 ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z	004d788d	004da6fc
 ??$__adjust_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@HU12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@HHU10@VCContextSensitivePriorityCompare@@@Z	00593e3e	005946b2
@@ -8022,7 +8003,6 @@ __imp__sprintf	01440128	00c0dd60
 ?_M_insert_overflow@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@IAEXPAU?$pair@_K_N@2@ABU32@ABU__false_type@2@I_N@Z	00a82380	00a83770
 ?_M_fill_insert@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@IABU3@@Z	00ab4260	00ab44d0
 ?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z	00ab3fb0	00ab44d0
-?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@@2@U32@ABU?$pair@$$CBKM@2@@Z	00ad5030	00ad6420
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adba40	00adbff0
 ??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@	0129f644	00af87c0
 ?_M_fill_insert@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEXPAUCSubPatchSorterEntry@@IABU3@@Z	00b6c840	00b6cc90
@@ -11177,7 +11157,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	00acc490	00acd5a0
 ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440	00acd5a0
 ?DetectFoldOver@COptimisedPrimitive@@QAE_NPAVCSubContraction@QuadricOptimiserInternals@@PAUC3DVector@3@@Z	00acd0e0	00acd900
-??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@U?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABU01@@Z	00ad5920	00ad77f0
 ?AddGroupsFrom@CVertexGroupBlock@@QAEXABV1@@Z	00ad9260	00ad9380
 ?SharesGroupWith@CVertexGroupBlock@@QBE_NABV1@@Z	00ad8af0	00ad9380
 ?AllocateResource@CMovableResourceMemoryPool@@QAE_NPAJPAVCMovableResource@@KK@Z	00a62e40	00adf2a0
@@ -15803,8 +15782,6 @@ _AMovieSetupRegisterFilter@12	00caa4a0	00caaea0
 ?SetSoundTempAllocator_00c08d00@@YGXPAVCAllocator@LHA@@@Z	00c08d00	00a3ef00
 ??$sort@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z	00ad7550	00aca5f0
 ?CompareWeight@CGroup@COptimisedVertex@QuadricOptimiserInternals@@SI_NABV123@0@Z	00ac6b40	00aca5f0
-?_M_erase@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXPAU_Rb_tree_node_base@2@@Z	00ad14e0	00aca5f0
-?_M_insert_overflow@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV345@ABU__false_type@2@I_N@Z	00ad4e20	00aca5f0
 ?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z	00ad4010	00aca5f0
 ?uMsgId@?1??WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z@4IA	0143ccf8	00cb09a0
 __imp__GetCurrentThread@0	0143fdcc	00cb09a0
@@ -38446,7 +38423,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	00a62920	009d6490
 ??0CCriticalSectionLock@@QAE@PAUSCriticalSection@@_N@Z	00a62920	009c4120
 ??0CDefClassBase@@QAE@XZ	0042d9e0	00f28550
-??0CElement72_00ad0100@@QAE@ABU0@@Z	00ad0100	00ad1a00
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
 ??0CMatrix4x4@@QAE@XZ	00987700	00a5cb90
 ??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20	0073a0a0
@@ -39573,7 +39549,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_009d3e80@CTCCarryable@@QAEXI@Z	009d3e80	009d4070
 ?Detach_009d7430@CTCCarryable@@QAEXI@Z	009d7430	009d7670
 ?Detach_009d8460@CTCCarryable@@QAEXI@Z	009d8460	009d84a0
-?Detach_00ad14e0@CTCCarryable@@QAEXI@Z	00ad14e0	00ad22c0
 ?Draw@CFrontEndManager@NUISystem@@QAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@@Z	00595222	0042df9e
 ?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	0126deac	00948880
 ?Dtor@C3DAnimFileRootChunk@@QAEXXZ	00aa8490	00a9a2e0
@@ -47410,3 +47385,17 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@@Z	00becde0	00bd2b70
 ?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	00bd2d50	00bd2d50
 ?Update@CEngineInternalPrimitive2DAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	00bd2bc0	00bd2d50
+?_M_insert_overflow@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV345@ABU__false_type@2@I_N@Z	00ad4e20	00aca5f0
+??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z	00ad1a00	00ad1a00
+?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ	00ad22c0	00ad22c0
+?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ	00ad2e80	00ad2e80
+??$fill@PAVCOptimisedFace@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedFace@QuadricOptimiserInternals@@0ABV12@@Z	00ad04a0	00ad54f0
+??$__copy_backward_ptrs@PAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z	00ad19c0	00ad54f0
+?_M_insert_overflow@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedFace@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	00ad4100	00ad54f0
+??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z	00ad62b0	00ad62b0
+?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@U32@ABU?$pair@$$CBKM@2@@Z	00ad5030	00ad6420
+??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABV01@@Z	00ad4210	00ad77f0
+??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABV01@@Z	00ad5920	00ad77f0
+?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	00ad7c70	00ad7c70
+??$__copy_backward@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00ad6360	00ad7e80
+??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABV12@@Z	00ad6b50	00ad7e80

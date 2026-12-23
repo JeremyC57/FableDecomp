@@ -1,0 +1,12 @@
+004294e2	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00ad19c0	??$__copy_backward_ptrs@VCOptimisedFace@QuadricOptimiserInternals@@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z
+00ad3a10	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+00ad3a10	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+00ad62b0	??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
+00ad62e0	??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+00ad6420	??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z
+00ad6ae0	??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+00ad7050	??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
+00ad7c70	?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+00ad7e80	?_M_fill_insert@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@IABV34@@Z
+00ad85d0	?_M_fill_insert@?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedVertex@QuadricOptimiserInternals@@IABV34@@Z

@@ -10,23 +10,22 @@
 //   12 bytes). The manifest name "CWound::Kill" is propagated.
 // Callees: each tree's recursive node erase -- set<ulong> 0x004CF810, map<ulong,float> 0x00AD14E0,
 //   map<ulong,CContractionReference> 0x00AD5240 (labels propagated) -- and the CRT free import 0x00BFEA14.
-#define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_CARRAY
+// Layout: the shared engine/QuadricOptimiserTypes.h.
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_TREE_ERASE
-#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY           // 0x004CF810 0x00AD14E0 0x00AD5240
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
-#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
 #define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
-#include <new>
-#include "stlport/fable_map.h"
-#include "engine/CArray.h"
-#include "engine/CCountedPointer.h"
-#include "engine/C3DVector.h"
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
 #include "engine/QuadricOptimiserTypes.h"
 namespace QuadricOptimiserInternals {
-COptimisedVertex::~COptimisedVertex() {}
+COptimisedVertex::~COptimisedVertex()
+{
+}
 }

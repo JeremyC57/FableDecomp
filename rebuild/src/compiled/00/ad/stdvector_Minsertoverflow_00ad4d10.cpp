@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(Element* position,const Element& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and insert copies.
-// Leaf: ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+// Leaf: ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
 // Identity: Own JoinAdjacentFaces00ac8ae0 appends FaceA/FaceB/UniqueVertex1/UniqueVertex2 through00ad5ce0 into Edges+40, original donor52 minus3 preceding vector contractions; helpers00acffa0/00acffe0.
 // Layout: real STLport vector12, implicit sixteen-byte element copy, original class keys and fields.
 #include "fable_compiler.h"
@@ -20,6 +20,7 @@ template<class Input,class Output>__declspec(noinline) Output __fastcall __unini
 template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
 template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
 template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+protected:
 void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
 const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
 T* start=length?(T*)malloc(length*sizeof(T)):0;

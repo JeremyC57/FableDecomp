@@ -1,0 +1,17 @@
+??$_Construct@VCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV12@@Z
+??$_Destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@0@Z
+??$_Destroy@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+??$__destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@00@Z
+??$__destroy_aux@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@@std@@YAPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YAPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??A?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+?HasUniqueVertex@COptimisedFace@QuadricOptimiserInternals@@QBE_NK@Z
+?_M_clear@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@00@Z
+?allocate@?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAEPAVCOptimisedEdge@QuadricOptimiserInternals@@IPBX@Z
+?deallocate@?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@I@Z
+?push_back@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+?size@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ

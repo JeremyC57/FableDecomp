@@ -1,0 +1,11 @@
+selection	2	2	same
+size	207	207	same
+value	0	0	same
+bytes	0cab79f2f0b6a022986a7e5861466824030a2967	0cab79f2f0b6a022986a7e5861466824030a2967	same
+relocs	5	5	same
+  reloc	+30	type 20	_malloc
+  reloc	+4a	type 20	??$__uninitialized_copy@PAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+  reloc	+89	type 20	??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+a5	type 20	??$__uninitialized_copy@PAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+  reloc	+b3	type 20	_free
+IDENTICAL

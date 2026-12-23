@@ -1,0 +1,7 @@
+??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
+??$_Destroy@K@std@@YAXPAK@Z
+??0CIndexList@QuadricOptimiserInternals@@QAE@ABV01@@Z
+??0CUniqueVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@K@std@@U12@V?$allocator@U?$_Rb_tree_node@K@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z

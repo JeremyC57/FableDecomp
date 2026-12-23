@@ -27,6 +27,10 @@
 //   COptimisedFace() and COptimisedPrimitive::GetVertex are FableWin.pdb inline members (fwsize SAME for AddGroup 14i/36b and
 //   GetVertex 12i/28b).
 #define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CCHUNKEDFILECHUNK
@@ -63,6 +67,8 @@
 #include "engine/QuadricOptimiserTypes.h"
 #include "engine/COptimisedPrimitive.h"
 
+extern template void std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);   // 0x00AD54F0
+extern template void std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&);   // 0x00AD7E80
 namespace QuadricOptimiserInternals {
 
 COptimisedPrimitive::COptimisedPrimitive(C3DMeshFilePrimitiveChunk& chunk)

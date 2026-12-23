@@ -1,0 +1,1 @@
+00ad2e80.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00ad22c0.obj

@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00ac8960   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ac8960   RELOCATION_MATCH PASS   GetIntersection
+00aca380   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00aca380   RELOCATION_MATCH PASS   GetSymmetricDifference
+00acdb80   RELOCATION_MATCH PASS   COptimisedPrimitive
+00ad54f0   RELOCATION_MATCH PASS   _M_fill_insert
+00ad62e0   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad62e0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00ad6ae0   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad6ae0   RELOCATION_MATCH PASS   CUniqueVertex *>
+00ad7c70   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad7c70   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 7
+  00ac8960 RELOCATION_MATCH QuadricOptimiserInternals::CIndexList::?GetIntersection@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z
+  00aca380 RELOCATION_MATCH QuadricOptimiserInternals::CIndexList::?GetSymmetricDifference@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z
+  00acdb80 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::??0COptimisedPrimitive@QuadricOptimiserInternals@@QAE@AAVC3DMeshFilePrimitiveChunk@@@Z
+  00ad54f0 RELOCATION_MATCH std::vector<QuadricOptimiserInternals::COptimisedFace>::?_M_fill_insert@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@IABV34@@Z
+  00ad62e0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+  00ad6ae0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+  00ad7c70 RELOCATION_MATCH std::vector<QuadricOptimiserInternals::CUniqueVertex,std::allocator<QuadricOptimiserInternals::CUniqueVertex> >::?_M_insert_overflow@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+00ac8ae0   RELOCATION_MATCH PASS   JoinAdjacentFaces
+00aca5f0   WARN RELOC_NAME: ??$sort@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z -> 00ad7550 labelled 'std::sort<QuadricOptimiserInternals::COptimisedVertex::CGroup *, bool (__fastcall *)(QuadricOptimiserInternals::COptimisedVertex::CGroup const &, QuadricOptimiserInternals::COptimisedVertex::CGroup const &)>'
+00aca5f0   RELOCATION_MATCH PASS   LimitGroupCount
+00ad1a00   RELOCATION_MATCH PASS   COptimisedFace>
+00ad5ce0   RELOCATION_MATCH PASS   push_back
+00ad6420   RELOCATION_MATCH PASS   operator[]
+00ad7400   RELOCATION_MATCH PASS   ~COptimisedVertex
+00ad7e80   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad7e80   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 7
+  00ac8ae0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?JoinAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NKK@Z
+  00aca5f0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?LimitGroupCount@COptimisedVertex@QuadricOptimiserInternals@@QAEXK@Z
+  00ad1a00 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z
+  00ad5ce0 RELOCATION_MATCH CArray<QuadricOptimiserInternals::COptimisedEdge>::?push_back@?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+  00ad6420 RELOCATION_MATCH std::map::??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z
+  00ad7400 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::??1COptimisedVertex@QuadricOptimiserInternals@@QAE@XZ
+  00ad7e80 RELOCATION_MATCH std::vector<QuadricOptimiserInternals::CUniqueVertex>::?_M_fill_insert@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@IABV34@@Z
+addr       parity           behav  name
+00aca2b0   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00aca2b0   RELOCATION_MATCH PASS   GetUnion
+00aca830   RELOCATION_MATCH PASS   Initialise
+00ad4d10   RELOCATION_MATCH PASS   _M_insert_overflow
+00ad62b0   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad62b0   RELOCATION_MATCH PASS   _Construct
+00ad6740   RELOCATION_MATCH PASS   operator[]
+00ad77f0   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ad77f0   RELOCATION_MATCH PASS   COptimisedVertex
+
+WINS: 6
+  00aca2b0 RELOCATION_MATCH QuadricOptimiserInternals::CIndexList::?GetUnion@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z
+  00aca830 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?Initialise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXABVCOptimisationParameters@2@@Z
+  00ad4d10 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+  00ad62b0 RELOCATION_MATCH std::??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
+  00ad6740 RELOCATION_MATCH std::map::??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z
+  00ad77f0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z

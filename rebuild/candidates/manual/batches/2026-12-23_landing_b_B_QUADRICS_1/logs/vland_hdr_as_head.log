@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00ac8840   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ac8840   WARN SHARED_HEADER_AVAILABLE COptimisedPrimitive (engine/COptimisedPrimitive.h)
+00ac8840   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ac8840   RELOCATION_MATCH PASS   GetRemainingVertices
+
+WINS: 1
+  00ac8840 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?GetRemainingVertices@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVCIndexList@2@ABV32@@Z
+addr       parity           behav  name
+00ad22c0   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  00ad22c0 RELOCATION_MATCH std::_Rb_tree<unsigned long,std::pair<const unsigned long,float>,...>::?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
+addr       parity           behav  name
+00ad2e80   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  00ad2e80 RELOCATION_MATCH std::map<unsigned long,float>::?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ

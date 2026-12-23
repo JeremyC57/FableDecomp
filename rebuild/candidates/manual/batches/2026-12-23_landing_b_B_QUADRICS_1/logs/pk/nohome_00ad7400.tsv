@@ -1,0 +1,11 @@
+??1?$_Rb_tree_base@U?$pair@$$CBKM@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@K@std@@U12@V?$allocator@U?$_Rb_tree_node@K@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKM@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKM@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKM@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@I@Z

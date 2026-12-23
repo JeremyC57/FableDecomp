@@ -1,0 +1,8 @@
+selection	2	2	same
+size	41	41	same
+value	0	0	same
+bytes	08fbde021c35ea76cf03e8cfe69c4e8408b7c760	08fbde021c35ea76cf03e8cfe69c4e8408b7c760	same
+relocs	2	2	same
+  reloc	+16	type 20	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+  reloc	+22	type 20	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+IDENTICAL

@@ -1,37 +1,12 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::map<unsigned long, float>::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() expanded (erase the tree, reset the header, zero the count)
+// Leaf: ?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD2E80, 51 bytes, speed TU; unreferenced (no landed row and no table line binds it).
+// Identity: both 51-byte clear bodies 0x00AD22C0 and 0x00AD2E80 call 0x00AD14E0, the _M_erase of the std::map<unsigned long, float> tree
+//   (COptimisedVertex::Groups); they differ only in that call's displacement.
+// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x00AD22C0 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
+//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
+//   one-source:callee-tree). Was the stand-in free function CTCCarryable_OnKill over a local model.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00AD14E0
+#include "stlport/fable_map.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00ad14e0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00ad14e0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::map<unsigned long, float>::clear();

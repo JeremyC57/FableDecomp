@@ -35,6 +35,23 @@ template <class _T1, class _T2> struct pair {
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
 };
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _InputIter, class _ForwardIter>
+inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+{
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _ForwardIter, class _Size, class _Tp>
+inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+{
+    _ForwardIter __cur = __first;
+    for (; __n > 0; --__n, ++__cur)
+        _Construct(&*__cur, __x);
+    return __cur;
+}
 template <class _Tp> class allocator {
 public:
     allocator() { }
@@ -72,7 +89,9 @@ public:
     void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
     void reserve(size_type __n);                                                                // 0x00AD4010 (same-TU body below)
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend = false);   // 0x00AD4E20
+public:
     void push_back(const _Tp& __x) {
         if (this->_M_finish != this->_M_end_of_storage._M_data) {
             _Construct(this->_M_finish, __x);
@@ -102,7 +121,20 @@ __declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
 template <class _Tp, class _Alloc>
 __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend)
 {
-    if (*(const unsigned long*)&__x == 0 && *((const unsigned long*)&__x + 1) == 0 && __atend) this->_M_finish = __position + __fill_len;
+    const size_type __old_size = size();
+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+    _Tp* __new_start = this->_M_end_of_storage.allocate(__len);
+    _Tp* __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+    if (__fill_len == 1) {
+        _Construct(__new_finish, __x);
+        ++__new_finish;
+    } else
+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+    if (!__atend)
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
 }
 #pragma auto_inline(on)
 
@@ -175,13 +207,16 @@ public:
     void _M_destroy_node(_Node* __p) {
         _M_header.deallocate(__p, 1);
     }
-    void _M_erase(_Base_ptr __x);                                        // 0x00AD14E0
+    typedef _Rb_tree_node<_Value>* _Link_type;
+private:
+    void _M_erase(_Link_type __x);                                       // 0x00AD14E0
+public:
     iterator begin() { return iterator(_M_leftmost()); }
     iterator end() { return iterator(_M_header._M_data); }
     size_type size() const { return _M_node_count; }
     void clear() {
         if (_M_node_count != 0) {
-            _M_erase(_M_root());
+            _M_erase((_Link_type)_M_root());
             _M_leftmost() = _M_header._M_data;
             _M_root() = 0;
             _M_rightmost() = _M_header._M_data;
@@ -190,13 +225,13 @@ public:
     }
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Base_ptr __x)
+void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Link_type __x)
 {
     // erase without rebalancing
     while (__x != 0) {
-        _M_erase(_S_right(__x));
-        _Base_ptr __y = _S_left(__x);
-        _M_destroy_node((_Node*)__x);
+        _M_erase((_Link_type)_S_right(__x));
+        _Link_type __y = (_Link_type)_S_left(__x);
+        _M_destroy_node(__x);
         __x = __y;
     }
 }

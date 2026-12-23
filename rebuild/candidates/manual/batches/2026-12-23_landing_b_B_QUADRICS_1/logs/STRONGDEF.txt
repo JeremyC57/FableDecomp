@@ -1,0 +1,22 @@
+SAME	0x00AD1A00 new self (pickany) v 0x00AD54F0 (pickany): ??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOpt [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AC97D0 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00ACA5F0 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD2E80 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD2F60 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD3960 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD39A0 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD3E30 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD22C0 new self (pickany) v 0x00AD7400 (pickany): ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ [comdat_cmp IDENTICAL]
+SAME	0x00AD2E80 new self (pickany) v 0x00ACA5F0 (pickany): ?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00AD4D10 new self (pickany) v 0x00AC8AE0 (pickany): ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOp [comdat_cmp IDENTICAL]
+SAME	0x00AD5CE0 new self (pickany) v 0x00AC8AE0 (pickany): ?push_back@?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAEXABVCOptimisedEdge@QuadricOptimiserInterna [comdat_cmp IDENTICAL]
+SAME	0x00AD62B0 new self (pickany) v 0x00AD7C70 (pickany): ??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternal [comdat_cmp IDENTICAL]
+SAME	0x00AD6420 new self (pickany) v 0x00AC97D0 (pickany): ??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD6420 new self (pickany) v 0x00ACDB80 (pickany): ??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD6AE0 new self (pickany) v 0x00AD7C70 (pickany): ??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOpti [comdat_cmp IDENTICAL]
+SAME	0x00AD6AE0 new self (pickany) v 0x00AD7E80 (pickany): ??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOpti [comdat_cmp IDENTICAL]
+HEAD	00aca830 (strong) v 0x00AC6EF0 (strong): ??XCQuadric@QuadricOptimiserInternals@@QAEXN@Z
+HEAD	00aca830 (strong) v 0x00AC6E80 (strong): ??YCQuadric@QuadricOptimiserInternals@@QAEXABV01@@Z
+HEAD	00aca830 (strong) v 0x00AC6CE0 (strong): ?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ
+HEAD	00aca830 (strong) v 0x00AC7CB0 (strong): ?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z
+HEAD	00acdb80 (pickany) v 0x00AD4C40 (strong): ??0CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ

@@ -88945,14 +88945,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad22c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,float>,...>'
         Source = '00/ad/CTCCarryable_OnKill_00ad22c0.cpp'
         TestSource = '00/ad/CTCCarryable_OnKill_00ad22c0_test.cpp'
         PassPattern = 'PASS_00ad22c0'
     }
     [pscustomobject]@{
         Address = '00ad2e80'
-        Module = '_global'
+        Module = 'std::map<unsigned long,float>'
         Source = '00/ad/CTCCarryable_OnKill_00ad2e80.cpp'
         TestSource = '00/ad/CTCCarryable_OnKill_00ad2e80_test.cpp'
         PassPattern = 'PASS_00ad2e80'
@@ -172563,7 +172563,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad1a00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp'
         TestSource = '00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00_test.cpp'
         PassPattern = '00ad1a00_TEST PASS'
@@ -276075,14 +276075,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad54f0'
-        Module = 'std'
+        Module = 'std::vector<QuadricOptimiserInternals::COptimisedFace>'
         Source = '00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp'
         TestSource = '00/ad/std_vectorInsertFillNElement72_00ad54f0_test.cpp'
         PassPattern = '00ad54f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ad7e80'
-        Module = 'std'
+        Module = 'std::vector<QuadricOptimiserInternals::CUniqueVertex>'
         Source = '00/ad/std_vectorInsertFillNElement28_00ad7e80.cpp'
         TestSource = '00/ad/std_vectorInsertFillNElement28_00ad7e80_test.cpp'
         PassPattern = '00ad7e80_TEST PASS'
@@ -287893,7 +287893,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad6ae0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0.cpp'
         TestSource = '00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0_test.cpp'
         PassPattern = '00ad6ae0_TEST PASS'
@@ -355880,7 +355880,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad5ce0'
-        Module = 'std::vector'
+        Module = 'CArray<QuadricOptimiserInternals::COptimisedEdge>'
         Source = '00/ad/stdvector_pushback_00ad5ce0.cpp'
         TestSource = '00/ad/stdvector_pushback_00ad5ce0_test.cpp'
         PassPattern = '00ad5ce0_TEST PASS'

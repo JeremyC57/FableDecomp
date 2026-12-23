@@ -48,6 +48,8 @@
 #include "engine/QuadricOptimiserTypes.h"
 #include "engine/COptimisedPrimitive.h"
 
+// operator[] of the contraction map is the landed 0x00AD6740; with the shared header's body the row used a copy with other bytes (150 against 137). The declaration leaves the call and the frame as in retail.
+extern template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>& std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
 namespace QuadricOptimiserInternals {
 
 typedef std::map<unsigned long,CContractionReference> CPairContractionMap;

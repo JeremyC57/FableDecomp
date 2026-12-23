@@ -107,7 +107,6 @@ public:
     public:
 
     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(_Alloc()), _M_node_count(0) { _M_empty_initialize(); }
-    _Rb_tree(const _Rb_tree& __x);                      // 0x00AD3A10 for set<unsigned long>
     ~_Rb_tree() { clear(); }
     private:
     void _M_empty_initialize()
@@ -147,6 +146,7 @@ public:
     typedef typename _Rep_type::const_iterator const_iterator;
     _Rep_type _M_t;                                     // +0x00
     set() : _M_t() { }
+    set(const set& __x);                                // 0x00AD3A10 for set<unsigned long>
     iterator begin() const { return _M_t.begin(); }
     iterator end() const { return _M_t.end(); }
 };

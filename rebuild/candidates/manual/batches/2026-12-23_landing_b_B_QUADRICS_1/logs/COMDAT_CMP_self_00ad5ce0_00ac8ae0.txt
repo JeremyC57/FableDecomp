@@ -1,0 +1,7 @@
+selection	2	2	same
+size	70	70	same
+value	0	0	same
+bytes	ebe6f9a5dd9b0194605a1045f29dff2d9b3db3e7	ebe6f9a5dd9b0194605a1045f29dff2d9b3db3e7	same
+relocs	1	1	same
+  reloc	+3f	type 20	?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

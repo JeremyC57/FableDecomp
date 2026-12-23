@@ -1,0 +1,21 @@
+# leaf ?JoinAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasUniqueVertex@COptimisedFace@QuadricOptimiserInternals@@QBE_NK@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAEPAVCOptimisedEdge@QuadricOptimiserInternals@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	y	??$__uninitialized_copy@PAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@@std@@YAPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	y	??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YAPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXXZ
+NEQ	NEQ	00ad4d10	a2,b,c	pickany	222	207	n	y	?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?push_back@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+EQ	EQ	00ad5ce0	a,b,c	pickany	70	70	y	y	?push_back@?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z

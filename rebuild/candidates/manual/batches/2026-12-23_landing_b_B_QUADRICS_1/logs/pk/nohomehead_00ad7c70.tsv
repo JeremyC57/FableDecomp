@@ -1,0 +1,14 @@
+??$_Destroy@PAVCUniqueVertex@QuadricOptimiserInternals@@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0@Z
+??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@@Z
+??$max@I@std@@YIABIABI0@Z
+??0CIndexList@QuadricOptimiserInternals@@QAE@ABV01@@Z
+??0CUniqueVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z
+?_M_clear@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXXZ
+?_M_leftmost@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU?$_Rb_tree_node@K@2@XZ
+?_M_rightmost@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU?$_Rb_tree_node@K@2@XZ
+?_M_root@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU?$_Rb_tree_node@K@2@XZ
+?_M_set@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCUniqueVertex@QuadricOptimiserInternals@@00@Z
+?allocate@?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@QAEPAVCUniqueVertex@QuadricOptimiserInternals@@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z
+?deallocate@?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@I@Z
+?size@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ

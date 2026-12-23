@@ -1,0 +1,6 @@
+# leaf ??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	00ad3a10	b,c	pickany	19	161	n	n	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CIndexList@QuadricOptimiserInternals@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CUniqueVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z

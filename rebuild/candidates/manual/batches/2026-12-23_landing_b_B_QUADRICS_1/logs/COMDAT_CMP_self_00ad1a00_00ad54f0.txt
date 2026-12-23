@@ -1,0 +1,7 @@
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	7bd0bf6bf08c4c04c0d974f07e494ea7c0fbbb7e	7bd0bf6bf08c4c04c0d974f07e494ea7c0fbbb7e	same
+relocs	1	1	same
+  reloc	+18	type 20	??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z
+IDENTICAL

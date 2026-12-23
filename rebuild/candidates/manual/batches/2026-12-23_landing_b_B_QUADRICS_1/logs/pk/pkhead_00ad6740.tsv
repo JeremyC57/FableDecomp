@@ -1,0 +1,22 @@
+# leaf ??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QBE?AU?$less@U?$pair@JJ@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@QBEAAU?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@JJ@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$?MJJ@std@@YA_NABU?$pair@JJ@0@0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?lower_bound@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@ABU?$pair@JJ@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@XZ
+EQ	EQ	00ad11a0	b,c	pickany	42	42	n	n	??R?$less@U?$pair@JJ@std@@@std@@QBE_NABU?$pair@JJ@1@0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@QAE@ABU?$pair@JJ@1@ABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$__default_constructed@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@YA?AV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@PAV1@@Z
+EQ	EQ	00acfda0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAEXPAVCVertexPairContraction@QuadricOptimiserInternals@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00ad5630	a	pickany	85	642	y	y	?insert_unique@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?insert@?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z

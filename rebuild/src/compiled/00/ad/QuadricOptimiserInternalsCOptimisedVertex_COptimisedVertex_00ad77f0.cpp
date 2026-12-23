@@ -1,5 +1,5 @@
 // QuadricOptimiserInternals::COptimisedVertex::COptimisedVertex(const COptimisedVertex&) -- the compiler-generated member-wise copy constructor of an optimiser vertex
-// Leaf: ??0COptimisedVertex
+// Leaf: ??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD77F0, 187 bytes (`ret 4`, returns `this`).
 // Callees: set<unsigned long>::set(const set&) 0x00AD3A10 (CIndexList::Indices), map<unsigned long, float>::map(const map&)
@@ -11,15 +11,15 @@
 #include "engine/C3DVector.h"
 namespace std {
 template <class T> struct less { };
-template <class T> struct allocator { };
+template <class T> class allocator { };
 template <class T1, class T2> struct pair { T1 first; T2 second; };
-template <class K, class C = less<K>, class A = allocator<K> > struct set {
+template <class K, class C = less<K>, class A = allocator<K> > class set { public:
     void*         _M_header;
     unsigned long _M_node_count;
     unsigned char _M_key_compare;
     set(const set& other);                         // 0x00AD3A10 for set<unsigned long>
 };
-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > struct map {
+template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public:
     void*         _M_header;
     unsigned long _M_node_count;
     unsigned char _M_key_compare;

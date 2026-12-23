@@ -1,0 +1,7 @@
+# leaf ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV12@@Z
+EQ	EQ	00acffa0	a,b	pickany	62	62	y	y	??$__uninitialized_copy@PAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	00acffe0	a,b,c	pickany	58	58	y	y	??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z

@@ -1,5 +1,5 @@
 // std::map::operator[](const pair<long,long>& k) -- STLport subscript of the quadric optimiser's edge map (vertex pair -> counted contraction pointer): lower_bound, insert (k, null pointer) when absent, return the mapped pointer
-// Leaf: ??A?$map@U?$pair@JJ@std@@
+// Leaf: ??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6740, 137 bytes (+ int3 padding), thiscall `ret 4`.
 // Identity: map<pair<long,long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > (Ego_r.pdb; the
@@ -15,92 +15,16 @@
 //   is the signed lexicographic `jg`/`jl` test; the default CCountedPointer temporary folds away, the value_type
 //   temporary's release re-reads Info after the call (insert_unique is out of line); &(*i).second is node + 0x18.
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP   // STLport pair operator<
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#include "stlport/fable_map.h"
 #include "engine/CCountedPointer.h"
-
-
-namespace QuadricOptimiserInternals {
-class CVertexPairContraction;
-}
-
-namespace std {
-
-template <class _T1, class _T2> struct pair {             // STLport 4.6 (member templates on)
-    typedef _T1 first_type;
-    typedef _T2 second_type;
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-
-template <class _T1, class _T2>
-inline bool operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
-{
-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
-}
-
-template <class _Tp> inline _Tp __default_constructed(_Tp*) { return _Tp(); }   // _STLP_DEFAULT_CONSTRUCTED
-
-template <class _Tp> struct less {
-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
-};
-
-struct _Rb_tree_node_base {
-    bool                _M_color;                        // +0x00
-    _Rb_tree_node_base* _M_parent;                       // +0x04
-    _Rb_tree_node_base* _M_left;                         // +0x08
-    _Rb_tree_node_base* _M_right;                        // +0x0C
-};
-template <class _Value> struct _Rb_tree_node : _Rb_tree_node_base {
-    _Value _M_value_field;                               // +0x10
-};
-template <class _Value> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }
-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) { }
-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
-};
-
-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
-public:
-    typedef pair<const _Key, _Tp> value_type;
-    typedef _Rb_tree_iterator<value_type> iterator;
-    _Rb_tree_node_base* _M_header;                       // +0x00
-    unsigned int        _M_node_count;                   // +0x04
-    _Compare            _M_key_compare;                  // +0x08
-    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00AD24F0
-    iterator insert_unique(iterator __position, const value_type& __x);  // 0x00AD5630 (_Rb_tree::insert_unique; stand-in below)
-    iterator insert(iterator __position, const value_type& __x) { return insert_unique(__position, __x); }
-    iterator lower_bound(const _Key& __k) { return iterator(_M_lower_bound(__k)); }
-    iterator end() { return iterator(_M_header); }
-    _Compare key_comp() const { return _M_key_compare; }
-    _Tp& operator[](const _Key& __k)
-    {
-        iterator __i = lower_bound(__k);
-        if (__i == end() || key_comp()(__k, (*__i).first))
-            __i = insert(__i, value_type(__k, __default_constructed((_Tp*)0)));
-        return (*__i).second;
-    }
-};
-
-#pragma auto_inline(off)
-// Same-TU stand-in for insert_unique(hint, v) 0x00AD5630 (chunk-422 recipe, as the landed CCountedPointer map 0x00A2D810):
-// reads v and MAY write its counted pointer (so VC7.1 keeps the pair's release after the call), never keeps the address.
-template <class _Key, class _Tp, class _Compare>
-__declspec(noinline) typename map<_Key, _Tp, _Compare>::iterator
-map<_Key, _Tp, _Compare>::insert_unique(iterator __position, const value_type& __x)
-{
-    _M_node_count += *(const unsigned char*)&__x.first;
-    if (__position._M_node == 0)                         // never (the hint is a node or the header): a possible write to v
-        const_cast<_Tp&>(__x.second) = _Tp();
-    return __position;
-}
-#pragma auto_inline(on)
+namespace QuadricOptimiserInternals { class CVertexPairContraction; }
 
 template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>&
-map<pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const pair<long, long>&);
-
-} // namespace std
+std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
