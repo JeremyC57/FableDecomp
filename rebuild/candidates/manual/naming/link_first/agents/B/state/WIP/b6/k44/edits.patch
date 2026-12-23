@@ -731,109 +731,6 @@ index d5aa95b680..cef5088bd6 100644
 +namespace NUISystem { class CComponent; }
 +#pragma optimize("s", on)
 +template std::_Rb_tree_node<std::pair<long const, NUISystem::CComponent* > >* std::_Rb_tree<long, std::pair<long const, NUISystem::CComponent* >, std::_Select1st<std::pair<long const, NUISystem::CComponent* > >, std::less<long >, std::allocator<std::pair<long const, NUISystem::CComponent* > > >::_M_lower_bound(long const&) const;
-diff --git a/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseStrikeAnimation_00787f29.cpp b/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseStrikeAnimation_00787f29.cpp
-index 328990f838..b0eaa39003 100644
---- a/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseStrikeAnimation_00787f29.cpp
-+++ b/rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseStrikeAnimation_00787f29.cpp
-@@ -1,5 +1,5 @@
- // CTCMeleeTrap::InitialiseStrikeAnimation(const CAnimationEntry& entry) -- clear StrikeAnimation, collect the event names of the entry's animation and set StrikeAnimation when one starts with "STRIKE_START_" or is "COMBT_STRIKE_EVENT" / "COMBT_STRIKE_EVENT_2" (the "STRIKE_END_" / "COMBT_STOP" / "COMBT_STOP_2" test is evaluated and discarded)
--// Leaf: InitialiseStrikeAnimation
-+// Leaf: ?InitialiseStrikeAnimation@CTCMeleeTrap@@AAEXABVCAnimationEntry@@@Z
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787F29, 370 bytes, `ret 4`. Size TU with a frame pointer:
- //   `#pragma optimize("y", off)` + `("s", on)` (`leave`), as the landed trap siblings (0x00788555).
- //   Ego_r.pdb: `?InitialiseStrikeAnimation@CTCMeleeTrap@@AAEXABVCAnimationEntry@@@Z`.
-@@ -12,8 +12,8 @@
- // Data: CCharString globals 0x013BAC6C "STRIKE_START_", 0x013BAC70 "STRIKE_END_", 0x013BAC78 "COMBT_STRIKE_EVENT",
- //   0x013BAC7C "COMBT_STOP", 0x013BAC80 "COMBT_STRIKE_EVENT_2", 0x013BAC84 "COMBT_STOP_2"; "" @ 0x0129AAF4.
- // Shape: the animation manager and the world are named locals (retail calls each getter before pushing the arguments);
--//   CBasicString<char>::operator== and the Compare it calls (landed 0x00411570) are defined here under
--//   `#pragma auto_inline(off)` as same-TU stand-ins (as landed 0x0075D2B0), so VC7.1 knows the equality writes no memory
-+//   CBasicString<char>::operator== (landed 0x004A93C0) and the Compare it calls (landed 0x00411570) are visible to this unit under
-+//   their own names as pick-any copies, so VC7.1 knows the equality writes no memory
- //   and keeps the name's string block in esi across both `==` calls. The end-marker test is evaluated and discarded,
- //   which leaves the last equality stored to a dead byte (`mov [ebp+0Bh],al`).
- // Layout: retail CTCMeleeTrap StrikeAnimation +0x61 (PDB +0x6D; the trap base is 12 bytes smaller in retail, as the
-@@ -26,62 +26,21 @@
- //   0x013BAC70 STRIKE_EVENT_END_IDENTIFIER (global, const; initializer 0x0121E800), was g_StrikeEnd.
- //   0x013BAC7C STRIKE_EVENT_END_LEGACY (global, const; initializer 0x0121E860), was g_CombatStop.
- //   0x013BAC84 SECONDARY_STRIKE_EVENT_END_LEGACY (global, const; initializer 0x0121E8A0), was g_CombatStop2.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
-+#define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
-+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
- #include "fable_compiler.h"
--#pragma optimize("y", off)
--#pragma optimize("s", on)
--
--extern "C" int __cdecl strncmp(const char* a, const char* b, unsigned int n);   // 0x00BFEAF8
--
--#pragma auto_inline(off)
--long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
--{
--    for (;;) {
--        char ca = *a;
--        if (ca == 0 && *b == 0)
--            return 0;
--        char cb = *b;
--        if (ca < cb)
--            return -1;
--        if (ca > cb)
--            return 1;
--        ++a;
--        ++b;
--    }
--}
--#pragma auto_inline(on)
--
--template<class T> class CBasicString {
--public:
--    T*            PData;                                    // +0x00
--    unsigned long StringLength;                             // +0x04
--    bool operator==(const CBasicString& other) const;       // 0x004A93C0
--};
--#pragma auto_inline(off)
--template<> bool CBasicString<char>::operator==(const CBasicString<char>& other) const   // 0x004A93C0
-+#include "fable_string.h"
-+template <class T> __declspec(noinline) bool CBasicString<T>::operator==(const CBasicString<T>& other) const   // 0x004A93C0, the landed body
- {
-     if (StringLength != other.StringLength)
-         return false;
--    return Compare_00411570(PData, other.PData) == 0;
-+    return Compare(PData, other.PData) == 0;
- }
--#pragma auto_inline(on)
--class CCharStringData : public CBasicString<char> { public: };
--class CCharString { public:
--    CCharStringData* PStringData;
--    FABLE_FORCEINLINE const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }   // "" = 0x0129AAF4
--    FABLE_FORCEINLINE unsigned long Length() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
--    FABLE_FORCEINLINE bool StartsWith(const CCharString& prefix) const
--    {
--        return strncmp(GetPString(), prefix.GetPString(), prefix.Length()) == 0;
--    }
--    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
--    {
--        if (PStringData == other.PStringData)
--            return true;
--        if (PStringData && other.PStringData)
--            return *PStringData == *other.PStringData;
--        return false;
--    }
--};
-+#pragma optimize("y", off)
-+#pragma optimize("s", on)
-+
- extern const CCharString STRIKE_EVENT_START_IDENTIFIER;                           // 0x013BAC6C
- extern const CCharString STRIKE_EVENT_END_IDENTIFIER;                             // 0x013BAC70
- extern const CCharString STRIKE_EVENT_BEGIN_LEGACY;                     // 0x013BAC78
-@@ -154,4 +113,5 @@ void CTCMeleeTrap::InitialiseStrikeAnimation(const CAnimationEntry& entry)
-         else if (it->StartsWith(STRIKE_EVENT_END_IDENTIFIER) || *it == STRIKE_EVENT_END_LEGACY || *it == SECONDARY_STRIKE_EVENT_END_LEGACY) {
-         }
-     }
--}
-\ No newline at end of file
-+}
-+#pragma optimize("", on)                          // a template instance takes the mode at the end of the unit: speed code, as its home
 diff --git a/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp b/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp
 index f9fafcd836..7e2f643399 100644
 --- a/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp
@@ -2242,10 +2139,10 @@ index e9d27fc5cf..6dbbb571df 100644
 +    map<CCharString, EScriptActiveStatus>::insert(map<CCharString, EScriptActiveStatus>::iterator, const map<CCharString, EScriptActiveStatus>::value_type&);
  }
 diff --git a/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp b/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
-index e8eb3553e8..c3f045a588 100644
+index e8eb3553e8..3dec8bcc01 100644
 --- a/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
 +++ b/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
-@@ -1,87 +1,21 @@
+@@ -1,87 +1,22 @@
 -// std::map::operator[](const CCharString& k) -- STLport subscript of map<CCharString, unsigned long> (size TU): lower_bound, insert (k, 0) when absent, return the value
 -// Leaf: ??A?$map
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD39B1, 96 bytes, __fastcall `ret 4`, frame-pointer size TU.
@@ -2264,6 +2161,7 @@ index e8eb3553e8..c3f045a588 100644
 -//   temporary takes its own frame word).
 -#include "fable_compiler.h"
 +// Model (2026-12-22, kit B_TREE_BOUNDS_1): the shared string and map headers with the macro set of 0x0042D131; was a local map model on unsigned long.
++// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 +#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS

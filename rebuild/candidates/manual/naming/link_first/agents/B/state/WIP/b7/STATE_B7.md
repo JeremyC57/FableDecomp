@@ -297,3 +297,14 @@ unit_v2.patch = current unit (WithWeapon operator() with separate true/false exi
 - 01:0x krv: strongdef CLASH from funclet self lines (01216520 01216580); only 012167d0 keeps one. redo running. kc1 back to 23 rows; kfc 36 rows (009e5120 009e51c0 009e6fa0 moved in); kfc built first.
 - 01:2x krv PRE56_PASS, gate queued. kfc build started. 31B: add B6's opt-in (HDR_FOR_31B.md exists).
 - k31b: B6's opt-in added to headers.patch + README (hw header has it). Rebase headers.patch after B_LINKREPAIR_2 lands.
+- 01:4x krv GATES_PASS at fa48c665c6, reported, frozen.
+- 01:5x krv shipped by main (afcbb439ad), waits for A. READMEs: list differing copies inside kit rows under Copies (also when as HEAD). GATE kfc FIRST (A lands it right behind B_LINKREPAIR_2).
+- 005f8197 dropped from kst (18 rows now); draft stays in kst/p for B6.
+- kfc: comment fix in 4 rows, redo running (fix.py stages tree text). Census ??MCCharString: kfc/census/ (224 define, 34 outside rows refer in secondary copies only, 006fa4e0's LowerBound copy calls operator<). Follow-up kit: retire the table line via nohome_copies (BOOK_EXTRA).
+- 01:0x kfc = 37 rows with 006fa4e0 (claimed), full build running. NEW later: B_FINDSYMBOL_1 (opt-in engine/CSymbolMap.h: FindSymbol inline in class; 009e5170 strong->pick-any, 006fa4e0); claim header when there. Table line ??MCCharString->009e6530: main asks A for 'no home' line (7 shapes).
+- kfs/ = draft B_FINDSYMBOL_1 (2 rows, both match; headers.patch). Needs CLAIM header engine/CSymbolMap.h; after kfc landed (006fa4e0 edited in kfc).
+- NEW order (main): inline_only/ tool patch (table rebuild/oracles/inline_only.tsv; calltargets+grading refuse; step 3d accepts listed copies; tests a-e + 34 refs). Files only. A order: LINKREPAIR_2, REFPAIRS_1, REVERB_2, FASTCOMPARE_1. kfs claimed asked.
+- FINDING: retail operator< = 0x0042A990 (39 b, unreferenced, no row). inline_only patch stopped (draft in inline_only/). Proposed B_CHARLESS_1 (new thin row + table line replaced); waits for main.
+- main: confirmed 0042a990; draft B_CHARLESS_1, build ONLY after main's word (A asked). gap lists: rebuild/manifest/manifest-gaps.tsv:250, function_partition/UNREFERENCED_INCOMPLETE_00.tsv:1185
+- CLAIMED 0042a990 (B_CHARLESS_1, folder kch), build after kfc landed; conditions: NEW_ROWS.tsv, manifest-gaps line resolved (GAPS.tsv?), table line moved, README source one PDB + 190 copies identical + differing listed; after landing run calltargets over all rows binding either name. Next build: kc1.
+- 01:15 kfc CHAIN_OK, gate queued; kc1 build started; kch: A allows DIFFCOPY_REF for 00490be0 00cbfb7d (each line: trial with declared-only operator< and what differs; README: disassembly of both copies beside home, mnemonics only).

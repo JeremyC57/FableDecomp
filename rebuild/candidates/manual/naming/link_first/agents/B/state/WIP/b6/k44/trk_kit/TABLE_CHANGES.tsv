@@ -1,6 +1,6 @@
 action	symbol	target	witness	note
 delete	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@0@0@Z	004753b1	0047536c	respell_batch B_TREE_BOUNDS_1: every binder of this spelling is respelt (0047536c)
-delete	?Compare_00411570@@YIJPBD0@Z	00411570	0047547d	respell_batch B_TREE_BOUNDS_1: every binder of this spelling is respelt (0047547d,004754c6,00475d07,00475d50,008d19a0,008d1fd0,008d2bb0,008d2d90,008d2f80)
+rewitness	?Compare_00411570@@YIJPBD0@Z	00411570	00787f29	respell_batch: 0x00787F29 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
 delete	?Less@CCharString@@QAE_NPAV1@@Z	00429950	009d2ba0	respell_batch B_TREE_BOUNDS_1: every binder of this spelling is respelt (009d2ba0,00a2ac30)
 delete	?TreeFind@CAnimationMap@@QAE?AUiterator@1@ABK@Z	00a2adc0	00a26c60	respell_batch B_TREE_BOUNDS_1: every binder of this spelling is respelt (00a26c60)
 delete	?_M_lower_bound@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	00cd2884	00cd39b1	respell_batch B_TREE_BOUNDS_1: every binder of this spelling is respelt (00cd39b1)

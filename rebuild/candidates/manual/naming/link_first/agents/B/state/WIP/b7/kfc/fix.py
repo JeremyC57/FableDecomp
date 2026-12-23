@@ -20,3 +20,4 @@ HD={q[0]:q[1] for q in (l.split('\t') for l in show('rebuild/oracles/descriptive
 open(OUT+'/DESCRIPTIVE.tsv','w').write('action\taddress\tsymbol\tbasis\tnote\n'+''.join('%s\t%s\t%s\t%s\t%s; no PDB name; %s\n'%('replace' if a in HD else 'add',a,LF[a],d,WHY.get(a,e),('was:'+HD[a]) if a in HD else 'was '+OLD[a]) for a,m,n,e,d in T if d))
 s=open(OUT+'/CATALOG_EDITS.tsv').read()+''.join('%s\tCompilerFlags\t-\t%s\n'%tuple(l.split('\t')) for l in open(K+'flags.tsv').read().split('\n') if l); open(OUT+'/CATALOG_EDITS.tsv','w').write(s)
 shutil.copy(K+'VT_GONE.tsv',OUT+'/VT_GONE.tsv')
+

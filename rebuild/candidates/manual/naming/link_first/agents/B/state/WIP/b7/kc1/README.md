@@ -35,11 +35,18 @@ Its move split_unknown to agree_descriptive is entered in EXPECTED_MOVES.tsv by 
 0x00A5E830 and 0x00F3FAA0 lose a `// Flags: /Gr` line that the catalog never had; they match without it.
 New local classes, because no shared header defines them: CTCSoundAtmosphere (0x004DCE57), CIsFirstElementEqualTo (0x0080D750), and the functors of the explosion file in 0x0080C590: CApplyAdditionalExplosiveImpulseIfInsideSmearedLine and CThingFilter_IsThrownByExplosion (file-local in Ego_r.pdb). The ring functor and CGetThingFromIntelligentPointer there are the shared ones.
 
-**Copies.** `logs/ALLCOPIES.txt` lists every pick-any copy of a landed home. Not identical, and the same at HEAD: `__uninitialized_copy` and `__uninitialized_fill_n` of `CArray<unsigned short>` in 0x00F3F960. __OUTSIDE__
+**Copies.** `logs/ALLCOPIES.txt` lists every pick-any copy of a landed home. Three differ from their home, inside kit rows:
+- `__uninitialized_fill_n` of `CArray<unsigned short>` in 0x00F3F960: 42 bytes, home 0x00F3B7D0 122 bytes. The row's own `_M_fill_insert` copy calls it. As at HEAD; only the callee's name in it is corrected.
+- `CScriptModuleGoToLookAt`'s constructor in 0x00715A70: the bytes of the home 0x007187C0. The copy binds the class table 0x01237F1C by its right name now, `CIntelligentPointer<const CThing>`, which is also the address in the exe at 0x007187DF; the home has a local class without template argument, as at HEAD.
+- `sal_levelToGain`: the home 0x00C5C130 is file static now, 0x00C54AE0 is another file's own function. No shared symbol.
+
+__OUTSIDE__
 
 **Home changes, strong -> pick-any (rule 3).** Three template instances and one compiler-generated destructor. 0x00C5C130 changes from external to file static. Homes: 0x0074FAE0, 0x00918150, 0x00A5DDE0, 0x00F3FAA0 (4).
 
 **Names.** One PDB: 0x004DCE57, 0x0074FAE0, 0x00918150 and 0x00A5E4D0 (FableWin.pdb). 0x0080E530 and 0x0080E5D0: Ego_r.pdb has the instance with the debug iterator; its filter is a class, HEAD had a struct. Descriptive (DESCRIPTIVE.tsv): 0x0056CB40, 0x0080EB40, 0x00A5DDE0, 0x00F3FAA0 (STLport instances, from callers and callees), 0x00C5C130 (SDK).
+
+**Class tables.** 0x00715A70 emits the table of `CIntelligentPointer<const CThing>` 0x01237F1C instead of the one of `CIntelligentPointer<CThing>` 0x01238C6C; VT_GONE.tsv names 0x004A9710, which emits that one. Its second table, and the one of 0x004DCE57, are short or have another ??_G copy in the slot, word for word as at HEAD.
 
 **Table.** TABLE_CHANGES.tsv: the old spellings go with their last binder.
 

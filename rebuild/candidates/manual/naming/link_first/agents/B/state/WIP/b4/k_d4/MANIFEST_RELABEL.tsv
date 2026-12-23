@@ -7,3 +7,4 @@ address	module	name	manifest_name_now	manifest_module_now
 00ca8590	CBasePin	Notify	sub_00ca8590	_global
 00ca8ec0	CBaseInputPin	GetAllocatorRequirements	sub_00ca8ec0	_global
 00cabe00	CEnumPins	CEnumPins	CVsyncCallbackTimer	CVsyncCallbackTimer::CVsyncCallbackTimer
+00ca48c0	CAutoLock	~CAutoLock	~CClass_00ca48c0	_unattributed

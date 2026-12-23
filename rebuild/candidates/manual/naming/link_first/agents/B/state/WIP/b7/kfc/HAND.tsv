@@ -1,4 +1,5 @@
 owner	old	new	target
+006fa4e0	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	006fa4e0
 009e5120	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z	009e6910
 009e5120	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	009e6530
 009e51c0	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z	009e6910

@@ -1,6 +1,7 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00a3b5f0	dshow	self	self	hand_port	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	00a3b5f0	
 00a3bdc0	dshow	self	self	hand_port	??_GCTextureRenderer@@UAEPAXI@Z	00a3bdc0	
+00ca48c0	dshow	self	self	hand_port	??1CAutoLock@@QAE@XZ	00ca48c0	
 00ca4f40	dshow	self	self	hand_port	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	00ca4f40	
 00ca53c0	dshow	self	self	hand_port	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z	00ca53c0	
 00ca53f0	dshow	self	self	hand_port	?AddRef@CBaseInputPin@@UAGKXZ	00ca53f0	

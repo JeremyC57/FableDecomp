@@ -15,7 +15,6 @@ owner	old	new	target
 00591f62	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0
 00593764	?clear@CRetailList_CValue_00591f62@@QAEXXZ	?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ	00593764
 00593764	??1CValue_00591f62@@QAE@XZ	??1?$pair@VCCharString@@V1@@std@@QAE@XZ	00591f62
-005f8197	?Clear@List@@QAEXXZ	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	005f8197
 00655a2e	?pop_front@@YIXPAUMyList@@@Z	?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	00655a2e
 00655a2e	?erase@MyList@@QAE?AUListIt@@U2@@Z	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	00429b02
 0076d7b0	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0076d7b0

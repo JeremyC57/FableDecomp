@@ -37,3 +37,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 009e6530	B7	binder	binder	hand_port	?FastCompare@CCharString@@QBE_NABV1@@Z	00cbc3c0	
 009e6530	B7	binder	binder	hand_port	?FastCompare@CCharString@@QBE_NABV1@@Z	00cbd0f0	
 009e6530	B7	binder	binder	hand_port	?FastCompare@CCharString@@QBE_NABV1@@Z	00cbdad0	
+006fa4e0	B7	self	self	hand_port	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	006fa4e0	

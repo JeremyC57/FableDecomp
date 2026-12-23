@@ -1,10 +1,4 @@
 home	definer	in_kit	result	symbol
-00bdf720	00bdfb50	kit	IDENTICAL	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
-00bdf720	00bfaa80	kit	IDENTICAL	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
-00bdf720	00bfac70	kit	IDENTICAL	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
-00bdf720	00bfbc50	kit	IDENTICAL	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
-00bdf720	00bfbd80	landed	IDENTICAL	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
-00bfbd80	00bfac70	kit	IDENTICAL	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z
 00bfbd80	00bfb590	kit	IDENTICAL	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z
 00cd4450	00d9f6c0	kit	IDENTICAL	??0CTimer@@QAE@XZ
 00cd4470	00d9f6c0	kit	IDENTICAL	??1CTimer@@QAE@XZ

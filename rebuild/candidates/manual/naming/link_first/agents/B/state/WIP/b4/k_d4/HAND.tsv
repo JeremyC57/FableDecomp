@@ -14,6 +14,7 @@ owner	old	new	target
 00cabe00	__ehhandler$??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	__ehhandler$??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	0121702b
 00cabe00	??_7CVsyncCallbackTimer_00cabe00@@6B@	??_7CEnumPins@@6B@	012bf69c
 00cac260	??0CEntryBase_00cac070@@QAE@JJJJJJ@Z	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cac070
+00ca98e0	?LastErrorToHResult_00ca98e0@@YAJXZ	?AmGetLastErrorToHResult@@YGJXZ	00cb0bc0
 00a3b970	??1CBaseVideoRenderer@@UAE@XZ	??1CBaseVideoRenderer@@UAE@XZ	-
 00ca6370	??1CAMEvent@@QAE@XZ	??1CAMEvent@@QAE@XZ	-
 00ca7310	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ	-
@@ -43,6 +44,7 @@ owner	old	new	target
 01216ad8	??_C@_01JPJNBJEM@I?$AA@	??_C@_15LNJDIFMI@?$AAI?$AAn?$AA?$AA@	0129d184
 01216ad8	?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	00ca6a30
 01216ad8	??0CAIStateGroup_00ca6a30@@QAE@PAUCAudioHost_00ca6a30@@PAJPBD@Z	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	00ca4f40
+01216d00	?LastErrorToHResult_00ca98e0@@YAJXZ	?AmGetLastErrorToHResult@@YGJXZ	00cb0bc0
 01216c00	__ehhandler$??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	__ehhandler$??1CEnumPins@@UAE@XZ	01216c0b
 01216c00	??_7CTCGraphicAppearanceAnimatedMesh_00ca7a20@@6B@	??_7CEnumPins@@6B@	012bf69c
 01216c00	??1CMember_00ca7a20@@QAE@XZ	??1CBaseList@@QAE@XZ	00cb1890
@@ -55,3 +57,4 @@ owner	old	new	target
 01217020	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	00cabe00
 01216ad0	??1CSectionLock_00ca6a30@@QAE@XZ	??1CAutoLock@@QAE@XZ	00ca48c0
 01216ad8	??1CSectionLock_00ca6a30@@QAE@XZ	??1CAutoLock@@QAE@XZ	00ca48c0
+01216d00	??1CAutoLock_00ca98e0@@QAE@XZ	??1CAutoLock@@QAE@XZ	00ca48c0

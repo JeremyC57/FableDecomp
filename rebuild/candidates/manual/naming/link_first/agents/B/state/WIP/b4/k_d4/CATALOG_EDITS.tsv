@@ -34,3 +34,5 @@ address	field	old	new
 00caa730	CompilerFlags	-	/O2 /Oy /W3 /EHsc
 00caa740	CompilerFlags	-	/O2 /Oy /W3 /EHsc
 00caa770	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca48c0	Module	_unattributed	CAutoLock
+00ca48c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
