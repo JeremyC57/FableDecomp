@@ -1,0 +1,8 @@
+00456802.obj ??_7CCameraManagerSetDef@@6B@ retail 01233c4c slots 26 BAD notes 1
+  0 BAD 00456851 ??_ECCameraManagerSetDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00456818 __purecall want ?Transfer@CCameraManagerSetDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045d578 __purecall want ?Copy@CCameraManagerSetDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00456814 __purecall want ?GetSizeofClass@CCameraManagerSetDef@@UAEKXZ
+  25 BAD retail slot 0132fff0 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00456948 is a manifest function start
+GATE2 BAD

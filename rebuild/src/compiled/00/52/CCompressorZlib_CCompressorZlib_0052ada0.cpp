@@ -1,5 +1,5 @@
 // CCompressorZlib::CCompressorZlib() -- construct the zlib compressor: the CACompressor base with zlib's workspace size, the CCompressorZlib vtable, then Init() resets the stream state and installs the allocator callbacks
-// Leaf: ??0CCompressorZlib
+// Leaf: ??0CCompressorZlib@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052ADA0, 33 bytes (48 with padding), plain `ret` (thiscall, no arguments).
 // Callees: CCompressorZlib::GetWorkspaceSize() 0x00A3A7D0 (static; folded `xor eax,eax ; ret`), CACompressor::
 //   CACompressor(long) 0x00A3AEA0 (landed), CCompressorZlib::Init() 0x00A3AA10 (landed as "Init": zeroes the stream
@@ -34,8 +34,15 @@ public:
     CCompressorZlib();
  public: static unsigned long __fastcall GetRequiredWorkspaceSize(); };
 
-CCompressorZlib::CCompressorZlib()
+inline CCompressorZlib::CCompressorZlib()
     : CACompressor(CCompressorZlib::GetRequiredWorkspaceSize())
 {
     Initialise();
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CCompressorZlib(); }
+#pragma inline_depth()
 }

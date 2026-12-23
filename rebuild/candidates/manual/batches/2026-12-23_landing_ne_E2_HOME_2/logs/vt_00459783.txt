@@ -1,0 +1,7 @@
+00459783.obj ??_7CEngineThemeDef@@6B@ retail 01235194 slots 26 BAD notes 1
+  0 BAD 00459a53 ??_ECEngineThemeDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 0045979b __purecall want ?Transfer@CEngineThemeDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004629f6 __purecall want ?Copy@CEngineThemeDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00459795 __purecall want ?GetSizeofClass@CEngineThemeDef@@UAEKXZ
+  25 BAD retail slot 73736150 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD

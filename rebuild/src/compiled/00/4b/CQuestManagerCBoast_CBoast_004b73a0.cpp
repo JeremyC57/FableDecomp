@@ -15,9 +15,16 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_string.h"
 #include "engine/CQuestManager.h"
-CQuestManager::CBoast::CBoast(const CBoast& other)
+inline CQuestManager::CBoast::CBoast(const CBoast& other)
     : ID(other.ID), Cost(other.Cost), Reward(other.Reward), ScriptName(other.ScriptName)
     , Text(other.Text), Title(other.Title), Evil(other.Evil), Failed(other.Failed)
     , Completed(other.Completed), GroupIndex(other.GroupIndex)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CQuestManager::CBoast const & a0) { return new CQuestManager::CBoast(a0); }
+#pragma inline_depth()
 }

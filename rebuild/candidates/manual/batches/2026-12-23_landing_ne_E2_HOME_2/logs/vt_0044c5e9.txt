@@ -1,0 +1,5 @@
+0044c5e9.obj ??_7CDragonActionHoverDef@@6B@ retail 01232814 slots 1 BAD notes 0
+  0 BAD 0044feeb ?v00@CDragonActionHoverDef@@UAEXXZ want ?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

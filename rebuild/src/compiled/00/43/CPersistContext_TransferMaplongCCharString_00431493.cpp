@@ -1,5 +1,5 @@
 // CPersistContext::TransferMap<long, CCharString>(map<CCharString, long>& map) -- unnamed binary-only map transfer: CRC check, then the binary map reader (Mode 2) or writer (Mode 3)
-// Leaf: ??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@
+// Leaf: ??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00431493, 53 bytes, `ret 4`; ecx = the context, one pushed map address; no frame.
 // Identity (V = long, K = CCharString): NUISystem::CUIMiscThingsDef::Transfer +0x21C = Ego_r MiniMapGraphics; CClockDef +0x28 / CTrapDef +0x28 = Ego_r Sound (all map<CCharString,long>).
@@ -19,7 +19,7 @@ class CCharString;
 template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
 template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
 
-template <> void CPersistContext::TransferMap<long, CCharString>(std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >& map)
+template <> inline void CPersistContext::TransferMap<long, CCharString>(std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >& map)
 {
     CheckCRC("");
     switch (Mode) {
@@ -30,4 +30,10 @@ template <> void CPersistContext::TransferMap<long, CCharString>(std::map<CCharS
         GFSerialiseMapBinaryOut(*PSaveStream, map);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistContext::*FunctionPtr)(class std::map<class CCharString, long, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, long> > > &);
+FunctionPtr AddressOfFunction() { return &CPersistContext::TransferMap<long, class CCharString>; }
 }

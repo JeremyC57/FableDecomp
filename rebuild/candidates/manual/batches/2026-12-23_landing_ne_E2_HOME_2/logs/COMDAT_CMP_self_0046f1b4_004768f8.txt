@@ -1,0 +1,8 @@
+selection	2	2	same
+size	75	75	same
+value	0	0	same
+bytes	ed401d9c5ed93a217f21a64e19190aebab66871e	ed401d9c5ed93a217f21a64e19190aebab66871e	same
+relocs	2	2	same
+  reloc	+a	type 20	??0CParentDefClassBase@@QAE@ABV0@@Z
+  reloc	+10	type 6	??_7CAbilityButtonGuiDef@@6B@
+IDENTICAL

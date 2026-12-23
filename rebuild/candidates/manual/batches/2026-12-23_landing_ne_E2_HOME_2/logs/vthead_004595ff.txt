@@ -1,0 +1,8 @@
+004595ff.obj ??_7CPlayerMovementDef@@6B@ retail 0123505c slots 26 BAD notes 1
+  0 BAD 004596d2 ??_ECPlayerMovementDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00459615 __purecall want ?Transfer@CPlayerMovementDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004628cb __purecall want ?Copy@CPlayerMovementDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00459611 __purecall want ?GetSizeofClass@CPlayerMovementDef@@UAEKXZ
+  25 BAD retail slot 013310cc is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00459732 is a manifest function start
+GATE2 BAD

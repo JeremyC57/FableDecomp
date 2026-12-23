@@ -1,0 +1,8 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	e9a0297d1392a57503ec07c4a48d0a811ad77242	e9a0297d1392a57503ec07c4a48d0a811ad77242	same
+relocs	2	2	same
+  reloc	+a	type 20	??0CParentDefClassBase@@QAE@ABV0@@Z
+  reloc	+10	type 6	??_7CAppearanceModifierScalingDef@@6B@
+IDENTICAL

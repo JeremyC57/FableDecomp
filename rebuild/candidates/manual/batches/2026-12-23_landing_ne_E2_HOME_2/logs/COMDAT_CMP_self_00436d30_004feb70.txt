@@ -1,0 +1,8 @@
+selection	2	2	same
+size	47	47	same
+value	0	0	same
+bytes	1c48af83ab041570c5f7c180e182e0c6057b98d1	1c48af83ab041570c5f7c180e182e0c6057b98d1	same
+relocs	2	2	same
+  reloc	+6	type 6	??_7CEngineManager@@6B@
+  reloc	+12	type 20	_malloc
+IDENTICAL

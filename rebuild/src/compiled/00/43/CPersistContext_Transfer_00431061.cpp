@@ -36,7 +36,7 @@ public:
     protected: void CheckCRC(const char* name); public:                     // 0x00404500
     template <class T> void Transfer(T& value);
 };
-template <> void CPersistContext::Transfer<float>(float& value)
+template <> inline void CPersistContext::Transfer<float>(float& value)
 {
     CheckCRC("");
     CPersistTraits<float> traits;
@@ -49,4 +49,10 @@ template <> void CPersistContext::Transfer<float>(float& value)
         PSaveStream->WriteFloat(value);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistContext::*FunctionPtr)(float &);
+FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<float>; }
 }

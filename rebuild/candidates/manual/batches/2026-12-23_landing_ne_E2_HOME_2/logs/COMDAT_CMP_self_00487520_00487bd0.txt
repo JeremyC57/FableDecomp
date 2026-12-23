@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	23	DIFF
+value	0	0	same
+bytes	e9bafc956288506f44710909490f7843091d9b6f	6c047d218ec904c32768f6c63493f4747e122d55	DIFF
+relocs	1	1	same
+  reloc	+8	type 20	?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
+DIFFERENT

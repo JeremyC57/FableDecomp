@@ -8,7 +8,7 @@
 // CCamera Camera +0x40 whose inline constructor clears HeightLocked (+0x24 -> +0x64) and ViewVecZLocked (+0x25 -> +0x65).
 // No direct caller or address reference exists in the image (an unreferenced inline-constructor copy).
 // Shape: the member constructor call, then the two bool initialisers through a cleared al.
-// Leaf: ??0CSavedInputEvent
+// Leaf: ??0CSavedInputEvent@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 class CInputEvent { public:                                    // 0x34 bytes: UInputEventData Data, DeviceType, DeviceNumber, Type, CurrentTime, StartTime
     unsigned char _body[0x34];
@@ -38,6 +38,13 @@ struct CSavedInputEvent {
     CSavedInputEvent();
 };
 
-CSavedInputEvent::CSavedInputEvent()
+inline CSavedInputEvent::CSavedInputEvent()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CSavedInputEvent(); }
+#pragma inline_depth()
 }

@@ -1,0 +1,8 @@
+0046f1b4.obj ??_7CAbilityButtonGuiDef@@6B@ retail 0123610c slots 26 BAD notes 0
+  0 OK 0046f483 ??_ECAbilityButtonGuiDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 0046f203 __purecall want ?Transfer@CAbilityButtonGuiDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046f49f __purecall want ?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 0046f1ff __purecall want ?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ
+  25 BAD retail slot 013314f0 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 0046f760 is a manifest function start
+GATE2 BAD

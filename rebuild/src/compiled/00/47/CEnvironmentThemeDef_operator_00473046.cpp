@@ -1,5 +1,5 @@
 // CEnvironmentThemeDef::operator=(const CEnvironmentThemeDef&) -- memberwise assignment: base CParentDefClassBase::operator=, then the 34 theme fields (time of day, moon flag, fog, sky/cloud textures, water, weather and glow factors); returns *this
-// Leaf: ??4CEnvironmentThemeDef
+// Leaf: ??4CEnvironmentThemeDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00473046, length 327 bytes.
 // Pragma: #pragma optimize("s", on) (unaligned entry, the def module is size-optimised).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0.
@@ -57,7 +57,7 @@ class CEnvironmentThemeDef : public CParentDefClassBase { public:               
     CEnvironmentThemeDef& operator=(const CEnvironmentThemeDef& other);
 };
 
-CEnvironmentThemeDef& CEnvironmentThemeDef::operator=(const CEnvironmentThemeDef& other)
+inline CEnvironmentThemeDef& CEnvironmentThemeDef::operator=(const CEnvironmentThemeDef& other)
 {
     CParentDefClassBase::operator=(other);
     TimeOfDay = other.TimeOfDay;
@@ -95,4 +95,10 @@ CEnvironmentThemeDef& CEnvironmentThemeDef::operator=(const CEnvironmentThemeDef
     WaterShoreSwellFactor = other.WaterShoreSwellFactor;
     WaterReflectionOffset = other.WaterReflectionOffset;
     return *this;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef class CEnvironmentThemeDef & (CEnvironmentThemeDef::*FunctionPtr)(class CEnvironmentThemeDef const &);
+FunctionPtr AddressOfFunction() { return &CEnvironmentThemeDef::operator=; }
 }

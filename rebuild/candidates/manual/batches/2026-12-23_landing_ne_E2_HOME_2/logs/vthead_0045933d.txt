@@ -1,0 +1,8 @@
+0045933d.obj ??_7CCreatureAbilityDef@@6B@ retail 01234f24 slots 26 BAD notes 1
+  0 BAD 00459407 ??_ECCreatureAbilityDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00459353 __purecall want ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046280e __purecall want ?Copy@CCreatureAbilityDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 0045934f __purecall want ?GetSizeofClass@CCreatureAbilityDef@@UAEKXZ
+  25 BAD retail slot 01330fc4 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00459550 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,7 @@
+0047318d.obj ??_7CEnvironmentThemeDef@@6B@ retail 01236244 slots 26 BAD notes 0
+  0 OK 00473496 ??_ECEnvironmentThemeDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 004732e0 __purecall want ?Transfer@CEnvironmentThemeDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004734b2 __purecall want ?Copy@CEnvironmentThemeDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004732da __purecall want ?GetSizeofClass@CEnvironmentThemeDef@@UAEKXZ
+  25 BAD retail slot 696e694d is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD

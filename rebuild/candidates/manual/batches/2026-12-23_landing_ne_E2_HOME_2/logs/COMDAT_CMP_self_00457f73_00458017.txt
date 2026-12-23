@@ -1,0 +1,8 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	096a341e91fc5dbbad49824c0aabf4c187a6f9a3	096a341e91fc5dbbad49824c0aabf4c187a6f9a3	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CParentDefClassBase@@QAE@XZ
+  reloc	+a	type 6	??_7CSpecialAbilitiesThunderLightningStormDef@@6B@
+IDENTICAL

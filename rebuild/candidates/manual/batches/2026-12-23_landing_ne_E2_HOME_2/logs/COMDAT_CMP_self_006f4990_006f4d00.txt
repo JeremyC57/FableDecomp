@@ -1,0 +1,8 @@
+selection	2	2	same
+size	97	97	same
+value	0	0	same
+bytes	159a3f930d12e2f83f926fbe05367ccd5257e9e1	159a3f930d12e2f83f926fbe05367ccd5257e9e1	same
+relocs	2	2	same
+  reloc	+4a	type 20	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+56	type 20	??0CDefendingCombatantInfo@@QAE@ABV0@@Z
+IDENTICAL

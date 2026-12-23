@@ -1,3 +1,4 @@
+// Leaf: ??0CThingSwitchDef@@QAE@XZ
 // CThingSwitchDef::CThingSwitchDef() -- base CThingBaseDef() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454EFF, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -18,7 +19,14 @@ class CThingSwitchDef : public CThingBaseDef { public:
     CThingSwitchDef();
 };
 
-CThingSwitchDef::CThingSwitchDef()
+inline CThingSwitchDef::CThingSwitchDef()
     : CThingBaseDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CThingSwitchDef(); }
+#pragma inline_depth()
 }

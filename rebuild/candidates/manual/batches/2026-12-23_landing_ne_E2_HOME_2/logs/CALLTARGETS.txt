@@ -1,0 +1,5 @@
+stand-in 0050b420 -> 009d5f80 ??0CBase_009d5f80@@QAE@XZ | home self ??0CBankFileAsync@@QAE@XZ
+stand-in 006f5ac0 -> 008bfa40 ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ | home self ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ
+stand-in 0070b930 -> 0070b8a0 ?clear@CAnimSetList@@QAEXXZ | home self ?Clear@CRetailList_0070b8a0@@QAEXXZ
+stand-in 0070b930 -> 0070b8a0 ?clear@CAnimSetList@@QAEXXZ | home self ?Clear@CRetailList_0070b8a0@@QAEXXZ
+CALLTARGETS E2_HOME_2: 169 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

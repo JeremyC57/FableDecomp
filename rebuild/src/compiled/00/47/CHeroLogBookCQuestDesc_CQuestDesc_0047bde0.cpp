@@ -40,10 +40,17 @@ public:
         CQuestDesc(const CQuestDesc& other);
     };
 };
-CHeroLogBook::CQuestDesc::CQuestDesc(const CQuestDesc& other)
+inline CHeroLogBook::CQuestDesc::CQuestDesc(const CQuestDesc& other)
     : ScriptID(other.ScriptID)
     , TextDescription(other.TextDescription)
     , QuestStatus(other.QuestStatus)
     , QuestSubObjectives(other.QuestSubObjectives)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CHeroLogBook::CQuestDesc const & a0) { return new CHeroLogBook::CQuestDesc(a0); }
+#pragma inline_depth()
 }

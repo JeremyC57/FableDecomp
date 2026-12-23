@@ -1,3 +1,4 @@
+// Leaf: ??0CAbilityDef@@QAE@XZ
 // CAbilityDef::CAbilityDef() -- base CSubDefClassBase() then this class's vtable
 // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CAbilityDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C615, oracle length 18 bytes.
@@ -19,7 +20,14 @@ class CAbilityDef : public CSubDefClassBase { public:
     CAbilityDef();
 };
 
-CAbilityDef::CAbilityDef()
+inline CAbilityDef::CAbilityDef()
     : CSubDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAbilityDef(); }
+#pragma inline_depth()
 }

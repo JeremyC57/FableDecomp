@@ -1,3 +1,4 @@
+// Leaf: ??0CWADBank@@QAE@XZ
 // CWADBank::CWADBank() -- base CBase_009d5f80() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0050B420, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -18,7 +19,14 @@ class CWADBank : public CBase_009d5f80 { public:
     CWADBank();
 };
 
-CWADBank::CWADBank()
+inline CWADBank::CWADBank()
     : CBase_009d5f80()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CWADBank(); }
+#pragma inline_depth()
 }

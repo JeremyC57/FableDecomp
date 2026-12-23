@@ -1,0 +1,8 @@
+004596ee.obj ??_7CSimBuildingDef@@6B@ retail 012350c4 slots 26 BAD notes 1
+  0 BAD 00459732 ??_ECSimBuildingDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00459704 __purecall want ?CSimBuildingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 00462969 __purecall want ?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00459700 __purecall want ?GetSizeofClass@CSimBuildingDef@@UAEKXZ
+  25 BAD retail slot 01331124 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00459767 is a manifest function start
+GATE2 BAD

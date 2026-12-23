@@ -1,0 +1,5 @@
+??0C3DAnimFileHelpersChunk@N_008bfce0@@QAE@XZ	008bfce0
+??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40
+??0CAttackerMap@@QAE@ABU0@@Z	006f33a0
+??0CCombatRingVector@@QAE@ABU0@@Z	006f43c0
+??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	006f19f0

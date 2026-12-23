@@ -19,6 +19,13 @@
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #include "engine/NGraphicAppearance_CPrimitive.h"
 
-NGraphicAppearance::CPrimitive::~CPrimitive()
+inline NGraphicAppearance::CPrimitive::~CPrimitive()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(NGraphicAppearance::CPrimitive& object) { object.NGraphicAppearance::CPrimitive::~CPrimitive(); }
+#pragma inline_depth()
 }

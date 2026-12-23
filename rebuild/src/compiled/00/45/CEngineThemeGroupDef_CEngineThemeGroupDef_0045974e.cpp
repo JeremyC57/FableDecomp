@@ -20,7 +20,14 @@ class CEngineThemeGroupDef : public CParentDefClassBase { public:
     CEngineThemeGroupDef();
 };
 
-CEngineThemeGroupDef::CEngineThemeGroupDef()
+inline CEngineThemeGroupDef::CEngineThemeGroupDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CEngineThemeGroupDef* object) { object->CEngineThemeGroupDef::CEngineThemeGroupDef(); }
+#pragma inline_depth()
 }

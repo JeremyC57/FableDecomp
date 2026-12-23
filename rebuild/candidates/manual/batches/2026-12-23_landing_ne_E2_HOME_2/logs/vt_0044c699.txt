@@ -1,0 +1,5 @@
+0044c699.obj ??_7CExplosiveTrailDef@@6B@ retail 01232b54 slots 1 BAD notes 0
+  0 BAD 0045011b ?v00@CExplosiveTrailDef@@UAEXXZ want ??_GCExplosiveTrailDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

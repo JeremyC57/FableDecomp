@@ -1,0 +1,5 @@
+0044c146.obj ??_7CPhysicsDef@@6B@ retail 01231e34 slots 1 BAD notes 0
+  0 BAD 0044f6ba ?v00@CPhysicsDef@@UAEXXZ want ??_GCPhysicsDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

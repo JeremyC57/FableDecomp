@@ -1,0 +1,12 @@
+selection	2	2	same
+size	89	89	same
+value	0	0	same
+bytes	58ec1c5482e83b4209bb6cf5982b04ca65b68733	58ec1c5482e83b4209bb6cf5982b04ca65b68733	same
+relocs	6	6	DIFF
+  reloc	+a	type 20	?clear@CAnimSetList@@QAEXXZ
+  reloc	+16	type 20	_free
+  reloc	+23	type 20	?clear@CAnimSetList@@QAEXXZ
+  reloc	+2f	type 20	_free
+  reloc	+3f	type 20	_free
+  reloc	+4f	type 20	_free
+DIFFERENT

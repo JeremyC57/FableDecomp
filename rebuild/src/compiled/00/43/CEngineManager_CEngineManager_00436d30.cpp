@@ -64,6 +64,13 @@ class CEngineManager : public CTBaseSingleton<CEngineManager> { public:
     std::list<CIEngine*>    Engines;                     // +0x04
     std::vector<C2DBoxI>    ChangedAreas;                // +0x08
 };
-CEngineManager::CEngineManager()
+inline CEngineManager::CEngineManager()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CEngineManager(); }
+#pragma inline_depth()
 }

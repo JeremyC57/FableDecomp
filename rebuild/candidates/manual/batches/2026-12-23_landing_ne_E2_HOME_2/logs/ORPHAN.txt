@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14018 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 9 landed candidate objects
+orphan check: preprocessor cache 9 hits, 0 preprocessed, 9 hits repeated in full, 0 differ
+orphan check: symbol cache 9 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0C3DAnimFileHelpersChunk@N_008bfce0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAttackerMap@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatRingVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCountedPointerSequenceVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared

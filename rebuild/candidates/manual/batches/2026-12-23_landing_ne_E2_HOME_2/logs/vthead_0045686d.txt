@@ -1,0 +1,8 @@
+0045686d.obj ??_7CHeroPostcardGeneratorDef@@6B@ retail 01233cb4 slots 26 BAD notes 1
+  0 BAD 00456948 ??_ECHeroPostcardGeneratorDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00456883 __purecall want ?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045d5ce __purecall want ?Copy@CHeroPostcardGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 0045687f __purecall want ?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ
+  25 BAD retail slot 01330048 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00456cc5 is a manifest function start
+GATE2 BAD

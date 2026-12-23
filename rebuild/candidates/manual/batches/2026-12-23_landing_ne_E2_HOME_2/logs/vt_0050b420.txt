@@ -1,0 +1,5 @@
+0050b420.obj ??_7CWADBank@@6B@ retail 012442dc slots 1 BAD notes 0
+  0 BAD 0050f070 ?v00@CWADBank@@UAEXXZ want ?CWADBank_scalar_deleting_destructor@@YIPAXPAVCWADBank@@HI@Z
+  RETAIL_LONGER next dword 009d56c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 1 emitted (our table is short)
+GATE2 BAD

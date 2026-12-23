@@ -1,0 +1,9 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	e7d45ae18e96a468268aae98e70e558a65d0f8a4	e7d45ae18e96a468268aae98e70e558a65d0f8a4	same
+relocs	3	3	same
+  reloc	+5	type 20	??0CSubDefClassBase@@QAE@XZ
+  reloc	+d	type 6	??_7CAppearanceDef@@6B@
+  reloc	+28	type 20	??0CAnimationSet@@QAE@XZ
+IDENTICAL

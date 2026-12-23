@@ -20,7 +20,14 @@ class CMeleeCombatKnockdownEffects : public CParentDefClassBase { public:
     CMeleeCombatKnockdownEffects();
 };
 
-CMeleeCombatKnockdownEffects::CMeleeCombatKnockdownEffects()
+inline CMeleeCombatKnockdownEffects::CMeleeCombatKnockdownEffects()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CMeleeCombatKnockdownEffects* object) { object->CMeleeCombatKnockdownEffects::CMeleeCombatKnockdownEffects(); }
+#pragma inline_depth()
 }

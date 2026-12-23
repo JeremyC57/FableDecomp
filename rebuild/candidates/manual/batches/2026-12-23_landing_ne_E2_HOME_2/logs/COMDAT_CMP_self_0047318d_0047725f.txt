@@ -1,0 +1,8 @@
+selection	2	2	same
+size	333	333	same
+value	0	0	same
+bytes	900708140f8f1350c29f17bf3a0676f991155b5b	900708140f8f1350c29f17bf3a0676f991155b5b	same
+relocs	2	2	same
+  reloc	+a	type 20	??0CParentDefClassBase@@QAE@ABV0@@Z
+  reloc	+10	type 6	??_7CEnvironmentThemeDef@@6B@
+IDENTICAL

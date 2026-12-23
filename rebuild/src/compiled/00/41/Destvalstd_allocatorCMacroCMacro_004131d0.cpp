@@ -10,6 +10,13 @@
 //   +0x4 InitialWorldHolySiteName, then +0x0 InitialWorldName as the tail jump (mov ecx,esi ; pop esi ; jmp 0x0099B510).
 #include "engine/CMainGameComponentInit.h"
 
-CMainGameComponentInit::~CMainGameComponentInit()
+inline CMainGameComponentInit::~CMainGameComponentInit()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CMainGameComponentInit& object) { object.CMainGameComponentInit::~CMainGameComponentInit(); }
+#pragma inline_depth()
 }

@@ -29,7 +29,14 @@ public:
     CVector<long>         ScrollBarIndices;              // +0x1c
     ~CManager();
 };
-CManager::~CManager()
+inline CManager::~CManager()
 {
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(NHeroInformationScreens::CManager& object) { object.NHeroInformationScreens::CManager::~CManager(); }
+#pragma inline_depth()
 }

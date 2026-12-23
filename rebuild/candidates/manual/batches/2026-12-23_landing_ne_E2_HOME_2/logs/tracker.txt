@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	006f19f0	split_fixable	->	agree_pdb	1	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z
+MOVE	006f33a0	split_fixable	->	agree_pdb	1	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z
+MOVE	006f43c0	split_fixable	->	agree_pdb	1	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+MOVE	008bfce0	split_fixable	->	agree_pdb	1	??0CCreatureAction_StrafeForward@@QAE@XZ
+MOVE	008bfd40	split_fixable	->	agree_pdb	1	??0CCreatureAction_StrafeBackward@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

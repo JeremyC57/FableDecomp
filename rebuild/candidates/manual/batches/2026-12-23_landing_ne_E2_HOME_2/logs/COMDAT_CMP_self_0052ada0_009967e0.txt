@@ -1,0 +1,10 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	4a00ba8fdb1d1cba5008205841986ecf3f307e8d	4a00ba8fdb1d1cba5008205841986ecf3f307e8d	same
+relocs	4	4	DIFF
+  reloc	+4	type 20	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+  reloc	+c	type 20	??0CACompressor@@QAE@J@Z
+  reloc	+14	type 6	??_7CCompressorZlib@@6B@
+  reloc	+19	type 20	?Initialise@CCompressorZlib@@AAEXXZ
+DIFFERENT
