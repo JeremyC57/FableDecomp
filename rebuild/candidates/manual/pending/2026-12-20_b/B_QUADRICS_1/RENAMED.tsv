@@ -1,0 +1,12 @@
+old_symbol	target
+?UninitFillN_CElement72_00ad0100_00ad1a00@@YIPAUCElement72_00ad0100@@PAU1@KABU1@@Z	00ad1a00
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	00ad22c0
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	00ad2e80
+?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	00ad4d10
+?_M_fill_insert@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@2@IABU32@@Z	00ad54f0
+?push_back@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z	00ad5ce0
+?_Construct@N00ad62b0@@YIXPAUCUniqueVertex@1@ABU21@@Z	00ad62b0
+??A?$map@KMU?$less@K@std@@@std@@QAEAAMABK@Z	00ad6420
+??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z	00ad6740
+?UninitCopy_FlagSetPair_00ad6ae0@@YIPAUSFlagSetPair_00ad6ae0@@PBU1@0PAU1@ABU__false_type@@@Z	00ad6ae0
+?_M_fill_insert@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@IABU32@@Z	00ad7e80
