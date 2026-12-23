@@ -1,0 +1,7 @@
+address	field	old	new
+004ad650	Module	COwner_004ad650	CMessageEventManager
+0057f97d	Module	_unattributed	std
+0057f992	Module	vector<EWeaponClass	std
+00592e2b	Module	_unattributed	std
+00ad3940	Module	CTCLook	QuadricOptimiserInternals::CIndexList
+00ad7400	Module	CWound	QuadricOptimiserInternals::COptimisedVertex

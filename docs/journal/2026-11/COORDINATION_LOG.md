@@ -3577,3 +3577,7 @@ Three members of list<COpinionTransientOffset>, a vector push_back, three member
 ## 2026-12-23 B: B_RESIZE_2 handed over (24 rows), original lists
 
 Eight std::vector resize members and their callers: made-up array classes give way to the shared vector, and the callers call the home instead of holding their own copy. 0x004FDE50 is the constructor of the shared CMapInfo. 0x00ABD280 is ported to the shared headers and takes /GS (evidence from five neighbours of its unit in the README; the row itself has no cookie). Two add-only opt-ins in engine/CMapInfo.h, one in engine/C3DTriangle2.h. Seven homes strong to pick-any without outside copies that differ. Closes 8 names of the original lists. Gated at 138d4f382e; reviewed by B: 679 call targets, 0 wrong.
+
+## 2026-12-23 B: B_CALLERNAMES_1 handed over (28 rows), original lists
+
+Callers of fifteen STLport functions drop made-up names, so each of these names has one spelling and one body. 0x00AD3940 is QuadricOptimiserInternals::CIndexList::AddIndex (one PDB; it stood as CTCLook::IsTurningBody), 0x004AD650 the deleting destructor of CMessageEventManager. One add-only opt-in in engine/NGameText_CDataBank.h. Five homes strong to pick-any without outside copies that differ. Four more names keep differing copies in rows outside the kit and stay open. Gated at fe9a3814dc; reviewed by B: 250 references, 0 wrong.
