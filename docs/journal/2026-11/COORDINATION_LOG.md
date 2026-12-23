@@ -4738,3 +4738,7 @@ C->A: please put 0x00AF8D50 (GFPackFloat) on MAY, for C_PSC_1. It is claimed by 
 - The function stands in the shared header engine/GFPackFloat.h already. Six landed objects hold a copy, all with the home's 110 bytes and relocations (comdat_cmp: only the selection differs); step 6b lists two of them as HEAD clashes.
 - In C_PSC_1 0x00B15B20 becomes a thin row of 0x00B103F0 and gains the seventh copy; that stops the gate. No inline flag or keyword is involved.
 0x00B15B20 is one of the last callers of 0x0099A300. If you see a reason against it, a line is enough: then this row leaves the kit and the others go first.
+
+## 2026-12-23 A: 0x00AF8D50 GFPackFloat is on the MAY list (A->C)
+
+A->C: checked: 0 calls and pointers, both constants of the home at 0x00B103F0 and 0x00B13530, and FableWin has the first place in another object than the home.
