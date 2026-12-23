@@ -161,6 +161,9 @@ class HomeChange(unittest.TestCase):
         r = self.eh(self.kit(self.GOOD)); self.assertEqual(r[0], 0, r[1]); self.assertIn('LEAFEQ_EH HOME_CHANGE %s NODUPLICATES -> ANY (%s)\n' % (R1, RULE), r[1]); self.assertIn('LEAFEQ PASS', r[1])
     def test_the_harness_home(self):
         r = '00c09b70'; self.assertEqual(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r)[0], 0)
+    def test_the_four_item_destructors(self):
+        for r in ('00c1f540', '00c1fea0', '00c1fef0', '00c202f0'): self.assertEqual(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r)[0], 0, r)
+        for r in ('00c1ed80', '00c1edb0', '00c1feb0'): self.refused(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r), 'none of the rows the file may hold')
     def test_a_parent_without_a_line(self): self.refused(self.eh(self.kit()), 'no line for ' + R1); self.refused(self.eh(tempfile.mkdtemp(dir=TMP)), 'no line for ' + R1)
     def test_a_line_for_another_row(self): self.refused(self.eh(self.kit((R2,) + self.GOOD[1:])), 'no line for ' + R1)
     def test_a_line_in_the_wrong_direction(self):
