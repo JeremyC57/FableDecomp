@@ -3092,3 +3092,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00427f31,0042819a,00458a4f,00463732,0046c3b9,004d1e20,00545b10,00555440,005556f0,00655a2e,006594bb,0066b1d0,006dba50,007b7140,00ad90c0,00ad9b20,00adc190,00adc250,00adc4e0	naming	claimed	plan K1_21 of the original lists
 2026-12-23	B	rebuild/include/engine/CVertexGroupBlock.h	naming	claimed	plan K1_21: add-only opt-in, declaration of Clear (row 0x00AD90C0)
 2026-12-23	B	00567e80,00569690,0083f5c0,0083f600,00841b70,00841c50,00841ee0,008f99a0,0083fbc0	naming	claimed	B_LHNET_2: rows with differing copies of the kit's string names
+2026-12-23	B	00a5d4d0,0098acf0,0098b860,009c3250,009c32c0,009c5650,009d5440,009d54a0,009d5530,009d5580,009d55d0,009d5670,009d5b60,00a206f0,00a21c30,00a49240,00a5d620,00b833f0,00b81e60,00b84030,00b83d30,00bef810,00bf5ea0,00bf44a0,00bf6d50	naming	claimed	plan K3_4 of the original lists
