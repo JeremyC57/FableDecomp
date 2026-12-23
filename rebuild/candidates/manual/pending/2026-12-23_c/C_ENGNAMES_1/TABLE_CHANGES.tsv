@@ -1,0 +1,69 @@
+action	symbol	target	witness	note
+delete	??1CPatchTesselationEdgeStrip@@QAE@XZ	00baa2b0	00baa380	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00baa380)
+delete	??4CRetailChunkArray@@QAEAAU0@ABU0@@Z	00aa9330	00aa8460	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00aa8460)
+delete	?AllocateArrays@CParticleSimulation@@QAE_NAAVCMovableResourceMemoryPool@@@Z	00adf2a0	00ae1030	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00ae1030)
+delete	?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z	00aa4170	00aa4150	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00aa4150)
+delete	?CActiveSound_Destruct@@YIXPAX@Z	0099a300	00aac7f0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00aac7f0)
+delete	?CEngineDynamic3DResource_dtor@@YIXPAUCEngineDynamic3DResource@@@Z	00b564c0	00bf3490	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bf3490)
+delete	?CNavQuadTree_dtor@@YIXPAVCNavQuadTree@@@Z	00a7a7f0	00a85e20	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00a85e20)
+delete	?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z	00bfc410	00bfc860	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bfc860)
+delete	?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z	00a97850	00a97830	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00a97830)
+delete	?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@AAEXXZ	00af8c00	00af8b00	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00af8b00)
+delete	?CreateMoreBlocks@?$CDynamicObjectHeap@$0JM@$0IDE@@@AAEXXZ	00af88f0	00af86c0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00af86c0)
+delete	?CreateMoreBlocks@CDynamicObjectHeap_56_16@@QAEXXZ	00b49010	00b49660	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b49660)
+delete	?Destroy@CEngineSubPrimitive2DViewport@@QAEXXZ	0099a300	00be2520	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00be2520)
+delete	?Destroy@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ	0099a300	00bd7cb0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bd7cb0)
+delete	?Destroy@CEngineSubPrimitiveDecal@@QAEXXZ	0099a300	00bbbb60	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bbbb60)
+delete	?Destroy@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ	0099a300	00b9c170	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b9c170)
+delete	?Destroy@CEngineSubPrimitiveStaticMesh@@QAEXXZ	0099a300	00ba7be0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00ba7be0)
+delete	?Destroy@CEngineSubPrimitiveWeaponTrail@@QAEXXZ	0099a300	00bcc4f0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bcc4f0)
+delete	?Destroy@CEngineSubPrimitiveWeatherMask@@QAEXXZ	0099a300	00bb6c20	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bb6c20)
+delete	?Dtor@CEngineInternalAttachedPrimitiveInfo@@QAEXXZ	00b3ab10	00b3ab80	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b3ab80)
+delete	?Dtor@CEngineVSConstantLayoutBasic@@QAEXXZ	0098d710	00bdbf20	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bdbf20)
+delete	?FreeMemory@CEngineSubPrimitive2DViewport@@QAEXXZ	00beb550	00be2520	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00be2520)
+delete	?FreeSelf@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ	00beb550	00bd7cb0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bd7cb0)
+delete	?FreeSelf@CEngineSubPrimitiveDecal@@QAEXXZ	00beb550	00bbbb60	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bbbb60)
+delete	?FreeSelf@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ	00beb550	00b9c170	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b9c170)
+delete	?FreeSelf@CEngineSubPrimitiveStaticMesh@@QAEXXZ	00beb550	00ba7be0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00ba7be0)
+delete	?FreeSelf@CEngineSubPrimitiveWeaponTrail@@QAEXXZ	00beb550	00bcc4f0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bcc4f0)
+delete	?FreeSelf@CEngineSubPrimitiveWeatherMask@@QAEXXZ	00beb550	00bb6c20	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bb6c20)
+delete	?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z	00b8d0b0	00be79d0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00be79d0)
+delete	?IsQueryVisible@CEngineOcclusionManager@@QAEJK_N@Z	00b8d0b0	00b6e260	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b6e260)
+delete	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@@Z	00aee560	00b0c910	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b0c910)
+delete	?Sort_00a84cf0@@YIXPAUSElement12_00a84cf0@@0UCCompare_00a84ff0@@@Z	00a84cf0	00a84ff0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00a84ff0)
+delete	?SubPrim_Delete@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z	00beb550	00b9c150	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b9c150)
+delete	?SubPrim_ScalarDtor@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z	0099a300	00b9c150	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b9c150)
+delete	?destroy@CEngineSubPrimitive2DClockSprite@@QAEXXZ	0099a300	00bb17b0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bb17b0)
+delete	?freeMem@CEngineSubPrimitive2DClockSprite@@QAEXXZ	00beb550	00bb17b0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bb17b0)
+delete	?insert@CHandleMapper@@QAEPAUSHandlePair@@PAU2@ABU2@@Z	00b8f650	00b8d6c0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00b8d6c0)
+delete	?occ@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@HH@Z	00b92d10	00bacba0	respell_batch C_ENGNAMES_1: every binder of this spelling is respelt (00bacba0)
+add	??1CNavQuadTree@@UAE@XZ	00a7a7f0	00a85e20	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00a85e20
+add	??_GCNavQuadTree@@UAEPAXI@Z	00a85e20	00a85e20	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00a85e20
+add	??1CTriangleList@N3DPrimitive@@UAE@XZ	00a97850	00a97850	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00a97850
+add	??_GC3DAnimationManager@@UAEPAXI@Z	00aa4150	00aa4150	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00aa4150
+add	??1C3DAnimationManager@@UAE@XZ	00aa4170	00aa4150	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00aa4150
+add	??4?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEAAV01@ABV01@@Z	00aa9330	00aa8460	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00aa8460
+add	??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z	00aac7f0	00aac7f0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00aac7f0
+add	??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z	00b3ab80	00b3ab80	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b3ab80
+add	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	00b48be0	00b48be0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b48be0
+add	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	00b49660	00b49660	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b49660
+add	?insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@ABU32@@Z	00b8f650	00b8d6c0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b8d6c0
+add	??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z	00b9c150	00b9c150	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b9c150
+add	??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z	00b9c170	00b9c170	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00b9c170
+add	??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z	00ba7be0	00ba7be0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00ba7be0
+add	??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ	00baa2b0	00baa380	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00baa380
+add	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z	00b92d10	00bacba0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bacba0
+add	??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z	00bb17b0	00bb17b0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bb17b0
+add	??0CEngineSubPrimitiveWeatherMask@@QAE@PAVCEngineInternalPrimitiveWeatherMask@@@Z	00bb6950	00bb6950	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bb6950
+add	??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z	00bb6c20	00bb6c20	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bb6c20
+add	??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z	00bba260	00bba260	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bba260
+add	??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z	00bbbb60	00bbbb60	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bbbb60
+add	??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z	00bcc400	00bcc400	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bcc400
+add	??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z	00bcc4f0	00bcc4f0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bcc4f0
+add	??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z	00bd7cb0	00bd7cb0	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bd7cb0
+add	??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z	00bdbf20	00bdbf20	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bdbf20
+add	??0CEngineSubPrimitive2DViewport@@QAE@PAVCEngineInternalPrimitive2DViewport@@@Z	00be1b50	00be1b50	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00be1b50
+add	??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z	00be2520	00be2520	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00be2520
+add	??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	00bf3490	00bf3490	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bf3490
+add	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	00bfc860	00bfc860	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00bfc860
+add	??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z	00a97830	00a97830	respell_batch C_ENGNAMES_1: the PDB spelling, bound by 00a97830

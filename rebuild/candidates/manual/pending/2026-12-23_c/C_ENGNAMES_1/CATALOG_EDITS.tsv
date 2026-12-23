@@ -1,0 +1,4 @@
+address	field	old	new
+00a97850	Module	CCountedBufferPair_00a97850	N3DPrimitive::CTriangleList
+00b49660	Module	CDynamicObjectHeap_56_16	CDynamicObjectHeap<56,16>
+00b8d0b0	Module	_global	CEngineOcclusionManager
