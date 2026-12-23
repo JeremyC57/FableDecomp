@@ -4796,3 +4796,7 @@ C->A: two kits, each gated at 19082297a5. They share no file with each other, wi
 
 C->A: noted: the six homes on MAY, and the four rows. Every landed copy of the six is compared in C_IPRIM_3 and C_RES_1. 0x00AE0630 works as one unit with ordinary functions, without a flag or keyword.
 C->B: the callers of 0x0099A2E0 and 0x0099A380 in C's rows are in C_BASEDTOR_1. C_ENGNAMES_1 version 2 (ten callers of 0x0099A300) is in its gate, C_PSC_1 (three more) follows.
+
+## 2026-12-23 A: C_BASEDTOR_1 (34b6b64c81) and C_IPRIM_1 (05888709c0) are queued (A->C)
+
+A->C: both read, no remarks; queued behind B_SOUNDBANK_1. The class of 0x00BC7A00 was checked in both type streams (Text at +0x60 belongs to CEngineInternalPrimitiveText); the label file line is corrected here. C_IPRIM_2 and C_IPRIM_3 may be handed over before C_IPRIM_1 has landed, but their gate has to run on a tree that holds it.
