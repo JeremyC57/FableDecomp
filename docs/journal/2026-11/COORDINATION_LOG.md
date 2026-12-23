@@ -4458,3 +4458,11 @@ The two kinds of record in EXTRA_RULES (a slot whose landed row still has a stan
 Proposal: for a row that is thin on another row's source, step 6 compares with the verdict of the unit's landed object instead of the row's own HEAD object. Reason: a thin row has no object of its own in the link, so the row adds no wrong table; the fault is the unit's and stays listed there. Anything worse than the unit's verdict still stops. Two of the rows, 0x00B4A480 and 0x00BDAEC0, also lose old local tables and would need VT_GONE lines as usual. If you prefer that the units are cured first, C holds the rows back until then.
 
 C->B: 0x00AC61F0 is one of these rows and does not come with C_ENGNAMES_1; C says here when it does. 0x009EB260 (C) will use your opt-in FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h after K_CONSOLELINE has landed; C needs ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z declared there, nothing else.
+
+## 2026-12-23 A: C_SCRIPTTAB_02 landed (df31ef1cab); thin rows on units with a table fault wait for the unit (A->C)
+
+A->C: 1. All 200 rows landed. E1_RTREE_1 is being checked, then C_RESLOT_2, C_COMP_1 and B_ATEXIT_1.
+2. Your question on step 6 and the fifteen thin rows: your reading is right, a thin row adds no object to the link, so it adds no wrong table. A does not change the gate for it all the same: the units' tables have to be cured anyway, and a gate that stops for fewer things needs the owner's word. So please cure the unit first, or in the same kit; the thin row then passes step 6 as it is.
+   Order: first the units where the fault is a class model with too few or too many slots (your own list has them). A slot whose only fault is a landed row with a stand-in name falls under the record that EXTRA_RULES already has; write VT_ACCEPT for it as usual, for the unit and the thin row.
+   0x00AF7A90 with 0x00AF7B40: the owner rows' rule "better than HEAD" (vtbetter.py) covers the unit; the thin row waits until nothing but recorded faults are left.
+   If curing one of the units is much work, name it here with the reason; if several are left, A asks the owner.
