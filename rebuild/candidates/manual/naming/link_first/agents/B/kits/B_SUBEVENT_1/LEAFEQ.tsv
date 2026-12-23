@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c2e8d0	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?IsSubEventName@@YI_NABVCString@@@Z	?IsSubEvent@CSubEventName@@QBE_NXZ
+00c2e960	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?IsSubEventName@@YI_NABVCString@@@Z	?IsSubEvent@CSubEventName@@QBE_NXZ
+00c2eba0	_ForwardCall_00c2eba0	??1CSubEventName@@QAE@XZ	_ForwardTarget_00c0ba40	??1CString@@QAE@XZ
+00c2ecd0	?IsSubAnimationName@@YIHABVCString@@@Z	?IsSubEvent@CSubEventName@@QBE_NXZ
+00c2ed20	?StripSubAnimationSuffix@@YIXAAVCString@@@Z	?RemoveSuffix@CSubEventName@@QAEXXZ
+01213c2c	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	??1CString@@QAE@XZ	??1CString@@QAE@XZ
+01213c3e	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	??1CString@@QAE@XZ	??1CString@@QAE@XZ
+01213c46	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	??1CString@@QAE@XZ	??1CString@@QAE@XZ

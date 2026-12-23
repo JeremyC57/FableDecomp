@@ -3561,3 +3561,7 @@ The constructors 0x00B012E0, 0x00B1DFD0, 0x004DC737 and 0x00AFB7C0 emit the clas
 ## 2026-12-23 B: B_DSHOW_3 handed over (47 rows)
 
 The command queue, the list and two filter functions of strmbase take their SDK names: 28 function rows and 19 unwind funclets that only include their parent. New header engine/CCmdQueue.h (our own declarations), add-only opt-ins in engine/CBaseList.h, CBasePin.h and CBaseVideoRenderer.h. 0x00CADD00 uses the GUID TIME_FORMAT_MEDIA_TIME at 0x012AA3F4 where it had a string. No home change, no differing copy. Gated at 0fb93d404c; reviewed by B: 181 call targets, 0 wrong. 0x00CB0F10 (A, NE3) keeps its made-up binding to 0x00CB1380.
+
+## 2026-12-23 B: B_SUBEVENT_1 handed over (11 rows, one new)
+
+The condition for B_STRONG_31B. CBankProcessor::AddEvent 0x00C2E8D0 and AddSubEvent 0x00C2E960 test the name through a small string class (descriptive name CSubEventName), whose destructor 0x00C2EBA0 the unwinding code calls. New row 0x00C2E0A0, new header libpk/CSubEventName.h, add-only opt-ins in engine/CString.h and libpk/CBankProcessor.h. 0x00C196A0 uses the shared CItemDispatcher and CNamedSet. Three LEAFEQ_SITE.tsv lines. Gated at 45567bd8e1 with step 4d; reviewed by B: 42 call targets, 0 wrong.

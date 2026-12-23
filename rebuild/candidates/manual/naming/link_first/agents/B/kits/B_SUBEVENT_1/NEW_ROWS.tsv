@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00c2e0a0	CSubEventName	CSubEventName	19	8b44240456508bf1e803fafdff8bc65ec20400	00/c2/CSubEventName_CSubEventName_00c2e0a0.cpp	00/c2/CSubEventName_CSubEventName_00c2e0a0_test.cpp	00c2e0a0_TEST PASS	/O2 /Oy /W3 /EHsc		add
