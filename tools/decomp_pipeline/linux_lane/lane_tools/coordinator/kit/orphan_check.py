@@ -11,7 +11,7 @@ as orphaned (K02 0x0049CDD0 / 0x004A6E30).
 (N4_TOOLS3) `--symbols FILE` censuses the listed symbols instead and only reports (exit 0): gate step 6b's definer census of new selves.
 Candidates: every catalog row whose translation unit names the symbol's identifiers (the class for ??0 / ??1 / ??4 / ??_G / ??_E / ??_7, else
 the function's name and its class; strongdef_check.py's tokens / namers, closed over the shared headers that name them), plus the rows
-HEAD's reloc_bindings.tsv lists as the symbol's witnesses. Rows of the kit (ROWS, which hold the owners) are skipped. Each candidate is
+HEAD's reloc_bindings.tsv lists as the symbol's witnesses, plus the rows whose symbol cache entry defines it (2026-12-23). Rows of the kit (ROWS, which hold the owners) are skipped. Each candidate is
 compiled with its catalog flags in the tree as it stands (kit applied), OUT/orphan/, and its symbol table read (objeq_rename.coff): an
 object that defines (a section) or references (an undefined external) a removed symbol is an orphan of that symbol.
 An orphan is cleared only when the symbol is booked in rebuild/oracles/nohome_copies.tsv (symbol shape source note) with an `addr:<hex>` shape
@@ -157,20 +157,48 @@ def found(a, rx):   # rx found in the row's preprocessed text
 def raw(a):
     try: return open('rebuild/src/compiled/' + ent[a]['Source'], encoding='utf-8', errors='replace').read()
     except OSError: return ''
+CACHE = os.environ.get('ORPHAN_CACHE') or os.path.join(os.environ.get('S', ''), 'orphan_cache'); os.makedirs(CACHE, exist_ok=True); KEEP = int(os.environ.get('ORPHAN_CACHE_KEEP', '2'))
+# (2026-12-23) Text rules can miss a definer (a thin row, a name tokens() cannot read, a definition a macro spells), so every row whose symbol cache entry
+# defines the name is a candidate too, whatever its text says; an entry of an older text only adds a row. String literals and `?A0x` names (unique to
+# their unit) stay with the text rules.
+def by_text_only(s): return s.startswith('??_C@') or '?A0x' in s
+def cached_uses(syms):   # {'D' or 'U': {symbol: cache entries that define / reference it}}, one grep over the cache
+    res = {'D': {}, 'U': {}}; pat = ''.join(f'D\t{s}\nU\t{s}\n' for s in syms if not by_text_only(s))
+    if not pat: return res
+    r = subprocess.run(['grep', '-raxsF', '--null', '-f', '-', CACHE], input=pat, capture_output=True, text=True, errors='replace')   # -s: a concurrent build may evict an entry
+    for l in r.stdout.splitlines():
+        f, _, d = l.partition('\0'); a = os.path.basename(f)[:8]
+        if f.endswith('.tsv') and a in ent: res[d[0]].setdefault(d[2:], set()).add(os.path.basename(f))
+    return res
+def uses(a, s, rx):   # does the row's object define (or reference) the operator: read from its symbol cache entry when that is current, else from its preprocessed text
+    r = PC.find(a, ident(a)) if a not in PPT and not by_text_only(s) else None
+    e = f'{a}.{r["key"]}.tsv' if r else ''
+    if not r or not os.path.exists(os.path.join(CACHE, e)): return found(a, rx)
+    PC.hits += 1; PC.used.append((a, r)); return e in cached.get(s, ()) or e in cachedref.get(s, ())
+# (2026-12-23) a `??` name tokens() cannot read (`??$?0...` / `??$?R...`: template members; `??M@YA_NABU<class>@@0@Z`: a global operator): the class names in
+# it (after V / U / T / W4 / ?$), as far as the tree knows them; a unit that defines the symbol names them all.
+def idents(sym):
+    if not sym.startswith('??') or sym.startswith(('??_C@', '??_R')) or '?A0x' in sym: return []
+    return [[p[m.end():] for m in re.finditer(r'\?\$|[VUT]|W4', p) if re.fullmatch(r'[A-Za-z_]\w{2,}', p[m.end():])] for p in sym.split('@')]
 narrow = {}
 cand = {}
-namers.prime([x for s in gone for x in tokens(s)])
+namers.prime([x for s in gone for x in tokens(s)] + [x for s in gone if not tokens(s) for p in idents(s) for x in p])
+u_ = cached_uses(gone); cached, cachedref = u_['D'], u_['U']; cacheonly = 0; blind = []
 for s in gone:
-    t = tokens(s); c = set.intersection(*[namers(x) for x in t]) if t else set()
+    t = tokens(s) or sorted({k[0] for k in ([x for x in p if namers(x)] for p in idents(s)) if k}); c = set.intersection(*[namers(x) for x in t]) if t else set()
+    if not t and not by_text_only(s): blind.append(s)
     rx = op_rx(s)
     if rx and c:
         with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex:
-            keep = [a for a, k in zip(sorted(c), ex.map(lambda a: bool(rx[1].search(raw(a)) or found(a, rx[0])), sorted(c))) if k]
+            keep = [a for a, k in zip(sorted(c), ex.map(lambda a: bool(rx[1].search(raw(a)) or uses(a, s, rx[0])), sorted(c))) if k]
         narrow[s] = (len(c), len(keep)); c = set(keep)
+    k = {x[:8] for x in cached.get(s, ())}; cacheonly += len(k - c - rows); c |= k
     c |= {w for w in hwit.get(s, ()) if w in ent}
     for a in c - rows: cand.setdefault(a, set()).add(s)
-for s, (n0, n1) in sorted(narrow.items()): print(f'orphan check: operator {s}: {n0} class-token rows, {n1} define or spell it (preprocessed text)')
+for s, (n0, n1) in sorted(narrow.items()): print(f'orphan check: operator {s}: {n0} class-token rows, {n1} define, reference or spell it (symbol cache, else preprocessed text)')
 print(f'orphan check: {len(cand)} landed candidate objects')
+if cacheonly: print(f'orphan check: {cacheonly} rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)')
+if blind: print(f'orphan check: {len(blind)} names no text rule can read, candidates from the symbol cache only: ' + ' '.join(blind[:5]))
 book = {}
 bp = 'rebuild/oracles/nohome_copies.tsv'
 if os.path.exists(bp) and not symfile:
@@ -203,14 +231,31 @@ def compile_row(a, o):
     with SERIAL:   # a failure is retried once alone: parallel /Zi compiles can collide on the compiler's PDB (0x00A5BBA0 in the S2_PMC replay)
         r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode == 0 and os.path.exists(o)
-CACHE = os.environ.get('ORPHAN_CACHE') or os.path.join(os.environ.get('S', ''), 'orphan_cache'); os.makedirs(CACHE, exist_ok=True); KEEP = int(os.environ.get('ORPHAN_CACHE_KEEP', '2'))
 def ppkey(a):   # fullkey(a), remembered while the row's inputs are unchanged
     r = PC.find(a, ident(a)) if a not in PPT else None
     if r: PC.hits += 1; PC.used.append((a, r)); return r['key']
     k = fullkey(a); PC.misses += 1; record(a); return k
-stat = {'hit': 0, 'compiled': 0}
+stat = {'hit': 0, 'compiled': 0, 'unit': 0}
+THIN = re.compile(r'\s*#\s*include\s*"\.\./src/compiled/([^"]+)"\s*$'); LOCKS = {}
+def unit(a):   # (2026-12-23) a thin row only includes another row's .cpp: with the same flags and toolset its object has that row's symbols (1,837 of 1,837 cached pairs)
+    seen = {a}
+    while True:
+        l = [x for x in raw(a).splitlines() if x.strip() and not x.lstrip().startswith('//')]; m = THIN.match(l[0]) if len(l) == 1 else None
+        b = min(bysrc.get('rebuild/src/compiled/' + m.group(1), ()), default=None) if m else None
+        if not b or b in seen or any(ent[a].get(x, '') != ent[b].get(x, '') for x in ('CompilerFlags', 'Compiler')): return a
+        a = b; seen.add(a)
 def symbols(a):
     k = os.path.join(CACHE, f'{a}.{ppkey(a)}.tsv')
+    if not os.path.exists(k):
+        b = unit(a)
+        with SERIAL: lk = LOCKS.setdefault(b, threading.Lock())
+        with lk:   # one compile a unit: its other rows then read the entry
+            if b == a: return read(a, k)
+            d, u, o = read(b, os.path.join(CACHE, f'{b}.{ppkey(b)}.tsv'))
+            if o and os.path.exists(o): os.remove(o)
+            if d is not None: stat['unit'] += 1; return d, u, None
+    return read(a, k)
+def read(a, k):
     if os.path.exists(k):
         stat['hit'] += 1; q = [l.split('\t', 1) for l in open(k, encoding='utf-8').read().splitlines()]
         return {n for u, n in q if u == 'D'}, {n for u, n in q if u == 'U'}, None
@@ -249,6 +294,6 @@ if wr: sys.exit('orphan check: STALE preprocessor cache for ' + ' '.join(wr) + f
 with open(os.path.join(out, 'ORPHANS.tsv'), 'w') as f:
     f.write('symbol\trow\tuse\tverdict\n'); [f.write('\t'.join(x) + '\n') for x in sorted(allres)]
 bad = [x for x in allres if not x[3].startswith('booked addr') and not x[3].startswith('booked emitter')]
-print(f'orphan check: symbol cache {stat["hit"]} hits, {stat["compiled"]} compiled ({CACHE})')
+print(f'orphan check: symbol cache {stat["hit"]} hits ({stat["unit"]} of them thin rows read from their unit), {stat["compiled"]} compiled ({CACHE})')
 for s in gone: print(f'  {s}: {sum(1 for x in allres if x[0] == s)} landed objects define or reference it, {sum(1 for x in bad if x[0] == s)} not cleared')
 sys.exit(1 if bad and not symfile else 0)
