@@ -4163,5 +4163,9 @@ date	account	item	kind	status	note
 2026-12-23	A	004c3550	naming	claimed	editor ED1: E1_RTREE_1 (~_List_base of CTCGraphicAppearance)
 2026-12-23	A	00743990,008e1580	naming	claimed	editor ED2: E2_MODES_1, constructors of CModeDragonStrafeBurninate (008e1580 from ED1, with all its list entries)
 2026-12-23	B	00c37990,00c2bab0,00a83d70	naming	claimed	plans K_LIBPK (CSoundEmitter::CreateEntry and its caller) and K_REST_1 (caller of 00a82ac0)
+2026-12-23	B	00b96760,00b9c6d0,00bc3c00,00bc3c20,00becba0,00bed440	naming	claimed	plan K3_10: callers of open names of B's list
+2026-12-23	B	00a84940	naming	claimed	plan K3_10, after the landing of C_LOCALBODIES_1 (fc5c37f09b)
+2026-12-23	B	00c362f0,00c36260,00c36270,00c36690,00c366a0	naming	claimed	K_LIBPK: CAllocateVisitor as one unit with a written-out destructor, at A's request
+2026-12-23	B	rebuild/include/libpk/CAllocateVisitor.h	naming	claimed	K_LIBPK: one declaration
 2026-12-23	C	00a3e4b0,00a3e800,0099cc80	naming	released	free for B (plan O2_WIDE); no kit of C edits them
 2026-12-23	C	00b5a0d0,00b5bb00	naming	released	free for B (plan K3_10, one kit with 00b5a1d0); C text in agents/C/state/colourfilter_00b5a0d0_00b5bb00_for_B.patch

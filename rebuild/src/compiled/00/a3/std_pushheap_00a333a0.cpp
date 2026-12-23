@@ -10,6 +10,7 @@
 //   C3DMeshVolume::operator= 0x00A32960 (the final store), ~CCharString 0x0099EAE0 (the by-value value's destructor).
 // NF85: moved onto stlport/fable_containers.h (FABLE_RETAIL_STLP_DECAL_HEAP: STLport 4.6 _heap.c __push_heap, explicit instantiation;
 //   `/Gr` as the algorithm TU), engine/C3DMeshVolume.h, engine/CVectorMap.h (CKeyPairCompareLess) and fable_string.h.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

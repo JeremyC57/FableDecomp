@@ -1,5 +1,5 @@
 // std::__adjust_heap(pair<long,C3DMeshVolume>* first, int holeIndex, int len, pair<long,C3DMeshVolume> val, CKeyPairCompareLess<long,C3DMeshVolume> comp) -- STLport heap sift-down of the (signed key, named convex mesh volume) table, then __push_heap val back up
-// Leaf: ??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@
+// Leaf: ??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A71220, 336 bytes (+ int3 padding), `ret 18h` (__fastcall: first in ecx,
 //   holeIndex in edx; len, the 16-byte value and the empty comparator on the stack: 4 + 0x10 + 4 = 0x18).
@@ -26,6 +26,7 @@ private:
     void* PStringData;
 };
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #include "engine/CCountedPointer.h"
 
 

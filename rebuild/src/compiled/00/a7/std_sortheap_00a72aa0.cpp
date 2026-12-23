@@ -14,6 +14,7 @@
 //   (engine/C3DMeshVolume.h, engine/CVectorMap.h), explicit instantiation (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY) over the
 //   out-of-line __pop_heap 0x00A71B40 (NF87). Its only retail E8 caller (0x00A7339F) is __partial_sort 0x00A73330. The old local
 //   SKeyedPair stand-in is gone.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

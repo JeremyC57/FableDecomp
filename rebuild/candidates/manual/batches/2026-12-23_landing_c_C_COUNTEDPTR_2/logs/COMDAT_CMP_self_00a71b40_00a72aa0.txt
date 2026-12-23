@@ -1,0 +1,11 @@
+selection	2	2	same
+size	159	159	same
+value	0	0	same
+bytes	8c49566cb1616b7ed8019b8d2c71fc010ff1424b	8c49566cb1616b7ed8019b8d2c71fc010ff1424b	same
+relocs	5	5	same
+  reloc	+17	type 20	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z
+  reloc	+36	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+5f	type 20	??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  reloc	+81	type 20	??3@YAXPAX@Z
+  reloc	+95	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

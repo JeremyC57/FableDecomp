@@ -15,6 +15,7 @@
 // CCountedPointer operator=: both source words read into locals before the block compare (Data spilled to the frame),
 // the old block released (count decrement, re-read, destroy hook with the object in ecx, delete), the new words stored
 // and the new block's count bumped. The count-block address is a second induction register (`lea esi,[ebp+0Ch]`).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #include "engine/CCountedPointer.h"
 
 

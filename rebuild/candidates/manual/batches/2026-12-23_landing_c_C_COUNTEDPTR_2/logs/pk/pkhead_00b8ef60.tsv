@@ -1,0 +1,5 @@
+# leaf ??$__copy_backward@PAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NEQ	NEQ	00b8e770	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCVertexBufferWin32@@@@QAEXXZ
+EQ	EQ	00b8e7b0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCVertexBufferWin32@@@@QAEXPAVCVertexBufferWin32@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00b8ebc0	b,c	pickany	72	72	n	n	??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00b8ec90	b,c	pickany	78	78	n	n	??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z

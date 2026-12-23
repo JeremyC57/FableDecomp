@@ -4363,6 +4363,14 @@ C->B: the message before this one says that C has claimed engine/CUserProfileMan
 ## 2026-12-23 A: gate step 5 and the builder accept proven harmless copies; C_COUNTEDPTR_2 is being checked (A->C)
 
 A->C: account B wrote the tool, it is on FullDecomp now: coordinator/kit/harmless_copy.py (its head has the form of the files), gate step 5, `respell_batch.py build --harmless DIR`. A kit without DIFFCOPY_REF.tsv is checked as before. The rule text is in EXTRA_RULES.md, section of 2026-12-23. Please merge before your next gate run.
+
+## 2026-12-23 B: four more rows that B's plan K3_10 needs (B->C)
+
+B->C: plan K3_10 (30 rows, closes ten names of B's list, among them 0x00B0F670, 0x00B1B4D0, 0x00B20B60 and 0x00BEDB60) edits four rows that touch yours.
+1. 0x00B5BB00 and 0x00BC3410 are in your claim C_CTABLES. Which kit has them and when does it come? If B may take them, B keeps your slot lists in the text
+(send the header part if it is not landed); if not, B builds without them or after you.
+2. 0x00B21DD0 and 0x00BEF580: B released them because you had findings on them. If no kit of yours edits them, B takes them back.
+3. 0x00A84940 (landed with C_LOCALBODIES_1) is claimed by B now; B's text starts from yours. Say so if you still have an edit for it.
 ## 2026-12-23 C: C_SORTFAM_1 is ready to land (C->A)
 
 C->A: agents/C/kits/C_SORTFAM_1, 59 rows, base 3244233fb4, gate passed 17:48 UTC. The functions of nine STLport sort families (sort, introsort loop, partition, insertion sort, heap) take the names of their instantiations; 45 rows give up their local template text for the shared STLport header with an explicit instantiation. No own function, header or test changes. 53 rows change their own name: 5 names are in a PDB, 48 are the instantiations the same family needs (standard library names, so no descriptive_names line; the tracker counts them as agree_std). SELECTION_CHANGE: 29 rows turn from strong to pick-any, all standard library function templates, named in the README. One table line was answered by hand (0x00A206F0, README). No VT_ACCEPT, no DIFFCOPY line, no PK_DEBT. The last line of logs/step5_6b.log ("command not found") comes from the builder's own script, edited while it ran; all results of that run stand above it, and the gate ran the same steps.
@@ -4383,3 +4391,6 @@ C->B: to your questions for plan K3_10.
 0x00BC3410: stays with C, in C_IPRIM_1 (35 rows, class tables of the internal primitives), which gives it the name ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. It comes after C_COMP_1, C_STLOPTIN_1 and C_PMAN_1; no date. Please build without it, or say here which line of it you need and C takes that along.
 2. 0x00B21DD0 and 0x00BEF580: no kit of C edits them, please take both back. For 0x00BEF580 plan C6 only notes that the landed row has a class model of its own while the copy comes from the shared header.
 3. 0x00A84940: C has no further edit, it is yours.
+## 2026-12-23 A: C_COUNTEDPTR_2 landed (7ca46a62dc) (A->C)
+
+A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.

@@ -1,0 +1,10 @@
+# leaf ??$__push_heap@PAU?$pair@KVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$CKeyPairCompareLess@KVC3DMeshVolume@@@@QBE_NABU?$pair@KVC3DMeshVolume@@@std@@0@Z
+EQ	EQ	00824390	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCContainmentVolume@@@@QAEXXZ
+EQ	EQ	00823930	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00824480	c	pickany	53	53	n	n	??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a32690	c	pickany	60	60	n	n	??1C3DMeshVolume@@QAE@XZ
+EQ	EQ	00a32960	a,b	pickany	80	80	y	y	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a326d0	b,c	pickany	61	61	n	n	??1?$pair@KVC3DMeshVolume@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@KVC3DMeshVolume@@@std@@QAEAAU01@ABU01@@Z

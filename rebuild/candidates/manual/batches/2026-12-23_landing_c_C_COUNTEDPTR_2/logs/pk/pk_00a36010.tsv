@@ -1,0 +1,5 @@
+# leaf ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z  source_a=yes  
+EQ	EQ	004c1b20	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DMeshStats@@@@QAEXXZ
+EQ	EQ	004c1b60	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@$$CBVC3DMeshStats@@@@QAEXPBVC3DMeshStats@@PAVCCPPointerInfo@@@Z
+EQ	EQ	004c24c0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DMeshStats@@@@QAEAAV0@ABV0@@Z

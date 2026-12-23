@@ -1,6 +1,6 @@
 // C3DMeshObject::SetMesh(C3DMeshInfo*) -- stores the mesh info and takes its counted mesh-stats pointer (assigned from the by-value result, which is then released)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36010, length 128 bytes.
-// Leaf: SetMesh
+// Leaf: ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Callees: 0x00A25530 C3DMeshInfo::GetMeshStats() (CCountedPointer<const C3DMeshStats> by hidden pointer into
 // an 8-byte frame temporary), the counted block's destroy thunk (`call [info+4]`, data in ecx) and 0x00BFE9BC
@@ -10,6 +10,7 @@
 // (0x00754F10 shape, inlined: both source fields read before the block compare) followed by the temporary's
 // inline destructor (count decremented in place and re-read from the frame slot, block re-read for delete).
 // Naming (NF489 sr489): self ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (const C3DMeshStats 0x004C1B20)
 #include "engine/CCountedPointer.h"
 void __cdecl operator delete(void* p);                   // 0x00BFE9BC
 

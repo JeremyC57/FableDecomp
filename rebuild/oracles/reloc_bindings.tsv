@@ -47448,3 +47448,5 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	00b05a90	00b05a90
 ?PreparePrimitives@CPSCLight@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	00b19c60	00b19c60
 ??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	00bf3250	00bf3250
+??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	00a2e9a0	00a2e9a0
+??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b96280	00b96280

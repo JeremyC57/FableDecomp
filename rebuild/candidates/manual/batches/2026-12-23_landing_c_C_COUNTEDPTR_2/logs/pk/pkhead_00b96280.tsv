@@ -1,0 +1,4 @@
+# leaf ??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NEQ	NEQ	00b953e0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXXZ
+EQ	EQ	00b95750	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXPAVCEngineSceneGrid@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCEngineSceneGrid@@@@QAEAAV0@ABV0@@Z

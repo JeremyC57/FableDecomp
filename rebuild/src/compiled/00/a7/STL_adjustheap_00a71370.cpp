@@ -7,6 +7,7 @@
 //   instantiation; generator work/gen/algo.py), fable_string.h (FABLE_RETAIL_CCHARSTRING_LESS_INLINE + FABLE_RETAIL_CBASICSTRING_LESS_BODY:
 //   the string compare binds Ego_r.pdb ??M?$CBasicString@D@@QBE_NABV0@@Z) and the element's own header; `// Flags: /Gr` (the algorithm
 //   TU; the old row spelled __fastcall by hand). Element std::pair<CCharString,C3DMeshVolume>, comparator CKeyPairCompareLess<CCharString,C3DMeshVolume>.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

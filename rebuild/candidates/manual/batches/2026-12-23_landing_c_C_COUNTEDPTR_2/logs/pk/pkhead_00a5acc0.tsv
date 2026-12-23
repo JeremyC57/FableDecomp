@@ -1,0 +1,5 @@
+# leaf ??$__copy@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NEQ	NEQ	00824390	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCContainmentVolume@@@@QAEXXZ
+EQ	EQ	00823930	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00825090	b,c	pickany	78	78	n	n	??4?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEAAU01@ABU01@@Z

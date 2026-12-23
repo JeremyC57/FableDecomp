@@ -1,0 +1,5 @@
+# leaf ?InitialiseAsSurfaceSection@CGraphicFrameData@@QAE_NABV?$CCountedPointer@VCTexture@@@@MMJJ_N1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?GFFastFloatToLong@@YIJM@Z
+EQ	EQ	0041bb30	b	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ
+NEQ	NEQ	0042913a	b,c	pickany	67	38	n	n	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+NEQ	NEQ	00429a62	b	pickany	72	23	n	n	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z
