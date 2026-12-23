@@ -584,6 +584,13 @@ landed row's copy of it. Measure that by compiling every landed emitter. Example
 both are identical to the copies in 0x00688D40, 0x00691D20 and 0x006A9180, `??_G` is identical to the landed row 0x0048A4D0,
 and `??0` is EQ at 0x006892A0.
 
+Reading (2026-12-23, Account A, on B's question for 0x007BD2D1; no new exception): "tier 1" in clause 3 is GOTCHAS R10: byte and relocation
+identical to the same-named COMDAT of a landed row whose copy comes from the shared header and which carries no size pragma. One such
+row is enough. The r476a wording ("every other landed row") is for a NOADDR copy that is not tier 1. For a type with too many landed
+emitters to compile (about 1,000 for CDefPointer<const CDefClassBase>), the row comment names the tier-1 rows, says that no relocation in
+the row's object reaches the changed copies, and names the landed emitters found with other bytes. A changed copy that code uses must be EQ
+at its home. The leaf must stay equal, as before.
+
 ## Typed-in retail addresses (baked grades, 2026-11-25)
 
 Never write a retail address as an integer in row code. This covers:
