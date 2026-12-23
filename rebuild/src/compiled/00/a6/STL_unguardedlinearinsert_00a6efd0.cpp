@@ -1,5 +1,5 @@
 // std::__unguarded_linear_insert(pair<CCharString,C3DHelperPoint>* last, pair<CCharString,C3DHelperPoint> val, CCompareString<C3DHelperPoint> comp) -- insertion-sort inner step over the helper-point map entries: shift entries whose name sorts after val's up one slot, then drop val in
-// Leaf: ??$__unguarded_linear_insert@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@U10@V?$CCompareString@VC3DHelperPoint@@@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6EFD0, 146 bytes (+14 int3), /Gr `__fastcall` (last in ecx; the
 //   20-byte value and the 4-byte comparator by value on the stack, `ret 18h`).
@@ -12,53 +12,20 @@
 //   -- the comparator inlined to `val.first.FastCompare(next->first)`; each assignment is the pair's implicit
 //   operator= (string operator=, then the trivially assigned C3DHelperPoint as four words through a strength-reduced
 //   src+4 pointer in ebx); the callee destroys its by-value val (string destructor) before `ret 18h`.
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
-};
-
-#include "engine/C3DVector.h"
-
-class C3DHelperPoint {                                  // 16 bytes (Ego_r.pdb)
-public:
-    C3DVector Position;                                 // +0x00
-    long      BoneIndex;                                // +0x0C
-};
-
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-template <class V> class CCompareString {
-public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
-};
-
-namespace std {
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-
-typedef pair<CCharString, C3DHelperPoint> THelperEntry;
-template void __fastcall __unguarded_linear_insert<THelperEntry*, THelperEntry, CCompareString<C3DHelperPoint> >(THelperEntry*, THelperEntry, CCompareString<C3DHelperPoint>);
-
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DHelperPoint.h"
+typedef std::pair<CCharString, C3DHelperPoint> TElem;
+typedef CCompareString<C3DHelperPoint> TLess;
+template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);

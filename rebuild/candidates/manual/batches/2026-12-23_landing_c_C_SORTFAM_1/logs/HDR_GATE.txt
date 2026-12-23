@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/a7/CVectorMap_T_20_00a73770_Sort_00a73770_test.cpp: new local class CVectorMapModel (no shared header)
+NOTE	rebuild/tests/00/a7/CVectorMap_T_00a73790_Sort_00a73790_test.cpp: new local class CVectorMapModel (no shared header)

@@ -1,0 +1,7 @@
+# leaf ??$__unguarded_partition@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIPAV?$pair@VCCharString@@VC3DDummyObject@@@0@PAV10@0V10@V?$CCompareString@VC3DDummyObject@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@VC3DDummyObject@@@@QBE_NABV?$pair@VCCharString@@VC3DDummyObject@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??4?$pair@VCCharString@@VC3DDummyObject@@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??$swap@V?$pair@VCCharString@@VC3DDummyObject@@@std@@@std@@YAXAAV?$pair@VCCharString@@VC3DDummyObject@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iter_swap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@PAV12@@std@@YAXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@0@Z

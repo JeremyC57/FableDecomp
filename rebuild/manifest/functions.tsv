@@ -34984,7 +34984,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e6530	FastCompare	CCharString	__thiscall	bool	2	CCharString *,CCharString *	1	yes	accepted									
 009e6600	Copy_PairCharStringSymbolInfo_009e6600	_global	__fastcall	pair<CCharString,CSymbolMap::CSymbolInfo> *	4	pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 009e66f0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
-009e67c0	_Push_heap	_global	__fastcall	void	5	pair<CCharString,CSymbolMap::CSymbolInfo> *,int,int,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>	1	yes	accepted									
+009e67c0	__push_heap	std	__fastcall	void	5	pair<CCharString,CSymbolMap::CSymbolInfo> *,int,int,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>	1	yes	accepted									
 009e6910	LowerBound	CVectorMap<class_CCharString,_class_CSymbolMap::CSymbolInfo,_class_CCompareString<class_CSymbolMap::CSymbolInfo>>	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<CCharString,CSymbolMap::CSymbolInfo>,std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>_>_>	2	CVectorMap<CCharString,CSymbolMap::CSymbolInfo,CCompareString<CSymbolMap::CSymbolInfo>_> *,CCharString *	1	yes	accepted									
 009e6990	remove_copy_if<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo> *, CPred_HasGroupName>	std	unknown	undefined	0		0			discovered	gapscan							
 009e6a70	__find_if	std	unknown	undefined	0		0	yes	accepted									
@@ -34993,7 +34993,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e6d10	__unguarded_insertion_sort_aux	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 009e6db0	__adjust_heap	std	__fastcall	void	5	pair<CCharString,CSymbolMap::CSymbolInfo> *,int,int,pair<class_CCharString,class_CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>	1	yes	accepted									
 009e6fa0	AddGossip	CGameScriptInterface	__thiscall	void	3	CGameScriptInterface *,CCharString,CCharString	1	yes	accepted									
-009e7060	__pop_heap	_global	__fastcall	void	4	pair<CCharString,CSymbolMap::CSymbolInfo> *,pair<CCharString,CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
+009e7060	__pop_heap	std	__fastcall	void	4	pair<CCharString,CSymbolMap::CSymbolInfo> *,pair<CCharString,CSymbolMap::CSymbolInfo> *,CCompareString<CSymbolMap::CSymbolInfo>,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 009e7100	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 009e7250	_M_clear	std::vector<CSymbolMap::CSymbolInfo, std::allocator<CSymbolMap::CSymbolInfo>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 009e72c0	reserve	std::vector<pair<CCharString,CSymbolInfo>>	unknown	undefined	0		0	yes	accepted									
@@ -36565,8 +36565,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a31280	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00a312e0	swap	std	__fastcall	void	2	CDebugSphere *,CDebugSphere *	1	yes	accepted									
 00a31320	__unguarded_linear_insert	std	__fastcall	CDegradableInfo *	4	CDegradableInfo *,CDegradableInfo *,CDegradableInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a31380	_Push_heap	std	__fastcall	void	5	pair<unsigned_long,C3DHelperPoint> *,int,int,pair<unsigned_long,class_C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
-00a31410	_Push_heap	_global	__fastcall	void	5	CDegradableInfo *,int,int,CDegradableInfo *,CIsHealth1GTHealth2	1	yes	accepted									
+00a31380	__push_heap	std	__fastcall	void	5	pair<unsigned_long,C3DHelperPoint> *,int,int,pair<unsigned_long,class_C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
+00a31410	__push_heap	std	__fastcall	void	5	CDegradableInfo *,int,int,CDegradableInfo *,CIsHealth1GTHealth2	1	yes	accepted									
 00a31480	CopyBackward_SElement20_00a31480	_global	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a314e0	CopyBackward_PairULongDummyObject_00a314e0	_global	__fastcall	pair<CCharString,C3DDummyObject> *	4	pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a31530	InitialiseFromSphere	C3DBoundingBox	__thiscall	void	2	C3DBoundingBox *,C3DBoundingSphere *	1	yes	accepted									
@@ -36598,7 +36598,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a32340	__unguarded_insertion_sort_aux	std	__thiscall	void	3	vector<std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>,std::allocator<std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>_> *,pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_> *,pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_> *	1	yes	accepted									
 00a32390	swap	std	__fastcall	void	2	CDebugSphere *,CDebugSphere *	1	yes	accepted									
 00a323d0	__unguarded_insertion_sort_aux	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted									
-00a32440	_Adjust_heap	_global	__fastcall	void	5	pair<unsigned_long,C3DHelperPoint> *,int,int,pair<unsigned_long,class_C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
+00a32440	__adjust_heap	std	__fastcall	void	5	pair<unsigned_long,C3DHelperPoint> *,int,int,pair<unsigned_long,class_C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
 00a32500	__adjust_heap	std	__fastcall	void	4	CDebugBox *,int,int,CDebugBox *	1	yes	accepted									
 00a325e0	CUnprovenRecord_00a325e0	CUnprovenRecord_00a325e0	__thiscall	undefined	1	C3DSkeletalMorphTarget *	0	yes	accepted									
 00a32620	GetRoot	C3DMeshFile	unknown	undefined	0		0	yes	accepted									
@@ -36609,7 +36609,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a329b0	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00a32a70	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00a32af0	`scalar deleting destructor'	std::pair<unsigned long, C3DMeshVolume>	__thiscall	void *	2	C3DMeshFilePartitionChunk *,uint	1	yes	accepted									
-00a32b50	__pop_heap	_global	__fastcall	void	6	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,class_CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>,int *	1	yes	accepted									
+00a32b50	__pop_heap	std	__fastcall	void	6	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,class_CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>,int *	1	yes	accepted									
 00a32bc0	__pop_heap<pair<unsigned long, C3DDummyObject>*, pair<unsigned long, C3DDummyObject>, CKeyPairCompareLess<unsigned long, C3DDummyObject>, int>	std	unknown	undefined	0		0			discovered	gapscan							
 00a32c20	__make_heap	std	__fastcall	void	5	pair<unsigned_long,C3DHelperPoint> *,pair<unsigned_long,C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>,int *,pair<unsigned_long,C3DHelperPoint> *	1	yes	accepted									
 00a32cc0	__make_heap	std	unknown	undefined	0		0	yes	accepted									
@@ -36626,15 +36626,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a33780	__linear_insert	_global	__thiscall	undefined	8	CDateAndTime *,long,ulong,ulong,ulong,ulong,ulong,ulong	0	yes	accepted									
 00a33800	__linear_insert	std	__thiscall	void	2	CPersistContext_TransferableVector<CReverbEnvironmentEntry> *,long	1	yes	accepted									
 00a33870	__unguarded_insertion_sort_aux	std	__fastcall	CComplexNumber *	3	CComplexNumber *,CComplexNumber *,CComplexNumber *	1	yes	accepted									
-00a338c0	_Sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DHelperPoint> *,pair<unsigned_long,C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
-00a339a0	_Sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DDummyObject> *,pair<unsigned_long,C3DDummyObject> *,CKeyPairCompareLess<unsigned_long,C3DDummyObject>	1	yes	accepted									
+00a338c0	sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DHelperPoint> *,pair<unsigned_long,C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
+00a339a0	sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DDummyObject> *,pair<unsigned_long,C3DDummyObject> *,CKeyPairCompareLess<unsigned_long,C3DDummyObject>	1	yes	accepted									
 00a33a70	__adjust_heap	std	__fastcall	void	5	pair<unsigned_long,CCountedPointer<CFaction>_> *,int,int,pair<unsigned_long,class_CCountedPointer<class_CFaction>_> *,CKeyPairCompareLess<unsigned_long,CCountedPointer<CFaction>_>	1	yes	accepted									
 00a33c50	_M_insert_overflow	std::vector<C3DGeneratorObject, std::allocator<C3DGeneratorObject>>	unknown	undefined	0		0	yes	accepted									
 00a33d90	_M_insert_overflow	std::vector<pair<unsigned long,C3DHelperPoint> >	unknown	undefined	0		0	yes	accepted									
 00a33e80	_M_insert_overflow	std::vector<std::pair<unsigned long, C3DDummyObject>, std::allocator<std::pair<unsigned long, C3DDummyObject>>>	unknown	undefined	0		0	yes	accepted									
 00a33f80	_M_fill_insert	std::vector<C3DGeneratorObject, std::allocator<C3DGeneratorObject>>	unknown	undefined	0		0	yes	accepted									
 00a340f0	InsertionSort_00a340f0	_global	__fastcall	CUIMiniMapMarker *	4	CUIMiniMapMarker *,CUIMiniMapMarker *,CUIMiniMapMarker *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a34150	InsertionSort_KeyPayload13_00a34150	SGI	__fastcall	void	4	pair<unsigned_long,C3DDummyObject> *,pair<unsigned_long,C3DDummyObject> *,CKeyPairCompareLess<unsigned_long,C3DDummyObject>,pair<unsigned_long,C3DDummyObject> *	1	yes	accepted									
+00a34150	__insertion_sort	std	__fastcall	void	4	pair<unsigned_long,C3DDummyObject> *,pair<unsigned_long,C3DDummyObject> *,CKeyPairCompareLess<unsigned_long,C3DDummyObject>,pair<unsigned_long,C3DDummyObject> *	1	yes	accepted									
 00a34260	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00a342f0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00a34360	__partial_sort	std	__fastcall	void	2	CDebugSphere *,CDebugSphere *	1	yes	accepted									
@@ -36653,7 +36653,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a34df0	resize	std::vector<C3DGeneratorObject>	unknown	undefined	0		0	yes	accepted									
 00a34f00	_M_insert_overflow	std::vector<std::pair<unsigned long, C3DMeshVolume>, std::allocator<std::pair<unsigned long, C3DMeshVolume>>>	unknown	undefined	0		0	yes	accepted									
 00a35010	_M_fill_insert	std::vector<std::pair<unsigned long, C3DMeshVolume>, std::allocator<std::pair<unsigned long, C3DMeshVolume>>>	unknown	undefined	0		0	yes	accepted									
-00a35150	Sort_SElement20_00a35150	_global	unknown	undefined	0		0	yes	accepted									
+00a35150	sort	std	unknown	undefined	0		0	yes	accepted									
 00a351b0	sort<std::pair<unsigned long, C3DDummyObject> *, CKeyPairCompareLess<unsigned long, C3DDummyObject>>	std	unknown	undefined	0		0	yes	accepted									
 00a35260	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00a35310	operator()	NPlayerGui::CSetIllustratorAsDrawing	__thiscall	void	2	CSetIllustratorAsDrawing *,CDrawBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CSetIllustratorAsDrawing_operator_00a35310.cpp
@@ -37372,7 +37372,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a57f70	GetPointWithParam	NBBBMaths::CLinearSpline	__thiscall	C3DVector	2	CLinearSpline *,float	1	yes	accepted									
 00a580f0	AddControlPoint	NBBBMaths::CLinearSpline	unknown	undefined	0		0	yes	accepted									
 00a58130	ProcessPoints	NBBBMaths::CLinearSpline	unknown	undefined	0		0	yes	accepted									
-00a586d0	_Push_heap	_global	__fastcall	void	5	pair<float,CCharString> *,int,int,pair<float,class_CCharString> *,CKeyPairCompareLess<float,CCharString>	1	yes	accepted									
+00a586d0	__push_heap	std	__fastcall	void	5	pair<float,CCharString> *,int,int,pair<float,class_CCharString> *,CKeyPairCompareLess<float,CCharString>	1	yes	accepted									
 00a58720	operator()	(anonymous namespace)::CTransformWorldCoordsToPlaneCoords	unknown	undefined	0		0	yes	accepted									
 00a58790	GetFirstIntersectionWithFiniteLine	CSphere	__thiscall	bool	5	CSphere *,C3DVector *,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00a58a60	IsPointInsideTriangleInThePlane	NBBBMaths	__fastcall	bool	2	vector<C2DVector,std::allocator<C2DVector>_> *,C2DVector *	1	yes	accepted									
@@ -37389,7 +37389,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a5a910	operator=	std::back_insert_iterator	unknown	undefined	0		0	yes	accepted									
 00a5a9d0	transform<const C3DVector*, std::back_insert_iterator<std::vector<C2DVector> >, (anonymous namespace)::CTransformWorldCoordsToPlaneCoords>	std	unknown	undefined	0		0	yes	accepted									
 00a5aaa0	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
-00a5aba0	Sort_SElement4_00a5aba0	_global	unknown	undefined	0		0	yes	accepted									
+00a5aba0	sort	std	unknown	undefined	0		0	yes	accepted									
 00a5ac60	GetNavigationLayerAt	CCachedVolumes	__thiscall	long	2	CCachedVolumes *,C3DVector *	1	yes	accepted									
 00a5aca0	InitialiseNavigationContainmentVolumes	CCachedVolumes	__thiscall	void	2	CBuyHouseDef *,CDefClassBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a5\CBuyHouseDef_Copy_00a5aca0.cpp
 00a5acc0	__copy<std::pair<long,CCountedPointer<CContainmentVolume> > const*,std::pair<long,CCountedPointer<CContainmentVolume> >*,int>	std	__fastcall	pair<long,CCountedPointer<NParticleEngine::CParticleEmitter>_> *	4	pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -37816,12 +37816,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6b0e0	__copy_backward	std	__fastcall	CDefPointer<CThingBaseDef_const_> *	4	CDefPointer<class_CThingBaseDef_const_> *,CDefPointer<class_CThingBaseDef_const_> *,CDefPointer<class_CThingBaseDef_const_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a6b170	`scalar deleting destructor'	CIVCountedPointer<CUnprovenPointee_00a6b170>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
 00a6b1a0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
-00a6b1e0	_Push_heap	std	__fastcall	void	4	pair<unsigned_long,unsigned_long> *,int,int,pair<unsigned_long,unsigned_long> *	1	yes	accepted									
+00a6b1e0	__push_heap	std	__fastcall	void	4	pair<unsigned_long,unsigned_long> *,int,int,pair<unsigned_long,unsigned_long> *	1	yes	accepted									
 00a6b340	UninitFillN_CIVCountedPointer_00a6b340	_global	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a6b420	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00a6b480	__unguarded_insertion_sort_aux	std	unknown	undefined	0		0	yes	accepted									
 00a6b4d0	CIVCountedPointer_Release_00a6b4d0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a6b4d0.cpp
-00a6b4f0	_Adjust_heap	_global	__fastcall	void	4	pair<unsigned_long,unsigned_long> *,int,int,pair<unsigned_long,unsigned_long> *	1	yes	accepted									
+00a6b4f0	__adjust_heap	std	__fastcall	void	4	pair<unsigned_long,unsigned_long> *,int,int,pair<unsigned_long,unsigned_long> *	1	yes	accepted									
 00a6b590	`scalar deleting destructor'	CManagedTextureData	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CLandscapeBackgroundPatch_vectordeletingdestructor_00a6b590.cpp
 00a6b5b0	~CManagedTextureData	CManagedTextureData	__thiscall	void	1	C3DMeshStripifier *	1	yes	accepted									
 00a6b620	CSTLportVector	CSTLportVector<SLinkPair>	__thiscall	C3DAnimationSequence *	2	CSimpleMemoryPool *,ulong	1	yes	accepted									
@@ -37829,8 +37829,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6b700	Destroy_00a6b700	_global	__thiscall	void	3	vector<NGameText::CDataBankGroupEntry,std::allocator<NGameText::CDataBankGroupEntry>_> *,CDataBankGroupEntry *,CDataBankGroupEntry *	1	yes	accepted									
 00a6b780	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 00a6b820	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
-00a6b950	InsertionSort_SElement8_00a6b950	_global	__fastcall	void	4	pair<long,long> *,pair<long,long> *,CKeyPairCompareLess<long,long>,pair<long,long> *	1	yes	accepted									
-00a6b990	SortHeap_00a6b990	_global	__fastcall	void	2	pair<long,unsigned_long> *,pair<long,unsigned_long> *	1	yes	accepted									
+00a6b950	__insertion_sort	std	__fastcall	void	4	pair<long,long> *,pair<long,long> *,CKeyPairCompareLess<long,long>,pair<long,long> *	1	yes	accepted									
+00a6b990	sort_heap	std	__fastcall	void	2	pair<long,unsigned_long> *,pair<long,unsigned_long> *	1	yes	accepted									
 00a6ba60	_M_insert_overflow	std::vector<CIVCountedPointer<CManagedTextureData>, std::allocator<CIVCountedPointer<CManagedTextureData>>>	unknown	undefined	0		0	yes	accepted									
 00a6bbb0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00a6bcd0	_M_fill_insert	std::vector<CIVCountedPointer<CManagedTextureData>, std::allocator<CIVCountedPointer<CManagedTextureData>>>	unknown	undefined	0		0	yes	accepted									
@@ -37877,7 +37877,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6e590	ScalarDeletingDtor_00a6e590	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e590.cpp
 00a6e5e0	swap	std	__fastcall	void	2	C3DSkeletalBoneMorph *,C3DSkeletalBoneMorph *	1	yes	accepted									
 00a6e670	swap	std	__thiscall	void	2	CPSCOrbit *,CPSCBase *	1	yes	accepted									
-00a6e7c0	CopyBackward_PairCharStringValue10_00a6e7c0	_global	__fastcall	pair<std::pair<long,long>,CEngineTextureDecal> *	4	pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a6e7c0	__copy_backward	std	__fastcall	pair<std::pair<long,long>,CEngineTextureDecal> *	4	pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a6e840	__copy_backward<struct_std::pair<class_CCharString,_class_C3DDummyObject>_*,_struct_std::pair<class_CCharString,_class_C3DDummyObject>_*,_int>	std	__fastcall	C3DGeneratorObject *	4	C3DGeneratorObject *,C3DGeneratorObject *,C3DGeneratorObject *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a6e960	CCountedPointer_Release_00a6e960	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a6e960.cpp
 00a6e9a0	Reset	CCountedPointer_00a6dd80	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
@@ -37895,7 +37895,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6ee90	__uninitialized_fill_n<std::pair<CCharString, C3DDummyObject> *, unsigned int, std::pair<CCharString, C3DDummyObject>>	std	__fastcall	void	3	allocator<std::pair<CWideString_const_,CChecksumCacheFile::CEntry>_> *,pair<CWideString_const_,CChecksumCacheFile::CEntry> *,pair<class_CWideString_const_,struct_CChecksumCacheFile::CEntry> *	1	yes	accepted									
 00a6efd0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00a6f070	__unguarded_linear_insert<struct_std::pair<class_CCharString,_class_C3DDummyObject>_*,_struct_std::pair<class_CCharString,_class_C3DDummyObject>,_class_CCompareString<class_C3DDummyObject>>	std	unknown	undefined	0		0	yes	accepted									
-00a6f0f0	_Push_heap	_global	__fastcall	void	5	pair<CCharString,C3DHelperPoint> *,int,int,pair<class_CCharString,class_C3DHelperPoint> *,CCompareString<C3DHelperPoint>	1	yes	accepted									
+00a6f0f0	__push_heap	std	__fastcall	void	5	pair<CCharString,C3DHelperPoint> *,int,int,pair<class_CCharString,class_C3DHelperPoint> *,CCompareString<C3DHelperPoint>	1	yes	accepted									
 00a6f1d0	_Push_heap	_global	__fastcall	void	5	pair<CCharString,C3DDummyObject> *,int,int,pair<class_CCharString,class_C3DDummyObject> *,CCompareString<C3DDummyObject>	1	yes	accepted									
 00a6f290	LowerBound	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>,std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>_>	2	CVectorMap<CCharString,CCountedPointer<CEntityScriptBindingBase>,CCompareString<CCountedPointer<CEntityScriptBindingBase>_>_> *,CCharString *	1	yes	accepted									
 00a6f2f0	LowerBound	CVectorMap<CCharString, C3DDummyObject, CCompareString<C3DDummyObject>>	unknown	undefined	0		0			discovered	gapscan							
@@ -37908,7 +37908,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6f910	__unguarded_insertion_sort_aux	std	__fastcall	void	3	pair<CCharString,C3DDummyObject> *,pair<CCharString,C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *	1	yes	accepted									
 00a6f960	`scalar deleting destructor'	std::pair<long, C3DMeshVolume>	__thiscall	void *	2	C3DMeshFilePartitionChunk *,uint	1	yes	accepted									
 00a6f9c0	NamedMeshVolumeScalarDeletingDestructor	_unattributed	__thiscall	void *	2	CPSCEmitterGeneric *,uint	1	yes	accepted									
-00a6fa20	AdjustHeap_string20_00a6fa20	SGI	__fastcall	void	5	pair<CCharString,C3DHelperPoint> *,int,int,pair<class_CCharString,class_C3DHelperPoint> *,CCompareString<C3DHelperPoint>	1	yes	accepted									
+00a6fa20	__adjust_heap	std	__fastcall	void	5	pair<CCharString,C3DHelperPoint> *,int,int,pair<class_CCharString,class_C3DHelperPoint> *,CCompareString<C3DHelperPoint>	1	yes	accepted									
 00a6fb40	_Adjust_heap	_global	__fastcall	void	5	pair<CCharString,C3DDummyObject> *,int,int,pair<class_CCharString,class_C3DDummyObject> *,CCompareString<C3DDummyObject>	1	yes	accepted									
 00a6fc40	LowerBound	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<CCharString,C3DMeshVolume>,std::allocator<std::pair<CCharString,C3DMeshVolume>_>_>_>	2	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume>_> *,CCharString *	1	yes	accepted									
 00a6fcb0	UpperBound	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<CCharString,C3DMeshVolume>,std::allocator<std::pair<CCharString,C3DMeshVolume>_>_>_>	2	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume>_> *,CCharString *	1	yes	accepted									
@@ -37919,7 +37919,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a6ff40	UninitFillN_SPairCharStringNamedCountedPointer_00a6ff40	_global	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a70020	__median	std	__fastcall	void	4	pair<CCharString,CCharString> *,pair<CCharString,CCharString> *,pair<CCharString,CCharString> *,CKeyPairCompareLess<CCharString,CCharString>	1	yes	accepted									
 00a70130	~pair	std::pair<CCharString,C3DMeshVolume>	__fastcall	void	2	allocator<std::pair<CCharString,C3DMeshVolume>_> *,pair<CCharString,C3DMeshVolume> *	1	yes	accepted									
-00a701d0	__pop_heap	_global	__thiscall	CFlammableDef *	2	CFlammableDef *,CFlammableDef *	1	yes	accepted									
+00a701d0	__pop_heap	std	__thiscall	CFlammableDef *	2	CFlammableDef *,CFlammableDef *	1	yes	accepted									
 00a70280	__pop_heap	_global	__thiscall	undefined	2	CBlendedEnvironmentTheme *,CBlendedEnvironmentTheme *	0	yes	accepted									
 00a70320	swap	std	__fastcall	void	4	pair<long,C3DMeshVolume> *,pair<long,C3DMeshVolume> *,CKeyPairCompareLess<long,C3DMeshVolume>,pair<long,C3DMeshVolume> *	1	yes	accepted									
 00a703c0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
@@ -37942,7 +37942,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a71220	__adjust_heap	std	__fastcall	void	5	pair<long,CCountedPointer<CNavConnectorNode>_> *,int,int,pair<long,class_CCountedPointer<class_CNavConnectorNode>_> *,CKeyPairCompareLess<long,CCountedPointer<CNavConnectorNode>_>	1	yes	accepted									
 00a71370	__adjust_heap	std	__fastcall	void	5	pair<CCharString,C3DMeshVolume> *,int,int,pair<class_CCharString,class_C3DMeshVolume> *,CKeyPairCompareLess<CCharString,C3DMeshVolume>	1	yes	accepted									
 00a71550	_M_insert_overflow	std::vector<C3DTriangle2, std::allocator<C3DTriangle2>>	unknown	undefined	0		0	yes	accepted									
-00a717a0	InsertionSort_SNamedRecord14_00a717a0	_global	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a717a0	__insertion_sort	std	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a71810	__insertion_sort<struct_std::pair<class_CCharString,_class_C3DDummyObject>_*,_class_CCompareString<class_C3DDummyObject>>	std	__fastcall	void	4	pair<CCharString,C3DDummyObject> *,pair<CCharString,C3DDummyObject> *,CCompareString<C3DDummyObject>,pair<CCharString,C3DDummyObject> *	1	yes	accepted									
 00a71880	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00a71910	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
@@ -37980,10 +37980,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a733b0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00a734d0	push_back	std::vector<std::pair<long, C3DMeshVolume> >	unknown	undefined	0		0	yes	accepted									
 00a73530	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
-00a735a0	Sort_SElement20_00a735a0	_global	unknown	undefined	0		0	yes	accepted									
+00a735a0	sort	std	unknown	undefined	0		0	yes	accepted									
 00a73600	sort<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	std	unknown	undefined	0		0	yes	accepted									
-00a73770	Sort	CVectorMap<T_20_00a73770>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73770.cpp
-00a73790	Sort	CVectorMap<T_00a73790>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73790.cpp
+00a73770	Sort	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73770.cpp
+00a73790	Sort	CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73790.cpp
 00a737b0	Insert	CVectorMap<long, C3DMeshVolume>	__thiscall	undefined	2	C3DAnimFile *,CCountedPointer<C3DAnimFileRootChunk> *	0	yes	accepted									
 00a73840	AddStringKeyedChunk	C3DAnimFile	__thiscall	undefined	2	C3DAnimFile *,CCountedPointer<C3DAnimFileRootChunk> *	0	yes	accepted									
 00a73910	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
@@ -38338,7 +38338,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a84090	erase	std::vector<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>,_class_std::allocator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>	unknown	undefined	0		0	yes	accepted									
 00a84110	clear	std::_List_base<CNavRegion, allocator<CNavRegion> >	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 00a84160	sort<std::pair<unsigned __int64,bool>*,CKeyPairCompareLess<unsigned __int64,bool> >	std	unknown	undefined	0		0	yes	accepted									
-00a841f0	Sort_SElement16_00a841f0	_global	unknown	undefined	0		0	yes	accepted									
+00a841f0	sort	std	unknown	undefined	0		0	yes	accepted									
 00a84270	_M_insert_overflow	std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>	unknown	undefined	0		0	yes	accepted									
 00a84380	FinalInsertionSort_SElement12_00a84380	_global	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>	1	yes	accepted									
 00a843f0	__linear_insert<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>_*,_struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_class_CKeyPairCompareLess<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>	std	unknown	undefined	0		0	yes	accepted									

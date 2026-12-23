@@ -1,5 +1,5 @@
 // std::swap(pair<CCharString,C3DHelperPoint>& a, pair<CCharString,C3DHelperPoint>& b) -- STLport swap of two helper-point map entries through a temporary copy
-// Leaf: ??$swap@
+// Leaf: ??$swap@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6E5E0, 141 bytes (+3 int3), /Gr `__fastcall` (a in ecx -> edi, b in
 //   edx -> ebx), plain `ret`.
@@ -33,7 +33,7 @@ public:
 
 namespace std {
 
-template <class _T1, class _T2> class pair {
+template <class _T1, class _T2> struct pair { private:
 public:
     _T1 first;
     _T2 second;

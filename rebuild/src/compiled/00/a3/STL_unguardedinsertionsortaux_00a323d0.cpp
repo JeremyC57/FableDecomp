@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(pair<unsigned long, C3DDummyObject>* first, pair<unsigned long, C3DDummyObject>* last, pair<unsigned long, C3DDummyObject>*, CKeyPairCompareLess comp) -- insertion-sort pass with no lower-bound test over the dummy-object table, each entry sifted down by its unsigned key
-// Leaf: __unguarded_insertion_sort_aux
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@00V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A323D0, 98 bytes (+ int3 padding), `ret 8` (__fastcall: first in ecx, last
 //   in edx, the value-type tag pointer and the empty comparator on the stack). No callees.
 // Identity: the __final_insertion_sort tail of the C3DMeshStats dummy-object sort (the 0x38-byte family of
@@ -9,43 +9,28 @@
 //   the linear insert inlined -- the by-value T(*i) built in the frame by STLport's pair copy constructor (key dword, then
 //   the 52-byte C3DDummyObject as `rep movsd` x13), the shifts and the final store the implicit 14-dword assignment, the
 //   key compare unsigned (`jae`/`jb`) with the key in ebp.
-namespace std {
-
-struct CMatrix3x4 { float M[12]; };
-struct C3DDummyObject {                                // 0x34 bytes
-    CMatrix3x4 Transform;                              // +0x00
-    long       BoneIndex;                              // +0x30
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair& p) : first(p.first), second(p.second) { }
-};
-
-typedef pair<unsigned long, C3DDummyObject> TEntry;    // 0x38 bytes
-
-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<unsigned long, C3DDummyObject>
-    bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; }
-};
-
-template <class RandomAccessIter, class T, class Compare>
-inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp)
-{
-    RandomAccessIter next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
-
-void __fastcall __unguarded_insertion_sort_aux(TEntry* first, TEntry* last, TEntry*, CKeyPairCompareLess comp)
-{
-    for (TEntry* i = first; i != last; ++i)
-        __unguarded_linear_insert(i, TEntry(*i), comp);
-}
-
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DDummyObject.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<unsigned long, C3DDummyObject> TElem;
+typedef CKeyPairCompareLess<unsigned long, C3DDummyObject> TLess;
+template void __fastcall std::__unguarded_insertion_sort_aux(TElem*, TElem*, TElem*, TLess);

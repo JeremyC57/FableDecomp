@@ -1,5 +1,5 @@
 // std::__unguarded_linear_insert(SSwitchableNode* last, SSwitchableNode val, CSwitchableNodeLess comp) -- insertion-sort step over the 16-byte (unsigned __int64 unique ID, CANavQuadTreeNode*) entries: shift every larger entry up one slot, then drop the value into the hole
-// Leaf: ??$__unguarded_linear_insert@
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7D610, 83 bytes, `ret 14h` (/Gr: last in ecx; the 16-byte value and the empty
 //   comparator's slot on the stack).
 // Callers: the insert loop 0x00A7F060 and the insertion-sort step 0x00A81CC0 (this chunk), both copying the value as
@@ -10,7 +10,7 @@
 //   = val;` with the 64-bit key compare inline (high word `ja`/`jb`, then the low word) and the pair's trivial
 //   assignment copying all 16 bytes (padding included) as four dwords.
 namespace std {
-template <class _T1, class _T2> class pair {
+template <class _T1, class _T2> struct pair { private:
 public:
     _T1 first;
     _T2 second;

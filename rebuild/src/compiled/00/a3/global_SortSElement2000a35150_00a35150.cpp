@@ -1,4 +1,5 @@
 // SGI sort<SElement20*, Compare>(20-byte elements) -- introsort loop @ 0x00A34B00 to depth 2*lg(n), then the final insertion sort @ 0x00A34720
+// Leaf: ??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A35150, oracle length 83 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,31 +11,16 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
-struct SElement20 {
-    unsigned char _body[0x14];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_00a34b00(SElement20* first, SElement20* last, SElement20* valueType, long depthLimit, SCompare comp);   // 0x00A34B00
-
-
-void __fastcall FinalInsertionSort_00a34720(SElement20* first, SElement20* last, SCompare comp);   // 0x00A34720
-
-void __fastcall Sort_SElement20_00a35150(SElement20* first, SElement20* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_00a34b00(first, last, (SElement20*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_00a34720(first, last, comp);
-    }
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DHelperPoint.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<unsigned long, C3DHelperPoint> TElem;
+typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
+template void __fastcall std::sort(TElem*, TElem*, TLess);

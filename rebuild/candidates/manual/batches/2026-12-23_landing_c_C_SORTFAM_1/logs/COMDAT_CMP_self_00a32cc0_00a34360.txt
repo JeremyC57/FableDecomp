@@ -1,0 +1,7 @@
+selection	2	2	same
+size	127	127	same
+value	0	0	same
+bytes	cfb9a083b1c52a0c3122c98a5eab482c5e23072b	cfb9a083b1c52a0c3122c98a5eab482c5e23072b	same
+relocs	1	1	same
+  reloc	+67	type 20	??$__adjust_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+IDENTICAL

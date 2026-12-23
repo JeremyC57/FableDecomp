@@ -1,4 +1,5 @@
 // STLport __insertion_sort<SElement8*, Compare> -- __linear_insert(first, i, T(*i), comp) @ 0x00A6B820 for every element after the first
+// Leaf: ??$__insertion_sort@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B950, oracle length 62 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -8,21 +9,10 @@
 // ++i) __linear_insert(first, i, T(*i), comp);` -- the value travels BY VALUE (copied into the
 // argument area) with the 4-byte comparator functor. /Gr TU (`__fastcall`: first in ecx, last in
 // edx, comp on the stack). The manifest label (`_Insertion_sort1`) is propagated. One of 9 bodies.
-struct SElement8 {
-    long m_00;
-    long m_04;
-    SElement8(const SElement8& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall LinearInsert_00a6b820(SElement8* first, SElement8* last, SElement8 value, SCompare comp);   // 0x00A6B820
-
-void __fastcall InsertionSort_SElement8_00a6b950(SElement8* first, SElement8* last, SCompare comp)
-{
-    if (first != last)
-        for (SElement8* i = first + 1; i != last; ++i)
-            LinearInsert_00a6b820(first, i, SElement8(*i), comp);
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+typedef std::pair<unsigned long, unsigned long> TElem;
+typedef std::less<TElem> TLess;
+template void __fastcall std::__insertion_sort(TElem*, TElem*, TLess);

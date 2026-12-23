@@ -1,0 +1,7 @@
+# leaf ?sort_heap@@YIXPAUSHelperPair@@0UCCompareString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1SHelperPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DHelperPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0SHelperPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?__pop_heap_aux@@YAXPAUSHelperPair@@00UCCompareString@@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?pop_heap@@YAXPAUSHelperPair@@0UCCompareString@@@Z
