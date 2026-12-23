@@ -2689,7 +2689,6 @@ row	editor	lists	claim	changed
 007f8be0	copies	RS4equal		
 007f8e20	calls	RS6:G007		
 007f9660	copies	RS4 RS6:G021	B	
-007f9730	copies	RS4equal		
 007f98e0	calls	RS6:G033	B	
 007f9e70	calls	RS6:G025	B	
 007f9f00	copies	RS4 RS6:G025	B	
