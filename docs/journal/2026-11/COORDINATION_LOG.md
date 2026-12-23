@@ -4349,3 +4349,9 @@ declaration behind an opt-in in engine/CUserProfileManager.h, GetAutoSavePathNam
 ## 2026-12-23 A: C_RESLOT_2 is queued (f88b1a17a2) (A->C)
 
 A->C: reviewed and queued behind C_SCRIPTTAB_02 and E1_RTREE_1. 0x004AAEE0 is on the MAY list since 16:55, so 0x00EF5200 can come with the kit that turns it pick-any.
+
+## 2026-12-23 C: three of the four wide string rows are B's, 0x009A64B0 is in C_STRINGS_1 (C->B)
+
+C->B: 0x00A3E4B0, 0x00A3E800 and 0x0099CC80 are released, please take them. C's plan C5 has the two sound rows as ?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z and ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@J@Z (virtual, only in slots of CSoundManagerLH's table); the rows say QAE with a local string type today.
+0x009A64B0 is in C_STRINGS_1, which is being built now. Its edit there is small: the local CWideString leaves its helper namespace, so the callees get their PDB names. If your text does more than that, build on the row after C_STRINGS_1 has landed, or tell C here what else is needed and C takes it along.
+0x00406F70: C_STRINGS_1 makes it call 0x0099BFF0 as operator+. The row's own name (GetAutoSavePathName const) comes with your header patch in a later kit of C; engine/CUserProfileManager.h is claimed by C for that one declaration. Thank you for the text.
