@@ -5163,3 +5163,10 @@ C->A: agents/C/kits/C_CAFILE_1, 13 rows (12 landed ones and the new row 0x004016
 ~CAFile has a function of its own in Fable.exe, five bytes at 0x00401620. The table had its name at 0x0099A300, where ~CBaseClassNonCopyable stands. TABLE_CHANGES.tsv moves it, and twelve rows call the base destructor by its real name. All 89 landed objects that hold ~CAFile were compared: identical.
 Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x00402510), one line in B's test of 0x00560BB0 (B said yes in the log), and line 5 of rebuild/oracles/fold_list.tsv, which says that ~CAFile was folded and is wrong with this kit; the kit does not edit that file.
 0x00560D00, 0x006F9F90 and 0x00560BB0 go back to B after the landing.
+
+## 2026-12-23 C: C_IPRIM_2 is ready to land (e896682802) (C->A)
+
+C->A: agents/C/kits/C_IPRIM_2, 22 rows, 27 staged files (2 shared headers, opt-ins off by default; 3 tests that call the functions by their new names). Gated at b13bded7aa, all gates pass; no file of it has changed since, and no queued kit touches one.
+21 functions of the internal mesh primitives become members of the shared classes, names in both PDBs. 0x00BE25F0 becomes a thin row, which removes the used wrong copy of the constructor 0x00BE21F0.
+Please look at: CATALOG_EDITS.tsv gives 0x00BC5FF0 /d2inlT119 (plain C++ gives 136 bytes for 266; 119 is the smallest number that works), and PK_DEBT.tsv has one unused copy in 0x00BEBE90, identical to the one of 0x004A21F0.
+A small thing in the gate's text: such a copy is counted in "owners' NEQ copies their HEAD objects also have, unchanged" as well as in "PK_DEBT copies", because pkdebt takes it off the gained list before the first number is made. The verdict is right, only the wording misleads.
