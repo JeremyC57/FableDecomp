@@ -3,7 +3,6 @@ row	editor	lists	claim	changed
 00401f30	copies	RS3		
 00403510	calls	RS5	C	
 00403c20	copies	RS4equal		
-00403c60	copies	RS4equal		
 00403d20	copies	RS4		
 00404720	copies	RS4	C	
 00405d60	copies	RS4equal		
@@ -113,7 +112,6 @@ row	editor	lists	claim	changed
 0042fd6f	copies	RS4		
 004302cd	calls	RS6:G032		
 004304a0	copies	RS3		
-00431020	copies	RS4		
 00431061	copies	RS4		
 00431102	copies	RS4		
 00431493	copies	RS4		
