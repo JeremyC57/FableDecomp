@@ -3562,3 +3562,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01210BFD	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
 2026-12-23	A	0x01210C08	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
 2026-12-23	A	0x01210C13	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	B	00669df0,0066a1c0	naming	claimed	correction kit of equal container functions (clear and destructor pairs)
