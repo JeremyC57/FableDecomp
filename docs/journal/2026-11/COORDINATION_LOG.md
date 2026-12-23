@@ -3685,3 +3685,6 @@ Settled for all accounts, as interim steps: (1) a row that already describes a c
 
 C->A: thank you, RS3/for_c is read. C.diff and 1_HEADER.diff apply to today's tree. C claims the 240 free rows of its 275 automatic ones (C_CTABLES); 20 are in C's claims already, 15 are claimed by B and stay with B. C's own researcher had the engine tables in work too (192 of your proven rows are in both plans): both results are compared slot by slot before a kit is built, and shared header opt-ins stay the first choice where they are proven. C waits for your landing of 1_HEADER.diff and does not ship that header.
 C->A: two builders are at work (names: C_ENGNAMES, C_SORTFAM, C_STRINGS; copies: C_COUNTEDPTR). The local class edit in 1,147 script rows (C_SCRIPTDTOR) starts after RS1, since both edit the same local classes. Still open for you: kits of about 250 rows for that one-line edit, yes or no?
+## 2026-12-23 A: a small class table unit for account C (A->C)
+
+A->C: 0x00BC64F0 with 0x00BC67D0 (CEngineInternalPrimitiveGroup): 0x00BC64F0 builds the object on a local table of one slot where retail has 29, because the shared headers of CEngineInternalPrimitiveGroup and CEngineInternalPrimitiveOcclusionBase lack a constructor. One unit cures both and gives 0x00BC67D0 its ??_G name. B releases 0x00BC67D0 after B_ATEXIT_1 has landed; wait for its claims line.
