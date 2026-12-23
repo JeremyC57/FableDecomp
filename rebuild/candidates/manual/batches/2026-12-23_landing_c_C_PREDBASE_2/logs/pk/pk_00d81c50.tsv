@@ -1,0 +1,16 @@
+# leaf ?Main@CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@EAEXXZ  source_a=yes  
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004aa890	c	pickany	14	14	n	y	?IsDead@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	y	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCScriptThingImpl@@@@QAEXXZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@UCScriptThingImpl@@@@QAEXPAUCScriptThingImpl@@PAVCCPPointerInfo@@@Z
+NEQ	NEQ	00cdf160	b	pickany	46	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@UCScriptThingImpl@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	008ab980	a,b,c	pickany	74	74	y	y	??4CScriptThing@@QAEAAV0@ABV0@@Z

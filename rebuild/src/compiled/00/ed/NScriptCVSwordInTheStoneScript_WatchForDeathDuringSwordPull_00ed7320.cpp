@@ -1,3 +1,4 @@
+// Leaf: ?WatchForDeathDuringSwordPull@CV_SwordInTheStoneScript@NScript@@QAEXVCScriptThing@@@Z
 // CV_SwordInTheStoneScript::WatchForDeathDuringSwordPull(CScriptThing puller) -- with an is-alive predicate on the crowd member pulling the sword, wait until he is killed or hit by the hero, then take scripting control of him, clear his commands, end the crowd pull, make the sword usable again and restart the crowd timer at 10..15
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
@@ -36,17 +37,15 @@ inline bool CScriptThing::MsgIsKilledBy(const CCharString& killer) const { if (!
 inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp->MsgIsHitBy(attacker); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD60 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& attacker) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->MsgIsHitByAnyAggressiveSpecialAbilityFrom(attacker); }
-namespace NScript {
-class __declspec(novtable) CPredicateBase { public:               // vtable 0x012C2FF4 (never stored: novtable)
-    virtual bool IsTrue() = 0;
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:            // vtable 0x012C32F0, 16 bytes
     CScriptThing Thing;                                     // +0x04
     CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                       // 0x00E241B0
-    virtual bool IsTrue();
+    
 };
 }
 using NScript::CIsThingAlive;

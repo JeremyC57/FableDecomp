@@ -87,17 +87,15 @@ public:
     virtual ~CScriptThing();                                   // 0x004AA840
 };
 
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
     CScriptThing m_thing;                              // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive() { }
 };
 }
@@ -109,10 +107,14 @@ void __fastcall FadeOutAndKillEntity(const CScriptThing&, float, bool, bool);   
 class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
     ~CScriptGameResourceObjectBase() { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 16 bytes
     CCountedPointer PImp;                              // +0x08
-    VPAD2(s0) VPAD1(s1)                                // slots 1..3
-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType type, bool a, bool b);   // slot 4 (+0x10), 0x007E72F0
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+                                // slots 1..3
     bool IsValid() const;                                // 0x00CD23B9
     void Release();                                    // 0x00CD2770
 };

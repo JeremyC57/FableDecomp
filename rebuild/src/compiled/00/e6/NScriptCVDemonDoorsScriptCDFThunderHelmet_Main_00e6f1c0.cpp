@@ -64,17 +64,13 @@ struct CBase {
 #define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
     CScriptThing m_thing;                               // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                   // 0x00E241B0
 };
 }
@@ -86,16 +82,18 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0
     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
 };
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
     CScriptGameResourceObjectScriptedThingBase() { }
     // implicit destructor (stores no vptr); out-of-line copy 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool);   // 0x007E7390
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+
 public:
-    virtual CScriptThing GetScriptThing() const;   // 0x007E7490
-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
 };
 class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info

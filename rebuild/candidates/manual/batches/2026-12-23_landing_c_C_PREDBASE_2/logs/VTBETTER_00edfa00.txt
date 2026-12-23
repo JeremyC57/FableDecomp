@@ -1,0 +1,4 @@
+  CURED ??_7CIsThingAlive@NScript@@6B@ 012c32f0
+  NEW_OK ??_7CPredicateBase@NScript@@6B@ 012c2ff4
+  CURED ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00edfa00 tables compared: HEAD 5 of 5, now 6 of 6; cured or new 3, gone 0, stopping 0

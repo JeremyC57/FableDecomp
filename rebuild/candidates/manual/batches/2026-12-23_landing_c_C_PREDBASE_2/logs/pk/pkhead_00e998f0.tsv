@@ -1,0 +1,9 @@
+# leaf ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NEQ	NEQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+EQ	EQ	00401400	a,b	pickany	49	49	y	y	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

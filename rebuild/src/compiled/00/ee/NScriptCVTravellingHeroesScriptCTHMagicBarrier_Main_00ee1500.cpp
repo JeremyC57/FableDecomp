@@ -36,17 +36,13 @@ inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp =
 inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 inline CScriptThing::~CScriptThing() { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-namespace NScript {
-class __declspec(novtable) CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0
     CScriptThing m_thing;                              // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                  // 0x00E241B0
 };
 }

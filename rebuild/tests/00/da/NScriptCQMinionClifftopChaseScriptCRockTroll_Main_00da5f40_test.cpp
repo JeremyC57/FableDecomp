@@ -118,8 +118,10 @@ extern "C" void __cdecl NF420Trap28() { NF420TrapHit("?WaitForEntityToFinishPerf
 #pragma comment(linker, "/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_NF420Trap28")
 extern "C" void __cdecl NF420Trap29() { NF420TrapHit("?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ"); }
 #pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NF420Trap29")
-extern "C" void __cdecl NF420Trap30() { NF420TrapHit("?v00@CPredicateBase@NScript@@UAEXXZ"); }
-#pragma comment(linker, "/alternatename:?v00@CPredicateBase@NScript@@UAEXXZ=_NF420Trap30")
+extern "C" void __cdecl NF420Trap30() { NF420TrapHit("??RCIsThingAlive@NScript@@UBE_NXZ"); }
+#pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_NF420Trap30")
+extern "C" void __cdecl NF420Trap31() { NF420TrapHit("?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ"); }
+#pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_NF420Trap31")
 int main()
 {
     NF420InitVtbls(); g_gameVtbl[7] = (void*)NF420_NewScriptFrame; g_gameVtbl[655] = (void*)NF420_GetActiveQuestName; g_gameVtbl[465] = (void*)NF420_AttachToScript;

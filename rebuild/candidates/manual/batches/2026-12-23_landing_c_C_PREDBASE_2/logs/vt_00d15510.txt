@@ -1,0 +1,13 @@
+00d15510.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00d15510.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 OK notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c3000 starts here, stored by the instruction at 00cddbd6
+00d15510.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d15510.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

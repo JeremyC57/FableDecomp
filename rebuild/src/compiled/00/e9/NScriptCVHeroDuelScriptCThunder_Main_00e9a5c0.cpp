@@ -20,6 +20,7 @@ class CCharString { public:
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 class CScriptThing : public CBaseClass { public:                          // 12 bytes, vtable 0x01238C8C {vptr, PImp_Data, PImp_Info}
+    virtual ~CScriptThing();               // 0x004AA840
     void* PImpData;
     void* PImpInfo;
     CScriptThing(const CScriptThing& other);                // 0x004ABE90
@@ -109,17 +110,17 @@ struct GameCalls {                                       // CGameScriptInterface
  virtual void v476(); virtual void v477(); virtual void v478(); virtual void v479();
  virtual void SetEntityAsRegionFollowing(CScriptThing const &, CScriptThing const &, bool) const; //slot480 0x008a0b10
 };
-namespace NScript {
-class CPredicateBase { public:
-    virtual bool IsTrue() = 0;
-};
-}
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:            // vtable 0x012C32F0, 16 bytes
     CScriptThing Thing;                                     // +0x04
     CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                       // 0x00E241B0
-    virtual bool IsTrue();
+    
 };
 }
 using NScript::CIsThingAlive;

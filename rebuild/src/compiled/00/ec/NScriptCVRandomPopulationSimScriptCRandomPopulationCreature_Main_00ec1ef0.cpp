@@ -54,26 +54,27 @@ struct CCountedPointer {                                // CCountedPointer<CScri
 #define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
 #define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
 #define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C {vptr, PImp}
-    VPAD4(ta) VPAD1(tb)                                 // slots 1..5
-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
-    VPAD64(tc) VPAD4(td)                                // slots 7..74
-    virtual bool IsAlive() const;                       // slot 75 (+0x12c) 0x004AB130
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+                                 // slots 1..5
+                                // slots 7..74
     CCountedPointer PImp;
     CScriptThing(const CScriptThing& other);            // 0x004ABE90
     ~CScriptThing() { }                   // out of line 0x004AA840
 };
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
     CScriptThing Thing;
     CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                   // 0x00E241B0
 };
 }
@@ -88,9 +89,9 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public: 
     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool);   // 0x007E72F0
-    virtual bool IsPerformingScriptTask() const;                // 0x007E7450
-    virtual CScriptThing GetScriptThing() const;                // 0x007E7490
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 bool __fastcall IsDistanceFromThingToPositionOver(const CScriptThing& thing, const C3DVector& pos, float distance);   // 0x00CBE45C

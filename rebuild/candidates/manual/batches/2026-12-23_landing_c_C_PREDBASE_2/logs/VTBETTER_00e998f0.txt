@@ -1,0 +1,4 @@
+  CURED ??_7CIsThingAlive@NScript@@6B@ 012c32f0
+  CURED ??_7CPredicateBase@NScript@@6B@ 012c2ff4
+  STOP STILL_WRONG ??_7CScriptGameResourceObjectScriptedThingBase@@6B@, not word for word HEAD's: ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+VTBETTER 00e998f0 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 2, gone 0, stopping 1

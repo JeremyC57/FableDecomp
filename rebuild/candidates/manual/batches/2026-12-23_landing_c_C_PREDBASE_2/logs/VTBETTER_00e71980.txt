@@ -1,0 +1,4 @@
+  CURED ??_7CIsThingAlive@NScript@@6B@ 012c32f0
+  CURED ??_7CPredicateBase@NScript@@6B@ 012c2ff4
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00e71980 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 3, gone 0, stopping 0

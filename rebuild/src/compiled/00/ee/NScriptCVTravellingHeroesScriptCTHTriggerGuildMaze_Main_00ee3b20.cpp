@@ -27,13 +27,14 @@ void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them inline or implicit): defined inline after the header.
 inline CScriptThing::~CScriptThing() { }
+#include "engine/CPredicateBase.h"
 namespace NScript {
-class __declspec(novtable) CPredicateBase { public:
-    virtual ~CPredicateBase();                         // Ego_r.pdb ??1CPredicateBase@NScript@@UAE@XZ
-};
+
 class CIsThingAlive : public CPredicateBase { public:   // vtable 0x012C32F0
     CScriptThing Thing;                                // +0x04
     CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                          // 0x00E241B0
 };
 }

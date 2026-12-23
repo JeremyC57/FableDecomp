@@ -28,17 +28,12 @@ class C3DVector;
 #include "engine/CCountedPointer.h"
 struct CScriptThingImpl;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
-    virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008();
-    virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016();
-    virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020();
-    virtual bool MsgIsHitBy(const CCharString& name) const;   // slot 21 (+0x54)
-    virtual void s022(); virtual void s023(); virtual void s024(); virtual void s025(); virtual void s026();
-    virtual bool MsgIsTalkedToBy(const CCharString& name) const;   // slot 27 (+0x6c)
-    virtual void s028(); virtual void s029(); virtual void s030(); virtual void s031(); virtual void s032(); virtual void s033(); virtual void s034(); virtual void s035();
-    virtual void s036(); virtual void s037(); virtual void s038(); virtual void s039(); virtual void s040();
-    virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const CCharString& name) const;   // slot 41 (+0xa4)
-    virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const;   // slot 42 (+0xa8)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
@@ -55,23 +50,21 @@ template <class T> struct vector {                     // STLport vector (retail
     unsigned int size() const { return _M_finish - _M_start; }
     T& operator[](unsigned int n) { return *(_M_start + n); }
 };
-namespace NScript {
-class __declspec(novtable) CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0
     CScriptThing m_thing;                              // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                  // 0x00E241B0
 };
 }
 using NScript::CIsThingAlive;
-typedef long EScriptAIPriority;
-typedef long EScriptEntityMoveType;
+enum EScriptAIPriority;
+enum EScriptEntityMoveType;
 #include "engine/ETextGroupSelectionMethod.h"   // NF120 (PRIORITY q4623): the shared PDB enum (was `typedef long`), so Speak binds ..PBDW4ETextGroupSelectionMethod@@_N33@Z
 typedef long EGameflowPosition;
 #define FABLE_RETAIL_BASE_OBJECT
@@ -87,14 +80,10 @@ struct CResourcePImp {                                 // the handles' counted i
     ~CResourcePImp();                                  // 0x006E7AB0
 };
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004();
-    virtual void MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d);   // slot 5 (+0x14)
-    virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009(); virtual void h010(); virtual void h011();
-    virtual CScriptThing GetScriptThing() const;   // slot 12 (+0x30)
-    virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // slot 13 (+0x34)
-    virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
-    virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
-    virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
     CResourcePImp PImp;                                // +0x08
     CScriptGameResourceObjectScriptedThingBase() { }
     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
@@ -245,7 +234,7 @@ void NScript::CV_TravellingHeroesScript::CTH_Maze::Main()
     CScriptGameResourceObjectScriptedThingBase scripted;
     if (scripted.IsValid())
         scripted.Release();
-    while (!Game->StartScriptingEntity(Me, scripted, 4)) {
+    while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating()) return;
     }
@@ -278,7 +267,7 @@ void NScript::CV_TravellingHeroesScript::CTH_Maze::Main()
         else {
             bool hitByHero = Me.MsgIsHitBy("SCRIPT_NAME_HERO")
                           || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO")
-                              && !Me.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"));
+                              && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"));
             if (hitByHero) {
                 if (IsActiveThreadTerminating()) return;
                 CScriptGameResourceObjectMovieBase movie;

@@ -61,25 +61,36 @@ struct CScriptThingImp {
     virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
 protected:
     static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
 public:
-    VPAD4(t1) VPAD1(t2)                                                  // slots 1..5
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 5
+#include "engine/CScriptThingSlots.h"
     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
     virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }   // slot 6
-    VPAD8(t7) VPAD4(t8) VPAD2(t9)                                        // slots 7..20
-    virtual bool MsgIsHitBy(const CCharString& name) const;              // slot 21 (+0x54)
+#define FABLE_SLOT_FIRST 7
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+                                                  // slots 1..5
+                                        // slots 7..20
     CCountedPointer<CScriptThingImp> PImp;              // +0x04
     CScriptThing(const CScriptThing& other);            // 0x004ABE90
     ~CScriptThing() { }                                 // out of line 0x004AA840
 };
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
-class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+
 class CIsThingAlive : public CPredicateBase { public:                // vtable 0x012C32F0
     CScriptThing Thing;                                // +0x04 (copied inline, destroyed out of line)
     FABLE_FORCEINLINE CIsThingAlive(const CScriptThing& t) : Thing(t) { }
-    virtual bool operator()() const; virtual CPredicateBase* Clone() const;
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const; 
     virtual ~CIsThingAlive();
 };
 // The filter's dtor is inlined into Main, but its CScriptThing member's dtor stays a call (0x004AA840).
@@ -100,9 +111,9 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
     // implicit destructor; out-of-line copy 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual CScriptThing GetScriptThing() const;        // 0x007E7490 (Ego_r / FableWin UBE: virtual, called directly on the local)
-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b);   // 0x007E72F0 (header slot 4; called directly on the local)
-    virtual bool IsPerformingScriptTask() const;        // 0x007E7450 (Ego_r / FableWin UBE)
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
 };
 class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes

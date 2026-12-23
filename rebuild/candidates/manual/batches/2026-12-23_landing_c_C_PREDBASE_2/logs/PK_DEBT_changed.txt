@@ -1,0 +1,21 @@
+00d15510 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d15a40 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d79d50 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d7a360 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d81c50 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d81c50 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d83fa0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00d83fa0 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00da5f40 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00daa260 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00daa260 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00daa700 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00daa700 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PREDBASE_2/pk/debtcmp)
+00ed7320 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00ed9790 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00edcb80 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00edf3a0 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00edfa00 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00ee1500 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00ee1e40 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00ee3b20 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
