@@ -2975,3 +2975,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00c54510	naming	claimed	B_SALREVERB_1: CSalSwReverb::Initialize (A released it)
 2026-12-23	B	00c6adb0,00c6b050,00c53400,00c6ac30	naming	claimed	B_SALREVERB_1: CHLRvbParams constructor and SetDefaults, ~CSalReverb
 2026-12-23	B	00caab30,00caabe0,00cadc10,00caf680,00caf820,00caf890,00cafe90,00caff70,00cb0040,00cadd00,00cb1030,00cb0bc0,00cab370,00cab770,00cab870,00cac070,00cac300,00cac400,00cac920,01216e80,01216ea0,01216f40,01216f48,01216fa0,01216fa8,01216fc0,01217080,01217088,012170c0,012170c8,01217160,01217180,012172a0,012172a8,012172c0,012172e0,01217340,01217360,01217380,012173c0	naming	claimed	B_DSHOW_3: DirectShow command queue, lock users, AmGetLastErrorToHResult
+2026-12-23	B	rebuild/include/engine/CCmdQueue.h	naming	claimed	B_DSHOW_3: new header
