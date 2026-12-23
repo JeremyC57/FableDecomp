@@ -1,0 +1,1262 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h b/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h
+index fece74bb62..8c18635952 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h
+@@ -40,6 +40,10 @@ class CEnginePrimitiveManager2DParticleGroup : public CEnginePrimitiveManagerPar
+ public:
+     CEnginePrimitiveManager2DParticleGroup(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerParticleGroup(scenes) { }
+     virtual ~CEnginePrimitiveManager2DParticleGroup();
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_GETSUPPORTEDTYPES_DECL
++    // Per-TU opt-in (row 0x00BE1A80): Ego_r.pdb / FableWin.pdb, vtable 0x012A22D0 slot 2; overrides the base's virtual (no new slot). Declaration only.
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // 0x00BE1A80
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_RENDERPRIMITIVE_DECL
+     // Opt-in (NF323, 2026-11-24, NF320 Q3): declaration only, no layout change: FableWin.pdb
+     // ?RenderPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z,
+diff --git a/rebuild/src/compiled/00/6d/std_copy_006dc2e0.cpp b/rebuild/src/compiled/00/6d/std_copy_006dc2e0.cpp
+index 162d8714e4..b46cc3ac81 100644
+--- a/rebuild/src/compiled/00/6d/std_copy_006dc2e0.cpp
++++ b/rebuild/src/compiled/00/6d/std_copy_006dc2e0.cpp
+@@ -22,8 +22,10 @@ public:
+     _Tp* _M_start;
+     _Tp* _M_finish;
+     _Tp* _M_end_of_storage;
++protected:
+     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len,
+                             bool __atend);                                  // 0x00440990
++public:
+     void push_back(const _Tp& __x)
+     {
+         if (this->_M_finish != this->_M_end_of_storage) {
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0.cpp
+index 536fe2bac9..5ef94469cd 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0.cpp
+@@ -1,39 +1,24 @@
+-// CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CRetailVector_dword& types) -- types.push_back(0x2a) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9BFA0, length 62 bytes.
+-// Callees: the reallocating insert @ 0x00440990. Shape: the landed PushBackConstant family: a named local value (addressable for the insert's reference argument),
+-// stored in place when there is room, else handed to the insert with the empty tag temporary homed in the dead argument slot; `this` is unused (`ret 4`).
++// CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x2a) to the caller's type list
+ // Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+-// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerRepeatedStaticMeshes); the local model
+-//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
+-//   CRetailVector_dword view; the model has no data members, so nothing moves.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9BFA0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
++#include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-class CEnginePrimitiveTypeList;
+-class CEnginePrimitiveManagerRepeatedStaticMeshes { public:
+-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
+-};
+-
+-void CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
++void CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
+-    long value = 0x2a;
+-    types.push_back(value);
+-}
+\ No newline at end of file
++    types.Add(static_cast<EEnginePrimitiveType>(0x2a));   // FableWin.pdb EEngineInternalPrimitiveType: ENGINE_INTERNAL_PRIMITIVE_REPEATED_STATIC_MESH
++}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770.cpp
+index f846b8fa44..b12a38e882 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00ba7770(CRetailVector_dword*) -- vector->push_back(0x24) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7770, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x24 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x24 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x24 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManager2DStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x24) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BA7770, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManager2DStaticMeshes.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManager2DStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x24;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_2D_STATIC_MESH);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes for CEnginePrimitiveManager2DStaticMeshes::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30.cpp
+index df5bc20a61..b770d50cc0 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00babf30(CRetailVector_dword*) -- vector->push_back(0x2b) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BABF30, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x2b ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x2b ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x2b onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerRepeatedZSprites::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x2b) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BABF30, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CLASS
++#include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerRepeatedZSprites::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x2b;
+-    vector->push_back(value);
++    types.Add(static_cast<EEnginePrimitiveType>(0x2b));   // FableWin.pdb EEngineInternalPrimitiveType: ENGINE_INTERNAL_PRIMITIVE_REPEATED_Z_SPRITE
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes for CEnginePrimitiveManagerRepeatedZSprites::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0.cpp
+index e72e7d23b7..5bedbb4050 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0.cpp
+@@ -1,63 +1,25 @@
+-// CEnginePrimitiveManagerStaticMeshesBase::GetSupportedTypes(CArray<EEnginePrimitiveType>&) -- report the three primitive types this manager handles (8, 0xa, 0xc) by appending them to the caller's type list
++// CEnginePrimitiveManagerStaticMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the three primitive types this manager handles (8, 0xa, 0xc) to the caller's type list
+ // Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+-// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerStaticMeshesBase); the local model
+-//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
+-//   CRetailVector_dword view; the model has no data members, so nothing moves.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BA6EF0, 176 bytes (+ int3 padding), `ret 4` (`this` unused). Header: engine/CEnginePrimitiveManagerStaticMeshesBase.h (`this` is never read).
+-// Callees: the retail vector<long>::_M_insert_overflow / InsertGrow 0x00440990 (as the landed single-type siblings 0x00B9BFA0
+-//   and 0x00BE1A80).
+-// Shape: three inline push_backs of named constant locals (the first homed in the `push ecx` word, the later two in the dead
+-//   `types` argument slot); the empty __true_type tag passed by const reference to each overflow call.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BA6EF0, 176 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: three inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
++//   The overflow body stays visible (never expanded): it tells the compiler that the tag does not escape.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-void* GrowVectorStorage_s7(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
+-__declspec(noinline) void CRetailVector_dword::InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail)
++void CEnginePrimitiveManagerStaticMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long* p = (long*)GrowVectorStorage_s7(this, count);
+-    if (p)
+-        *p = value;
+-    
++    types.Add(ENGINE_PRIMITIVE_STATIC_MESH);
++    types.Add(ENGINE_PRIMITIVE_MORPHED_STATIC_MESH);
++    types.Add(ENGINE_PRIMITIVE_STATIC_MESH_FROM_FILE);
+ }
+-#pragma auto_inline(on)
+-
+-class CEnginePrimitiveTypeList;
+-struct CEnginePrimitiveManagerStaticMeshesBase {
+-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
+-};
+-
+-void CEnginePrimitiveManagerStaticMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
+-{
+-    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
+-    {
+-        long type = 8;
+-        types.push_back(type);
+-    }
+-    {
+-        long type = 0xa;
+-        types.push_back(type);
+-    }
+-    {
+-        long type = 0xc;
+-        types.push_back(type);
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10.cpp
+index c9e9ad963e..b3d28c0b45 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00bacd10(CRetailVector_dword*) -- vector->push_back(0x29) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BACD10, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x29 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x29 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x29 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveOcclusionGroupManager::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x29) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BACD10, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
++#include "engine/CEnginePrimitiveOcclusionGroupManager.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveOcclusionGroupManager::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x29;
+-    vector->push_back(value);
++    types.Add(static_cast<EEnginePrimitiveType>(0x29));   // FableWin.pdb EEngineInternalPrimitiveType: ENGINE_INTERNAL_PRIMITIVE_OCCLUSION_GROUP
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes for CEnginePrimitiveOcclusionGroupManager::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20.cpp
+index 55ef03b2df..897fd8c7f1 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bbac20(CRetailVector_dword*) -- vector->push_back(0x28) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerDecal_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBAC20, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x28 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x28 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x28 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerDecal::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x28) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBAC20, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerDecal.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerDecal_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerDecal::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x28;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_DECAL);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerDecal_GetSupportedTypes for CEnginePrimitiveManagerDecal::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30.cpp
+index 240f608c3f..973da2bb41 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00bbcf30(CRetailVector_dword*) -- vector->push_back(0x18) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerParticleGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBCF30, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x18 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x18 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x18 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerParticleGroup::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x18) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBCF30, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR
++#include "engine/CEnginePrimitiveManagerParticleGroup.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerParticleGroup_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerParticleGroup::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x18;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_PARTICLE_GROUP);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerParticleGroup_GetSupportedTypes for CEnginePrimitiveManagerParticleGroup::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30.cpp
+index 00e1b32c9d..7e28234327 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00bbea30(CRetailVector_dword*) -- vector->push_back(0x1d) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBEA30, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x1d ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x1d ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x1d onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerParticleSpriteTrailGroup::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x1d) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBEA30, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
++#include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerParticleSpriteTrailGroup::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x1d;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_PARTICLE_SPRITE_TRAIL_GROUP);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes for CEnginePrimitiveManagerParticleSpriteTrailGroup::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600.cpp
+index 6b139840f4..39ad9cde21 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00bb1600(CRetailVector_dword*) -- vector->push_back(0x7) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB1600, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x7 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x7 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x7 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerSprites::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x7) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BB1600, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
++#include "engine/CEnginePrimitiveManagerSprites.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerSprites_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerSprites::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x7;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_SPRITE);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerSprites_GetSupportedTypes for CEnginePrimitiveManagerSprites::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0.cpp
+index de8378655e..4387e0d8c5 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bb6be0(CRetailVector_dword*) -- vector->push_back(0x1f) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerWeatherMask_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB6BE0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x1f ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x1f ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x1f onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerWeatherMask::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x1f) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BB6BE0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerWeatherMask.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerWeatherMask_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerWeatherMask::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x1f;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_WEATHER_MASK);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerWeatherMask_GetSupportedTypes for CEnginePrimitiveManagerWeatherMask::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0.cpp
+index 27d6168f97..2f9899c026 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bc5bc0(CRetailVector_dword*) -- vector->push_back(0x2) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveChangerManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC5BC0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x2 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x2 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x2 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveChangerManager::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x2) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC5BC0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveChangerManager.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveChangerManager_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveChangerManager::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x2;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_CHANGER);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveChangerManager_GetSupportedTypes for CEnginePrimitiveChangerManager::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540.cpp
+index 91a63b6e20..8eba460c1e 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bc6540(CRetailVector_dword*) -- vector->push_back(0x1) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC6540, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x1 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x1 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x1 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveGroupManager::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x1) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC6540, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveGroupManager.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveGroupManager_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveGroupManager::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x1;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_GROUP);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveGroupManager_GetSupportedTypes for CEnginePrimitiveGroupManager::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030.cpp
+index 4786438391..7736d3970b 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030.cpp
+@@ -1,38 +1,24 @@
+-// PushBackConstant_00bce030(CRetailVector_dword*) -- vector->push_back(0x11) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerFlareSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCE030, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x11 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x11 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x11 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerFlareSprites::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x11) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCE030, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_CLASS
++#include "engine/CEnginePrimitiveManagerFlareSprites.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerFlareSprites_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerFlareSprites::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x11;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_FLARE_SPRITE);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerFlareSprites_GetSupportedTypes for CEnginePrimitiveManagerFlareSprites::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0.cpp
+index 3733e377aa..c28e9798f8 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bc97c0(CRetailVector_dword*) -- vector->push_back(0x6) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerLines_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC97C0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x6 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x6 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x6 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerLines::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x6) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC97C0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerLines.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerLines_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerLines::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x6;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_LINE);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerLines_GetSupportedTypes for CEnginePrimitiveManagerLines::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910.cpp
+index 053981559e..58141422ec 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bca910(CRetailVector_dword*) -- vector->push_back(0x14) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCA910, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x14 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x14 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x14 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerSpriteTrails::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x14) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCA910, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerSpriteTrails.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerSpriteTrails::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x14;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_SPRITE_TRAIL);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes for CEnginePrimitiveManagerSpriteTrails::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0.cpp
+index 620e6fccc3..b3bd400e7f 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0.cpp
+@@ -1,38 +1,22 @@
+-// PushBackConstant_00bcc7c0(CRetailVector_dword*) -- vector->push_back(0x13) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCC7C0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x13 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x13 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x13 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitiveManagerWeaponTrails::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x13) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCC7C0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerWeaponTrails.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitiveManagerWeaponTrails::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x13;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_WEAPON_TRAIL);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes for CEnginePrimitiveManagerWeaponTrails::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0.cpp
+index a50aa8654a..d396651067 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0.cpp
+@@ -1,63 +1,25 @@
+-// CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CArray<EEnginePrimitiveType>&) -- report the three primitive types this manager handles (9, 0xb, 0xd) by appending them to the caller's type list
++// CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the three primitive types this manager handles (9, 0xb, 0xd) to the caller's type list
+ // Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+-// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerAnimatedMeshesBase); the local model
+-//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
+-//   CRetailVector_dword view; the model has no data members, so nothing moves.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BD27F0, 176 bytes (+ int3 padding), `ret 4` (`this` unused).
+-// Callees: the retail vector<long>::_M_insert_overflow / InsertGrow 0x00440990 (as the landed single-type siblings 0x00B9BFA0
+-//   and 0x00BE1A80).
+-// Shape: three inline push_backs of named constant locals (the first homed in the `push ecx` word, the later two in the dead
+-//   `types` argument slot); the empty __true_type tag passed by const reference to each overflow call.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BD27F0, 176 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: three inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
++//   The overflow body stays visible (never expanded): it tells the compiler that the tag does not escape.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-void* GrowVectorStorage_s7(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
+-__declspec(noinline) void CRetailVector_dword::InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail)
++void CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long* p = (long*)GrowVectorStorage_s7(this, count);
+-    if (p)
+-        *p = value;
+-    
++    types.Add(ENGINE_PRIMITIVE_ANIMATING_MESH);
++    types.Add(ENGINE_PRIMITIVE_MORPHED_ANIMATING_MESH);
++    types.Add(ENGINE_PRIMITIVE_ANIMATING_MESH_FROM_FILE);
+ }
+-#pragma auto_inline(on)
+-
+-class CEnginePrimitiveTypeList;
+-struct CEnginePrimitiveManagerAnimatedMeshesBase {
+-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
+-};
+-
+-void CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
+-{
+-    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
+-    {
+-        long type = 9;
+-        types.push_back(type);
+-    }
+-    {
+-        long type = 0xb;
+-        types.push_back(type);
+-    }
+-    {
+-        long type = 0xd;
+-        types.push_back(type);
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280.cpp b/rebuild/src/compiled/00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280.cpp
+index 746b6a8f56..153ba422d6 100644
+--- a/rebuild/src/compiled/00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280.cpp
+@@ -1,38 +1,23 @@
+-// PushBackConstant_00be2280(CRetailVector_dword*) -- vector->push_back(0x21) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Leaf: ?CEnginePrimitive2DViewportManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE2280, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov ecx,[esp+8] ; mov eax,[ecx+4] ; cmp eax,[ecx+8] ; mov dword ptr [esp],0x21 ; je G ; test eax,eax ; je S ; mov dword ptr [eax],0x21 ; S: add dword ptr [ecx+4],4 ; pop ecx ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; lea edx,[esp+0Ch] ; push edx ; push eax ; call InsertGrow ; pop ecx ; ret 4
+-// Pushes the constant 0x21 onto the 4-byte-element retail vector passed on the stack (`ret 4`, no
+-// `this`): the value is a named stack local (it must be addressable for the reallocating
+-// insert's reference argument), stored in place when there is room, else handed to the insert
+-// @ 0x00440990 with the empty-tag temporary homed in the dead argument slot. The manifest label
+-// is propagated from an unrelated body; the function is named by its effect. One of 15 bodies.
++// CEnginePrimitive2DViewportManager::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x21) to the caller's type list
++// Leaf: ?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BE2280, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
++#include "engine/CEnginePrimitive2DViewportManager.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-void __stdcall CEnginePrimitive2DViewportManager_GetSupportedTypes(CRetailVector_dword* vector)
++void CEnginePrimitive2DViewportManager::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    long value = 0x21;
+-    vector->push_back(value);
++    types.Add(ENGINE_PRIMITIVE_2D_VIEWPORT);
+ }
+-// Stand-in (owner rule 2026-11-05): CEnginePrimitive2DViewportManager_GetSupportedTypes for CEnginePrimitive2DViewportManager::GetSupportedTypes; RTTI vtable slot ?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80.cpp b/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80.cpp
+index b910281fd2..fe31b6aa5c 100644
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80.cpp
+@@ -1,40 +1,24 @@
+-// CEnginePrimitiveManager2DParticleGroup::GetSupportedTypes(CRetailVector_dword& types) -- types.push_back(0x20) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE1A80, length 62 bytes.
+-// Callees: the reallocating insert @ 0x00440990. Shape: the same body as the landed PushBackConstant family (@ 0x00BBAC20 ...): the value is a named local (it must be
+-// addressable for the insert's reference argument), stored in place when there is room (`mov [eax],20h ; add [ecx+4],4`), else handed to the insert with the empty
+-// tag temporary homed in the dead argument slot; `this` is unused (`ret 4`).
++// CEnginePrimitiveManager2DParticleGroup::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x20) to the caller's type list
+ // Leaf: ?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+-// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManager2DParticleGroup); the local model
+-//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
+-//   CRetailVector_dword view; the model has no data members, so nothing moves.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BE1A80, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
++// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
++// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
++// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
++//   passed by const reference to the overflow call.
+ #include <new>
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
++#include "engine/CEnginePrimitiveTypeList.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_MANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_GETSUPPORTEDTYPES_DECL
++#include "engine/CEnginePrimitiveManager2DParticleGroup.h"
+ 
+-struct SScalarTag { SScalarTag() { } };
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
+-    void push_back(const long& value)
+-    {
+-        if (last != end) {
+-            new (last) long(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-
+-class CEnginePrimitiveTypeList;
+-class CEnginePrimitiveManager2DParticleGroup { public:
+-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
+-};
+-
+-void CEnginePrimitiveManager2DParticleGroup::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
++void CEnginePrimitiveManager2DParticleGroup::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+ {
+-    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
+-    long value = 0x20;
+-    types.push_back(value);
+-}
+\ No newline at end of file
++    types.Add(ENGINE_PRIMITIVE_2D_PARTICLE_GROUP);
++}

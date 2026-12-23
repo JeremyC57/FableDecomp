@@ -1,0 +1,16 @@
+old_symbol	target
+?CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00ba7770
+?CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00babf30
+?CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bacd10
+?CEnginePrimitiveManagerSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bb1600
+?CEnginePrimitiveManagerWeatherMask_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bb6be0
+?CEnginePrimitiveManagerDecal_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bbac20
+?CEnginePrimitiveManagerParticleGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bbcf30
+?CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bbea30
+?CEnginePrimitiveChangerManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bc5bc0
+?CEnginePrimitiveGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bc6540
+?CEnginePrimitiveManagerLines_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bc97c0
+?CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bca910
+?CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bcc7c0
+?CEnginePrimitiveManagerFlareSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00bce030
+?CEnginePrimitive2DViewportManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z	00be2280
