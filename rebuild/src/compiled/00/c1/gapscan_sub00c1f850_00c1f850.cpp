@@ -1,16 +1,11 @@
-// Leaf: ?GetMemberAddress_00c1f850@T@@QAEPAUSub@@XZ
-// Name: GetMemberAddress_00c1f850 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Address-of-member accessor (`lea`) at this+0x8. __fastcall this=ecx.
-#pragma pack(push,1)
-struct Sub { int dummy; };
-struct T {
-    char pad[0x8];
-    Sub field;
-    Sub* GetMemberAddress_00c1f850();
-};
-#pragma pack(pop)
-Sub* T::GetMemberAddress_00c1f850() { return &this->field; }
+// CKeyedRowItem::GetTable() -- the table of the item
+// Leaf: ?GetTable@CKeyedRowItem@@UAEPAVCItemTable@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F850, 4 bytes. Slot 5 of vtable 0x012B34BC, its only reference.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
+#include "libpk/CItem.h"
+
+CItemTable* CKeyedRowItem::GetTable()
+{
+    return &m_table;
+}

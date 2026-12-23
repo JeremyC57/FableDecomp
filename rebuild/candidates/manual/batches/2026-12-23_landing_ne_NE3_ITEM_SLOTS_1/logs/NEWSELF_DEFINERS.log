@@ -1,0 +1,55 @@
+orphan check: 51 symbols to census (--symbols)
+orphan check: 143 landed candidate objects
+orphan check: preprocessor cache 18 hits, 152 preprocessed, 18 hits repeated in full, 0 differ
+orphan check: symbol cache 140 hits (27 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ?Attach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedListItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedListItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedRowItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedRowItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedTableItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedTableItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedListItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedListItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedRowItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedRowItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedTableItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedTableItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CHashedListItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CHashedRowItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CHashedTableItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CKeyedListItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CKeyedRowItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CKeyedTableItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CNamedListItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CNamedRowItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CNamedTableItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CNamedListItem@@UAEABVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CNamedRowItem@@UAEABVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CNamedTableItem@@UAEABVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CHashedListItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CHashedRowItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CHashedTableItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CKeyedListItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CKeyedRowItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CKeyedTableItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CHashedListItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CHashedRowItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CHashedTableItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CKeyedListItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CKeyedRowItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CKeyedTableItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CNamedListItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CNamedRowItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CNamedTableItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

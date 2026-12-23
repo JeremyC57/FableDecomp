@@ -21,6 +21,18 @@
 // CItemTable is chunk 899's table interface (vtable 0x012B3444; slot 9 = CItemTable::Validate 0x00C348F0).
 #ifndef FABLE_LIBPK_CITEM_H
 #define FABLE_LIBPK_CITEM_H
+#ifdef FABLE_RETAIL_CITEM_ITEM_CLASSES              // kit NE3_ITEM_SLOTS_1: the nine item classes over the other three tables; needs the tables and CString
+#ifndef FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLES
+#endif
+#ifndef FABLE_RETAIL_CITEM_TABLE_CLASSES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#endif
+#ifndef FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#endif
+#include "engine/CString.h"
+#endif
 #include "libpk/PKCTRList.h"
 #ifdef FABLE_RETAIL_CNAMEDITEM_CTOR
 #include "engine/CString.h"
@@ -244,6 +256,7 @@ struct CKeyedItem : public CItem {            // vtable 0x012B3498 (key 1)
 };
 #endif
 
+#ifndef FABLE_RETAIL_CITEM_ITEM_CLASSES             // the spellings of before kit NE3_ITEM_SLOTS_1: no row uses them; they go when the constructors move here
 struct CVtable_012b34bc : public CItem {      // vtable 0x012B34BC (key 1)
     virtual void Validate();                        // slot 3
     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
@@ -261,6 +274,7 @@ struct CVtable_012b3504 : public CItem {      // vtable 0x012B3504 (key 1)
     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7
 };
+#endif
 
 #ifdef FABLE_RETAIL_CITEM_TABLES
 struct CHashedItem : public CItem {                 // vtable 0x012B3474, 0x10 bytes
@@ -295,6 +309,7 @@ struct CHashedItem : public CItem {           // vtable 0x012B3474 (key 2)
 };
 #endif
 
+#ifndef FABLE_RETAIL_CITEM_ITEM_CLASSES             // the spellings of before kit NE3_ITEM_SLOTS_1: no row uses them; they go when the constructors move here
 struct CPointerBase_00c1fcc0 : public CItem { // vtable 0x012B3528 (key 2)
     virtual void Validate();                        // slot 3
     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
@@ -312,6 +327,7 @@ struct CPointerBase_00c1fe00 : public CItem { // vtable 0x012B3570 (key 2)
     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7
 };
+#endif
 
 // key 3 (named) classes: derived from the key-2 ones, with their own slots 2 / 3 / 4 (chunk 899 landed their Validate).
 struct CNamedItem : public CHashedItem {                      // vtable 0x012B3600
@@ -329,6 +345,7 @@ struct CNamedItem : public CHashedItem {                      // vtable 0x012B36
     virtual void Validate();                        // slot 3: 0x00C202C0
 };
 
+#ifndef FABLE_RETAIL_CITEM_ITEM_CLASSES             // the spellings of before kit NE3_ITEM_SLOTS_1: no row uses them; they go when the constructors move here
 struct CIntelligentPointer_00c1fcc0 : public CPointerBase_00c1fcc0 {  // vtable 0x012B3594
     virtual void Validate();                        // slot 3: 0x00C1FD50
 };
@@ -340,6 +357,104 @@ struct CIntelligentPointer_00c1fd60 : public CPointerBase_00c1fd60 {  // vtable 
 struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable 0x012B35DC
     virtual void Validate();                        // slot 3: 0x00C1FE90
 };
+#endif
 
+#ifdef FABLE_RETAIL_CITEM_ITEM_CLASSES
+// The nine item classes over the other three tables. Descriptive: the kind of key (long id, name hash, name) and the table class of the item. A named item
+// derives from the hashed one with the same table, so it keeps slots 0, 1, 5, 6 and 7. Slot 8, the deleting destructor, is not named here yet.
+struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 bytes; key kind 1
+    virtual void* GetKey();                                 // slot 1: 0x00C1F840
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1F830
+    virtual void Validate();                                // slot 3: 0x00C1F870
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F860
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1F850
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1F880
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1F890
+    long m_key;                                             // +0x04
+    CSingleRowTable m_table;                                // +0x08: one row with any number of entries
+};
+
+struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 bytes; key kind 1
+    virtual void* GetKey();                                 // slot 1: 0x00C1F900
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1F8F0
+    virtual void Validate();                                // slot 3: 0x00C1F930
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F920
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1F910
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1F940
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1F950
+    long m_key;                                             // +0x04
+    CEntryList m_table;                                     // +0x08: rows with one entry each
+};
+
+struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 bytes; key kind 1
+    virtual void* GetKey();                                 // slot 1: 0x00C1F9C0
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1F9B0
+    virtual void Validate();                                // slot 3: 0x00C1F9F0
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1F9E0
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1F9D0
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1FA00
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1FA10
+    long m_key;                                             // +0x04
+    CRowTable m_table;                                      // +0x08: rows with any number of entries
+};
+
+struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 bytes; key kind 2
+    virtual void* GetKey();                                 // slot 1: 0x00C1FA80
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1FA70
+    virtual void Validate();                                // slot 3: 0x00C1FAB0
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FAA0
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1FA90
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1FAC0
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1FAE0
+    unsigned long m_hash;                                   // +0x04
+    CSingleRowTable m_table;                                // +0x08: one row with any number of entries
+};
+
+struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 bytes; key kind 2
+    virtual void* GetKey();                                 // slot 1: 0x00C1FB60
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1FB50
+    virtual void Validate();                                // slot 3: 0x00C1FB90
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FB80
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1FB70
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1FBA0
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1FBC0
+    unsigned long m_hash;                                   // +0x04
+    CEntryList m_table;                                     // +0x08: rows with one entry each
+};
+
+struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 bytes; key kind 2
+    virtual void* GetKey();                                 // slot 1: 0x00C1FC40
+    virtual const void* GetKey() const;                     // slot 0: 0x00C1FC30
+    virtual void Validate();                                // slot 3: 0x00C1FC70
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FC60
+    virtual CItemTable* GetTable();                         // slot 5: 0x00C1FC50
+    virtual void Attach(CItemDispatcher* dispatcher);       // slot 6: 0x00C1FC80
+    virtual void Detach(CItemDispatcher* dispatcher);       // slot 7: 0x00C1FCA0
+    unsigned long m_hash;                                   // +0x04
+    CRowTable m_table;                                      // +0x08: rows with any number of entries
+};
+
+struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c bytes; key kind 3
+    virtual const CString& GetName();                       // slot 2: 0x00C1FD40
+    virtual void Validate();                                // slot 3: 0x00C1FD50
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FD30
+    CString m_name;                                         // +0x18
+};
+
+struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c bytes; key kind 3
+    virtual const CString& GetName();                       // slot 2: 0x00C1FDE0
+    virtual void Validate();                                // slot 3: 0x00C1FDF0
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FDD0
+    CString m_name;                                         // +0x18
+};
+
+struct CNamedTableItem : public CHashedTableItem {  // vtable 0x012B35DC, 0x1c bytes; key kind 3
+    virtual const CString& GetName();                       // slot 2: 0x00C1FE80
+    virtual void Validate();                                // slot 3: 0x00C1FE90
+    virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FE70
+    CString m_name;                                         // +0x18
+};
+
+#endif
 #endif
 #endif

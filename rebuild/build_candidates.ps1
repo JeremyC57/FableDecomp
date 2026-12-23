@@ -106879,210 +106879,210 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f830'
-        Module = '_gapscan'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/gapscan_sub00c1f830_00c1f830.cpp'
         TestSource = '00/c1/gapscan_sub00c1f830_00c1f830_test.cpp'
         PassPattern = 'PASS_00c1f830'
     }
     [pscustomobject]@{
         Address = '00c1f840'
-        Module = '_gapscan'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/gapscan_sub00c1f840_00c1f840.cpp'
         TestSource = '00/c1/gapscan_sub00c1f840_00c1f840_test.cpp'
         PassPattern = 'PASS_00c1f840'
     }
     [pscustomobject]@{
         Address = '00c1f850'
-        Module = '_gapscan'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/gapscan_sub00c1f850_00c1f850.cpp'
         TestSource = '00/c1/gapscan_sub00c1f850_00c1f850_test.cpp'
         PassPattern = 'PASS_00c1f850'
     }
     [pscustomobject]@{
         Address = '00c1f860'
-        Module = '_gapscan'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/gapscan_sub00c1f860_00c1f860.cpp'
         TestSource = '00/c1/gapscan_sub00c1f860_00c1f860_test.cpp'
         PassPattern = 'PASS_00c1f860'
     }
     [pscustomobject]@{
         Address = '00c1f8f0'
-        Module = '_gapscan'
+        Module = 'CKeyedListItem'
         Source = '00/c1/gapscan_sub00c1f8f0_00c1f8f0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f8f0_00c1f8f0_test.cpp'
         PassPattern = 'PASS_00c1f8f0'
     }
     [pscustomobject]@{
         Address = '00c1f900'
-        Module = '_gapscan'
+        Module = 'CKeyedListItem'
         Source = '00/c1/gapscan_sub00c1f900_00c1f900.cpp'
         TestSource = '00/c1/gapscan_sub00c1f900_00c1f900_test.cpp'
         PassPattern = 'PASS_00c1f900'
     }
     [pscustomobject]@{
         Address = '00c1f910'
-        Module = '_gapscan'
+        Module = 'CKeyedListItem'
         Source = '00/c1/gapscan_sub00c1f910_00c1f910.cpp'
         TestSource = '00/c1/gapscan_sub00c1f910_00c1f910_test.cpp'
         PassPattern = 'PASS_00c1f910'
     }
     [pscustomobject]@{
         Address = '00c1f920'
-        Module = '_gapscan'
+        Module = 'CKeyedListItem'
         Source = '00/c1/gapscan_sub00c1f920_00c1f920.cpp'
         TestSource = '00/c1/gapscan_sub00c1f920_00c1f920_test.cpp'
         PassPattern = 'PASS_00c1f920'
     }
     [pscustomobject]@{
         Address = '00c1f9b0'
-        Module = '_gapscan'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/gapscan_sub00c1f9b0_00c1f9b0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f9b0_00c1f9b0_test.cpp'
         PassPattern = 'PASS_00c1f9b0'
     }
     [pscustomobject]@{
         Address = '00c1f9c0'
-        Module = '_gapscan'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/gapscan_sub00c1f9c0_00c1f9c0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f9c0_00c1f9c0_test.cpp'
         PassPattern = 'PASS_00c1f9c0'
     }
     [pscustomobject]@{
         Address = '00c1f9d0'
-        Module = '_gapscan'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/gapscan_sub00c1f9d0_00c1f9d0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f9d0_00c1f9d0_test.cpp'
         PassPattern = 'PASS_00c1f9d0'
     }
     [pscustomobject]@{
         Address = '00c1f9e0'
-        Module = '_gapscan'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/gapscan_sub00c1f9e0_00c1f9e0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f9e0_00c1f9e0_test.cpp'
         PassPattern = 'PASS_00c1f9e0'
     }
     [pscustomobject]@{
         Address = '00c1fa70'
-        Module = '_gapscan'
+        Module = 'CHashedRowItem'
         Source = '00/c1/gapscan_sub00c1fa70_00c1fa70.cpp'
         TestSource = '00/c1/gapscan_sub00c1fa70_00c1fa70_test.cpp'
         PassPattern = 'PASS_00c1fa70'
     }
     [pscustomobject]@{
         Address = '00c1fa80'
-        Module = '_gapscan'
+        Module = 'CHashedRowItem'
         Source = '00/c1/gapscan_sub00c1fa80_00c1fa80.cpp'
         TestSource = '00/c1/gapscan_sub00c1fa80_00c1fa80_test.cpp'
         PassPattern = 'PASS_00c1fa80'
     }
     [pscustomobject]@{
         Address = '00c1fa90'
-        Module = '_gapscan'
+        Module = 'CHashedRowItem'
         Source = '00/c1/gapscan_sub00c1fa90_00c1fa90.cpp'
         TestSource = '00/c1/gapscan_sub00c1fa90_00c1fa90_test.cpp'
         PassPattern = 'PASS_00c1fa90'
     }
     [pscustomobject]@{
         Address = '00c1faa0'
-        Module = '_gapscan'
+        Module = 'CHashedRowItem'
         Source = '00/c1/gapscan_sub00c1faa0_00c1faa0.cpp'
         TestSource = '00/c1/gapscan_sub00c1faa0_00c1faa0_test.cpp'
         PassPattern = 'PASS_00c1faa0'
     }
     [pscustomobject]@{
         Address = '00c1fb50'
-        Module = '_gapscan'
+        Module = 'CHashedListItem'
         Source = '00/c1/gapscan_sub00c1fb50_00c1fb50.cpp'
         TestSource = '00/c1/gapscan_sub00c1fb50_00c1fb50_test.cpp'
         PassPattern = 'PASS_00c1fb50'
     }
     [pscustomobject]@{
         Address = '00c1fb60'
-        Module = '_gapscan'
+        Module = 'CHashedListItem'
         Source = '00/c1/gapscan_sub00c1fb60_00c1fb60.cpp'
         TestSource = '00/c1/gapscan_sub00c1fb60_00c1fb60_test.cpp'
         PassPattern = 'PASS_00c1fb60'
     }
     [pscustomobject]@{
         Address = '00c1fb70'
-        Module = '_gapscan'
+        Module = 'CHashedListItem'
         Source = '00/c1/gapscan_sub00c1fb70_00c1fb70.cpp'
         TestSource = '00/c1/gapscan_sub00c1fb70_00c1fb70_test.cpp'
         PassPattern = 'PASS_00c1fb70'
     }
     [pscustomobject]@{
         Address = '00c1fb80'
-        Module = '_gapscan'
+        Module = 'CHashedListItem'
         Source = '00/c1/gapscan_sub00c1fb80_00c1fb80.cpp'
         TestSource = '00/c1/gapscan_sub00c1fb80_00c1fb80_test.cpp'
         PassPattern = 'PASS_00c1fb80'
     }
     [pscustomobject]@{
         Address = '00c1fc30'
-        Module = '_gapscan'
+        Module = 'CHashedTableItem'
         Source = '00/c1/gapscan_sub00c1fc30_00c1fc30.cpp'
         TestSource = '00/c1/gapscan_sub00c1fc30_00c1fc30_test.cpp'
         PassPattern = 'PASS_00c1fc30'
     }
     [pscustomobject]@{
         Address = '00c1fc40'
-        Module = '_gapscan'
+        Module = 'CHashedTableItem'
         Source = '00/c1/gapscan_sub00c1fc40_00c1fc40.cpp'
         TestSource = '00/c1/gapscan_sub00c1fc40_00c1fc40_test.cpp'
         PassPattern = 'PASS_00c1fc40'
     }
     [pscustomobject]@{
         Address = '00c1fc50'
-        Module = '_gapscan'
+        Module = 'CHashedTableItem'
         Source = '00/c1/gapscan_sub00c1fc50_00c1fc50.cpp'
         TestSource = '00/c1/gapscan_sub00c1fc50_00c1fc50_test.cpp'
         PassPattern = 'PASS_00c1fc50'
     }
     [pscustomobject]@{
         Address = '00c1fc60'
-        Module = '_gapscan'
+        Module = 'CHashedTableItem'
         Source = '00/c1/gapscan_sub00c1fc60_00c1fc60.cpp'
         TestSource = '00/c1/gapscan_sub00c1fc60_00c1fc60_test.cpp'
         PassPattern = 'PASS_00c1fc60'
     }
     [pscustomobject]@{
         Address = '00c1fd30'
-        Module = '_gapscan'
+        Module = 'CNamedRowItem'
         Source = '00/c1/gapscan_sub00c1fd30_00c1fd30.cpp'
         TestSource = '00/c1/gapscan_sub00c1fd30_00c1fd30_test.cpp'
         PassPattern = 'PASS_00c1fd30'
     }
     [pscustomobject]@{
         Address = '00c1fd40'
-        Module = '_gapscan'
+        Module = 'CNamedRowItem'
         Source = '00/c1/gapscan_sub00c1fd40_00c1fd40.cpp'
         TestSource = '00/c1/gapscan_sub00c1fd40_00c1fd40_test.cpp'
         PassPattern = 'PASS_00c1fd40'
     }
     [pscustomobject]@{
         Address = '00c1fdd0'
-        Module = '_gapscan'
+        Module = 'CNamedListItem'
         Source = '00/c1/gapscan_sub00c1fdd0_00c1fdd0.cpp'
         TestSource = '00/c1/gapscan_sub00c1fdd0_00c1fdd0_test.cpp'
         PassPattern = 'PASS_00c1fdd0'
     }
     [pscustomobject]@{
         Address = '00c1fde0'
-        Module = '_gapscan'
+        Module = 'CNamedListItem'
         Source = '00/c1/gapscan_sub00c1fde0_00c1fde0.cpp'
         TestSource = '00/c1/gapscan_sub00c1fde0_00c1fde0_test.cpp'
         PassPattern = 'PASS_00c1fde0'
     }
     [pscustomobject]@{
         Address = '00c1fe70'
-        Module = '_gapscan'
+        Module = 'CNamedTableItem'
         Source = '00/c1/gapscan_sub00c1fe70_00c1fe70.cpp'
         TestSource = '00/c1/gapscan_sub00c1fe70_00c1fe70_test.cpp'
         PassPattern = 'PASS_00c1fe70'
     }
     [pscustomobject]@{
         Address = '00c1fe80'
-        Module = '_gapscan'
+        Module = 'CNamedTableItem'
         Source = '00/c1/gapscan_sub00c1fe80_00c1fe80.cpp'
         TestSource = '00/c1/gapscan_sub00c1fe80_00c1fe80_test.cpp'
         PassPattern = 'PASS_00c1fe80'
@@ -389601,21 +389601,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fd50'
-        Module = 'CIntelligentPointer_00c1fcc0'
+        Module = 'CNamedRowItem'
         Source = '00/c1/CIntelligentPointer00c1fcc0_Validate_00c1fd50.cpp'
         TestSource = '00/c1/CIntelligentPointer00c1fcc0_Validate_00c1fd50_test.cpp'
         PassPattern = '00c1fd50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fdf0'
-        Module = 'CIntelligentPointer_00c1fd60'
+        Module = 'CNamedListItem'
         Source = '00/c1/CIntelligentPointer00c1fd60_Validate_00c1fdf0.cpp'
         TestSource = '00/c1/CIntelligentPointer00c1fd60_Validate_00c1fdf0_test.cpp'
         PassPattern = '00c1fdf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fe90'
-        Module = 'CIntelligentPointer_00c1fe00'
+        Module = 'CNamedTableItem'
         Source = '00/c1/CIntelligentPointer00c1fe00_Validate_00c1fe90.cpp'
         TestSource = '00/c1/CIntelligentPointer00c1fe00_Validate_00c1fe90_test.cpp'
         PassPattern = '00c1fe90_TEST PASS'
@@ -390132,126 +390132,126 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f870'
-        Module = 'CVtable_012b34bc'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/CVtable012b34bc_Validate_00c1f870.cpp'
         TestSource = '00/c1/CVtable012b34bc_Validate_00c1f870_test.cpp'
         PassPattern = '00c1f870_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f880'
-        Module = 'CVtable_012b34bc'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/CVtable012b34bc_Attach_00c1f880.cpp'
         TestSource = '00/c1/CVtable012b34bc_Attach_00c1f880_test.cpp'
         PassPattern = '00c1f880_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f890'
-        Module = 'CVtable_012b34bc'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/CVtable012b34bc_Detach_00c1f890.cpp'
         TestSource = '00/c1/CVtable012b34bc_Detach_00c1f890_test.cpp'
         PassPattern = '00c1f890_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f930'
-        Module = 'CVtable_012b34e0'
+        Module = 'CKeyedListItem'
         Source = '00/c1/CVtable012b34e0_Validate_00c1f930.cpp'
         TestSource = '00/c1/CVtable012b34e0_Validate_00c1f930_test.cpp'
         PassPattern = '00c1f930_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f940'
-        Module = 'CVtable_012b34e0'
+        Module = 'CKeyedListItem'
         Source = '00/c1/CVtable012b34e0_Attach_00c1f940.cpp'
         TestSource = '00/c1/CVtable012b34e0_Attach_00c1f940_test.cpp'
         PassPattern = '00c1f940_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f950'
-        Module = 'CVtable_012b34e0'
+        Module = 'CKeyedListItem'
         Source = '00/c1/CVtable012b34e0_Detach_00c1f950.cpp'
         TestSource = '00/c1/CVtable012b34e0_Detach_00c1f950_test.cpp'
         PassPattern = '00c1f950_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f9f0'
-        Module = 'CVtable_012b3504'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/CVtable012b3504_Validate_00c1f9f0.cpp'
         TestSource = '00/c1/CVtable012b3504_Validate_00c1f9f0_test.cpp'
         PassPattern = '00c1f9f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fa00'
-        Module = 'CVtable_012b3504'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/CVtable012b3504_Attach_00c1fa00.cpp'
         TestSource = '00/c1/CVtable012b3504_Attach_00c1fa00_test.cpp'
         PassPattern = '00c1fa00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fa10'
-        Module = 'CVtable_012b3504'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/CVtable012b3504_Detach_00c1fa10.cpp'
         TestSource = '00/c1/CVtable012b3504_Detach_00c1fa10_test.cpp'
         PassPattern = '00c1fa10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fab0'
-        Module = 'CPointerBase_00c1fcc0'
+        Module = 'CHashedRowItem'
         Source = '00/c1/CPointerBase00c1fcc0_Validate_00c1fab0.cpp'
         TestSource = '00/c1/CPointerBase00c1fcc0_Validate_00c1fab0_test.cpp'
         PassPattern = '00c1fab0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fac0'
-        Module = 'CPointerBase_00c1fcc0'
+        Module = 'CHashedRowItem'
         Source = '00/c1/CPointerBase00c1fcc0_Attach_00c1fac0.cpp'
         TestSource = '00/c1/CPointerBase00c1fcc0_Attach_00c1fac0_test.cpp'
         PassPattern = '00c1fac0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fae0'
-        Module = 'CPointerBase_00c1fcc0'
+        Module = 'CHashedRowItem'
         Source = '00/c1/CPointerBase00c1fcc0_Detach_00c1fae0.cpp'
         TestSource = '00/c1/CPointerBase00c1fcc0_Detach_00c1fae0_test.cpp'
         PassPattern = '00c1fae0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fb90'
-        Module = 'CPointerBase_00c1fd60'
+        Module = 'CHashedListItem'
         Source = '00/c1/CPointerBase00c1fd60_Validate_00c1fb90.cpp'
         TestSource = '00/c1/CPointerBase00c1fd60_Validate_00c1fb90_test.cpp'
         PassPattern = '00c1fb90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fba0'
-        Module = 'CPointerBase_00c1fd60'
+        Module = 'CHashedListItem'
         Source = '00/c1/CPointerBase00c1fd60_Attach_00c1fba0.cpp'
         TestSource = '00/c1/CPointerBase00c1fd60_Attach_00c1fba0_test.cpp'
         PassPattern = '00c1fba0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fbc0'
-        Module = 'CPointerBase_00c1fd60'
+        Module = 'CHashedListItem'
         Source = '00/c1/CPointerBase00c1fd60_Detach_00c1fbc0.cpp'
         TestSource = '00/c1/CPointerBase00c1fd60_Detach_00c1fbc0_test.cpp'
         PassPattern = '00c1fbc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fc70'
-        Module = 'CPointerBase_00c1fe00'
+        Module = 'CHashedTableItem'
         Source = '00/c1/CPointerBase00c1fe00_Validate_00c1fc70.cpp'
         TestSource = '00/c1/CPointerBase00c1fe00_Validate_00c1fc70_test.cpp'
         PassPattern = '00c1fc70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fc80'
-        Module = 'CPointerBase_00c1fe00'
+        Module = 'CHashedTableItem'
         Source = '00/c1/CPointerBase00c1fe00_Attach_00c1fc80.cpp'
         TestSource = '00/c1/CPointerBase00c1fe00_Attach_00c1fc80_test.cpp'
         PassPattern = '00c1fc80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1fca0'
-        Module = 'CPointerBase_00c1fe00'
+        Module = 'CHashedTableItem'
         Source = '00/c1/CPointerBase00c1fe00_Detach_00c1fca0.cpp'
         TestSource = '00/c1/CPointerBase00c1fe00_Detach_00c1fca0_test.cpp'
         PassPattern = '00c1fca0_TEST PASS'

@@ -1,15 +1,12 @@
-// CPointerBase_00c1fcc0::Attach(CItemDispatcher* dispatcher) -- add the item to the dispatcher's name-hash index (+0x10): its Add (list slot 9)
-// Leaf: ?Attach@CPointerBase_00c1fcc0@@UAEXPAUCItemDispatcher@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FAC0, 19 bytes, thiscall, `ret 4` in the callee: `mov eax, [esp+4] ; mov edx, [eax+0x10] ; add eax, 0x10 ; mov [esp+4], ecx ; mov ecx, eax ; jmp [edx+0x24]`;
-//   a new function start exposed by splitting the gap-scan row 0x00C1FAB0.
-// Identity (descriptive; libpk has no PDB or RTTI): slot 6 of CPointerBase_00c1fcc0's vtable 0x012B3528 (cell 0x012B3540) (inherited by CIntelligentPointer_00c1fcc0 0x012B3594, cell 0x012B35AC); the class name is chunk 899 (base of CIntelligentPointer_00c1fcc0; ctor 0x00C1FA20);
-//   factory type code 0x20102 (CFactory::Create 0x00C1EFC0: key kind 2 = name-hash, table member ctor 0x00C34AA0 at +8). The family, its
-//   slot map and the dispatcher model are in libpk/CItem.h.
-// Callee: PKCTRList<CItem>::Add (list slot 9, +0x24) on the dispatcher's name-hash index (+0x10).
-// Shape: `dispatcher->m_names.Add(this)`: VC7.1 calls a member object's virtual through its vtable (no devirtualisation), reuses the dead argument slot for `this` and tail-jumps.
+// CHashedRowItem::Attach(CItemDispatcher* dispatcher) -- add the item to the dispatcher's name-hash index
+// Leaf: ?Attach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FAC0, 19 bytes. Slot 6 of vtable 0x012B3528, which CNamedRowItem (0x012B3594) inherits.
+// Callee: PKCTRList<CItem>::Add (slot 9) of the index at +0x10, a tail call.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
 #include "libpk/CItem.h"
 
-void CPointerBase_00c1fcc0::Attach(CItemDispatcher* dispatcher)
+void CHashedRowItem::Attach(CItemDispatcher* dispatcher)
 {
     dispatcher->m_names.Add(this);
 }

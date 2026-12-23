@@ -1,37 +1,15 @@
-// Behaviour test for CIntelligentPointer_00c1fd60::Validate @ 0x00C1FDF0: the item asks itself for its table (slot 5), then validates that table.
+// Behaviour test for CNamedListItem::Validate (0x00C1FDF0); runs the row's own code: slot 5 of the item is asked for the table, slot 9 of that table is called once, and no other slot.
+#include "../src/compiled/00/c1/CIntelligentPointer00c1fd60_Validate_00c1fdf0.cpp"      // the row's own code
 #include <cstdio>
-static int g_order = 0, g_getTable = 0, g_validate = 0;
-class CItemTable {
-public:
-    virtual unsigned long GetType() { return 0; }
-    virtual long v01() { return -1; }
-    virtual long v02() { return -1; }
-    virtual void v03() { } virtual void v04() { } virtual void v05() { } virtual void v06() { } virtual void v07() { } virtual void v08() { }
-    virtual void Validate() { g_validate = ++g_order; }
-};
-static CItemTable g_table;
-struct CPointerBase_00c1fd60 {
-    virtual void* v00() { return 0; }
-    virtual void* v01() { return 0; }
-    virtual const void* GetKey() { return 0; }
-    virtual void Validate() { }
-    virtual unsigned long GetKeyType() { return 2; }
-    virtual CItemTable* GetTable() { g_getTable = ++g_order; return &g_table; }
-    virtual ~CPointerBase_00c1fd60() { }
-};
-struct CIntelligentPointer_00c1fd60 : public CPointerBase_00c1fd60 {
-    virtual void Validate();
-};
-void CIntelligentPointer_00c1fd60::Validate()
-{
-    GetTable()->Validate();
-}
+#define CHECK(x) if (!(x)) { std::printf("00c1fdf0 FAIL: %s\n", #x); return 1; }
+static int g_others, g_asked, g_validated; static void* g_item; static void* g_table;
+struct STable { virtual void S0() { ++g_others; } virtual void S1() { ++g_others; } virtual void S2() { ++g_others; } virtual void S3() { ++g_others; } virtual void S4() { ++g_others; } virtual void S5() { ++g_others; } virtual void S6() { ++g_others; } virtual void S7() { ++g_others; } virtual void S8() { ++g_others; } virtual void S9() { ++g_validated; g_table = this; } virtual void S10() { ++g_others; } virtual void S11() { ++g_others; } };
+struct SItem { STable* table; virtual void S0() { ++g_others; } virtual void S1() { ++g_others; } virtual void S2() { ++g_others; } virtual void S3() { ++g_others; } virtual void S4() { ++g_others; } virtual STable* S5() { ++g_asked; g_item = this; return table; } virtual void S6() { ++g_others; } virtual void S7() { ++g_others; } virtual void S8() { ++g_others; } };
 int main()
 {
-    CIntelligentPointer_00c1fd60 item;
-    CPointerBase_00c1fd60* p = &item;
-    p->Validate();
-    if (g_getTable != 1 || g_validate != 2) { std::printf("00c1fdf0_TEST FAIL\n"); return 1; }
+    STable table; SItem item; item.table = &table;
+    reinterpret_cast<CNamedListItem*>(&item)->CNamedListItem::Validate();
+    CHECK(g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0);
     std::printf("00c1fdf0_TEST PASS\n");
     return 0;
 }

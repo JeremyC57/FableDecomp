@@ -1,51 +1,14 @@
-// Behaviour test for 0x00c1fa10 CVtable_012b3504::Detach: removes the item from the id-keyed list only
-// Self-contained: recording fakes stand in for the item table and the dispatcher's lists.
-#include <stdio.h>
-
-struct CItem;
-class CItemTable {
-public:
-    int validated;
-    CItemTable() : validated(0) { }
-    virtual ~CItemTable() { }
-    virtual void Validate() { ++validated; }
-};
-
-class CItemList {                                // recording fake of the PKCTRList<CItem> slots 8 / 9
-public:
-    int last; CItem* item;
-    CItemList() : last(-1), item(0) { }
-    virtual ~CItemList() { }
-    virtual void Remove(CItem* p) { last = 8; item = p; }
-    virtual void Add(CItem* p) { last = 9; item = p; }
-};
-
-struct CItemDispatcher : public CItemList {      // the id-keyed list (+0) and the name-hash index
-    CItemList m_names;
-};
-
-struct CItem {
-    CItemTable* m_pTable;
-    explicit CItem(CItemTable* table) : m_pTable(table) { }
-    virtual ~CItem() { }
-    virtual CItemTable* GetTable() { return m_pTable; }
-    virtual void Detach(CItemDispatcher* dispatcher);
-};
-
-void CItem::Detach(CItemDispatcher* dispatcher)
-{
-    dispatcher->Remove(this);
-}
-
-typedef CItem Item;
-
+// Behaviour test for CKeyedTableItem::Detach (0x00C1FA10); runs the row's own code: the item is taken out of the dispatcher's own list and nothing else is called.
+#include "../src/compiled/00/c1/CVtable012b3504_Detach_00c1fa10.cpp"      // the row's own code
+#include <cstdio>
+#define CHECK(x) if (!(x)) { std::printf("00c1fa10 FAIL: %s\n", #x); return 1; }
+static int g_others, g_calls; static void* g_list; static void* g_item;
+struct SList { virtual void S0() { ++g_others; } virtual void S1() { ++g_others; } virtual void S2() { ++g_others; } virtual void S3() { ++g_others; } virtual void S4() { ++g_others; } virtual void S5() { ++g_others; } virtual void S6() { ++g_others; } virtual void S7() { ++g_others; } virtual void S8(void* item) { ++g_calls; g_list = this; g_item = item; } virtual void S9() { ++g_others; } virtual void S10() { ++g_others; } virtual void S11() { ++g_others; } virtual void S12() { ++g_others; } virtual void S13() { ++g_others; } virtual void S14() { ++g_others; } virtual void S15() { ++g_others; } long rest[3]; };
 int main()
 {
-    int ok = 1;
-    CItemTable table; Item item(&table); CItemDispatcher d;
-    item.Detach(&d);
-    if (d.last != 8 || d.item != &item || d.m_names.last != -1) ok = 0;
-    if (!ok) { printf("00c1fa10_TEST FAIL\n"); return 1; }
-    printf("00c1fa10_TEST PASS\n");
+    static SList lists[2]; static long item[8]; CHECK(sizeof(SList) == 0x10);
+    reinterpret_cast<CKeyedTableItem*>(item)->CKeyedTableItem::Detach(reinterpret_cast<CItemDispatcher*>(lists));
+    CHECK(g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0);
+    std::printf("00c1fa10_TEST PASS\n");
     return 0;
 }

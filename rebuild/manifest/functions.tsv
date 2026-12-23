@@ -44637,65 +44637,65 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1f7c0	Attach	CKeyedItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1f7d0	Detach	CKeyedItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1f7e0	CVtable_012b34bc	CVtable_012b34bc	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1f830	sub_00c1f830	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f840	sub_00c1f840	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f850	sub_00c1f850	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f860	sub_00c1f860	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f870	sub_00c1f870	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1f880	Attach	CVtable_012b34bc	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1f890	Detach	CVtable_012b34bc	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1f830	GetKey	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f840	GetKey	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f850	GetTable	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f860	GetKeyType	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f870	Validate	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f880	Attach	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1f890	Detach	CKeyedRowItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1f8a0	CVtable_012b34e0	CVtable_012b34e0	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1f8f0	sub_00c1f8f0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f900	sub_00c1f900	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f910	sub_00c1f910	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f920	sub_00c1f920	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f930	sub_00c1f930	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1f940	Attach	CVtable_012b34e0	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1f950	Detach	CVtable_012b34e0	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1f8f0	GetKey	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f900	GetKey	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f910	GetTable	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f920	GetKeyType	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f930	Validate	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f940	Attach	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1f950	Detach	CKeyedListItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1f960	CVtable_012b3504	CVtable_012b3504	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1f9b0	sub_00c1f9b0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f9c0	sub_00c1f9c0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f9d0	sub_00c1f9d0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f9e0	sub_00c1f9e0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1f9f0	sub_00c1f9f0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1fa00	Attach	CVtable_012b3504	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1fa10	Detach	CVtable_012b3504	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1f9b0	GetKey	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f9c0	GetKey	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f9d0	GetTable	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f9e0	GetKeyType	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1f9f0	Validate	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fa00	Attach	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fa10	Detach	CKeyedTableItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1fa20	CVtable_012b3528	CVtable_012b3528	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1fa70	sub_00c1fa70	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fa80	sub_00c1fa80	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fa90	sub_00c1fa90	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1faa0	sub_00c1faa0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fab0	sub_00c1fab0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1fac0	Attach	CPointerBase_00c1fcc0	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1fae0	Detach	CPointerBase_00c1fcc0	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fa70	GetKey	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fa80	GetKey	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fa90	GetTable	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1faa0	GetKeyType	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fab0	Validate	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fac0	Attach	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fae0	Detach	CHashedRowItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1fb00	CVtable_012b354c	CVtable_012b354c	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1fb50	sub_00c1fb50	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fb60	sub_00c1fb60	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fb70	sub_00c1fb70	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fb80	sub_00c1fb80	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fb90	sub_00c1fb90	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1fba0	Attach	CPointerBase_00c1fd60	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1fbc0	Detach	CPointerBase_00c1fd60	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fb50	GetKey	CHashedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fb60	GetKey	CHashedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fb70	GetTable	CHashedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fb80	GetKeyType	CHashedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fb90	Validate	CHashedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fba0	Attach	CHashedListItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fbc0	Detach	CHashedListItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1fbe0	CVtable_012b3570	CVtable_012b3570	__thiscall	undefined	3	CCreatureAction_UnsheatheWeapons *,CThingCreatureBase *,EUnsheatheWeaponType	0	yes	accepted									
-00c1fc30	sub_00c1fc30	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fc40	sub_00c1fc40	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fc50	sub_00c1fc50	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fc60	sub_00c1fc60	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fc70	sub_00c1fc70	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c1fc80	Attach	CPointerBase_00c1fe00	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
-00c1fca0	Detach	CPointerBase_00c1fe00	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fc30	GetKey	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fc40	GetKey	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fc50	GetTable	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fc60	GetKeyType	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fc70	Validate	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fc80	Attach	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
+00c1fca0	Detach	CHashedTableItem	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c1fcc0	CIntelligentPointer_00c1fcc0	_unattributed	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
-00c1fd30	sub_00c1fd30	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fd40	sub_00c1fd40	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fd50	sub_00c1fd50	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c1fd30	GetKeyType	CNamedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fd40	GetName	CNamedRowItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fd50	Validate	CNamedRowItem	unknown	undefined	0		0			discovered	gapscan							
 00c1fd60	CIntelligentPointer_00c1fd60	_unattributed	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
-00c1fdd0	sub_00c1fdd0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fde0	sub_00c1fde0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fdf0	sub_00c1fdf0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c1fdd0	GetKeyType	CNamedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fde0	GetName	CNamedListItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fdf0	Validate	CNamedListItem	unknown	undefined	0		0			discovered	gapscan							
 00c1fe00	CIntelligentPointer_00c1fe00	_unattributed	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
-00c1fe70	sub_00c1fe70	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fe80	sub_00c1fe80	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1fe90	sub_00c1fe90	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c1fe70	GetKeyType	CNamedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fe80	GetName	CNamedTableItem	unknown	undefined	0		0			discovered	gapscan							
+00c1fe90	Validate	CNamedTableItem	unknown	undefined	0		0			discovered	gapscan							
 00c1fea0	CVtable_012b3420	CVtable_012b3420	__thiscall	undefined	1	CRoughFrameCounter *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp
 00c1feb0	`scalar deleting destructor'	CVtable_012b3474	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp
 00c1fed0	`scalar deleting destructor'	CVtable_012b3498	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp

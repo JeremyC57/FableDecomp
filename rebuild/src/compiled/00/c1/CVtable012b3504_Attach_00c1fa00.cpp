@@ -1,15 +1,12 @@
-// CVtable_012b3504::Attach(CItemDispatcher* dispatcher) -- add the item to the dispatcher's own id-keyed list (+0): its Add (list slot 9)
-// Leaf: ?Attach@CVtable_012b3504@@UAEXPAUCItemDispatcher@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FA00, 15 bytes, thiscall, `ret 4` in the callee: `mov eax, ecx ; mov ecx, [esp+4] ; mov edx, [ecx] ; mov [esp+4], eax ; jmp [edx+0x24]`;
-//   a new function start exposed by splitting the gap-scan row 0x00C1F9F0.
-// Identity (descriptive; libpk has no PDB or RTTI): slot 6 of CVtable_012b3504's vtable 0x012B3504 (cell 0x012B351C); the class name is the landed ctor CVtable_012b3504::CVtable_012b3504 0x00C1F960;
-//   factory type code 0x20201 (CFactory::Create 0x00C1EFC0: key kind 1 = long-id, table member ctor 0x00C34DD0 at +8). The family, its
-//   slot map and the dispatcher model are in libpk/CItem.h.
-// Callee: PKCTRList<CItem>::Add (list slot 9, +0x24) on the dispatcher's own id-keyed list (+0).
-// Shape: `dispatcher->Add(this)` on the dispatcher's primary list: VC7.1 moves `this` into the argument slot it no longer needs (`mov [esp+4],eax`) and tail-jumps the list's virtual.
+// CKeyedTableItem::Attach(CItemDispatcher* dispatcher) -- add the item to the dispatcher's own list of long ids
+// Leaf: ?Attach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FA00, 15 bytes. Slot 6 of vtable 0x012B3504, its only reference.
+// Callee: PKCTRList<CItem>::Add (slot 9) of the dispatcher itself, a tail call.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
 #include "libpk/CItem.h"
 
-void CVtable_012b3504::Attach(CItemDispatcher* dispatcher)
+void CKeyedTableItem::Attach(CItemDispatcher* dispatcher)
 {
     dispatcher->Add(this);
 }

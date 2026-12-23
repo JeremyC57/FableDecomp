@@ -1,51 +1,15 @@
-// Behaviour test for 0x00c1f930 CVtable_012b34e0::Validate: validates the table member once per call
-// Self-contained: recording fakes stand in for the item table and the dispatcher's lists.
-#include <stdio.h>
-
-struct CItem;
-class CItemTable {
-public:
-    int validated;
-    CItemTable() : validated(0) { }
-    virtual ~CItemTable() { }
-    virtual void Validate() { ++validated; }
-};
-
-class CItemList {                                // recording fake of the PKCTRList<CItem> slots 8 / 9
-public:
-    int last; CItem* item;
-    CItemList() : last(-1), item(0) { }
-    virtual ~CItemList() { }
-    virtual void Remove(CItem* p) { last = 8; item = p; }
-    virtual void Add(CItem* p) { last = 9; item = p; }
-};
-
-struct CItemDispatcher : public CItemList {      // the id-keyed list (+0) and the name-hash index
-    CItemList m_names;
-};
-
-struct CItem {
-    CItemTable* m_pTable;
-    explicit CItem(CItemTable* table) : m_pTable(table) { }
-    virtual ~CItem() { }
-    virtual CItemTable* GetTable() { return m_pTable; }
-    virtual void Validate();
-};
-
-void CItem::Validate()
-{
-    GetTable()->Validate();
-}
-
-typedef CItem Item;
-
+// Behaviour test for CKeyedListItem::Validate (0x00C1F930); runs the row's own code: slot 5 of the item is asked for the table, slot 9 of that table is called once, and no other slot.
+#include "../src/compiled/00/c1/CVtable012b34e0_Validate_00c1f930.cpp"      // the row's own code
+#include <cstdio>
+#define CHECK(x) if (!(x)) { std::printf("00c1f930 FAIL: %s\n", #x); return 1; }
+static int g_others, g_asked, g_validated; static void* g_item; static void* g_table;
+struct STable { virtual void S0() { ++g_others; } virtual void S1() { ++g_others; } virtual void S2() { ++g_others; } virtual void S3() { ++g_others; } virtual void S4() { ++g_others; } virtual void S5() { ++g_others; } virtual void S6() { ++g_others; } virtual void S7() { ++g_others; } virtual void S8() { ++g_others; } virtual void S9() { ++g_validated; g_table = this; } virtual void S10() { ++g_others; } virtual void S11() { ++g_others; } };
+struct SItem { STable* table; virtual void S0() { ++g_others; } virtual void S1() { ++g_others; } virtual void S2() { ++g_others; } virtual void S3() { ++g_others; } virtual void S4() { ++g_others; } virtual STable* S5() { ++g_asked; g_item = this; return table; } virtual void S6() { ++g_others; } virtual void S7() { ++g_others; } virtual void S8() { ++g_others; } };
 int main()
 {
-    int ok = 1;
-    CItemTable table; Item item(&table);
-    item.Validate(); item.Validate();
-    if (table.validated != 2) ok = 0;
-    if (!ok) { printf("00c1f930_TEST FAIL\n"); return 1; }
-    printf("00c1f930_TEST PASS\n");
+    STable table; SItem item; item.table = &table;
+    reinterpret_cast<CKeyedListItem*>(&item)->CKeyedListItem::Validate();
+    CHECK(g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0);
+    std::printf("00c1f930_TEST PASS\n");
     return 0;
 }
