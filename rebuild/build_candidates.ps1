@@ -55016,16 +55016,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c107e0'
-        Module = 'CVtable_012b262c'
+        Module = 'CValidateKeyedItems'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c107e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c10800'
-        Module = 'CVtable_012b2634'
+        Module = 'CValidateHashedItems'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c10800_TEST PASS'
     }
     [pscustomobject]@{
@@ -121573,16 +121575,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c107a0'
-        Module = '_global'
+        Module = 'CValidateKeyedItems'
         Source = '00/c1/CBase_CBase_00c107a0.cpp'
         TestSource = '00/c1/CBase_CBase_00c107a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c107a0'
     }
     [pscustomobject]@{
         Address = '00c107d0'
-        Module = '_global'
+        Module = 'CValidateHashedItems'
         Source = '00/c1/CBase_CBase_00c107d0.cpp'
         TestSource = '00/c1/CBase_CBase_00c107d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c107d0'
     }
     [pscustomobject]@{
@@ -184173,14 +184177,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10790'
-        Module = '_global'
+        Module = 'CValidateKeyedItems'
         Source = '00/c1/global_CallSlot300c10790_00c10790.cpp'
         TestSource = '00/c1/global_CallSlot300c10790_00c10790_test.cpp'
         PassPattern = '00c10790_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c107c0'
-        Module = '_global'
+        Module = 'CValidateHashedItems'
         Source = '00/c1/global_CallSlot300c107c0_00c107c0.cpp'
         TestSource = '00/c1/global_CallSlot300c107c0_00c107c0_test.cpp'
         PassPattern = '00c107c0_TEST PASS'
@@ -187236,7 +187240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c102b0'
-        Module = 'CClickable'
+        Module = 'CItemDispatcher'
         Source = '00/c1/CClickable_OnRightUnclicked_00c102b0.cpp'
         TestSource = '00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

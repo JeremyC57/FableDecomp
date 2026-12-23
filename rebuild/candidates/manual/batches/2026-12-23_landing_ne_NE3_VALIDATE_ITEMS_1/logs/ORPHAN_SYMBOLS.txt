@@ -1,0 +1,7 @@
+??_7CClickVisitor_00c102b0@@6B@	012b262c
+??_7CReleaseVisitor_00c102b0@@6B@	012b2634
+?CLandscapeBackgroundPatch_dtor_00c107a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c107a0
+?CLandscapeBackgroundPatch_dtor_00c107d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c107d0
+?CallSlot3_00c10790@@YGXPAUIObject@@@Z	00c10790
+?CallSlot3_00c107c0@@YGXPAUIObject@@@Z	00c107c0
+?OnRightUnclicked@CClickable@@QAEXXZ	00c102b0,01211343,0121134b

@@ -1,0 +1,4 @@
+stand-in 00c10400 -> 00c185b0 ??0CListImpl@@QAE@J@Z | home self ??0CMorphableNode_00c185b0@@QAE@J@Z
+stand-in 00c10400 -> 00c1ee00 ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCListItem@@@Z | home self ?StoreMembersReturnThis_00c1ee00@T@@QAEPAU1@HH@Z
+stand-in 00c10400 -> 00c17b10 ??1CListImpl@@QAE@XZ | home self ??1CPixelShaderData@@QAE@XZ
+CALLTARGETS NE3_VALIDATE_ITEMS_1: 37 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 6 funclet rows left out

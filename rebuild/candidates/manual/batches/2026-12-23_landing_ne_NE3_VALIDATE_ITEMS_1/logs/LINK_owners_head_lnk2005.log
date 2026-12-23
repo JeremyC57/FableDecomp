@@ -1,0 +1,8 @@
+00c107d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c107a0.obj
+00c10800.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c107e0.obj
+01211343.obj : error LNK2005: "public: void __thiscall CClickable::OnRightUnclicked(void)" (?OnRightUnclicked@CClickable@@QAEXXZ) already defined in 00c102b0.obj
+0121134b.obj : error LNK2005: "public: void __thiscall CClickable::OnRightUnclicked(void)" (?OnRightUnclicked@CClickable@@QAEXXZ) already defined in 00c102b0.obj
+0121138a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+01211392.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+0121139a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+012113a2.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj

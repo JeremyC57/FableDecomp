@@ -1,0 +1,8 @@
+# leaf ?OnRightUnclicked@CClickable@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CClickVisitor_00c102b0@@QAE@XZ
+EQ	EQ	00c107a0	a	pickany	7	7	y	y	??1CClickVisitor_00c102b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CReleaseVisitor_00c102b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReleaseVisitor_00c102b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L382
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L383
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnRightUnclicked@CClickable@@QAEXXZ

@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp: new local class SList (no shared header)
+NOTE	rebuild/tests/00/c1/global_CallSlot300c10790_00c10790_test.cpp: new local class SItem (no shared header)
+NOTE	rebuild/tests/00/c1/global_CallSlot300c107c0_00c107c0_test.cpp: new local class SItem (no shared header)
+NOTE	rebuild/tests/01/21/global_Unwind01211343_01211343_test.cpp: new local class SList (no shared header)
+NOTE	rebuild/tests/01/21/global_Unwind0121134b_0121134b_test.cpp: new local class SList (no shared header)

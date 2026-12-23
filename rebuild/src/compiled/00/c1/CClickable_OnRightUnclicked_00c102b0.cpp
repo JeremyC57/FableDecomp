@@ -1,40 +1,23 @@
-// CClickable::OnRightUnclicked() -- EH-framed: a 4-byte visitor (vtable 0x012B262C) handed to this's virtual slot 10, then a second visitor (vtable 0x012B2634) handed to virtual slot 10 of the polymorphic member at +0x10
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C102B0, oracle length 98 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; mov dword ptr [esp+4],offset first vtable ; mov eax,[esi] ; lea ecx,[esp+4] ; push ecx ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call [eax+28h] ; mov dword ptr [esp+8],offset second vtable ; mov edx,[esi+10h] ; lea ecx,[esi+10h] ; lea eax,[esp+8] ; push eax ; mov byte ptr [esp+18h],1 ; call [edx+28h] ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
-// Both visitors have inline constructors (vtable only) and inline empty destructors; they stay
-// alive to the end, so the EH state rises from 0 to 1 (the second store narrowed to a byte).
-// The class comes from the manifest label; the visitors and the member are descriptive.
-struct CClickVisitor_00c102b0 {            // vtable 0x012B262C
-    virtual void v00();
-    CClickVisitor_00c102b0() { }
-    ~CClickVisitor_00c102b0() { }
-};
+// CItemDispatcher::ValidateAllItems() -- every item's table checks itself: one visitor goes over the dispatcher's own list, another over its name-hash index
+// Leaf: ?ValidateAllItems@CItemDispatcher@@QAEXXZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C102B0, 98 bytes, thiscall, plain `ret`. No code or table in Fable.exe refers to it.
+// Identity: descriptive, libpk has no PDB or RTTI. It stands between CItemDispatcher::Find 0x00C101D0 and CItemDispatcher::RunAllItems 0x00C10400 and has that
+//   class's layout: a list at +0x00 and one at +0x10 (libpk/CItem.h). Both visitors (tables 0x012B262C and 0x012B2634) call slot 3 of each item, which is
+//   Validate in the item classes: GetTable()->Validate(). Kit NE3_VALIDATE_ITEMS_1 respelt it from CClickable::OnRightUnclicked, a propagated label.
+// Callees: PKCTRList::ForEach (slot 10, +0x28) of each list.
+// Shape: the visitors have no members and live to the end, so the EH state goes from 0 to 1; the unwind funclets are 0x01211343 and 0x0121134B.
+// TU: the unit also emits, pick-any, the visitors' destructors 0x00C107A0 and 0x00C107D0 and their scalar deleting destructors 0x00C107E0 and 0x00C10800;
+//   those four rows are Option S thin rows of this one.
+#define FABLE_RETAIL_CITEMVISITOR_VALIDATE
+#include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
+#define FABLE_RETAIL_CITEMDISPATCHER_VALIDATEALLITEMS
+#include "libpk/CItem.h"
 
-struct CReleaseVisitor_00c102b0 {          // vtable 0x012B2634
-    virtual void v00();
-    CReleaseVisitor_00c102b0() { }
-    ~CReleaseVisitor_00c102b0() { }
-};
-
-struct CClickTarget_00c102b0 {             // polymorphic member at +0x10
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void Visit(CReleaseVisitor_00c102b0* visitor);   // slot 10
-};
-
-struct CClickable {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void Visit(CClickVisitor_00c102b0* visitor);   // slot 10
-    unsigned char _pad[0xc];
-    CClickTarget_00c102b0 m_target;        // +0x10
-    void OnRightUnclicked();
-};
-
-void CClickable::OnRightUnclicked()
+void CItemDispatcher::ValidateAllItems()
 {
-    CClickVisitor_00c102b0 click;
-    Visit(&click);
-    CReleaseVisitor_00c102b0 release;
-    m_target.Visit(&release);
+    CValidateKeyedItems keyed;
+    ForEach(&keyed);
+    CValidateHashedItems hashed;
+    m_names.ForEach(&hashed);
 }

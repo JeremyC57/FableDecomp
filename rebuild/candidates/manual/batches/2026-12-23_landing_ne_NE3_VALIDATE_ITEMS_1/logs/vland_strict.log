@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00c10150   RELOCATION_MATCH PASS   Visit
+00c10730   RELOCATION_MATCH PASS   ~CCollectFreeMatchesA
+00c10770   RELOCATION_MATCH PASS   ~CCollectAllItems
+00c107c0   MATCH            PASS   Visit
+00c10840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121134b   RELOCATION_MATCH PASS   Unwind@0121134b
+0121139a   RELOCATION_MATCH PASS   Unwind@0121139a
+00c10800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00c10150 RELOCATION_MATCH CCollectFreeMatchesA::?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z
+  00c10730 RELOCATION_MATCH _global::??1CCollectFreeMatchesA@@UAE@XZ
+  00c10770 RELOCATION_MATCH _global::??1CCollectAllItems@@UAE@XZ
+  00c107c0 MATCH CValidateHashedItems::?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
+  00c10840 RELOCATION_MATCH CVtable_012b261c::??_GCCollectFreeMatchesB@@UAEPAXI@Z
+  0121134b RELOCATION_MATCH _global::Unwind@0121134b
+  0121139a RELOCATION_MATCH _global::Unwind@0121139a
+  00c10800 RELOCATION_MATCH CValidateHashedItems::??_GCValidateHashedItems@@UAEPAXI@Z
+addr       parity           behav  name
+00c10190   RELOCATION_MATCH PASS   Visit
+00c10740   WARN STANDIN_LEAF ??_GCItemVisitor@@UAEPAXI@Z (catalog CItemVisitor::ScalarDeletingDestructor; names another function)
+00c10740   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c10790   MATCH            PASS   Visit
+00c107d0   RELOCATION_MATCH PASS   ~CValidateHashedItems
+00c10860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121138a   RELOCATION_MATCH PASS   Unwind@0121138a
+012113a2   RELOCATION_MATCH PASS   Unwind@012113a2
+
+WINS: 7
+  00c10190 RELOCATION_MATCH CCollectFreeMatchesB::?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z
+  00c10740 RELOCATION_MATCH CVtable_012b260c::??_GCItemVisitor@@UAEPAXI@Z
+  00c10790 MATCH CValidateKeyedItems::?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z
+  00c107d0 RELOCATION_MATCH CValidateHashedItems::??1CValidateHashedItems@@UAE@XZ
+  00c10860 RELOCATION_MATCH CVtable_012b2624::??_GCCollectAllItems@@UAEPAXI@Z
+  0121138a RELOCATION_MATCH _global::Unwind@0121138a
+  012113a2 RELOCATION_MATCH _global::Unwind@012113a2
+addr       parity           behav  name
+00c102b0   RELOCATION_MATCH PASS   ValidateAllItems
+00c10760   RELOCATION_MATCH PASS   ~CCollectFreeMatchesB
+00c107a0   RELOCATION_MATCH PASS   ~CValidateKeyedItems
+00c10820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211343   RELOCATION_MATCH PASS   Unwind@01211343
+01211392   RELOCATION_MATCH PASS   Unwind@01211392
+00c107e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00c102b0 RELOCATION_MATCH CItemDispatcher::?ValidateAllItems@CItemDispatcher@@QAEXXZ
+  00c10760 RELOCATION_MATCH _global::??1CCollectFreeMatchesB@@UAE@XZ
+  00c107a0 RELOCATION_MATCH CValidateKeyedItems::??1CValidateKeyedItems@@UAE@XZ
+  00c10820 RELOCATION_MATCH CVtable_012b2614::??_GCCollectFreeMatchesA@@UAEPAXI@Z
+  01211343 RELOCATION_MATCH _global::Unwind@01211343
+  01211392 RELOCATION_MATCH _global::Unwind@01211392
+  00c107e0 RELOCATION_MATCH CValidateKeyedItems::??_GCValidateKeyedItems@@UAEPAXI@Z

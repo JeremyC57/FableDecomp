@@ -5,12 +5,12 @@
 //   destructor, destroys it. The own vtable is 0x012B2624 (slot 0 0x00C10720, landed as CCollectAllItems::Visit).
 //   libpk has no PDB or RTTI; the class name is descriptive (landed on the same table).
 // Shape: the own vtable store is dead before the inlined base destructor, so only the store of the base vtable 0x012B260C is left.
-// Destructor: implicit, as in the unit of 0x00C10400, which builds the visitor and emits this same pick-any copy (gate step 6b: a strong home would clash with it).
+// Destructor: written out in the class (kit NE3_VALIDATE_ITEMS_1; implicit before, with the same bytes). 0x00C10400 builds the visitor and emits the same pick-any copy.
 // Naming (GEN5, 2026-12-22, hand kit 3): the self was the stand-in ??1T@@QAE@XZ.
 #include "engine/CItemVisitor.h"   // CItemVisitor and its three visitors (descriptive libpk model)
 
 namespace {
-// Fidelity: scaffolding, not retail: makes this object emit the implicit destructor out of line as a pick-any COMDAT. File-local; never called.
+// Fidelity: scaffolding, not retail: makes this object emit the inline destructor out of line as a pick-any COMDAT. File-local; never called.
 void EmitVisitorDestructor(CCollectAllItems* visitor)
 {
     visitor->CCollectAllItems::~CCollectAllItems();

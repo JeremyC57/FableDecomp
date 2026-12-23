@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00c102b0	agree_unverified	->	agree_descriptive	1	?ValidateAllItems@CItemDispatcher@@QAEXXZ
+MOVE	00c10790	standin	->	agree_descriptive	1	?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z
+MOVE	00c107a0	split_unknown	->	agree_descriptive	1	??1CValidateKeyedItems@@UAE@XZ
+MOVE	00c107c0	standin	->	agree_descriptive	1	?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
+MOVE	00c107d0	split_unknown	->	agree_descriptive	1	??1CValidateHashedItems@@UAE@XZ
+MOVE	00c107e0	standin	->	agree_descriptive	1	??_GCValidateKeyedItems@@UAEPAXI@Z
+MOVE	00c10800	standin	->	agree_descriptive	1	??_GCValidateHashedItems@@UAEPAXI@Z
+MOVE	01211343	agree_unverified	->	agree_std	1	?ValidateAllItems@CItemDispatcher@@QAEXXZ
+MOVE	0121134b	agree_unverified	->	agree_std	1	?ValidateAllItems@CItemDispatcher@@QAEXXZ
+MOVE	012b262c	standin	->	agree_descriptive	1	
+MOVE	012b2634	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

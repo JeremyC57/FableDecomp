@@ -1,20 +1,15 @@
-// CallSlot3_00c107c0(IObject* object) -- `__stdcall`: calls virtual slot 3 of the argument object
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C107C0, oracle length 12 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov ecx, dword ptr [esp + 4] ; mov eax, dword ptr [ecx] ; call dword ptr [eax + 0xc] ; ret 4
-// Tiny-body shape `CallSlot`: a `__stdcall` free function (callee-cleaned 1 slot(s)) that calls
-// virtual slot 3 of the object passed in stack slot 0; the other slots are not read.
-// The manifest label is propagated; the names are descriptive.
-struct IObject {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Method();                 // slot 3
-};
+// CValidateHashedItems::Visit(CListItem* item) -- the item's table checks itself
+// Leaf: ?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107C0, 12 bytes, thiscall, `ret 4`; `this` is not used.
+// Identity: slot 0 of vtable 0x012B2634, its only reference; CItemDispatcher::ValidateAllItems 0x00C102B0 builds that visitor and passes it over
+//   the name-hash index at +0x10 (hashed and named items). Slot 3 (+0x0c) of an item is Validate (libpk/CItem.h). libpk has no PDB or RTTI: the names are
+//   descriptive. Kit NE3_VALIDATE_ITEMS_1 respelt it from the free function CallSlot3_00c107c0.
+// Shape: the visitor base takes the item as CListItem*, the landed spelling; the items of these lists are CItem.
+#define FABLE_RETAIL_CITEMVISITOR_VALIDATE
+#include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
+#include "libpk/CItem.h"
 
-void __stdcall CallSlot3_00c107c0(IObject* object)
+void CValidateHashedItems::Visit(CListItem* item)
 {
-    object->Method();
+    reinterpret_cast<CItem*>(item)->Validate();
 }

@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14220 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 167 landed candidate objects
+orphan check: preprocessor cache 167 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 167 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CClickVisitor_00c102b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReleaseVisitor_00c102b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c107a0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c107d0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CallSlot3_00c10790@@YGXPAUIObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CallSlot3_00c107c0@@YGXPAUIObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnRightUnclicked@CClickable@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

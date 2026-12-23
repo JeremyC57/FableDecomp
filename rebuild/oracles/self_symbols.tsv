@@ -22225,12 +22225,12 @@ address	symbol	status	leaf_given
 00c10150	?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z	RELOCATION_MATCH	?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z
 00c10190	?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z	RELOCATION_MATCH	?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z
 00c101d0	?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z	RELOCATION_MATCH	Find
-00c102b0	?OnRightUnclicked@CClickable@@QAEXXZ	RELOCATION_MATCH	OnRightUnclicked
+00c102b0	?ValidateAllItems@CItemDispatcher@@QAEXXZ	RELOCATION_MATCH	?ValidateAllItems@CItemDispatcher@@QAEXXZ
 00c10320	??1CNavButton_00c10320@@UAE@XZ	RELOCATION_MATCH	IsAcceptButton
 00c10400	?RunAllItems@CItemDispatcher@@QAEXXZ	RELOCATION_MATCH	RunAllItems
 00c10740	??_GCItemVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCItemVisitor@@UAEPAXI@Z
-00c10790	?CallSlot3_00c10790@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c10790
-00c107c0	?CallSlot3_00c107c0@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c107c0
+00c10790	?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z	MATCH	?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z
+00c107c0	?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z	MATCH	?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
 00c108e0	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	RELOCATION_MATCH	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
 00c10940	??1logic_error@std@@UAE@XZ	RELOCATION_MATCH	??1logic_error@std@@UAE@XZ
 00c10a90	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	RELOCATION_MATCH	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
@@ -25707,8 +25707,8 @@ address	symbol	status	leaf_given
 012112e0	??0CVtable_012b23f0@@QAE@PAX@Z	RELOCATION_MATCH	Unwind@012112e0
 01211300	??1PKCProtectionInstance@@QAE@XZ	RELOCATION_MATCH	Unwind@01211300
 01211320	?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z	RELOCATION_MATCH	Unwind@01211320
-01211343	?OnRightUnclicked@CClickable@@QAEXXZ	RELOCATION_MATCH	Unwind@01211343
-0121134b	?OnRightUnclicked@CClickable@@QAEXXZ	RELOCATION_MATCH	Unwind@0121134b
+01211343	?ValidateAllItems@CItemDispatcher@@QAEXXZ	RELOCATION_MATCH	Unwind@01211343
+0121134b	?ValidateAllItems@CItemDispatcher@@QAEXXZ	RELOCATION_MATCH	Unwind@0121134b
 0121135d	??1CNavButton_00c10320@@UAE@XZ	RELOCATION_MATCH	Unwind@0121135d
 01211365	??1CNavButton_00c10320@@UAE@XZ	RELOCATION_MATCH	Unwind@01211365
 01211370	??1CNavButton_00c10320@@UAE@XZ	RELOCATION_MATCH	Unwind@01211370
@@ -33490,3 +33490,7 @@ address	symbol	status	leaf_given
 00507650	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
 00405fa0	?GetPosition@CDataInputStream@@UBEKXZ	RELOCATION_MATCH	?GetPosition@CDataInputStream@@UBEKXZ
 009971e0	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z
+00c107a0	??1CValidateKeyedItems@@UAE@XZ	RELOCATION_MATCH	??1CValidateKeyedItems@@UAE@XZ
+00c107d0	??1CValidateHashedItems@@UAE@XZ	RELOCATION_MATCH	??1CValidateHashedItems@@UAE@XZ
+00c107e0	??_GCValidateKeyedItems@@UAEPAXI@Z	RELOCATION_MATCH	??_GCValidateKeyedItems@@UAEPAXI@Z
+00c10800	??_GCValidateHashedItems@@UAEPAXI@Z	RELOCATION_MATCH	??_GCValidateHashedItems@@UAEPAXI@Z

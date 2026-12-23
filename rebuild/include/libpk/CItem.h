@@ -199,6 +199,10 @@ public:
 };
 
 struct CItemDispatcher : public PKCTRList<CItem> { // the id-keyed item list (+0) ...
+#ifdef FABLE_RETAIL_CITEMDISPATCHER_VALIDATEALLITEMS
+    // Opt-in (kit NE3_VALIDATE_ITEMS_1). Descriptive, as RunAllItems 0x00C10400. Declaration only.
+    void ValidateAllItems();                        // 0x00C102B0
+#endif
 #ifdef FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
     // NF65 overlay opt-in (row 0x00C2E4D0): the id lookup 0x00C10140 (slot 17 FindByKey by key address), the spelling the landed
     // 0x00C1EE60 binds (?FindItem@CItemDispatcher@@QAEPAUCItem@@J@Z; descriptive, libpk has no PDB). Declaration only.

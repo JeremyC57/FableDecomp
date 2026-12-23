@@ -44049,7 +44049,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c10150	Visit	CCollectFreeMatchesA	unknown	undefined	0		0	yes	accepted									
 00c10190	Visit	CCollectFreeMatchesB	unknown	undefined	0		0	yes	accepted									
 00c101d0	Find	CNamedSet	unknown	undefined	0		0	yes	accepted									
-00c102b0	OnRightUnclicked	CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
+00c102b0	ValidateAllItems	CItemDispatcher	__thiscall	void	1	CClickable *	1	yes	accepted									
 00c10320	IsAcceptButton	CNavButton	__thiscall	bool	1	CNavButton *	1	yes	accepted									
 00c10400	RunAllItems	CItemDispatcher	unknown	undefined	0		0	yes	accepted									
 00c104f0	Handle	CMemberHandler_00c08940	unknown	undefined	0		0	yes	accepted									
@@ -44058,12 +44058,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c10740	ScalarDeletingDestructor	CVtable_012b260c	unknown	undefined	0		0			discovered	gapscan							
 00c10760	SetMemberConst_00c10760	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c10760.cpp
 00c10770	SetMemberConst_00c10770	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c10770.cpp
-00c10790	CallSlot3_00c10790	_global	unknown	undefined	0		0			discovered	gapscan							
-00c107a0	SetMemberConst_00c107a0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c107a0.cpp
-00c107c0	CallSlot3_00c107c0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c107d0	SetMemberConst_00c107d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c107d0.cpp
-00c107e0	`scalar deleting destructor'	CVtable_012b262c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp
-00c10800	`scalar deleting destructor'	CVtable_012b2634	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp
+00c10790	Visit	CValidateKeyedItems	unknown	undefined	0		0			discovered	gapscan							
+00c107a0	~CValidateKeyedItems	CValidateKeyedItems	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c107a0.cpp
+00c107c0	Visit	CValidateHashedItems	unknown	undefined	0		0			discovered	gapscan							
+00c107d0	~CValidateHashedItems	CValidateHashedItems	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c107d0.cpp
+00c107e0	`scalar deleting destructor'	CValidateKeyedItems	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp
+00c10800	`scalar deleting destructor'	CValidateHashedItems	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp
 00c10820	`scalar deleting destructor'	CVtable_012b2614	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10820.cpp
 00c10840	`scalar deleting destructor'	CVtable_012b261c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10840.cpp
 00c10860	`scalar deleting destructor'	CVtable_012b2624	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10860.cpp

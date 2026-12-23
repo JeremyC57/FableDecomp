@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L382 in HEAD, $L942 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CClickVisitor_00c102b0@@QAE@XZ -> ??1CValidateKeyedItems@@UAE@XZ
+LEAFEQ_EH map line used: ??1CReleaseVisitor_00c102b0@@QAE@XZ -> ??1CValidateHashedItems@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CClickVisitor_00c102b0@@6B@ -> ??_7CValidateKeyedItems@@6B@
+LEAFEQ_EH map line used: ??_7CReleaseVisitor_00c102b0@@6B@ -> ??_7CValidateHashedItems@@6B@
+LEAFEQ_EH map line used: ?OnRightUnclicked@CClickable@@QAEXXZ -> ?ValidateAllItems@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?OnRightUnclicked@CClickable@@QAEXXZ -> __ehhandler$?ValidateAllItems@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 9 in new
+LEAFEQ PASS (--eh: leaf 98 bytes, 2 tied and 0 named sections, 70 bytes, 13 relocations, 6 map lines used)

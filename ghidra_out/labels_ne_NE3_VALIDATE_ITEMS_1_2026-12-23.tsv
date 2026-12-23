@@ -1,0 +1,8 @@
+address	name	evidence
+00c102b0	CItemDispatcher::ValidateAllItems	descriptive (libpk, no PDB or RTTI): visits every item of both lists of the dispatcher and calls its Validate (slot 3)
+00c10790	CValidateKeyedItems::Visit	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B262C, built by CItemDispatcher::ValidateAllItems 0x00C102B0
+00c107a0	CValidateKeyedItems::~CValidateKeyedItems	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B262C, built by CItemDispatcher::ValidateAllItems 0x00C102B0
+00c107e0	CValidateKeyedItems::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B262C, built by CItemDispatcher::ValidateAllItems 0x00C102B0
+00c107c0	CValidateHashedItems::Visit	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B2634, built by CItemDispatcher::ValidateAllItems 0x00C102B0
+00c107d0	CValidateHashedItems::~CValidateHashedItems	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B2634, built by CItemDispatcher::ValidateAllItems 0x00C102B0
+00c10800	CValidateHashedItems::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): visitor of vtable 0x012B2634, built by CItemDispatcher::ValidateAllItems 0x00C102B0

@@ -1,0 +1,15 @@
+00c102b0.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+  BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2614 starts here, stored by the instruction at 00c1053f
+00c102b0.obj ??_7CValidateHashedItems@@6B@ retail 012b2634 slots 2 OK notes 0
+  BINDING_BY_KIT 012b2634: HEAD binds no such name; HEAD's names of this address: ??_7CReleaseVisitor_00c102b0@@6B@
+  BOUND 012b2634 from the landed bindings; stored by the instruction at 00c102e7, 00c107b2
+  1 OK 00c10800 ??_ECValidateHashedItems@@UAEPAXI@Z ??_G by name
+  END next table 012b263c starts here, stored by the instruction at 00c10913
+00c102b0.obj ??_7CValidateKeyedItems@@6B@ retail 012b262c slots 2 OK notes 0
+  BINDING_BY_KIT 012b262c: HEAD binds no such name; HEAD's names of this address: ??_7CClickVisitor_00c102b0@@6B@
+  BOUND 012b262c from the landed bindings; stored by the instruction at 00c102cb, 00c10782
+  1 OK 00c107e0 ??_ECValidateKeyedItems@@UAEPAXI@Z ??_G by name
+  END next table 012b2634 starts here, stored by the instruction at 00c102e7
+GATE2 OK

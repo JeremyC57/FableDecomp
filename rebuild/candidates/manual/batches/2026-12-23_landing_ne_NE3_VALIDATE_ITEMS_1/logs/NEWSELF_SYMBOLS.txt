@@ -1,0 +1,7 @@
+??1CValidateHashedItems@@UAE@XZ
+??1CValidateKeyedItems@@UAE@XZ
+??_GCValidateHashedItems@@UAEPAXI@Z
+??_GCValidateKeyedItems@@UAEPAXI@Z
+?ValidateAllItems@CItemDispatcher@@QAEXXZ
+?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
+?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z

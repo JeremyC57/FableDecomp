@@ -1,15 +1,9 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c107d0(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c107d0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CValidateHashedItems::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set; returns this
+// Leaf: ??_GCValidateHashedItems@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10800, 30 bytes, thiscall, `ret 4`.
+// Identity: slot 1 of vtable 0x012B2634, its only reference. libpk has no PDB or RTTI; the class name is descriptive.
+// Callees: the destructor 0x00C107D0, operator delete 0x00BFE9BC.
+// TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was a function of a
+//   CLandscapeBackgroundPatch stand-in.
+#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
