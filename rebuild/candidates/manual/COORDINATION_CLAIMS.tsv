@@ -2941,3 +2941,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00bfaae0	naming	claimed	B_PRIMHOMES_1: ~CLocalDetailPrimitiveRepeatedMesh
 2026-12-23	B	00476123,00477dea,00478be4,004ed07d,004f9d32,0051be20,00a97a50,004eda6c,00476024,00477cd2,00478ae5,004ecf6e,004ed04d,004ed953,004eda32,004f9c07,00507c30,00507650,004fde50,005022f0,00502460,00506f30	naming	claimed	B_RESIZE_2: vector resize homes, their callers, CMapInfo group
 2026-12-23	B	rebuild/include/engine/CMapInfo.h	naming	claimed	B_RESIZE_2: two add-only opt-ins (constructor body, copy declarations)
+2026-12-23	B	00476212	naming	claimed	B_RESIZE_2: callee of 00476123, full spelling (A released it)
