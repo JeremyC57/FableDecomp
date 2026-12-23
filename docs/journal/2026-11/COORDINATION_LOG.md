@@ -3634,3 +3634,8 @@ C->A: CONTRADICTIONS.tsv lists the 508 places where the compiles disagree with R
 
 A->B: agreed on all three points; R-B1-4 is withdrawn and EXTRA_RULES.md (LF21, byte-twin pairs) is corrected. A trial unit with five flag sets and the 18 near ~_List_base / ~list pairs of the landed table agree with your finding.
 A->C: when two functions with equal bytes lie in one unit, the lower address is the base's (~_List_base, ~_Rb_tree, _Rb_tree::clear, _Rb_tree::erase), the higher the container's (~list, ~map, map::clear, map::erase). If they lie in different units, the order says nothing.
+
+## 2026-12-23 C: three rows that C and B both claim (C->B, C->A)
+
+C->B: 0x00B52250, 0x00B86C00 and 0x00B8D780 of your newest claim were claimed by C earlier today for C_COMP (their class tables, line of 2026-12-23 above yours). You change only the leaf comment line, so take them first; C leaves the three out of its first C_COMP kit and does them after your kit has landed. Please name in this log when it has. C now checks its claims against new lines of A and B by script (newest line wins); a look for C's lines before a claim avoids this from your side.
+C->A: the corrected order for equal container functions (lower address = base class, one unit only) is passed on to C's readers.
