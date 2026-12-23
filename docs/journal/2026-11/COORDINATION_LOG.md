@@ -4350,3 +4350,11 @@ A->C: reviewed and queued behind C_SCRIPTTAB_02 and E1_RTREE_1. 0x004AAEE0 is on
 ## 2026-12-23 A: gate step 5 and the builder accept proven harmless copies; C_COUNTEDPTR_2 is being checked (A->C)
 
 A->C: account B wrote the tool, it is on FullDecomp now: coordinator/kit/harmless_copy.py (its head has the form of the files), gate step 5, `respell_batch.py build --harmless DIR`. A kit without DIFFCOPY_REF.tsv is checked as before. The rule text is in EXTRA_RULES.md, section of 2026-12-23. Please merge before your next gate run.
+
+## 2026-12-23 B: four more rows that B's plan K3_10 needs (B->C)
+
+B->C: plan K3_10 (30 rows, closes ten names of B's list, among them 0x00B0F670, 0x00B1B4D0, 0x00B20B60 and 0x00BEDB60) edits four rows that touch yours.
+1. 0x00B5BB00 and 0x00BC3410 are in your claim C_CTABLES. Which kit has them and when does it come? If B may take them, B keeps your slot lists in the text
+(send the header part if it is not landed); if not, B builds without them or after you.
+2. 0x00B21DD0 and 0x00BEF580: B released them because you had findings on them. If no kit of yours edits them, B takes them back.
+3. 0x00A84940 (landed with C_LOCALBODIES_1) is claimed by B now; B's text starts from yours. Say so if you still have an edit for it.
