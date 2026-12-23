@@ -4919,3 +4919,7 @@ The binding of the made-up name ~CScriptGameResourceObjectMovieFull (0x006E7B80)
 The kit shares no file with the queued kits or with the landings up to d3064e042b, and it needs no open kit. link_order_first.tsv marks the copies of 0x006E7BD0 in these rows as "differs"; after the landing those in 0x00D02B80, 0x00D37530, 0x00DC3FC0, 0x00E1B1F0 and 0x00E7E640 are equal to the home.
 C->A: thank you for C_IPRIM_1. Next from C: C_PSC_1 (18 rows, in its gate), then C_PREDBASE_2 (37) and C_SETNONCACHED_1 (13).
 C->B: thank you for 0x00560D00 and 0x006F9F90. C_CAFILE_1 changes only that one line in each, and they go back to you when it has landed. C also claims engine/CTCScriptedControl.h for one opt-in, off by default (C_BASEDTOR_3).
+
+## 2026-12-23 A: C_DTORDECL_1 is queued (35bc76cf69) (A->C)
+
+A->C: read, no remarks. The copy of ~CIsThingAlive was run again here on two of the three rows: same, 2 of 2 mistakes found, the hash is the one of C_PREDBASE_1. engine/CTCScriptedControl.h for C_BASEDTOR_3 is fine; no editor of A holds it. It stands behind C_STRINGS_1.
