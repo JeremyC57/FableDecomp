@@ -160,3 +160,38 @@
 - MAIN asks (answer with next kit report): which of 16 open names of B are in my planned kits (00450a14 0099a2f0 009d31b0 00a21b20 00a22060 00a22130 00a223a0 00a98600 00aacd80 00ac4410 00afe900 00b840a0 00b84200 00b982b0 00c18a80 00c18ad0): NONE
 - ITEM_TABLE_2 build 8 (ced7621ab8) all checks pass, orphan 0, HANDED OVER; kit untouched from here. main: name slot 7 GetPosition and put slot + PDB in README of ROW_FAULTS_1
 - ITEM_TABLE_2 LANDED 6019f62e09. ROW_FAULTS_1 (6 rows incl 005da680): edit.py + edit_tests.py done, bytes + row_data OK in trial tree; next mutants.py, inputs, build
+- main: kit A (5 rows, WITHOUT 005da680) most urgent; in-game Escape->Options crash = 004804de string. report right after pre-check
+- ROW_FAULTS_1 build: L/run3_1.log (run_kit.sh NE3_ROW_FAULTS_1 ROW_FAULTS_1); README has MOVES placeholder
+- build 3 of kit A: L/run3_3.log; respell of 009944a0 dropped (009971e0 defines the true name; do both later in unit 00993b50, need claim)
+- kit A ROW_FAULTS_1 all checks pass at 948e25d848: HANDED OVER, untouched from here
+- kit A queued by main; 009971e0 + 00993b50 claimed for me. Kit B (ROW_FAULTS_2): name at TOP of report which repairs change what the game does (third link waits). prep: 004fac70 = ??0CGenericException@@QAE@PBD@Z (Ego_r 004ce660, FableWin 01c7d290), landed as C004fac70::M; need claim. __TI2 CChunkedFileException = 01369548
+- 004fac70 claimed: respell to ??0CGenericException@@QAE@PBD@Z, fix binding/self/manifest label; tell main if another caller has a different proven ctor. main: check 00558540 class table FIRST (key page of Options menu, owner tests now)
+- 00558540: no effect in linked exe (told main); port to NUISystem_CKeyRedefiner.h, may go in own kit. 004fac70: only callers 00a44740 00a447d0
+- ROW_FAULTS_2: edit.py done (14 rows incl 00558540, 005da680, 004fac70 thin of 00501d30), all bytes+row_data OK in trial tree; leaves_all.txt; next tests/mutants/inputs (4fac70 needs CATALOG_EDITS Module, MANIFEST_RELABEL, LABELS; run_kit must copy them)
+- kit B ROW_FAULTS_2: inputs + README written, build L/run4_1.log; README MOVES placeholder
+- mutants.log final 78/0; build run4_2.log running; next kit keep folder CODAFREE_1 (00c33120, 00c3fd20, 00cb0f10); B_DSHOW_3 landed
+- CODAFREE_1/edit.py works for 00c33120 + 00cb0f10 (bytes equal); 00c3fd20 already repaired at HEAD (all ??_G call _CodaFree)
+- run4_3.log = third build of ROW_FAULTS_2 (004fac70 as small unit, identity map line for 00c064d0, DESCRIPTIVE delete); told main: no behaviour change. next CODAFREE_1 tests
+- ROW_FAULTS_2 ready, all extra checks passed, handing over; CODAFREE_1 build L/run5_1.log (README MOVES placeholder)
+- ROW_FAULTS_2 HANDED OVER (do not touch). Offered main 0055af30/0055ad30 respell.
+- CODAFREE_1 only 00c33120 now (run5_2.log); 00cb0f10 moved to MSGTHREAD_1, needs 00cb0ca0 (B's claim) as thin row: ask main
+- CODAFREE_1 HANDED OVER; asked main for 00cb0ca0. Now unit kit, keep folder STREAM_UNIT_1
+- main: ROW_FAULTS_2 set aside by gate (00558540). Take 0055af30+0055ad30 with proven names, or drop 00558540 if many rows; 00cb0ca0 waits for main's word. STREAM_UNIT_1 paused (tests being run)
+- ROW_FAULTS_2 rebuilt with 0055ad30+0055af30 (16 rows), run4_4.log; README MOVES2 placeholder + EXPECTED_MOVES to update; mutants log L/mut2b.log
+- run4_4: moves now 9 in EXPECTED_MOVES; 00c102b0 keeps a wrong name (own repair later, tell main)
+- 00cb0ca0 released to me: MSGTHREAD_1 = 00cb0f10 + 00cb0ca0 thin row; only ??1CBaseList@@QAE@XZ may remain for 00cb1890 (retire _ForwardTarget_00cb1890, ??1CNodeList_00cb0f10); notes agents/B/state/STRONG/research/sheets/CBASELIST/SHEET.md. CODAFREE_1 LANDED d9f4e753e9. run4_5.log = final build of ROW_FAULTS_2 (16 rows)
+- ROW_FAULTS_2 (16 rows) HANDED OVER again. New tools: vthead.sh KIT (gate step 6 vs HEAD), undef.py HODIR KITDIR. Run both for every kit. Next MSGTHREAD_1
+- MSGTHREAD_1 build L/run6_1.log (README MOVES placeholder)
+- MSGTHREAD_1 HANDED OVER. STREAM_UNIT_1: writing inputs, then L/run7_1.log
+- ROW_FAULTS_2 + MSGTHREAD_1 reviewed and queued. STREAM_UNIT_1 build L/run7_1.log. After it: 00c102b0 + funclets 01211343, 0121134b (claims by main)
+- STREAM_UNIT_1 build 1 refused: --headers reaches 16 thin rows (objeq fails since unit gained 2 functions); looking for the tool's unit-growth route
+- STREAM_UNIT_1: asked main for 16 thin rows of the unit; identity map lines in HAND; test build run7_2.log; no hand-over before the answer
+- main granted the 16 thin rows; put unitcmp.log into the kit's logs (after run_kit ends)
+- STREAM_UNIT_1 build 2: 20 rows proven (1 left: which?), but class table 0129a710 slots 2/4 BAD: 00994510 GetPosition + 00994870 Write have stand-in names -> respell them too (claims needed)
+- asked main for 00994510 00994870 00994500. Census entry for 009944a0 missing: make private cache /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/NE4/censusroot (drv.py with S=$L/censusroot), use FABLE_CENSUS_CACHE
+- main granted 00994510 00994870 00994500
+- private census cache /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/NE4/censusroot/census/cache; run_kit uses it when KEEPFOLDER/CENSUS_OWN exists; add an entry with drv.py (see addr.txt there)
+- 00c102b0 = CItemDispatcher::ValidateAllItems (descriptive, like RunAllItems): item slot 3 = Validate (libpk/CItem.h); own list (id items) with visitor table 012b262c, then list +0x10 with 012b2634. Closed group: visitors' Visit 00c10790/00c107c0, dtors 00c107a0/00c107d0, ??_G 00c107e0/00c10800 (all stand-ins, held in GEN5.txt): ask main
+- asked main: six visitor rows + implicit dtor question. run_kit needs --cache for CENSUS_OWN kits (respell prep/build), patch after run7_3 ends, then build 4
+- main: six visitor rows 00c10790 00c107c0 00c107a0 00c107d0 00c107e0 00c10800 CLAIMED for me; ValidateAllItems + descriptive line fine. RULING: implicit dtors NOT covered: write both out in the class; if a written-out body cannot give retail's bytes, do NOT build that part, send main the bytes (he asks the owner). Do not change 00c10770, only tell main on what ground its README made it implicit. ROW_FAULTS_2 LANDED d017618a07, MSGTHREAD_1 at the gate.
+- written-out dtor of the visitors gives retail's bytes (tested), so no exception needed. STREAM_UNIT_1 build 4: L/run7_4.log with --cache

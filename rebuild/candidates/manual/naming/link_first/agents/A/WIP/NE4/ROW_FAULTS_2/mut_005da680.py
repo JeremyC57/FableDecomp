@@ -1,0 +1,1 @@
+m('005da680',('thing == 0','thing != 0 && false'),('if (thing->IsDead()) return;',''),('if (thing->IsDead())','if (!thing->IsDead())'),('0x8','0x4'),('0x8','0xff'),('    if (!(thing->GetTypeFlags() & 0x8)) return;\n',''),('++NumThingsKilled','--NumThingsKilled'),('++NumThingsKilled','++TimeWielded'),('++NumThingsKilled','NumThingsKilled = 1'))

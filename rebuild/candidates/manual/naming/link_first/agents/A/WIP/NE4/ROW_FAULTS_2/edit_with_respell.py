@@ -1,0 +1,66 @@
+"""edit.py : ROW_FAULTS_1 (tree root): five rows whose string or exception type differs from retail's"""
+import re
+R='rebuild/src/compiled/'; I='rebuild/include/engine/'
+def edit(p,*L):
+    t=open(p,encoding='utf-8',newline='').read(); crlf='\r\n' in t; t=t.replace('\r\n','\n')
+    for a,b in L: assert t.count(a)==1,(p,t.count(a),a[:90]); t=t.replace(a,b)
+    open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t)
+# 1. two texts of the save-game description
+edit(R+'00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4.cpp',
+ ('when the save (and its "." companion file, if present) verify, "<profile name label>:<profile name>\\n','when the save (and its ".hs" companion file, if present) verify, "<profile name label>: <profile name>\\n'),
+ ('false) + L".";','false) + L".hs";            // 0x01236A74'),
+ ('GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L":";','GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L": ";   // 0x01236A50'),
+ ('GetTextBySymbol("TEXT_GUI_MENU_REGION") + L":";','GetTextBySymbol("TEXT_GUI_MENU_REGION") + L": ";'),('<region label>:<region display name>','<region label>: <region display name>'))
+# 2. the picture component of a save slot
+edit(R+'00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp',('CreateComponent("PC_RING_PIC_DRAW_FROM_VIEWPORT", false)','CreateComponent("PC_RING_PIC_SAVE_VIEWPORT", false)'))
+# 3. the registered message of WaitDispatchingMessages
+edit(R+'00/cb/global_WaitDispatchingMessages_00cb09a0.cpp',('TEXT("AXWaitDispatchingMessages")','TEXT("AMUnblock")'),('(2) the wide literal L"AXWaitDispatchingMessages" at 0x012BFA68','(2) the wide literal L"AMUnblock" at 0x012BFA68'))
+# 4. the buffered stream: the line end, slot 7's name, the PDB spelling of the constructor (the class models stay as landed)
+edit(R+'00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp',
+ ("(CAFile* file, long bufferSize) -- named stream base, file, a fresh buffer, positions from the file's length\n// Leaf: ??0CBufferedFileDataOutputStream@\n","(CAFile& file, long bufferSize) -- the stream base with its line end, the file, a fresh buffer, positions from the file's own position\n// Leaf: ??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z\n"),
+ ('// stream name at +0x04, literal @ 0x012397F8, length -1)','// line end NewLine at +0x04, the text at 0x012397F8 is CR LF, length -1)'),
+ ('// virtual slot 7 (+0x1c, GetLength) on the file.','// virtual slot 7 (+0x1c) on the file: GetPosition, as in engine/CAFile.h (class table 0x0122D06C of CDiskFileWin32, slot 7 = 0x0099ABD0).\n// Identity: Ego_r.pdb / FableWin.pdb ??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z (a reference to the file).'),
+ ('stored before its name is built','stored before NewLine is built'),("the base's name string occupies +0x04","the base's NewLine occupies +0x04"),
+ ('    CCharString m_name;                         // +0x04','    CCharString NewLine;                        // +0x04'),('m_name("CBufferedFileDataOutputStream", -1)','NewLine("\\r\\n", -1)'),
+ ('    virtual long GetLength();                   // slot 7 (+0x1c)','    virtual long GetPosition() const;           // slot 7 (+0x1c)'),
+ ('    CBufferedFileDataOutputStream(CAFile* file, long bufferSize);','    CBufferedFileDataOutputStream(CAFile& file, long bufferSize);'),
+ ('CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long bufferSize)\n    :','CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long bufferSize)\n    :'),
+ ('    File = file;','    File = &file;'),('file->GetLength()','file.GetPosition()'))
+# 5. CDiskFileWin32::Open throws the class CBBBFileException
+edit(I+'CAFile.h',('#ifdef FABLE_RETAIL_CAFILE_CREATEDIRECTORY\n','''#ifdef FABLE_RETAIL_CAFILE_DISKFILE_OPEN
+    // Opt-in (kit NE3_ROW_FAULTS_1, row 0x0099A6A0 CDiskFileWin32::Open): Ego_r.pdb / FableWin.pdb ?ConvertPathToFullPath@CAFile@@SI_NABVCWideString@@AAV2@@Z
+    // (path in ecx, the full path in edx) and ?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z. Declarations only.
+    static bool __fastcall ConvertPathToFullPath(const CWideString& path,CWideString& fullPath);         // 0x00999140
+    static void __fastcall ValidatePathnameIsOnWriteableDrive(const CWideString& path);                  // 0x00999970
+#endif
+#ifdef FABLE_RETAIL_CAFILE_CREATEDIRECTORY
+'''))
+p=R+'00/99/CDiskFileWin32_Open_0099a6a0.cpp'; t=open(p).read()
+def r(a,b):
+    global t
+    assert t.count(a)==1,(t.count(a),a[:80]); t=t.replace(a,b)
+i=t.index('#include "fable_compiler.h"'); j=t.index('void CDiskFileWin32::Open(')
+t=t[:i]+'''#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+#define FABLE_RETAIL_CAFILE_DISKFILE_OPEN
+#define FABLE_RETAIL_CAFILE_CREATEDIRECTORY
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include "engine/CDiskFileWin32.h"
+#include "engine/CBBBFileException.h"
+extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);   // 0x0143FE2C
+extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void* file, unsigned long* high);                                   // 0x0143FDF0
+extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh, unsigned long method);   // 0x0143FDE8
+CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+CCharString __fastcall GFGetLastWindowsError();                                        // 0x00A5ED60
+FABLE_FORCEINLINE CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(message)), Type(type) { }
+
+'''+t[j:]
+r('FILE_EXCEPTION_BAD_FILENAME','CBBBFileException::BAD_PARAMETERS'); r('FILE_EXCEPTION_CANNOT_OPEN','CBBBFileException::FILE_NOT_FOUND'); r('case FILE_ACCESS_READ_WRITE_OPEN_ALWAYS:','case FILE_ACCESS_READ_WRITE_CREATE:')
+r('the generated\n//   engine/CDiskFileWin32.h flattens Pathname to its data pointer, so the typed local model of the landed 0x0099ADC0 is used.','the class and\n//   its exception come from engine/CDiskFileWin32.h, engine/CAFile.h and engine/CBBBFileException.h.')
+r('(CBBBFileException, 4-byte object: the Read 0x0099A960 model)','(class CBBBFileException : CExceptionBase, 4-byte object)')
+open(p,'w').write(t)

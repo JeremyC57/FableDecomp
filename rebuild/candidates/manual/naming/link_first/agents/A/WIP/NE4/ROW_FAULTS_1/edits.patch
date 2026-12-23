@@ -1,0 +1,708 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+index 652d497e9b..0e860f3cd4 100644
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -150,6 +150,12 @@ public:
+     static CWideString __fastcall GetCurrentPath();                                                     // 0x00997F80
+     static CWideString __fastcall ExpandPath(const CWideString& path,const CWideString& base);          // 0x00998C90
+ #endif
++#ifdef FABLE_RETAIL_CAFILE_DISKFILE_OPEN
++    // Opt-in (kit NE3_ROW_FAULTS_1, row 0x0099A6A0 CDiskFileWin32::Open): Ego_r.pdb / FableWin.pdb ?ConvertPathToFullPath@CAFile@@SI_NABVCWideString@@AAV2@@Z
++    // (path in ecx, the full path in edx) and ?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z. Declarations only.
++    static bool __fastcall ConvertPathToFullPath(const CWideString& path,CWideString& fullPath);         // 0x00999140
++    static void __fastcall ValidatePathnameIsOnWriteableDrive(const CWideString& path);                  // 0x00999970
++#endif
+ #ifdef FABLE_RETAIL_CAFILE_CREATEDIRECTORY
+     // NF93 opt-in (q11296, rows 0x009994A0 / 0x00999620): Ego_r.pdb / FableWin.pdb ?CreateDirectoryW@CAFile@@SIXABVCWideString@@@Z (0x009994A0;
+     // the source wrote CreateDirectory, <windows.h> made it CreateDirectoryW), ?CreateDirectoryForFile@CAFile@@SIXABVCWideString@@@Z (0x00999620)
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4.cpp
+index b733797822..5eb0ee5c34 100644
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4.cpp
+@@ -1,4 +1,4 @@
+-// CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index) -- build the load/save screen text for save slot `index`: when the save (and its "." companion file, if present) verify, "<profile name label>:<profile name>\n<date><separator><time>\n<region label>:<region display name>\n<time spent in game>"; otherwise the TEXT_GUI_MENU_INVALID_SAVE text with the file name substituted
++// CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index) -- build the load/save screen text for save slot `index`: when the save (and its ".hs" companion file, if present) verify, "<profile name label>: <profile name>\n<date><separator><time>\n<region label>: <region display name>\n<time spent in game>"; otherwise the TEXT_GUI_MENU_INVALID_SAVE text with the file name substituted
+ // Leaf: ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+@@ -131,7 +131,7 @@ using namespace NUISystem;
+ 
+ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index)
+ {
+-    CWideString companion = CUserProfileManager::Get().GetPathNameFromFileName(FileNames[index], false) + L".";
++    CWideString companion = CUserProfileManager::Get().GetPathNameFromFileName(FileNames[index], false) + L".hs";            // 0x01236A74
+     bool hasCompanion = false;
+     CManager* manager = 0;
+     if (CAFile::PathExists(companion))
+@@ -140,7 +140,7 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
+                  (!hasCompanion || VerifySignatureCached(companion));
+     if (valid) {
+         manager = CManager::GetInstance();
+-        description = GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L":";
++        description = GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L": ";   // 0x01236A50
+         description += CUserProfileManager::Get().ProfileName;
+         description += L"\n";
+         wchar_t timeText[128];
+@@ -151,7 +151,7 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
+         when += CWideString(timeText);
+         description += when;
+         description += L"\n";
+-        description += GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_REGION") + L":";
++        description += GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_REGION") + L": ";
+         CWideString region;
+         CDataBank* bank = GetTextBank();
+         unsigned long entry = bank->FindIndexBySymbolCRC(FileRegionNames[index].GetCRC());
+diff --git a/rebuild/src/compiled/00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp b/rebuild/src/compiled/00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp
+index 7f312503bd..9ba61708a3 100644
+--- a/rebuild/src/compiled/00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp
++++ b/rebuild/src/compiled/00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp
+@@ -285,7 +285,7 @@ void CTCInGameMenu::OpenInGameMenuPC(CComponent* mousePointer, CComponent* list)
+         if (VerifySignatureCached(CUserProfileManager::Get().GetPathNameFromFileName(FileNames[i], false))
+             && (!hasSignature || VerifySignatureCached(signaturePath))) {
+             if (name != CUserProfileManager::Get().GetEmptySlotName()) {
+-                picture.Reset(manager->CreateComponent("PC_RING_PIC_DRAW_FROM_VIEWPORT", false));
++                picture.Reset(manager->CreateComponent("PC_RING_PIC_SAVE_VIEWPORT", false));
+                 minimapAction->AddParam(new CActionParamEBOOL(true));
+                 minimapAction->AddParam(new CActionParamCCountedPointer<CComponent>(picture));
+                 minimapAction->AddParam(new CActionParamSLONG(i));
+diff --git a/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp b/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp
+index 2062809b05..cc5ec8b6f3 100644
+--- a/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp
++++ b/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp
+@@ -1,13 +1,15 @@
+-// CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long bufferSize) -- named stream base, file, a fresh buffer, positions from the file's length
+-// Leaf: ??0CBufferedFileDataOutputStream@
++// CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long bufferSize) -- the stream base with its line end, the file, a fresh buffer, positions from the file's own position
++// Leaf: ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009944A0, length 90 bytes (+ int3 padding).
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const char*, long) @ 0x0099EBF0 (the
+-// stream name at +0x04, literal @ 0x012397F8, length -1), operator new[] @ 0x00BFEB22, CAFile
+-// virtual slot 7 (+0x1c, GetLength) on the file.
+-// Vtables: 0x0129A6E0 CDataOutputStream (base, stored before its name is built), 0x0129A710
++// line end NewLine at +0x04, the text at 0x012397F8 is CR LF, length -1), operator new[] @ 0x00BFEB22, CAFile
++// virtual slot 7 (+0x1c) on the file: GetPosition, as in engine/CAFile.h (class table 0x0122D06C of CDiskFileWin32, slot 7 = 0x0099ABD0).
++// Identity: Ego_r.pdb / FableWin.pdb ??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z (a reference to the file; the row still has a pointer,
++//   because the landed 0x009971E0 defines a stand-in body under that name).
++// Vtables: 0x0129A6E0 CDataOutputStream (base, stored before NewLine is built), 0x0129A710
+ // CBufferedFileDataOutputStream. Layout as rebuild/include/engine/CBufferedFileDataOutputStream.h:
+ // File +0x08, Buffer +0x0c, BufferSize +0x10, BufferDataSize +0x14, DataStartFilePtr +0x18,
+-// FileSize +0x1c, FilePos +0x20 (the base's name string occupies +0x04, which the header leaves
++// FileSize +0x1c, FilePos +0x20 (the base's NewLine occupies +0x04, which the header leaves
+ // unnamed; the base is modelled here so its inline constructor reproduces).
+ // Shape: the init list in declaration order; File and BufferSize (scalars from the arguments) are
+ // stored before the allocation call, the two zeros from one register, FileSize from the virtual
+@@ -25,8 +27,8 @@ protected:
+ };
+ 
+ class CDataOutputStream : public CBaseClassNonCopyable { public:              // vtable 0x0129A6E0
+-    CCharString m_name;                         // +0x04
+-    CDataOutputStream() : CBaseClassNonCopyable(), m_name("CBufferedFileDataOutputStream", -1) { }
++    CCharString NewLine;                        // +0x04
++    CDataOutputStream() : CBaseClassNonCopyable(), NewLine("\r\n", -1) { }
+ };
+ 
+ class CAFile { public:
+@@ -37,7 +39,7 @@ class CAFile { public:
+     virtual void v04();
+     virtual void v05();
+     virtual void v06();
+-    virtual long GetLength();                   // slot 7 (+0x1c)
++    virtual long GetPosition() const;           // slot 7 (+0x1c)
+ };
+ 
+ struct CBufferedFileDataOutputStream : CDataOutputStream {   // vtable 0x0129A710
+@@ -59,6 +61,6 @@ CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long
+     Buffer = new unsigned char[bufferSize];
+     BufferDataSize = 0;
+     DataStartFilePtr = 0;
+-    FileSize = file->GetLength();
++    FileSize = file->GetPosition();
+     FilePos = FileSize;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp b/rebuild/src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp
+index 147a29f76b..0288536533 100644
+--- a/rebuild/src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp
++++ b/rebuild/src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp
+@@ -3,8 +3,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0099A6A0, 640 bytes, vtable 0x0122D06C slot 1 (`ret 0Ch`); jump table 0x0099A910.
+ // Identity: FableWin.pdb / Ego_r.pdb ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z; the landed copy
+ //   constructor 0x0099ADC0 calls it with (other.Pathname, 1, 2). The class layout is Ego_r.pdb CDiskFileWin32 (0x1c:
+-//   AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14, Pathname +0x18); the generated
+-//   engine/CDiskFileWin32.h flattens Pathname to its data pointer, so the typed local model of the landed 0x0099ADC0 is used.
++//   AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14, Pathname +0x18); the class and
++//   its exception come from engine/CDiskFileWin32.h, engine/CAFile.h and engine/CBBBFileException.h.
+ // Callees: CWideString() 0x0099AED0, CWideString::operator=(const CWideString&) 0x0099B7D0, CAFile::ConvertPathToFullPath
+ //   0x00999140 (?ConvertPathToFullPath@CAFile@@SI_NABVCWideString@@AAV2@@Z), CWideString::GetLength 0x0099B220,
+ //   CWideString::ToCharString 0x0099B2C0 (?ToCharString@CWideString@@QBE?AVCCharString@@XZ; the landed file spells it
+@@ -14,70 +14,31 @@
+ //   CAFile::ValidatePathnameIsOnWriteableDrive 0x00999970 (?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z),
+ //   CAFile::CreateDirectoryForFile 0x00999620, CWideString::operator const wchar_t* 0x0099AF00, ~CWideString 0x0099B510,
+ //   kernel32 CreateFileW [0x0143FE2C], GetFileSize [0x0143FDF0], SetFilePointer [0x0143FDE8] (held in ebp for both calls),
+-//   _CxxThrowException 0x00BFEB84 with throw info 0x01369380 (CBBBFileException, 4-byte object: the Read 0x0099A960 model).
++//   _CxxThrowException 0x00BFEB84 with throw info 0x01369380 (class CBBBFileException : CExceptionBase, 4-byte object).
+ // Strings: 0x0129A80C "Bad filename ", 0x0129A7E0 "Cannot open file '", 0x0129A7F4 "' (access type ", 0x0129A804 ") - ".
+ // Shape: `attributes = 0` is declared before the pathname assignment (its zero register also clears WinFileHandle) and
+ //   raised by an `if`, not a ternary (VC7.1 turns `(flags & 2) ? 0x08000000 : 0` into `and/shl`); the switch's
+ //   default leaves a null handle that the INVALID_HANDLE_VALUE test folds away; the error text keeps the last-error
+ //   string in its own named local (its destructor and the message's are unreachable after the throw: no EH frame),
+ //   the by-value message copy of the inline exception constructor lands in the dead pathname slot.
+-#include "fable_compiler.h"
+-typedef unsigned short wchar16;
+-
+-extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar16* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);   // 0x0143FE2C
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CAFILE_NOVTABLE
++#define FABLE_RETAIL_CAFILE_DISKFILE_OPEN
++#define FABLE_RETAIL_CAFILE_CREATEDIRECTORY
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
++#include "engine/CDiskFileWin32.h"
++#include "engine/CBBBFileException.h"
++extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);   // 0x0143FE2C
+ extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void* file, unsigned long* high);                                   // 0x0143FDF0
+ extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh, unsigned long method);   // 0x0143FDE8
+-
+-class CCharString { public:
+-    char* PStringData;
+-    CCharString(const CCharString& other);           // 0x0099EC30
+-    ~CCharString();                                  // 0x0099EAE0
+-    operator const char*() const;                    // 0x0099E4C0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                   // 0x0099AED0
+-    ~CWideString();                                  // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+-    long GetLength() const;                          // 0x0099B220
+-    CCharString ToCharString() const;                // 0x0099B2C0 ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+-    operator const wchar16*() const;                 // 0x0099AF00
+-};
+-CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
+-CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+ CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+ CCharString __fastcall GFGetLastWindowsError();                                        // 0x00A5ED60
+-
+-class CAFile { public:
+-    static bool __fastcall ConvertPathToFullPath(const CWideString& path, CWideString& fullPath);   // 0x00999140
+-    static void __fastcall ValidatePathnameIsOnWriteableDrive(const CWideString& path);           // 0x00999970
+-    static void __fastcall CreateDirectoryForFile(const CWideString& path);                       // 0x00999620
+-};
+-
+-FABLE_FORCEINLINE void ReportFileError(CCharString message)
+-{
+-    (const char*)message;
+-}
+-enum EFileExceptionType { FILE_EXCEPTION_BAD_FILENAME = 1, FILE_EXCEPTION_CANNOT_OPEN = 2 };
+-struct CExceptionBase { };
+-struct CBBBFileException : CExceptionBase {                 // throw info 0x01369380, 4-byte object
+-    EFileExceptionType Type;
+-    FABLE_FORCEINLINE CBBBFileException(const CCharString& message, EFileExceptionType type) : Type(type) { ReportFileError(message); }
+-};
+-
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_READ_WRITE = 2, FILE_ACCESS_READ_WRITE_OPEN_ALWAYS = 3, FILE_ACCESS_CREATE = 4 };
+-
+-class CBaseClassNonCopyable { protected: virtual ~CBaseClassNonCopyable(); };
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:        // vtable 0x0122D06C (PDB layout, 0x1c bytes)
+-    long        AccessType;            // +0x04 FileAccessType
+-    long        Position;              // +0x08
+-    long        Length;                // +0x0c
+-    void*       WinFileHandle;         // +0x10
+-    bool        Opened;                // +0x14
+-    CWideString Pathname;              // +0x18
+-    virtual void Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags);   // 0x0099A6A0
+-};
++FABLE_FORCEINLINE CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(message)), Type(type) { }
+ 
+ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags)
+ {
+@@ -90,7 +51,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
+     CAFile::ConvertPathToFullPath(pathname, fullPath);
+     if (fullPath.GetLength() <= 0) {
+         CCharString message = "Bad filename " + fullPath.ToCharString();
+-        throw CBBBFileException(message, FILE_EXCEPTION_BAD_FILENAME);
++        throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS);
+     }
+     void* handle;
+     switch (accessType) {
+@@ -103,7 +64,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
+         handle = CreateFileW(fullPath, 0xC0000000, 1, 0, 3, attributes, 0);
+         AccessType = accessType;
+         break;
+-    case FILE_ACCESS_READ_WRITE_OPEN_ALWAYS:
++    case FILE_ACCESS_READ_WRITE_CREATE:
+         CAFile::ValidatePathnameIsOnWriteableDrive(fullPath);
+         handle = CreateFileW(fullPath, 0xC0000000, 0, 0, 4, attributes, 0);
+         AccessType = FILE_ACCESS_READ_WRITE;
+@@ -121,7 +82,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
+     if (handle == (void*)-1) {
+         CCharString error = GFGetLastWindowsError();
+         CCharString message = "Cannot open file '" + fullPath.ToCharString() + "' (access type " + GFIntToCharString(accessType) + ") - " + error;
+-        throw CBBBFileException(message, FILE_EXCEPTION_CANNOT_OPEN);
++        throw CBBBFileException(message, CBBBFileException::FILE_NOT_FOUND);
+     }
+     Length = GetFileSize(handle, 0);
+     SetFilePointer(handle, 0, 0, 0);
+diff --git a/rebuild/src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp b/rebuild/src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp
+index 2638d8e88e..c563ae994d 100644
+--- a/rebuild/src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp
++++ b/rebuild/src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp
+@@ -4,7 +4,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CB09A0, 520 bytes. `DWORD WINAPI` free function (`ret 14h`), strmbase wxutil.cpp (DX9 SDK era,
+ //   UNICODE build: PeekMessageW / DispatchMessageW / RegisterWindowMessageW / PostThreadMessageW).
+ // Identity: (1) the sole caller is CBaseRenderer::GetState 0x00CA6620 (landed, renbase.cpp: `WaitDispatchingMessages(m_evComplete, dwMSecs)`);
+-//   (2) the wide literal L"AXWaitDispatchingMessages" at 0x012BFA68 and the file-static `uMsgId` at 0x0143CCF8 are wxutil.cpp's.
++//   (2) the wide literal L"AMUnblock" at 0x012BFA68 and the file-static `uMsgId` at 0x0143CCF8 are wxutil.cpp's.
+ // Imports (IAT): GetTickCount 0x0143FDFC, WaitForMultipleObjects 0x0143FEC8, MsgWaitForMultipleObjects 0x014403B4, PeekMessageW 0x01440370,
+ //   DispatchMessageW 0x01440368, GetCurrentThread 0x0143FDCC, GetThreadPriority 0x0143FEFC, SetThreadPriority 0x0143FDD0,
+ //   GetQueueStatus 0x014403B0, RegisterWindowMessageW 0x014403C0, GetCurrentThreadId 0x0143FE98, PostThreadMessageW 0x014403AC.
+@@ -137,7 +137,7 @@ DWORD WINAPI WaitDispatchingMessages(
+         SetThreadPriority(GetCurrentThread(), dwThreadPriority);
+         if (HIWORD(GetQueueStatus(QS_POSTMESSAGE)) & QS_POSTMESSAGE) {
+             if (uMsgId == 0) {
+-                uMsgId = RegisterWindowMessage(TEXT("AXWaitDispatchingMessages"));
++                uMsgId = RegisterWindowMessage(TEXT("AMUnblock"));
+             }
+             if (uMsgId != 0) {
+                 MSG msg;
+diff --git a/rebuild/tests/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4_test.cpp b/rebuild/tests/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4_test.cpp
+index d706ee8a6d..24bb47a3ea 100644
+--- a/rebuild/tests/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4_test.cpp
++++ b/rebuild/tests/00/47/CTCInGameMenu_ConstructSaveGameFileDescription_0047eee4_test.cpp
+@@ -1,5 +1,5 @@
+-// Behaviour test for CTCInGameMenu::ConstructSaveGameFileDescription (0x0047EEE4): a verified save (main file, and the "."
+-// companion only when it exists) gets "<profile label>:<name>\n<date><sep><time>\n<region label>:<region>\n<play time>",
++// Behaviour test for CTCInGameMenu::ConstructSaveGameFileDescription (0x0047EEE4): a verified save (main file, and the ".hs"
++// companion only when it exists) gets "<profile label>: <name>\n<date><sep><time>\n<region label>: <region>\n<play time>",
+ // the region text coming from the text bank (through the group's first entry when the entry is a group) or, when the
+ // bank has no entry, from the raw region name; an unverified save gets the invalid-save text with the file name substituted.
+ #include <cstdio>
+@@ -29,7 +29,7 @@ static std::string Model(const std::string& file, const std::string& region)
+         hasCompanion = true;
+     bool valid = Verify(false) && (!hasCompanion || Verify(true));
+     if (valid) {
+-        d = std::string("Name") + ":";
++        d = std::string("Name") + ": ";
+         d += "Hero";
+         d += "\n";
+         std::string when("1/2/3");
+@@ -37,7 +37,7 @@ static std::string Model(const std::string& file, const std::string& region)
+         when += std::string("4:05");
+         d += when;
+         d += "\n";
+-        d += std::string("Region") + ":";
++        d += std::string("Region") + ": ";
+         std::string r;
+         unsigned long entry = g_entry;
+         if (entry > 0) {
+@@ -61,15 +61,15 @@ int main()
+ {
+     int fails = 0;
+     g_mainValid = true; g_companionExists = false; g_companionValid = false; g_entry = 0;
+-    if (Model("f", "Oakvale") != "Name:Hero\n1/2/3 4:05\nRegion:Oakvale\n1h") ++fails;
++    if (Model("f", "Oakvale") != "Name: Hero\n1/2/3 4:05\nRegion: Oakvale\n1h") ++fails;
+     if (g_verifyCalls != 1) ++fails;
+     g_verifyCalls = 0; g_companionExists = true;
+     if (Model("f", "x") != "Invalid f") ++fails;
+     if (g_verifyCalls != 2) ++fails;
+     g_companionValid = true; g_entry = 7; g_isGroup = false;
+-    if (Model("f", "x") != "Name:Hero\n1/2/3 4:05\nRegion:R7\n1h") ++fails;
++    if (Model("f", "x") != "Name: Hero\n1/2/3 4:05\nRegion: R7\n1h") ++fails;
+     g_isGroup = true;
+-    if (Model("f", "x") != "Name:Hero\n1/2/3 4:05\nRegion:R70\n1h") ++fails;
++    if (Model("f", "x") != "Name: Hero\n1/2/3 4:05\nRegion: R70\n1h") ++fails;
+     g_mainValid = false; g_verifyCalls = 0;
+     if (Model("save3", "x") != "Invalid save3") ++fails;
+     if (g_verifyCalls != 1) ++fails;
+diff --git a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp b/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
+index e5dee60baa..0479ca624a 100644
+--- a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
++++ b/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
+@@ -1,29 +1,31 @@
+-#include <stdio.h>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_baseCalls; static const char* g_name; static long g_nameLen; static int g_lengthCalls;
+-class CCharString { public: void* m_pStringData; CCharString(const char* text, long length) { g_name = text; g_nameLen = length; m_pStringData = (void*)text; } };
+-struct CBase { virtual void v00() {} CBase() { ++g_baseCalls; } };
+-class CDataOutputStream : public CBase { public: CCharString m_name; virtual void v00() {} CDataOutputStream() : CBase(), m_name("CBufferedFileDataOutputStream", -1) { } };
+-class CAFile { public:
+-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {}
+-    virtual long GetLength() { ++g_lengthCalls; return 4096; }
++// Behaviour test for CBufferedFileDataOutputStream::CBufferedFileDataOutputStream (0x009944A0); runs the row's own code: the line end is CR LF,
++// the buffer has the asked size and both positions come from slot 7 of the file, asked once.
++#include "../src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp"
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++static int g_bases, g_strings, g_allocations, g_positions, g_others; static const char* g_text; static long g_textLength; static const void* g_string; static unsigned int g_size;
++CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_bases; }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CCharString::CCharString(const char* text, long length) { ++g_strings; g_string = this; g_text = text; g_textLength = length; }
++void* __cdecl operator new[](unsigned int size) { ++g_allocations; g_size = size; return std::malloc(size); }
++struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
++    virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
++    virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
++    virtual long Slot6() { ++g_others; return 1; } virtual long Slot7() { ++g_positions; return 4096; } virtual long Slot8() { ++g_others; return 1; }
++    virtual long Slot9() { ++g_others; return 9999; }
+ };
+-struct CBufferedFileDataOutputStream : CDataOutputStream {
+-    CAFile* File; unsigned char* Buffer; long BufferSize; long BufferDataSize; long DataStartFilePtr; long FileSize; long FilePos;
+-    virtual void v00() {}
+-    CBufferedFileDataOutputStream(CAFile* file, long bufferSize);
+-};
+-CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long bufferSize) : CDataOutputStream()
+-{
+-    File = file; BufferSize = bufferSize; Buffer = new unsigned char[bufferSize]; BufferDataSize = 0; DataStartFilePtr = 0; FileSize = file->GetLength(); FilePos = FileSize;
+-}
++#define CHECK(x) if (!(x)) { std::printf("009944a0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CAFile f; CBufferedFileDataOutputStream s(&f, 256);
+-    bool ok = g_baseCalls == 1 && strcmp(g_name, "CBufferedFileDataOutputStream") == 0 && g_nameLen == -1 && s.File == &f && s.Buffer != 0 && s.BufferSize == 256 && s.BufferDataSize == 0 && s.DataStartFilePtr == 0
+-        && g_lengthCalls == 1 && s.FileSize == 4096 && s.FilePos == 4096 && sizeof(CBufferedFileDataOutputStream) == 0x24 && offsetof(CBufferedFileDataOutputStream, File) == 8;
+-    s.Buffer[255] = 1; delete[] s.Buffer;
+-    if (!ok) { printf("009944a0_TEST FAIL\n"); return 1; }
+-    printf("009944a0_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    SFile raw; CAFile& file = reinterpret_cast<CAFile&>(raw);
++    CBufferedFileDataOutputStream stream(&file, 256);
++    CHECK(g_bases == 1 && g_strings == 1 && g_string == reinterpret_cast<char*>(&stream) + 4);
++    CHECK(std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1);
++    CHECK(stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.BufferSize == 256);
++    CHECK(stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0);
++    CHECK(g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096);
++    std::free(stream.Buffer);
++    std::printf("009944a0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/99/CDiskFileWin32_Open_0099a6a0_test.cpp b/rebuild/tests/00/99/CDiskFileWin32_Open_0099a6a0_test.cpp
+index 782de6f247..784bf9a4e6 100644
+--- a/rebuild/tests/00/99/CDiskFileWin32_Open_0099a6a0_test.cpp
++++ b/rebuild/tests/00/99/CDiskFileWin32_Open_0099a6a0_test.cpp
+@@ -1,131 +1,69 @@
+-// Behaviour test for CDiskFileWin32::Open (0x0099A6A0): the pathname is kept, an empty full path throws exception 1,
+-// each access type maps to its CreateFile mode / share / disposition / stored AccessType, flag bit 2 asks for
+-// FILE_FLAG_SEQUENTIAL_SCAN, a failed open throws exception 2 with the access type in the text, and a good open
+-// records the size, rewinds and marks the file opened.
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-class CCharString { public:
+-    char* text;
+-    CCharString() : text(strdup("")) {}
+-    CCharString(const char* t) : text(strdup(t)) {}
+-    CCharString(const CCharString& o) : text(strdup(o.text)) {}
+-    ~CCharString() { free(text); }
+-    CCharString& operator=(const CCharString& o) { char* t = strdup(o.text); free(text); text = t; return *this; }
+-};
+-static CCharString cat(const char* a, const char* b) { char* t = (char*)malloc(strlen(a) + strlen(b) + 1); strcpy(t, a); strcat(t, b); CCharString r(t); free(t); return r; }
+-CCharString operator+(const char* l, const CCharString& r) { return cat(l, r.text); }
+-CCharString operator+(const CCharString& l, const char* r) { return cat(l.text, r); }
+-CCharString operator+(const CCharString& l, const CCharString& r) { return cat(l.text, r.text); }
+-CCharString GFIntToCharString(long v) { char b[16]; sprintf(b, "%ld", v); return CCharString(b); }
+-static const char* g_lastError = "no error";
+-CCharString GFGetLastWindowsError() { return CCharString(g_lastError); }
+-class CWideString { public:
+-    CCharString narrow;
+-    CWideString() {}
+-    CWideString(const char* t) : narrow(t) {}
+-    long GetLength() const { return (long)strlen(narrow.text); }
+-    CCharString ToCharString() const { return narrow; }
+-};
+-static const char* g_cwd = "C:\\Fable\\";
+-class CAFile { public:
+-    static int validated, dirsCreated;
+-    static bool ConvertPathToFullPath(const CWideString& path, CWideString& full) { if (path.narrow.text[0] == 0) { full = CWideString(""); return true; } full = CWideString(cat(g_cwd, path.narrow.text).text); return true; }
+-    static void ValidatePathnameIsOnWriteableDrive(const CWideString&) { ++validated; }
+-    static void CreateDirectoryForFile(const CWideString&) { ++dirsCreated; }
+-};
+-int CAFile::validated = 0, CAFile::dirsCreated = 0;
+-struct CBBBFileException { CCharString message; long type; CBBBFileException(const CCharString& m, long t) : message(m), type(t) {} };
+-// a tiny CreateFile model: records the last request, fails when the name holds "missing"
+-struct SOpen { char name[128]; unsigned long access, share, disposition, attributes; } g_last;
+-static void* g_handle = (void*)0x1234;
+-static long g_size = 777;
+-static void* CreateFileW(const char* name, unsigned long access, unsigned long share, void*, unsigned long disposition, unsigned long attributes, void*)
++// Behaviour test for CDiskFileWin32::Open (0x0099A6A0); runs the row's own code with recording stand-ins for its callees: every access type asks
++// CreateFile in its own way, and both failures throw the class CBBBFileException (base CExceptionBase) with type 1 or 2 and the text.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <cwchar>
++#define dllimport nothrow
++#define CreateFileW T_CreateFileW
++#define GetFileSize T_GetFileSize
++#define SetFilePointer T_SetFilePointer
++#include "../src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp"
++static char g_text[256];                                                                    // the text handed to the exception
++CCharString::CCharString(const char* text, long) { PStringData = reinterpret_cast<CCharStringData*>(std::strcpy(static_cast<char*>(std::malloc(std::strlen(text) + 1)), text)); }
++CCharString::CCharString(const CCharString& other) { PStringData = reinterpret_cast<CCharStringData*>(std::strcpy(static_cast<char*>(std::malloc(std::strlen(reinterpret_cast<const char*>(other.PStringData)) + 1)), reinterpret_cast<const char*>(other.PStringData))); }
++CCharString::~CCharString() { std::free(PStringData); }
++CCharString::operator const char*() const { return std::strcpy(g_text, reinterpret_cast<const char*>(PStringData)); }
++static CCharString Join(const char* a, const char* b) { char joined[256]; std::strcpy(joined, a); std::strcat(joined, b); return CCharString(joined); }
++static const char* Raw(const CCharString& s) { return *reinterpret_cast<const char* const*>(&s); }
++CCharString FABLE_FASTCALL operator+(const char* a, const CCharString& b) { return Join(a, Raw(b)); }
++CCharString FABLE_FASTCALL operator+(const CCharString& a, const char* b) { return Join(Raw(a), b); }
++CCharString FABLE_FASTCALL operator+(const CCharString& a, const CCharString& b) { return Join(Raw(a), Raw(b)); }
++CCharString __fastcall GFIntToCharString(long value) { char number[16]; std::sprintf(number, "%ld", value); return CCharString(number); }
++CCharString __fastcall GFGetLastWindowsError() { return CCharString("no such file"); }
++CWideString::CWideString() { PStringData = 0; }
++CWideString::CWideString(const wchar_t* text) { PStringData = reinterpret_cast<CWideStringData*>(const_cast<wchar_t*>(text)); }   // the texts of this test are constants
++CWideString::~CWideString() { }
++const CWideString& CWideString::operator=(const CWideString& other) { PStringData = other.PStringData; return *this; }
++CWideString::operator const wchar_t*() const { return PStringData ? reinterpret_cast<const wchar_t*>(PStringData) : L""; }
++long CWideString::GetLength() const { return (long)std::wcslen(*this); }
++CCharString CWideString::ToCharString() const { char narrow[128]; std::sprintf(narrow, "%ls", (const wchar_t*)*this); return CCharString(narrow); }
++static int g_checked, g_made, g_opens, g_moves; static const wchar_t* g_full; static const wchar_t* g_asked;
++bool __fastcall CAFile::ConvertPathToFullPath(const CWideString& path, CWideString& full) { g_asked = path; full = CWideString(g_full); return true; }
++void __fastcall CAFile::ValidatePathnameIsOnWriteableDrive(const CWideString& path) { if ((const wchar_t*)path == g_full) ++g_checked; }
++void __fastcall CAFile::CreateDirectoryForFile(const CWideString& path) { if ((const wchar_t*)path == g_full) ++g_made; }
++static struct SOpen { const wchar_t* name; unsigned long access, share, disposition, attributes; } g_open; static void* g_handle = (void*)0x1234; static unsigned long g_methods;
++extern "C" void* __stdcall CreateFileW(const wchar_t* name, unsigned long access, unsigned long share, void*, unsigned long disposition, unsigned long attributes, void*)
++{ SOpen o = { name, access, share, disposition, attributes }; g_open = o; ++g_opens; return g_handle; }
++extern "C" unsigned long __stdcall GetFileSize(void* file, unsigned long*) { return file == g_handle ? 777 : 0; }
++extern "C" unsigned long __stdcall SetFilePointer(void* file, long distance, long*, unsigned long method) { if (file == g_handle && distance == 0) { ++g_moves; g_methods = g_methods * 10 + method; } return 0; }
++static long g_file[7];                                                                      // AccessType, Position, Length, WinFileHandle, Opened, Pathname from +4 on
++static void Open(const wchar_t* name, FileAccessType type, unsigned long flags) { CWideString path(name); reinterpret_cast<CDiskFileWin32*>(g_file)->CDiskFileWin32::Open(path, type, flags); }
++static bool Asked(unsigned long access, unsigned long share, unsigned long disposition, unsigned long attributes)
++{ return g_open.name == g_full && g_open.access == access && g_open.share == share && g_open.disposition == disposition && g_open.attributes == attributes; }
++static int Thrown(const wchar_t* name, FileAccessType type)
+ {
+-    strcpy(g_last.name, name); g_last.access = access; g_last.share = share; g_last.disposition = disposition; g_last.attributes = attributes;
+-    if (strstr(name, "missing")) { g_lastError = "The system cannot find the file specified."; return (void*)-1; }
+-    return g_handle;
+-}
+-static int g_pointerMoves = 0;
+-static unsigned long GetFileSize(void* h, unsigned long*) { return h == g_handle ? g_size : 0; }
+-static unsigned long SetFilePointer(void* h, long d, long* hi, unsigned long method) { (void)h; (void)hi; if (d == 0 && method <= 1) ++g_pointerMoves; return 0; }
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_READ_WRITE = 2, FILE_ACCESS_READ_WRITE_OPEN_ALWAYS = 3, FILE_ACCESS_CREATE = 4 };
+-class CDiskFileWin32 {
+-public:
+-    long AccessType; long Position; long Length; void* WinFileHandle; bool Opened; CWideString Pathname;
+-    CDiskFileWin32() : AccessType(0), Position(-1), Length(-1), WinFileHandle(0), Opened(false) {}
+-    void Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags);
+-};
+-void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags)
+-{
+-    CWideString fullPath;
+-    unsigned long attributes = 0;
+-    Pathname = pathname;
+-    WinFileHandle = 0;
+-    if (flags & 2)
+-        attributes = 0x08000000;
+-    CAFile::ConvertPathToFullPath(pathname, fullPath);
+-    if (fullPath.GetLength() <= 0) {
+-        CCharString message = "Bad filename " + fullPath.ToCharString();
+-        throw CBBBFileException(message, 1);
+-    }
+-    void* handle;
+-    switch (accessType) {
+-    case FILE_ACCESS_READ:
+-        handle = CreateFileW(fullPath.narrow.text, 0x80000000, 1, 0, 3, attributes, 0);
+-        AccessType = accessType;
+-        break;
+-    case FILE_ACCESS_READ_WRITE:
+-        CAFile::ValidatePathnameIsOnWriteableDrive(fullPath);
+-        handle = CreateFileW(fullPath.narrow.text, 0xC0000000, 1, 0, 3, attributes, 0);
+-        AccessType = accessType;
+-        break;
+-    case FILE_ACCESS_READ_WRITE_OPEN_ALWAYS:
+-        CAFile::ValidatePathnameIsOnWriteableDrive(fullPath);
+-        handle = CreateFileW(fullPath.narrow.text, 0xC0000000, 0, 0, 4, attributes, 0);
+-        AccessType = FILE_ACCESS_READ_WRITE;
+-        break;
+-    case FILE_ACCESS_CREATE:
+-        CAFile::ValidatePathnameIsOnWriteableDrive(fullPath);
+-        CAFile::CreateDirectoryForFile(fullPath);
+-        handle = CreateFileW(fullPath.narrow.text, 0xC0000000, 0, 0, 2, attributes, 0);
+-        AccessType = FILE_ACCESS_READ_WRITE;
+-        break;
+-    default:
+-        handle = 0;
+-        break;
+-    }
+-    if (handle == (void*)-1) {
+-        CCharString error = GFGetLastWindowsError();
+-        CCharString message = "Cannot open file '" + fullPath.ToCharString() + "' (access type " + GFIntToCharString(accessType) + ") - " + error;
+-        throw CBBBFileException(message, 2);
+-    }
+-    Length = GetFileSize(handle, 0);
+-    SetFilePointer(handle, 0, 0, 0);
+-    WinFileHandle = handle;
+-    Position = 0;
+-    Opened = true;
+-    SetFilePointer(handle, 0, 0, 1);
++    try { Open(name, type, 0); } catch (CBBBFileException& e) { return *reinterpret_cast<long*>(&e); } catch (...) { return -1; }
++    return 0;
+ }
++static bool ThrownAsBase(const wchar_t* name) { try { Open(name, FILE_ACCESS_READ, 0); } catch (CExceptionBase&) { return true; } catch (...) { } return false; }
++#define CHECK(x) if (!(x)) { std::printf("0099a6a0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CDiskFileWin32 f;
+-    f.Open(CWideString("data.bin"), FILE_ACCESS_READ, 2);
+-    if (!f.Opened || f.WinFileHandle != g_handle || f.Length != 777 || f.Position != 0 || f.AccessType != 1 || g_pointerMoves != 2 ||
+-        strcmp(f.Pathname.narrow.text, "data.bin") || strcmp(g_last.name, "C:\\Fable\\data.bin") || g_last.access != 0x80000000 || g_last.share != 1 ||
+-        g_last.disposition != 3 || g_last.attributes != 0x08000000) { printf("0099a6a0_TEST FAIL read\n"); return 1; }
+-    f.Open(CWideString("save.dat"), FILE_ACCESS_READ_WRITE, 0);
+-    if (f.AccessType != 2 || CAFile::validated != 1 || g_last.access != 0xC0000000 || g_last.share != 1 || g_last.disposition != 3 || g_last.attributes != 0) { printf("0099a6a0_TEST FAIL rw\n"); return 1; }
+-    f.Open(CWideString("log.txt"), FILE_ACCESS_READ_WRITE_OPEN_ALWAYS, 0);
+-    if (f.AccessType != 2 || CAFile::validated != 2 || g_last.share != 0 || g_last.disposition != 4) { printf("0099a6a0_TEST FAIL open-always\n"); return 1; }
+-    f.Open(CWideString("new\\file.bin"), FILE_ACCESS_CREATE, 0);
+-    if (f.AccessType != 2 || CAFile::validated != 3 || CAFile::dirsCreated != 1 || g_last.share != 0 || g_last.disposition != 2) { printf("0099a6a0_TEST FAIL create\n"); return 1; }
+-    int caught = 0;
+-    try { f.Open(CWideString(""), FILE_ACCESS_READ, 0); } catch (CBBBFileException& e) { if (e.type == 1 && strcmp(e.message.text, "Bad filename ") == 0) caught = 1; }
+-    if (caught != 1) { printf("0099a6a0_TEST FAIL bad filename\n"); return 1; }
+-    try { f.Open(CWideString("missing.bin"), FILE_ACCESS_READ_WRITE, 0); } catch (CBBBFileException& e) {
+-        if (e.type == 2 && strcmp(e.message.text, "Cannot open file 'C:\\Fable\\missing.bin' (access type 2) - The system cannot find the file specified.") == 0) caught = 2; }
+-    if (caught != 2 || f.WinFileHandle != 0) { printf("0099a6a0_TEST FAIL cannot open\n"); return 1; }
+-    printf("0099a6a0_TEST PASS\n");
++    static const wchar_t name[] = L"data.bin"; g_full = L"C:/F/data.bin"; std::memset(g_file, 0x55, sizeof g_file); g_file[6] = 0;
++    Open(name, FILE_ACCESS_READ, 2);
++    CHECK(g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_methods == 1);      // to the start, then where are we
++    CHECK(g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xff) == 1 && g_file[6] == (long)name);
++    Open(name, FILE_ACCESS_READ_WRITE, 1); CHECK(Asked(0xC0000000, 1, 3, 0) && g_checked == 1 && g_made == 0 && g_file[1] == 2);
++    Open(name, FILE_ACCESS_READ_WRITE_CREATE, 0); CHECK(Asked(0xC0000000, 0, 4, 0) && g_checked == 2 && g_made == 0 && g_file[1] == 2);
++    Open(name, FILE_ACCESS_CREATE, 0); CHECK(Asked(0xC0000000, 0, 2, 0) && g_checked == 3 && g_made == 1 && g_file[1] == 2);
++    g_handle = (void*)-1; g_opens = 0;
++    CHECK(Thrown(name, FILE_ACCESS_READ_WRITE) == 2 && g_opens == 1 && g_file[4] == 0);
++    CHECK(std::strcmp(g_text, "Cannot open file 'C:/F/data.bin' (access type 2) - no such file") == 0);
++    CHECK(ThrownAsBase(name));
++    g_full = L""; g_opens = 0;
++    CHECK(Thrown(L"", FILE_ACCESS_READ) == 1 && g_opens == 0 && std::strcmp(g_text, "Bad filename ") == 0);
++    CHECK(ThrownAsBase(L""));
++    std::printf("0099a6a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/cb/global_WaitDispatchingMessages_00cb09a0_test.cpp b/rebuild/tests/00/cb/global_WaitDispatchingMessages_00cb09a0_test.cpp
+index a4bf592e73..60e6998be5 100644
+--- a/rebuild/tests/00/cb/global_WaitDispatchingMessages_00cb09a0_test.cpp
++++ b/rebuild/tests/00/cb/global_WaitDispatchingMessages_00cb09a0_test.cpp
+@@ -1,65 +1,57 @@
+-// Behaviour test for 00cb09a0: DirectShow base-class WaitDispatchingMessages -- waits on the object while pumping messages
+-// and the notify event, with the Win32 calls replaced by counting stand-ins
++// Behaviour test for WaitDispatchingMessages (0x00CB09A0); runs the row's own code with the Win32 calls replaced by recording stand-ins:
++// the wait goes on over messages, the thread's priority is raised once and put back, and a pending posted message is followed by one "AMUnblock".
+ #include <cstdio>
+-typedef unsigned long DWORD; typedef void* HANDLE; typedef void* HWND; typedef unsigned int UINT;
+-enum { WAIT_OBJECT_0 = 0, WAIT_TIMEOUT = 258, INFINITE = 0xFFFFFFFF, PM_REMOVE = 1, QS_ALLEVENTS = 0xBF, QS_ALLINPUT = 0xFF,
+-       THREAD_PRIORITY_HIGHEST = 2, THREAD_PRIORITY_NORMAL = 0 };
+-struct MSG { HWND hwnd; UINT message; };
+-static int g_waits = 0, g_msgWaits = 0, g_dispatched = 0, g_posted = 0, g_prio = 0, g_prioRestored = 0;
+-static DWORD g_tick = 1000; static int g_signalAfter = 1;
+-static DWORD GetTickCount() { return g_tick += 100; }
+-static DWORD WaitForMultipleObjects(DWORD, const HANDLE*, int, DWORD) { ++g_waits; return WAIT_OBJECT_0; }
+-static DWORD MsgWaitForMultipleObjects(DWORD count, const HANDLE*, int, DWORD, DWORD) { ++g_msgWaits; return g_signalAfter > 0 ? WAIT_OBJECT_0 + count : WAIT_OBJECT_0; }
+-static int PeekMessageW(MSG* m, HWND, UINT, UINT, UINT) { if (g_signalAfter == 1) { m->hwnd = 0; m->message = 0xC000; g_signalAfter = 0; return 1; } return 0; }
+-static long DispatchMessageW(const MSG*) { ++g_dispatched; return 0; }
+-static HANDLE GetCurrentThread() { return (HANDLE)1; }
+-static int GetThreadPriority(HANDLE) { return g_prio; }
+-static int SetThreadPriority(HANDLE, int p) { if (p == THREAD_PRIORITY_HIGHEST) g_prio = p; else ++g_prioRestored; return 1; }
+-static DWORD GetQueueStatus(UINT) { return 0; }
+-static UINT RegisterWindowMessageW(const wchar_t*) { return 0xC000; }
+-static DWORD GetCurrentThreadId() { return 7; }
+-static int PostThreadMessageW(DWORD, UINT, UINT, long) { ++g_posted; return 1; }
+-static DWORD WaitDispatchingMessages(HANDLE hObject, DWORD dwWait, HWND hwnd, UINT uMsg, HANDLE hNotifyEvent)
++#include <cwchar>
++#define dllimport nothrow
++#define GetTickCount T_GetTickCount
++#define WaitForMultipleObjects T_WaitForMultipleObjects
++#define MsgWaitForMultipleObjects T_MsgWaitForMultipleObjects
++#define PeekMessageW T_PeekMessageW
++#define DispatchMessageW T_DispatchMessageW
++#define GetCurrentThread T_GetCurrentThread
++#define GetThreadPriority T_GetThreadPriority
++#define SetThreadPriority T_SetThreadPriority
++#define GetQueueStatus T_GetQueueStatus
++#define RegisterWindowMessageW T_RegisterWindowMessageW
++#define GetCurrentThreadId T_GetCurrentThreadId
++#define PostThreadMessageW T_PostThreadMessageW
++#include "../src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp"
++static DWORD g_tick; static int g_waits, g_msgWaits, g_signalAt, g_priority, g_raised, g_restored, g_registered, g_posted, g_dispatched, g_windowMessages, g_oldOnes;
++static DWORD g_queue, g_count, g_wake, g_timeOut, g_msgResult; static const WCHAR* g_name; static UINT g_postedMessage;
++extern "C" {
++DWORD WINAPI GetTickCount() { return g_tick += 3; }
++DWORD WINAPI WaitForMultipleObjects(DWORD count, const HANDLE*, BOOL all, DWORD time) { ++g_waits; g_count = count; return !all && time == 0 && g_waits == g_signalAt ? 0 : 258; }
++DWORD WINAPI MsgWaitForMultipleObjects(DWORD count, const HANDLE*, BOOL, DWORD time, DWORD wake) { ++g_msgWaits; g_wake = wake; g_timeOut = time; return g_msgResult == 1000 ? count : g_msgResult; }
++BOOL WINAPI PeekMessageW(MSG* message, HWND window, UINT low, UINT high, UINT remove)
+ {
+-    int dwResult; int dwThreadPriority = THREAD_PRIORITY_NORMAL; static UINT uMsgId = 0;
+-    HANDLE hObjects[2] = { hObject, hNotifyEvent }; int nCount = hNotifyEvent ? 2 : 1;
+-    DWORD dwStart = 0, dwThreadPriorityStart = 0;
+-    if (dwWait != INFINITE && dwWait != 0) { dwStart = GetTickCount(); }
+-    for (;;) {
+-        DWORD dwTimeOut = dwWait;
+-        if (dwWait != INFINITE && dwWait != 0) {
+-            DWORD dwElapsed = GetTickCount() - dwStart;
+-            if (dwElapsed > dwWait) dwTimeOut = 0; else dwTimeOut = dwWait - dwElapsed;
+-        }
+-        if (hwnd) { dwResult = WaitForMultipleObjects(nCount, hObjects, 0, dwTimeOut); }
+-        else { dwResult = MsgWaitForMultipleObjects(nCount, hObjects, 0, dwTimeOut, hNotifyEvent ? QS_ALLINPUT : QS_ALLEVENTS); }
+-        if (dwResult == WAIT_OBJECT_0 + nCount || dwResult == WAIT_TIMEOUT) {
+-            MSG msg;
+-            if (hwnd) { while (PeekMessageW(&msg, hwnd, uMsg, uMsg, PM_REMOVE)) DispatchMessageW(&msg); }
+-            if (uMsgId == 0) uMsgId = RegisterWindowMessageW(L"AXWaitDispatchingMessages");
+-            if (PeekMessageW(&msg, 0, uMsgId, uMsgId, PM_REMOVE)) {
+-                if (msg.message == uMsgId) {
+-                    if (!hwnd || msg.hwnd == hwnd) DispatchMessageW(&msg);
+-                    else PostThreadMessageW(GetCurrentThreadId(), msg.message, 0, 0);
+-                }
+-            }
+-            if (dwThreadPriority == THREAD_PRIORITY_NORMAL) {
+-                dwThreadPriority = THREAD_PRIORITY_HIGHEST; dwThreadPriorityStart = GetTickCount();
+-                SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+-            }
+-            if (dwResult == WAIT_TIMEOUT) break;
+-        } else break;
+-    }
+-    if (dwThreadPriority != THREAD_PRIORITY_NORMAL) SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_NORMAL);
+-    return dwResult;
++    if (window == (HWND)-1) return low == 0xC123 && high == low && remove == 1 && g_oldOnes-- > 0;
++    if (window != 0) { message->message = low; return remove == 1 && g_windowMessages-- > 0; }
++    return 0;
+ }
++LONG WINAPI DispatchMessageW(const MSG*) { ++g_dispatched; return 0; }
++HANDLE WINAPI GetCurrentThread() { return (HANDLE)-2; }
++int WINAPI GetThreadPriority(HANDLE) { return g_priority; }
++BOOL WINAPI SetThreadPriority(HANDLE, int priority) { if (priority == 2) ++g_raised; else if (priority == g_priority) ++g_restored; return 1; }
++DWORD WINAPI GetQueueStatus(UINT) { return g_queue; }
++UINT WINAPI RegisterWindowMessageW(const WCHAR* name) { ++g_registered; g_name = name; return 0xC123; }
++DWORD WINAPI GetCurrentThreadId() { return 7; }
++BOOL WINAPI PostThreadMessageW(DWORD thread, UINT message, WPARAM, LPARAM) { if (thread == 7) { ++g_posted; g_postedMessage = message; } return 1; }
++}
++static void Reset(int signalAt) { g_waits = g_msgWaits = g_raised = g_restored = g_posted = g_dispatched = 0; g_signalAt = signalAt; g_msgResult = 1000; }
++#define CHECK(x) if (!(x)) { std::printf("00cb09a0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    HANDLE ev = (HANDLE)2;
+-    DWORD r = WaitDispatchingMessages((HANDLE)3, 5000, 0, 0, ev);
+-    bool ok = r == WAIT_OBJECT_0 && g_msgWaits == 2 && g_waits == 0 && g_dispatched == 1 && g_prio == THREAD_PRIORITY_HIGHEST && g_prioRestored == 1;
+-    r = WaitDispatchingMessages((HANDLE)3, INFINITE, (HWND)9, 0x400, 0);
+-    ok = ok && r == WAIT_OBJECT_0 && g_waits == 1 && g_msgWaits == 2 && g_prioRestored == 1;
+-    std::printf(ok ? "00cb09a0_TEST PASS\n" : "00cb09a0_TEST FAIL\n");
+-    return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    HANDLE object = (HANDLE)3, notify = (HANDLE)4; HWND window = (HWND)9;
++    Reset(1); CHECK(WaitDispatchingMessages(object, INFINITE) == 0 && g_count == 1 && g_msgWaits == 0 && g_raised == 0 && g_posted == 0 && g_registered == 0);
++    Reset(3); g_queue = 0; g_windowMessages = 2;                                         // two rounds over messages, nothing left in the queue
++    CHECK(WaitDispatchingMessages(object, INFINITE, window, 0x400, notify) == 0 && g_count == 2 && g_msgWaits == 2 && g_wake == 0x48 && g_timeOut == 10);
++    CHECK(g_dispatched == 2 && g_raised == 1 && g_restored == 1 && g_posted == 0 && g_registered == 0);
++    Reset(2); g_queue = 0x00080000; g_oldOnes = 2;                                       // a posted message is pending
++    CHECK(WaitDispatchingMessages(object, INFINITE) == 0 && g_wake == 0x40 && g_raised == 1 && g_restored == 1);
++    CHECK(g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1 && g_postedMessage == 0xC123);
++    Reset(2); CHECK(WaitDispatchingMessages(object, INFINITE) == 0 && g_registered == 1 && g_posted == 1);   // registered once only
++    Reset(2); CHECK(WaitDispatchingMessages(object, 50) == 0 && g_msgWaits == 1 && g_timeOut == 10);                     // never more than 10 ms in one go
++    Reset(99); g_msgResult = 258; CHECK(WaitDispatchingMessages(object, 5) == 258 && g_msgWaits == 1 && g_timeOut == 5);   // the time runs out
++    std::printf("00cb09a0_TEST PASS\n");
++    return 0;
++}

@@ -1,0 +1,2 @@
+00cb0f10 ??1CMsgThread@@QAE@XZ ??1CMsgThread@@QAE@XZ
+00cb0ca0 ??1?$CGenericList@VCMsg@@@@QAE@XZ ??1?$CGenericList@VCMsg@@@@QAE@XZ

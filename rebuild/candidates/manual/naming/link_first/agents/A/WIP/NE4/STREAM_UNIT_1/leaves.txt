@@ -1,0 +1,5 @@
+009944a0 ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z ??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
+009971e0 ??_GCBufferedFileDataOutputStream@@UAEPAXI@Z ??_GCBufferedFileDataOutputStream@@UAEPAXI@Z
+00993b50 ??0CDataInputStream@@QAE@PBEJJ@Z ??0CDataInputStream@@QAE@PBEJJ@Z
+00994510 ?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z ?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
+00994870 ?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z ?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z

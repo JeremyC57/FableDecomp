@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009944a0	NE4	self	self	hand_port	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	009944a0	
+009971e0	NE4	self	self	hand_port	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	009971e0	
+00993b50	NE4	self	self	hand_port	??0CDataInputStream@@QAE@PBEJJ@Z	00993b50	
+00993af0	NE4	self	self	hand_port	??0CDataStream@@IAE@XZ	00993af0	
+00993b10	NE4	self	self	hand_port	??1CDataStream@@UAE@XZ	00993b10	
+00993b20	NE4	self	self	hand_port	??0CDataInputStream@@QAE@XZ	00993b20	
+00993e00	NE4	self	self	hand_port	??0CDataOutputStream@@QAE@XZ	00993e00	
+00993e50	NE4	self	self	hand_port	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	00993e50	
+00995dc0	NE4	self	self	hand_port	??0CCompressedMemoryDataInputStream@@QAE@XZ	00995dc0	
+00995df0	NE4	self	self	hand_port	??1CCompressedMemoryDataInputStream@@UAE@XZ	00995df0	
+00995e70	NE4	self	self	hand_port	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	00995e70	
+00996af0	NE4	self	self	hand_port	??0CMemoryDataOutputStream@@QAE@XZ	00996af0	
+00996b30	NE4	self	self	hand_port	??1CMemoryDataOutputStream@@UAE@XZ	00996b30	
+00996be0	NE4	self	self	hand_port	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	00996be0	
+00996ea0	NE4	self	self	hand_port	??_GCDataStream@@UAEPAXI@Z	00996ea0	
+00996ed0	NE4	self	self	hand_port	??_GCDataInputStream@@UAEPAXI@Z	00996ed0	
+00996f00	NE4	self	self	hand_port	??_GCDataOutputStream@@UAEPAXI@Z	00996f00	
+00997240	NE4	self	self	hand_port	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	00997240	
+009973c0	NE4	self	self	hand_port	??_GCMemoryDataOutputStream@@UAEPAXI@Z	009973c0	
+00994510	NE4	self	self	hand_port	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510	
+00994870	NE4	self	self	hand_port	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870	
+00994520	NE4	binder	binder	hand_port	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994870	

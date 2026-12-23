@@ -97,3 +97,5 @@
 - sizes of the 9 variables checked: no pointer in retail (code or data) to the words behind; report 1-3 sent.
 - main: LK2_13 is on FullDecomp; exe 2 runs to New Game/autosave. Plain addresses: 21 of 21 cured on FullDecomp, nothing new (only 90 text pieces). LINK_DUPLICATES.tsv being finished. Third link only on request.
 - LINK_DUPLICATES.tsv done (32 names, none reached, control ok). Extras all delivered. Wait for the third link request / next snapshot (then 397f976288 CharString check).
+- NEW: main orders the THIRD LINK (origin/FullDecomp now, carry.sh, chain, link to lanes/LK2/exe_third, keep exe_second; 2 compile jobs, nice; check 3 texts PC_RING..; row_data --all; CharString 397f976288; report by SubagentHandback: sha256, map, rows.tsv, counts vs second link).
+- 09:3x root moved to 83b8c40e2a; carry4.sh (lp1+wt_census -> lp4), log carry4.log; then chain on out4, exe -> exe_third

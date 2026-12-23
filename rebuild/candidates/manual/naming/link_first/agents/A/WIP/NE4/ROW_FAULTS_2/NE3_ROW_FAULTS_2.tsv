@@ -1,0 +1,25 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005da680	NE4	self	self	hand_port	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z	005da680	
+004fac70	NE4	self	self	hand_port	??0CGenericException@@QAE@PBD@Z	004fac70	
+004fac70	NE4	binder	binder	hand_port	??0CGenericException@@QAE@PBD@Z	00a44740,00a447d0	
+0124ad90	NE4	binder	binder	hand_port	??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@	00558540	
+0124ad98	NE4	binder	binder	hand_port	??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@	00558540	
+0124adbc	NE4	binder	binder	hand_port	??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@	00558540	
+013692f8	NE4	binder	binder	hand_port	__TI2?AVCGenericException@@	009bfb30,009c0e50,00a44740,00a447d0	
+01369380	NE4	binder	binder	hand_port	__TI2?AVCBBBFileException@@	009e90c0,00a5b020,00a5b370	
+01369548	NE4	binder	binder	hand_port	__TI2?AVCChunkedFileException@@	00aa79c0	
+00c0e0f0	NE4	self	self	hand_port	?Right@CString@@QBE?AV1@H@Z	00c0e0f0	
+00c48860	NE4	self	self	hand_port	?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ	00c48860	
+00c064d0	NE4	self	self	hand_port	_inflate_table	00c064d0	
+009bfb30	NE4	self	self	hand_port	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009bfb30	
+009c0e50	NE4	self	self	hand_port	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	009c0e50	
+00a44740	NE4	self	self	hand_port	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	00a44740	
+00a447d0	NE4	self	self	hand_port	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	00a447d0	
+009e90c0	NE4	self	self	hand_port	?SetPosition@CMemoryFile@@UAEXJ@Z	009e90c0	
+00a5b020	NE4	self	self	hand_port	?SetPosition@CCachedFile@@UAEXJ@Z	00a5b020	
+00a5b370	NE4	self	self	hand_port	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	00a5b370	
+00aa79c0	NE4	self	self	hand_port	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa79c0	
+00558540	NE4	self	self	hand_port	??0CKeyRedefiner@NUISystem@@QAE@J@Z	00558540	
+0055ad30	NE4	self	self	hand_port	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30	
+0055af30	NE4	self	self	hand_port	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30	
+0055bde0	NE4	binder	binder	hand_port	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	0055af30	

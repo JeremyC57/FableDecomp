@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009944a0	NE4	self	self	hand_port	??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	009944a0	
+01369380	NE4	binder	binder	hand_port	__TI2?AVCBBBFileException@@	0099a6a0	
+0047eee4	NE4	self	self	hand_port	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	0047eee4	
+004804de	NE4	self	self	hand_port	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z	004804de	
+0099a6a0	NE4	self	self	hand_port	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0099a6a0	
+00cb09a0	NE4	self	self	hand_port	?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z	00cb09a0	

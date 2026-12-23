@@ -1,0 +1,5 @@
+0047eee4 ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+004804de ?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z ?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z
+009944a0 ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z
+0099a6a0 ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+00cb09a0 ?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z ?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z

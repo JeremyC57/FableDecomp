@@ -1,4 +1,4 @@
-"""edit_tests.py : behaviour tests of ROW_FAULTS_1 (tree root, after edit.py). Four run the row's own source; the two menu rows keep their models with retail's texts"""
+"""edit_tests.py : behaviour tests of ROW_FAULTS_1 (tree root, after edit.py). Three run the row's own source; the two menu rows keep their models with retail's texts"""
 import glob
 def put(a,text):
     p=glob.glob('rebuild/tests/*/*/*_%s_test.cpp'%a); assert len(p)==1; open(p[0],'w').write(text)
@@ -9,27 +9,6 @@ def edit(a,*L):
 C='#define CHECK(x) if (!(x)) { std::printf("%s FAIL: %%s\\n", #x); return 1; }\n'
 edit('0047eee4',('and the "."\n','and the ".hs"\n',1),('"<profile label>:<name>','"<profile label>: <name>',1),('<region label>:<region>','<region label>: <region>',1),
  ('std::string("Name") + ":"','std::string("Name") + ": "',1),('std::string("Region") + ":"','std::string("Region") + ": "',1),('"Name:Hero','"Name: Hero',3),('nRegion:','nRegion: ',3))
-put('005da680','''// Behaviour test for CTCWeapon::IncrementNumThingsKilled (0x005DA680); runs the row's own code: only a living thing with type flag 8 counts.
-#include "../src/compiled/00/5d/CTCWeapon_IncrementNumThingsKilled_005da680.cpp"
-#include <cstdio>
-#include <cstring>
-'''+C%'005da680'+'''int main()
-{
-    long weaponBytes[sizeof(CTCWeapon) / 4], thingBytes[sizeof(CThing) / 4 + 1];
-    std::memset(weaponBytes, 0, sizeof weaponBytes); std::memset(thingBytes, 0, sizeof thingBytes);
-    CTCWeapon* weapon = reinterpret_cast<CTCWeapon*>(weaponBytes); CThing* thing = reinterpret_cast<CThing*>(thingBytes);
-    unsigned char* raw = reinterpret_cast<unsigned char*>(thingBytes);
-    raw[0x6c] = 0x08; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 1);
-    raw[0x91] = 0xfe; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // the other bits of +0x91 do not matter
-    raw[0x91] = 0x01; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // dead
-    raw[0x91] = 0; raw[0x6c] = 0xf7; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // without flag 8
-    weapon->IncrementNumThingsKilled(0); CHECK(weaponBytes[7] == 2);
-    raw[0x6c] = 0xff; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 3);
-    for (int i = 0; i < 10; ++i) CHECK(i == 7 || weaponBytes[i] == 0);
-    std::printf("OK_0x005da680\\n");
-    return 0;
-}
-''')
 put('009944a0','''// Behaviour test for CBufferedFileDataOutputStream::CBufferedFileDataOutputStream (0x009944A0); runs the row's own code: the line end is CR LF,
 // the buffer has the asked size and both positions come from slot 7 of the file, asked once.
 #include "../src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp"
@@ -37,19 +16,10 @@ put('009944a0','''// Behaviour test for CBufferedFileDataOutputStream::CBuffered
 #include <cstdlib>
 #include <cstring>
 static int g_bases, g_strings, g_allocations, g_positions, g_others; static const char* g_text; static long g_textLength; static const void* g_string; static unsigned int g_size;
-CBaseClass::CBaseClass() { }
-CBaseClass::~CBaseClass() { }
 CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_bases; }
 CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
-CDataStream::~CDataStream() { }
 CCharString::CCharString(const char* text, long length) { ++g_strings; g_string = this; g_text = text; g_textLength = length; }
-CCharString::~CCharString() { }
 void* __cdecl operator new[](unsigned int size) { ++g_allocations; g_size = size; return std::malloc(size); }
-CBufferedFileDataOutputStream::~CBufferedFileDataOutputStream() { }
-void CBufferedFileDataOutputStream::SetPosition(unsigned long) { }
-unsigned long CBufferedFileDataOutputStream::GetPosition() const { return 0; }
-void CBufferedFileDataOutputStream::Close() { }
-void CBufferedFileDataOutputStream::Write(const void*, long) { }
 struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
     virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
     virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
@@ -59,7 +29,7 @@ struct SFile {                                              // a class table of 
 '''+C%'009944a0'+'''int main()
 {
     SFile raw; CAFile& file = reinterpret_cast<CAFile&>(raw);
-    CBufferedFileDataOutputStream stream(file, 256);
+    CBufferedFileDataOutputStream stream(&file, 256);
     CHECK(g_bases == 1 && g_strings == 1 && g_string == reinterpret_cast<char*>(&stream) + 4);
     CHECK(std::strcmp(g_text, "\\r\\n") == 0 && g_textLength == -1);
     CHECK(stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.BufferSize == 256);

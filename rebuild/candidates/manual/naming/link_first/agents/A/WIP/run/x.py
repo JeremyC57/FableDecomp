@@ -12,4 +12,6 @@ elif sys.argv[1]=='rel':   # rel DX DY [press]: small steps, the game reads rela
     x,y=int(sys.argv[2]),int(sys.argv[3]); n=max(abs(x),abs(y))//10 or 1
     for i in range(n): T.XTestFakeRelativeMotionEvent(d,x*(i+1)//n-x*i//n,y*(i+1)//n-y*i//n,0); X.XSync(d,0); time.sleep(.02)
     if len(sys.argv)>4: time.sleep(.6); T.XTestFakeButtonEvent(d,1,1,0); X.XSync(d,0); time.sleep(.5); T.XTestFakeButtonEvent(d,1,0,0); X.XSync(d,0)
+elif sys.argv[1]=='hold':   # hold NAME SECONDS
+    k=X.XKeysymToKeycode(d,C.c_ulong(X.XStringToKeysym(sys.argv[2].encode()))); T.XTestFakeKeyEvent(d,k,1,0); X.XSync(d,0); time.sleep(float(sys.argv[3])); T.XTestFakeKeyEvent(d,k,0,0); X.XSync(d,0)
 else: [key(n) for n in sys.argv[2:]]

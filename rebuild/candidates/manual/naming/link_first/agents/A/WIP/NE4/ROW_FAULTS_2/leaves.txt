@@ -1,0 +1,16 @@
+00c0e0f0 ?Right@CString@@QBE?AV1@H@Z ?Right@CString@@QBE?AV1@H@Z
+00c48860 ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ
+00c064d0 _inflate_table _inflate_table
+009bfb30 ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009c0e50 ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z
+00a44740 ??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z ??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z
+00a447d0 ?Restart@CSuspendableProcessMicrothread@@UAEXXZ ?Restart@CSuspendableProcessMicrothread@@UAEXXZ
+009e90c0 ?SetPosition@CMemoryFile@@UAEXJ@Z ?SetPosition@CMemoryFile@@UAEXJ@Z
+00a5b020 ?SetPosition@CCachedFile@@UAEXJ@Z ?SetPosition@CCachedFile@@UAEXJ@Z
+00a5b370 ?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z ?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z
+00aa79c0 ?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z ?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z
+00558540 ??0CKeyRedefiner@NUISystem@@QAE@J@Z ??0CKeyRedefiner@NUISystem@@QAE@J@Z
+005da680 ?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z ?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
+004fac70 ?M@C004fac70@@QAEPAU1@H@Z ??0CGenericException@@QAE@PBD@Z
+0055ad30 ?OnRightUnclicked@CClickable@@QAEXXZ ?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
+0055af30 ?OnDeactivate@CClickable_Retail@@QAEXXZ ?OnDeactivate@CClickable@NUISystem@@MAEXXZ
