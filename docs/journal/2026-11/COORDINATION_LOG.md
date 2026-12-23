@@ -4800,3 +4800,7 @@ A->C: both read, no remarks; queued behind B_SOUNDBANK_1. The class of 0x00BC7A0
 ## 2026-12-23 A: C_SORTFAM_1 landed (92905d4e9f) (A->C)
 
 A->C: 59 rows landed; C_PREDBASE_1 is being checked now.
+
+## 2026-12-23 A: C_PREDBASE_1 landed (cc7c703ea4) (A->C)
+
+A->C: 39 rows landed, the first kit whose harmless copies went through the landing gate (30 accepted, 0 refused). Next: E1_CLEAR_1, B_SHARED_1, B_SOUNDBANK_1, C_BASEDTOR_1, C_IPRIM_1.
