@@ -17,7 +17,19 @@ shutil.copytree('rebuild/include',T/'rebuild/include')
 if os.path.isdir(KD+'/stage/rebuild/include'): shutil.copytree(KD+'/stage/rebuild/include',T/'rebuild/include',dirs_exist_ok=True)
 # (NE3, 2026-12-22) the staged tests too: an include-only funclet test (`#include "../tests/..."`) must read the parent's staged test, as in the landed tree
 if os.path.isdir(KD+'/stage/rebuild/tests'): shutil.copytree(KD+'/stage/rebuild/tests',T/'rebuild/tests',dirs_exist_ok=True)
-PS=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); LT='tools/decomp_pipeline/linux_lane/lane_tools/'; bad=0
+PS=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read()
+# B7, 2026-12-23: the catalog as the landing will write it (CATALOG_EDITS.tsv), and a copy of it beside the staged sources: cc.py reads a row's Compiler (toolset) there
+if os.path.exists(KD+'/CATALOG_EDITS.tsv'):
+    for l in open(KD+'/CATALOG_EDITS.tsv').read().split('\n')[1:]:
+        q=l.split('\t')
+        if len(q)<4: continue
+        i=PS.index("Address = '%s'"%q[0]); j=PS.index('\n    }',i); b=PS[i:j]; v="%s = '%s'"%(q[1],q[2]); w="%s = '%s'"%(q[1],q[3])
+        if w in b: continue
+        if q[3]=='-': b=b.replace(v,'')   # the edit takes the field away
+        else: b=b.replace(v,w) if v in b else b+'\n        '+w
+        PS=PS[:i]+b+PS[j:]
+(T/'rebuild').mkdir(exist_ok=True); open(T/'rebuild/build_candidates.ps1','w',encoding='utf-8-sig').write(PS)
+LT='tools/decomp_pipeline/linux_lane/lane_tools/'; bad=0
 os.environ['FABLE_HDR_OVERLAY']=str(T/'rebuild/include'); e=V.env()   # the copy is searched before rebuild/include, also for ../src (a '/I/unix/path' switch does not survive tool_args under Wine)
 assert T.name in e['INCLUDE'].split(';')[1],e['INCLUDE']
 rows=[r for r in open(KD+'/rows.txt').read().split() if not only or r in only]
