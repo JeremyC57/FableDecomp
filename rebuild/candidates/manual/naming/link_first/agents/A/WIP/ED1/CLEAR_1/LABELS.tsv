@@ -12,12 +12,9 @@ address	name	evidence
 00674790	std::map::clear	descriptive (STLport instance): callee 0x0043020A
 0067b160	std::map::clear	descriptive (STLport instance): callee 0x004507FB
 0067b2e0	std::map::clear	descriptive (STLport instance): callee 0x004DA360
-006daec0	std::map::clear	descriptive (STLport instance): callee 0x004DA27F
 006f4cc0	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x006F4C20
 007ace20	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x007ACC50
 007adaf0	std::map::clear	descriptive (STLport instance): callee 0x007ACC50
-00801570	std::map::clear	descriptive (STLport instance): callee 0x004DA468
-008015b0	std::map::clear	descriptive (STLport instance): callee 0x004DA43B
 0082f310	std::set::clear	descriptive (STLport instance): callee 0x00824830
 004abb90	std::_Rb_tree::clear	descriptive (STLport instance): pair order corrected 2026-12-23
 004ac190	std::_Rb_tree::clear	descriptive (STLport instance): pair order corrected 2026-12-23

@@ -7,8 +7,9 @@ OUT={a:s for a,s in OUT.items() if BASIS[a][3]!='clear' or a in LATER}
 for a in LATER:
     e=BASIS[a][5]; o='that of the landed callee 0x%s.'%e.upper(); assert o in OUT[a],a; OUT[a]=OUT[a].replace(o,'that of the callee 0x%s (_M_erase, named in the same kit).'%e.upper())
 for a,s in OUT.items(): open(root+'/'+src(a),'w').write(s)
-for f in ('dtors.py','companions.py'): print(subprocess.run([sys.executable,K+f,root],capture_output=True,text=True).stdout.strip()[:300])
-dt,cp=(json.load(open(K+'part_%s.json'%x)) for x in('dt','cp'))
+for f in ('dtors.py','companions.py','extra.py'):
+    q=subprocess.run([sys.executable,K+f,root],capture_output=True,text=True); print(q.stdout.strip()[:300]); assert q.returncode==0,f+q.stderr
+dt,cp,ex=(json.load(open(K+'part_%s.json'%x)) for x in('dt','cp','ex'))
 for a in dt['rows']:
     p=root+'/'+src(a); s=open(p).read()
     for e in NOT_LANDED: s=re.sub(r'landed(\s+(?://\s+)?)callee 0x'+e.upper(),r'\1callee 0x'.lstrip()+e.upper(),s); s=re.sub(r'type of the (\s+)//',r'type of the\1//',s).replace('type of the  callee','type of the callee')
@@ -26,7 +27,7 @@ for a in sorted(OUT):
     else: ev='FableWin.pdb'
     L.append('\t'.join((a,mod+'::'+name,ev))); 
     if man[a]!=(name,mod): M.append('\t'.join((a,mod,name,man[a][0],man[a][1])))
-for p in(dt,cp): T+=p['T']; D+=p['D']; L+=p['B']; M+=p['M']
-rows=sorted(OUT)+dt['rows']+cp['rows']+cal; assert len(rows)==len(set(rows))
+for p in(dt,cp,ex): T+=p['T']; D+=p['D']; L+=p['B']; M+=p['M']
+rows=sorted(OUT)+dt['rows']+cp['rows']+ex['rows']+cal; assert len(rows)==len(set(rows))
 for f,x in (('rows.txt',rows),('E1_TYPED_1.tsv',T),('DESCRIPTIVE.tsv',D),('LABELS.tsv',L),('MANIFEST_RELABEL.tsv',M)): open(K+f,'w').write('\n'.join(x)+'\n')
 print(len(rows),'rows; self names',len(T)-1,'descriptive',len(D)-1,'relabels',len(M)-1)

@@ -11,3 +11,6 @@ owner	old	new	target
 007438a0	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
 008e1150	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
 008ddfb0	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+008e1580	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+00743990	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+008e1580	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4

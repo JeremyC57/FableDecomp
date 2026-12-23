@@ -12,12 +12,9 @@ address	module	name	manifest_name_now	manifest_module_now
 00674790	std::map	clear	RbTree_Clear_00674790	_global
 0067b160	std::map	clear	RbTree_Clear_0067b160	_global
 0067b2e0	std::map	clear	RbTree_Clear_0067b2e0	_global
-006daec0	std::map	clear	RbTree_Clear_006daec0	_global
 006f4cc0	std::_Rb_tree	clear	RbTree_Clear_006f4cc0	_global
 007ace20	std::_Rb_tree	clear	RbTree_Clear_007ace20	_global
 007adaf0	std::map	clear	RbTree_Clear_007adaf0	_global
-00801570	std::map	clear	RbTree_Clear_00801570	_global
-008015b0	std::map	clear	RbTree_Clear_008015b0	_global
 0082f310	std::set	clear	RbTree_Clear_0082f310	_global
 004abb90	std::_Rb_tree	clear	RbTree_Clear_004abb90	_global
 004ac190	std::_Rb_tree	clear	RbTree_Clear_004ac190	_global
