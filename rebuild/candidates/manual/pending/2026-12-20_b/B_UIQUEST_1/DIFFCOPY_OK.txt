@@ -1,0 +1,8 @@
+Step 6b (gate log, logs/): 123 landed copies of the kit's names outside the kit were compiled and compared with their homes; 121 are identical. The other 2 are in their objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x006689E0 ??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z (catalog position 33205): 0x00877EB0 (50229), 0x00877F40 (50230). Nothing in these objects refers to the copy.
+Link order: every home comes before these copies in catalog order.
+Same behaviour (owner decision of 2026-12-23 on harmless copies), one line per copy: home, row, verdict, where shown
+0x006689E0	0x00877EB0	same behaviour	RS4 COVERAGE.tsv.gz: 90 runs, blocks run 3/3 in the home and 3/3 in the copy, all_blocks_run yes, not used in the object
+0x006689E0	0x00877F40	same behaviour	RS4 COVERAGE.tsv.gz: 90 runs, blocks run 3/3 in the home and 3/3 in the copy, all_blocks_run yes, not used in the object
+Extra directed test of both copies against retail at 0x006689E0 (GetBoundingInfo replaced by a stub; inside, touching, outside, negative radii, NaN, infinities): 3770 runs, 0 differ, every instruction of the copy run.
+Control: 55 of 64 deliberate mistakes found. Eight of the other nine change nothing (fsub/fsubr before squaring, three; the slot in which a dead FPU value is dropped, four; one flag bit that is set only together with a tested one). The ninth, leaving out `xor eax,eax` before `return false`, cannot be seen there because the emulator does not set the x87 exception flags.

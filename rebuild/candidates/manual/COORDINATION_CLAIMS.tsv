@@ -4113,3 +4113,6 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/C3DOrientationInterpolator.h,rebuild/include/engine/C3DPositionInterpolator.h,rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h	naming	claimed	C_IPRIM_3: add-only opt-ins for class tables of the internal primitives (plan C5)
 2026-12-23	C	00def6a0	naming	claimed	C_DTORDECL_1: destructor declared, the copy of ??_G behaves as retail's (agreed by A)
 2026-12-23	B	00458a4f	naming	released	to A (editor ED1): ~CGlobalDef lands with 00458994 and 00458a33
+2026-12-23	A	00458a4f	naming	claimed	editor ED1: CGlobalDef, released by B
+2026-12-23	A	00458994	naming	claimed	editor ED1: CGlobalDef, released by B
+2026-12-23	A	00458a33	naming	claimed	editor ED1: CGlobalDef, released by B
