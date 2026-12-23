@@ -1,0 +1,8 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	079a2dcb87e46a4238e16da12b8e11a2dcd7df23	079a2dcb87e46a4238e16da12b8e11a2dcd7df23	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+c	type 6	??_7CASoundBank@@6B@
+IDENTICAL

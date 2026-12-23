@@ -4,7 +4,7 @@
 // Descriptive name, not a PDB name: the retail string is "Register Atmos Sound Bank".
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00991C10, 338 bytes, thiscall `ret 0Ch`. Class RTTI "CASoundManager" (vtable 0x0129A574).
 //   One caller 0x0041816A. String 0x0129A67C "Register Atmos Sound Bank".
-// Callees: CreateSoundBank (this slot 1), the bank's slot 8 (+0x20), CCharString(const char*, long) 0x0099EBF0,
+// Callees: CreateSoundBank (this slot 1), CASoundBank::SetAsAtmosBank (+0x20), CCharString(const char*, long) 0x0099EBF0,
 //   DisplayProgress 0x009E9F40, ~CCharString 0x0099EAE0, CCharString() 0x0099E4B0 (x4), ToCharString 0x0099B2C0,
 //   CCharString::operator= 0x0099EFB0, CCountedPointer<CASoundBank>::Reset 0x0042FD6F, the record copy constructor 0x009922F0
 //   (pair copy and push_back's _Construct), vector::_M_insert_overflow 0x00993310, ~CRegisteredBank 0x00992510, sort 0x009939B0.
@@ -30,7 +30,6 @@
 #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
 #include "engine/CLipSyncDataBank.h"
 #include "engine/CASoundBank.h"
 #include "engine/CASoundManager.h"
@@ -39,7 +38,7 @@
 void CASoundManager::RegisterAtmosSoundBank(unsigned long id, const CWideString& name, const CWideString& fileName)
 {
     CASoundBank* bank = CreateSoundBank(fileName);
-    bank->SetAtmos();
+    bank->SetAsAtmosBank();
     NProgressDisplay::DisplayProgress("Register Atmos Sound Bank", -1.0f, false, false);
     CRegisteredBank record;
     record.SymbolName = name.ToCharString();

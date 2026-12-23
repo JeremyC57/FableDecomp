@@ -1,0 +1,6 @@
+# leaf ?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCASoundBank@@@@QBEPAVCASoundBank@@XZ
+NEQ	NEQ	0042f9a0	b	pickany	44	44	n	y	?ReleaseData@?$CCountedPointer@VCASoundBank@@@@QAEXXZ
+EQ	EQ	0042f8a4	b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCASoundBank@@@@SIXPAX@Z
+NEQ	NEQ	0042fd6f	a,b,c	pickany	62	59	y	y	?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z

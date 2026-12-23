@@ -1,0 +1,6 @@
+# leaf ??1CSoundBankLH@@UAE@XZ  source_a=yes  
+EQ	EQ	00a0b6c0	b,c	strong	23	23	n	y	?Close@CSoundBankLH@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSoundBankResource_00a0b9a0@@@@QAE@XZ
+EQ	EQ	00a0bd40	c	pickany	60	60	n	n	??1CASoundBank@@UAE@XZ
+EQ	EQ	00a0bdf0	c	pickany	30	30	n	y	??_GCSoundBankLH@@UAEPAXI@Z

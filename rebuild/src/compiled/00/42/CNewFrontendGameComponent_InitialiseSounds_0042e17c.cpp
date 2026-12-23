@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0042E17C, length 136 bytes, plain `ret` (__fastcall, no arguments).
 // Sound manager (agentSND2, 2026-11-10): engine/CASoundManager.h PSoundManager (slot 46 SetGainFader; 0x00991600 under
 //   FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES = EnableSound, the Anniversary name agentSND proved; landed as CSoundManagerLH::SetEnabled);
-//   CSoundManagerLH is the empty derived class CSoundBankLH's ctor names; was a local padded CSoundManagerLH model.
+//   CSoundManagerLH and CSoundBankLH are the shared classes; was a local padded CSoundManagerLH model.
 // Name: FableWin.pdb / Ego_r.pdb `?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ` (private); single caller 0x0042E9C6 in the
 // same TU (CNewFrontendGameComponent::Init); member +0x50 is the PDB's `CCountedPointer<CASoundBank> PSampleBank` (donor +0x50).
 // The catalog's "Init_FrontendSounds" is a label.
@@ -21,31 +21,11 @@
 // the volume call's floats go through `push ecx ; push ecx ; fstp` (fldz / fld1), and the manager pointer is re-read after each call.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-#include <stddef.h>                                      // wchar_t
-class CWideString {
-public:
-    CWideString(const wchar_t* text);                    // 0x0099B6B0
-    ~CWideString();                                      // 0x0099B510
-    void* PStringData;
-};
-
-class CSoundManagerLH;
-class CASoundBank {
-public:
-    virtual ~CASoundBank();
-    virtual void Load(const CWideString& fileName);      // slot 1 (+0x04), CSoundBankLH 0x00A0B630
-};
-class CSoundBankLH : public CASoundBank {                // vtable 0x0129C9DC, 0x20 bytes
-public:
-    CSoundBankLH(CSoundManagerLH* manager);              // 0x00A0BAC0
-    unsigned char _body[0x20 - 4];
-};
-
-#include "engine/CCountedPointer.h"
-
 #define FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES
-#include "engine/CASoundManager.h"
-class CSoundManagerLH : public CASoundManager { };       // the object at 0x013B8394 (vtable 0x0129D2C4; CSoundBankLH's ctor argument)
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
+#include "engine/CSoundBankLH.h"
 
 class CNewFrontendGameComponent {
 public:
@@ -60,7 +40,7 @@ void CNewFrontendGameComponent::InitialiseSounds()
 {
     if (PSoundManager) {
         PSampleBank.Reset(new CSoundBankLH(static_cast<CSoundManagerLH*>(PSoundManager)));
-        PSampleBank->Load(L"data\\sound\\frontend.lug");
+        PSampleBank->Open(L"data\\sound\\frontend.lug");
         PSoundManager->SetGainFader(0x8000, 1.0f, 0.0f);
         PSoundManager->EnableSound(true);
     }

@@ -12,5 +12,6 @@ for f in DESCRIPTIVE.tsv EXPECTED_MOVES.tsv CATALOG_EDITS.tsv HOME_CHANGE.tsv MA
 [ -f $E/RESIDUAL_OK.tsv ] && { R1=$KITS/$k/RESIDUAL_OK.tsv; [ -f $R1 ] && tail -n +2 $E/RESIDUAL_OK.tsv >> $R1 || cp $E/RESIDUAL_OK.tsv $R1; }; [ -f $E/EXTRA_SELF.tsv ] && cat $E/EXTRA_SELF.tsv >> $KITS/$k/SELF_SYMBOLS.tsv; [ -f $E/comdat_cmp.log ] && cp $E/comdat_cmp.log $KITS/$k/logs/; [ -f $E/EXTRA_TABLE.tsv ] && cat $E/EXTRA_TABLE.tsv >> $KITS/$k/TABLE_CHANGES.tsv; [ -f $E/VT_ACCEPT.tsv ] && cp $E/VT_ACCEPT.tsv $KITS/$k/; for f in $E/class_table.patch $E/home_change.patch; do [ -f $f ] && cp $f $KITS/$k/; done; [ -f $E/pairs.log ] && cp $E/pairs.log $KITS/$k/logs/; [ -f $E/unitcmp.log ] && cp $E/unitcmp.log $KITS/$k/logs/; [ -f $E/mutants.log ] && cp $E/mutants.log $KITS/$k/logs/
 [ -f $E/EXPECTED_MOVES.tsv ] || python3 $KEEP/fixmoves.py $KITS/$k
 [ -f $E/EXTRA_MOVES.tsv ] && cat $E/EXTRA_MOVES.tsv >> $KITS/$k/EXPECTED_MOVES.tsv
+[ -f $E/EXTRA_DIFFCOPY_OK.txt ] && cat $E/EXTRA_DIFFCOPY_OK.txt >> $KITS/$k/DIFFCOPY_OK.txt
 echo "-- class tables"; bash $KEEP/vtk.sh $k $KITS/$k/_work/obj write
 bash $KEEP/finish.sh $k "$3"

@@ -1,5 +1,5 @@
 // CSoundEmitterLH::GetActiveSampleInfo(const CASoundBank& bank, long sample, std::vector<CActiveSoundInfo>& infos) const -- when the sound system is up: append a CActiveSoundInfo {sample, bank, start time} for every active sound of this emitter playing that sample of that bank
-// Leaf: ?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@
+// Leaf: ?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AAC5E0, 136 bytes, thiscall `ret 0Ch`; CSoundEmitterLH vtable 0x0129E6EC slot 24.
 // Name: engine/CASoundEmitter.h's slot-24 name (descriptive: no PDB covers the audio module, no Anniversary counterpart); the catalog
 //   label `CSoundEmitterLH::GetActiveSoundInfo` is respelled to the shared header's name (NAME_FIXES.tsv). Argument order: the shared

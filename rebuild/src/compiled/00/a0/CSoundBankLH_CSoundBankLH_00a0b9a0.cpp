@@ -4,7 +4,7 @@
 // Identity (proven): stores vtable 0x0129C9DC first (RTTI .?AVCSoundBankLH@@ : CASoundBank : CBaseClassNonCopyable : CBaseClass);
 //   sole caller is that vtable's slot-0 scalar deleting destructor 0x00A0BDF0 (call at 0x00A0BDF3). The catalog label
 //   C3DMeshLODInfo::~C3DMeshLODInfo is propagated from a masked twin; ~C3DMeshLODInfo is 0x00A24470. CSoundBankLH is in
-//   neither PDB, so its name is RTTI's and its member / slot names are descriptive (address-suffixed).
+//   neither PDB, so its name is RTTI's, its overrides take the names of the CASoundBank record and its members are descriptive.
 // Callees: the library bank object's slot 0 (no arguments), the CCPPointerInfo deleter (fastcall, Data in ecx), operator delete
 //   0x00BFE9BC (count blocks), ~CBaseClassNonCopyable 0x0099A300.
 // Layout (from the retail constructors): CASoundBank 0x00A0BD00 = CBaseClassNonCopyable + PSymbolMap at +0x04 (Ego_r.pdb CASoundBank,
@@ -16,39 +16,21 @@
 //   in the destructor and expanded from its same-TU body, as the font entries' Unload; then the +0x14 counted pointer's
 //   destructor and the implicit ~CASoundBank (no vtable store: compiler-generated, its out-of-line copy is 0x00A0BD40) expanded
 //   inline; engine/CCountedPointer.h bodies share the one zero register (edi) with the slot-2 clear.
-#include "engine/CBaseClassNonCopyable.h"
-#include "engine/CCountedPointer.h"
-class CSoundBankObject_00a0b6c0 {                           // audio-library bank object (no RTTI); only slot 0 is used here
-public:
-    virtual void Release() = 0;                             // slot 0 (descriptive)
-};
-class CCRCSymbolMap;
-class CSoundBankResource_00a0b9a0;                          // counted-pointer target (descriptive)
-class CSoundManagerLH;
-class CASoundBank : public CBaseClassNonCopyable {          // RTTI .?AVCASoundBank@@, vtable 0x0129C9AC; implicit dtor 0x00A0BD40
-public:
-    CCountedPointer<CCRCSymbolMap> PSymbolMap;              // +0x04 (Ego_r.pdb CASoundBank, 12 bytes)
-    virtual void Load_00a0b630(long) = 0;                   // slot 1
-    virtual void Unload_00a0b6c0() = 0;                     // slot 2
-};
-class CSoundBankLH : public CASoundBank {                   // RTTI .?AVCSoundBankLH@@, vtable 0x0129C9DC
-public:
-    CSoundManagerLH*                             Owner;      // +0x0c
-    CSoundBankObject_00a0b6c0*                   BankObject; // +0x10
-    CCountedPointer<CSoundBankResource_00a0b9a0> Resource;   // +0x14
-    bool                                         Loaded;     // +0x1c
-    virtual ~CSoundBankLH();
-    virtual void Load_00a0b630(long);
-    virtual void Unload_00a0b6c0();
-};
+// Option S unit: owner 0x00A0B9A0 ~CSoundBankLH, thin row 0x00A0B6C0 Close (one class, one object). The destructor expands Close, and Close
+//   has one definition only: the one that both rows compile.
+#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
+#include "engine/CSoundBankLH.h"
+
+void CSoundBankLH::Close()                                  // 0x00A0B6C0 (slot 2; thin row of this file): expanded in the destructor
+{
+    LHA::CBank* bank = BackendBank;
+    if (bank) {
+        bank->DeleteMe();
+        BackendBank = 0;
+    }
+}
+
 CSoundBankLH::~CSoundBankLH()
 {
-    Unload_00a0b6c0();
-}
-void CSoundBankLH::Unload_00a0b6c0()                        // 0x00A0B6C0 (slot 2; not graded here)
-{
-    if (BankObject) {
-        BankObject->Release();
-        BankObject = 0;
-    }
+    Close();
 }

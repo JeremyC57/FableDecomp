@@ -1,0 +1,10 @@
+00a0b630	??0CLoadBankOptions@LHA@@QAE@XZ	listed: unbooked, unreached
+00a0b6c0	??1?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ	listed: unbooked, unreached
+00a0b6c0	??1?$CCountedPointer@VCSoundBankResource_00a0b9a0@@@@QAE@XZ	listed: unbooked, unreached
+00a0ba20	??0?$CCountedPointer@$$CBVCASoundBankSoundData@@@@QAE@XZ	listed: unbooked, unreached
+00a0ba20	??1?$CCountedPointer@$$CBVCASoundBankSoundData@@@@QAE@XZ	listed: unbooked, unreached
+00a0ba40	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00a0bac0	??0?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ	listed: unbooked, unreached
+00a0bac0	??0?$CCountedPointer@VCSoundBankResource_00a0b9a0@@@@QAE@XZ	listed: unbooked, unreached
+00a0bac0	??1?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ	listed: unbooked, unreached
+00a0bac0	??1?$CCountedPointer@VCSoundBankResource_00a0b9a0@@@@QAE@XZ	listed: unbooked, unreached

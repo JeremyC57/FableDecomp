@@ -328,9 +328,14 @@ public:
 };
 class SampleBank : public CASoundBank {
 public:
-    void LoadCompiledBank(const CWideString&) {abort();}
-    void UnloadCompiledBank() {abort();}
-    void SetSourceLugPath(const CWideString&) {abort();}
+    void Open(const CWideString&) {abort();}
+    void Close() {abort();}
+    void SetBinaryLocation(const CWideString&) {abort();}
+    CCountedPointer<const CASoundBankSoundData> GetSoundData(long,bool) const {abort();}
+    bool IsSoundDataLoaded(long,bool) const {abort();}
+    float GetSoundDuration(long) const {abort();}
+    void SetAtmosVolume(float) {abort();}
+    void SetAsAtmosBank() {abort();}
 };
 class Mixer : public CASoundManager {public:
     void PlayMusic(const CWideString&,unsigned long,unsigned long,float,float,long){abort();}
@@ -667,6 +672,8 @@ bool CASoundManager::CanAllocateEmitter() { abort(); }
 void CASoundManager::Update() { abort(); }
 CASoundManager::~CASoundManager() {}
 CASoundBank::~CASoundBank() {}
+bool CASoundBank::IsCriteriaRegistered(const CCharString&) const {abort();}
+bool CASoundBank::IsAtmosBank() const {abort();}
 CIDrawWorld::~CIDrawWorld() {}
 
 NGraphicAppearance::CAGraphicAppearanceComponent::~CAGraphicAppearanceComponent() {}

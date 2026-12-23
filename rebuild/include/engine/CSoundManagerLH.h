@@ -102,6 +102,9 @@ public:
     typedef CVectorMap<CCharString, CSoundAtmosLH*> AtmosMapByName;
 #endif
 #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_LHA_SYSTEM
+#ifdef FABLE_RETAIL_CSOUNDMANAGERLH_CREATESOUNDBANK   // opt-in (row 0x00A3E430)
+    virtual CASoundBank* CreateSoundBank(const CWideString& fileName);                    // slot  1 0x00A3E430
+#endif
     virtual CASoundEmitter& Get2DEmitter();                                               // slot  9 0x00A3E3A0
     virtual CASoundReceiver& GetReceiver();                                               // slot 11 0x00A3E3B0
     virtual void SetOutputPCMBufferCount(unsigned long count);                            // slot 19 0x00A3E560
@@ -161,7 +164,7 @@ public:
 #endif
 FABLE_STATIC_ASSERT_AT(21, offsetof(CSoundManagerLH, SoundSystem) == 0x40);
 #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_LHA_SYSTEM
-FABLE_STATIC_ASSERT(offsetof(CSoundManagerLH, Receiver) == 0x48);
+FABLE_STATIC_ASSERT_AT(164, offsetof(CSoundManagerLH, Receiver) == 0x48);
 #endif
 #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_ATMOS_MAPS
 FABLE_STATIC_ASSERT_AT(98, offsetof(CSoundManagerLH, AtmosChannels) == 0x54);

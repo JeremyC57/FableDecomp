@@ -1,0 +1,4 @@
+# leaf ??0CASoundBank@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ
+NEQ	NEQ	00a0bd80	c	pickany	30	81	n	y	??_GCASoundBank@@UAEPAXI@Z
