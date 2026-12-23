@@ -1,0 +1,78 @@
+004159b0 at 0047d21c: MISSING: the place lacks 012640c6
+004159b0 at 0047d78b: MISSING: the place lacks 012640c6
+004159b0 at 0047e9ae: MISSING: the place lacks 012640c6
+004159b0 at 0048dd94: MISSING: the place lacks 012640c6
+005bb9fa at 006ca8c0: MISSING: the place lacks 005bb37d
+005bb9fa at 006cb0d0: MISSING: the place lacks 005bb346 005bb37d
+005bb9fa at 006cb390: MISSING: the place lacks 005bb37d
+005bb9fa at 006cb470: MISSING: the place lacks 005bb37d
+00487520 at 00487aa0: FOUND: the place holds 00449700
+00487520 at 00487bd0: FOUND: the place holds 00449700
+00487520 at 004888c0: FOUND: the place holds 00449700
+00487520 at 00489d40: FOUND: the place holds 00449700
+005812ae at 00694020: FOUND: the place holds 00580d21 00800020
+005812ae at 006a02b0: FOUND: the place holds 00580d21 00800020
+005812ae at 0078b410: FOUND: the place holds 00580d21 00800020
+005812ae at 008c7280: FOUND: the place holds 00580d21 00800020
+00429880 at 00570332: MISSING: the place lacks 0041ce6a 0141885e
+00429880 at 00571280: MISSING: the place lacks 0041ce6a 0141885e
+00429880 at 00bae2d0: MISSING: the place lacks 0041ce6a 00bfea70 01230014 0141885e
+00429880 at 00bb30a0: MISSING: the place lacks 0041ce6a 0141885e
+00686830 at 00687050: FOUND: the place holds 0099a300 0125be0c
+0048db35 at 006286f0: READ IT: no reference to compare
+0048db35 at 007173d0: READ IT: no reference to compare
+0048db35 at 0088f890: READ IT: no reference to compare
+006622a0 at 006621c0: READ IT: no reference to compare
+006622a0 at 006622d0: READ IT: no reference to compare
+006622a0 at 006643c0: READ IT: no reference to compare
+004159e0 at 0048dd94: FOUND: the place holds 009f1760
+004159e0 at 00492bab: FOUND: the place holds 009f1760
+004979a0 at 00499880: FOUND: the place holds 0099a2e0 009f2e20 0122f84c
+004979a0 at 009faf70: FOUND: the place holds 0099a2e0 009f2e20 0122f84c
+004979a0 at 009fbd00: FOUND: the place holds 0099a2e0 009f2e20 0122f84c
+00548610 at 00651b04: READ IT: no reference to compare
+00548610 at 00652fa4: READ IT: no reference to compare
+006cec80 at 006cff10: READ IT: only common references: 0049d870 (499)
+006cec80 at 006d0410: READ IT: only common references: 0049d870 (499)
+007d10c0 at 004eda32: MISSING: the place lacks 009fbec0
+00419220 at 009f1a80: READ IT: no reference to compare
+00436560 at 00434e10: MISSING: the place lacks 01244c88
+0044c32d at 006765a0: MISSING: the place lacks 0044c0c0
+0047cfee at 004a3740: FOUND: the place holds 013b89bc; 0049d870 inline too (013b89bc)
+00485cf1 at 005253f0: MISSING: the place lacks 004047a0
+005485b0 at 0059697a: READ IT: no reference to compare
+005edf08 at 005f6bd6: READ IT: no reference to compare
+00661640 at 00669040: MISSING: the place lacks 013b0424
+006815f0 at 006861c0: READ IT: no reference to compare
+007d7a00 at 004fa0a9: MISSING: the place lacks 009fbec0
+0073e8f0 at 0073ec70: FOUND: the place holds 004014a0 0099e4b0 0099efb0 01267568 0129aaf4
+0073e8f0 at 0073ed50: FOUND: the place holds 004014a0 0099e4b0 0099efb0 01267568 0129aaf4
+0073e8f0 at 0073ee30: FOUND: the place holds 004014a0 0099e4b0 0099efb0 01267568 0129aaf4
+0041c930 at 005e5f30: READ IT: no reference to compare
+0041c930 at 00629de0: READ IT: no reference to compare
+0041c930 at 00629f50: READ IT: no reference to compare
+0041c930 at 0066a920: READ IT: no reference to compare
+0042be50 at 00544c10: READ IT: only common references: 00bfea0e (2949)
+0042be50 at 00601310: READ IT: only common references: 00bfea0e (2949)
+0042be50 at 0060c900: READ IT: only common references: 00bfea0e (2949)
+0042be50 at 0060eeb0: READ IT: only common references: 00bfea0e (2949)
+005b33f4 at 0070b4d0: FOUND: the place holds 0070c050
+005b33f4 at 00732850: FOUND: the place holds 0070c050
+005b33f4 at 00752f30: FOUND: the place holds 0070c050
+005b33f4 at 0077d230: FOUND: the place holds 0070c050
+00415bf0 at 009f36e0: MISSING: the place lacks 009f2f90
+00415bf0 at 009f39a0: MISSING: the place lacks 009f2f90
+00415bf0 at 009f3da0: MISSING: the place lacks 009f2f90
+00415bf0 at 009f4190: MISSING: the place lacks 009f2f90
+004c3090 at 006992a0: READ IT: no reference to compare
+004c3090 at 00761280: READ IT: no reference to compare
+004c3090 at 00875fb0: READ IT: no reference to compare
+00429e29 at 005331a0: READ IT: no reference to compare
+00429e29 at 0060c900: READ IT: no reference to compare
+0048db13 at 005e78f0: READ IT: no reference to compare
+0048db13 at 007e2790: READ IT: no reference to compare
+0048db13 at 0082b7e0: READ IT: no reference to compare
+0063ef50 at 007512e0: FOUND: the place holds 006afcb0
+0063ef50 at 0063fd40: FOUND: the place holds 006afcb0
+0063ef50 at 0066a1e0: FOUND: the place holds 006afcb0
+004edc9b at 004eac30: FOUND: the place holds 0046644c 012437d4

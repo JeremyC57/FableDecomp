@@ -1,4 +1,5 @@
 #!/bin/bash
+[ -n "$1" ] || { echo "KIT missing"; exit 1; }
 # vthead.sh KIT : gate step 6 as the gate judges it: every row object with a class table must give GATE2 OK, its HEAD object's verdict line for line, or vtbetter.py; name tables as the kit leaves them (the $L/vtk/w tree of vtk.sh, whose class-table step must have run last for KIT)
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED3.env; K=$KITS/$1; H=$L/ho_$1; X=$L/vtk; C=$W/tools/decomp_pipeline/linux_lane/lane_tools/coordinator; D=$(mktemp -d "$L/vth.XXXX"); cd "$W" || exit 1; bad=0; n=0
 export VTG_EXTRA=$X/selfs.tsv VTG_HEAD_BINDINGS=$W/rebuild/oracles/reloc_bindings.tsv

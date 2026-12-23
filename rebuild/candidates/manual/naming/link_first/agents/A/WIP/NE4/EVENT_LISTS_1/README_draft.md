@@ -24,6 +24,8 @@ Built at BASE with `respell_batch.py prep / build --headers` (hand row edits: `l
 
 **Which of two equal functions is whose.** ~PKCTRList, ~PKCTRUnkeyedList and ~PKCTRMultiKeyedList have the same seven bytes. The deleting destructor that calls each one, and the class table that holds the deleting destructor, tell them apart: 0x00C15150 from 0x00C15270 (table 0x012B2848), 0x00C15170 from 0x00C158E0 (0x012B2968), 0x00C15440 from 0x00C158A0 (0x012B2920), 0x00C2CD90 from 0x00C2CFC0 (0x012B4670).
 
+**Other selection changes.** These rows also go from NODUPLICATES to ANY and are not in HOME_CHANGE.tsv: 0x00C15150, 0x00C15170, 0x00C151A0, 0x00C151B0, 0x00C151C0, 0x00C15200, 0x00C15270, 0x00C15440, 0x00C155B0, 0x00C155D0, 0x00C155F0, 0x00C15620, 0x00C15640, 0x00C15660, 0x00C156A0, 0x00C15710, 0x00C15730, 0x00C158A0, 0x00C158E0, 0x00C159F0, 0x00C2CE30, 0x00C2CE50, 0x00C2CFC0. They are members of the class templates and deleting destructors.
+
 **Units.** 0x00C15900 and 0x00C159A0 hold the five functions of their list (constructor, destructor, deleting destructor, and the two destructors of the class below it); the other eight are Option S thin rows. Seven rows get `/EHsc` (CATALOG_EDITS.tsv): with it the deleting destructors call the destructor, as retail does.
 
 **Tables as emitted.** Every entry of every class table that the units emit was compared with Fable.exe: all copies are equal and each entry names the function of that address, also the ten that NE3_ATMOS_1 left open.

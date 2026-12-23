@@ -1,6 +1,8 @@
 # NE3_BANK_CLASS_1: the sound bank is one class, CStreamSoundBank, and its functions have one name each
 
-Built at BASE with `respell_batch.py prep / build --headers` (row and header edits: `logs/edits.patch`). Names and class models; no function byte changes and no behaviour change is known. HOMELINE
+Built at BASE with `respell_batch.py prep / build --headers` (row and header edits: `logs/edits.patch`). Names and class models; no function byte changes and no behaviour change is known.
+
+**For the coordinator to decide: six rows change their selection, NODUPLICATES to ANY** (home changes; they are not in HOME_CHANGE.tsv, because home_change.py does not name them): 0x00C0F000, 0x00C0F4B0, 0x00C0FFA0, 0x00C1DD30, 0x00C1E230, 0x00C1EC40. 0x00C0F000 is the written destructor ~CFindDriverByIndex; the other five are deleting destructors, which the compiler always emits pick-any.
 
 **The class.** The class with table 0x012B25A8 (0xA4 bytes) had these names in the tree: CScriptHost, CStreamSoundBank, CUnprovenPKObject_00c099f0, CVtable_012b25a8, CCombatAbilityStrafeDef, CMemoryArena, CHobbeTorrent, CHTE_Executioner, CCollection, CScriptBase and a few more. It is CStreamSoundBank everywhere now (the name that CSoundEventManager::PlayEvent 0x00C12E50 and its neighbours have). It implements LHA::CBank: the type records of FableWin.pdb and Ego_r.pdb give the interface seven slots, the table has seven, and PlayEvent receives the object as LHA::CBank&.
 
@@ -33,9 +35,9 @@ Built at BASE with `respell_batch.py prep / build --headers` (row and header edi
 
 **Not in this kit.** The list of banks in the sound system (table 0x012B1C98 and the two tables below it): the class CSoundSystemList stands in `libpk/CSoundSystemOwner.h` now, its rows follow in their own kit. 0x00C17740 (GetChecked of the owner of the bank data, held by account B). 0x00C1DF70, the waiting read that 0x00C1D950 calls, keeps its name.
 
-**Headers of account B.** `engine/CString.h`: the one declaration above. `libpk/CSoundEventManager.h` gets a three-line opt-in (FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK, the declaration of ReleaseBank 0x00C12140, which the file has already in its other view); nothing else in it changes but the class name in one declaration.
+**Headers of account B.** `engine/CString.h`: the one declaration above. All 173 rows outside this kit and in it that set the opt-in of that part of the header were compiled again: 173 of 173 equal to retail, and no object refers to the old spelling. `libpk/CSoundEventManager.h` gets a three-line opt-in (FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK, the declaration of ReleaseBank 0x00C12140, which the file has already in its other view); nothing else in it changes but the class name in one declaration.
 
-**Tests.** The 54 rows of the bank, its samples, the load chain and the file holder run their own code now; before, all tested a copy. MUTN wrong bodies were tried and none passes (logs/mutants.log).
+**Tests.** The 59 rows of the bank, its samples, the load chain and the file holder run their own code now; before, all tested a copy. MUTN wrong bodies were tried and none passes (logs/mutants.log).
 
 **Tracker.** MOVES
 

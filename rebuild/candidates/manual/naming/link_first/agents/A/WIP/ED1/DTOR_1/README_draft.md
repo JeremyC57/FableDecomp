@@ -1,6 +1,6 @@
 # E1_OWNDTOR_1: the deleting destructors that 34 rows emit call the destructor retail calls
 
-Built at BASE with `respell_batch.py prep / build --model --headers` (edits: `logs/edits.patch`). No function is renamed, no shared header, compiler flag or manifest line changes, no function byte changes.
+Built at BASE with `respell_batch.py prep / build --model --headers` (edits: `logs/edits.patch`). No function is renamed, no compiler flag or manifest line changes, no function byte changes. One shared header, engine/CCachedFile.h, gets two opt-ins; nothing changes in it without them.
 
 **Problem.** Each of these rows holds a constructor (0x00A5B710: Clone) and a small local class. The object therefore also emits the class table and the deleting destructor of slot 0. The local class did not declare its destructor, so the compiler made one, and the deleting destructor called the destructor of a base class. VC7.1 marks the copy as pick-any: a link that takes it
 would destroy an object without freeing its members. (RS5, group "own destructors".)
@@ -48,16 +48,18 @@ would destroy an object without freeing its members. (RS5, group "own destructor
 
 **Two copies cured beside it.**
 - 0x00778AE0 emitted its own ~CTCBase, different from the landed 0x00686830: the local CTCBase declares it now.
-- 0x00A5B710 emitted a copy of CCachedFile's copy constructor that differed from the landed 0x00A5B760 in the order of three stores: it uses that row's model of the byte array now.
+- 0x00A5B710 (CCachedFile::Clone) emitted a copy of CCachedFile's copy constructor that differed from the landed 0x00A5B760 in the order of three stores. It had a local class of its own; now it includes `engine/CCachedFile.h`, with the copy constructor inline behind `FABLE_RETAIL_CCACHEDFILE_COPY_CTOR_INLINE` and the destructor declared only behind `FABLE_RETAIL_CCACHEDFILE_DTOR_DECL_ONLY` (the inline one would clash with the strong home 0x00826380). Its bytes are equal, the copy is gone, and every slot of the CCachedFile table is filled.
 
 **Measured on the 34 objects** (every function and table an object holds, against Fable.exe): the row's own function is equal in all 34; all 34 deleting destructors are equal to the one in slot 0 of retail's table and call the landed destructor of that address; no copy of a landed function differs any more.
 
-**Not changed.** Other slots of three tables still name base functions where retail has an override: 0x00706D10 (CTCHeroAttachableAppearanceModifiers), 0x0071E180 (CTCHeroMorph) and one slot of 0x00A5B710 (CCachedFile). They were so before and stand in no list for these rows. Several rows still bind constructors of vectors under local names.
+**Not changed.** Other slots of two tables still name base functions where retail has an override: 0x00706D10 (CTCHeroAttachableAppearanceModifiers) and 0x0071E180 (CTCHeroMorph). They were so before and stand in no list for these rows. Several rows still bind constructors of vectors under local names.
 
 **Left out of the group, with reasons.**
 - 0x004E48A7 (CTCSearchableContainer): the prepared patch is wrong. It gives 0x004E3C6E the name ~CTCSearchableContainer. FableWin.pdb's tc_register.obj has ~CTCSearchableContainer, ~CTCContainerRewardHero and ~CTCContainer in a row; 0x004E3C6E is the last one: the class chain of the shared headers, compiled, gives ??1CTCContainer@@UAE@XZ equal to retail (19 bytes), and the two others are a single jump. The rows follow when ED3's header CTCContainerRewardHero.h has its constructor.
 - 0x00458994 (CGlobalDef): its destructor 0x00458A4F has the wrong name @CGlobalDef_dtor@4 and is claimed by account B (K1_21).
 - 87 rows of the group also stand in RS2, RS3 or PTRREF lists and go with those edits.
+
+**Bookings (NOHOME_BOOK.tsv, 31 names).** The deleting destructors of these objects are reached through the class table, and their rows are landed under private names (X_scalar_deleting_destructor) or have no line in self_symbols.tsv. Gate step 5 asks for a retail address for such a copy: each is booked at the address in slot 0 and compared with retail there.
 
 **Homes:** none change.
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+[ -n "$1" ] || { echo "KIT missing"; exit 1; }
 # vtk.sh KIT OBJDIR [write] : vtgate2 on every new object with a class table, against the name tables as the KIT leaves them (gate step 6, which the pre-check skips).
 # A row with a VT_ACCEPT line must give its recorded verdict; `write` makes the records (logs/vt_<a>.expected, logs/vtnortti_<a>.txt). Works on links in $L/vtk only.
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED3.env; cd $W; K=$KITS/$1; O=$2; X=$L/vtk; R=$W; C=$R/tools/decomp_pipeline/linux_lane/lane_tools/coordinator
