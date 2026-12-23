@@ -4180,3 +4180,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CEngineInternalPrimitiveBase.h	naming	claimed	C_IPRIM_1: add-only opt-in for SetPostRenderEnable, off by default
 2026-12-23	B	00b5bb00,00b5a0d0,00b21dd0,00bef580	naming	claimed	plan K3_10, freed by C
 2026-12-23	B	00bc34d0,00bc3c00,00bc3c20	naming	released	to C for C_IPRIM_1, texts in agents/B/state/FOR_C
+2026-12-23	B	00431020,00403c60	naming	claimed	released by A (editor ED2): homes turn pick-any for two small plans of B (0040f8a0, 00567240)
