@@ -28,10 +28,6 @@ struct CDefBase_00c0ece0 {                 // polymorphic base: vtable 0x012B221
     ~CDefBase_00c0ece0() { }
 };
 
-struct CNavButton_00c0ece0 {               // 0x20 bytes
-    unsigned char _body[0x20];
-    ~CNavButton_00c0ece0();                // 0x00C10320
-};
 
 struct CBuffer_00c0ece0 {                  // three words
     void* m_pData;
@@ -46,6 +42,7 @@ struct CBuffer_00c0ece0 {                  // three words
 #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
 #include "libpk/PKCTRRedblackTree.h"
 
+#include "libpk/CItemList.h"      // CItemDispatcher, the member at +0xc (kit NE3_ITEM_LISTS_1, 2026-12-23; was CNavButton_00c0ece0)
 struct CRootA_00c0ece0 { virtual void v00(); PKCTRMorphable* m_pNode; ~CRootA_00c0ece0() { } };   // vtable 0x012B1AB0
 struct CRootB_00c0ece0 { virtual void v00(); PKCTRMorphable* m_pNode; ~CRootB_00c0ece0() { } };
 struct CRootC_00c0ece0 { virtual void v00(); PKCTRMorphable* m_pNode; ~CRootC_00c0ece0() { } };
@@ -59,7 +56,7 @@ struct CContainerD_00c0ece0 : CRootD_00c0ece0 { PKCTRRedblackTree m_node; ~CCont
 struct CCombatAbilityStrafeDef_00c0ece0 : CDefBase_00c0ece0 {
     long m_4;
     COwner_00c0ece0* m_pOwner;             // +8
-    CNavButton_00c0ece0 m_button;          // +0xc
+    CItemDispatcher m_items;             // +0xc
     CBuffer_00c0ece0 m_buffer;             // +0x2c
     CContainerA_00c0ece0 m_38;
     long m_48;

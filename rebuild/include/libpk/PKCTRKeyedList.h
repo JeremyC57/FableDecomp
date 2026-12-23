@@ -12,6 +12,8 @@ public:
     explicit PKCTRKeyedList(PKCContainer_00c17b70* impl) : PKCTRList<T>(impl) { }
 #ifdef FABLE_RETAIL_PKCTRKEYEDLIST_DTOR
     virtual ~PKCTRKeyedList();                                          // out of line, as the deleting destructor calls it
+#elif defined(FABLE_RETAIL_PKCTRKEYEDLIST_DTOR_INLINE)
+    virtual ~PKCTRKeyedList() { }                                       // kit NE3_ITEM_LISTS_1: written out; an undeclared one compiles to the same bytes (0x00C098C0)
 #endif
     virtual int IsEqual(const void* a, const void* b) const;            // slot 0
     virtual int IsLess(const void* a, const void* b) const;             // slot 1

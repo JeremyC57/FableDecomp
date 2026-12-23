@@ -1,0 +1,24 @@
+# leaf ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CSteeringContainerBase@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSteeringContainerBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCSteeringContainerBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CSteeringTree@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1454
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CSteeringTree@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCSteeringTree@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSoundSystemBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCSoundSystemBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSoundSystemBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1508
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1522
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1509
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1510
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1511
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1512
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1513
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1514
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1515
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1516
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1517
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCSoundSystem@@UAEPAXI@Z

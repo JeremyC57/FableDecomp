@@ -1,4 +1,4 @@
-// CCollectFreeMatchesA::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C10730, then operator delete when bit 0 of the flags is set; returns this
+// CCollectFreeMatchesA::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C10730, then operator delete when bit 0 of the flags is set; returns this
 // Leaf: ??_GCCollectFreeMatchesA@@UAEPAXI@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C10820, 30 bytes, thiscall `ret 4`.

@@ -1,0 +1,17 @@
+01210b7e.obj ??_7CActionBase_00c09380@@6B@ retail 012b1a64 slots 1 BAD notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  0 BAD 00bfea08 ??_ECActionBase_00c09380@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01210b7e.obj ??_7CContainer_00c09380@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CRoot_00c09380@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+01210b7e.obj ??_7CRoot_00c09380@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c09380@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01210b7e.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+GATE2 BAD

@@ -1,20 +1,15 @@
-// CCollectFreeMatchesA::Visit(CListItem* item) -- visitor callback: when the item matches the visitor's key and its owner object has no claims (its claim source holds no group), append the item to the visitor's target list
-// Leaf: ?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 00C10150, 55 bytes (`ret 4`). Descriptive names (no PDB covers this library): the
-//   manifest's "Inventory_CheckAllItems" is propagated. Slot 0 of vtable 0x012B2614 (slot 1 = deleting destructor 0x00C10820; base vtable
-//   0x012B260C has _purecall in slot 0); constructor 0x00C106C0 stores (list, key) at +4/+8. The caller
-//   0x00C104F0 builds it on the stack (0x00C10543) over a local typed list (vtable 0x012B1B78), passes it to the container's
-//   enumerate slot 10 and then drains the list. 0x00C10150 and 0x00C10190 are byte-identical bodies of two
-//   instantiations (target lists 0x012B1B78 / 0x012B1C40).
-// Callees: CListItem::MatchesKey @ 0x00C1EC70, the item's slot 5 (+0x14, the claim source), the source's GetGroupCount slot 5 (+0x14), the target
-//   list's Add (slot 9, +0x24).
-#include "libpk/CItemList.h"                // CListItem, CClaimSource, CItemList (descriptive libpk models)
-#include "engine/CItemVisitor.h"            // CItemVisitor and its visitors
+// CCollectFreeMatchesA::Visit(CItem* item) -- takes the bank's entries out of the item and, when that leaves its table empty, puts the item on the list to delete
+// Leaf: ?Visit@CCollectFreeMatchesA@@UAEXPAUCItem@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10150, 55 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the table 0x012B2614; CItemDispatcher::ReleaseBank 0x00C104F0 builds the visitor on its stack.
+// Naming (kit NE3_ITEM_LISTS_1, 2026-12-23): the item type was CListItem.
+#include "libpk/CItemList.h"
+#include "engine/CItemVisitor.h"
 
-void CCollectFreeMatchesA::Visit(CListItem* item)
+void CCollectFreeMatchesA::Visit(CItem* item)
 {
-    if (item->MatchesKey((long)m_key)) {
-        if (item->GetClaimSource()->GetGroupCount() == 0)
+    if (item->ReleaseBank(m_pBank)) {
+        if (item->GetTable()->GetRowCount() == 0)
             m_pList->Add(item);
     }
 }

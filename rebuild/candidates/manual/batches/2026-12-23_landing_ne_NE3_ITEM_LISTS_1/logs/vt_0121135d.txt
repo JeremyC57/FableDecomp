@@ -1,0 +1,13 @@
+0121135d.obj ??_7CItemKeyList@@6B@ retail 012b1c40 slots 18 OK notes 0
+  BINDING_BY_KIT 012b1c40: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c10320@@6B@, ??_7COuterContainer_00c0a6d0@@6B@, ??_7CVtable_012b1c40@@6B@
+  BOUND 012b1c40 from the landed bindings; stored by the instruction at 00c09f4d, 00c0a5f0, 00c0a6ff
+  4 OK 00c0a450 ??_ECItemKeyList@@UAEPAXI@Z ??_G by name
+  END next table 012b1c88 starts here, stored by the instruction at 00c0a0bc
+0121135d.obj ??_7CItemList@@6B@ retail 012b1b78 slots 18 OK notes 0
+  BOUND 012b1b78 from the landed bindings; stored by the instruction at 00c09b8d, 00c0a640, 00c0a726
+  4 OK 00c09dc0 ??_ECItemList@@UAEPAXI@Z ??_G by name
+  END next table 012b1bc0 starts here, stored by the instruction at 00c09de6
+0121135d.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,5 @@
+  NEW_OK ??_7?$PKCTRList@UCItem@@@@6B@ 012b1bc0
+  NEW_OK ??_7CItemKeyList@@6B@ 012b1c40
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@: ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@ retail 012b1d50 slots 18 BAD notes 0 | BINDING_BY_KIT 012b1d50: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1d50 from the landed bindings; stored by the instruction at 00c0a499 | BAD the address 012b1d50 is no landed class 
+VTBETTER 00c0a4b0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1

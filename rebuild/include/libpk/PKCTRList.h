@@ -70,7 +70,6 @@ public:
 };
 #endif // FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
 
-#ifndef FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY   // opt-out for the units that still have a list base of their own (0x00C09B70, 0x00C0A610, 0x00C10400, 0x00C104F0)
 class CTypedListBase {                          // vtable 0x012B1AB0: the item comparators every list supplies
 public:
     virtual int IsEqual(const void* a, const void* b) const = 0;        // slot 0
@@ -103,6 +102,11 @@ public:
 protected:
     PKCContainer_00c17b70* m_pImpl;             // +0x04 the container implementation (usually the owner's embedded morphable)
 };
+#ifdef FABLE_RETAIL_PKCTRLIST_INLINE_CALLS         // kit NE3_ITEM_LISTS_1: retail has these three inline where a list object calls them (0x00C10400, 0x00C104F0); the copies the tables hold are rows
+template <class T> inline void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
+template <class T> inline T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
+template <class T> inline long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
+#endif
 
 #if defined(FABLE_RETAIL_AMBIENT_VISITORS_PASS33) || defined(FABLE_RETAIL_EVENT_VISITORS_PASS33) || defined(FABLE_RETAIL_ITEM_ADAPTERS)
 // 012B1C90 is the common visitor. Each concrete adapter dereferences
@@ -146,6 +150,5 @@ template <class T> struct PKCTRItemAdapter : CVtable_012b1c90 {
     PKCTRItemVisitor<T>* m_value;                // +0x04
 };
 #endif
-#endif // FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY
 
 #endif

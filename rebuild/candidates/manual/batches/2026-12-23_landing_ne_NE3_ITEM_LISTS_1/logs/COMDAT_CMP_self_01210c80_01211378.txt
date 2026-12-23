@@ -1,0 +1,13 @@
+selection	2	2	same
+size	73	73	same
+value	0	0	same
+bytes	d4aee212b88ebf5ee14187dbfa24c5240a327080	d4aee212b88ebf5ee14187dbfa24c5240a327080	same
+relocs	7	7	same
+  reloc	+3	type 6	__ehhandler$??1CItemList@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1f	type 6	??_7CItemList@@6B@
+  reloc	+2f	type 20	??1PKCTRMorphable@@UAE@XZ
+  reloc	+39	type 6	??_7CTypedListBase@@6B@
+  reloc	+41	type 6	__except_list
+IDENTICAL

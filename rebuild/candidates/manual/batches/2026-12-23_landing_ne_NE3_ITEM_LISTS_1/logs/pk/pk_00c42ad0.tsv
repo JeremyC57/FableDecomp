@@ -1,0 +1,4 @@
+# leaf ??1CTableRow@@QAE@XZ  source_a=yes  
+EQ	EQ	00c1e600	b,c	pickany	26	26	n	n	??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Find@?$CPtrArray@PAUCBlendEntry@@@@QAEJPAUCBlendEntry@@@Z
+EQ	EQ	00c1e900	b,c	pickany	75	75	n	n	?Remove@?$CPtrArray@PAUCBlendEntry@@@@QAEXPAUCBlendEntry@@@Z

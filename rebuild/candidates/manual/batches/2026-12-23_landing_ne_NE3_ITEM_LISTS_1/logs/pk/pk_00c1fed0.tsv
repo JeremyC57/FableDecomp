@@ -1,0 +1,15 @@
+# leaf ??_GCKeyedItem@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+EQ	EQ	00c1f540	b,c	pickany	7	7	n	n	??1CSingleItemTable@@UAE@XZ
+EQ	EQ	00c1ed80	b,c	pickany	7	7	n	n	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??0CKeyedItem@@QAE@PAUCItemEmitVftable@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L867
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CKeyedItem@@QAE@PAUCItemEmitVftable@@@Z
+EQ	EQ	00c1fef0	a,b,c	pickany	14	14	y	y	??1CKeyedItem@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	86	-	n	n	?EmitCKeyedItem@?A0xf345f80e@@YAPAUCKeyedItem@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L906
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L908
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCKeyedItem@?A0xf345f80e@@YAPAUCKeyedItem@@XZ

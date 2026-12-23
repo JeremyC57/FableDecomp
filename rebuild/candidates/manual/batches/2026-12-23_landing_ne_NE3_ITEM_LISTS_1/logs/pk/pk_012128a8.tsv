@@ -1,0 +1,9 @@
+# leaf ??1SPair_00c200d0@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c1ed80	a,b,c	pickany	7	7	y	y	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1028
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1045
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1048
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1SPair_00c200d0@@QAE@XZ

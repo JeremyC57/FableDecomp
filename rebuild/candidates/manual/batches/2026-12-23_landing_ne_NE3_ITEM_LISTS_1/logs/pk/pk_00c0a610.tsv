@@ -1,0 +1,20 @@
+# leaf ??0CItemList@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c098b0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCItem@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c098c0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+EQ	EQ	00c09de0	b,c	pickany	18	18	n	n	??0?$PKCTRList@UCItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c09e00	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCItem@@@@UAEPAXI@Z
+EQ	EQ	00c09b70	a2,b,c	pickany	73	73	n	y	??1CItemList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1069
+EQ	EQ	01210c88	a2	static	10	-	n	y	__ehhandler$??1CItemList@@UAE@XZ
+EQ	EQ	00c09dc0	b,c	pickany	30	30	n	y	??_GCItemList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0a4f0	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1115
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CItemList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCItemList@?A0xcec691a8@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1142
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1168
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCItemList@?A0xcec691a8@@YAXXZ

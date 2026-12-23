@@ -1,0 +1,49 @@
+moves 46 expected 46
+
+MOVE	00c098c0	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+MOVE	00c09b60	split_unknown	->	agree_descriptive	1	??1?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAE@XZ
+MOVE	00c09b70	split_unknown	->	agree_descriptive	1	??1CItemList@@UAE@XZ
+MOVE	00c09c90	standin	->	agree_descriptive	1	?TransferAllFrom@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEXPAV?$PKCTRList@UCItem@@@@@Z
+MOVE	00c09d00	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEPAUCItem@@ABK@Z
+MOVE	00c09dc0	standin	->	agree_descriptive	1	??_GCItemList@@UAEPAXI@Z
+MOVE	00c09f30	split_unknown	->	agree_descriptive	1	??1CItemKeyList@@UAE@XZ
+MOVE	00c09f80	standin	->	agree_descriptive	1	?TransferAllFrom@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@UCItem@@@@@Z
+MOVE	00c09ff0	generated_linkonly	->	agree_descriptive	1	?FindByKey@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAEPAUCItem@@ABK@Z
+MOVE	00c0a450	standin	->	agree_descriptive	1	??_GCItemKeyList@@UAEPAXI@Z
+MOVE	00c0a4b0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UAEPAXI@Z
+MOVE	00c0a4f0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEPAXI@Z
+MOVE	00c0a5c0	standin	->	agree_descriptive	1	??0CItemKeyList@@QAE@J@Z
+MOVE	00c0a610	agree_unverified	->	agree_descriptive	1	??0CItemList@@QAE@J@Z
+MOVE	00c0a6d0	split_unknown	->	agree_descriptive	1	??0CItemDispatcher@@QAE@XZ
+MOVE	00c10320	split_unknown	->	agree_descriptive	1	??1CItemDispatcher@@QAE@XZ
+MOVE	00c10400	agree_unverified	->	agree_descriptive	1	?RunAllItems@CItemDispatcher@@QAEXXZ
+MOVE	00c104f0	standin	->	agree_descriptive	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	00c1ee00	split_unknown	->	agree_descriptive	1	??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCItem@@@Z
+MOVE	01210c80	agree_unverified	->	agree_std	1	??1CItemList@@UAE@XZ
+MOVE	01210ca0	standin	->	agree_std	1	??1CItemKeyList@@UAE@XZ
+MOVE	01210d60	standin	->	agree_std	1	??0CItemKeyList@@QAE@J@Z
+MOVE	01210d80	agree_unverified	->	agree_std	1	??0CItemList@@QAE@J@Z
+MOVE	01210dc0	standin	->	agree_std	1	??0CItemDispatcher@@QAE@XZ
+MOVE	01210dc8	standin	->	agree_std	1	??0CItemDispatcher@@QAE@XZ
+MOVE	01210dd0	standin	->	agree_std	1	??0CItemDispatcher@@QAE@XZ
+MOVE	0121135d	standin	->	agree_std	1	??1CItemDispatcher@@QAE@XZ
+MOVE	01211365	standin	->	agree_std	1	??1CItemDispatcher@@QAE@XZ
+MOVE	01211370	standin	->	agree_std	1	??1CItemDispatcher@@QAE@XZ
+MOVE	01211378	standin	->	agree_std	1	??1CItemDispatcher@@QAE@XZ
+MOVE	0121138a	agree_unverified	->	agree_std	1	?RunAllItems@CItemDispatcher@@QAEXXZ
+MOVE	01211392	agree_unverified	->	agree_std	1	?RunAllItems@CItemDispatcher@@QAEXXZ
+MOVE	0121139a	agree_unverified	->	agree_std	1	?RunAllItems@CItemDispatcher@@QAEXXZ
+MOVE	012113a2	agree_unverified	->	agree_std	1	?RunAllItems@CItemDispatcher@@QAEXXZ
+MOVE	012113b4	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113bc	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113c4	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113cc	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113d4	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113dc	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113e4	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012113ec	standin	->	agree_std	1	?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	012b1b78	split_unknown	->	agree_descriptive	1	
+MOVE	012b1c40	split_unknown	->	agree_descriptive	1	
+MOVE	012b1d50	-	->	agree_unverified	1	
+MOVE	012b1d98	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,191 +1,88 @@
-// Behaviour test for 0x00C104F0 CMemberHandler_00c08940::Handle: the reconstructed body verbatim over a fake container
-// (enumerates a fixed item array), a fake array list impl and visitors that collect items whose key matches the event.
+// Behaviour test for the unwind funclet 0x012113E4, through its parent 0x00C104F0: ReleaseBank asks every item of the list at +0x10 twice, once for each visitor, and detaches and deletes the ones left empty. It runs the row's own code.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-struct CListItem;
-struct CEvent_00c08940;
-struct CMemberHandler_00c08940;
-
-struct CListItem {
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Slot5(); virtual void Slot6();
-    virtual void SetHandler(CMemberHandler_00c08940* handler);   // slot 7 (+0x1c)
-    virtual void Notify(long value);                             // slot 8 (+0x20)
-};
-
-struct CListImpl {                              // the list's implementation object (+0x8 of the typed list)
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Add(void* owner, CListItem* item);        // slot 5 (+0x14)
-    virtual bool Remove(void* owner, CListItem* item);     // slot 6 (+0x18)
-    virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
-    virtual unsigned int GetCount();                       // slot 10 (+0x28)
-    virtual CListItem* GetFirst();                         // slot 11 (+0x2c)
-    void* m_data;
-    CListItem* m_items[16]; int m_count; int m_getCountCalls;
-    CListImpl(long mode);                       // 0x00C185B0
-    ~CListImpl();                               // 0x00C17B10
-};
-
-struct CTypedListBase {                         // vtable 0x012B1AB0
-    virtual void Slot0();
-    CListImpl* m_pImpl;                         // +0x4
-    CTypedListBase(CListImpl* impl) : m_pImpl(impl) { }
-    ~CTypedListBase() { }
-};
-
-struct CItemList : public CTypedListBase {      // vtable 0x012B1B78
-    CListImpl m_impl;                           // +0x8
-    virtual void Slot0();
-    CItemList(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
-    ~CItemList() { }
-    unsigned int GetCount() { return m_pImpl->GetCount(); }
-    bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }
-    CListItem* GetFirst() { return m_pImpl->GetFirst(); }
-};
-
-struct CVtable_012b1c40 : public CTypedListBase {   // vtable 0x012B1C40 (the second item kind's list)
-    CListImpl m_impl;                           // +0x8
-    virtual void Slot0();
-    CVtable_012b1c40(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
-    ~CVtable_012b1c40() { }
-    unsigned int GetCount() { return m_pImpl->GetCount(); }
-    bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }
-    CListItem* GetFirst() { return m_pImpl->GetFirst(); }
-};
-
-struct CItemVisitor {                           // vtable 0x012B260C
-    virtual void Visit(CListItem* item) = 0;    // slot 0
-    virtual ~CItemVisitor() { }                 // slot 1
-};
-
-struct CCollectFreeMatchesA : public CItemVisitor {   // vtable 0x012B2614
-    CItemList* m_pList;                         // +4
-    CEvent_00c08940* m_key;                     // +8
-    CCollectFreeMatchesA(CItemList* list, CEvent_00c08940* key) : m_pList(list), m_key(key) { }
-    virtual void Visit(CListItem* item);        // 0x00C10150
-};
-
-struct CCollectFreeMatchesB : public CItemVisitor {   // vtable 0x012B261C
-    CVtable_012b1c40* m_pList;                  // +4
-    CEvent_00c08940* m_key;                     // +8
-    CCollectFreeMatchesB(CVtable_012b1c40* list, CEvent_00c08940* key) : m_pList(list), m_key(key) { }
-    virtual void Visit(CListItem* item);        // 0x00C10190
-};
-
-struct CItemContainer {                         // typed container at +0x10
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
-    virtual void Enumerate(CItemVisitor* visitor);         // slot 10 (+0x28)
-};
-
-struct CMemberHandler_00c08940 {
-    unsigned char _pad00[0x10];
-    CItemContainer m_items;                     // +0x10
-    void Handle(CEvent_00c08940* event);
-};
-
-void CMemberHandler_00c08940::Handle(CEvent_00c08940* event)
+#include <new>
+#include "../src/compiled/00/c1/CMemberHandler00c08940_Handle_00c104f0.cpp"
+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
+struct SBox { void* items[16]; long count; };
+static int g_nBoxes = 0, g_nBuilt = 0; static long g_mode[4]; static void* g_box[4]; static void* g_dead[4]; static int g_nDead = 0; static long g_nRoom = -1; static void* g_comparator = 0; static const void* g_key = 0;
+static void (*g_pfnVisit)(void* visitor, void* item) = 0;
+#define BOX (reinterpret_cast<SBox*>(Implementation))
+PKCTRMorphable::PKCTRMorphable(long mode) { Implementation = reinterpret_cast<PKCContainer_00c17b70*>(std::calloc(1, sizeof(SBox))); g_mode[g_nBuilt & 3] = mode; g_box[g_nBuilt++ & 3] = this; ++g_nBoxes; }
+PKCTRMorphable::~PKCTRMorphable() { g_dead[g_nDead++ & 3] = this; --g_nBoxes; }
+int PKCTRMorphable::IsArray() { return 1; }  int PKCTRMorphable::IsTree() { return 0; }  void PKCTRMorphable::MorphToArray(void*) { }  void PKCTRMorphable::MorphToTree(void*) { }
+void PKCTRMorphable::Reserve(long count) { g_nRoom = count; }
+void PKCTRMorphable::Add(void* owner, void* item) { g_comparator = owner; BOX->items[BOX->count++] = item; }
+void PKCTRMorphable::Remove(void* owner, void* item)
 {
-    {
-        CItemList list(1);
-        CCollectFreeMatchesA visitor(&list, event);
-        m_items.Enumerate(&visitor);
-        list.GetCount();
-        CListItem* item = list.GetFirst();
-        while (item) {
-            list.Remove(item);
-            item->SetHandler(this);
-            item->Notify(1);
-            item = list.GetFirst();
-        }
-    }
-    {
-        CVtable_012b1c40 list(1);
-        CCollectFreeMatchesB visitor(&list, event);
-        m_items.Enumerate(&visitor);
-        list.GetCount();
-        CListItem* item = list.GetFirst();
-        while (item) {
-            list.Remove(item);
-            item->SetHandler(this);
-            item->Notify(1);
-            item = list.GetFirst();
-        }
-    }
+    g_comparator = owner;
+    for (long i = 0; i < BOX->count; ++i)
+        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
 }
-
-struct CEvent_00c08940 { int id; };
-void CListItem::Slot0() {} void CListItem::Slot1() {} void CListItem::Slot2() {} void CListItem::Slot3() {}
-void CListItem::Slot4() {} void CListItem::Slot5() {} void CListItem::Slot6() {}
-void CListItem::SetHandler(CMemberHandler_00c08940*) {} void CListItem::Notify(long) {}
-
-void CListImpl::Slot0() {} void CListImpl::Slot1() {} void CListImpl::Slot2() {} void CListImpl::Slot3() {}
-void CListImpl::Slot4() {} void CListImpl::Slot7() {} void CListImpl::Slot8() {} void CListImpl::Slot9() {}
-CListImpl::CListImpl(long) : m_data(0), m_count(0), m_getCountCalls(0) {}
-static int g_implDtors = 0;
-CListImpl::~CListImpl() { g_implDtors++; }
-void CListImpl::Add(void*, CListItem* item) { m_items[m_count++] = item; }
-bool CListImpl::Remove(void*, CListItem* item)
-{
-    for (int i = 0; i < m_count; i++)
-        if (m_items[i] == item) { for (int j = i; j + 1 < m_count; j++) m_items[j] = m_items[j + 1]; m_count--; return true; }
-    return false;
-}
-unsigned int CListImpl::GetCount() { m_getCountCalls++; return m_count; }
-CListItem* CListImpl::GetFirst() { return m_count ? m_items[0] : 0; }
-void CTypedListBase::Slot0() {}
-void CItemList::Slot0() {}
-void CVtable_012b1c40::Slot0() {}
-
-struct CTestItem : CListItem {
-    CEvent_00c08940* key; int kind; int claimed; CMemberHandler_00c08940* handler; long notified; int order;
-    void Slot0() {} void Slot1() {} void Slot2() {} void Slot3() {} void Slot4() {} void Slot5() {} void Slot6() {}
-    void SetHandler(CMemberHandler_00c08940* h) { handler = h; }
-    void Notify(long v);
+void* PKCTRMorphable::Find(void*, const void*) { return 0; }
+void* PKCTRMorphable::FindByKey(void* comparator, const void* key) { g_comparator = comparator; g_key = key; return BOX->count ? BOX->items[0] : 0; }
+void* PKCTRMorphable::GetItemByIndex(long index) { return BOX->items[index]; }  long PKCTRMorphable::GetCount() { return BOX->count; }
+void* PKCTRMorphable::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRMorphable::GetLast() { return BOX->count ? BOX->items[BOX->count - 1] : 0; }
+void PKCTRMorphable::ForEach(void* visitor) { for (long i = 0; i < BOX->count; ++i) g_pfnVisit(visitor, BOX->items[i]); }
+template <class T> void PKCTRList<T>::MorphToArray() { }
+template <class T> void PKCTRList<T>::MorphToTree() { }
+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
+template <class T, class V, const V& (T::*Getter)() const> T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
+static char g_log[256]; static void Log(char what, int id) { char s[8]; std::sprintf(s, "%c%d ", what, id); std::strcat(g_log, s); }
+struct CTestTable : public CItemTable {
+    unsigned long rows; CTestTable() : rows(1) { }
+    virtual unsigned long GetType() { return 0; }  virtual long Insert(unsigned long, CTableEntry*) { return 0; }  virtual unsigned long GetColumnCount(unsigned long) { return 0; }
+    virtual unsigned long GetRowCount() { return rows; }  virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }  virtual CTableEntry* GetByIndex(unsigned long) { return 0; }
+    virtual void Remove(unsigned long, unsigned long) { }
 };
-static int g_seq = 0;
-void CTestItem::Notify(long v) { notified = v; order = ++g_seq; }
-
-void CCollectFreeMatchesA::Visit(CListItem* item)
+long CItemTable::GetMaxRowCount() { return 0; }  long CItemTable::GetMaxColumnCount() { return 0; }  void CItemTable::Validate() { }  long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
+const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(this); }
+struct CTestItem : public CItem {
+    int id; unsigned long key, hash; bool named; CItemDispatcher* owner; CTestTable table;
+    CTestItem(int i, unsigned long k, unsigned long h, bool n) : id(i), key(k), hash(h), named(n), owner(0) { }
+    virtual const unsigned long& GetKey() const { return key; }  virtual const unsigned long& GetHash() const { return hash; }
+    virtual void Validate() { }  virtual unsigned long GetKeyType() { return 0; }  virtual CItemTable* GetTable() { return &table; }
+    virtual void Attach(CItemDispatcher*) { }
+    virtual void Detach(CItemDispatcher* dispatcher) { owner = dispatcher; Log('D', id); if (named) dispatcher->m_names.Remove(this); else dispatcher->m_items.Remove(this); }
+    virtual ~CTestItem() { Log('X', id); }
+};
+static void VisitItem(void* visitor, void* item) { static_cast<CItemVisitor*>(visitor)->Visit(static_cast<CItem*>(item)); }
+CItemDispatcher::CItemDispatcher() : m_items(1), m_names(1) { }
+static int g_nAsked[8]; static int g_nGives[8]; static CStreamSoundBank* g_pBank = 0;      // how often each item was asked, and at which time it is empty
+long CItem::ReleaseBank(CStreamSoundBank* bank) { int id = static_cast<CTestItem*>(this)->id; if (bank != g_pBank) return 0; return ++g_nAsked[id] == g_nGives[id]; }
+void CCollectFreeMatchesA::Visit(CItem* item) { if (item->ReleaseBank(m_pBank)) m_pList->Add(item); }
+void CCollectFreeMatchesB::Visit(CItem* item) { if (item->ReleaseBank(m_pBank)) m_pList->Add(item); }
+static int Check()
 {
-    CTestItem* t = (CTestItem*)item;
-    if (t->kind == 0 && t->key == m_key && !t->claimed) m_pList->m_impl.Add(m_pList, item);
+    g_pfnVisit = VisitItem; static void* raw[8]; CItemDispatcher* dispatcher = new (raw) CItemDispatcher; g_pBank = reinterpret_cast<CStreamSoundBank*>(raw);
+    CTestItem* item[6]; for (int i = 1; i < 6; ++i) item[i] = new CTestItem(i, i, i, true);
+    item[5]->named = false; dispatcher->m_items.Add(item[5]); for (int j = 1; j < 5; ++j) dispatcher->m_names.Add(item[j]);
+    g_nGives[1] = 2; g_nGives[2] = 1; g_nGives[4] = 1;
+    dispatcher->ReleaseBank(g_pBank);
+    if (std::strcmp(g_log, "D2 X2 D4 X4 D1 X1 ")) return 1;
+    if (g_nAsked[1] != 2 || g_nAsked[2] != 1 || g_nAsked[3] != 2 || g_nAsked[4] != 1 || g_nAsked[5] != 0) return 2;
+    if (dispatcher->m_names.GetCount() != 1 || dispatcher->m_names.GetFirst() != item[3] || dispatcher->m_items.GetCount() != 1 || item[3]->owner) return 3;
+    if (g_nBuilt != 4 || g_nDead != 2 || g_mode[2] != 1 || g_mode[3] != 1) return 4;
+    return 0;
 }
-void CCollectFreeMatchesB::Visit(CListItem* item)
-{
-    CTestItem* t = (CTestItem*)item;
-    if (t->kind == 1 && t->key == m_key && !t->claimed) m_pList->m_impl.Add(m_pList, item);
-}
-
-static CTestItem g_items[6];
-void CItemContainer::Slot0() {} void CItemContainer::Slot1() {} void CItemContainer::Slot2() {} void CItemContainer::Slot3() {}
-void CItemContainer::Slot4() {} void CItemContainer::Slot5() {} void CItemContainer::Slot6() {} void CItemContainer::Slot7() {}
-void CItemContainer::Slot8() {} void CItemContainer::Slot9() {}
-void CItemContainer::Enumerate(CItemVisitor* visitor) { for (int i = 0; i < 6; i++) visitor->Visit(&g_items[i]); }
-
-static int fail = 0;
-#define CHECK(c) do { if (!(c)) { std::printf("check failed line %d: %s\n", __LINE__, #c); fail++; } } while (0)
-
 int main()
 {
-    CEvent_00c08940 ev, other;
-    int kinds[6] = { 0, 1, 0, 1, 0, 1 };
-    for (int i = 0; i < 6; i++) {
-        g_items[i].key = &ev; g_items[i].kind = kinds[i]; g_items[i].claimed = 0;
-        g_items[i].handler = 0; g_items[i].notified = 0; g_items[i].order = 0;
-    }
-    g_items[2].claimed = 1;                 // claimed: skipped
-    g_items[5].key = &other;                // other event: skipped
-    CMemberHandler_00c08940 h;
-    h.Handle(&ev);
-    CHECK(g_items[0].handler == &h && g_items[0].notified == 1);
-    CHECK(g_items[4].handler == &h && g_items[4].notified == 1);
-    CHECK(g_items[1].handler == &h && g_items[3].handler == &h);
-    CHECK(g_items[2].handler == 0 && g_items[5].handler == 0);
-    // kind 0 list drained first, in collection order; then kind 1
-    CHECK(g_items[0].order == 1 && g_items[4].order == 2 && g_items[1].order == 3 && g_items[3].order == 4);
-    CHECK(g_implDtors == 2);
-    if (fail) { std::printf("00c104f0_TEST FAIL %d\n", fail); return 1; }
+    int step = Check();
+    if (step) { std::printf("012113e4 FAIL step %d\n", step); return 1; }
     std::printf("012113e4_TEST PASS\n");
     return 0;
 }

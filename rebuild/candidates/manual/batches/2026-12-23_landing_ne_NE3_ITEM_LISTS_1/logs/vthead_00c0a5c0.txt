@@ -1,0 +1,3 @@
+??_7CVtable_012b1c40@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b1c40_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

@@ -1,46 +1,43 @@
-// Behaviour test for 00c1ec70: CListItem::MatchesKey -- while the claim source finds another (first, second) match for the key, hand the pair back to it; return the count
+// Behaviour test for 0x00C1EC70: ReleaseBank takes every entry of the bank out of the table and answers how many there were. It runs the row's own code.
 #include <cstdio>
-
-struct CClaimSource {
-    long m_pairs[4][3]; int m_next; int m_n;
-    long m_got[4][2]; int m_processed; int m_sourceCalls;
-    virtual void Process(long first, long second) { m_got[m_processed][0] = first; m_got[m_processed][1] = second; ++m_processed; }
-    virtual long FindNext(long key, long* first, long* second)
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include "../src/compiled/00/c1/CVisitedItem_MatchesKey_00c1ec70.cpp"
+struct CGridTable : public CItemTable {      // rows of different lengths; entries are numbers
+    unsigned long g[4][4], n[4], rows; char log[128]; long asked;
+    virtual unsigned long GetType() { return 0; }  virtual long Insert(unsigned long, CTableEntry*) { return 0; }  virtual unsigned long GetColumnCount(unsigned long row) { return n[row]; }
+    virtual unsigned long GetRowCount() { return rows; }  virtual CTableEntry* GetAt(unsigned long row, unsigned long column) { return reinterpret_cast<CTableEntry*>(g[row][column]); }
+    virtual CTableEntry* GetByIndex(unsigned long) { return 0; }
+    virtual void Remove(unsigned long row, unsigned long column) { char s[16]; std::sprintf(s, "%lu,%lu ", row, column); std::strcat(log, s); g[row][column] = 0; }
+    virtual long Find(long key, unsigned long* pRow, unsigned long* pColumn)
     {
-        while (m_next < m_n) {
-            long* p = m_pairs[m_next++];
-            if (p[0] == key) { *first = p[1]; *second = p[2]; return 1; }
-        }
+        asked = key;
+        for (*pRow = 0; *pRow < rows; ++*pRow) for (*pColumn = 0; *pColumn < n[*pRow]; ++*pColumn) if ((long)g[*pRow][*pColumn] == key) return 1;
         return 0;
     }
 };
-
-struct CListItem {
-    CClaimSource* m_pSource;
-    virtual CClaimSource* GetClaimSource() { ++m_pSource->m_sourceCalls; return m_pSource; }
-    long MatchesKey(long key)
-    {
-        long count = 0;
-        long first, second;
-        while (GetClaimSource()->FindNext(key, &first, &second)) {
-            GetClaimSource()->Process(first, second);
-            ++count;
-        }
-        return count;
-    }
+static CGridTable g_table;
+struct SItem : public CItem {
+    virtual const unsigned long& GetKey() const { return g_table.rows; }  virtual const unsigned long& GetHash() const { return g_table.rows; }  virtual void Validate() { }  virtual unsigned long GetKeyType() { return 0; }
+    virtual CItemTable* GetTable() { return &g_table; }  virtual void Attach(CItemDispatcher*) { }  virtual void Detach(CItemDispatcher*) { }
 };
-
+long CItemTable::GetMaxRowCount() { return 0; }  long CItemTable::GetMaxColumnCount() { return 0; }  void CItemTable::Validate() { }  long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
+const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(this); }
+static void Fill() { g_table.rows = 3; g_table.n[0] = 2; g_table.n[1] = 0; g_table.n[2] = 3; g_table.g[0][0] = 7; g_table.g[0][1] = 8; g_table.g[2][0] = 9; g_table.g[2][1] = 7; g_table.g[2][2] = 7; g_table.log[0] = 0; }
+static int Check()
+{
+    static SItem item; Fill();
+    if (item.ReleaseBank(reinterpret_cast<CStreamSoundBank*>(7)) != 3) return 1;
+    if (std::strcmp(g_table.log, "0,0 2,1 2,2 ") || g_table.asked != 7) return 2;
+    if (item.ReleaseBank(reinterpret_cast<CStreamSoundBank*>(7)) != 0 || std::strlen(g_table.log) != 12) return 3;
+    if (item.ReleaseBank(reinterpret_cast<CStreamSoundBank*>(9)) != 1 || g_table.g[0][1] != 8) return 4;
+    return 0;
+}
 int main()
 {
-    CClaimSource src; src.m_next = 0; src.m_n = 4; src.m_processed = 0; src.m_sourceCalls = 0;
-    long pairs[4][3] = { { 5, 10, 11 }, { 6, 20, 21 }, { 5, 30, 31 }, { 5, 40, 41 } };
-    for (int i = 0; i < 4; ++i) for (int j = 0; j < 3; ++j) src.m_pairs[i][j] = pairs[i][j];
-    CListItem item; item.m_pSource = &src;
-    if (item.MatchesKey(5) != 3 || src.m_processed != 3) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }
-    if (src.m_got[0][0] != 10 || src.m_got[0][1] != 11 || src.m_got[2][0] != 40 || src.m_got[2][1] != 41) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }
-    if (src.m_sourceCalls != 7) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }   // fetched afresh for every call
-    src.m_next = 0;
-    if (item.MatchesKey(9) != 0) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }
+    int step = Check();
+    if (step) { std::printf("00c1ec70 FAIL step %d\n", step); return 1; }
     std::printf("00c1ec70_TEST PASS\n");
     return 0;
 }

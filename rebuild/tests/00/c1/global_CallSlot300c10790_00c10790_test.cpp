@@ -11,8 +11,8 @@ struct SItem {                                              // a class table of 
 int main()
 {
     SItem first, second; CValidateKeyedItems visitor;
-    visitor.Visit(reinterpret_cast<CListItem*>(&first)); CHECK(g_validated == 1 && g_self == &first);
-    static_cast<CItemVisitor&>(visitor).Visit(reinterpret_cast<CListItem*>(&second)); CHECK(g_validated == 2 && g_self == &second && g_others == 0);
+    visitor.Visit(reinterpret_cast<CItem*>(&first)); CHECK(g_validated == 1 && g_self == &first);
+    static_cast<CItemVisitor&>(visitor).Visit(reinterpret_cast<CItem*>(&second)); CHECK(g_validated == 2 && g_self == &second && g_others == 0);
     std::printf("00c10790_TEST PASS\n");
     return 0;
 }

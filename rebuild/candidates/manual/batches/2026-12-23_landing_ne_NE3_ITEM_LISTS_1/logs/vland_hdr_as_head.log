@@ -1,0 +1,140 @@
+addr       parity           behav  name
+00c09380   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c09380   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c09380   WARN RELOC_NAME: ?ProcessAll@CSoundSystem@@QAEXXZ -> 00c08a00 labelled '_global::EventQueue_ProcessBlockParrySuccesses'
+00c09380   RELOCATION_MATCH PASS   ~CSoundSystem
+00c09d20   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+00c09d20   RELOCATION_MATCH PASS   IsEqual
+00c09d90   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+00c09d90   RELOCATION_MATCH PASS   IsKeyLess
+00c0a060   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c0a060   RELOCATION_MATCH PASS   IsKeyEqual
+00c0a610   RELOCATION_MATCH PASS   CItemList
+00c10720   MATCH            PASS   Visit
+00c098c0   RELOCATION_MATCH PASS   ~PKCTRKeyedList
+01210b7e   RELOCATION_MATCH PASS   Unwind@01210b7e
+01210b9c   RELOCATION_MATCH PASS   Unwind@01210b9c
+01210bbe   RELOCATION_MATCH PASS   Unwind@01210bbe
+01210bdc   RELOCATION_MATCH PASS   Unwind@01210bdc
+01210bfd   RELOCATION_MATCH PASS   Unwind@01210bfd
+01210c80   RELOCATION_MATCH PASS   Unwind@01210c80
+01211392   RELOCATION_MATCH PASS   Unwind@01211392
+012113b4   RELOCATION_MATCH PASS   Unwind@012113b4
+012113cc   RELOCATION_MATCH PASS   Unwind@012113cc
+012113e4   RELOCATION_MATCH PASS   Unwind@012113e4
+012128a8   RELOCATION_MATCH PASS   Unwind@012128a8
+
+WINS: 18
+  00c09380 RELOCATION_MATCH CSoundSystem::??1CSoundSystem@@UAE@XZ
+  00c09d20 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::?IsEqual@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UBEHPBX0@Z
+  00c09d90 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::?IsKeyLess@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UBEHPBX0@Z
+  00c0a060 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::?IsKeyEqual@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c0a610 RELOCATION_MATCH CItemList::??0CItemList@@QAE@J@Z
+  00c10720 MATCH CCollectAllItems::?Visit@CCollectAllItems@@UAEXPAUCItem@@@Z
+  00c098c0 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::??1?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAE@XZ
+  01210b7e RELOCATION_MATCH _global::Unwind@01210b7e
+  01210b9c RELOCATION_MATCH _global::Unwind@01210b9c
+  01210bbe RELOCATION_MATCH _global::Unwind@01210bbe
+  01210bdc RELOCATION_MATCH _global::Unwind@01210bdc
+  01210bfd RELOCATION_MATCH _global::Unwind@01210bfd
+  01210c80 RELOCATION_MATCH _global::Unwind@01210c80
+  01211392 RELOCATION_MATCH _global::Unwind@01211392
+  012113b4 RELOCATION_MATCH _global::Unwind@012113b4
+  012113cc RELOCATION_MATCH _global::Unwind@012113cc
+  012113e4 RELOCATION_MATCH _global::Unwind@012113e4
+  012128a8 RELOCATION_MATCH _global::Unwind@012128a8
+addr       parity           behav  name
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSBAgents (engine/CSBAgents.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c094a0   WARN RELOC_NAME: ??0CTreeHeader@@QAE@H@Z -> 00c194f0 labelled 'PKCTRRedblackTree::PKCTRRedblackTree'
+00c094a0   WARN RELOC_NAME: ?SetSteeringWorld@@YIXPAX@Z -> 00c1beb0 labelled '_global::SetCurrentThingManager'
+00c094a0   WARN RELOC_NAME: ?SetSteeringOption@@YIXH_N@Z -> 00c1be20 labelled '_global::Nop_ret0_00c1be20'
+00c094a0   WARN RELOC_NAME: ?SetSteeringMode@@YIXHHH@Z -> 00c1be00 labelled '_global::Nop_ret4_00c1be00'
+00c094a0   WARN RELOC_NAME: ?SetSteeringTimeStep@@YGXM@Z -> 00c1bd80 labelled '_global::SetAlphaFalloffSharpness'
+00c094a0   WARN RELOC_NAME: ?SetSteeringRange@@YGXHH@Z -> 00c1b9a0 labelled '_global::SetDefaultRange'
+00c094a0   WARN RELOC_NAME: ??0CSBAgents@@QAE@H@Z -> 00c1b950 labelled 'CVtable_012b3224::CVtable_012b3224'
+00c094a0   WARN RELOC_NAME: ??0CSBDefaultAgents@@QAE@H@Z -> 00c1ac40 labelled 'PKCDefaultFileManager::PKCDefaultFileManager'
+00c094a0   WARN RELOC_NAME: ??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z -> 00c19e40 labelled 'CVtable_012b2f98::CVtable_012b2f98'
+00c094a0   RELOCATION_MATCH PASS   CSoundSystem
+00c09d50   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+00c09d50   RELOCATION_MATCH PASS   IsLess
+00c0a010   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c0a010   RELOCATION_MATCH PASS   IsEqual
+00c0a080   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c0a080   RELOCATION_MATCH PASS   IsKeyLess
+00c10400   RELOCATION_MATCH PASS   RunAllItems
+00c1ee00   MATCH            PASS   CItemAction
+00c09dc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01210b86   RELOCATION_MATCH PASS   Unwind@01210b86
+01210bae   RELOCATION_MATCH PASS   Unwind@01210bae
+01210bc9   RELOCATION_MATCH PASS   Unwind@01210bc9
+01210be7   RELOCATION_MATCH PASS   Unwind@01210be7
+01210c08   RELOCATION_MATCH PASS   Unwind@01210c08
+01210d80   RELOCATION_MATCH PASS   Unwind@01210d80
+0121139a   RELOCATION_MATCH PASS   Unwind@0121139a
+012113bc   RELOCATION_MATCH PASS   Unwind@012113bc
+012113d4   RELOCATION_MATCH PASS   Unwind@012113d4
+012113ec   RELOCATION_MATCH PASS   Unwind@012113ec
+
+WINS: 17
+  00c094a0 RELOCATION_MATCH CSoundSystem::??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+  00c09d50 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::?IsLess@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UBEHPBX0@Z
+  00c0a010 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::?IsEqual@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c0a080 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::?IsKeyLess@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c10400 RELOCATION_MATCH CItemDispatcher::?RunAllItems@CItemDispatcher@@QAEXXZ
+  00c1ee00 MATCH CItemAction::??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCItem@@@Z
+  00c09dc0 RELOCATION_MATCH CItemList::??_GCItemList@@UAEPAXI@Z
+  01210b86 RELOCATION_MATCH _global::Unwind@01210b86
+  01210bae RELOCATION_MATCH _global::Unwind@01210bae
+  01210bc9 RELOCATION_MATCH _global::Unwind@01210bc9
+  01210be7 RELOCATION_MATCH _global::Unwind@01210be7
+  01210c08 RELOCATION_MATCH _global::Unwind@01210c08
+  01210d80 RELOCATION_MATCH _global::Unwind@01210d80
+  0121139a RELOCATION_MATCH _global::Unwind@0121139a
+  012113bc RELOCATION_MATCH _global::Unwind@012113bc
+  012113d4 RELOCATION_MATCH _global::Unwind@012113d4
+  012113ec RELOCATION_MATCH _global::Unwind@012113ec
+addr       parity           behav  name
+00c09b70   RELOCATION_MATCH PASS   ~CItemList
+00c09d70   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+00c09d70   RELOCATION_MATCH PASS   IsKeyEqual
+00c0a040   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c0a040   RELOCATION_MATCH PASS   IsLess
+00c0a450   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c104f0   RELOCATION_MATCH PASS   ReleaseBank
+00c200d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c200d0   WARN RELOC_NAME: ??1CSingleRowTable@@UAE@XZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c200d0   WARN STANDIN_LEAF ??1SPair_00c200d0@@QAE@XZ (catalog _unattributed::SPair_00c200d0; address-only name)
+00c200d0   RELOCATION_MATCH PASS   SPair_00c200d0
+00c0a4f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01210b91   RELOCATION_MATCH PASS   Unwind@01210b91
+01210bb6   RELOCATION_MATCH PASS   Unwind@01210bb6
+01210bd4   RELOCATION_MATCH PASS   Unwind@01210bd4
+01210bf2   RELOCATION_MATCH PASS   Unwind@01210bf2
+01210c13   RELOCATION_MATCH PASS   Unwind@01210c13
+0121138a   RELOCATION_MATCH PASS   Unwind@0121138a
+012113a2   RELOCATION_MATCH PASS   Unwind@012113a2
+012113c4   RELOCATION_MATCH PASS   Unwind@012113c4
+012113dc   RELOCATION_MATCH PASS   Unwind@012113dc
+012128a0   RELOCATION_MATCH PASS   Unwind@012128a0
+
+WINS: 17
+  00c09b70 RELOCATION_MATCH CItemList::??1CItemList@@UAE@XZ
+  00c09d70 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::?IsKeyEqual@?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UBEHPBX0@Z
+  00c0a040 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::?IsLess@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c0a450 RELOCATION_MATCH CItemKeyList::??_GCItemKeyList@@UAEPAXI@Z
+  00c104f0 RELOCATION_MATCH CItemDispatcher::?ReleaseBank@CItemDispatcher@@QAEXPAVCStreamSoundBank@@@Z
+  00c200d0 RELOCATION_MATCH _unattributed::??1SPair_00c200d0@@QAE@XZ
+  00c0a4f0 RELOCATION_MATCH PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::??_G?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEPAXI@Z
+  01210b91 RELOCATION_MATCH _global::Unwind@01210b91
+  01210bb6 RELOCATION_MATCH _global::Unwind@01210bb6
+  01210bd4 RELOCATION_MATCH _global::Unwind@01210bd4
+  01210bf2 RELOCATION_MATCH _global::Unwind@01210bf2
+  01210c13 RELOCATION_MATCH _global::Unwind@01210c13
+  0121138a RELOCATION_MATCH _global::Unwind@0121138a
+  012113a2 RELOCATION_MATCH _global::Unwind@012113a2
+  012113c4 RELOCATION_MATCH _global::Unwind@012113c4
+  012113dc RELOCATION_MATCH _global::Unwind@012113dc
+  012128a0 RELOCATION_MATCH _global::Unwind@012128a0

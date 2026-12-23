@@ -1,21 +1,17 @@
-// Leaf: ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
-// Retail 0x00C0A010. Descriptive keyed comparator, getter selected through the vcall thunk.
-// 012b1c40 and 012b1d50 slot 0 perform equality of two stored keys. Slots 11 to 15 also match PKCTRList<CListItem> at 012b1bc0. Constructor 00c0a6d0 builds this list alongside 012b1b78. This specialization uses getter slot 0 via 0043e420.
-struct CListItem {
-    virtual const unsigned long& GetKey() const;
-    virtual const unsigned long& GetSecondaryKey() const;
-};
+// PKCTRKeyedList<CItem, unsigned long, &CItem::GetKey>::IsEqual -- whether two items have the same key
+// Leaf: ?IsEqual@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A010, 36 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B1C40 (CItemKeyList) and 0x012B1D50, the keyed list between it and PKCTRList<CItem>. Class and slot map: libpk/PKCTRKeyedList.h; the item is CItem (libpk/CItem.h).
+// Naming (kit NE3_ITEM_LISTS_1, 2026-12-23): the item type was CListItem and the parameters were the item's and the key's own; the container calls these slots with untyped words, so they take the header's const void*.
+// Shape: the getter is the item's virtual slot 0, reached through the compiler's vcall thunk.
+#include "libpk/CItemList.h"
 
 template <class T, class V, const V& (T::*Getter)() const>
-class PKCTRKeyedList {
-public:
-    virtual int IsEqual(const T* a, const T* b) const;
-};
-template <class T, class V, const V& (T::*Getter)() const>
-int PKCTRKeyedList<T, V, Getter>::IsEqual(const T* a, const T* b) const
+int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
 {
-    V x = (a->*Getter)();
-    V y = (b->*Getter)();
+    V x = (static_cast<const T*>(a)->*Getter)();
+    V y = (static_cast<const T*>(b)->*Getter)();
     return x == y;
 }
-template class PKCTRKeyedList<CListItem, unsigned long, &CListItem::GetKey>;
+
+template int PKCTRKeyedList<CItem, unsigned long, &CItem::GetKey>::IsEqual(const void* a, const void* b) const;

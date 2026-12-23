@@ -1,0 +1,4 @@
+# leaf ??1CSingleItemTable@@UAE@XZ  source_a=yes  
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCSingleItemTable@?A0xba6d0fac@@YAXPAVCSingleItemTable@@@Z

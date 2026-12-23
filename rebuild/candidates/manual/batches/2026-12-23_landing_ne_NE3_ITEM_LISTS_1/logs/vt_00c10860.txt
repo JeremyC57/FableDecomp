@@ -1,0 +1,9 @@
+00c10860.obj ??_7CCollectAllItems@@6B@ retail 012b2624 slots 2 OK notes 0
+  BOUND 012b2624 from the landed bindings; stored by the instruction at 00c1044f, 00c10706
+  1 OK 00c10860 ??_ECCollectAllItems@@UAEPAXI@Z ??_G by name
+  END next table 012b262c starts here, stored by the instruction at 00c102cb
+00c10860.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+  BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2614 starts here, stored by the instruction at 00c1053f
+GATE2 OK

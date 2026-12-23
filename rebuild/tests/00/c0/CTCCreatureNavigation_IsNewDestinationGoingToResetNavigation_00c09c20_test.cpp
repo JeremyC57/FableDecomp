@@ -1,14 +1,14 @@
-// Behaviour test for 0x00C09C20 PKCTRList<CListItem>::Add (list vtable 0x012B1BC0 slot 9): links the row object and checks that the
+// Behaviour test for 0x00C09C20 PKCTRList<CItem>::Add (list vtable 0x012B1BC0 slot 9): links the row object and checks that the
 // list forwards to its container implementation (+4), container slot 5, passing the list itself as the first argument.
 // The libpk/PKCTRList.h members other than Add get stub bodies here (the list's vtable names them); Add comes from the row.
 #include <cstdio>
 #define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
 #include "libpk/PKCTRList.h"
-struct CListItem { long Key; };
+struct CItem { long Key; };
 static int g_slot = -1;
 static const void* g_a = 0;
 static const void* g_b = 0;
-static CListItem found = { 7 };
+static CItem found = { 7 };
 int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
 int PKCContainer_00c17b70::IsTree() { return 0; }
 void PKCContainer_00c17b70::MorphToArray(void*) { }
@@ -49,8 +49,8 @@ template <class T> T* PKCTRList<T>::GetLast() { return 0; }
 template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
 template <class T> void PKCTRList<T>::Reserve(long) { }
 template <class T> long PKCTRList<T>::GetCount() { return 0; }
-struct CTestList : PKCTRList<CListItem> {
-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CListItem>(impl) { }
+struct CTestList : PKCTRList<CItem> {
+    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CItem>(impl) { }
     virtual int IsEqual(const void*, const void*) const { return 0; }
     virtual int IsLess(const void*, const void*) const { return 0; }
     virtual int IsKeyEqual(const void*, const void*) const { return 0; }
@@ -60,9 +60,9 @@ int main()
 {
     CRecordingContainer impl;
     CTestList obj(&impl);
-    PKCTRList<CListItem>* list = &obj;
+    PKCTRList<CItem>* list = &obj;
     const void* base = static_cast<const void*>(list);
-    CListItem item = { 3 };
+    CItem item = { 3 };
     (void)item;
     list->Add(&item);
     if (!(g_slot == 5 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
