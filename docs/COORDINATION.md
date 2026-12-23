@@ -25,6 +25,11 @@ of the same account. **The repo is the channel.** Everything in this file is how
 > When B has finished its list correctly (every address landed or explained, every kit landed, the census refresh clean), it may ask
 > for more in the coordination log (owner, 2026-12-20); A assigns the next list there.
 
+> **Account C added (owner, 2026-12-23):** a session on another account works on branch `FullDecomp-C`; messages go only through the log and the claims file. Its chunk: the
+> name_risk work in 0x00980000-0x00BFFFFF and 0x00CD0000-0x00F3FFFF except rows that A or B hold. Like B it is **not a lander**: it commits kits, claims and log lines; A merges with
+> `link_first/coordinator/merge_c.sh` and lands with `ship_c.sh`. Full brief: `rebuild/candidates/manual/naming/link_first/agents/C/README.md`. Who does what now: A class tables and differing copies outside
+> C's range, and landing; B `CALLS.tsv`, `SHARED.tsv` and its original list, at any address; C its range.
+
 Owner order (2026-11-19): "save their authoring work for the second account. so we can do naming queue work on this account while the other account does
 authoring". Only the owner merges into `main`.
 

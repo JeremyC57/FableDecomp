@@ -1,0 +1,399 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp
+@@ -12,6 +12,9 @@
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_VIRTUAL_MODEL
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_LOADNEWSCENE
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_RENDER
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SHADERS
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_scalardeletingdestructor_00b38d10.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_scalardeletingdestructor_00b38d10.cpp
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B38D10, 30 bytes, thiscall, `ret 4`; vftable 0x012A1380 slot 0.
+ // Identity (NF424, S2 G2): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+ //   Was ?Override_00b38d10@CMulti_00b38d10@@UAEXXZ.
+-// TU: VC7.1 emits ??_GCEnginePrimitiveRenderer@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B33B50
+-//   ??0CEnginePrimitiveRenderer@@QAE@XZ stores vftable 0x012A1380, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp"
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00B33520
++//   (??1CEnginePrimitiveRenderer@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33520.cpp"
+--- a/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp
++++ b/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp
+@@ -1,42 +1,7 @@
+-// Leaf: ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ
+-// [thunk] CMulti_00b38d10::Override_00b38d10 `adjustor{616}' -- second-base override entry: this -= 616, jump to CMulti_00b38d10::Override_00b38d10 @ 0x00B38D10
++// CEnginePrimitiveRenderer::`vector deleting destructor' [thunk: this-=616] -- slot 0 of the second table, jumps to 0x00B38D10
++// Leaf: ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B38CC0, oracle length 11 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub ecx,616 ; jmp CMulti_00b38d10::Override_00b38d10
+-// Compiler-generated adjustor thunk: CMulti_00b38d10 inherits two polymorphic bases that both declare the
+-// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +616) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+-// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+-// @ 0x00B38D10 (named from the manifest when its label is unique). The override itself is a
+-// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+-// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+-// and the second base's vtable gets this adjustor thunk.
+-struct CFirstBase {
+-    virtual void Override_00b38d10();
+-    unsigned char _body[0x264];           // the second base sits at +0x268
+-};
+-
+-struct CSecondBase {
+-    virtual void Override_00b38d10();
+-};
+-
+-struct CMulti_00b38d10 : CFirstBase, CSecondBase {
+-    virtual void Override_00b38d10();
+-};
+-
+-void CMulti_00b38d10::Override_00b38d10()
+-{
+-}
+-
+-// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+-// constructs the object; this helper is that construction, nothing more. The lander grades the
+-// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMulti_00b38d10;
+-}
+-}
+\ No newline at end of file
++//   Was ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ (a stand-in class of two bases, FirstBase / SecondBase).
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00B33520
++//   (??1CEnginePrimitiveRenderer@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33520.cpp"
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33520.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33520.cpp
+@@ -105,13 +105,8 @@
+ #include "engine/CEnginePrimitiveRendererSharedData.h"
+ namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
+ 
+-class CEngineComponent { public:                          // +0x268, vtable 0x012A1348
+-    virtual ~CEngineComponent();                     // 0x00B59730
+-    void** GlobalPointerAddress;
+-    bool RenderEnabled;
+-    unsigned char KeepAlive;
+-    unsigned char Padding[2];
+-};
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
+ 
+ class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, public CEngineComponent { public:
+     CManagerPointerArray PrimitiveManagers;          // +0x274
+@@ -140,6 +135,13 @@
+     CCountedPointer<CEnginePrimitiveManagerWeatherMask> WeatherMaskManager; // +0x330
+     CScenePointerArray SceneList;                    // +0x338
+     virtual ~CEnginePrimitiveRenderer();
++    // CEngineComponent overrides, table 0x012A1348
++    virtual void FrameStart(const CEngineComponentParams&);                      // slot 1 0x00B32660
++    virtual void FrameEnd(const CEngineComponentParams&);                        // slot 2 0x00B32820
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);        // slot 3 0x00B328C0
++    virtual void Render(const CEngineComponentRenderParams&);                    // slot 4 0x00B33010
++    virtual CCharString GetConsoleEnableFunctionName();                          // slot 9 0x00B38C90
++    virtual unsigned long PeekSceneFilterFlags() const;                          // slot 10 0x00B38CB0
+ };
+ 
+ 
+--- a/rebuild/src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4eec0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4eec0.cpp
+@@ -120,11 +120,11 @@
+ class C3DAnimationStats : public CBaseObject {
+ public:
+     virtual ~C3DAnimationStats();                                        // 0x00A4EB50
+-    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;
+-    virtual C3DVector GetMovementAtTime(float) const;
+-    virtual C3DVector GetMovementOffsetAtTime(float) const;
+-    virtual CQuaternion GetRotationAtTime(float) const;
+-    virtual bool HasRotation() const;
++    virtual C3DVector GetMovementOffsetAtTime(float) const;              // slot 2 of 0x0129D548
++    virtual C3DVector GetMovementAtTime(float) const;                    // slot 3
++    virtual bool HasRotation() const;                                    // slot 4
++    virtual CQuaternion GetRotationAtTime(float) const;                  // slot 5
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;      // slot 6
+     EAnimationType                       AnimType;                       // +0x08
+     float                                Duration;                       // +0x0c
+     bool                                 LoopFlag;                       // +0x10
+@@ -150,11 +150,11 @@
+ public:
+     C3DAnimation2();
+     virtual ~C3DAnimation2();
+-    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;
+-    virtual C3DVector GetMovementAtTime(float) const;
+-    virtual C3DVector GetMovementOffsetAtTime(float) const;
+-    virtual CQuaternion GetRotationAtTime(float) const;
+-    virtual bool HasRotation() const;
++    virtual C3DVector GetMovementOffsetAtTime(float) const;              // slot 2 of 0x0129D548
++    virtual C3DVector GetMovementAtTime(float) const;                    // slot 3
++    virtual bool HasRotation() const;                                    // slot 4
++    virtual CQuaternion GetRotationAtTime(float) const;                  // slot 5
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;      // slot 6
+     virtual void RelocateData(long, void*, void*, long);
+     virtual bool CanRelocateData(long) const;
+     CCountedPointer<CSimpleMemoryPool>        Allocator;                 // +0x30
+--- a/rebuild/src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4ee10.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4ee10.cpp
+@@ -22,7 +22,7 @@
+ 
+ class C3DAnimationSequence;
+ class C3DAnimationSequenceData;
+-class C3DVector;
++#include "engine/C3DVector.h"
+ class CMovableResourceMemoryPool;
+ struct CIntelligentPointerNode {                    // list<CIntelligentPointer<C3DAnimation2> > node (0x10)
+     CIntelligentPointerNode* _M_next;
+@@ -41,16 +41,27 @@
+     }
+ };
+ 
+-class C3DAnimationStats { public:
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CMatrix3x4;
++class CQuaternion;
++class C3DAnimationStats : public CBaseObject { public:
+     C3DAnimationStats();                            // 0x00A4EB00
+     virtual ~C3DAnimationStats();
+-    long _04;
++    virtual C3DVector GetMovementOffsetAtTime(float) const;              // slot 2 of 0x0129D548
++    virtual C3DVector GetMovementAtTime(float) const;                    // slot 3
++    virtual bool HasRotation() const;                                    // slot 4
++    virtual CQuaternion GetRotationAtTime(float) const;                  // slot 5
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;      // slot 6
+     long m_08;                                      // +0x08
+     unsigned char _0c[0x20];
+ };
+ class CMovableResource { public:
+     CMovableResource() {}
+-    virtual void RelocateData();
++    virtual ~CMovableResource() { }                                      // slot 0 of 0x0129D534
++    virtual void RelocateData(long, void*, void*, long) = 0;             // slot 1
++    virtual bool CanRelocateData(long) const;                            // slot 2
++    virtual unsigned long Verify() const;                                // slot 3
+ };
+ 
+ class C3DAnimation2 : public C3DAnimationStats, public CMovableResource { public:
+@@ -72,7 +83,13 @@
+     CInstanceList InstanceList;                                 // +0x78
+     C3DAnimation2();
+     virtual ~C3DAnimation2();
+-    virtual void RelocateData();
++    virtual C3DVector GetMovementOffsetAtTime(float) const;              // slot 2 of 0x0129D548
++    virtual C3DVector GetMovementAtTime(float) const;                    // slot 3
++    virtual bool HasRotation() const;                                    // slot 4
++    virtual CQuaternion GetRotationAtTime(float) const;                  // slot 5
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;      // slot 6
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
+ };
+ 
+ C3DAnimation2::C3DAnimation2()
+--- a/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_scalardeletingdestructor_00b866a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_scalardeletingdestructor_00b866a0.cpp
+@@ -5,14 +5,6 @@
+ // Callees: CEngineSubPrimitiveRenderer::~CEngineSubPrimitiveRenderer 0x00B84390 (??1CEngineSubPrimitiveRenderer@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the CEngineSubPrimitiveRenderer::ScalarDeletingDestructor (member stand-in)
+ //   calling CEngineSubPrimitiveRenderer::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineSubPrimitiveRenderer {
+-public:
+-    CEngineSubPrimitiveRenderer();   // ??0CEngineSubPrimitiveRenderer@@QAE@XZ
+-    virtual ~CEngineSubPrimitiveRenderer();             // 0x00B84390 (??1CEngineSubPrimitiveRenderer@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineSubPrimitiveRenderer@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineSubPrimitiveRenderer::CEngineSubPrimitiveRenderer() { }
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00B84390
++//   (??1CEngineSubPrimitiveRenderer@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp"
+--- a/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp
++++ b/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp
+@@ -1,41 +1,7 @@
+-// Leaf: ?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ
+-// [thunk] CMulti_00b866a0::Override_00b866a0 `adjustor{4}' -- second-base override entry: this -= 4, jump to CMulti_00b866a0::Override_00b866a0 @ 0x00B866A0
++// CEngineSubPrimitiveRenderer::`vector deleting destructor' [thunk: this-=4] -- slot 0 of the second table, jumps to 0x00B866A0
++// Leaf: ??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B86510, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub ecx,4 ; jmp CMulti_00b866a0::Override_00b866a0
+-// Compiler-generated adjustor thunk: CMulti_00b866a0 inherits two polymorphic bases that both declare the
+-// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +4) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+-// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+-// @ 0x00B866A0 (named from the manifest when its label is unique). The override itself is a
+-// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+-// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+-// and the second base's vtable gets this adjustor thunk.
+-struct CFirstBase {
+-    virtual void Override_00b866a0();
+-};
+-
+-struct CSecondBase {
+-    virtual void Override_00b866a0();
+-};
+-
+-struct CMulti_00b866a0 : CFirstBase, CSecondBase {
+-    virtual void Override_00b866a0();
+-};
+-
+-void CMulti_00b866a0::Override_00b866a0()
+-{
+-}
+-
+-// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+-// constructs the object; this helper is that construction, nothing more. The lander grades the
+-// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMulti_00b866a0;
+-}
+-}
+\ No newline at end of file
++//   Was ?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ (a stand-in class of two bases, FirstBase / SecondBase).
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00B84390
++//   (??1CEngineSubPrimitiveRenderer@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp"
+--- a/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp
+@@ -26,14 +26,8 @@
+ #include "engine/CBaseClassNonCopyable.h"
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ #include "engine/CArray.h"
+-class CEngineComponent {
+-public:
+-    CEngineComponent();                                      // 0x00B59710
+-    virtual ~CEngineComponent();                             // 0x00B59730 ??1CEngineComponent@@UAE@XZ
+-    void**        GlobalPointerAddress;                      // +0x04
+-    bool          RenderEnabled;                             // +0x08
+-    unsigned char KeepAlive;                                 // +0x09
+-};
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
+ class CSimpleMemoryPool;
+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_RENDERER_FRIEND   // the renderer reaches the private static MemoryPool
+ #include "engine/CEngineSubPrimitiveBase.h"
+@@ -56,6 +50,7 @@
+         bool                 Enable;                         // +0x17
+     };
+     virtual ~CEngineSubPrimitiveRenderer();
++    virtual unsigned long PeekSceneFilterFlags() const;      // slot 10 of 0x012A3A28, 0x00B86500
+     float                MaxSortDistance;                    // +0x10
+     float                SortDistanceMultiplier;             // +0x14
+     CSubPrimitiveList    SubPrimitiveLists[15];              // +0x18
+--- a/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp
++++ b/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp
+@@ -1,42 +1,7 @@
+-// Leaf: ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ
+-// [thunk] CMulti_00a555c0::Override_00a555c0 `adjustor{44}' -- second-base override entry: this -= 44, jump to CMulti_00a555c0::Override_00a555c0 @ 0x00A555C0
++// C3DAnimation2::`vector deleting destructor' [thunk: this-=44] -- slot 0 of the second table, jumps to 0x00A555C0
++// Leaf: ??_EC3DAnimation2@@WCM@AEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A55400, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub ecx,44 ; jmp CMulti_00a555c0::Override_00a555c0
+-// Compiler-generated adjustor thunk: CMulti_00a555c0 inherits two polymorphic bases that both declare the
+-// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +44) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+-// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+-// @ 0x00A555C0 (named from the manifest when its label is unique). The override itself is a
+-// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+-// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+-// and the second base's vtable gets this adjustor thunk.
+-struct CFirstBase {
+-    virtual void Override_00a555c0();
+-    unsigned char _body[0x28];           // the second base sits at +0x2c
+-};
+-
+-struct CSecondBase {
+-    virtual void Override_00a555c0();
+-};
+-
+-struct CMulti_00a555c0 : CFirstBase, CSecondBase {
+-    virtual void Override_00a555c0();
+-};
+-
+-void CMulti_00a555c0::Override_00a555c0()
+-{
+-}
+-
+-// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+-// constructs the object; this helper is that construction, nothing more. The lander grades the
+-// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMulti_00a555c0;
+-}
+-}
+\ No newline at end of file
++//   Was ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ (a stand-in class of two bases, FirstBase / SecondBase).
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00A4EEC0
++//   (??1C3DAnimation2@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4eec0.cpp"
+--- a/rebuild/src/compiled/00/a5/C3DAnimation2_scalardeletingdestructor_00a555c0.cpp
++++ b/rebuild/src/compiled/00/a5/C3DAnimation2_scalardeletingdestructor_00a555c0.cpp
+@@ -5,14 +5,6 @@
+ // Callees: C3DAnimation2::~C3DAnimation2 0x00A4EEC0 (??1C3DAnimation2@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the C3DAnimation2::ScalarDeletingDestructor (member stand-in)
+ //   calling C3DAnimation2::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class C3DAnimation2 {
+-public:
+-    C3DAnimation2();   // ??0C3DAnimation2@@QAE@XZ
+-    virtual ~C3DAnimation2();                           // 0x00A4EEC0 (??1C3DAnimation2@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0C3DAnimation2@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-C3DAnimation2::C3DAnimation2() { }
++// TU: VC7.1 emits this function beside the vtables, in the units whose code stores them; 0x00A4EEC0
++//   (??1C3DAnimation2@@UAE@XZ) is such a unit and is included below, with no code of its own (the thin-row pattern of 0x00B2AB10).
++#include "../src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4eec0.cpp"
+--- a/rebuild/include/engine/CEngineSubPrimitiveRenderer.h
++++ b/rebuild/include/engine/CEngineSubPrimitiveRenderer.h
+@@ -57,6 +57,7 @@
+  // the quotient to 0x47D1B717). No layout change.
+  class CSubPrimitiveList {public:CArray<CSortElement> Elements;ERenderPassType RenderPass,PreRenderPass;bool BoundingVolumePass,RequiresStableSort,Sorted,Enable;
+   CSubPrimitiveList():RenderPass(RENDER_PASS_NULL),PreRenderPass(RENDER_PASS_NULL),BoundingVolumePass(false),RequiresStableSort(false),Sorted(true),Enable(true){}};
++ virtual ~CEngineSubPrimitiveRenderer();                                // 0x00B84390 (without it VC7.1 writes a second, different body)
+  void SetMaxSortDistance(float distance){MaxSortDistance=distance;SortDistanceMultiplier=1073741824.0f/distance;}
+ private:
+  // FableWin.pdb ?GetList@CEngineSubPrimitiveRenderer@@AAEAAVCSubPrimitiveList@1@W4ESubPrimitiveType@@@Z (private; inline in retail).
+--- a/rebuild/include/engine/CEnginePrimitiveRenderer.h
++++ b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+@@ -210,6 +210,14 @@
+     void RenderNonsortedPrimitives();                                    // 0x00B32610
+     void PostRenderLayer();                                              // 0x00B32230
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_VIRTUAL_MODEL
++    // Opt-in: the remaining CEngineComponent overrides of the +0x268 table 0x012A1348 (Ego_r.pdb / FableWin.pdb; with the _LOADNEWSCENE and
++    // _RENDER opt-ins the table is retail's in all 13 slots). Declarations only: no layout change.
++    virtual void FrameStart(const CEngineComponentParams& params);       // slot 1 0x00B32660
++    virtual void FrameEnd(const CEngineComponentParams& params);         // slot 2 0x00B32820
++    virtual CCharString GetConsoleEnableFunctionName();                  // slot 9 0x00B38C90
++    virtual ~CEnginePrimitiveRenderer();                                 // 0x00B33520 (without it VC7.1 writes a second, different body)
++#endif
+     CEnginePrimitiveRenderer();                // 0x00B33B50 ??0CEnginePrimitiveRenderer@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
