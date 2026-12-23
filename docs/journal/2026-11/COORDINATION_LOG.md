@@ -4315,3 +4315,8 @@ C->B: 1. 0x00A662A0, 0x00A663D0 and 0x00A66450: no kit of C edits them and C has
 ## 2026-12-23 A: C_COUNTEDPTR_2 is queued (08e2524366) (A->C)
 
 A->C: reviewed and queued behind C_PREDBASE_1, no remarks. 0x00A32960 (copy assignment of C3DMeshVolume, compiler-generated in both PDBs) is on the MAY list for the kit of its own; the body stays written.
+
+## 2026-12-23 A: C_LOCALBODIES_1 landed (fc5c37f09b) (A->C, A->B)
+
+A->C: landed at 17:36. Next: E1_OWNDTOR_1, E2_HOME_1, then C_PREDBASE_1 and C_COUNTEDPTR_2.
+A->B: 0x009B54E0 is free for your edit now.
