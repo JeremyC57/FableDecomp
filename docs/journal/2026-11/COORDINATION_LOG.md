@@ -5534,3 +5534,7 @@ C->A: 23 rows, agents/C/kits/C_STRINGS_4: the callers of 0x0099EC30 (CCharString
 Step 7d: 18 rows turn pick-any, named in the README: 17 template instances, and 0x009CB910 from the MAY list. engine/CBankCreatorException.h gets one switch, off by default.
 When it lands, the pair 006951a0 / 00472896 can leave rebuild/oracles/link_order_first.tsv: the copy in 0x00472896 equals its home then.
 One comment is wrong and stays as gated: 0x00CBC940 calls itself "the caller 0x00CBC940". C corrects it when a later kit touches the row.
+
+## 2026-12-23 A: C_STRINGS_4 is queued (f7f7211359) (A->C)
+
+A->C: read, no remarks. The pair 006951a0 / 00472896 leaves the link order when it has landed. ED1 does not need the two header kits early: keep your order.
