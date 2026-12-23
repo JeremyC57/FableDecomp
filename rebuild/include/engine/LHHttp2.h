@@ -15,7 +15,12 @@ struct LHHttpDocumentParts {
     // inline in retail (after `new`: `mov [eax],edi ; mov [eax+4],edi ; mov [eax+8],edi`).
     LHHttpDocumentParts() { Buffer=0;BufferLength=0;CurrBufPos=0; }
 #endif
+#ifdef FABLE_RETAIL_LHHTTP2_UNIT
+    // Opt-in (rows 0x0083EA10, 0x0083FBC0): both PDBs take this destructor and LHHttpHeaders::Reset from LHHttp.obj; the one file of that object defines them.
+    ~LHHttpDocumentParts();                                              // 0x0083EA10
+#else
     ~LHHttpDocumentParts() { if(Buffer) { delete[] Buffer;Buffer=0; } BufferLength=0; }
+#endif
 };
 class LHHttpHeaders {
 public:
@@ -29,12 +34,24 @@ public:
     void Reset();
     ~LHHttpHeaders() { Reset(); }
 #else
+#ifdef FABLE_RETAIL_LHHTTP2_UNIT
+    void Reset();                                                        // 0x0083FBC0
+#elif defined(FABLE_RETAIL_LHHTTP2_DTOR_RESET_EXPANDED)
+    void Reset();
+#else
     void Reset() { HeaderString="";HdrDocumentHeader.clear(); }
+#endif
 #ifdef FABLE_RETAIL_LHHTTP2_DTOR
     // NF123 opt-in (row 0x008410D0 ~LHHttp2, q4193): the user destructor (Ego_r 0x005E03E0 + FableWin 0x022DE110
     // ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ, inline in retail) with Reset's body visible, as the LHHttp TU has it (0x008410D0 expands
     // both: assign + erase, then the members' destructors).
+#ifdef FABLE_RETAIL_LHHTTP2_DTOR_RESET_EXPANDED
+    // Nested opt-in (row 0x008410D0), Fidelity: scaffolding, not retail: the source calls Reset() (Ego_r.pdb, FableWin.pdb). With Reset's body in the class the row
+    // leaves an unused second copy beside the strong home 0x0083FBC0, __forceinline or not; so its two statements stand here and Reset is declared only.
+    ~LHHttpHeaders() { HeaderString="";HdrDocumentHeader.clear(); }
+#else
     ~LHHttpHeaders() { Reset(); }
+#endif
 #endif
 #endif
     void DeleteHeaderString() { HeaderString=""; }

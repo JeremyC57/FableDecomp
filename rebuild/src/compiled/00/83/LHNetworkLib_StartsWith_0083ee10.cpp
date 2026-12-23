@@ -1,5 +1,6 @@
 // LHNetworkLib::StartsWith(const string& text, const string& prefix) -- case-insensitive prefix test: the lower-cased text cut to the prefix length equals the lower-cased prefix
 // Leaf: ?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+// Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0083EE10, 194 bytes, __fastcall (text in ecx, prefix in edx), bool in al, `ret`.
 // Identity: Ego_r.pdb ?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@...@std@@0@Z (YI: __fastcall, _N: bool), the third of
 //   the Ego_r run toLowerCase / toUpperCase / StartsWith; TLC's toLowerCase is the callee 0x0083EBD0 (YI, hidden return in
@@ -16,8 +17,5 @@
 //   is built from (start + pos, len) through the (const char*, size_type) constructor, whose `__s + __n` sits in the
 //   same argument list as the iterator tag, so the add follows the tag push as in retail (the (first, last)
 //   constructor computes the end pointer before the tag: one swapped instruction, 194 v 194).
-// Port: the shared engine/LHStringFunctions_bodies.h body on engine/LHHttp2.h (stlport/fable_string.h).
-#define FABLE_RETAIL_LHHTTP2
-#define FABLE_RETAIL_STLP_STRING_THROW_INLINE
-#include "engine/LHHttp2.h"
-#include "engine/LHStringFunctions_bodies.h"
+// B_LHNET_1 (2026-12-23): Ego_r.pdb and FableWin.pdb have this function in LHHttp.obj, the object of toLowerCase (0x0083EBD0). Its body is in that file; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/83/LHNetworkLib_toLowerCase_0083ebd0.cpp"

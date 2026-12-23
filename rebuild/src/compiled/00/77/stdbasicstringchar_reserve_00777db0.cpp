@@ -1,5 +1,5 @@
 // std::basic_string<char>::reserve(unsigned int res_arg) -- STLport string reserve: move the characters into a fresh max(res_arg, size()) + 1 byte block, terminate it and free the old block
-// Leaf: ?reserve@
+// Leaf: ?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00777DB0, 140 bytes, thiscall `ret 4`.
 // Callees: basic_string::_M_throw_length_error() const @ 0x00565A30 (the exceptions-off `puts("basic_string")` +
 //   abort trampoline, `__declspec(noreturn)`: VC7.1 keeps the call inline before the dead fall-through, still assumes
@@ -14,58 +14,8 @@
 //   new_finish); _Destroy(..); _M_deallocate_block(); _M_start = new_start; _M_finish = new_finish; _M_end_of_storage =
 //   new_start + n;` -- `max` by reference (the size spilled to the `push ecx` frame word, n stored back over res_arg),
 //   the trivial copy is `last == first ? result : memmove(result, first, n) + n`.
-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
-extern "C" void  __cdecl free(void* p);                                          // 0x00BFEA14
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+#define FABLE_RETAIL_STLP_STRING_RESERVE_RETAIL
+#include "stlport/fable_string.h"
+#include "stlport/fable_string_bodies.h"
 
-namespace std {
-
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result :
-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-        ((const char*)__last - (const char*)__first);
-}
-
-inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
-{
-    return (char*)__copy_trivial(__first, __last, __result);
-}
-
-class basic_string {
-public:
-    typedef unsigned int size_type;
-    char* _M_start;
-    char* _M_finish;
-    char* _M_end_of_storage;
-
-    size_type size() const { return _M_finish - _M_start; }
-    size_type max_size() const { return size_type(-1) - 1; }
-    char* allocate(size_type __n) { return __n != 0 ? (char*)malloc(__n) : 0; }
-    void _M_deallocate_block() { if (_M_start) free(_M_start); }
-    void _M_construct_null(char* __p) { *__p = 0; }
-    __declspec(noreturn) void _M_throw_length_error() const;                    // 0x00565A30
-    void reserve(size_type __res_arg);
-};
-
-void basic_string::reserve(size_type __res_arg)
-{
-    if (__res_arg > max_size())
-        _M_throw_length_error();
-
-    size_type __n = (max)(__res_arg, size()) + 1;
-    char* __new_start = allocate(__n);
-    char* __new_finish = __new_start;
-
-    __new_finish = uninitialized_copy(_M_start, _M_finish, __new_start);
-    _M_construct_null(__new_finish);
-
-    _M_deallocate_block();
-    _M_start = __new_start;
-    _M_finish = __new_finish;
-    _M_end_of_storage = __new_start + __n;
-}
-
-}
+template void std::basic_string<char>::reserve(unsigned int);

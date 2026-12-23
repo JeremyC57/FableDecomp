@@ -280125,6 +280125,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpDocumentParts'
         Source = '00/83/LHNetworkLibLHHttpDocumentParts_LHHttpDocumentParts_0083ea10.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpDocumentParts_LHHttpDocumentParts_0083ea10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083ea10_TEST PASS'
     }
     [pscustomobject]@{
@@ -280153,6 +280154,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttp2'
         Source = '00/83/LHNetworkLibLHHttp2_ResetRequest_0083f980.cpp'
         TestSource = '00/83/LHNetworkLibLHHttp2_ResetRequest_0083f980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083f980_TEST PASS'
     }
     [pscustomobject]@{
@@ -282149,6 +282151,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaders'
         Source = '00/83/LHNetworkLibLHHttpHeaders_Reset_0083fbc0.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpHeaders_Reset_0083fbc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083fbc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -297004,6 +297007,7 @@ $catalog = @(
         Module = 'LHNetworkLib'
         Source = '00/83/LHNetworkLib_StartsWith_0083ee10.cpp'
         TestSource = '00/83/LHNetworkLib_StartsWith_0083ee10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083ee10_TEST PASS'
     }
     [pscustomobject]@{
@@ -297018,6 +297022,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttp2'
         Source = '00/83/LHNetworkLibLHHttp2_SendRawData_0083f8b0.cpp'
         TestSource = '00/83/LHNetworkLibLHHttp2_SendRawData_0083f8b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083f8b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -297039,6 +297044,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaders'
         Source = '00/83/LHNetworkLibLHHttpHeaders_AddHeader_0083fc00.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpHeaders_AddHeader_0083fc00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083fc00_TEST PASS'
     }
     [pscustomobject]@{
@@ -297046,11 +297052,12 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttp2'
         Source = '00/83/LHNetworkLibLHHttp2_Reset_0083ff80.cpp'
         TestSource = '00/83/LHNetworkLibLHHttp2_Reset_0083ff80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083ff80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00841790'
-        Module = 'basic_string<char>'
+        Module = 'std::basic_string<char>'
         Source = '00/84/basicstringchar_find_00841790.cpp'
         TestSource = '00/84/basicstringchar_find_00841790_test.cpp'
         PassPattern = '00841790_TEST PASS'
@@ -321664,6 +321671,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttp2'
         Source = '00/84/LHNetworkLibLHHttp2_SendRequestAsync_008405f0.cpp'
         TestSource = '00/84/LHNetworkLibLHHttp2_SendRequestAsync_008405f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '008405f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -321671,6 +321679,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttp2'
         Source = '00/84/LHNetworkLibLHHttp2_GetHeader_00840b60.cpp'
         TestSource = '00/84/LHNetworkLibLHHttp2_GetHeader_00840b60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00840b60_TEST PASS'
     }
     [pscustomobject]@{
@@ -321734,6 +321743,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaders'
         Source = '00/83/LHNetworkLibLHHttpHeaders_GetHeaderString_0083fce0.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpHeaders_GetHeaderString_0083fce0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083fce0_TEST PASS'
     }
     [pscustomobject]@{
@@ -361911,7 +361921,7 @@ $catalog = @(
         Module = 'LHNetworkLib'
         Source = '00/83/LHNetworkLib_toLowerCase_0083ebd0.cpp'
         TestSource = '00/83/LHNetworkLib_toLowerCase_0083ebd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083ebd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -370155,6 +370165,7 @@ $catalog = @(
         Module = 'LHNetworkLib'
         Source = '00/83/LHNetworkLib_toUpperCase_0083ecf0.cpp'
         TestSource = '00/83/LHNetworkLib_toUpperCase_0083ecf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083ecf0_TEST PASS'
     }
     [pscustomobject]@{
@@ -370162,6 +370173,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaderStatus'
         Source = '00/83/LHNetworkLibLHHttpHeaderStatus_ParseLocationData_0083f420.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpHeaderStatus_ParseLocationData_0083f420_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083f420_TEST PASS'
     }
     [pscustomobject]@{
@@ -386834,7 +386846,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaders'
         Source = '00/83/LHNetworkLibLHHttpHeaders_GetHeader_0083f650.cpp'
         TestSource = '00/83/LHNetworkLibLHHttpHeaders_GetHeader_0083f650_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlS11'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0083f650_TEST PASS'
     }
     [pscustomobject]@{
