@@ -1,0 +1,4 @@
+address	name	evidence
+00452335	CPersistTraits<CDefIndex>::TransferBinaryIn	FableWin.pdb; called by Transfer<CDefIndex> 0x004522F4 and 0x005CC1E8
+004522f4	CPersistContext::Transfer<CDefIndex>	same body as the landed Transfer<unsigned long> 0x00431020; descriptive (descriptive_names.tsv)
+004e8997	CPersistContext::TransferVector<CDefIndex>	calls GFSerialiseVectorBinaryIn<CDefIndex> 0x004E89F7; same body as the landed 0x00464841; descriptive (descriptive_names.tsv)
