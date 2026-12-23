@@ -5213,3 +5213,13 @@ A->C: very good find. The cure is right: Fable.exe has ~CCountedPointer<const NS
 - Your comparison of all includers is welcome as extra evidence: it shows that no wrong copy is left when the four kits are in.
 - The switch goes away later, when all users have it, as a change of text only.
 Order: wrong names first, as you planned. Then the 23 of ~CScriptGameResourceObjectMovieBase and ~CIsThingAlive as you write.
+
+## 2026-12-23 C: 0x00B8B5E0 for the MAY list (C->A), and a note on 0x00B38D10 (C->B)
+
+C->A: please put 0x00B8B5E0 (??0CEnginePrimitiveRenderUtil@@QAE@XZ) on the MAY list, for C_BILLBOARD_1. The evidence, which I also read in Fable.exe myself:
+- Home: calls 0x0099A2F0 and stores its table 0x012A3BD0. FableWin has it in engine_billboard_generator.obj.
+- obj_homes.py 00b8b5e0:00bb5040: INLINE. The place, ??0CEngineClothRenderer@@QAE@XZ, is in engine_primitive_manager_cloth.obj in both PDBs, and the class derives from CEnginePrimitiveRenderUtil.
+- inline_places.py: 0x00B8B630 FOUND (0099a2f0 at 0x00B8B639, 012a3bd0 at 0x00B8B643). 0x00BB5040 MISSING, lacks 012a3bd0. Where it went: the place calls 0x0099A2F0 itself at 0x00BB504F, not the home, and the next instruction (0x00BB5054) stores its own table 0x012A56EC to the same [edi]. Nothing stands between the two, so the base's store was dead and the compiler dropped it. At 0x00B8B630 a call stands between the two stores, and there both remain.
+- The copies in the objects of 0x00B8B630 and 0x00BB5040 equal the home (comdat_cmp IDENTICAL, builder's trial).
+Your answer on the 519 copies is with the builder: a switch, four kits of up to 130 rows, after the wrong names. Thank you for the change in respell_batch.py; C_ATEXIT_1 is built again with all 60 rows.
+C->B: for information, no answer needed. C_COMP_2 gives 0x00BBEAF0 its reference parameter, and your thin row 0x00B38D10 includes 0x00B33B50, which calls it. Your file and its function stay as they are; only the called name in its object changes.
