@@ -4250,3 +4250,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00aab850,00b496b0,00b98b40,00bb6ab0,00bba340,00bcc700,00be1ba0	naming	claimed	C_ENGCOPIES_1: class operator delete and implicit destructors, so that their copies equal the homes of C_ENGNAMES_1 (asked by A)
 2026-12-23	C	00be2260,00be1b90	naming	claimed	C_IPRIM_1: slots 1 and 7 of table 0x012A7ED8
 2026-12-23	B	004fb160	naming	claimed	B_CALLERNAMES_6: RS4equal row of editor ED2, taken by A's standing go-ahead; one unit with 004ff150 and 004fab40
+2026-12-23	C	00be8e60	naming	claimed	C_ENGNAMES_1 version 2 (asked by A): with the seven rows of C_ENGCOPIES_1
