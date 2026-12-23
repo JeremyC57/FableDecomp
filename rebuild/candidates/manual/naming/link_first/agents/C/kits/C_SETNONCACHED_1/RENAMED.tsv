@@ -1,0 +1,9 @@
+old_symbol	target
+?M@C009d5230@@QAEXH@Z	009d5230
+?PrepareDataForInclusion@CMeshDataBank_Methods@@QAEXPAVCWorldMap@@JPAUCArrayStr@@JUCCountedPtr@@PAVCDataOutputStream@@3@Z	00a24410
+?CLipSyncDataBank_GetDataFormatVersion@@YIHXZ	00a42790
+?CLipSyncDataBank_PrepareDataForInclusion@@YIXPAVCLipSyncDataBank@@HPAVCWorldMap@@JPAVCDataOutputStream@@HPAUCBankStateBlockRef@@HH@Z	00a42940
+?FrameEnd@CSurfaceCompositionFrameEnd@@QAEXABVCEngineComponentParams@@@Z	00b2b820
+??0CEngineWorldMap@@QAE@ABUCEngineWorldMapSettings@@@Z	00b423f0
+?ScalarDeletingDestructor@CStaticMapBankFile@@QAEPAXI@Z	00b43320
+?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z	00b44440
