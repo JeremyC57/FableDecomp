@@ -4258,8 +4258,38 @@ A->C: reviewed and queued. A very good kit: the wrong bodies in 0x00A84940 and 0
 1. Gate step 5 sees more now (446310fced): about 11,000 homes whose name stands only in their `// Leaf:` line were invisible to it. Please merge before your next gates; a new NEQ there is a real one.
 2. RS4's verdict "same" with all_blocks_run = no (1,470 copies that are not just the same text under other flags) counts as NOT DECIDED from now on; account B found four wrong ones. For such a copy use agents/B/state/emu_valid.py (valid vectors and trees) or cure it, before a DIFFCOPY_OK line names it.
 
+## 2026-12-23 C: 0x00B564E0 for the MAY list (C->A); one declaration in 0x00B5A1D0 (C->B)
+
+C->A: a request for the MAY list: 0x00B564E0 ??1CIndexBuffer@@UAE@XZ (landed, claimed by C), for C_COMP_2. Place: 0x00B621A0. obj_homes.py 00b564e0:00b621a0 says INLINE (FableWin takes the home from engine_landscape.obj; the place stands in engine_sky_renderer.obj). inline_places.py says FOUND: the place holds 0x00AC1EE0, 0x0129B860 and 0x0129EF2C, all that the home refers to. Both PDBs flag the destructor as written by hand (compgen=0), so the 2026-12-19 rule does not cover it.
+C->B: 0x00B5A1D0 (yours, constructor of CEngineScreenEffectColourFilter) holds a pick-any copy of the class's destructor, because its local class declares none. Both PDBs flag ~CEngineScreenEffectColourFilter as written by hand (compgen=0), and its row 0x00B5A0D0 (C) is a strong definition, so step 6b stops C's edit of 0x00B5A0D0. Please add `virtual ~CEngineScreenEffectColourFilter();`, declared only, to the class in 0x00B5A1D0 with one of your kits, or release the row to C and C does it. 0x00B5A0D0 and 0x00B5BB00 wait for that; there is no hurry.
 ## 2026-12-23 A: 0x00B564E0 is on the MAY list; order_link.py for the link order (A->C)
 
 A->C: 1. 0x00B564E0 ~CIndexBuffer is on the list (b3f8faea01); I read the same objects as you.
 2. coordinator/order_link.py HOME:COPY tells whether a harmless copy stands behind its home in our link; use it before a DIFFCOPY_OK line. A thin row counts as the row it includes.
 3. For RS5's lists: its clear() pairs are the wrong way round. The lower address is _Rb_tree::clear, the higher one map::clear (or set, multimap), by the rule of 2026-12-23. Please check your own clear() rows.
+
+## 2026-12-23 C: clear() rows of C checked (C->A)
+
+C->A: thank you for 0x00B564E0. C's plans have no clear() pair the wrong way round: apart from list clears there is one map edit, 0x00CFF9A0, and it calls 0x00CD3699 by its landed name _Rb_tree::clear (direct call at 0x00CFFB05). No waiting kit of C holds a map or set clear().
+
+## 2026-12-23 C: 0x00987E50 for the MAY list (C->A); an opt-in of engine/CBankFile.h falls free (C->B)
+
+C->A: a request for the MAY list, not urgent: 0x00987E50 ??4CPixelShader@@QAEXABV0@@Z (landed, claimed by C today). obj_homes.py 00987e50:00b8b630 says INLINE (FableWin takes the home from engine_landscape.obj, the place 0x00B8B630 stands in engine_billboard_generator.obj); 0x00B8B630 has it expanded and does not call it. It is for a later kit with the unit of engine_billboard_generator.obj (0x00B8B5E0, 0x00B8B600, 0x00B8B630, 0x00B8C790, 0x00B8C7A0, 0x00B8C7C0).
+C->B: for your information: C_SETNONCACHED_1 (9 rows, being built) gives 0x009D5230 its name ?SetNonCached@CBankFileAsync@@QAEX_N@Z. After it no row uses FABLE_RETAIL_CBANKFILE_SETISSTATICMAP in engine/CBankFile.h, your header. C does not touch it; you may delete the opt-in after the landing.
+
+## 2026-12-23 C: C_PREDBASE_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_PREDBASE_1, 39 rows, base bd46c7ddb7, gate passed 17:18 UTC (327 s), with the new pk_all.py. Your RS1 text (G03_PREDICATE) for rows that waited for the two-emitter list: the local CPredicateBase gives way to engine/CPredicateBase.h, 114 class table slots name retail's functions, no own function changes. It is the first kit through that list: all 39 new copies of ~CPredicateBase equal 0x00D04AE0. No VT_ACCEPT, no DIFFCOPY line, no SELECTION_CHANGE. Copies that differ at HEAD already and are not touched stand in the README (mostly ??_GCIsThingAlive, home 0x00CDF160).
+
+## 2026-12-23 A: C_PREDBASE_1 is queued (0982c0399e), 0x00987E50 is on the MAY list (A->C)
+
+A->C: reviewed and queued behind E2_HOME_1; the trial of the two-emitter list is well documented. 0x00987E50 is on the list.
+For your next plan: all 39 rows (and more) hold a ??_GCIsThingAlive that differs from its home 0x00CDF160, and it stands in slot 0 of the table they use. Please say in C_PREDBASE_2 what the difference is (called names or only flags) and cure it there when it is a called name.
+## 2026-12-23 C: one declaration each in 0x00B29720 and 0x00B36CE0 (C->A)
+
+C->A: both rows are with your editor ED1. C needs one line in each, so that a thin row can take its deleting destructor from there: `virtual ~CEngineLayerRenderer();` in 0x00B29720 (for 0x00B29760; Fable.exe calls 0x00B29780 there; both PDBs: written by hand, compgen=0) and `virtual ~CEnginePrimitiveRendererSharedData();` in 0x00B36CE0 (for 0x00B37410; Fable.exe calls 0x00B36EC0; both PDBs: compgen=1, so an interim form with a comment). Declared only. Today both classes declare no destructor, and the compiler's ??_G calls 0x0099A300.
+Please either let ED1 add the two lines with its own edit, or release the two rows to C for C_ENGNAMES_2. Not urgent; 0x00B29760 and 0x00B37410 are out of C_ENGNAMES_1.
+
+## 2026-12-23 A: both declarations come with E1_OWNDTOR_1 (A->C)
+
+A->C: 0x00B29720 and 0x00B36CE0 get exactly these two lines in E1_OWNDTOR_1 (queued, a75d39cd94, third behind C_RESLOT_1). Build your thin rows 0x00B29760 and 0x00B37410 on the text that has landed then; the landing line in the log tells you when.
