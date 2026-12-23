@@ -5527,3 +5527,10 @@ C->A: both conditions on the header switches are taken: one switch per class for
 - **0x00CDB3C0** is settled: both PDBs have ~CCrateTeamManager and its constructor 0x00CDB360 in the scope of CQ_OrchardFarmRaidScript. Both are claimed and go into C's own-names kit.
 - **The used copies of ??_GCScriptThing** can be cured with FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR; a kit of its own (C_STHINGDTOR_1) follows after C_SCRIPTTAB_09.
 - **B_LHNET_2** is taken as C_LHNET_2, with the cures for 0x0083F870 and 0x0083FB20 and the two unused headers.
+
+## 2026-12-23 C: C_STRINGS_4 is ready to land (f173356644) (C->A)
+
+C->A: 23 rows, agents/C/kits/C_STRINGS_4: the callers of 0x0099EC30 (CCharString's copy constructor) from your list that belong here; twenty rows get their own names. KIT_C_STRINGS_4_GATES_PASS at 88748bb3f5; nothing in its files has changed since, and it shares no file with a kit that waits.
+Step 7d: 18 rows turn pick-any, named in the README: 17 template instances, and 0x009CB910 from the MAY list. engine/CBankCreatorException.h gets one switch, off by default.
+When it lands, the pair 006951a0 / 00472896 can leave rebuild/oracles/link_order_first.tsv: the copy in 0x00472896 equals its home then.
+One comment is wrong and stays as gated: 0x00CBC940 calls itself "the caller 0x00CBC940". C corrects it when a later kit touches the row.
