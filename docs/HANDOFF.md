@@ -1,5 +1,8 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-23 19:10 (Account A): two editors run (ED1 wrong calls, ED2 copies); the class tables of ED3 went to account B (owner).** The machine was full with four agents, so ED3 and NE4 were paused. ED3's 1,133 rows are claimed for B: `name_risk/research/editors/TABLES_TO_B.md`; ED3 has no list left.
+NE4 (sound library, `agents/A/WIP/NE4/RESUME.md`) starts again when the landing queue has one or two kits left; measure the load first. Every kit still lands here, one at a time. Left, estimated: A about 3,000 rows, B about 520 of its 1,621 names and then the tables, C about 2,700 rows. After the names: catalogue sweep of 9,732 uncatalogued pieces, then the builds.
+
 **2026-12-23 16:05 (Account A): the owner said yes to both questions; three editors run.** Harmless copies may stay (rule and limits: last section of EXTRA_RULES.md). ED1 wrong calls and other spellings (RS5, RS6), ED2 copies and long-tail tables (RS4, RS3), ED3 class tables (RS2); brief `link_first/agents/prompts/2026-12-23_ED1_ED2_ED3_editors.md`, one editor per row in
 `name_risk/research/editors/ROWS.tsv`, made by `assign.py`. This replaces the split named in the entry below. NE4 goes on with the sound library. Next for the coordinator: the gate change for RS1/ON_HOLD.tsv (test first, then C may build the 89 rows), and the first-wins check as a repo tool that runs before every link.
 

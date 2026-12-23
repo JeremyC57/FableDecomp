@@ -1,0 +1,525 @@
+00403c20	O	Ego_r: main.obj; FableWin: main.obj	?Init@CStringParser@@QAEXABVCCharString@@P6IX0@Z0J@Z
+00405d60	O	Ego_d: user_profile_manager.obj; FableWin: user_profile_manager.obj	?TransferBinaryOut@CActionInputControl@@QBEXAAVCDataOutputStream@@@Z
+00405f70	O	FableWin: user_profile_manager.obj	??XCRGBFloatColour@@QAEAAV0@M@Z
+004065d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?GetDefaultProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ
+00406690	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?GetAutoSaveFileName@CUserProfileManager@@QBE?AVCWideString@@XZ
+00407330	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z
+0040af90	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetSubtitlingEnabled@CUserProfileManager@@QAEX_N0@Z
+0040afd0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetVibrationEnabled@CUserProfileManager@@QAEX_N0@Z
+0040b010	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraXYInverted@CUserProfileManager@@QAEX_N0@Z
+0040b050	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraYZInverted@CUserProfileManager@@QAEX_N0@Z
+0040b090	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraFPBowXYInverted@CUserProfileManager@@QAEX_N0@Z
+0040b0d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraFPBowYZInverted@CUserProfileManager@@QAEX_N0@Z
+0040b110	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraPCBowXYInverted@CUserProfileManager@@QAEX_N0@Z
+0040b150	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraPCBowYZInverted@CUserProfileManager@@QAEX_N0@Z
+0040b190	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraPCViewHeroXYInverted@CUserProfileManager@@QAEX_N0@Z
+0040b1d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraPCViewHeroYZInverted@CUserProfileManager@@QAEX_N0@Z
+0040b210	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetTutorialSystemEnabled@CUserProfileManager@@QAEX_N0@Z
+0040b250	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetGuildMasterEnabled@CUserProfileManager@@QAEX_N0@Z
+0040b290	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetHUDTooltipEnabled@CUserProfileManager@@QAEX_N0@Z
+0040b2d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetGamma@CUserProfileManager@@QAEXM_N@Z
+0040b310	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetHUDAlpha@CUserProfileManager@@QAEXM_N@Z
+0040b350	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetMusicVolume@CUserProfileManager@@QAEXM_N@Z
+0040b390	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetSoundVolume@CUserProfileManager@@QAEXM_N@Z
+0040b3d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetDialogueVolume@CUserProfileManager@@QAEXM_N@Z
+0040b410	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetUsingHeadPhones@CUserProfileManager@@QAEX_N0@Z
+0040b450	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetShowingBuddyNames@CUserProfileManager@@QAEX_N0@Z
+0040b490	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetShowTargetingStatus@CUserProfileManager@@QAEX_N0@Z
+0040b4d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetAntialiasing@CUserProfileManager@@QAEXK_N@Z
+0040b510	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraResetting@CUserProfileManager@@QAEX_N0@Z
+0040b550	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetCameraSensitivity@CUserProfileManager@@QAEXM_N@Z
+0040b590	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetShadowDetail@CUserProfileManager@@QAEXM_N@Z
+0040b5d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetTextureDetail@CUserProfileManager@@QAEXM_N@Z
+0040b610	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetMeshDetail@CUserProfileManager@@QAEXM_N@Z
+0040b650	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetEffectsDetail@CUserProfileManager@@QAEXM_N@Z
+0040b690	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetResolution@CUserProfileManager@@QAEXK_N@Z
+0040b6d0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetRefreshRate@CUserProfileManager@@QAEXK_N@Z
+0040b710	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetScreenAspectRatio@CUserProfileManager@@QAEXK_N@Z
+0040b750	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?SetVerticalSyncEnabled@CUserProfileManager@@QAEX_N0@Z
+0040f0e0	O	Ego_d: user_profile_manager.obj; Ego_r: user_profile_manager.obj; FableWin: user_profile_manager.obj	?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ
+004131a0	C	COMPGEN	??0CMainGameComponentInit@@QAE@XZ
+004131d0	C	COMPGEN	??1CMainGameComponentInit@@QAE@XZ
+00415d90	O	Ego_d: display_engine.obj; Ego_r: display_engine.obj; FableWin: display_engine.obj	?ToWideString@CDefString@@QBE?AVCWideString@@XZ
+00415e50	C	COMPGEN	??0CNetworkServer@@QAE@XZ
+00415fc1	O	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z
+00416225	O	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ
+00419680	O	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ
+0041a810	O	Ego_d: ui_sprite.obj; Ego_r: ui_sprite.obj; FableWin: ui_sprite.obj	?Move@C2DBoxF@@QAEXABVC2DVector@@@Z
+0041bdb0	O	Ego_d: ui_sprite.obj; FableWin: ui_sprite.obj	??1CGraphicFrameData@@QAE@XZ
+0041c0e0	N		??4CGraphicFrame@@QAEAAV0@ABV0@@Z
+0041c260	N		?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z
+0042f7c1	C	COMPGEN	??1CEngineInit@@QAE@XZ
+00431be0	C	COMPGEN	??0CUIIconsDef@NUISystem@@QAE@XZ
+00433f90	C	COMPGEN	??0CEngineDef@@QAE@XZ
+004340d0	C	COMPGEN	??0CEngineVideoOptionsDef@@QAE@XZ
+00434240	C	COMPGEN	??0CConfigOptionsDefaultsDef@@QAE@XZ
+00436d30	C	COMPGEN	??0CEngineManager@@QAE@XZ
+00437160	O	Ego_d: player_gui.obj; Ego_r: player_gui.obj; FableWin: player_gui.obj	?GFGetSign@@YIJM@Z
+00437260	N		??0CWStringParser@@QAE@PBG@Z
+0043e3d0	C	COMPGEN	??1CSetTextInfo@CSubtitleRenderer@@QAE@XZ
+00441380	C	COMPGEN	??1CManager@NHeroInformationScreens@@QAE@XZ
+00447bb0	C	COMPGEN	??0CSavedInputEvent@@QAE@XZ
+0044c146	C	COMPGEN	??0CPhysicsDef@@QAE@XZ
+0044c301	C	COMPGEN	??0CSpecialAbilitiesDrainLifeDataDef@@QAE@XZ
+0044c317	C	COMPGEN	??0CSpecialAbilitiesForcePushDataDef@@QAE@XZ
+0044c368	C	COMPGEN	??0CContextSensitiveItemDef@@QAE@XZ
+0044c37e	C	COMPGEN	??0CBonusItemDef@@QAE@XZ
+0044c394	C	COMPGEN	??0CHeroTitleDef@@QAE@XZ
+0044c3d8	C	COMPGEN	??0CHairCardDef@@QAE@XZ
+0044c5bd	C	COMPGEN	??0CDragonActionSwoopDef@@QAE@XZ
+0044c5d3	C	COMPGEN	??0CDragonActionNapalmDef@@QAE@XZ
+0044c5e9	C	COMPGEN	??0CDragonActionHoverDef@@QAE@XZ
+0044c5ff	C	COMPGEN	??0CAugmentationDef@@QAE@XZ
+0044c615	C	COMPGEN	??0CAbilityDef@@QAE@XZ
+0044c62b	C	COMPGEN	??0CJackDragonDef@@QAE@XZ
+0044c641	C	COMPGEN	??0CBriarRoseDef@@QAE@XZ
+0044c657	C	COMPGEN	??0CSnowTrollDef@@QAE@XZ
+0044c66d	C	COMPGEN	??0CGuildMasterDef@@QAE@XZ
+0044c683	C	COMPGEN	??0CSummonerDef@@QAE@XZ
+0044c699	C	COMPGEN	??0CExplosiveTrailDef@@QAE@XZ
+0044f607	C	COMPGEN	??0CThingMultiArrowShotDef@@QAE@XZ
+00454eff	C	COMPGEN	??0CThingSwitchDef@@QAE@XZ
+00455572	C	COMPGEN	??0CInventoryCategoryDef@@QAE@XZ
+004556b8	C	COMPGEN	??0CMessageEventDef@@QAE@XZ
+0045654c	C	COMPGEN	??0CCameraModeDef@@QAE@XZ
+00456802	C	COMPGEN	??0CCameraManagerSetDef@@QAE@XZ
+0045686d	C	COMPGEN	??0CHeroPostcardGeneratorDef@@QAE@XZ
+00456de3	C	COMPGEN	??0CCombatDialogueDef@@QAE@XZ
+004579f7	C	COMPGEN	??0CSpecialAbilitiesGhostSwordDef@@QAE@XZ
+00457efd	C	COMPGEN	??0CSpecialAbilitiesDrunkennessDef@@QAE@XZ
+00457f73	C	COMPGEN	??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+004588fb	C	COMPGEN	??0CLightningDef@@QAE@XZ
+00458c87	C	COMPGEN	??0CMeleeCombatKnockdownEffects@@QAE@XZ
+0045933d	C	COMPGEN	??0CCreatureAbilityDef@@QAE@XZ
+00459537	C	COMPGEN	??0CThingGroupDef@@QAE@XZ
+0045956c	C	COMPGEN	??0CPlayerDef@@QAE@XZ
+004595ff	C	COMPGEN	??0CPlayerMovementDef@@QAE@XZ
+004596ee	C	COMPGEN	??0CSimBuildingDef@@QAE@XZ
+0045974e	C	COMPGEN	??0CEngineThemeGroupDef@@QAE@XZ
+00459783	C	COMPGEN	??0CEngineThemeDef@@QAE@XZ
+0046a130	C	COMPGEN	??0CAppearanceDef@@QAE@XZ
+0046f1b4	C	COMPGEN	??0CAbilityButtonGuiDef@@QAE@ABV0@@Z
+00473046	C	COMPGEN	??4CEnvironmentThemeDef@@QAEAAV0@ABV0@@Z
+0047318d	C	COMPGEN	??0CEnvironmentThemeDef@@QAE@ABV0@@Z
+004784b3	C	COMPGEN	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z
+00485c90	O	Ego_r: tc_in_game_menu.obj; FableWin: tc_in_game_menu.obj	??0CStringParser@@QAE@XZ
+00487aa0	O	Ego_d: player.obj; Ego_r: player.obj; FableWin: player.obj	?InitJoystickDeviceNumber@CPlayer@@QAEXXZ
+0048da89	N		?GetStringWidth@CFontBank@@QBEMPBG@Z
+0048daa2	O	Ego_d: subtitle_renderer.obj; FableWin: subtitle_renderer.obj	?GetStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@_N@Z
+0048dc8b	O	Ego_d: subtitle_renderer.obj; Ego_r: subtitle_renderer.obj; FableWin: subtitle_renderer.obj	?WordWrapText@CSubtitleRenderer@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z
+0048f50c	O	Ego_d: subtitle_renderer.obj; Ego_r: subtitle_renderer.obj; FableWin: subtitle_renderer.obj	?FormatTextForVWindow@CSubtitleRenderer@@ABEXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+004935f8	C	COMPGEN	??0CEmbeddedGraphic@CSubtitleRenderer@@QAE@ABV01@@Z
+00493ac2	C	COMPGEN	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+00494410	O	Ego_d: frontend_game_component.obj; Ego_r: frontend_game_component.obj; FableWin: frontend_game_component.obj	?LoadProfile@CFrontendGameComponent@@AAEXABVCWideString@@_N@Z
+00495fe0	O	Ego_d: frontend_game_component.obj; Ego_r: frontend_game_component.obj; FableWin: frontend_game_component.obj	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+00497b30	O	Ego_d: progress_debug_display.obj; Ego_r: progress_debug_display.obj; FableWin: progress_debug_display.obj	?GetPTextBank@CProgressDisplay@@ABEPBVCDataBank@NGameText@@XZ
+0049bb60	O	Ego_d: game_joystick_manager.obj; Ego_r: game_joystick_manager.obj; FableWin: game_joystick_manager.obj	??0CGameJoystickManager@@QAE@XZ
+0049d000	C	COMPGEN	??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
+0049d310	O	Ego_d: world.obj; Ego_r: world.obj; FableWin: world.obj	?IsFading@CTCFadeOutAndIn@@QBE_NXZ
+004aab70	O	Ego_d: global_console.obj; Ego_r: global_console.obj; FableWin: global_console.obj	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z
+004ac800	O	Ego_d: world.obj; Ego_r: world.obj; FableWin: world.obj	??1COpinionReactionManager@@QAE@XZ
+004af000	O	Ego_d: quest_manager.obj; FableWin: quest_manager.obj	?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+004b73a0	C	COMPGEN	??0CBoast@CQuestManager@@QAE@ABV01@@Z
+004bbe10	O	Ego_d: tc_graphic_appearance.obj; Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+004bc000	O	Ego_d: tc_graphic_appearance.obj; Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	?GetAnims@CTCGraphicAppearance@NGraphicAppearance@@IBE_NAAVC3DAnimationInterpolator@@@Z
+004be490	O	Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+004bf9a0	O	Ego_d: tc_graphic_appearance.obj; Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ
+004c20d0	O	FableWin: tc_graphic_appearance.obj	??0C3DPositionInterpolator@@QAE@XZ
+004c2110	O	FableWin: tc_graphic_appearance.obj	??0C3DOrientationInterpolator@@QAE@XZ
+004c2dd0	O	Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	??0C3DAnimationBlendState@@QAE@XZ
+004c3200	O	Ego_d: tc_graphic_appearance.obj; Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	??1C3DMeshObject@@UAE@XZ
+004c4160	C	COMPGEN	??1CPrimitive@NGraphicAppearance@@QAE@XZ
+004c73d0	O	Ego_d: thing.obj; Ego_r: thing.obj; FableWin: thing.obj	?GetPos@CThing@@QBEABVC3DVector@@XZ
+004c79f0	O	Ego_d: thing.obj; Ego_r: thing.obj; FableWin: thing.obj	?PeekPlayerManager@CThing@@IBEABVCPlayerManager@@XZ
+004c7a00	O	Ego_d: thing.obj; Ego_r: thing.obj; FableWin: thing.obj	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ
+004c7e30	O	Ego_d: thing.obj; Ego_r: thing.obj; FableWin: thing.obj	?IsLocal@CThing@@QBE_NXZ
+004c8280	O	Ego_d: thing.obj; Ego_r: thing.obj; FableWin: thing.obj	?IsGameStatePersisted@CThing@@QBE_NXZ
+004d324b	C	COMPGEN	??0CBuyHouseDef@@QAE@XZ
+004d3291	C	COMPGEN	??0CWifeDef@@QAE@XZ
+004d330a	C	COMPGEN	??0CDoorDef@@QAE@XZ
+004d33b0	C	COMPGEN	??0CKickableDef@@QAE@XZ
+004d33c6	C	COMPGEN	??0CLightDef@@QAE@XZ
+004d340c	C	COMPGEN	??0CSpotLightDef@@QAE@XZ
+004d3452	C	COMPGEN	??0CHeroDef@@QAE@XZ
+004d35cc	C	COMPGEN	??0CPerceivedThingDef@@QAE@XZ
+004d3642	C	COMPGEN	??0CStealthDef@@QAE@XZ
+004d3826	C	COMPGEN	??0CChestDef@@QAE@XZ
+004d38b7	C	COMPGEN	??0CExplodingObjectDef@@QAE@XZ
+004d3926	C	COMPGEN	??0CLookDef@@QAE@XZ
+004d3dc9	C	COMPGEN	??0CEnemyDef@@QAE@XZ
+004d40fe	C	COMPGEN	??0CStockItemDef@@QAE@XZ
+004d4144	C	COMPGEN	??0CTimeAppearanceFadeDef@@QAE@XZ
+004d4199	C	COMPGEN	??0CGiftDef@@QAE@XZ
+004d4578	C	COMPGEN	??0CHighlightItemDef@@QAE@XZ
+004d462a	C	COMPGEN	??0CHeroCentreDef@@QAE@XZ
+004d46e3	C	COMPGEN	??0CBoastingPodiumDef@@QAE@XZ
+004d488b	C	COMPGEN	??0CShipDef@@QAE@XZ
+004d4b85	C	COMPGEN	??0CExpressionSubDef@@QAE@XZ
+004d4e66	C	COMPGEN	??0COccupiableDef@@QAE@XZ
+004d4ffd	C	COMPGEN	??0CGuardDef@@QAE@XZ
+004d50a0	C	COMPGEN	??0CCrateStackDef@@QAE@XZ
+004d5116	C	COMPGEN	??0COverheadDisplayDef@@QAE@XZ
+004d512c	C	COMPGEN	??0CTavernTableDef@@QAE@XZ
+004d51ff	C	COMPGEN	??0CTavernDef@@QAE@XZ
+004d52e8	C	COMPGEN	??0CDrunkennessDef@@QAE@XZ
+004d5392	C	COMPGEN	??0CThingDrainLifeShotDef@@QAE@XZ
+004d583d	C	COMPGEN	??0CGoldDef@@QAE@XZ
+004d5969	C	COMPGEN	??0CCoinGameObstacleDef@@QAE@XZ
+004d597f	C	COMPGEN	??0CTavernGameCoinBaseDef@@QAE@XZ
+004d59c8	C	COMPGEN	??0CTavernGameCoinGolfDef@@QAE@XZ
+004d5b03	C	COMPGEN	??0CDecapitationDef@@QAE@XZ
+004d5c31	C	COMPGEN	??0CWallMountEffectsDef@@QAE@XZ
+004d5c77	C	COMPGEN	??0CFishDef@@QAE@XZ
+004d5cbd	C	COMPGEN	??0CTeleporterDef@@QAE@XZ
+004d5d83	C	COMPGEN	??0CHeroSpecialMovementDef@@QAE@XZ
+004d5dac	C	COMPGEN	??0CResurrectionItemDef@@QAE@XZ
+004d5dd5	C	COMPGEN	??0CKrakenTentacleDef@@QAE@XZ
+004d5dfe	C	COMPGEN	??0CAICreatureWillPowerIndicatorDef@@QAE@XZ
+004d5f95	C	COMPGEN	??0CFishingRodDef@@QAE@XZ
+004d6165	C	COMPGEN	??0CNymphDef@@QAE@XZ
+004d618e	C	COMPGEN	??0CSummonDef@@QAE@XZ
+004d6239	C	COMPGEN	??0CCameraCollisionDef@@QAE@XZ
+004d648d	C	COMPGEN	??0CWillResponseDef@@QAE@XZ
+004d64e6	C	COMPGEN	??0CBettingDef@@QAE@XZ
+004d65ef	C	COMPGEN	??0COracleMinigameDef@@QAE@XZ
+004d665e	C	COMPGEN	??0CLightningOrbDef@@QAE@XZ
+004d669a	C	COMPGEN	??0CHasNameDef@@QAE@XZ
+004d79f9	C	COMPGEN	??0CCarryableDef@@QAE@XZ
+004d7a0f	C	COMPGEN	??0CVillageMemberDef@@QAE@XZ
+004d7a4a	C	COMPGEN	??0CSmokeGeneratorDef@@QAE@XZ
+004d7a60	C	COMPGEN	??0CCreatureNavigationDef@@QAE@XZ
+004d7ad3	C	COMPGEN	??0CReadableDef@@QAE@XZ
+004db0fc	O	Ego_d: tc_register.obj; FableWin: tc_register.obj	??0CTCCarriedActionUseActivateQuest@@QAE@AAVCThing@@@Z
+004db1c2	O	Ego_d: tc_register.obj; FableWin: tc_register.obj	??0CTCActionUseActivateQuest@@QAE@AAVCThing@@@Z
+004e25f1	C	COMPGEN	??1CObjectAugmentationParticleSet@@QAE@XZ
+004e382c	C	COMPGEN	??0CMazeBattleDef@@QAE@XZ
+004e38ce	C	COMPGEN	??0CThunderBattleDef@@QAE@XZ
+004e3939	C	COMPGEN	??0CWhisperBattleDef@@QAE@XZ
+004e398c	C	COMPGEN	??0CWaspQueenBattleDef@@QAE@XZ
+004e39ce	C	COMPGEN	??0CJackOfBladesBattleDef@@QAE@XZ
+004e3aca	C	COMPGEN	??0CScorpionKingBattleDef@@QAE@XZ
+004e3b6c	C	COMPGEN	??0CTrollBattleDef@@QAE@XZ
+004e3c0e	C	COMPGEN	??0CBalverineBattleDef@@QAE@XZ
+004e3f65	C	COMPGEN	??0CAreaOfEffectAttackDef@@QAE@XZ
+004e9021	T		?TransferBinaryIn@?$CPersistTraits@VCWeaponTrailGraphicSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCWeaponTrailGraphicSet@@@Z
+004fb160	O	Ego_r: world_map.obj; FableWin: world_map.obj	?AreaCoversOneLevel@CWorldMap@@QBE_NABVC2DBoxI@@@Z
+004fc2a0	O	Ego_r: world_map.obj; FableWin: world_map.obj	?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC3DVector@@JABV2@@Z
+004fc330	O	Ego_r: world_map.obj; FableWin: world_map.obj	?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC2DVector@@JABV2@@Z
+004fc3c0	O	Ego_r: world_map.obj; FableWin: world_map.obj	?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC2DCoordI@@JABV2@@Z
+0050b490	C	COMPGEN	??0CDrawMapInfo@@QAE@ABV0@@Z
+0050eef0	O	Ego_r: world_map.obj; FableWin: world_map.obj	??RCThingFilter_HasNavigationInformation@@QBE_NABVCThingPhysical@@@Z
+0050f910	C	COMPGEN	??1CMapInfo@@QAE@XZ
+00512410	O	Ego_r: world_map.obj; FableWin: world_map.obj	??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+00517850	C	COMPGEN	??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+005195b0	C	COMPGEN	??1CObject@CLevelLoader@@QAE@XZ
+0051a110	C	COMPGEN	??1CRegion@@QAE@XZ
+0051e2c0	O	Ego_d: thing_manager.obj; Ego_r: thing_manager.obj; FableWin: thing_manager.obj	?GetLevelBeingLoaded@CThingManager@@QBEJXZ
+00520330	O	Ego_d: thing_manager.obj; Ego_r: thing_manager.obj; FableWin: thing_manager.obj	?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z
+00528200	C	COMPGEN	??0CEnginePrimitivePrepareInfo@@QAE@ABV0@@Z
+0052d9e0	O	Ego_d: ui_observer.obj; Ego_r: ui_observer.obj; FableWin: ui_observer.obj	??0CObserver@NUISystem@@QAE@XZ
+00530a40	O	Ego_d: ui_component.obj; Ego_r: ui_component.obj; FableWin: ui_component.obj	?MakeUnavailable@CComponent@NUISystem@@UAEXXZ
+00530ce0	O	Ego_d: ui_component.obj; Ego_r: ui_component.obj; FableWin: ui_component.obj	?MakeAvailable@CComponent@NUISystem@@UAEXXZ
+00547b90	O	Ego_d: ui_movie.obj; Ego_r: ui_movie.obj; FableWin: ui_movie.obj	?FreeTextures@CMovie@NUISystem@@IAEXXZ
+005485d0	O	Ego_d: ui_text_slider.obj; FableWin: ui_text_slider.obj	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ
+005508d0	C	COMPGEN	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z
+00566e60	N		??0basic_string@std@@QAE@XZ
+0056e2d0	O	Ego_d: game_camera_manager.obj; FableWin: game_camera_manager.obj	??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+0058148d	O	Ego_d: creature_action_base.obj; Ego_r: creature_action_base.obj; FableWin: creature_action_base.obj	?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+0058315b	O	Ego_d: tc_inventory.obj; Ego_r: tc_inventory.obj; FableWin: tc_inventory.obj	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z
+005907ab	O	Ego_d: tc_inventory.obj; Ego_r: tc_inventory.obj; FableWin: tc_inventory.obj	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z
+005a30a1	O	Ego_d: tc_inventory_trade.obj; Ego_r: tc_inventory_trade.obj; FableWin: tc_inventory_trade.obj	?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+005b1e5a	T		??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+005b3440	O	Ego_r: global_console.obj; FableWin: global_console.obj	??8CDefString@@QBE_NPBD@Z
+005d99d0	O	Ego_r: tc_inventory_item.obj; FableWin: tc_inventory_item.obj	?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z
+005da240	T		??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+005da7d0	O	Ego_d: tc_weapon.obj; Ego_r: tc_weapon.obj; FableWin: tc_weapon.obj	?GetWeaponType@CTCWeapon@@QBE?AW4EWeaponType@@XZ
+005ee3b3	O	Ego_d: tc_inventory_abilities.obj; Ego_r: tc_inventory_abilities.obj; FableWin: tc_inventory_abilities.obj	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ
+005f1526	O	Ego_d: tc_inventory_abilities.obj; Ego_r: tc_inventory_abilities.obj; FableWin: tc_inventory_abilities.obj	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+005f45b5	O	Ego_d: tc_inventory_abilities.obj; Ego_r: tc_inventory_abilities.obj; FableWin: tc_inventory_abilities.obj	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z
+005fa990	O	Ego_d: tc_inventory_map.obj; Ego_r: tc_inventory_map.obj; FableWin: tc_inventory_map.obj	?GetGuildSealRecallRegion@CTCInventoryMap@@ABEJXZ
+00613510	N		??0CUIMiniMapMarker@@QAE@XZ
+00618170	T		?clear@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXXZ
+0061a260	O	Ego_d: tc_inventory_quests.obj; Ego_r: tc_inventory_quests.obj; FableWin: tc_inventory_quests.obj	?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z
+0061e6d0	O	Ego_r: tc_inventory_quests.obj; FableWin: tc_inventory_quests.obj	?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z
+00625930	O	Ego_r: tc_quick_access_menu.obj; FableWin: tc_quick_access_menu.obj	?IsActive@CTCQuickAccessMenu@@QBE_NXZ
+00628e80	O	Ego_d: world_event.obj; FableWin: world_event.obj	?GetUHUGE@CGameEventDataPackage@@QAE_KXZ
+0062f790	N		?GetTicks@CStopWatch@@SA_JXZ
+00640df0	O	Ego_d: tc_light.obj; Ego_r: tc_light.obj; FableWin: tc_light.obj	?SetOverridden@CTCLight@@QAEX_N@Z
+00642390	O	Ego_r: tc_hero_attachable_appearance_modifiers.obj; FableWin: tc_hero_attachable_appearance_modifiers.obj	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z
+00643970	O	FableWin: player_gui_draw_modules.obj	?GetTRPos@C2DBoxF@@QBE?AVC2DVector@@XZ
+00643be2	O	Ego_r: player_gui_draw_modules.obj; FableWin: player_gui_draw_modules.obj	?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+00643d5d	O	Ego_r: player_gui_draw_modules.obj; FableWin: player_gui_draw_modules.obj	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+0065f0fa	O	FableWin: tc_village.obj	??0CIsHornTaskWithThisHorn@@QAE@V?$CIntelligentPointer@VCThing@@@@@Z
+006614f0	O	Ego_d: thing_ai_creature.obj; Ego_r: thing_ai_creature.obj; FableWin: thing_ai_creature.obj	?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z
+00661540	O	Ego_r: thing_creature_base.obj; FableWin: thing_creature_base.obj	?GFGetAngleXYTo@@YIMABVC3DVector@@0@Z
+00661620	O	Ego_r: thing_creature_base.obj; FableWin: thing_creature_base.obj	??0CThingFilter_SolidToThing@@QAE@ABVCThing@@@Z
+00663260	O	Ego_r: thing_creature_base.obj; FableWin: thing_creature_base.obj	?GetCombatAnimationSet@CThingCreatureBase@@QBEABVCAnimationSet@@XZ
+00668a80	O	Ego_d: thing_creature_base.obj; FableWin: thing_creature_base.obj	?IsFinished@CAnimSet@@QBE_NXZ
+00669300	O	Ego_d: thing_creature_base.obj; Ego_r: thing_creature_base.obj; FableWin: thing_creature_base.obj	??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+0066c810	O	Ego_d: mini_map_region.obj; Ego_r: mini_map_region.obj; FableWin: mini_map_region.obj	?GetWorldCoordinatesFromTGAPosition@CRegionMinimap@@QBEXAAVC3DVector@@ABVC2DCoordI@@@Z
+0066c880	O	Ego_d: mini_map_region.obj; Ego_r: mini_map_region.obj; FableWin: mini_map_region.obj	?GetTGAPositionFromWorldCoordinates@CRegionMinimap@@QBEXABVC3DVector@@AAVC2DCoordI@@@Z
+0066f9b0	O	Ego_d: tcd_experience_orb.obj; FableWin: tcd_experience_orb.obj	?SetVelocity@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+00675b10	C	COMPGEN	??1CRandomAppearanceMorph@@QAE@XZ
+00677810	O	Ego_d: opinion_reaction_manager_def.obj; Ego_r: opinion_reaction_manager_def.obj; FableWin: opinion_reaction_manager_def.obj	??1CReactionFrequencyTraitsArray@@QAE@XZ
+00681940	O	Ego_d: tc_opinion_of_hero.obj; Ego_r: tc_opinion_of_hero.obj; FableWin: tc_opinion_of_hero.obj	?GetToleranceToBeingHit@CTCCreatureOpinionOfHero@@QBEMXZ
+00681980	O	Ego_d: tc_opinion_of_hero.obj; Ego_r: tc_opinion_of_hero.obj; FableWin: tc_opinion_of_hero.obj	?GetToleranceToBeingHitRemaining@CTCCreatureOpinionOfHero@@QBEMXZ
+00687270	C	COMPGEN	??0CMessageEvent@@QAE@XZ
+00692120	O	FableWin: creature_action_base.obj	??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ
+00692270	O	FableWin: creature_action_base.obj	??0CActionEventAddObject@NCreatureAction@@QAE@XZ
+00692950	O	Ego_d: creature_action_base.obj; Ego_r: creature_action_base.obj; FableWin: creature_action_base.obj	?PeekWorld@CCreatureActionBase@@IBEABVCWorld@@XZ
+00697ae0	O	Ego_d: game_camera_manager.obj; Ego_r: game_camera_manager.obj; FableWin: game_camera_manager.obj	?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ
+0069df80	C	COMPGEN	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+0069e2e0	O	Ego_d: game_camera_manager.obj; FableWin: game_camera_manager.obj	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+0069e3d0	O	Ego_d: game_camera_manager.obj; FableWin: game_camera_manager.obj	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ
+0069e460	O	Ego_d: game_camera_manager.obj; FableWin: game_camera_manager.obj	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
+0069e5d0	O	Ego_d: game_camera_manager.obj; FableWin: game_camera_manager.obj	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
+006a06e0	C	COMPGEN	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+006a7380	O	Ego_r: thing_search_filters.obj; FableWin: thing_search_filters.obj	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+006a80a0	O	Ego_r: thing_search_filters.obj; FableWin: thing_search_filters.obj	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+006a8af0	O	Ego_r: thing_search_filters.obj; FableWin: thing_search_filters.obj	??RCThingFilter_IsNotBeingExclusivelyUsed@@QBE_NABVCThing@@@Z
+006af570	C	COMPGEN	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z
+006b0e00	C	COMPGEN	??4C3DOrientationInterpolator@@QAEAAV0@ABV0@@Z
+006b1900	O	Ego_d: atmos_process.obj; Ego_r: atmos_process.obj; FableWin: atmos_process.obj	?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z
+006b3880	O	Ego_d: environment.obj; Ego_r: environment.obj; FableWin: environment.obj	?TransitionToDefaultTheme@CEnvironment@@QAEXJJM@Z
+006ba420	O	Ego_r: faction_manager.obj; FableWin: faction_manager.obj	??0CFaction@@QAE@XZ
+006bd760	O	Ego_d: music_manager.obj; FableWin: music_manager.obj	?GetActiveSet@CState@CMusicManager@@QBEJXZ
+006bd780	O	Ego_d: music_manager.obj; FableWin: music_manager.obj	?GetDanger@CState@CMusicManager@@QBE_NXZ
+006c52d0	T		?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@PBV?$CIntelligentPointer@VCThing@@@@@Z
+006c7b00	T		?TransferOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAV?$CIntelligentPointer@VCThing@@@@@Z
+006c8c50	O	Ego_d: tc_hero_opinion_deed_log.obj; Ego_r: tc_hero_opinion_deed_log.obj; FableWin: tc_hero_opinion_deed_log.obj	??RCThingFilter_IsAlliedWithFaction@@QBE_NABVCThing@@@Z
+006ca680	N		??4CIVCountedPointer@@QAEAAU0@ABU0@@Z
+006cb6a0	O	Ego_d: tc_creature_navigation.obj; Ego_r: tc_creature_navigation.obj; FableWin: tc_creature_navigation.obj	?GetNavigatorType@CTCCreatureNavigation@@QBEKXZ
+006cebf0	O	Ego_d: tc_wife.obj; Ego_r: tc_wife.obj; FableWin: tc_wife.obj	?SendPauseEvent@CTCWife@@QAEX_N@Z
+006d03e0	O	Ego_d: tc_wife.obj; Ego_r: tc_wife.obj; FableWin: tc_wife.obj	?InitWifeNonpersistentState@CTCWife@@QAEXXZ
+006d6510	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+006d6520	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z
+006d6770	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?GetTrainableStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z
+006d6850	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?GetCategoryTrainableStatIsIn@CTCHeroExperience@@QBE?AW4EHeroExperienceStatCategory@@W4EHeroTrainableStatType@@@Z
+006d7de0	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ
+006d7ec0	O	Ego_d: tc_hero_experience.obj; Ego_r: tc_hero_experience.obj; FableWin: tc_hero_experience.obj	?AddAttackOfTypeToAttackHistory@CTCHeroExperience@@AAEXW4EDamageAttribute@@@Z
+006dfda0	O	Ego_d: tcd_particle_emitter.obj; FableWin: tcd_particle_emitter.obj	?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+006e2570	N		??4CParticleUpdateParameters@NParticleEngine@@QAEAAU01@ABU01@@Z
+006e2860	O	Ego_d: tc_talk.obj; Ego_r: tc_talk.obj; FableWin: tc_talk.obj	?GetPLipSyncBank@CTCTalk@@ABEPBVCLipSyncDataBank@@XZ
+006e4900	C	COMPGEN	??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z
+006e7150	C	COMPGEN	??0CGameScriptInterfaceBase@@QAE@XZ
+006e84e0	N		?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z
+006f4850	C	COMPGEN	??0CDefendingCombatantInfo@@QAE@XZ
+00707930	O	Ego_d: tc_hero_attachable_appearance_modifiers.obj; Ego_r: tc_hero_attachable_appearance_modifiers.obj; FableWin: tc_hero_attachable_appearance_modifiers.obj	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+0070bd30	O	Ego_d: animate_thing.obj; FableWin: animate_thing.obj	??0CAnimFromFileInfo@@QAE@XZ
+0070be40	O	Ego_d: animate_thing.obj; Ego_r: animate_thing.obj; FableWin: animate_thing.obj	?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z
+0070c280	O	Ego_r: animate_thing.obj; FableWin: animate_thing.obj	?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z
+0070c900	O	Ego_r: animate_thing.obj; FableWin: animate_thing.obj	?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+0070d1a0	O	Ego_d: animate_thing.obj; Ego_r: animate_thing.obj; FableWin: animate_thing.obj	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z
+00710560	O	Ego_r: animate_thing.obj; FableWin: animate_thing.obj	?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z
+00710b80	C	COMPGEN	??0CAnimSet@@QAE@ABV0@@Z
+00711d50	C	COMPGEN	??0CDelayedAnimation@CAnimateThing@@QAE@XZ
+0071b800	N		??0CMessageOnMorphChanged@@QAE@XZ
+0072dd60	O	Ego_d: tc_mesh_automatic_entity_creator.obj; Ego_r: tc_mesh_automatic_entity_creator.obj; FableWin: tc_mesh_automatic_entity_creator.obj	?AddThingToOwnerTC@CTCMeshAutomaticEntityCreator@@AAEXAAVCThing@@@Z
+00733090	O	Ego_d: tc_combat.obj; Ego_r: tc_combat.obj; FableWin: tc_combat.obj	?IsActive@CCombatAbility@@QBE_NXZ
+007330e0	O	Ego_d: tc_combat.obj; Ego_r: tc_combat.obj; FableWin: tc_combat.obj	?Reset@CCombatAbility@@QAEXXZ
+00738c90	O	Ego_d: tc_combat.obj; FableWin: tc_combat.obj	??RCGetMaxComboStage@@QAEXABU?$pair@KVCAnimationEntry@@@std@@@Z
+00738d10	N		?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z
+0073a8e0	O	Ego_d: tc_creature_mode_manager.obj; Ego_r: tc_creature_mode_manager.obj; FableWin: tc_creature_mode_manager.obj	?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z
+0073e9d0	C	COMPGEN	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+00744580	O	Ego_d: tc_perceive_thing.obj; Ego_r: tc_perceive_thing.obj; FableWin: tc_perceive_thing.obj	?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ
+007445d0	O	Ego_d: tc_perceive_thing.obj; Ego_r: tc_perceive_thing.obj; FableWin: tc_perceive_thing.obj	?GetFOV@CTCPerceiveThing@@QBEMXZ
+00744a00	O	Ego_d: tc_perceive_thing.obj; Ego_r: tc_perceive_thing.obj; FableWin: tc_perceive_thing.obj	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z
+00744a70	O	Ego_d: tc_perceive_thing.obj; Ego_r: tc_perceive_thing.obj; FableWin: tc_perceive_thing.obj	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z
+007517b0	O	Ego_d: tc_look.obj; Ego_r: tc_look.obj; FableWin: tc_look.obj	?SetHeadTurnState@CTCLook@@AAEXJ@Z
+0075b600	O	FableWin: tc_physics_rigidbody.obj	??HCMatrix3x4@@QAE?AV0@ABV0@@Z
+0075b6c0	O	FableWin: tc_physics_rigidbody.obj	??DCMatrix3x4@@QAE?AV0@M@Z
+0075c9b0	O	Ego_d: tc_camera_point_definitions.obj; FableWin: tc_camera_point_definitions.obj	?GetEvent@CKeyCamera@CTCCameraPointScriptedSpline@@QBE?AVCCharString@@XZ
+0075d050	O	Ego_d: tc_camera_point_definitions.obj; Ego_r: tc_camera_point_definitions.obj; FableWin: tc_camera_point_definitions.obj	?InitialiseSpline@CTCCameraPointScriptedSpline@@QAEXJJ@Z
+0076de20	C	COMPGEN	??0CWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@QAE@ABVC3DVector@@0M@Z
+0076e5f0	O	Ego_r: tc_weapon_trail.obj; FableWin: tc_weapon_trail.obj	?GetLastWeaponTrailPoints@CTCWeaponTrail@@QBE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@J@Z
+007767a0	O	FableWin: tc_shop.obj	?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z
+0077bd70	C	COMPGEN	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z
+00780400	O	Ego_d: tc_flammable.obj; Ego_r: tc_flammable.obj; FableWin: tc_flammable.obj	?IsOnFire@CTCFlammable@@QBE_NXZ
+007817f0	O	Ego_r: tc_flammable.obj; FableWin: tc_flammable.obj	?GetEffectAtHelperPoint@CFlammableDef@@QBE_NABVCCharString@@AAJ@Z
+00781b90	O	Ego_d: tc_flammable.obj; Ego_r: tc_flammable.obj; FableWin: tc_flammable.obj	?GetAllFireHelpers@CFlammableDef@@QBEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+00789a60	O	Ego_d: tc_hero_ranged_attacks.obj; Ego_r: tc_hero_ranged_attacks.obj; FableWin: tc_hero_ranged_attacks.obj	?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ
+0078e300	C	COMPGEN	??0PerCreatureInfo@CTCDivineWrath@@QAE@XZ
+0078ec80	O	Ego_d: tc_divine_wrath.obj; Ego_r: tc_divine_wrath.obj; FableWin: tc_divine_wrath.obj	?StopSound@CTCDivineWrath@@AAEXK@Z
+00792830	C	COMPGEN	??1CWillButtonHelperTimer@@QAE@XZ
+00793940	C	COMPGEN	??0PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+00794180	O	Ego_r: tc_unholy_power.obj; FableWin: tc_unholy_power.obj	?StopSound@CTCUnholyPower@@AAEXK@Z
+007b2910	O	FableWin: tc_guard.obj	?GetType@CEventApologyReceived@NEntityEvents@@UBE?AW4EEventType@2@XZ
+007b2c70	O	Ego_d: tc_guard.obj; Ego_r: tc_guard.obj; FableWin: tc_guard.obj	?ReportCrime@CTCGuard@@AAEXAAVCTCVillage@@JW4EOpinionDeedType@@_N@Z
+007beb10	I	Ego_r: tc_creature_mode_manager.obj,tc_light.obj,tc_shot_definition_base.obj; FableWin: tc_shot_definition_base.obj	?GetType@CEventShotStruck@NEntityEvents@@UBE?AW4EEventType@2@XZ
+007bf790	O	Ego_r: tc_shot_definition_base.obj; FableWin: tc_shot_definition_base.obj	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1ABVC3DVector@@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+007d10f0	C	COMPGEN	??0CShoveHaPennyRegionDef@@QAE@XZ
+007da8b0	O	Ego_d: tc_tavern_game_card_blackjack.obj; Ego_r: tc_tavern_game_card_blackjack.obj; FableWin: tc_tavern_game_card_blackjack.obj	?HasGoneBust@CTCTavernGameCardBlackjack@@QAE_NXZ
+007e8310	O	Ego_d: tc_owned_entity.obj; FableWin: tc_owned_entity.obj	??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z
+007f39a0	O	FableWin: tc_lightning_orb.obj	?SetPParent@CTCLightningNode@@QAEXAAVCThing@@@Z
+007f39f0	O	Ego_d: tc_lightning_orb.obj; Ego_r: tc_lightning_orb.obj; FableWin: tc_lightning_orb.obj	?SetPSourceOfFaction@CTCLightningNode@@QAEXPBVCThing@@@Z
+007f3a40	O	Ego_d: tc_lightning_orb.obj; Ego_r: tc_lightning_orb.obj; FableWin: tc_lightning_orb.obj	?SetPSourceOfHit@CTCLightningNode@@QAEXPAVCThing@@@Z
+007f3a90	O	Ego_d: tc_lightning_orb.obj; Ego_r: tc_lightning_orb.obj; FableWin: tc_lightning_orb.obj	?SetPDef@CTCLightningNode@@QAEXABV?$CDefPointer@$$CBVCLightningDef@@@@@Z
+007f3ad0	O	Ego_d: tc_lightning_orb.obj; Ego_r: tc_lightning_orb.obj; FableWin: tc_lightning_orb.obj	??0CLightningBranch@CTCLightningNode@@QAE@AAVCThing@@@Z
+007f8be0	O	Ego_d: tc_animating_object.obj; Ego_r: tc_animating_object.obj; FableWin: tc_animating_object.obj	?ClearQueuedAnims@CTCAnimatingObject@@AAEXXZ
+007fd3f0	O	Ego_d: tcd_physical_obstruction.obj; Ego_r: tcd_physical_obstruction.obj; FableWin: tcd_physical_obstruction.obj	?SetParams@CTCDPhysicalObstruction@@QAEXABVC3DVector@@0M@Z
+0080c210	N		?GetDistanceFromMeAsRatioOfDamageRadius@CTCDExplosion@@QBEMPBVCThing@@@Z
+008126b0	C	COMPGEN	??0CGroupMemberData@@QAE@ABV0@@Z
+0081e690	O	Ego_d: map.obj; Ego_r: map.obj; FableWin: map.obj	?GetWorldMapNumber@CMap@@QBEJXZ
+00826380	O	Ego_d: map.obj; Ego_r: map.obj; FableWin: map.obj	??1CCachedFile@@UAE@XZ
+0082c370	C	COMPGEN	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
+0082c4c0	C	COMPGEN	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z
+00835620	O	Ego_r: thing_ai_creature.obj; FableWin: thing_ai_creature.obj	??0CBrainOutput@@QAE@XZ
+00835af0	O	Ego_d: thing_dead_creature.obj; Ego_r: thing_dead_creature.obj; FableWin: thing_dead_creature.obj	?SetAnimationFilter@CThingDeadCreature@@QAEXABVCAnimFilterBase@@@Z
+0083ad90	O	Ego_d: tc_entity_events.obj; FableWin: tc_entity_events.obj	??1CBase@NHeroStatModifierEvent@@QAE@XZ
+0083ce60	N		??0CIVCountedPointer@@QAE@ABU0@@Z
+0083d900	O	Ego_d: thing_physical_switch.obj; Ego_r: thing_physical_switch.obj; FableWin: thing_physical_switch.obj	?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ
+0083ea10	O	Ego_d: lhhttp.obj; Ego_r: lhhttp.obj; FableWin: lhhttp.obj	??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ
+0083f640	O	Ego_d: lhhttp.obj; Ego_r: lhhttp.obj; FableWin: lhhttp.obj	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
+00840070	O	Ego_d: lhhttp.obj; Ego_r: lhhttp.obj; FableWin: lhhttp.obj	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+0084d050	O	Ego_r: cm_base.obj; FableWin: cm_base.obj	?GetWorld@CBase@NCameraModes@@IBEABVCWorld@@XZ
+0084d070	O	Ego_r: cm_base.obj; FableWin: cm_base.obj	?GetCamera@CBase@NCameraModes@@IAEAAVCCamera@@XZ
+0084d080	O	Ego_r: cm_base.obj; FableWin: cm_base.obj	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ
+0084f1b0	O	Ego_r: cm_base.obj; FableWin: cm_base.obj	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+0084f490	O	FableWin: cm_base.obj	??0CPhysicsState@NCameraModes@@QAE@XZ
+00850330	C	COMPGEN	??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ
+00852490	O	Ego_d: cm_scripting_controls.obj; Ego_r: cm_scripting_controls.obj; FableWin: cm_scripting_controls.obj	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z
+008527f0	N		?IsThingsOk@CScriptModuleConversationBase@NCameraModes@@QBE_NXZ
+00856250	O	Ego_r: combat_action_base.obj; FableWin: combat_action_base.obj	?GetLastTimeThroughCurrentAnimation@CCombatActionBase@@IBEMXZ
+00856290	O	Ego_r: combat_action_base.obj; FableWin: combat_action_base.obj	?GetTimeThroughCurrentAnimation@CCombatActionBase@@IBEMXZ
+008631d0	O	Ego_d: creature_interaction.obj; Ego_r: creature_interaction.obj; FableWin: creature_interaction.obj	?AddParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z
+008645e0	O	Ego_d: ai_helpers.obj; Ego_r: ai_helpers.obj; FableWin: ai_helpers.obj	?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+008680f0	O	FableWin: combat_action_generic_response.obj	?GetAnimFilter@CModeExplosiveForcePushed@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+00871cb0	O	Ego_d: creature_action_events.obj; FableWin: creature_action_events.obj	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ
+008ab2b0	T		?Reset@?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAEXPAVCScriptGameResourceObjectMovieBase@@@Z
+008ab7b0	O	Ego_d: game_script_interface_actions.obj; Ego_r: game_script_interface_actions.obj; FableWin: game_script_interface_actions.obj	??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z
+008ab840	O	Ego_d: game_script_interface_actions.obj; Ego_r: game_script_interface_actions.obj; FableWin: game_script_interface_actions.obj	??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z
+008ab8d0	O	Ego_d: game_script_interface_actions.obj; Ego_r: game_script_interface_actions.obj; FableWin: game_script_interface_actions.obj	??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z
+008ac3c0	C	COMPGEN	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+008ae510	O	Ego_r: game_script_interface_actions.obj; FableWin: game_script_interface_actions.obj	?GetGossip@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z
+008ae970	O	Ego_r: game_script_interface_actions.obj; FableWin: game_script_interface_actions.obj	?GetGossipFactions@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z
+008af1e0	O	Ego_d: combat_dialogue_manager.obj; Ego_r: combat_dialogue_manager.obj; FableWin: combat_dialogue_manager.obj	?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z
+008c6390	O	Ego_d: combat_action_troll.obj; Ego_r: combat_action_troll.obj; FableWin: combat_action_troll.obj	?PerformAction@CCreatureAction_TrollWhackGroundBase@@UAEXXZ
+008f0080	C	COMPGEN	??4Coin@@QAEAAV0@ABV0@@Z
+008f0620	O	Ego_d: tc_tavern_game_card_base.obj; Ego_r: tc_tavern_game_card_base.obj; FableWin: tc_tavern_game_card_base.obj	?Turn@CCard@@QAEXXZ
+008f6f90	O	Ego_d: map_theme_tools.obj; Ego_r: map_theme_tools.obj; FableWin: map_theme_tools.obj	?FindUnusedThemePaletteEntryIndex@CMap@@IAEEXZ
+008fd255	C	COMPGEN	??0CAIStateGroupBase@@QAE@XZ
+008fd3f8	C	COMPGEN	??0CAIStateGroup_BanditGossip@@QAE@XZ
+008fd459	C	COMPGEN	??0CAIStateGroup_MinionKidCalledToMother@@QAE@XZ
+008fd50d	C	COMPGEN	??0CAIStateGroup_MinionReactToAlert@@QAE@XZ
+008fd532	C	COMPGEN	??0CAIStateGroup_MinionHasInformation@@QAE@XZ
+008fd5ce	C	COMPGEN	??0CAIStateGroup_MinionListenToStory@@QAE@XZ
+008fd6e8	C	COMPGEN	??0CAIStateGroup_Guard@@QAE@XZ
+008fd70d	C	COMPGEN	??0CAIStateGroup_Wander@@QAE@XZ
+008fd732	C	COMPGEN	??0CAIStateGroup_ChickenWander@@QAE@XZ
+008fd757	C	COMPGEN	??0CAIStateGroup_WanderAroundInitialPos@@QAE@XZ
+008fd7a2	C	COMPGEN	??0CAIStateGroup_ChickenPanic@@QAE@XZ
+008fd7c7	C	COMPGEN	??0CAIStateGroup_ChickenBeg@@QAE@XZ
+008fd880	C	COMPGEN	??0CAIStateGroup_BirdGroundWander@@QAE@XZ
+008fd98c	C	COMPGEN	??0CAIStateGroup_KidWanderNearKids@@QAE@XZ
+008fd9da	C	COMPGEN	??0CAIStateGroup_KidHurtSelfRunToMother@@QAE@XZ
+008fdc7c	C	COMPGEN	??0CAIStateGroup_LookAtInterestingThings@@QAE@XZ
+008fdde3	C	COMPGEN	??0CAIStateGroup_SeekPerceivedThing@@QAE@XZ
+008fde1b	C	COMPGEN	??0CAIStateGroup_StandStill@@QAE@XZ
+008fde40	C	COMPGEN	??0CAIStateGroup_BalverineWander@@QAE@XZ
+008fe0cd	C	COMPGEN	??0CAIStateGroup_MinionReactToApology@@QAE@XZ
+008fe191	C	COMPGEN	??0CAIStateGroup_HoverAllAroundTest@@QAE@XZ
+008fe227	C	COMPGEN	??0CAIStateGroup_MinionMotherConsoleChild@@QAE@XZ
+008fe272	C	COMPGEN	??0CAIStateGroup_CreatureRangedCombatUseWillShield@@QAE@XZ
+008fe29b	C	COMPGEN	??0CAIStateGroup_TestTestTest@@QAE@XZ
+008fe4c3	C	COMPGEN	??0CAIStateGroup_MinionWalkToMarker@@QAE@XZ
+008fe593	C	COMPGEN	??0CAIStateGroup_Freeze@@QAE@XZ
+008fe5b8	C	COMPGEN	??0CAIStateGroup_Drunk@@QAE@XZ
+008fe697	C	COMPGEN	??0CAIStateGroup_KrakenAttack@@QAE@XZ
+008fe6bc	C	COMPGEN	??0CAIStateGroup_KrakenTentacleIdle@@QAE@XZ
+008fe6e1	C	COMPGEN	??0CAIStateGroup_KrakenTentacleRise@@QAE@XZ
+008fe706	C	COMPGEN	??0CAIStateGroup_KrakenTentacleAttack@@QAE@XZ
+008fe72b	C	COMPGEN	??0CAIStateGroup_WifeGiveYouGift@@QAE@XZ
+008fe750	C	COMPGEN	??0CAIStateGroup_OpenAndCloseShop@@QAE@XZ
+008fe818	C	COMPGEN	??0CAIStateGroup_MinionGuardGreetPlayer@@QAE@XZ
+008fe83d	C	COMPGEN	??0CAIStateGroup_MinionGuardBribed@@QAE@XZ
+008fe8a6	C	COMPGEN	??0CAIStateGroup_SkillPractice@@QAE@XZ
+008fe940	C	COMPGEN	??0CAIStateGroupInfo@@QAE@ABV0@@Z
+008fec6b	C	COMPGEN	??0CAIStateGroup_MinionReactToPlayerInteraction@@QAE@XZ
+008feddb	C	COMPGEN	??0CAIStateGroup_MinionCuriosity@@QAE@XZ
+008fef8b	C	COMPGEN	??0CAIStateGroup_PerformAction@@QAE@XZ
+008ff247	C	COMPGEN	??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ
+008ff2bb	C	COMPGEN	??0CAIStateGroup_MinionSitAtInn@@QAE@XZ
+008ff2ec	C	COMPGEN	??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
+008ff35a	C	COMPGEN	??0CAIStateGroup_MinionSitAtHome@@QAE@XZ
+008ff720	C	COMPGEN	??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+008ff94e	C	COMPGEN	??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ
+008ff98e	C	COMPGEN	??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
+008ff9c0	C	COMPGEN	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
+00900008	C	COMPGEN	??0CAIStateGroup_LightHomeCandle@@QAE@XZ
+0090004b	C	COMPGEN	??0CAIStateGroup_LightWorkCandle@@QAE@XZ
+0090035d	C	COMPGEN	??0CAIStateGroup_TrollBase@@QAE@XZ
+009003a0	C	COMPGEN	??0CAIStateGroup_EarthTroll@@QAE@XZ
+00900720	C	COMPGEN	??0CAIStateGroup_MazeBase@@QAE@XZ
+00900b41	C	COMPGEN	??0CAIStateGroup_MinionReactToCrime@@QAE@XZ
+00900b81	C	COMPGEN	??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
+00901178	C	COMPGEN	??0CAIStateGroup_DeedReactionRoot@@QAE@XZ
+009011b8	C	COMPGEN	??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ
+009013fa	C	COMPGEN	??0CAIStateGroup_VersusEnemyBase@@QAE@XZ
+009019aa	C	COMPGEN	??0CAIStateGroup_EatAtTable@@QAE@XZ
+009019ea	C	COMPGEN	??0CAIStateGroup_EatAtTavern@@QAE@XZ
+00902122	C	COMPGEN	??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ
+009021c8	C	COMPGEN	??0CAIStateGroup_MinionSitOutside@@QAE@XZ
+0090233c	C	COMPGEN	??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
+009025ee	C	COMPGEN	??0CAIStateGroup_RockTroll@@QAE@XZ
+00902b74	C	COMPGEN	??0CAIStateGroup_VersusRockTroll@@QAE@XZ
+00902c55	C	COMPGEN	??0CAIStateGroup_EatAtHome@@QAE@XZ
+00903610	O	Ego_d: script_resource_object_scripted_thing.obj; FableWin: script_resource_object_scripted_thing.obj	??0CActionWait@NTCScriptedControl@@QAE@J@Z
+00903660	O	Ego_d: script_resource_object_scripted_thing.obj; FableWin: script_resource_object_scripted_thing.obj	??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+00906a80	O	FableWin: combat_sequence_bandit.obj	??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
+00906ba0	O	FableWin: combat_sequence_bandit.obj	??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+009081f0	O	FableWin: combat_sequence_troll.obj	??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z
+0090c780	O	Ego_d: ai_state_group_minion_guard_follow_player.obj; Ego_r: ai_state_group_minion_guard_follow_player.obj; FableWin: ai_state_group_minion_guard_follow_player.obj	?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+00916640	O	FableWin: ai_state_group_move_goods_base.obj	?SetUser@CTCExclusiveUse@@QAEXPAVCThing@@@Z
+0092edc0	O	Ego_d: ai_state_group_minion_react_to_player_interaction.obj; Ego_r: ai_state_group_minion_react_to_player_interaction.obj; FableWin: ai_state_group_minion_react_to_player_interaction.obj	?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ
+0093b5e0	O	FableWin: ai_state_group_bandit_sit_round_campfire.obj	??RCIsCampfireWithSpace@@QBE_NABVCThingObject@@@Z
+009439d0	C	COMPGEN	??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ
+009455b0	O	Ego_d: ai_state_group_sit_for_meal.obj; Ego_r: ai_state_group_sit_for_meal.obj; FableWin: ai_state_group_sit_for_meal.obj	?IsMealTime@CAIStateGroup_SitForMeal@@ABE_NXZ
+0094fbb0	O	Ego_d: ai_state_group_dragon.obj; Ego_r: ai_state_group_dragon.obj; FableWin: ai_state_group_dragon.obj	?IsTargetOnATower@CAIStateGroup_JackDragon@@AAE_NXZ
+00954130	O	Ego_d: ai_state_group_maze.obj; Ego_r: ai_state_group_maze.obj; FableWin: ai_state_group_maze.obj	?HasEnemyBeenKnockedDown@CAIStateGroup_MazeBase@@IAE_NXZ
+009542f0	O	Ego_d: ai_state_group_maze.obj; Ego_r: ai_state_group_maze.obj; FableWin: ai_state_group_maze.obj	?IsStillRunnable@CAIStateGroup_MazeTutorialBattle@@IAE_NXZ
+0095a420	O	Ego_d: ai_state_group_hover_hornet_queen.obj; Ego_r: ai_state_group_hover_hornet_queen.obj; FableWin: ai_state_group_hover_hornet_queen.obj	?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
+00968090	O	Ego_d: ai_state_group_tavern_server.obj; Ego_r: ai_state_group_tavern_server.obj; FableWin: ai_state_group_tavern_server.obj	?ReplaceJug@CTCTavernJug@@QAEXXZ
+00971b00	O	Ego_d: ai_state_group_jack_of_blades_stage1.obj; Ego_r: ai_state_group_jack_of_blades_stage1.obj; FableWin: ai_state_group_jack_of_blades_stage1.obj	?IsStillRunnable@CAIStateGroup_JackOfBladesBase@@IAE_NXZ
+00c40370	N		?OrthogonalRight@CCodaVector@@QAEXABV1@0@Z
+00c40450	N		?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z
+00c40f50	N		?AmplitudeToMillibels@@YAJM@Z
+00c462e0	N		?Interpolate@CFloatQuad@@QBEMMM@Z
+00c4d870	N		?GenBuffers@CSalOpenAL@@QAEXIPAI@Z
+00c4d910	N		?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
+00c4dbe0	N		?CheckError@CSalOpenAL@@QAEHXZ
+00c53b10	N		?Pow10@@YAMM@Z
+00c558f0	N		?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c55940	N		?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+00c574b0	N		?GenSources@CSalOpenAL@@QAEXIPAI@Z
+00c57500	N		?DeleteSources@CSalOpenAL@@QAEXIPAI@Z
+00c575f0	N		?SourcePlay@CSalOpenAL@@QAEXI@Z
+00c57690	N		?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+00c576e0	N		?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+00c595e0	N		?exp@@YAMM@Z
+00c5afc0	N		?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
+00c5ff50	N		??0CEAXBufferList@@QAE@XZ
+00c67470	N		?SetSlotLock@CEAXListener@@QAEJKJ@Z
+00c725b0	N		?SourceRewind@CSalOpenAL@@QAEXI@Z
+00c73790	N		??0CRegistryKey@@QAE@XZ
+00c78590	N		??0M64@@QAE@T__m64@@@Z
+00c785d0	N		??0I32vec2@@QAE@T__m64@@@Z
+00c78600	N		??0Is32vec2@@QAE@T__m64@@@Z
+00c78630	N		??YIs32vec2@@QAEAAV0@ABVI32vec2@@@Z
+00c786e0	N		?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z
+00c78720	N		?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z
+00c78760	N		??0I16vec4@@QAE@T__m64@@@Z
+00c787a0	N		??0Is16vec4@@QAE@T__m64@@@Z
+00c787d0	N		?sat_add@@YA?AVIs16vec4@@ABV1@0@Z
+00c78810	N		?mul_high@@YA?AVIs16vec4@@ABV1@0@Z
+00c78850	N		?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z
+00c78890	N		?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z
+00c788d0	N		??H@YA?AVIs32vec2@@ABV0@0@Z
+00c7b870	N		??YIs32vec4@@QAEAAV0@ABVI32vec4@@@Z
+00c88050	N		?SourceFv@CSalOpenAL@@QAEXIHPAM@Z
+00ca4ea0	N		?SetRepaintStatus@CBaseRenderer@@QAEXH@Z
+00cabf70	N		??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z
+00cae170	N		?CheckTime@CCmdQueue@@QAEHVCRefTime@@H@Z
+00caf430	N		?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z
+00cb1210	N		??1CNodeCache@CBaseList@@QAE@XZ
+00cb1ac0	N		?InitMediaType@CMediaType@@QAEXXZ
+00cb27f0	N		?InitCompStringData@@YAXXZ

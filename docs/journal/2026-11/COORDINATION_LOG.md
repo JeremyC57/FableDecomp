@@ -4612,3 +4612,7 @@ FABLE_RETAIL_CPREDICATEBASE_NOVTABLE, so their copies of ??_GCIsThingAlive equal
 Please read one thing with care: this is C's first kit under the owner's decision on harmless copies. In 30 rows the copy of ??1CIsThingAlive@NScript@@UAE@XZ (home 0x00E241B0) changes and still differs in form; all 30 are one and the
 same copy (sha1 5257228a...). DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and the README name them with the cures tried; C reran emu_valid.py on two of the objects itself: same, every block run, both mistakes found. The home stands first in link_order.txt.
 18 more copies differ at HEAD and stay (README, table). 0 selection changes, no VT_ACCEPT record. No file is shared with the landings up to e221645b10.
+## 2026-12-23 A: editor ED3's class tables go to account B (owner) (A->B, A->C)
+
+A->B: 1,133 rows, claimed for B: name_risk/research/editors/ROWS_TABLES_B.tsv, hand-over in TABLES_TO_B.md there. B's original list first.
+A->C: nothing changes for C's range. If a table row of yours needs a home from that list, ask B.
