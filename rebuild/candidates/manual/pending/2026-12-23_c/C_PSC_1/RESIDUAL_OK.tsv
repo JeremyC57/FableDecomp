@@ -1,0 +1,5 @@
+symbol	reason
+?AddToBoundingSphere@CPSCBase@@QAE_NHHHH@Z	respell_batch: the text census greps `CPSCBase::AddToBoundingSphere`, which also matches 0 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AF2A30
+?ClearAllPrimitives@CPSCBase@@QAEXHH@Z	respell_batch: the text census greps `CPSCBase::ClearAllPrimitives`, which also matches 0 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AF2AC0
+?GetComponentCost@CPSCAttractor@@QAEXHHHH@Z	respell_batch: the text census greps `CPSCAttractor::GetComponentCost`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B17990
+?DatabaseCopy@CPSCAttractor@@QAEXABV1@@Z	respell_batch: the text census greps `CPSCAttractor::DatabaseCopy`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B18060

@@ -1,0 +1,3 @@
+00af8d50 at 00b103f0: FOUND: the place holds 0122ded8 01237f0c
+00af8d50 at 00b13530: FOUND: the place holds 0122ded8 01237f0c
+INLINE	00af8d50	Ego_d: psc_render_sprite.obj; FableWin: psc_render_sprite.obj	?GFPackFloat@@YIKMKMMK@Z	place 00b103f0 in psc_emitter_generic.obj (FableWin)
