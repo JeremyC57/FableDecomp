@@ -2960,3 +2960,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h	naming	claimed	B_PRIMHOMES_1: add-only opt-in, declarations
 2026-12-23	B	rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h	naming	claimed	B_PRIMHOMES_1: add-only opt-in, declarations
 2026-12-23	A	rebuild/include/libpk/CItem.h (class CSingleItemTable under a new opt-in), 00c1ec60,00c1ed80,00c1ed90,00c1edb0,00c1edc0,00c1edd0,00c1ede0,00c1f540,00c1fea0,00c1feb0,00c1fed0,00c1fef0,00c35190	naming	claimed	NE4 ITEM_TABLE_1. B keeps 00c1f640,00c1f720,00c20230 and takes CSingleItemTable from libpk/CItem.h after this kit lands
+2026-12-23	B	00c75e90,00c89b60	naming	claimed	B_REVERB_4: tests only (A released them)
