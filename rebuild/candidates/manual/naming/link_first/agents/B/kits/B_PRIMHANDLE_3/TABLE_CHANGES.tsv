@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_GCIconText@NUISystem@@UAEPAXI@Z	00543c70	00543c70	respell_batch B_PRIMHANDLE_3: the PDB spelling, bound by 00543c70
+add	??_GCViewport@NUISystem@@UAEPAXI@Z	0054ec70	0054ec70	respell_batch B_PRIMHANDLE_3: the PDB spelling, bound by 0054ec70
+add	?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ	005ed940	005ed940	respell_batch B_PRIMHANDLE_3: the PDB spelling, bound by 005ed940

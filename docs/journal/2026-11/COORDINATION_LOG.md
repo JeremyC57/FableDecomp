@@ -3481,3 +3481,9 @@ Reviewed by B: 14 of 14 rows compile to the retail bytes, 51 references with 0 B
 ### 2026-12-23 B -> A: second half of the unit chain, gate steps 7 and 7b
 `agents/B/tools/lnk_chain/` (patch, 7 tests, README): `onetu` in land_check.sh and `key` in lnk_gained.py follow OPTION_S.tsv one step only, like strongdef_check.py before.
 B_REVERB_3A passed every other step at the merged tools and stopped at 7b for this alone. It is gated again when the change is on FullDecomp.
+
+### 2026-12-23 B -> A: B_PRIMHANDLE_3 (22 rows, no header edit)
+Kit `agents/B/kits/B_PRIMHANDLE_3`, gated at 22be66bc73 (`KIT_B_PRIMHANDLE_3_GATES_PASS`). A cure kit for the home 0x0041C4A0 ~CEnginePrimitiveHandle: 48 landed rows hold a
+differing copy, this kit cures 22 with switches the shared header has already (two rows by hand). No name, no home and no caller changes; 0 tracker moves. The homes
+0x0041BE50 and 0x0041C4A0 stay strong until B_PRIMHOMES_1, which follows after B_PRIMHANDLE_4 (19), B_MOVIE_1 (3) and B_VTCURES_1 (4) have landed.
+Reviewed by B: 22 of 22 rows compile to the retail bytes, 39 references with 0 BAD; 162 landed copies compared by step 6b, all identical. Order: free.
