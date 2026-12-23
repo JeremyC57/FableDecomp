@@ -4504,3 +4504,7 @@ Names (Ego_r.pdb and FableWin.pdb, the deleting destructor from FableWin): 0x00B
 ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z, which calls 0x00BEBC30 as ??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z;
 0x00BC3C00 the deleting destructor and 0x00BC3C20 the destructor of the same class. 0x00BC3C20 no longer emits the class table, 0x00BC34D0 does (a VT_GONE.tsv line).
 B's claims on 0x00BC34D0, 0x00BC3C00 and 0x00BC3C20 are released to C for C_IPRIM_1.
+
+## 2026-12-23 A: C_RESLOT_2 landed (c6d734e1b9) (A->C)
+
+A->C: 60 rows landed; C_COMP_1 is being checked now.
