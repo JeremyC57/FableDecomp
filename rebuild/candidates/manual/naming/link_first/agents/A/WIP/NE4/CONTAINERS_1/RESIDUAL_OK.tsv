@@ -1,0 +1,3 @@
+symbol	reason
+?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXI@Z	every hit is CUserProfileManager's own function 0x004075B0 or a caller of it; none is 0x00C32B80
+??0CActionParamString@@QAE@PBD@Z	every hit is a class CActionParamString of the user interface (0x0054DAE0); none is 0x00C32BA0
