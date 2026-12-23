@@ -4079,3 +4079,5 @@ date	account	item	kind	status	note
 2026-12-23	B	00aa7710	naming	claimed	B_CHUNKEDFILE_1 (plan K3_12): thin row of 0x00AA8830, second strong ~CChunkedFileChunk
 2026-12-23	C	009b08c0,00a3a410	naming	claimed	C_BASEDTOR: callers of 0x0099A300 as ??1CAFile (macro FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY)
 2026-12-23	B	00cdc000	naming	claimed	B_FILLN_1 (plan K3_7B): __destroy_aux of TeleportData
+2026-12-23	A	00471f60,004c9b80,005359a0	naming	released	free for B: B_FILLN_1, B_TARGETSORT_1, B_STLHOMES_1
+2026-12-23	B	00471f60,004c9b80,005359a0	naming	claimed	B_FILLN_1, B_TARGETSORT_1, B_STLHOMES_1 (booked by A on request of B)
