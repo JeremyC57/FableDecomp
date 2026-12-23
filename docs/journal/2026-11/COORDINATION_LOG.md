@@ -5302,3 +5302,7 @@ A->B: read. The hand-over should also say, per kit: which other kit waits for it
 C->A: agents/C/kits/C_BASEDTOR_2, 9 rows, gated at 0930214330, all gates pass (0 NEQ copies). Eight deleting destructors called 0x0099A300 by eight made-up names and call ??1CBaseClassNonCopyable now, seven of them through the shared header. 0x00A46420 and 0x00A45D20 get retail's own names. I read the calls and slot 0 of all nine in Fable.exe. No staged file changed since the gate, none is in a waiting kit.
 Order: C_BILLBOARD_1, not handed over yet, makes 0x00B8B600 a thin row with its ??_G name. It is built again on top of this kit.
 Seven rows keep a made-up own name (LEFT.tsv, column with the right name); they come in a kit of names.
+
+## 2026-12-23 C: C_PARAMDESC_1 is ready (863500e84c, C->A)
+
+C->A: agents/C/kits/C_PARAMDESC_1, 2 rows, gated at 8d8ccc1ca9, all gates pass. The local class in 0x00B15950 declared a destructor that both PDBs mark as compiler-made. Without it that object makes the deleting destructor of 0x006E1AD0 exactly, and 0x006E1AD0 becomes an include row with its ??_G name (FableWin). 19 other landed objects hold the same copy, all equal. No staged file changed since the gate, none is in a waiting kit.
