@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_InvalidateEdge_00bf6cd0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_InvalidateEdge_00bf6cd0.cpp
+@@ -7,7 +7,7 @@
+ enum LANDSCAPE_EDGE_STRIP_SIDE;                    // MS forward enum (int-sized)
+ class CLandscapeBackgroundTreeNode { public:              // 0xe8 bytes
+     unsigned char _body[0xe8];
+-    void InvalidateEdge(long a, long b, long c, long d);   // 0x00BF67F0
++    void InvalidateEdge(long a, long b, long c, enum LANDSCAPE_EDGE_STRIP_SIDE d);   // 0x00BF67F0
+ };
+ class CLandscapeBackgroundSubNodeSplitBranch { public:
+     virtual void v00();
+@@ -18,6 +18,6 @@
+ 
+ void CLandscapeBackgroundSubNodeSplitBranch::InvalidateEdge(long a, long b, long c, LANDSCAPE_EDGE_STRIP_SIDE d)
+ {
+-    m_nodeA.InvalidateEdge(a, b, c, d);
+-    m_nodeB.InvalidateEdge(a, b, c, d);
++    m_nodeA.InvalidateEdge(a, b, c, (enum LANDSCAPE_EDGE_STRIP_SIDE)(d));
++    m_nodeB.InvalidateEdge(a, b, c, (enum LANDSCAPE_EDGE_STRIP_SIDE)(d));
+ }
+\ No newline at end of file

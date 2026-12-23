@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b5/CShaderBankStateBlock_Set_00b50c60.cpp
++++ b/rebuild/src/compiled/00/b5/CShaderBankStateBlock_Set_00b50c60.cpp
+@@ -6,15 +6,15 @@
+     int  d74;
+ };
+ 
+-struct CShaderBankStateBlock {
++struct CShaderBankStateBlock { public: void Set(class CEngineVideoOptionsDef *); public: 
+     char pad0[8];
+     unsigned char b8;
+     char pad9[0x12f8 - 9];
+     int  d12f8;
+ };
+ 
+-void __fastcall CShaderBankStateBlock_Set(CShaderBankStateBlock* self, int /*edx*/, void* srcv)
+-{
++void CShaderBankStateBlock::Set(class CEngineVideoOptionsDef * srcv)
++{ CShaderBankStateBlock* self = this;
+     Src* src = (Src*)srcv;
+     self->b8    = src->b71;
+     self->d12f8 = src->d74;

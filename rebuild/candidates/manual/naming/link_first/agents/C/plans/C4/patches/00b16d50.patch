@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_StartUpdate_00b16d50.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_StartUpdate_00b16d50.cpp
+@@ -35,7 +35,20 @@
+ 
+ class CParticleSystem;
+ 
+-struct COrbitSettings {                         // 48 bytes
++
++
++
++
++class CPSCBase { public:
++    virtual ~CPSCBase();
++    CParticleSystem* ParticleSystem;            // +0x04
++    bool             UpdateStarted : 1;         // +0x08 bit 0
++    bool             Initialised : 1;           // +0x08 bit 1
++    C3DVector GetCurrentPositionLocal(const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                                 const unsigned long& param, float scale, bool local, unsigned long flags) const;  // 0x00AF2780 (Ego_r / FableWin)
++};
++
++class CPSCOrbit : public CPSCBase { public: class COrbitSettings { public:                         // 48 bytes
+     long  Type;
+     bool  Enabled;
+     float Radius;
+@@ -48,31 +61,18 @@
+     float RotateStart;
+     float RotateSpeedRandom;
+     float RotateStartRandom;
+-};
+-
+-struct COrbitState {                            // 0x44 bytes
++}; public: struct COrbitState {                            // 0x44 bytes
+     unsigned char _body[0x44];
+     void Initialise(const COrbitSettings& settings, unsigned long* seed);               // 0x00B161A0
+     void Update(const COrbitSettings& settings, CMatrix3x4& transform, float time);     // 0x00B16410
+-};
+-
+-class CPSCBase { public:
+-    virtual ~CPSCBase();
+-    CParticleSystem* ParticleSystem;            // +0x04
+-    bool             UpdateStarted : 1;         // +0x08 bit 0
+-    bool             Initialised : 1;           // +0x08 bit 1
+-    C3DVector GetCurrentPositionLocal(const CParticleUpdateParameters<unsigned long, unsigned long>& params,
+-                                 const unsigned long& param, float scale, bool local, unsigned long flags) const;  // 0x00AF2780 (Ego_r / FableWin)
+-};
+-
+-class CPSCOrbit : public CPSCBase { public:                   // vtable 0x012A0374
++}; public:                   // vtable 0x012A0374
+     unsigned long  CentreParam;                 // +0x0c
+     COrbitSettings Orbits[3];                   // +0x10
+     COrbitState    OrbitStates[3];              // +0xa0
+     long           LifeTimer;                   // +0x16c
+     float          LifeTimeSecs;                // +0x170
+     virtual void StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>& params);
+-};
++}; typedef CPSCOrbit::COrbitSettings COrbitSettings; typedef CPSCOrbit::COrbitState COrbitState;
+ 
+ void CPSCOrbit::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>& params)
+ {

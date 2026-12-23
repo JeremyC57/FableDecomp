@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
+@@ -30,7 +30,7 @@
+ struct CStaticBlock;
+ struct CAnimatedBlock;
+ struct CCountedPointerAny { void* m_object; void* m_block; };
+-void __fastcall DestroyAnimatedBlocks(CAnimatedBlock* blocks, unsigned long count);   // 0x00A96810
++template <class _A0> void __fastcall DestructArray(struct CAnimatedBlock *, unsigned long);   // 0x00A96810
+ 
+ class C3DPrimitive2 { public:
+     virtual void v00();
+@@ -62,7 +62,7 @@
+     VertexBufferStatus = 0;
+     IndexBuffer.reset();
+     IndexBufferStatus = 0;
+-    DestroyAnimatedBlocks(AnimatedBlocks, AnimatedBlockCount);
++    DestructArray<struct CAnimatedBlock >(AnimatedBlocks, AnimatedBlockCount);
+     StaticBlocks = 0;
+     AnimatedBlocks = 0;
+     AnimatedBlocksStatus = 0;

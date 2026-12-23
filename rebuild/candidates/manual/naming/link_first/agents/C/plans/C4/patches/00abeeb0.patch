@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_scalardeletingdestructor_00abeeb0.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshFilePrimitiveChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class C3DMeshFilePrimitiveChunk { public: virtual ~C3DMeshFilePrimitiveChunk(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* C3DMeshFilePrimitiveChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->C3DMeshFilePrimitiveChunk::~C3DMeshFilePrimitiveChunk();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

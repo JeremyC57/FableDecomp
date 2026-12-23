@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
+@@ -12,19 +12,18 @@
+ // Leaf: ??1CParticleDataBank
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-struct __false_type { __false_type() {} };
++namespace std { struct __false_type { __false_type() {} }; } using std::__false_type;
+ namespace NParticleEngine {
+ class CParticleEmitterInfo;
+ }
+-void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NParticleEngine::CParticleEmitterInfo* last,
+-                             const __false_type& tag);         // 0x00AF1D90
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }         // 0x00AF1D90
+ template<class T> class CArray { public:                              // retail 12 bytes: {first, last, end}
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+     ~CArray()
+     {
+-        DestroyRange(_M_start, _M_finish, __false_type());
++        std::__destroy_aux<class NParticleEngine::CParticleEmitterInfo * >(_M_start, _M_finish, __false_type());
+         if (_M_start)
+             free(_M_start);
+     }

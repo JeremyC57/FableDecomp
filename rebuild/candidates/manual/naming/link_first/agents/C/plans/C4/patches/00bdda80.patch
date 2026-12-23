@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RenderUpdate_00bdda80.cpp
+@@ -65,12 +65,12 @@
+         bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+         bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+         bool               Loading : 1;                // +0x48 bit 3
+-        void RenderUpdate(float lodDistance, CEngineCamera* camera, unsigned long clipFlags);
++        void RenderUpdate(float lodDistance, class CEngineCamera const & camera, unsigned long clipFlags);
+     };
+ };
+ 
+-void CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, CEngineCamera* camera, unsigned long clipFlags)
+-{
++void CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, class CEngineCamera const & camera_, unsigned long clipFlags)
++{ class CEngineCamera * camera = (class CEngineCamera *)&camera_;
+     if (!RenderUpdateNeeded)
+         return;
+     C3DVector cameraPosition = camera->Position;
+@@ -89,5 +89,5 @@
+         group->RenderUpdateGroups(camera, nearDistance, farDistance, clipFlags, lodDistance);
+     for (int i = 0; i < 4; ++i)
+         if (Children[i])
+-            Children[i]->RenderUpdate(lodDistance, camera, clipFlags);
++            Children[i]->RenderUpdate(lodDistance, *camera, clipFlags);
+ }
+\ No newline at end of file

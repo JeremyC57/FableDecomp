@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/af/CParticleSystem_GetApproximateTotalSplineLength_00af3ee0.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_GetApproximateTotalSplineLength_00af3ee0.cpp
+@@ -11,7 +11,7 @@
+ class C3DBoundingSphere;
+ class CEnginePrimitivePrepareInfo;
+ class CEnginePrimitiveHandle;
+-struct CParticleSystem;
++namespace NParticleEngine { struct CParticleSystem; } using NParticleEngine::CParticleSystem;
+ struct CParticleUpdateParameters { unsigned char m_data[0x24]; };   // retail 0x24 bytes (PDB 0x2c)
+ 
+ namespace NParticleEngine {
+@@ -55,7 +55,7 @@
+ };
+ 
+ // CParticleSystem, retail layout (PDB names; the retail CVectorMap is 16 bytes and the STLport lists 4 bytes).
+-struct CParticleSystem {
++namespace NParticleEngine { struct CParticleSystem {
+     void*                     m_vtable;              // +0x00
+     void*                     PParentEmitter;        // +0x04
+     CIEngine*                 PEngine;               // +0x08
+@@ -78,7 +78,7 @@
+     bool                      StayWithEmitter : 1;
+     bool                      ScaleParticles : 1;    // bit 7
+     float GetApproximateTotalSplineLength();
+-};
++}; } using NParticleEngine::CParticleSystem;
+ 
+ float CParticleSystem::GetApproximateTotalSplineLength()
+ {

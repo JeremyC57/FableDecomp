@@ -1,0 +1,89 @@
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_WriteBinary_00b21630.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_WriteBinary_00b21630.cpp
+@@ -47,13 +47,9 @@
+ 
+ #include "engine/CCountedPointer.h"
+ 
+-struct CSplineRandomOffsetData {
+-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20630
+-};
+ 
+-struct CSplinePosParamData {
+-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20B10
+-};
++
++
+ 
+ class CPSCBase { public:                           // vtable 0x0129F3F4
+     virtual void v000();
+@@ -62,13 +58,17 @@
+     bool             Initialised : 1;       // +0x08 bit 1
+ };
+ 
+-class CPSCSplineBase : public CPSCBase { public:          // vtable 0x012A0B14
++class CPSCSplineBase : public CPSCBase { public: struct CSplinePosParamData {
++    void WriteBinary(CDataOutputStream& stream) const;           // 0x00B20B10
++}; public: struct CSplineRandomOffsetData {
++    void WriteBinary(CDataOutputStream& stream) const;           // 0x00B20630
++}; public:          // vtable 0x012A0B14
+     float                                     SplineAnimSpeed;        // +0x0c
+     CCardinalSpline                           Spline;                 // +0x10
+     CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData; // +0x24
+     CCountedPointer<CSplinePosParamData>      SplinePosParamData;     // +0x2c
+     virtual void WriteBinary(CDataOutputStream& stream) const;
+-};
++}; typedef CPSCSplineBase::CSplinePosParamData CSplinePosParamData; typedef CPSCSplineBase::CSplineRandomOffsetData CSplineRandomOffsetData;
+ 
+ void CPSCSplineBase::WriteBinary(CDataOutputStream& stream) const
+ {
+--- a/rebuild/tests/00/b2/NParticleEngineCPSCSplineBase_WriteBinary_00b21630_test.cpp
++++ b/rebuild/tests/00/b2/NParticleEngineCPSCSplineBase_WriteBinary_00b21630_test.cpp
+@@ -57,13 +57,9 @@
+     T* operator->() const { return Data; }
+ };
+ 
+-struct CSplineRandomOffsetData {
+-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20630
+-};
+ 
+-struct CSplinePosParamData {
+-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20B10
+-};
++
++
+ 
+ class CPSCBase { public:                           // vtable 0x0129F3F4
+     virtual void v000();
+@@ -72,13 +68,17 @@
+     bool             Initialised : 1;       // +0x08 bit 1
+ };
+ 
+-class CPSCSplineBase : public CPSCBase { public:          // vtable 0x012A0B14
++class CPSCSplineBase : public CPSCBase { public: struct CSplinePosParamData {
++    void WriteBinary(CDataOutputStream& stream) const;           // 0x00B20B10
++}; public: struct CSplineRandomOffsetData {
++    void WriteBinary(CDataOutputStream& stream) const;           // 0x00B20630
++}; public:          // vtable 0x012A0B14
+     float                                     SplineAnimSpeed;        // +0x0c
+     CCardinalSpline                           Spline;                 // +0x10
+     CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData; // +0x24
+     CCountedPointer<CSplinePosParamData>      SplinePosParamData;     // +0x2c
+     virtual void WriteBinary(CDataOutputStream& stream);
+-};
++}; typedef CPSCSplineBase::CSplinePosParamData CSplinePosParamData; typedef CPSCSplineBase::CSplineRandomOffsetData CSplineRandomOffsetData;
+ 
+ void CPSCSplineBase::WriteBinary(CDataOutputStream& stream)
+ {
+@@ -121,8 +121,10 @@
+ void CDataOutputStream::WriteBool(bool v) { Log(v ? "T" : "F"); }
+ void CDataOutputStream::WriteULong(unsigned long v) { std::sprintf(g_num, "U%lu", v); Log(g_num); }
+ void CDataOutputStream::Write3DVector(const C3DVector& v) { std::sprintf(g_num, "V%g/%g/%g", v.X, v.Y, v.Z); Log(g_num); }
+-void NParticleEngine::CSplineRandomOffsetData::WriteBinary(CDataOutputStream&) { Log("RND"); }
+-void NParticleEngine::CSplinePosParamData::WriteBinary(CDataOutputStream&) { Log("POS"); }
++void NParticleEngine::CSplineRandomOffsetData::WriteBinary(CDataOutputStream&) const
++{ Log("RND"); }
++void NParticleEngine::CSplinePosParamData::WriteBinary(CDataOutputStream&) const
++{ Log("POS"); }
+ void NParticleEngine::CPSCBase::v000() {}
+ int main()
+ {

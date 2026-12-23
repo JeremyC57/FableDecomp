@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/a8/global_SortSElement1600a841f0_00a841f0.cpp
++++ b/rebuild/src/compiled/00/a8/global_SortSElement1600a841f0_00a841f0.cpp
+@@ -11,13 +11,13 @@
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+ #include "fable_compiler.h"
+-struct SElement16 {
++class CANavQuadTreeNode; namespace std { template <class, class> struct pair; template <> struct pair<unsigned __int64, class CANavQuadTreeNode *> {
+     unsigned char _body[0x10];
+-};
++}; } typedef std::pair<unsigned __int64, class CANavQuadTreeNode *> SElement16;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *> { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *> SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -27,7 +27,7 @@
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_00a83bc0(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00A83BC0
++namespace std { template <class _A0, class _A1, class _A2, class _A3> void __fastcall __introsort_loop(_A0, _A0, _A0, _A2, _A3); }   // 0x00A83BC0
+ void __fastcall InsertionSort_00a82870(SElement16* first, SElement16* last, SCompare comp);   // 0x00A82870
+ void __fastcall UnguardedInsertionSortAux_00a7f060(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00A7F060
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+@@ -39,10 +39,11 @@
+     else
+         InsertionSort_00a82870(first, last, comp);
+ }
+-void __fastcall Sort_SElement16_00a841f0(SElement16* first, SElement16* last, SCompare comp)
++namespace std { template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1); }
++template <> void __fastcall std::sort<struct std::pair<unsigned __int64, class CANavQuadTreeNode *> *, class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *> >(struct std::pair<unsigned __int64, class CANavQuadTreeNode *> * first, struct std::pair<unsigned __int64, class CANavQuadTreeNode *> * last, class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *> comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_00a83bc0(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
++        std::__introsort_loop<struct std::pair<unsigned __int64, class CANavQuadTreeNode *> *, struct std::pair<unsigned __int64, class CANavQuadTreeNode *>, int, class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *> >(first, last, (SElement16*)0, (int)(Lg(last - first) * 2), comp);
+         FinalInsertionSort(first, last, comp);
+     }
+ }
+\ No newline at end of file

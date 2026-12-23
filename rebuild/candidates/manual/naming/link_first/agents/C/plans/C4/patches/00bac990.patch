@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/ba/global_ResizeCRetailVector00bac990_00bac990.cpp
++++ b/rebuild/src/compiled/00/ba/global_ResizeCRetailVector00bac990_00bac990.cpp
+@@ -12,11 +12,11 @@
+ // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+-struct CRetailVector_00bac990 {
++class CEngineInternalPrimitiveRepeatedZSprite; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CEngineInternalPrimitiveRepeatedZSprite *, class std::allocator<class CEngineInternalPrimitiveRepeatedZSprite *> > { public:
+     long* first;                      // +0
+     long* last;                       // +4
+     long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x00BAC800
++    void _M_fill_insert(class CEngineInternalPrimitiveRepeatedZSprite ** where, unsigned int count, class CEngineInternalPrimitiveRepeatedZSprite *const & value);   // 0x00BAC800
+     static long* CopyDown(long* src, long* srcEnd, long* dest)
+     {
+         if (src == srcEnd)
+@@ -25,12 +25,12 @@
+         return (long*)((char*)memmove(dest, src, bytes) + bytes);
+     }
+     void Resize_CRetailVector_00bac990(unsigned long n, const long& value);
+-};
++}; } typedef std::vector<class CEngineInternalPrimitiveRepeatedZSprite *, class std::allocator<class CEngineInternalPrimitiveRepeatedZSprite *> > CRetailVector_00bac990;
+ 
+ void CRetailVector_00bac990::Resize_CRetailVector_00bac990(unsigned long n, const long& value)
+ {
+     if (n < (unsigned long)(last - first))
+         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+     else
+-        InsertN(last, n - (last - first), value);
++        _M_fill_insert((class CEngineInternalPrimitiveRepeatedZSprite **)(last), (unsigned int)(n - (last - first)), (class CEngineInternalPrimitiveRepeatedZSprite *const &)(value));
+ }
+\ No newline at end of file

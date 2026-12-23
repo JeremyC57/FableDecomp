@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b6/CEngineScreenEffectGlowRenderer_ShowGlowTexture_00b61690.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineScreenEffectGlowRenderer_ShowGlowTexture_00b61690.cpp
+@@ -18,6 +18,7 @@
+ //   order swaps the core/value registers at the third state's join (retail re-reads the core for the mask); the capture block opens with `m_captured[m_capturedCount++]` (landed 0x00B63010 form).
+ // Layout: engine/CEngineScreenEffectGlowRenderer.h (GlowTexture256 +0x10, GlowTexture64 +0x14, GlowTexture16 +0x1c,
+ //   VertexShaderShowDebug +0x6c, PixelShaderShowDebug +0x74, ShowDebug +0x218, GlowToBackBufferVerts +0x220).
++#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore / CRenderStateManager at
+@@ -42,11 +43,8 @@
+ 
+ extern const unsigned short g_QuadIndices_0139a6d0[6]; // 0x0139A6D0
+ 
+-struct CEngineScreenEffectGlowRenderer_Methods : CEngineScreenEffectGlowRenderer {
+-    void ShowGlowTexture();
+-};
+ 
+-void CEngineScreenEffectGlowRenderer_Methods::ShowGlowTexture()
++void CEngineScreenEffectGlowRenderer::ShowGlowTexture()
+ {
+     CRenderStateScopedCaptureBlock capture;
+     CScopedShadersEnable shaders(true, true);

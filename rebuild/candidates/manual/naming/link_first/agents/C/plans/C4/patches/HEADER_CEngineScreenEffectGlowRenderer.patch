@@ -1,0 +1,50 @@
+--- a/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h
++++ b/rebuild/include/engine/CEngineScreenEffectGlowRenderer.h
+@@ -86,6 +86,15 @@
+     virtual void OnReleaseDefaultPoolResources();                     // 0x00B5EC60
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES
++private: void FinishWithDynamicTextures(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME
++private: void SetValuesFromEnvironmentTheme(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE
++private: void ShowGlowTexture(); public:
++#endif
+ };
+ #else
+ class CEngineScreenEffectGlowRenderer : public CEngineComponent {
+@@ -94,6 +103,15 @@
+     virtual unsigned long PeekSceneFilterFlags() const;
+ private:
+     unsigned char _pad_0xc[0x274];              // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES
++private: void FinishWithDynamicTextures(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME
++private: void SetValuesFromEnvironmentTheme(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE
++private: void ShowGlowTexture(); public:
++#endif
+ };
+ #endif
+ FABLE_STATIC_ASSERT_AT(81, sizeof(CEngineScreenEffectGlowRenderer) == 0x280);
+@@ -150,6 +168,15 @@
+     unsigned char _pad_0x21d[0x1];                           // +0x21d
+     unsigned char _pad_0x21e[0x2];                           // +0x21e
+     unsigned char GlowToBackBufferVerts[0x60];               // +0x220 CTVertexColTex1[4]
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES
++private: void FinishWithDynamicTextures(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME
++private: void SetValuesFromEnvironmentTheme(); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE
++private: void ShowGlowTexture(); public:
++#endif
+ };
+ #pragma pack(pop)
+ 

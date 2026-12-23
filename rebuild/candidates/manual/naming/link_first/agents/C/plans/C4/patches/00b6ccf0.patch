@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
++++ b/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0.cpp
+@@ -1,13 +1,14 @@
+ // Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `m_begin` -> `BridgeVertexBuffer`.
+ #include "engine/CLandscapePatchTesselator.h"
++namespace std { template <class> class allocator; }
+ 
+ struct CBridgeVertexBufferResult {
+     unsigned char data[24];
+ };
+ 
+-struct CBridgeVertexBufferMethods {
+-    void SetSize(long size, CBridgeVertexBufferResult* result);
+-};
++class CTVertexLandscapeBackground; namespace std { template <class, class> class vector; template <> class vector<class CTVertexLandscapeBackground, class std::allocator<class CTVertexLandscapeBackground> > { public:
++    void resize(unsigned int size, class CTVertexLandscapeBackground const & result);
++}; } typedef std::vector<class CTVertexLandscapeBackground, class std::allocator<class CTVertexLandscapeBackground> > CBridgeVertexBufferMethods;
+ 
+ struct CLandscapePatchTesselator_Methods : CLandscapePatchTesselator {
+     void SetBridgeVertexBufferSize(long size);
+@@ -17,5 +18,5 @@
+ {
+     CBridgeVertexBufferResult result;
+     CBridgeVertexBufferMethods* buffer = (CBridgeVertexBufferMethods*)&this->BridgeVertexBuffer;
+-    buffer->SetSize(size, &result);
++    buffer->resize((unsigned int)(size), *(class CTVertexLandscapeBackground const*)(&result));
+ }

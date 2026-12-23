@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterManager_GetParticleStats_00aeb000.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterManager_GetParticleStats_00aeb000.cpp
+@@ -9,6 +9,7 @@
+ // an inline bool accessor (`return Sleeping;`): the zero-extended word, `shr edx,0Ah ; test dl,1` (testing the
+ // bitfield directly gives `test byte ptr [ecx+41h],4`); the stats pointer is cached in edi and EmittersSleeping
+ // bumped in memory (`inc dword ptr [edi+8]`).
++namespace NParticleEngine { class CParticleStats; }
+ class CIEngine;
+ struct CParticleStats;
+ 
+@@ -37,7 +38,7 @@
+     bool HasAllocatedDecals() const;                 // 0x00AED220
+     void ClearAllParticles(CIEngine* engine);        // 0x00AED140
+     void ClearAllDecals(CIEngine* engine);           // 0x00AED1E0
+-    void GetParticleStats(CParticleStats* stats);    // 0x00AED290
++    void GetParticleStats(class NParticleEngine::CParticleStats & stats);    // 0x00AED290
+ };
+ 
+ struct SCountBlock;
+@@ -122,6 +123,6 @@
+     for (CRetailList<CEmitterPointer>::iterator it = ActiveEmitters.Active.begin(); it != ActiveEmitters.Active.end(); ++it) {
+         if ((*it)->IsSleeping())
+             ++stats->EmittersSleeping;
+-        (*it)->GetParticleStats(stats);
++        (*it)->GetParticleStats(*(class NParticleEngine::CParticleStats*)(stats));
+     }
+ }
+\ No newline at end of file

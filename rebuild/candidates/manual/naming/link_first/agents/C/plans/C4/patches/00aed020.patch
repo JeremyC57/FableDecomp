@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetEmitterCost_00aed020.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetEmitterCost_00aed020.cpp
+@@ -10,9 +10,10 @@
+ // argument is loaded into ebp only on the non-empty path (shrink-wrapped push), the system pointer
+ // goes straight into ecx for the flag test and the call.
+ 
++namespace NParticleEngine { class CParticleSystemCost; }
+ struct CParticleSystemCost;
+ 
+-struct CParticleSystem {
++namespace NParticleEngine { struct CParticleSystem {
+     unsigned char _state[0x50];
+     bool          Initialised           : 1;                              // +0x50 bit 0
+     bool          Enabled               : 1;                              // +0x50 bit 1
+@@ -22,8 +23,8 @@
+     bool          Visible               : 1;                              // +0x50 bit 5
+     bool          StayWithEmitter       : 1;                              // +0x50 bit 6
+     bool          ScaleParticles        : 1;                              // +0x50 bit 7
+-    void GetSystemCost(CParticleSystemCost* cost);                        // 0x00AF3DC0
+-};
++    void GetSystemCost(class NParticleEngine::CParticleSystemCost & cost);                        // 0x00AF3DC0
++}; } using NParticleEngine::CParticleSystem;
+ 
+ struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
+     CParticleSystem* m_pObject;
+@@ -36,18 +37,18 @@
+     CParticleSystemPtr* m_end;
+ };
+ 
+-struct CParticleEmitter {
++namespace NParticleEngine { struct CParticleEmitter {
+     virtual void v00();
+     unsigned char            _base4[4];                                   // +0x04
+     CParticleSystemPtrVector ParticleSystems;                             // +0x08
+-    void GetEmitterCost(CParticleSystemCost* cost);
+-};
++    void GetEmitterCost(class NParticleEngine::CParticleSystemCost & cost);
++}; } using NParticleEngine::CParticleEmitter;
+ 
+-void CParticleEmitter::GetEmitterCost(CParticleSystemCost* cost)
+-{
++void CParticleEmitter::GetEmitterCost(class NParticleEngine::CParticleSystemCost & cost_)
++{ struct CParticleSystemCost * cost = &cost_;
+     for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
+         CParticleSystem* system = it->m_pObject;
+         if (system->Enabled)
+-            system->GetSystemCost(cost);
++            system->GetSystemCost(*(class NParticleEngine::CParticleSystemCost*)(cost));
+     }
+ }
+\ No newline at end of file

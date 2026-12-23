@@ -1,0 +1,80 @@
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -43,6 +43,9 @@
+ class CEngineStaticMapFileBlockManager;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++class CEngineCamera;
++#endif
+ class CLocalDetailCacheMap {
+ public:
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_DTOR_DECL
+@@ -199,6 +202,9 @@
+ #else
+     unsigned char                     CollectionTypePalette[0xc];  // +0x64 CObjectTypeCollectionPalette
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++public: void Render(class CEngineCamera const & camera, float distance);
++#endif
+ };
+ #pragma pack(pop)
+ 
+@@ -214,6 +220,9 @@
+ // Retail opt-in (Codex pass17): both PDB records prove the nested class, CMovableResource base, size76.
+ // Retail ctor00bddf30 and donor02e38120 prove the member layout and initialization.
+ #ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++class CEngineCamera;
++#endif
+ class CLocalDetailCacheMap::CQuadTreeElement : public CMovableResource {
+ public:
+     CQuadTreeElement(CLocalDetailCacheMap* map,long mapx,long mapy,long width,long height);
+@@ -243,18 +252,27 @@
+     bool RenderUpdateNeeded:1;
+     bool StaticContentsLoaded:1;
+     bool Loading:1;
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++public: void Render(class CEngineCamera const & camera, float distance);
++#endif
+ };
+ #endif
+ FABLE_STATIC_ASSERT_AT(77, sizeof(CLocalDetailCacheMap::CQuadTreeElement)==76);
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+ // Retail opt-in (wf15, row 0x00BDF100): Ego_r.pdb CObjectCacheGroupCollection (vptr +0, Next +4, BoundingSphere +8,
+ // MaxFadeDistance +0x18, PrimitiveTypeMask +0x1C, ...); retail is 0x38 bytes (no SourceObjectCount). Leading members only.
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++class CEngineCamera;
++#endif
+ class CLocalDetailCacheMap::CObjectCacheGroupCollection : public CMovableResource {
+ public:
+     CObjectCacheGroupCollection* Next;
+     C3DBoundingSphere BoundingSphere;
+     float MaxFadeDistance;
+     unsigned long PrimitiveTypeMask;
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++public: void Render(class CEngineCamera const & camera, float distance);
++#endif
+ };
+ #endif
+ #endif
+@@ -265,6 +283,9 @@
+ // absent (AllocVirtual(0x38) at 0x00BDE46C). Ctor ??0CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE@PAV1@J@Z (Ego_r 0x00A8F5C0,
+ // FableWin 0x02E36DE0: Map = map, CacheGroupIndex = index, the rest zero; expanded in retail 0x00BDE390, defined by the includer).
+ #pragma pack(push, 8)
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++class CEngineCamera;
++#endif
+ class CLocalDetailCacheMap::CObjectCacheGroupCollection : public CMovableResource {
+ public:
+     static void* __fastcall operator new(unsigned int size, CMovableResource* owner);
+@@ -288,6 +309,9 @@
+     unsigned short CacheGroupIndex;
+     bool RenderUpdateNeeded:1;
+     bool Loading:1;
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
++public: void Render(class CEngineCamera const & camera, float distance);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(184, sizeof(CLocalDetailCacheMap::CObjectCacheGroupCollection) == 0x38);

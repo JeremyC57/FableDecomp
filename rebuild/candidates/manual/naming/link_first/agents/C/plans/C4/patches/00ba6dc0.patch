@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_DrawImmediately_00ba6dc0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_DrawImmediately_00ba6dc0.cpp
+@@ -54,7 +54,8 @@
+ };
+ class CEngineInternalPrimitiveOcclusionBase : public CEngineInternalPrimitiveBase { };
+ class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveOcclusionBase { };
+-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
++class CEngineSubPrimitiveBase : public CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00BEB550
++   // PDB, 0x18 bytes
+ public:
+     unsigned long                 RenderFlags;      // +0x04
+     unsigned char                 Alpha;            // +0x08

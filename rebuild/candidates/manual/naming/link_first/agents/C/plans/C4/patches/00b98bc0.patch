@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_CEngineSubPrimitiveRepeatedStaticMesh_00b98bc0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_CEngineSubPrimitiveRepeatedStaticMesh_00b98bc0.cpp
+@@ -19,7 +19,8 @@
+     CBaseClassNonCopyable();                                  // 0x0099A2F0
+ };
+ 
+-struct __declspec(novtable) CEngineSubPrimitiveBase : CBaseClassNonCopyable {
++struct __declspec(novtable) CEngineSubPrimitiveBase : CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00BEB550
++
+     unsigned char _pad04[8];                  // +0x04..+0x0b
+     void*         m_pMesh;                    // +0x0c
+     long          m_count;                    // +0x10

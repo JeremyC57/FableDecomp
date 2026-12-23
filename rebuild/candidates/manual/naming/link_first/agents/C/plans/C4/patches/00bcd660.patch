@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+@@ -8,6 +8,8 @@
+ // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CEngineInternalPrimitiveBase (its engine header under the landed define
+ // block: the opt-in defines below, copied from the landed includer 00/b3/CEngineInternalPrimitiveBase_SetPosition_00b3aa50.cpp), replacing this row's stand-in `CEngineInternalPrimitiveBase`; CEngineInternalPrimitiveWeaponTrail stays the row's local
+ // retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+@@ -72,7 +74,7 @@
+     float CurrentTime;
+     float FallOffTime;
+ 
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
++
+     void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
+ };
+ 

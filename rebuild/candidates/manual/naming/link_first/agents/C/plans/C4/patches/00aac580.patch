@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
+@@ -13,7 +13,7 @@
+ 
+ #include "engine/C3DVector.h"
+ 
+-struct CSoundManagerLH {
++class CSoundManagerLH { public:
+     long GetNextEmitterID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID; return EmitterCounter++ (+0x50); naming wave 20)
+ };
+ 

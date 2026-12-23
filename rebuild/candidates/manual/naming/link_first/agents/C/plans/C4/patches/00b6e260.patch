@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderBackgroundList_00b6e260.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderBackgroundList_00b6e260.cpp
+@@ -25,7 +25,7 @@
+     SOcclusionQuery* Queries;                      // +0x4014
+     long             _pad4018;
+     unsigned long    QueryCount;                   // +0x401c
+-    long IsQueryVisible(unsigned long id, bool wait);   // 0x00B8D0B0
++    unsigned long GetResult(unsigned long id, bool wait);   // 0x00B8D0B0
+     unsigned long RenderOcclusionBox(const CMatrix3x4& box);     // 0x00B8D420 (Ego_r + FableWin QAEK)
+     void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
+     void EndOcclusionTest(unsigned long id);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
+@@ -73,7 +73,7 @@
+     for (CEngineWaterBackgroundSubPatch** it = list.begin(); it != list.end(); ++it) {
+         if (OcclusionEnabled) {
+             long id;
+-            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
++            if ((*it)->OcclusionID > 0 && !NEngineInternal::GPOcclusionManager->GetResult((*it)->OcclusionID, true)) {
+                 CEngineWaterBackgroundSubPatch* patch = *it;
+                 long y = patch->MapPos.Y;
+                 unsigned short h = patch->Height;
+--- a/rebuild/tests/00/b6/CEngineWaterRenderer_RenderBackgroundList_00b6e260_test.cpp
++++ b/rebuild/tests/00/b6/CEngineWaterRenderer_RenderBackgroundList_00b6e260_test.cpp
+@@ -32,7 +32,7 @@
+     SOcclusionQuery* Queries;                      // +0x4014
+     long             _pad4018;
+     unsigned long    QueryCount;                   // +0x401c
+-    long IsQueryVisible(unsigned long id, bool wait);   // 0x00B8D0B0
++    unsigned long GetResult(unsigned long id, bool wait);   // 0x00B8D0B0
+     long RenderOcclusionBox(const CMatrix3x4& box);     // 0x00B8D420
+     void BeginQuery();                             // 0x00B8D090
+     void EndQuery(long id);                        // 0x00B8D0A0
+@@ -80,7 +80,7 @@
+     for (CEngineWaterBackgroundSubPatch** it = list.First; it != list.Last; ++it) {
+         if (OcclusionEnabled) {
+             long id;
+-            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
++            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->GetResult((*it)->OcclusionID, true)) {
+                 CEngineWaterBackgroundSubPatch* patch = *it;
+                 long y = patch->MapPos.Y;
+                 unsigned short h = patch->Height;
+@@ -124,7 +124,8 @@
+ static long g_lastEnd;
+ static CMatrix3x4 g_box;
+ static long g_visible;          // IsQueryVisible result
+-long CEngineOcclusionManager::IsQueryVisible(unsigned long id, bool wait) { ++g_visTests; return wait ? g_visible : 0; }
++unsigned long CEngineOcclusionManager::GetResult(unsigned long id, bool wait)
++{ ++g_visTests; return wait ? g_visible : 0; }
+ long CEngineOcclusionManager::RenderOcclusionBox(const CMatrix3x4& box) { g_box = box; ++g_boxes; return 77; }
+ void CEngineOcclusionManager::BeginQuery() { ++g_begins; }
+ void CEngineOcclusionManager::EndQuery(long id) { ++g_ends; g_lastEnd = id; }

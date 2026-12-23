@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp
++++ b/rebuild/src/compiled/00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp
+@@ -4,34 +4,34 @@
+ // Shape: as the landed @ 0x004AD8D0 with the list at +4 (`lea esi,[edi+4]`). The chunk label is propagated; the class is named by address.
+ extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+ 
+-struct SEntryNode_00b98230 {                          // the list node: +4 the first entry link, +8 next, +0xc prev
++template <class> class CCountedPointer; class CEngineSceneMap; namespace std { template <class, class> struct pair; template <class> struct _Rb_tree_node; template <> struct _Rb_tree_node<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > {                          // the list node: +4 the first entry link, +8 next, +0xc prev
+     long             m_0;
+-    SEntryNode_00b98230* m_pFirst;                    // +0x04
+-    SEntryNode_00b98230* m_pNext;                     // +0x08
+-    SEntryNode_00b98230* m_pPrev;                     // +0x0c
+-};
++    _Rb_tree_node* m_pFirst;                    // +0x04
++    _Rb_tree_node* m_pNext;                     // +0x08
++    _Rb_tree_node* m_pPrev;                     // +0x0c
++}; } typedef std::_Rb_tree_node<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > SEntryNode_00b98230;
+ 
+-struct CRetailEntryList_00b98230 {                    // a retail list: head node and count; clear() erases from the head's first link and re-links the head
++template <class> class CCountedPointer; class CEngineSceneMap; namespace std { template <class, class> struct pair; template <class> struct _Select1st; template <class> struct less; template <class> class allocator; template <class, class, class, class, class> class _Rb_tree; template <> class _Rb_tree<long, struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> >, struct std::_Select1st<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > >, struct std::less<long>, class std::allocator<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > > { public:                    // a retail list: head node and count; clear() erases from the head's first link and re-links the head
+     SEntryNode_00b98230* m_pHead;                     // +0x00
+     long             m_count;                      // +0x04
+-    void EraseFrom(SEntryNode_00b98230* node);        // 0x00B97580
++    private: void _M_erase(SEntryNode_00b98230* node); public:        // 0x00B97580
+     void clear()
+     {
+         if (m_count) {
+-            EraseFrom(m_pHead->m_pFirst);
++            _M_erase(m_pHead->m_pFirst);
+             m_pHead->m_pNext = m_pHead;
+             m_pHead->m_pFirst = 0;
+             m_pHead->m_pPrev = m_pHead;
+             m_count = 0;
+         }
+     }
+-    ~CRetailEntryList_00b98230()
++    ~_Rb_tree()
+     {
+         clear();
+         if (m_pHead)
+             free(m_pHead);
+     }
+-};
++}; } typedef std::_Rb_tree<long, struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> >, struct std::_Select1st<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > >, struct std::less<long>, class std::allocator<struct std::pair<long const, class CCountedPointer<class CEngineSceneMap> > > > CRetailEntryList_00b98230;
+ 
+ struct CEntryListOwner_00b98230 {
+     long                      m_0;

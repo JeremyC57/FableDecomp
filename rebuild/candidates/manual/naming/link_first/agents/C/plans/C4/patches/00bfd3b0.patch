@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineWaterBackgroundSubPatch_OnPostRelocation_00bfd3b0.cpp
+@@ -10,7 +10,7 @@
+ #include "engine/CEngineWaterBackgroundSubPatch.h"
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, void* owner);   // 0x00BD9AB0
++    void SetVirtualBlockMovableResource(void* block, class CMovableResource * owner);   // 0x00BD9AB0
+ };
+ #include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+ 
+@@ -23,12 +23,12 @@
+     CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+     for (long i = 0; i < 4; ++i) {
+         if (BridgeIndexBuffers[i])
+-            memory->RebindBlockOwner(BridgeIndexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], (class CMovableResource *)(this));
+         if (BridgeVertexBuffers[i])
+-            memory->RebindBlockOwner(BridgeVertexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], (class CMovableResource *)(this));
+     }
+     if (IndexBuffer)
+-        memory->RebindBlockOwner(IndexBuffer, this);
++        memory->SetVirtualBlockMovableResource(IndexBuffer, (class CMovableResource *)(this));
+     if (VertexBuffer)
+-        memory->RebindBlockOwner(VertexBuffer, this);
++        memory->SetVirtualBlockMovableResource(VertexBuffer, (class CMovableResource *)(this));
+ }
+\ No newline at end of file

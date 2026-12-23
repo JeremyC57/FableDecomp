@@ -1,0 +1,65 @@
+--- a/rebuild/include/engine/CEngineCamera.h
++++ b/rebuild/include/engine/CEngineCamera.h
+@@ -10,6 +10,9 @@
+ #include "engine/C3DBoundingBox.h"
+ #endif
+ class CCamera;
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++struct CEngineCameraDesc;
++#endif
+ class CEngineCamera:public CEngineComponent {
+ public:
+ #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
+@@ -243,6 +246,9 @@
+  long CurrentDebugScriptElement;
+  bool DebugScriptRunning;
+  double DebugScriptElementStartTime;
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++public: CEngineCameraDesc& Desc();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(116, sizeof(CEngineCamera)==552);
+ #endif
+@@ -266,6 +272,9 @@
+ #include "engine/CEngineCameraDesc.h"
+ #endif
+ class CEngineInit;
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++struct CEngineCameraDesc;
++#endif
+ class CEngineCamera : public CEngineComponent {
+ public:
+     CEngineCamera(bool);
+@@ -333,6 +342,9 @@
+ #else
+ private:
+     unsigned char _pad_0xc[0x21c];              // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
++#endif
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++public: CEngineCameraDesc& Desc();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(176, sizeof(CEngineCamera) == 0x228);
+@@ -350,6 +362,9 @@
+ class CCamera;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++struct CEngineCameraDesc;
++#endif
+ class CEngineCamera {
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+@@ -387,6 +402,12 @@
+     bool          DebugScriptRunning;                        // +0x218
+     unsigned char _pad_0x219[0x7];                           // +0x219
+     double        DebugScriptElementStartTime;               // +0x220
++#ifdef FABLE_RETAIL_CENGINECAMERA_DESC
++public: CEngineCameraDesc& Desc();
++#endif
++#ifdef FABLE_RETAIL_CENGINECAMERA_REFRESHD3DTRANSFORMS
++public: void RefreshD3DTransforms();
++#endif
+ };
+ #pragma pack(pop)
+ 

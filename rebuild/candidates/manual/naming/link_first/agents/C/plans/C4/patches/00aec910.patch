@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/ae/std_list_T_00aec910_dtor_00aec910.cpp
++++ b/rebuild/src/compiled/00/ae/std_list_T_00aec910_dtor_00aec910.cpp
+@@ -4,10 +4,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEC910, 25 bytes.
+ 
+ extern "C" void __cdecl free(void*);
++template <class> class CCountedPointer; namespace NParticleEngine { class CParticleEmitter; }
+ namespace std {
+-struct list_T_00aec910 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CCountedPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CCountedPointer<class NParticleEngine::CParticleEmitter> > > { public: void clear(); }; typedef _List_base<class CCountedPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CCountedPointer<class NParticleEngine::CParticleEmitter> > > BaseOf_list_T_00aec910;   // 0x00AEC840 (_List_base::clear, out of line)
++struct list_T_00aec910 : public BaseOf_list_T_00aec910  {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00AEC840 (_List_base::clear, out of line)
++
+     ~list_T_00aec910();
+ };
+ }
+--- a/rebuild/tests/00/ae/std_list_T_00aec910_dtor_00aec910_test.cpp
++++ b/rebuild/tests/00/ae/std_list_T_00aec910_dtor_00aec910_test.cpp
+@@ -2,5 +2,6 @@
+ #include <cstdlib>
+ static int g_cleared = 0; static void* g_freed = 0;
+ static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_00aec910 { void* _M_node; void clear() { ++g_cleared; } ~list_T_00aec910() { clear(); if (_M_node) MyFree(_M_node); } }; }
++template <class> class CCountedPointer; namespace NParticleEngine { class CParticleEmitter; }
++namespace std { template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CCountedPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CCountedPointer<class NParticleEngine::CParticleEmitter> > > { public: void* _M_node; void clear() { ++g_cleared; } ~_List_base() { clear(); if (_M_node) MyFree(_M_node); } }; typedef _List_base<class CCountedPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CCountedPointer<class NParticleEngine::CParticleEmitter> > > list_T_00aec910; }
+ int main() { void* n = std::malloc(8); { std::list_T_00aec910 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_00aec910 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00aec910_TEST PASS\n" : "00aec910_TEST FAIL\n"); return ok ? 0 : 1; }

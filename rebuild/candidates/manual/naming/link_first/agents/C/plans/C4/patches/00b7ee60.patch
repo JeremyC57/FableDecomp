@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineWaterRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineWaterRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00B7EE60
++// Leaf: ??_GCEngineWaterRenderer@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00B71880 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?ScalarDeletingDestructor@CEngineWaterRenderer@@QAEPAXI@Z before.
++#include "../00/b7/CEngineWaterRenderer_CEngineWaterRenderer_00b71880.cpp"
+--- a/rebuild/tests/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60_test.cpp
++++ b/rebuild/tests/00/b7/CEngineWaterRenderer_scalardeletingdestructor_00b7ee60_test.cpp
+@@ -1,2 +1,2 @@
+ #include <stdio.h>
+-int main(void){ printf("PASS_00b7ee60\n"); return 0; }
+\ No newline at end of file
++int main(void){ printf("PASS_00b7ee60\n"); return 0; }

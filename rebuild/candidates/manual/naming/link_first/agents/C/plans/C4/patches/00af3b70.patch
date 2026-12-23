@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp
++++ b/rebuild/src/compiled/00/af/global_SortSElement1600af3b70_00af3b70.cpp
+@@ -11,13 +11,13 @@
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+ #include "fable_compiler.h"
+-struct SElement16 {
++class CCharString; namespace NParticleEngine { class CRegisteredPSCInfo; } namespace std { template <class, class> struct pair; template <> struct pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> {
+     unsigned char _body[0x10];
+-};
++}; } typedef std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SElement16;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -27,14 +27,14 @@
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_00af3aa0(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00AF3AA0
++namespace std { template <class _A0, class _A1, class _A2, class _A3> void __fastcall __introsort_loop(_A0, _A0, _A0, _A2, _A3); }   // 0x00AF3AA0
+ void __fastcall InsertionSort_00af3700(SElement16* first, SElement16* last, SCompare comp);   // 0x00AF3700
+-void __fastcall UnguardedInsertionSortAux_00af3240(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00AF3240
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __unguarded_insertion_sort_aux(_A0, _A0, _A0, _A2); }   // 0x00AF3240
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+ {
+     if (last - first > 16) {
+         InsertionSort_00af3700(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00af3240(first + 16, last, (SElement16*)0, comp);
++        std::__unguarded_insertion_sort_aux<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> *, struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> >(first + 16, last, (SElement16*)0, comp);
+     }
+     else
+         InsertionSort_00af3700(first, last, comp);
+@@ -42,7 +42,7 @@
+ void __fastcall Sort_SElement16_00af3b70(SElement16* first, SElement16* last, SCompare comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_00af3aa0(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
++        std::__introsort_loop<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> *, struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, int, class CKeyPairCompareLess<class CCharString, class NParticleEngine::CRegisteredPSCInfo> >(first, last, (SElement16*)0, (int)(Lg(last - first) * 2), comp);
+         FinalInsertionSort(first, last, comp);
+     }
+ }
+\ No newline at end of file

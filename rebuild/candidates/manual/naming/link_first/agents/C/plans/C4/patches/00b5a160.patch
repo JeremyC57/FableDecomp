@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
+@@ -5,6 +5,7 @@
+ // U at +0x10 and V at +0x14) at +0x48, so the UVs land at +0x58/+0x5c, +0x70/+0x74, +0x88/+0x8c, +0xa0/+0xa4.
+ // Shape: the size is copied as one 8-byte C2DCoordI local into the frame (both words loaded, then `fild` from the frame), `0.25f / (float)w` gives `fild ; fdivr`;
+ // the two offsets stay on the x87 stack and `1.0f + dv` / `du + 1.0f` are each computed once (CSE) and stored twice.
++#define FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS
+ #include "engine/CEngineScreenEffectColourFilter.h"
+ 
+ class C2DCoordI { public:
+@@ -27,11 +28,8 @@
+     float         U, V;                            // +0x10, +0x14
+ };
+ 
+-struct CEngineScreenEffectColourFilter_UpdateUVs : CEngineScreenEffectColourFilter {
+-    void UpdateUVs();
+-};
+ 
+-void CEngineScreenEffectColourFilter_UpdateUVs::UpdateUVs()
++void CEngineScreenEffectColourFilter::UpdateUVs()
+ {
+     C2DCoordI size = reinterpret_cast<CDisplayManager_01436e1c*>(NEngineInternal::GPDisplayManager)->m_backBufferSize;
+     float du = 0.25f / (float)size.X;

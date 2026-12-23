@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneMap_Initialise_00b949a0.cpp
+@@ -18,7 +18,7 @@
+ 
+ class CEngineSceneGrid { public:
+     unsigned char _body[0x20];
+-    CEngineSceneGrid(CEngineSceneGrid* levelUp);   // 0x00B93EB0
++    CEngineSceneGrid(unsigned long levelUp);   // 0x00B93EB0
+ };
+ 
+ class C2DBoxF { public: float MinX, MinY, MaxX, MaxY; };
+@@ -51,5 +51,5 @@
+     MaxLevels = maxLevels;
+     Area = area;
+     GridLevels.resize(1, CCountedPointer<CEngineSceneGrid>());
+-    GridLevels[0].Reset(new CEngineSceneGrid(0));
++    GridLevels[0].Reset(new CEngineSceneGrid((unsigned long)(0)));
+ }
+\ No newline at end of file

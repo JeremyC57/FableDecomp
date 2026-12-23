@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_CountSubChunksOfType_00aa7ea0.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_CountSubChunksOfType_00aa7ea0.cpp
+@@ -75,10 +75,10 @@
+     CChunkArray SubChunks;                          // +0x10
+     CChunkArray RegisteredSubChunkTypes;            // +0x1c
+     unsigned long CurrentChunkIndex;                // +0x28
+-    long CountSubChunksOfType(const char* type) const;
++    unsigned long CountSubChunksOfType(const char* type) const;
+ };
+ 
+-long CChunkedFileSuperChunk::CountSubChunksOfType(const char* type) const
++unsigned long CChunkedFileSuperChunk::CountSubChunksOfType(const char* type) const
+ {
+     long count = 0;
+     for (CChunkPointer* it = SubChunks.begin(); it != SubChunks.end(); ++it) {

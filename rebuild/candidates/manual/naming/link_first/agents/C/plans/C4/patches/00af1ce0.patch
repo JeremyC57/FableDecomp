@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/af/global_CopyParticleEmitterInfo00af1ce0_00af1ce0.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyParticleEmitterInfo00af1ce0_00af1ce0.cpp
+@@ -10,7 +10,7 @@
+ //   (last - first) / sizeof(T) (reciprocal multiply), counted down; an empty range returns the untouched result.
+ //   The implicit operator= runs the inlined intrusive pointer assignment (same-object skip; release through virtual
+ //   slot 1 when the count reaches zero and clear the slot; adopt + add a reference) and then the plain words.
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // empty tag, passed by const reference
++namespace std { struct random_access_iterator_tag { random_access_iterator_tag() { } }; } using std::random_access_iterator_tag;   // empty tag, passed by const reference
+ 
+ class CIVCountedPointeeBase { public:                  // intrusive pointee: vtable +0 (slot 1 deletes), reference count +4
+     virtual void Destroy(int flags);            // slot 0
+@@ -53,7 +53,8 @@
+ }
+ using NParticleEngine::CParticleEmitterInfo;
+ 
+-CParticleEmitterInfo* __fastcall Copy_ParticleEmitterInfo_00af1ce0(const CParticleEmitterInfo* first, const CParticleEmitterInfo* last, CParticleEmitterInfo* result, const random_access_iterator_tag&, int*)
++namespace std { template <class _A0, class _A1, class _A2> _A0 __fastcall __copy(_A0, _A0, _A0, struct std::random_access_iterator_tag const &, int *); }
++template <> NParticleEngine::CParticleEmitterInfo * __fastcall std::__copy<class NParticleEngine::CParticleEmitterInfo *, class NParticleEngine::CParticleEmitterInfo *, int >(class NParticleEngine::CParticleEmitterInfo * first, class NParticleEngine::CParticleEmitterInfo * last, class NParticleEngine::CParticleEmitterInfo * result, struct std::random_access_iterator_tag const & , int * )
+ {
+     for (int n = last - first; n > 0; --n) {
+         *result = *first;

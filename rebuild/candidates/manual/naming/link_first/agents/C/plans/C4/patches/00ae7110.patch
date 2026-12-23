@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/ae/global_InsertionSortSElement800ae7110_00ae7110.cpp
++++ b/rebuild/src/compiled/00/ae/global_InsertionSortSElement800ae7110_00ae7110.cpp
+@@ -8,21 +8,22 @@
+ // ++i) __linear_insert(first, i, T(*i), comp);` -- the value travels BY VALUE (copied into the
+ // argument area) with the 4-byte comparator functor. /Gr TU (`__fastcall`: first in ecx, last in
+ // edx, comp on the stack). The manifest label (`_Insertion_sort1`) is propagated. One of 9 bodies.
+-struct SElement8 {
++namespace std { template <class, class> struct pair; template <> struct pair<long, unsigned long> {
+     long m_00;
+     long m_04;
+-    SElement8(const SElement8& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
+-};
++    pair(const pair& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
++}; } typedef std::pair<long, unsigned long> SElement8;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++namespace std { template <class> struct less; template <> struct less<struct std::pair<long, unsigned long> > {                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; } typedef std::less<struct std::pair<long, unsigned long> > SCompare;
+ 
+-void __fastcall LinearInsert_00ae6760(SElement8* first, SElement8* last, SElement8 value, SCompare comp);   // 0x00AE6760
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __linear_insert(_A0, _A0, _A1, _A2); }   // 0x00AE6760
+ 
+-void __fastcall InsertionSort_SElement8_00ae7110(SElement8* first, SElement8* last, SCompare comp)
++namespace std { template <class _A0, class _A1> void __fastcall __insertion_sort(_A0, _A0, _A1); }
++template <> void __fastcall std::__insertion_sort<struct std::pair<long, unsigned long> *, struct std::less<struct std::pair<long, unsigned long> > >(struct std::pair<long, unsigned long> * first, struct std::pair<long, unsigned long> * last, struct std::less<struct std::pair<long, unsigned long> > comp)
+ {
+     if (first != last)
+         for (SElement8* i = first + 1; i != last; ++i)
+-            LinearInsert_00ae6760(first, i, SElement8(*i), comp);
++            std::__linear_insert<struct std::pair<long, unsigned long> *, struct std::pair<long, unsigned long>, struct std::less<struct std::pair<long, unsigned long> > >(first, i, SElement8(*i), comp);
+ }
+\ No newline at end of file

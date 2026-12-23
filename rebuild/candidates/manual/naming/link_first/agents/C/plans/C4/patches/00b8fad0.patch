@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_RegisterPrimitiveManager_00b8fad0.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveTypeInfo_RegisterPrimitiveManager_00b8fad0.cpp
+@@ -7,6 +7,8 @@
+ // Shape: a local STLport vector<long> (three zeroed words, stored after the argument push) filled by the virtual
+ // call; the indexed loop re-counts the vector after every store (`sub ; sar 2 ; jb`) and reads each element as
+ // `*(begin() + i)`; the vector's inline destructor frees a non-null buffer.
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTER
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER
+ #include "engine/CEnginePrimitiveTypeInfo.h"
+ 
+ extern "C" void __cdecl free(void* block);               // 0x00BFEA14
+@@ -32,11 +34,8 @@
+     virtual void GetSupportedTypes(CPrimitiveTypeVector& types);   // slot 2 (+0x08)
+ };
+ 
+-struct CEnginePrimitiveTypeInfo_Methods : CEnginePrimitiveTypeInfo {
+-    void RegisterPrimitiveManager(CEnginePrimitiveManager* manager);
+-};
+ 
+-void CEnginePrimitiveTypeInfo_Methods::RegisterPrimitiveManager(CEnginePrimitiveManager* manager)
++void CEnginePrimitiveTypeInfo::RegisterPrimitiveManager(CEnginePrimitiveManager* manager)
+ {
+     CPrimitiveTypeVector types;
+     manager->GetSupportedTypes(types);

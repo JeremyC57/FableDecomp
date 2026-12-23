@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/af/global_CopyPairPSCTypeComponentInstance00af6ed0_00af6ed0.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyPairPSCTypeComponentInstance00af6ed0_00af6ed0.cpp
+@@ -11,7 +11,7 @@
+ //   release the old block at zero (destroy function at +4 with the object in ecx, then operator delete 0x00BFE9BC),
+ //   adopt both words, add a reference.
+ //   Result rides in ecx and is re-read from its argument slot after the operator delete call.
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // empty tag, passed by const reference
++namespace std { struct random_access_iterator_tag { random_access_iterator_tag() { } }; } using std::random_access_iterator_tag;   // empty tag, passed by const reference
+ 
+ struct SCountBlock {                            // shared count block of CCountedPointer
+     long m_references;                          // +0
+@@ -55,12 +55,13 @@
+ };
+ }
+ 
+-struct PairPSCTypeComponentInstance {           // std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>
++namespace std { template <class, class> struct pair; template <> struct pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> {           // std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>
+     NParticleEngine::EPSCType           first;  // +0x00
+     NParticleEngine::CComponentInstance second; // +0x04
+-};
++}; } typedef std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> PairPSCTypeComponentInstance;
+ 
+-PairPSCTypeComponentInstance* __fastcall Copy_PairPSCTypeComponentInstance_00af6ed0(const PairPSCTypeComponentInstance* first, const PairPSCTypeComponentInstance* last, PairPSCTypeComponentInstance* result, const random_access_iterator_tag&, int*)
++namespace std { template <class _A0, class _A1, class _A2> _A0 __fastcall __copy(_A0, _A0, _A0, struct std::random_access_iterator_tag const &, int *); }
++template <> std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> * __fastcall std::__copy<struct std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> *, struct std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> *, int >(struct std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> * first, struct std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> * last, struct std::pair<enum NParticleEngine::EPSCType, class NParticleEngine::CComponentInstance> * result, struct std::random_access_iterator_tag const & , int * )
+ {
+     for (int n = last - first; n > 0; --n) {
+         *result = *first;

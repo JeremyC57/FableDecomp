@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/af/CParticleSystem_WriteBinary_00af4240.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_WriteBinary_00af4240.cpp
+@@ -60,7 +60,7 @@
+     CComponentInstance second;                        // +0x04
+ };
+ 
+-struct CParticleSystem {
++namespace NParticleEngine { struct CParticleSystem {
+     void*                     m_vtable;            // +0x00
+     void*                     PParentEmitter;      // +0x04
+     void*                     PEngine;             // +0x08
+@@ -87,10 +87,10 @@
+     float                     NormalisedTime;      // +0x5c
+     C3DVector                 Scale;               // +0x60
+     CCharString               Name;                // +0x6c
+-    void WriteBinary(CDataOutputStream& stream);
+-};
++    void WriteBinary(CDataOutputStream& stream) const;
++}; } using NParticleEngine::CParticleSystem;
+ 
+-void CParticleSystem::WriteBinary(CDataOutputStream& stream)
++void CParticleSystem::WriteBinary(CDataOutputStream& stream) const
+ {
+     stream.WriteNullTerminatedString(Name);
+     stream.WriteEBOOL(Enabled);

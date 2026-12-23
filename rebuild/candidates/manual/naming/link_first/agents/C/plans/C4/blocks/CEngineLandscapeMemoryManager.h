@@ -1,0 +1,43 @@
+// opt-in blocks for rebuild/include/engine/CEngineLandscapeMemoryManager.h (rows 00b3b1a0 00b3b4a0 00bd9ab0 00bd9ae0 00bd9b50 00bf8030); place: patches/HEADER_CEngineLandscapeMemoryManager.patch
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+class CMovableResource;
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
+class CMovableResource;
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
+public: void Defragment();
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+public: void SetVirtualBlockMovableResource(void * p0, class CMovableResource * p1);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
+public: void SetAlignedVirtualBlockMovableResource(void * p0, class CMovableResource * p1);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_FREE
+public: void Free(void* p);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+class CMovableResource;
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
+class CMovableResource;
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCVIRTUAL
+class CMovableResource;
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
+public: void Defragment();
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+public: void SetVirtualBlockMovableResource(void * p0, class CMovableResource * p1);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
+public: void SetAlignedVirtualBlockMovableResource(void * p0, class CMovableResource * p1);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCVIRTUAL
+public: void* AllocVirtual(long size, CMovableResource* owner);
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_FREE
+public: void Free(void* p);
+#endif

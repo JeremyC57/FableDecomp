@@ -1,0 +1,58 @@
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_AddObjectsToPrimitiveRenderer_00bfacc0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_AddObjectsToPrimitiveRenderer_00bfacc0.cpp
+@@ -78,10 +78,10 @@
+  unsigned long EnginePrimitiveFlags; long AlphaRef; float AlphaMipBias;
+  bool Persistent; unsigned long EPFFlags; unsigned char* WindDelayArray; float WindScaleFactor;
+ };
+-struct CAddPrimitiveDesc {
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc {
+  float BoundingSphere[4], BoundingBox[6]; float MaxScale; void* Mesh;
+  float FadeDist[2],FadeInStart,FadeInEnd; void* ObjectEnts; long ObjectCount,AlphaRef; bool Persistent;
+-};
++}; } using NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc;
+ struct CLocalDetailRenderer : CEnginePrimitiveRenderer {
+  CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc&); // 0x00B32F70
+  CEnginePrimitiveHandle AddRepeatedZSprite(const CAddPrimitiveDesc&); // 0x00B32FF0
+@@ -107,7 +107,7 @@
+  class CObject { public: float Matrix[12],Scale,BoundingSphere[4]; CEnginePrimitiveHandle PrimitiveHandle; ~CObject(); }; // 0x00BFBBF0
+  CObject* Objects; void* ZSpriteEntries; long ObjectCount; bool HasMeshPrimitiveHandles;
+  CEnginePrimitiveHandle ZSpriteHandle;
+- CAddPrimitiveDesc SetupPrimitiveDesc(); // 0x00BF9FA0
++ private: CAddPrimitiveDesc SetupPrimitiveDesc(); public: // 0x00BF9FA0
+  virtual void AddObjectsToPrimitiveRenderer();
+  virtual ~CLocalDetailPrimitiveMeshZSpriteBatch();
+  virtual void RelocateData(long,void*,void*,long); // 0x00BFA8A0
+--- a/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_AddObjectsToPrimitiveRenderer_00bfacc0_test.cpp
++++ b/rebuild/tests/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_AddObjectsToPrimitiveRenderer_00bfacc0_test.cpp
+@@ -497,10 +497,10 @@
+  unsigned long EnginePrimitiveFlags; long AlphaRef; float AlphaMipBias;
+  bool Persistent; unsigned long EPFFlags; unsigned char* WindDelayArray; float WindScaleFactor;
+ };
+-struct CAddPrimitiveDesc {
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc {
+  float BoundingSphere[4], BoundingBox[6]; float MaxScale; void* Mesh;
+  float FadeDist[2],FadeInStart,FadeInEnd; void* ObjectEnts; long ObjectCount,AlphaRef; bool Persistent;
+-};
++}; } using NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc;
+ struct CLocalDetailRenderer : CEnginePrimitiveRenderer {
+  CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc&); // 0x00B32F70
+  CEnginePrimitiveHandle AddRepeatedZSprite(const CAddPrimitiveDesc&); // 0x00B32FF0
+@@ -523,7 +523,7 @@
+  class CObject { public: float Matrix[12],Scale,BoundingSphere[4]; CEnginePrimitiveHandle PrimitiveHandle; ~CObject(); }; // 0x00BFBBF0
+  CObject* Objects; void* ZSpriteEntries; long ObjectCount; bool HasMeshPrimitiveHandles;
+  CEnginePrimitiveHandle ZSpriteHandle;
+- CAddPrimitiveDesc SetupPrimitiveDesc(); // 0x00BF9FA0
++ private: CAddPrimitiveDesc SetupPrimitiveDesc(); public: // 0x00BF9FA0
+  virtual void AddObjectsToPrimitiveRenderer();
+  virtual ~CLocalDetailPrimitiveMeshZSpriteBatch();
+  virtual void RelocateData(long,void*,void*,long); // 0x00BFA8A0
+@@ -599,7 +599,8 @@
+ CLocalDetailRenderer renderer;
+ CLocalDetailRenderer* g_PrimitiveRenderer=&renderer;
+ CAddMeshDesc CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc(){++setupCount;CAddMeshDesc d;d.WindDelayArray=WindDelayArray;d.VectorNormals=LandscapeNormalArray;d.SubSections=SubSections;d.ObjectMatricies=ObjectMatricies;d.ObjectOffsets=ObjectOffsets;d.ObjectCount=ObjectCount;return d;}
+-CAddPrimitiveDesc CLocalDetailPrimitiveMeshZSpriteBatch::SetupPrimitiveDesc(){++setupCount;CAddPrimitiveDesc d;d.ObjectCount=ObjectCount;d.ObjectEnts=ZSpriteEntries;return d;}
++CAddPrimitiveDesc CLocalDetailPrimitiveMeshZSpriteBatch::SetupPrimitiveDesc()
++{++setupCount;CAddPrimitiveDesc d;d.ObjectCount=ObjectCount;d.ObjectEnts=ZSpriteEntries;return d;}
+ CEnginePrimitiveHandle CLocalDetailRenderer::AddRepeatedStaticMesh(const CAddMeshDesc& d){seenMesh=d; CEnginePrimitiveHandle h;h.Data.Object=nextPrimitive;if(nextPrimitive)++nextPrimitive->IVRefCount;return h;}
+ CEnginePrimitiveHandle CLocalDetailRenderer::AddRepeatedZSprite(const CAddPrimitiveDesc& d){seenSprites=d; CEnginePrimitiveHandle h;h.Data.Object=nextPrimitive;if(nextPrimitive)++nextPrimitive->IVRefCount;return h;}
+ void CLocalDetailRenderer::UpdateRepeatedStaticMesh(CEnginePrimitiveHandle& h,const CAddMeshDesc& d){CHECK(h.Data.Object==0);++updateCount;seenMesh=d;}

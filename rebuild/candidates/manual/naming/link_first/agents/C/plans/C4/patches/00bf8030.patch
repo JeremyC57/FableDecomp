@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_ProcessBackgroundLoading_00bf8030.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_ProcessBackgroundLoading_00bf8030.cpp
+@@ -25,6 +25,9 @@
+ // FIX3 r4 (2026-12-10): callee spellings to the PDB: 0x00BF7B90 is ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
+ //   (Ego_r 00a3f490, FableWin 02de6c20; was ...AAVCDataInputStream...), and StartTreeLoadTask 0x00BF6530 / StartPatchLoadTask 0x00BF65B0 are
+ //   private (AAE) in both PDB name sets (Ego_r 00a3d800 / 00a3d880, FableWin 02de1c00 / 02de1f40; were public QAE). No code change.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCVIRTUAL
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_FREE
++#include "engine/CEngineLandscapeMemoryManager.h"
+ typedef unsigned int size_t;
+ double __fastcall GFGetFastSubFrameTimer();         // 0x009E1C70
+ enum LS_LOADING_STATUS { LS_NONE, LS_LOADED, LS_LOADING, LS_FAILED };
+@@ -41,11 +44,8 @@
+     const unsigned char* GetBlockData(long pos) const;   // 0x00BE04C0 Ego_r.pdb 0x00A41E20 + FableWin.pdb 0x02DF74B0 (NF131)
+ };
+ class CMovableResource;
+-struct CMovableResourcePool {
+-    void* Alloc(size_t size, CMovableResource* owner);   // 0x00BD9AF0
+-    void Free(void* p);                             // 0x00BD9B90
+-};
+-struct CEngineGlobal { unsigned char _pad[0x6b0]; CMovableResourcePool* Pool; };   // +0x6B0
++
++struct CEngineGlobal { unsigned char _pad[0x6b0]; CEngineLandscapeMemoryManager* Pool; };   // +0x6B0
+ extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
+ class CEngineLandscapeMap;
+ class CLandscapeBackgroundTreeNode;
+@@ -183,7 +183,7 @@
+             return LS_LOADED;
+         } else {
+             CMemoryDataInputStream stream(manager->GetBlockData(AsyncLoadTask->FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
+-            CLandscapeBackgroundSubNodeSplitBranch* branch = new (g_pEngine->Pool->Alloc(0x1d4, (CMovableResource*)this)) CLandscapeBackgroundSubNodeSplitBranch(Map, this, CreationFlags);
++            CLandscapeBackgroundSubNodeSplitBranch* branch = new (g_pEngine->Pool->AllocVirtual((long)(0x1d4), (CMovableResource*)this)) CLandscapeBackgroundSubNodeSplitBranch(Map, this, CreationFlags);
+             if (!branch) {
+                 if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+                 AsyncLoadTask = 0;

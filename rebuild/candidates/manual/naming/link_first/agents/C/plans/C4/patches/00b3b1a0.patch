@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0.cpp
+@@ -2,6 +2,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3B1A0, length 70 bytes.
+ // Callees: CHandleBasedMemoryPool::Defragment @ 0x00A02730 three times, the buffer owner's defragment @ 0x00BD9B50 (a tail jump; an empty `ret` in retail; the
+ // manifest label "$E2" is propagated). Shape: `pop esi` is scheduled before the third pool's `je`; the global is tested through eax.
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
++#include "engine/CEngineLandscapeMemoryManager.h"
+ class CHandleBasedMemoryPool { public:
+     void Defragment();                             // 0x00A02730
+ };
+@@ -12,9 +14,7 @@
+ };
+ extern CEngineGlobal_01436ea8* g_pEngine_01436ea8;   // 0x01436EA8
+ 
+-struct CBufferOwner_00bd9b50 {
+-    void Defragment();                             // 0x00BD9B50 (an empty `ret` in retail)
+-};
++
+ 
+ class CEngineResourceManager { public:
+     unsigned char           _pad[0x8f0];
+@@ -35,5 +35,5 @@
+     if (m_pPoolC)
+         m_pPoolC->Defragment();
+     if (g_pEngine_01436ea8)
+-        ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment();
++        ((CEngineLandscapeMemoryManager*)g_pEngine_01436ea8->m_pBuffers)->Defragment();
+ }
+\ No newline at end of file
+--- a/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp
++++ b/rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp
+@@ -2,9 +2,9 @@
+ static int g_defrag = 0, g_owner = 0;
+ class CHandleBasedMemoryPool { public: void Defragment() { ++g_defrag; } };
+ struct CEngineGlobal_01436ea8 { unsigned char _pad[0x6b0]; void* m_pBuffers; }; static CEngineGlobal_01436ea8 g_eng; static CEngineGlobal_01436ea8* g_pEngine_01436ea8 = &g_eng;
+-struct CBufferOwner_00bd9b50 { void Defragment() { ++g_owner; } }; static CBufferOwner_00bd9b50 g_bo;
++struct CEngineLandscapeMemoryManager { void Defragment() { ++g_owner; } }; static CEngineLandscapeMemoryManager g_bo;
+ class CEngineResourceManager { public: unsigned char _pad[0x8f0]; CHandleBasedMemoryPool* m_pPoolA; unsigned char _pad8f4[4]; CHandleBasedMemoryPool* m_pPoolB; unsigned char _pad8fc[4]; CHandleBasedMemoryPool* m_pPoolC;
+-    void DefragmentBuffers() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (g_pEngine_01436ea8) ((CBufferOwner_00bd9b50*)g_pEngine_01436ea8->m_pBuffers)->Defragment(); } };
++    void DefragmentBuffers() { if (m_pPoolA) m_pPoolA->Defragment(); if (m_pPoolB) m_pPoolB->Defragment(); if (m_pPoolC) m_pPoolC->Defragment(); if (g_pEngine_01436ea8) ((CEngineLandscapeMemoryManager*)g_pEngine_01436ea8->m_pBuffers)->Defragment(); } };
+ int main() {
+     CEngineResourceManager* m = (CEngineResourceManager*)new char[sizeof(CEngineResourceManager)]; CHandleBasedMemoryPool p; m->m_pPoolA = &p; m->m_pPoolB = 0; m->m_pPoolC = &p; g_eng.m_pBuffers = &g_bo;
+     m->DefragmentBuffers(); if (g_defrag != 2 || g_owner != 1) { std::printf("00b3b1a0_TEST FAIL\n"); return 1; }

@@ -1,0 +1,60 @@
+--- a/rebuild/include/engine/CEngineWeatherRenderer.h
++++ b/rebuild/include/engine/CEngineWeatherRenderer.h
+@@ -39,6 +39,9 @@
+ #include "engine/CWeatherMask.h"
+ class CEngineComponentRenderParams;
+ #endif
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++struct CEngineWeatherSettingsView;
+ #endif
+ class CEngineWeatherRenderer : public CEngineComponent {
+ public:
+@@ -120,6 +123,9 @@
+ private:
+     unsigned char _pad_0xc[0x12f0];             // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
+ #endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++public: CEngineWeatherSettingsView& GetSettings();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(99, sizeof(CEngineWeatherRenderer) == 0x12fc);
+ #else // generated flattened Ego_r layout (the landed default, unchanged)
+@@ -134,6 +140,18 @@
+ class CVolumeTexture;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++struct CEngineWeatherSettingsView;
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAINBOX
++class C3DVector;
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOWBOX
++class C3DVector;
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST
++class CEngineComponentRenderParams;
++#endif
+ class CEngineWeatherRenderer {
+ public:
+     void*           __vftable;                               // +0x00 vptr, or first dword of a flattened base subobject
+@@ -192,6 +210,18 @@
+     void OverrideRain(float strength);                       // 0x00B50EE0
+     void OverrideSnow(float strength);                       // 0x00B50F40
+ #endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++public: CEngineWeatherSettingsView& GetSettings();
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAINBOX
++private: void RenderRainBox(const C3DVector& boxPos); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOWBOX
++private: void RenderSnowBox(const C3DVector& boxPos); public:
++#endif
++#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST
++private: void RenderMist(const CEngineComponentRenderParams& params); public:
++#endif
+ };
+ #pragma pack(pop)
+ 

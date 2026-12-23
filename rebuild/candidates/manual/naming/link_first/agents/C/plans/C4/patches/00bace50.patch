@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ba/CEngineSubPrimitive2DSprite_CEngineSubPrimitive2DSprite_00bace50.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineSubPrimitive2DSprite_CEngineSubPrimitive2DSprite_00bace50.cpp
+@@ -14,7 +14,8 @@
+ class CEngineInternalPrimitiveBase { };
+ class CEngineInternalPrimitive2DSprite : public CEngineInternalPrimitiveBase { };   // RTTI: base at offset 0
+ class CEnginePrimitiveManager;
+-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
++class CEngineSubPrimitiveBase : public CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00BEB550
++   // Ego_r.pdb, 0x18 bytes
+ public:
+     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+     unsigned long RenderFlags;                           // +0x04

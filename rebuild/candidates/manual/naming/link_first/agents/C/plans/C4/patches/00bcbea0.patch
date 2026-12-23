@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp
+@@ -46,14 +46,14 @@
+     ~CEngineDynamic3DResourceManager() { }
+ };
+ 
+-struct __declspec(novtable) CEnginePrimitiveManagerTrailsBase_00bcbea0 : CBaseClassNonCopyable {
++struct __declspec(novtable) CEnginePrimitiveManagerSpriteTrails : CBaseClassNonCopyable {
+     long                           m_type;         // +0x04
+     bool                           m_enabled;      // +0x08
+     CVertexShader                  m_vertexShader; // +0x0c
+     CEngineDynamic3DResourceManager m_resources;   // +0x14
+-    ~CEnginePrimitiveManagerTrailsBase_00bcbea0();
++    ~CEnginePrimitiveManagerSpriteTrails();
+ };
+ 
+-CEnginePrimitiveManagerTrailsBase_00bcbea0::~CEnginePrimitiveManagerTrailsBase_00bcbea0()
++CEnginePrimitiveManagerSpriteTrails::~CEnginePrimitiveManagerSpriteTrails()
+ {
+ }
+\ No newline at end of file

@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b2/CEngineCamera_RefreshD3DTransforms_00b2fc50.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineCamera_RefreshD3DTransforms_00b2fc50.cpp
+@@ -11,6 +11,9 @@
+ //   SetVWindow spelt SetViewportFloat).
+ // B1 (kit B_CAMPOS_1): the callee 0x00988320 is CShaderRenderManager::SetCameraPos(const C3DVector&) (PDB; it stores CameraPos +0x380 with
+ //   UPDATE_FLAG_CAMERA_POS), not SetFogColour (0x009886C0); the call now binds that spelling. The code is unchanged (LEAFEQ).
++#define FABLE_RETAIL_CENGINECAMERA_CAMERASTATE
++#define FABLE_RETAIL_CENGINECAMERA_DESC
++#define FABLE_RETAIL_CENGINECAMERA_REFRESHD3DTRANSFORMS
+ #define FABLE_RETAIL_CRENDERMANAGERCORE_SETVIEWTRANSFORM
+ #define FABLE_RETAIL_CRENDERMANAGERCORE_SETPERSPECTIVETRANSFORM
+ #include "engine/CRenderManager.h"
+@@ -39,8 +42,8 @@
+ };
+ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
+ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; } // 01436E14
+-struct CEngineCamera_Methods : CEngineCamera { CEngineCameraDesc& Desc() { return *reinterpret_cast<CEngineCameraDesc*>(CameraDesc); } void RefreshD3DTransforms(); };
+-void CEngineCamera_Methods::RefreshD3DTransforms() {
++inline CEngineCameraDesc& CEngineCamera::Desc() { return *reinterpret_cast<CEngineCameraDesc*>(CameraDesc); }
++void CEngineCamera::RefreshD3DTransforms() {
+  { C2DBoxF viewport; GFABoxToVBox(Desc().Window,viewport); NEngineInternal::GPRenderManager->SetVWindow(viewport); }
+  NEngineInternal::GPRenderManager->SetViewTransform(*reinterpret_cast<CMatrix3x4*>(ViewTransform));
+  NEngineInternal::GPRenderManager->SetPerspectiveTransform(Desc().NearZPlane,Desc().FarZPlane,Desc().ZBufferStart,Desc().ZBufferEnd);

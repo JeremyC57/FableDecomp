@@ -1,0 +1,47 @@
+--- a/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h
++++ b/rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h
+@@ -119,6 +119,15 @@
+     virtual void OnReleaseDefaultPoolResources();                     // 0x00B86970
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE
++public: unsigned char IsActive() const;
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING
++public: bool BeginDisplacementRendering();
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
++private: void ShowDisplacementTexture(); public:
++#endif
+ };
+ #else
+ class CEngineScreenEffectDisplacementRenderer : public CEngineComponent {
+@@ -133,6 +142,15 @@
+ #endif
+ private:
+     unsigned char _pad_0xc[0x1a0];              // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE
++public: unsigned char IsActive() const;
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING
++public: bool BeginDisplacementRendering();
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
++private: void ShowDisplacementTexture(); public:
++#endif
+ };
+ #endif
+ FABLE_STATIC_ASSERT_AT(75, sizeof(CEngineScreenEffectDisplacementRenderer) == 0x1ac);
+@@ -210,6 +228,12 @@
+     unsigned char DisplacementToBackBufferVerts[0x60];       // +0x148 CTVertexColTex1[4]
+     bool          EnableDisplacementTextureView;             // +0x1a8
+     unsigned char _pad_0x1a9[0x3];                           // +0x1a9
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE
++public: unsigned char IsActive() const;
++#endif
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
++private: void ShowDisplacementTexture(); public:
++#endif
+ };
+ #pragma pack(pop)
+ 

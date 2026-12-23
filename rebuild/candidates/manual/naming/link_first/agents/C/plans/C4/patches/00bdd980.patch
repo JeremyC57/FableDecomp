@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp
++++ b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdd980.cpp
+@@ -5,7 +5,7 @@
+ // Model as a real (non-virtual) member method so the compiler emits ecx=this,
+ // arg pushed, edx untouched — matching retail's `mov ecx,[esp+8]; push eax; call`.
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseBlock(void* arg);
++    void ReleaseRequest(long arg);
+ };
+ 
+ struct CObjectCacheGroupCollection {
+@@ -24,7 +24,7 @@
+ {
+     (void)edx_dummy;
+     if (self->flags & 2) {
+-        mgr->ReleaseBlock(self->field_28);
++        mgr->ReleaseRequest((long)(self->field_28));
+         self->flags &= (unsigned char)0xfd;
+     }
+ }
+\ No newline at end of file

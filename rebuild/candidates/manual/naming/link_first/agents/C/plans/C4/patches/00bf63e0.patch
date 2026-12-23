@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundLoadTask_CLandscapeBackgroundLoadTask_00bf63e0.cpp
+@@ -5,7 +5,7 @@
+     virtual ~CRequestOwner_00bf63e0();
+ };
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);            // 0x00BE0400
++    void ReleaseRequest(long request);            // 0x00BE0400
+ };
+ struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable
+     CRequestOwner_00bf63e0*             m_pOwner;      // +0x00
+@@ -23,5 +23,5 @@
+     if (m_pOwner)
+         delete m_pOwner;
+     if (m_requested)
+-        m_pManager->ReleaseRequest(m_pRequest);
++        m_pManager->ReleaseRequest((long)(m_pRequest));
+ }
+\ No newline at end of file

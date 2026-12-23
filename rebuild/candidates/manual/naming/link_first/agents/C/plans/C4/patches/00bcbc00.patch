@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveSpriteTrail_Update_00bcbc00.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveSpriteTrail_Update_00bcbc00.cpp
+@@ -16,6 +16,8 @@
+ //   size reads `trail.Trail.size() + points.size()` through a named vector reference (places `lea edi` inside the list walk);
+ //   resize(n, x) takes x by const reference over an uninitialised temporary; the list entry converts through a ctor that
+ //   assigns component-wise (a member-init C3DVector copy adds a `lea`).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // the polymorphic PDB base (its Update slot), PLAN3 S2_E2W
+ #include "engine/CEngineInternalPrimitiveBase.h"
+ 
+@@ -119,7 +121,6 @@
+     long               BlendOp;                    // +0x7c
+     long               BlendMode;                  // +0x80
+     CMatrix3x4         WorldMat;                   // +0x84
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);   // 0x00B8FD40
+     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
+ };
+ 

@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_scalardeletingdestructor_00bc99e0.cpp
+@@ -1,13 +1,13 @@
+ class CEnginePrimitiveManagerLines { public:
+-    void* vftable;
++    virtual ~CEnginePrimitiveManagerLines();
+ };
+ 
+-void __fastcall CEnginePrimitiveManagerLines_dtor(CEnginePrimitiveManagerLines* lines);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEnginePrimitiveManagerLines_scalar_deleting_destructor(CEnginePrimitiveManagerLines* lines, int edx_unused, unsigned int flags)
+ {
+-    CEnginePrimitiveManagerLines_dtor(lines);
++    lines->CEnginePrimitiveManagerLines::~CEnginePrimitiveManagerLines();
+     if (flags & 1)
+         operator delete(lines);
+     return lines;

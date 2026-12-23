@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/b9/CEngineScene_AddPrimitive_00b94d30.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_AddPrimitive_00b94d30.cpp
+@@ -58,11 +58,11 @@
+     long                          PersistentCount;          // +0x3c
+     long                          NonPersistentCount;       // +0x40
+     CEngineSceneMap& GetMapAt(const C2DVector& position);   // 0x00B94BF0
+-    void AddPrimitive(CEngineInternalPrimitiveBase* primitive, unsigned long flags);
++    void AddPrimitive(class CEngineInternalPrimitiveBase & primitive, unsigned long flags);
+ };
+ 
+-void CEngineScene::AddPrimitive(CEngineInternalPrimitiveBase* primitive, unsigned long flags)
+-{
++void CEngineScene::AddPrimitive(class CEngineInternalPrimitiveBase & primitive_, unsigned long flags)
++{ class CEngineInternalPrimitiveBase * primitive = &primitive_;
+     unsigned long layerMask = primitive->RenderLayerMask;
+     C3DBoundingBox box;
+     if (!primitive->NonPersistent && primitive->Enable && (flags & 0x4001) == 1 && primitive->GetBoundingBoxWorldSpace(box)) {

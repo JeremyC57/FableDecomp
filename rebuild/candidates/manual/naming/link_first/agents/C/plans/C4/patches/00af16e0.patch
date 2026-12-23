@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
+@@ -24,13 +24,13 @@
+ 
+ } // namespace NParticleEngine
+ 
+-struct CParticleEmitterInfoArray {                                        // retail CArray<CParticleEmitterInfo> (12 bytes)
++namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class NParticleEngine::CParticleEmitterInfo, class std::allocator<class NParticleEngine::CParticleEmitterInfo> > { public:                                        // retail CArray<CParticleEmitterInfo> (12 bytes)
+     NParticleEngine::CParticleEmitterInfo* m_pData;
+     long                                   m_size;
+     long                                   m_capacity;
+-    void Resize(unsigned long count, const NParticleEngine::CParticleEmitterInfo& value);   // 0x00AF2170
++    void resize(unsigned int count, const NParticleEngine::CParticleEmitterInfo& value);   // 0x00AF2170
+     NParticleEngine::CParticleEmitterInfo& operator[](unsigned long i) { return m_pData[i]; }
+-};
++}; } typedef std::vector<class NParticleEngine::CParticleEmitterInfo, class std::allocator<class NParticleEngine::CParticleEmitterInfo> > CParticleEmitterInfoArray;
+ 
+ struct CParticleDataBank {
+     virtual void v00();
+@@ -41,7 +41,7 @@
+ 
+ void CParticleDataBank::NotifyBankSize(unsigned long count, void* typeCounts)
+ {
+-    ParticleEmitters.Resize(count, NParticleEngine::CParticleEmitterInfo());
++    ParticleEmitters.resize((unsigned int)(count), NParticleEngine::CParticleEmitterInfo());
+     for (unsigned long i = 0; i < count; ++i) {
+         NParticleEngine::CParticleEmitterInfo& info = ParticleEmitters[i];
+         info.Index = i;

@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
+@@ -51,34 +51,34 @@
+     }
+ };
+ 
+-struct SVertexBufferTreeNode {                           // STLport _Rb_tree_node: colour, parent, left, right, value
++template <class> class CCountedPointer; class CVertexBufferWin32; namespace std { template <class, class> struct pair; template <class> struct _Rb_tree_node; template <> struct _Rb_tree_node<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > > {                           // STLport _Rb_tree_node: colour, parent, left, right, value
+     long                   m_colour;
+-    SVertexBufferTreeNode* m_parent;
+-    SVertexBufferTreeNode* m_left;
+-    SVertexBufferTreeNode* m_right;
+-};
+-struct CVertexBufferMap {                                // STLport map<unsigned long, CCountedPointer<CVertexBufferWin32>>
++    _Rb_tree_node* m_parent;
++    _Rb_tree_node* m_left;
++    _Rb_tree_node* m_right;
++}; } typedef std::_Rb_tree_node<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > > SVertexBufferTreeNode;
++template <class> class CCountedPointer; class CVertexBufferWin32; namespace std { template <class, class> struct pair; template <class> struct _Select1st; template <class> struct less; template <class> class allocator; template <class, class, class, class, class> class _Rb_tree; template <> class _Rb_tree<unsigned long, struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> >, struct std::_Select1st<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > >, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > > > { public:                                // STLport map<unsigned long, CCountedPointer<CVertexBufferWin32>>
+     SVertexBufferTreeNode* m_header;                     // +0x00
+     unsigned long          m_nodeCount;                  // +0x04
+     unsigned char          m_compare;                    // +0x08
+-    void Erase(SVertexBufferTreeNode* node);             // 0x00BCE4B0
++    private: void _M_erase(SVertexBufferTreeNode* node); public:             // 0x00BCE4B0
+     void clear()
+     {
+         if (m_nodeCount != 0) {
+-            Erase(m_header->m_parent);
++            _M_erase(m_header->m_parent);
+             m_header->m_left = m_header;
+             m_header->m_parent = 0;
+             m_header->m_right = m_header;
+             m_nodeCount = 0;
+         }
+     }
+-    ~CVertexBufferMap()
++    ~_Rb_tree()
+     {
+         clear();
+         if (m_header)
+             free(m_header);
+     }
+-};
++}; } typedef std::_Rb_tree<unsigned long, struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> >, struct std::_Select1st<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > >, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, class CCountedPointer<class CVertexBufferWin32> > > > CVertexBufferMap;
+ 
+ class CEnginePrimitiveManagerFlareSprites : public CEnginePrimitiveManager {   // vtable 0x012A6C18
+ public:

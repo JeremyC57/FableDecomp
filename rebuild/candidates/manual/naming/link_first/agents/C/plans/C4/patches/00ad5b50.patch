@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/ad/STL_insertionsort_00ad5b50.cpp
++++ b/rebuild/src/compiled/00/ad/STL_insertionsort_00ad5b50.cpp
+@@ -10,19 +10,19 @@
+ // Shape: the element is a POD of two dwords, so the by-value copy is two plain pushes (`push [i+4] ; push [i]`), the
+ // comparator dword is loaded once into ebp and pushed each iteration. The callee-saved pushes are shrink-wrapped behind
+ // the two early exits (VC7.1 RTM does this on its own for this loop).
+-struct SKeyPair8 {                        // std::pair<long, long>
++namespace QuadricOptimiserInternals { struct COptimisedVertex { class CGroup; }; class COptimisedVertex::CGroup { public:                        // std::pair<long, long>
+     long first;                           // +0x00 sort key
+     long second;                          // +0x04
+-};
++}; } typedef QuadricOptimiserInternals::COptimisedVertex::CGroup CGroup;
+ 
+-typedef bool (__fastcall* PFNKeyPairLess)(const SKeyPair8& a, const SKeyPair8& b);
++typedef bool (__fastcall* PFNKeyPairLess)(const CGroup& a, const CGroup& b);
+ 
+-void __fastcall __linear_insert(SKeyPair8* first, SKeyPair8* last, SKeyPair8 value, PFNKeyPairLess comp);   // 0x00AD4880
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __linear_insert(_A0, _A0, _A1, _A2); }   // 0x00AD4880
+ 
+-void __fastcall __insertion_sort(SKeyPair8* first, SKeyPair8* last, PFNKeyPairLess comp)
++void __fastcall __insertion_sort(CGroup* first, CGroup* last, PFNKeyPairLess comp)
+ {
+     if (first == last)
+         return;
+-    for (SKeyPair8* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
++    for (CGroup* i = first + 1; i != last; ++i)
++        std::__linear_insert<class QuadricOptimiserInternals::COptimisedVertex::CGroup *, class QuadricOptimiserInternals::COptimisedVertex::CGroup, bool (__fastcall *)(class QuadricOptimiserInternals::COptimisedVertex::CGroup const &, class QuadricOptimiserInternals::COptimisedVertex::CGroup const &) >(first, i, *i, comp);
+ }
+\ No newline at end of file

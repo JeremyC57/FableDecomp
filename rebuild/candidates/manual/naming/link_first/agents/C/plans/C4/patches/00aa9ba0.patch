@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileHelperPointChunk_ReadFromFile_00aa9ba0.cpp
+@@ -55,7 +55,7 @@
+ class CChunkedFileSuperChunk { public:
+     virtual void v0();
+     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
+-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
++    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+ };
+ 
+ #include "engine/C3DVector.h"

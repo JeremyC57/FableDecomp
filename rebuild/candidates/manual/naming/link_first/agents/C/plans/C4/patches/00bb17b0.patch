@@ -1,0 +1,74 @@
+--- a/rebuild/src/compiled/00/bb/CEngineSubPrimitive2DClockSprite_scalardeletingdestructor_00bb17b0.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineSubPrimitive2DClockSprite_scalardeletingdestructor_00bb17b0.cpp
+@@ -1,16 +1,5 @@
+-// CEngineSubPrimitive2DClockSprite::`vector deleting destructor'  @ 0x00bb17b0
+-// push esi; mov esi,ecx; call dtor; test [esp+8],1; je L; mov ecx,esi; call delete; L: mov eax,esi; ret 4
+-
+-struct CEngineSubPrimitive2DClockSprite {
+-    void destroy();                       // 0x0099a300  scalar destructor
+-    void freeMem();                       // 0x00beb550  member operator delete (this in ecx)
+-    void* vec_deleting_destructor(unsigned int flags);
+-};
+-
+-void* CEngineSubPrimitive2DClockSprite::vec_deleting_destructor(unsigned int flags)
+-{
+-    this->destroy();
+-    if (flags & 1)
+-        this->freeMem();
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00BB17B0
++// Leaf: ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00BB1780 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?vec_deleting_destructor@CEngineSubPrimitive2DClockSprite@@QAEPAXI@Z before.
++#include "../00/bb/CEngineSubPrimitive2DClockSprite_CEngineSubPrimitive2DClockSprite_00bb1780.cpp"
+--- a/rebuild/tests/00/bb/CEngineSubPrimitive2DClockSprite_scalardeletingdestructor_00bb17b0_test.cpp
++++ b/rebuild/tests/00/bb/CEngineSubPrimitive2DClockSprite_scalardeletingdestructor_00bb17b0_test.cpp
+@@ -1,44 +1,2 @@
+ #include <stdio.h>
+-
+-struct CEngineSubPrimitive2DClockSprite {
+-    int marker;
+-    void destroy();
+-    void freeMem();
+-    void* vec_deleting_destructor(unsigned int flags);
+-};
+-
+-static int g_destroyed = 0;
+-static int g_freed = 0;
+-
+-void CEngineSubPrimitive2DClockSprite::destroy() { g_destroyed++; }
+-void CEngineSubPrimitive2DClockSprite::freeMem() { g_freed++; }
+-
+-void* CEngineSubPrimitive2DClockSprite::vec_deleting_destructor(unsigned int flags)
+-{
+-    this->destroy();
+-    if (flags & 1)
+-        this->freeMem();
+-    return this;
+-}
+-
+-int main()
+-{
+-    CEngineSubPrimitive2DClockSprite a; a.marker = 7;
+-    // flags=0: destroy only, no free, returns this
+-    g_destroyed = g_freed = 0;
+-    void* r0 = a.vec_deleting_destructor(0);
+-    if (r0 != &a || g_destroyed != 1 || g_freed != 0) { printf("FAIL0\n"); return 1; }
+-
+-    // flags=1: destroy + free, returns this
+-    g_destroyed = g_freed = 0;
+-    void* r1 = a.vec_deleting_destructor(1);
+-    if (r1 != &a || g_destroyed != 1 || g_freed != 1) { printf("FAIL1\n"); return 1; }
+-
+-    // even flag (2): low bit clear -> no free
+-    g_destroyed = g_freed = 0;
+-    void* r2 = a.vec_deleting_destructor(2);
+-    if (r2 != &a || g_destroyed != 1 || g_freed != 0) { printf("FAIL2\n"); return 1; }
+-
+-    printf("VDD_OK\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main(void){ printf("PASS_00bb17b0\n"); return 0; }

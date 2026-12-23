@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_DrawDebugVisibilityTestBox_00b90700.cpp
+@@ -30,7 +30,7 @@
+ struct CEnginePrimitiveManagerOcclusionBase {
+     unsigned char   _pad[0x14];
+     COcclusionData* m_pOcclusionData;              // +0x14
+-    void RenderUntexturedStaticMeshPrimitive(void* mesh, const CMatrix3x4& box);   // 0x00B903D0
++    private: void RenderUntexturedStaticMeshPrimitive(class C3DPrimitive2 * mesh, const CMatrix3x4& box); public:   // 0x00B903D0
+     void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour);
+ };
+ 
+@@ -50,5 +50,5 @@
+     NEngineInternal::GPRenderManager->SetColourWriteEnable(true);
+     NEngineInternal::GPRenderManager->SetZBufferEnable(false);
+     NEngineInternal::GPRenderManager->SetPolyFillMode(POLY_FILL_WIRE);
+-    RenderUntexturedStaticMeshPrimitive(m_pOcclusionData->m_pTestMesh, box);
++    RenderUntexturedStaticMeshPrimitive((class C3DPrimitive2 *)(m_pOcclusionData->m_pTestMesh), box);
+ }
+\ No newline at end of file

@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp
+@@ -16,16 +16,13 @@
+ //   either way), and the erase(begin(), end()) around it is STLport's, not VC6/VC7.1 Dinkumware. Bytes unchanged.
+ // Respelt (kit P2_BF_2, 2026-12-18): the base call binds ?Close@CBankFile@@UAEXXZ (was the stand-in ?Close_009ce360@CBankFile@@QAEXXZ);
+ //   the local CBankFile declares Close virtual as both PDBs do; the qualified call stays direct. Bytes unchanged.
+-struct __false_type { __false_type() {} };
+-struct random_access_iterator_tag { random_access_iterator_tag() {} };
++namespace std { struct __false_type { __false_type() {} }; } using std::__false_type;
++namespace std { struct random_access_iterator_tag { random_access_iterator_tag() {} }; } using std::random_access_iterator_tag;
+ namespace NParticleEngine {
+ class CParticleEmitterInfo;
+ }
+-NParticleEngine::CParticleEmitterInfo* __fastcall __copy(const NParticleEngine::CParticleEmitterInfo* first,
+-    const NParticleEngine::CParticleEmitterInfo* last, NParticleEngine::CParticleEmitterInfo* result,
+-    const random_access_iterator_tag&, int*);                                           // 0x00AF1CE0
+-void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NParticleEngine::CParticleEmitterInfo* last,
+-                             const __false_type& tag);                                  // 0x00AF1D90
++namespace std { template <class _A0, class _A1, class _A2> _A0 __fastcall __copy(_A0, _A0, _A0, struct std::random_access_iterator_tag const &, int *); }                                           // 0x00AF1CE0
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }                                  // 0x00AF1D90
+ 
+ class CBankFile { public:
+     virtual ~CBankFile();                                   // +0x00 vptr (retail slot 0)
+@@ -49,8 +46,8 @@
+ {
+     CParticleEmitterInfo* last = ParticleEmitters._M_finish;
+     CParticleEmitterInfo* first = ParticleEmitters._M_start;
+-    CParticleEmitterInfo* kept = ::__copy(last, last, first, random_access_iterator_tag(), (int*)0);
+-    DestroyRange(kept, ParticleEmitters._M_finish, __false_type());
++    CParticleEmitterInfo* kept = ::std::__copy<class NParticleEngine::CParticleEmitterInfo *, class NParticleEngine::CParticleEmitterInfo *, int >(last, last, first, random_access_iterator_tag(), (int*)0);
++    std::__destroy_aux<class NParticleEngine::CParticleEmitterInfo * >(kept, ParticleEmitters._M_finish, __false_type());
+     ParticleEmitters._M_finish = kept;
+     CBankFile::Close();
+ }

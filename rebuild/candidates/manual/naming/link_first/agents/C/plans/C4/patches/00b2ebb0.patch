@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
++++ b/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
+@@ -4,10 +4,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EBB0, 25 bytes.
+ 
+ extern "C" void __cdecl free(void*);
++template <class> class CCountedPointer; class CCompositeSurfaceCache;
+ namespace std {
+-struct list_T_00b2ebb0 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > { public: void clear(); }; typedef _List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > BaseOf_list_T_00b2ebb0;   // 0x00B2EA90 (_List_base::clear, out of line)
++struct list_T_00b2ebb0 : public BaseOf_list_T_00b2ebb0  {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00B2EA90 (_List_base::clear, out of line)
++
+     ~list_T_00b2ebb0();
+ };
+ }
+--- a/rebuild/tests/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0_test.cpp
++++ b/rebuild/tests/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0_test.cpp
+@@ -2,5 +2,6 @@
+ #include <cstdlib>
+ static int g_cleared = 0; static void* g_freed = 0;
+ static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_00b2ebb0 { void* _M_node; void clear() { ++g_cleared; } ~list_T_00b2ebb0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++template <class> class CCountedPointer; class CCompositeSurfaceCache;
++namespace std { template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > { public: void* _M_node; void clear() { ++g_cleared; } ~_List_base() { clear(); if (_M_node) MyFree(_M_node); } }; typedef _List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > list_T_00b2ebb0; }
+ int main() { void* n = std::malloc(8); { std::list_T_00b2ebb0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_00b2ebb0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00b2ebb0_TEST PASS\n" : "00b2ebb0_TEST FAIL\n"); return ok ? 0 : 1; }

@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ae/stdvector_Minsertoverflow_00ae6c70.cpp
++++ b/rebuild/src/compiled/00/ae/stdvector_Minsertoverflow_00ae6c70.cpp
+@@ -31,6 +31,6 @@
+ }
+ };
+ }
+-class CUnprovenRecord_00ae6c70 {public:unsigned int Word0,Word1,Word2;};
+-typedef CUnprovenRecord_00ae6c70 Element;
++class CUnprovenRecord12_00ae4ea0 {public:unsigned int Word0,Word1,Word2;};
++typedef CUnprovenRecord12_00ae4ea0 Element;
+ template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
+\ No newline at end of file

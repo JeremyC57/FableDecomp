@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_RenderBoundingVolume_00b91340.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_RenderBoundingVolume_00b91340.cpp
+@@ -28,7 +28,7 @@
+ 
+ struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager  {
+     // 0x00B91140: draws the occlusion bounding box of one internal primitive (not in this TU).
+-    void RenderBoundingBox(CEngineInternalPrimitiveBase* primitive);
++    protected: void RenderBoundingBox(class CEngineInternalPrimitiveOcclusionBase & primitive); public:
+     // 0x00B91340: this TU.
+     void RenderBoundingVolume(CEngineSubPrimitiveBase& subPrimitive);
+ };
+@@ -36,5 +36,5 @@
+ void CEnginePrimitiveManagerOcclusionBase::RenderBoundingVolume(CEngineSubPrimitiveBase& subPrimitive)
+ {
+     // A sub-primitive has no volume of its own; draw the parent's box.
+-    RenderBoundingBox(subPrimitive.Parent);
++    RenderBoundingBox(*(class CEngineInternalPrimitiveOcclusionBase*)(subPrimitive.Parent));
+ }
+\ No newline at end of file

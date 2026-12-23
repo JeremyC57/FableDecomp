@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetParticleStats_00aed290.cpp
+@@ -15,6 +15,7 @@
+ // Sleeping; }`): that keeps the whole-word `xor edx,edx ; mov dx,[edi+40h] ; shr edx,0Ah ; test dl,1`
+ // (testing the bit-field or `(word >> 10) & 1` directly folds to `test byte ptr [edi+41h],4`).
+ 
++namespace NParticleEngine { class CParticleStats; }
+ struct CParticleStats {
+     long EmittersVisible;                                                 // +0x00
+     long EmittersActive;                                                  // +0x04
+@@ -24,7 +25,7 @@
+     long SystemsSleeping;                                                 // +0x14
+ };
+ 
+-struct CParticleSystem {
++namespace NParticleEngine { struct CParticleSystem {
+     unsigned char _state[0x50];
+     bool          Initialised           : 1;                              // +0x50 bit 0
+     bool          Enabled               : 1;                              // +0x50 bit 1
+@@ -34,8 +35,8 @@
+     bool          Visible               : 1;                              // +0x50 bit 5
+     bool          StayWithEmitter       : 1;                              // +0x50 bit 6
+     bool          ScaleParticles        : 1;                              // +0x50 bit 7
+-    void GetParticleStats(CParticleStats* stats);                         // 0x00AF43B0
+-};
++    void GetParticleStats(class NParticleEngine::CParticleStats & stats);                         // 0x00AF43B0
++}; } using NParticleEngine::CParticleSystem;
+ 
+ struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
+     CParticleSystem* m_pObject;
+@@ -78,6 +79,6 @@
+             ++stats->SystemsVisible;
+         else if (IsSleeping())
+             ++stats->SystemsSleeping;
+-        system->GetParticleStats(stats);
++        system->GetParticleStats(*(class NParticleEngine::CParticleStats*)(stats));
+     }
+ }
+\ No newline at end of file

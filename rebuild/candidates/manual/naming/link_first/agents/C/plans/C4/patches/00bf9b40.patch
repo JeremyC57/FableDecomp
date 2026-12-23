@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_OnPostRelocation_00bf9b40.cpp
+@@ -4,8 +4,8 @@
+ // Callees: 0x00BD9AB0 and 0x00BD9AE0 (manager members, `ret 8`; both empty in retail). The chunk label (vfunc_7) is the vtable slot (0x012A82AC slot 7); the body mirrors CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation @ 0x00BF9B90. Shape: the manager in edi, `this` in esi, `ret`.
+ class CMovableResource;
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);    // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
+-    void RebindBufferOwner(void* block, CMovableResource* owner);   // 0x00BD9AE0 (the second empty `ret 8` member, landed as E2::M(int, int))
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner);    // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
++    void SetAlignedVirtualBlockMovableResource(void* block, CMovableResource* owner);   // 0x00BD9AE0 (the second empty `ret 8` member, landed as E2::M(int, int))
+     void AppendFreeEdgeNode(void* block);          // 0x00BDA090
+     void FreeBlock(void* block);                   // 0x00BDA0D0
+ };
+@@ -27,9 +27,9 @@
+ void CLocalDetailPrimitiveRepeatedMesh::OnPostRelocation()
+ {
+     CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+-    manager->RebindBlockOwner(m_pBlock50, this);
+-    manager->RebindBufferOwner(m_pBuffer54, this);
+-    manager->RebindBufferOwner(m_pBuffer44, this);
+-    manager->RebindBlockOwner(m_pBlock48, this);
+-    manager->RebindBufferOwner(m_pBuffer4c, this);
++    manager->SetVirtualBlockMovableResource(m_pBlock50, this);
++    manager->SetAlignedVirtualBlockMovableResource(m_pBuffer54, this);
++    manager->SetAlignedVirtualBlockMovableResource(m_pBuffer44, this);
++    manager->SetVirtualBlockMovableResource(m_pBlock48, this);
++    manager->SetAlignedVirtualBlockMovableResource(m_pBuffer4c, this);
+ }
+\ No newline at end of file

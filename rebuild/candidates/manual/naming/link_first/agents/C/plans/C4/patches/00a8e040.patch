@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp
+@@ -8,11 +8,11 @@
+     void* _vptr;
+     ~CBaseClassNonCopyable();               // 0x0099A300 (re-points to the CBaseClass vtable)
+ };
+-struct CCountedPointer_00a8e000 {           // counted pointer: control block {count, release fn, object} at +4
++class CUnprovenPointee_00a8e000; template <class> class CCountedPointer; template <> class CCountedPointer<class CUnprovenPointee_00a8e000> { public:           // counted pointer: control block {count, release fn, object} at +4
+     void* _vptr;
+     void* PCount;
+-    ~CCountedPointer_00a8e000();            // 0x00A8E000 (label: the _Dest_val of CCountedPointer<COptimisedPrimitive>; element type not proven)
+-};
++    ~CCountedPointer();            // 0x00A8E000 (label: the _Dest_val of CCountedPointer<COptimisedPrimitive>; element type not proven)
++}; typedef CCountedPointer<class CUnprovenPointee_00a8e000> CCountedPointer_00a8e000;
+ void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+ 
+ #pragma pack(push, 1)

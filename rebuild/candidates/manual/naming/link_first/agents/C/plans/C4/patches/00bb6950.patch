@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/bb/CEngineSubPrimitiveWeatherMask_CEngineSubPrimitiveWeatherMask_00bb6950.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineSubPrimitiveWeatherMask_CEngineSubPrimitiveWeatherMask_00bb6950.cpp
+@@ -17,7 +17,8 @@
+ class CEngineInternalPrimitiveBase { };
+ class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase { };
+ class CEnginePrimitiveManager;
+-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
++class CEngineSubPrimitiveBase : public CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00BEB550
++   // Ego_r.pdb, 0x18 bytes
+ public:
+     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+     unsigned long RenderFlags;                           // +0x04

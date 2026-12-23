@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp
+@@ -51,7 +51,8 @@
+     CPrimitiveHandleArray() : m_pData(0), m_size(0), m_capacity(0) {}
+ };
+ 
+-class CParticle : public CBaseClassNonCopyable { public:                                                // vtable 0x0129F4F0
++class CParticle : public CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00AF8650
++ public:                                                // vtable 0x0129F4F0
+     unsigned char                _state[0x7c];                            // +0x04 Orientation .. ClosestAttractorDistance
+     CRandomAccelerationScopedPtr RandomAcceleration;                      // +0x80
+     CLongArrayArray              PrimIDList;                              // +0x84

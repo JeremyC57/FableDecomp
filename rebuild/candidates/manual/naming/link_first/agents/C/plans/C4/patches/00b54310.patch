@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderMist_00b54310.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderMist_00b54310.cpp
+@@ -33,6 +33,9 @@
+ //   "mist position / scale" at +0xD0..+0xDC are CEngineLightingManager::MistEffectColour R / G / B / A (engine/CEngineLightingManager.h;
+ //   was CMistParamsView on g_pMistParams). 0x01436EA0 is NEngineInternal::GPCamera: +0xE4 is CEngineCamera::InverseViewTransform
+ //   (engine/CEngineCamera.h; was CEngineCameraView::ViewTransform on g_pEngineCamera), read through the row's CMatrix3x4 view.
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDER
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST
+ #define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+ #define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
+ #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_SCOPED_FORCEINLINE
+@@ -172,13 +175,10 @@
+     C3DVector FogColour;                           // +0x4e4 (this+0x5f8)
+ };
+ 
+-struct CEngineWeatherRendererMethods : CEngineWeatherRenderer {
+-    CEngineWeatherSettingsView& GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
+-    void RenderMist(const CEngineComponentRenderParams& params);
+-};
+-
+-
+-void CEngineWeatherRendererMethods::RenderMist(const CEngineComponentRenderParams& params)
++inline CEngineWeatherSettingsView& CEngineWeatherRenderer::GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
++
++
++void CEngineWeatherRenderer::RenderMist(const CEngineComponentRenderParams& params)
+ {
+     CRenderStateScopedCaptureBlock capture_block;
+     if (!MistVolumeTexture)

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateTexture_00bda470.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocateTexture_00bda470.cpp
+@@ -42,12 +42,10 @@
+ private:
+     void ProcessDisposalList();                    // 0x00BDA150 (Ego_r.pdb / FableWin.pdb ?ProcessDisposalList@CEngineLandscapeMemoryManager@@AAEXXZ, private; manifest "CDrawResourcePool_FlushCycle")
+ public:
+-    CTexture* AllocateTexture(unsigned long id, const C2DExtentsI& size, long levels, const CPixelFormat& format,
+-                              unsigned long usage, bool dynamic);
++    CTexture* AllocateTexture(class CMovableResource * id, const C2DExtentsI& size, long levels, const CPixelFormat& format, unsigned long usage, bool dynamic);
+ };
+ 
+-CTexture* CEngineLandscapeMemoryManager::AllocateTexture(unsigned long id, const C2DExtentsI& size, long levels,
+-                                                         const CPixelFormat& format, unsigned long usage, bool dynamic)
++CTexture* CEngineLandscapeMemoryManager::AllocateTexture(class CMovableResource * id, const C2DExtentsI& size, long levels, const CPixelFormat& format, unsigned long usage, bool dynamic)
+ {
+     ProcessDisposalList();
+     CTexture* texture = new CTexture;

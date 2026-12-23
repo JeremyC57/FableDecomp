@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_OnPostRelocation_00bf6b70.cpp
+@@ -13,7 +13,7 @@
+     virtual void OnPostParentRelocation(CMovableResource* parent);   // slot 8 (+0x20)
+ };
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner);   // 0x00BD9AB0
+ };
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+@@ -95,15 +95,15 @@
+ {
+     if (SubNode)
+     {
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(SubNode, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(SubNode, this);
+         SubNode->OnPostParentRelocation(this);
+     }
+     if (AsyncLoadTask)
+     {
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(AsyncLoadTask, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(AsyncLoadTask, this);
+         if (AsyncLoadTask->m_pOwner)
+         {
+-            NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(AsyncLoadTask->m_pOwner, this);
++            NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(AsyncLoadTask->m_pOwner, this);
+             AsyncLoadTask->m_pOwner->OnPostParentRelocation(this);
+         }
+     }

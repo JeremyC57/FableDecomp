@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapeMemoryManager_AllocArrayOfObjects_00bfbc80.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapeMemoryManager_AllocArrayOfObjects_00bfbc80.cpp
+@@ -39,7 +39,7 @@
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void* AllocVirtual(long bytes, void* owner);             // 0x00BD9AF0
++    void* AllocVirtual(long bytes, class CMovableResource * owner);             // 0x00BD9AF0
+     static FABLE_FORCEINLINE bool IsValidPosition(__int64 p) { return p >= 0 && p <= 0x7fffffff; }
+     template<class T> T* AllocArrayOfObjects(long count, void* owner);
+ };
+@@ -48,7 +48,7 @@
+ {
+     __int64 bytes = (__int64)count * sizeof(T);
+     if (IsValidPosition(bytes)) {
+-        T* objects = (T*)AllocVirtual(count * sizeof(T), owner);
++        T* objects = (T*)AllocVirtual(count * sizeof(T), (class CMovableResource *)(owner));
+         if (objects) {
+             for (long i = 0; i < count; ++i)
+                 new (&objects[i]) T;
+--- a/rebuild/tests/00/bf/CEngineLandscapeMemoryManager_AllocArrayOfObjects_00bfbc80_test.cpp
++++ b/rebuild/tests/00/bf/CEngineLandscapeMemoryManager_AllocArrayOfObjects_00bfbc80_test.cpp
+@@ -45,7 +45,7 @@
+ };
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void* AllocVirtual(long bytes, void* owner);             // 0x00BD9AF0
++    void* AllocVirtual(long bytes, class CMovableResource * owner);             // 0x00BD9AF0
+     static FABLE_FORCEINLINE bool IsValidPosition(__int64 p) { return p >= 0 && p <= 0x7fffffff; }
+     template<class T> T* AllocArrayOfObjects(long count, void* owner);
+ };
+@@ -54,7 +54,7 @@
+ {
+     __int64 bytes = (__int64)count * sizeof(T);
+     if (IsValidPosition(bytes)) {
+-        T* objects = (T*)AllocVirtual(count * sizeof(T), owner);
++        T* objects = (T*)AllocVirtual(count * sizeof(T), (class CMovableResource *)(owner));
+         if (objects) {
+             for (long i = 0; i < count; ++i)
+                 new (&objects[i]) T;
+@@ -70,7 +70,8 @@
+ void CBaseClass::v000() { }
+ CBaseClass::CBaseClass() { ++g_baseCtors; }
+ void CEnginePrimitiveHandle::v000() { }
+-void* CEngineLandscapeMemoryManager::AllocVirtual(long bytes, void* owner) { g_allocBytes = bytes; return std::malloc(bytes); }
++void* CEngineLandscapeMemoryManager::AllocVirtual(long bytes, class CMovableResource * owner)
++{ g_allocBytes = bytes; return std::malloc(bytes); }
+ int main()
+ {
+     typedef CLocalDetailPrimitiveMeshZSpriteBatch::CObject CObject;

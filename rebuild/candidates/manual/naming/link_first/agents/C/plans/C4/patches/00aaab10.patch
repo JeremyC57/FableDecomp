@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_ReadFromFile_00aaab10.cpp
+@@ -11,6 +11,7 @@
+ // plane at end()); then one Read3DVector + ReadFloat per plane. No sub-chunk call: the chunk is a leaf.
+ // Layout: retail C3DMeshFileChunk base is 0x2c bytes (Ego_r.pdb 0x34): Name +0x2c, Planes +0x30 (PDB +8 each).
+ #include "fable_compiler.h"
++namespace std { template <class> class allocator; }
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -62,7 +63,7 @@
+ };
+ 
+ // CArray<CPlane>: an STLport vector (begin, end, end-of-storage).
+-struct CPlaneArray {
++namespace std { template <class, class> class vector; template <> class vector<class CPlane, class std::allocator<class CPlane> > { public:
+     CPlane* _M_start;
+     CPlane* _M_finish;
+     CPlane* _M_end_of_storage;
+@@ -80,7 +81,7 @@
+             insert(end(), newSize - size(), x);
+     }
+     void resize(unsigned long newSize) { resize(newSize, CPlane()); }
+-};
++}; } typedef std::vector<class CPlane, class std::allocator<class CPlane> > CPlaneArray;
+ 
+ struct C3DMeshFileChunk {
+     virtual void v0();

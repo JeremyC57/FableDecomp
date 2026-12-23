@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp
+@@ -1,13 +1,13 @@
+-struct CPSCAttractor {
+-    void* vftable;
+-};
++namespace NParticleEngine { struct CPSCAttractor {
++    virtual ~CPSCAttractor();
++}; } using NParticleEngine::CPSCAttractor;
+ 
+-void __fastcall CPSCAttractor_dtor(CPSCAttractor* attractor);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CPSCAttractor_scalar_deleting_destructor(CPSCAttractor* attractor, int edx_unused, unsigned int flags)
+ {
+-    CPSCAttractor_dtor(attractor);
++    attractor->CPSCAttractor::~CPSCAttractor();
+     if (flags & 1)
+         operator delete(attractor);
+     return attractor;

@@ -1,0 +1,42 @@
+--- a/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
+@@ -14,6 +14,9 @@
+ #include "engine/C3DVector.h"
+ #endif
+ class CEngineInit;
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE
++class CEnginePrimitiveOcclusionInfo;
++#endif
+ class CEnginePrimitiveOcclusionManager : public CEngineComponent {
+ public:
+ #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
+@@ -52,6 +55,9 @@
+     virtual void FrameEnd(const class CEngineComponentParams&);
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE
++public: void SetAsVisible(class CEnginePrimitiveOcclusionInfo & record) const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(44, sizeof(CEnginePrimitiveOcclusionManager) == 0x38);
+ #else // generated flattened Ego_r layout (the landed default, unchanged)
+@@ -64,6 +70,9 @@
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE
++class CEnginePrimitiveOcclusionInfo;
++#endif
+ class CEnginePrimitiveOcclusionManager {
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+@@ -88,6 +97,9 @@
+ public:
+     void CheckVisibilityResult(class CEnginePrimitiveOcclusionInfo & info);
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE
++public: void SetAsVisible(class CEnginePrimitiveOcclusionInfo & record) const;
++#endif
+ };
+ #pragma pack(pop)
+ 

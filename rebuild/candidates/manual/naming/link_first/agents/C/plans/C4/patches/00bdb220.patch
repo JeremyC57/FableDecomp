@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_scalardeletingdestructor_00bdb220.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineVSConstantLayoutRepeatedMesh { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CEngineVSConstantLayoutRepeatedMesh { public: virtual ~CEngineVSConstantLayoutRepeatedMesh(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CEngineVSConstantLayoutRepeatedMesh::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CEngineVSConstantLayoutRepeatedMesh::~CEngineVSConstantLayoutRepeatedMesh();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

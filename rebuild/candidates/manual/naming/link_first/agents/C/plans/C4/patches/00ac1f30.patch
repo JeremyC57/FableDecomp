@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/ac/CIndexBuffer_Sizeof_00ac1f30.cpp
++++ b/rebuild/src/compiled/00/ac/CIndexBuffer_Sizeof_00ac1f30.cpp
+@@ -45,13 +45,13 @@
+     IDescVtbl* vptr;
+ };
+ 
+-class CIndexBuffer { public:
++class CIndexBuffer { public: unsigned long Sizeof() const; public:  public:
+     int m_pad0;
+     IDescObj* m_desc;   // +4
+ };
+ 
+-unsigned long __fastcall CIndexBuffer_Sizeof(CIndexBuffer* self)
+-{
++unsigned long CIndexBuffer::Sizeof() const
++{ const CIndexBuffer* self = this;
+     IDescObj* obj = self->m_desc;
+     Desc20 buf;
+     obj->vptr->slot13(obj, &buf);
+--- a/rebuild/tests/00/ac/CIndexBuffer_Sizeof_00ac1f30_test.cpp
++++ b/rebuild/tests/00/ac/CIndexBuffer_Sizeof_00ac1f30_test.cpp
+@@ -32,12 +32,12 @@
+     IDescVtbl* vptr;
+ };
+ 
+-class CIndexBuffer { public:
++class CIndexBuffer { public: unsigned long Sizeof() const; public:
+     int m_pad0;
+     IDescObj* m_desc;
+ };
+ 
+-unsigned long __fastcall CIndexBuffer_Sizeof(CIndexBuffer* self);
++unsigned 
+ 
+ static int g_arg = 0;
+ static void __stdcall fakeGetInfo(IDescObj* self, Desc20* out)
+@@ -60,7 +60,7 @@
+     ib.m_pad0 = 0;
+     ib.m_desc = &obj;
+ 
+-    unsigned long r = CIndexBuffer_Sizeof(&ib);
++    unsigned long r = (&ib)->Sizeof();
+     // expect 100 + 0x18 = 124
+     if (r == 124 && g_arg == 1) {
+         printf("SIZEOF_OK r=%lu\n", r);

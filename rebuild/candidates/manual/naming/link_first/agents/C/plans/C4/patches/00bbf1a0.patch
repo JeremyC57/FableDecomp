@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp
+@@ -1,13 +1,13 @@
+ class CEnginePrimitiveManagerParticleSpriteTrailGroup { public:
+-    void* vftable;
++    virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
+ };
+ 
+-void __fastcall CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor(CEnginePrimitiveManagerParticleSpriteTrailGroup* group);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEnginePrimitiveManagerParticleSpriteTrailGroup_scalar_deleting_destructor(CEnginePrimitiveManagerParticleSpriteTrailGroup* group, int edx_unused, unsigned int flags)
+ {
+-    CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor(group);
++    group->CEnginePrimitiveManagerParticleSpriteTrailGroup::~CEnginePrimitiveManagerParticleSpriteTrailGroup();
+     if (flags & 1)
+         operator delete(group);
+     return group;

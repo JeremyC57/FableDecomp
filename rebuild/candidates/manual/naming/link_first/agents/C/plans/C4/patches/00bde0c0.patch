@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0.cpp
+@@ -19,7 +19,7 @@
+ #include "engine/CMovableResource.h"
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner);   // 0x00BD9AB0
+ };
+ // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+ //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+@@ -48,7 +48,7 @@
+     {
+         CEngineLandscapeMemoryManager* manager = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+         for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+-            manager->RebindBlockOwner(collection, this);
++            manager->SetVirtualBlockMovableResource(collection, this);
+     }
+ };
+ 

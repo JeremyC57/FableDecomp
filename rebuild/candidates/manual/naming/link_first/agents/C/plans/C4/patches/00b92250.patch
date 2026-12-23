@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSceneGrid_EnumeratePrimitives_00b92250.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneGrid_EnumeratePrimitives_00b92250.cpp
+@@ -39,7 +39,7 @@
+     CEngineSceneGrid*             LevelDown;       // +0x0c
+     unsigned long                 Size;            // +0x10
+     CArray<CEngineSceneGridCell*> GridCells;       // +0x14
+-    void EnumeratePrimitives(unsigned long x, unsigned long y, struct CEnginePrimitiveEnumerator* enumerator);
++    void EnumeratePrimitives(unsigned long x, unsigned long y, class CEngineSceneEnumerator & enumerator);
+ };
+ 
+ class CEngineInternalPrimitiveBase { public:
+@@ -52,8 +52,8 @@
+     virtual void Visit(CEngineInternalPrimitiveBase* primitive);   // slot 1
+ };
+ 
+-void CEngineSceneGrid::EnumeratePrimitives(unsigned long x, unsigned long y, CEnginePrimitiveEnumerator* enumerator)
+-{
++void CEngineSceneGrid::EnumeratePrimitives(unsigned long x, unsigned long y, class CEngineSceneEnumerator & enumerator_)
++{ struct CEnginePrimitiveEnumerator * enumerator = (struct CEnginePrimitiveEnumerator *)&enumerator_;
+     CEngineSceneGridCell* cell = GridCells.m_pData[y * Size + x];
+     if (cell) {
+         for (CEngineInternalPrimitiveBase* primitive = cell->FirstPrimitive; primitive; primitive = primitive->m_pNextInCell)
+@@ -61,7 +61,7 @@
+         if (LevelDown) {
+             for (unsigned long i = 0; i < 2; ++i)
+                 for (unsigned long j = 0; j < 2; ++j)
+-                    LevelDown->EnumeratePrimitives(x * 2 + j, y * 2 + i, enumerator);
++                    LevelDown->EnumeratePrimitives(x * 2 + j, y * 2 + i, *(class CEngineSceneEnumerator*)(enumerator));
+         }
+     }
+ }
+\ No newline at end of file

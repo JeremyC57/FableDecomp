@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_BeginDisplacementRendering_00b87680.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_BeginDisplacementRendering_00b87680.cpp
+@@ -14,6 +14,9 @@
+ // Name fix (NF98, round 8, q11274): 0x009F9E00 is CTexture::GetSurfaceLevel(long) const (Ego_r.pdb / FableWin.pdb
+ //   ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z; engine/CTexture.h), was a made-up non-const GetSurface: in-place respell of the
+ //   local CTexture declaration and its call sites, as the landed self row 0x009F9E00 (NF93).
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_DISPLACEMENTPASSES
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE
+ #include "fable_compiler.h"
+ #include "engine/CEngineScreenEffectDisplacementRenderer.h"
+ 
+@@ -117,16 +120,13 @@
+ };
+ extern CRenderManagerCore* g_pRenderManagerCore;  // 0x01436E18
+ 
+-struct CEngineScreenEffectDisplacementRenderer_Begin : CEngineScreenEffectDisplacementRenderer {
+-    unsigned char IsActive() const { return _pad_0x08[0]; }
+-    bool BeginDisplacementRendering();
+-};
++inline unsigned char CEngineScreenEffectDisplacementRenderer::IsActive() const { return _pad_0x08[0]; }
+ 
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x009D8CF0 ?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z (was ?Clear@CRenderManagerCore@@QAEXABVCRGBColour@@K@Z)
+ class CRenderManager2D { public: void ClearRenderTarget(CRGBColour const&, unsigned long); };
+-bool CEngineScreenEffectDisplacementRenderer_Begin::BeginDisplacementRendering()
++bool CEngineScreenEffectDisplacementRenderer::BeginDisplacementRendering()
+ {
+     if (!IsActive())
+         return false;

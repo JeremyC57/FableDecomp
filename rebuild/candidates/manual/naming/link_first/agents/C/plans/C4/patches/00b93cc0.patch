@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_CheckVisibility_00b93cc0.cpp
+@@ -17,8 +17,7 @@
+ class CEngineSceneGrid { public:
+     void EnumeratePrimitives(unsigned long x, unsigned long y, CEngineSceneEnumerator& enumerator);   // 0x00B92250
+     void InvalidateBoundingBoxAndDrawDistance(unsigned long x, unsigned long y, bool all);           // 0x00B91CA0
+-    bool CheckVisibilityResults(long layer, unsigned long x, unsigned long y, unsigned long groupDelay,
+-                                unsigned long minGroupSize, bool force);                           // 0x00B939E0
++    bool CheckVisibilityResults(enum EEngineOcclusionLayer layer, unsigned long x, unsigned long y, unsigned long groupDelay, unsigned long minGroupSize, bool force);                           // 0x00B939E0
+ };
+ struct CGridPointer { CEngineSceneGrid* m_pObject; long* m_pCount; };   // CCountedPointer<CEngineSceneGrid>
+ class CEngineSceneMap { public:
+@@ -50,6 +49,5 @@
+ {
+     for (COuterNode* outer = MapListHead->Left; outer != MapListHead; outer = Next(outer))
+         for (CMapNode* inner = outer->Maps.Head->Left; inner != outer->Maps.Head; inner = Next(inner))
+-            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults(layer, 0, 0, OcclusionGroupDelay,
+-                                                                            OcclusionMinGroupSize, force);
++            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults((enum EEngineOcclusionLayer)(layer), 0, 0, OcclusionGroupDelay, OcclusionMinGroupSize, force);
+ }
+\ No newline at end of file

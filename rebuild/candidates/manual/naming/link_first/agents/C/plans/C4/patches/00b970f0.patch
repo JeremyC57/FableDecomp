@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneGridCell_scalardeletingdestructor_00b970f0.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineSceneGridCell { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CEngineSceneGridCell { public: ~CEngineSceneGridCell(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CEngineSceneGridCell::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CEngineSceneGridCell::~CEngineSceneGridCell();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

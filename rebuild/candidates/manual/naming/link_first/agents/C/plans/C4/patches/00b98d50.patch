@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform_00b98d50.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform_00b98d50.cpp
+@@ -1,4 +1,6 @@
+ // Leaf: ?CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform@@YIDPADHPAX@Z
+-struct Base00b98d50 { void m(void* matrix); };
+-char __fastcall CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform(char* mesh, int _edx, void* matrix){ ((Base00b98d50*)(mesh+0x58))->m(matrix); return 1; }
++
++#define FABLE_RETAIL_C3DBOUNDINGBOX_CALCULATE_MATRIX_PASS32
++#include "engine/C3DBoundingBox.h"
++char __fastcall CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform(char* mesh, int _edx, void* matrix){ ((C3DBoundingBox*)(mesh+0x58))->CalculateMatrix(*(class CMatrix3x4*)(matrix)); return 1; }
+ // Stand-in (owner rule 2026-11-05): CEngineInternalPrimitiveRepeatedStaticMesh_GetBoundingBoxTransform for CEngineInternalPrimitiveRepeatedStaticMesh::GetBoundingBoxTransform; RTTI vtable slot ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVCMatrix3x4@@@Z + PDB name set (egor/fablewin).

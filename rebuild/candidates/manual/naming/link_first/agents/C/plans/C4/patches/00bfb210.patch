@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_Load_00bfb210.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_Load_00bfb210.cpp
+@@ -54,22 +54,17 @@
+ class CMatrix3x4 { public: float E[12]; };                                  // 0x30
+ struct SObjectBlock { long m_words[4]; };                            // 0x10
+ 
+-struct CObject {                                                     // 0x4c
+-    CMatrix3x4   Matrix;                                             // +0x00
+-    float        Scale;                                              // +0x30
+-    SObjectBlock Block;                                              // +0x34
+-    unsigned char _pad44[8];
+-};
++
+ struct CObjectEntry { long m_words[4]; };                            // 0x10
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void* AllocVirtual(long bytes, void* owner);                     // 0x00BD9AF0
++    void* AllocVirtual(long bytes, class CMovableResource * owner);                     // 0x00BD9AF0
+     template <class T> T* AllocArrayOfObjects(long count, void* owner);   // 0x00BFBC80 (T = CObject)
+     template <class T> FABLE_FORCEINLINE T* AllocArray(long count, void* owner)
+     {
+         __int64 bytes = (__int64)count * sizeof(T);
+         if (CDataInputStream::IsValidPosition(bytes))
+-            return (T*)AllocVirtual(count * sizeof(T), owner);
++            return (T*)AllocVirtual(count * sizeof(T), (class CMovableResource *)(owner));
+         return 0;
+     }
+ };
+@@ -79,7 +74,12 @@
+ };
+ extern SEngineLandscape* g_pEngineLandscape;                         // 0x01436EA8
+ 
+-struct CLocalDetailPrimitiveMeshZSpriteBatch {
++struct CLocalDetailPrimitiveMeshZSpriteBatch { public: class CObject { public:                                                     // 0x4c
++    CMatrix3x4   Matrix;                                             // +0x00
++    float        Scale;                                              // +0x30
++    SObjectBlock Block;                                              // +0x34
++    unsigned char _pad44[8];
++};
+     virtual void v00();
+     void*             Next;                                          // +0x04
+     C3DBoundingBox    BoundingBox;                                   // +0x08
+@@ -90,7 +90,7 @@
+     CObjectEntry*     ZSpriteEntries;                                // +0x3c
+     long              ObjectCount;                                   // +0x40
+     virtual bool Load(CDataInputStream& stream);   // Ego_r + FableWin ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z (RTTI slot 8)
+-};
++}; typedef CLocalDetailPrimitiveMeshZSpriteBatch::CObject CObject;
+ 
+ bool CLocalDetailPrimitiveMeshZSpriteBatch::Load(CDataInputStream& stream)
+ {

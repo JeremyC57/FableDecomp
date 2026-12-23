@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/ac/COptimisedPrimitive_DetectFoldOver_00acd900.cpp
++++ b/rebuild/src/compiled/00/ac/COptimisedPrimitive_DetectFoldOver_00acd900.cpp
+@@ -45,13 +45,13 @@
+ 
+ using namespace QuadricOptimiserInternals;
+ 
+-struct COptimisedPrimitive {
++namespace QuadricOptimiserInternals { struct COptimisedPrimitive {
+     bool DetectFoldOver(CSubContraction* subContraction, C3DVector* position);   // 0x00ACD0E0
+-    bool DetectFoldOver(CVertexPairContraction* contraction);
+-};
++    private: bool DetectFoldOver(class QuadricOptimiserInternals::CVertexPairContraction const & contraction); public:
++}; } using QuadricOptimiserInternals::COptimisedPrimitive;
+ 
+-bool COptimisedPrimitive::DetectFoldOver(CVertexPairContraction* contraction)
+-{
++bool COptimisedPrimitive::DetectFoldOver(class QuadricOptimiserInternals::CVertexPairContraction const & contraction_)
++{ class QuadricOptimiserInternals::CVertexPairContraction * contraction = (class QuadricOptimiserInternals::CVertexPairContraction *)&contraction_;
+     for (unsigned long i = 0; i < contraction->SubContractions.Size(); ++i) {
+         if (DetectFoldOver(&contraction->SubContractions[i], &contraction->ResultingPosition))
+             return true;

@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+@@ -7,6 +7,7 @@
+ //   intensity scale +0x17c, motion blur +0x180 (offsets read from the retail body); `this` is engine/CEngineScreenEffectGlowRenderer.h.
+ // Shape: the colours are CRGBColour locals (B,G,R,A bytes) built from `(unsigned char)(x * 255.0f)`; a negative blend flips
+ //   the threshold to `1 - c * |blend| / 255`, otherwise `c * blend / 255 + 1`.
++#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME
+ #include "engine/CEngineScreenEffectGlowRenderer.h"
+ 
+ 
+@@ -26,11 +27,8 @@
+ #include "engine/CIDrawEnvironment.h"
+ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
+ 
+-struct CEngineScreenEffectGlowRenderer_Methods : CEngineScreenEffectGlowRenderer {
+-    void ComputeGlowColor();
+-};
+ 
+-void CEngineScreenEffectGlowRenderer_Methods::ComputeGlowColor()
++void CEngineScreenEffectGlowRenderer::SetValuesFromEnvironmentTheme()
+ {
+     const CIDrawEnvironmentParams& theme = NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams();
+     const CIDrawEnvironmentParams::CThemeChannel* settings = &theme.ThemeChannels[0];

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/ad/CParticleSimulation_AllocateArrays_00adf2a0.cpp
++++ b/rebuild/src/compiled/00/ad/CParticleSimulation_AllocateArrays_00adf2a0.cpp
+@@ -38,11 +38,11 @@
+     unsigned char               m_pad30[0x44];
+     long                        MemoryHandle;        // +0x74
+     CMovableResourceMemoryPool* MemoryPool;          // +0x78
+-    bool AllocateArrays(CMovableResourceMemoryPool* pool);
++    private: bool AllocateArrays(class CMovableResourceMemoryPool & pool); public:
+ };
+ 
+-bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool* pool)
+-{
++bool CParticleSimulation::AllocateArrays(class CMovableResourceMemoryPool & pool_)
++{ class CMovableResourceMemoryPool * pool = &pool_;
+     MemoryPool = pool;
+     if (!pool->AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+         return false;

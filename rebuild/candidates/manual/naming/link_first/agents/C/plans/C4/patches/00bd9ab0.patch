@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_SetMovableResourceHandler_00bd9ab0.cpp
+@@ -1,2 +1,5 @@
+-struct C00bd9ab0 { int x; void M(int p0, int p1); };
+-void C00bd9ab0::M(int p0, int p1){ }
+\ No newline at end of file
++
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
++#include "engine/CEngineLandscapeMemoryManager.h"
++void CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(void * p0, class CMovableResource * p1)
++{ }
+\ No newline at end of file

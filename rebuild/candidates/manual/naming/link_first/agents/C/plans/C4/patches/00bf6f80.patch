@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
+@@ -67,10 +67,10 @@
+     unsigned short                MapY;            // +0xda
+     unsigned short                Width;           // +0xdc
+     unsigned short                Height;          // +0xde
+-    void BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height);
++    void BuildDefaultSection(long mapX, long mapY, long width, long height);
+ };
+ 
+-void CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height)
++void CLandscapeBackgroundTreeNode::BuildDefaultSection(long mapX, long mapY, long width, long height)
+ {
+     MapX = mapX;
+     MapY = mapY;

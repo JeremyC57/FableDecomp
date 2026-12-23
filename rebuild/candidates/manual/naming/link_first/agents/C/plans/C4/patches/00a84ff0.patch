@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/a8/CVectorMap_T_00a84ff0_Sort_00a84ff0.cpp
++++ b/rebuild/src/compiled/00/a8/CVectorMap_T_00a84ff0_Sort_00a84ff0.cpp
+@@ -9,13 +9,13 @@
+ //   manifest) and 0x00A85340; the element and comparator types are not pinned, so they keep descriptive names.
+ // (The earlier model named the three arguments m_pTarget / m_data / m_value and the callee CGuiVarTransferBool_Apply:
+ //   those are the vector's _M_start / _M_finish and the map's Compare.)
+-struct SElement12_00a84cf0 {                       // 12-byte element (opaque)
++template <class> class CCountedPointer; class CNavConnectorNode; namespace std { template <class, class> struct pair; template <> struct pair<long, class CCountedPointer<class CNavConnectorNode> > {                       // 12-byte element (opaque)
+     unsigned char _body[12];
+-};
++}; } typedef std::pair<long, class CCountedPointer<class CNavConnectorNode> > SElement12_00a84cf0;
+ 
+-struct CCompare_00a84ff0 { };                      // the map's empty comparator (1 byte, copied by value)
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > { public: }; typedef CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > CCompare_00a84ff0;                      // the map's empty comparator (1 byte, copied by value)
+ 
+-void __fastcall Sort_00a84cf0(SElement12_00a84cf0* first, SElement12_00a84cf0* last, CCompare_00a84ff0 comp);   // 0x00A84CF0
++namespace std { template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1); }   // 0x00A84CF0
+ 
+ struct CVectorMap_T_00a84ff0
+ {
+@@ -30,6 +30,6 @@
+ 
+ void CVectorMap_T_00a84ff0::Sort()
+ {
+-    Sort_00a84cf0(First, Last, Compare);
++    std::sort<struct std::pair<long, class CCountedPointer<class CNavConnectorNode> > *, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > >(First, Last, Compare);
+     Dirty = false;
+ }
+--- a/rebuild/tests/00/a8/CVectorMap_T_00a84ff0_Sort_00a84ff0_test.cpp
++++ b/rebuild/tests/00/a8/CVectorMap_T_00a84ff0_Sort_00a84ff0_test.cpp
+@@ -1,12 +1,13 @@
+ // Link test for 0x00A84FF0: the source object's CVectorMap_T_00a84ff0::Sort hands [First, Last) and the map's comparator
+ // to the sort (0x00A84CF0, supplied here) and clears Dirty.
+ #include <cstdio>
+-struct SElement12_00a84cf0 { unsigned char _body[12]; };
+-struct CCompare_00a84ff0 { };
++template <class> class CCountedPointer; class CNavConnectorNode; namespace std { template <class, class> struct pair; template <> struct pair<long, class CCountedPointer<class CNavConnectorNode> > { unsigned char _body[12]; }; } typedef std::pair<long, class CCountedPointer<class CNavConnectorNode> > SElement12_00a84cf0;
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > { public: }; typedef CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > CCompare_00a84ff0;
+ static int g_sorts = 0;
+ static const void* g_first = 0;
+ static const void* g_last = 0;
+-void __fastcall Sort_00a84cf0(SElement12_00a84cf0* first, SElement12_00a84cf0* last, CCompare_00a84ff0) { ++g_sorts; g_first = first; g_last = last; }
++namespace std { template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1); }
++template <> void __fastcall std::sort<struct std::pair<long, class CCountedPointer<class CNavConnectorNode> > *, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > >(struct std::pair<long, class CCountedPointer<class CNavConnectorNode> > * first, struct std::pair<long, class CCountedPointer<class CNavConnectorNode> > * last, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode> > ) { ++g_sorts; g_first = first; g_last = last; }
+ struct CVectorMap_T_00a84ff0 {
+     SElement12_00a84cf0* First;
+     SElement12_00a84cf0* Last;

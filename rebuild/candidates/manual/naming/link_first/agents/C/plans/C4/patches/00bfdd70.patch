@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeLayerMesh_OnPostRelocation_00bfdd70.cpp
+@@ -11,7 +11,7 @@
+ class CIndexBuffer;
+ class CVertexBufferWin32;
+ class CEngineLandscapeMemoryManager { public:
+-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
+     void DeleteIndexBuffer(CIndexBuffer* buffer);          // 0x00BDA090
+     void DeleteVertexBuffer(CVertexBufferWin32* buffer);   // 0x00BDA0D0
+     void FreeVirtual(void* block);                 // 0x00BD9B90
+@@ -60,7 +60,7 @@
+ void CLandscapeLayerMesh::OnPostRelocation()
+ {
+     if (IndexBuffer && !UsesSharedIndexBuffer)
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(IndexBuffer, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(IndexBuffer, this);
+     if (ForegroundVertexBuffer)
+-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(ForegroundVertexBuffer, this);
++        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(ForegroundVertexBuffer, this);
+ }
+\ No newline at end of file

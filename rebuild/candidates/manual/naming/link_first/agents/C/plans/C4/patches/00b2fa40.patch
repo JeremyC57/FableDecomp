@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/b2/CVBanditTollScript_Init_00b2fa40.cpp
++++ b/rebuild/src/compiled/00/b2/CVBanditTollScript_Init_00b2fa40.cpp
+@@ -7,6 +7,8 @@
+ // Shape: STLport `vector<unsigned char>::erase(begin(), end())` inlines `copy(last, _M_finish, first)` as
+ // `__copy_trivial`: `last == first ? result : (char*)memmove(result, first, n) + n` -- here last and first are both
+ // _M_finish, so retail keeps the `cmp eax,eax` and the dead memmove arm; the destroy of a POD range is empty.
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE
++#include "engine/CEnginePrimitiveOcclusionManager.h"
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ 
+ inline void* __copy_trivial(const void* first, const void* last, void* result)
+@@ -45,12 +47,10 @@
+     long m_frame;                                        // +0x1c
+ };
+ 
+-struct CV_BanditTollScript {
+-    void Init(SOcclusionRecord* record);
+-};
+ 
+-void CV_BanditTollScript::Init(SOcclusionRecord* record)
+-{
++
++void CEnginePrimitiveOcclusionManager::SetAsVisible(class CEnginePrimitiveOcclusionInfo & record_) const
++{ struct SOcclusionRecord * record = (struct SOcclusionRecord *)&record_;
+     record->m_count = 0;
+     record->m_bytes.clear();
+     record->m_frame = NEngineInternal::GPOcclusionManager->CurrentFrame;

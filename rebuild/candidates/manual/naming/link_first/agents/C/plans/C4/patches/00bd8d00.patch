@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/bd/CRetailTree00bd8b30_operator_00bd8d00.cpp
++++ b/rebuild/src/compiled/00/bd/CRetailTree00bd8b30_operator_00bd8d00.cpp
+@@ -10,7 +10,8 @@
+ // either the head is reset for an empty source or the source's root is cloned under the head
+ // (Copy @ 0x00BD8B30, with a named head local across the call), the leftmost/rightmost links
+ // re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
+-struct CRetailTree_00bd8b30 {
++namespace std { template <class> struct _Rb_tree_node; }
++template <class> class CArray; class C3DVector; namespace std { template <class, class> struct pair; template <class> struct _Select1st; template <class> struct less; template <class> class allocator; template <class, class, class, class, class> class _Rb_tree; template <> class _Rb_tree<unsigned long, struct std::pair<unsigned long const, class CArray<class C3DVector> >, struct std::_Select1st<struct std::pair<unsigned long const, class CArray<class C3DVector> > >, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, class CArray<class C3DVector> > > > { public:
+     struct node {
+         unsigned char color;               // +0
+         unsigned char _pad[3];
+@@ -20,20 +21,20 @@
+     };
+     node* head;                            // +0
+     unsigned long size;                    // +4
+-    void Erase(node* root);                // 0x00BD8A10
++    private: void _M_erase(struct std::_Rb_tree_node<struct std::pair<unsigned long const, class CArray<class C3DVector> > > * root); public:                // 0x00BD8A10
+     node* Copy(node* src, node* parent);   // 0x00BD8B30
+     void Clear()
+     {
+         if (size) {
+-            Erase(head->parent);
++            _M_erase((struct std::_Rb_tree_node<struct std::pair<unsigned long const, class CArray<class C3DVector> > > *)(head->parent));
+             head->left = head;
+             head->parent = 0;
+             head->right = head;
+             size = 0;
+         }
+     }
+-    CRetailTree_00bd8b30& operator=(const CRetailTree_00bd8b30& other);
+-};
++    _Rb_tree& operator=(const _Rb_tree& other);
++}; } typedef std::_Rb_tree<unsigned long, struct std::pair<unsigned long const, class CArray<class C3DVector> >, struct std::_Select1st<struct std::pair<unsigned long const, class CArray<class C3DVector> > >, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, class CArray<class C3DVector> > > > CRetailTree_00bd8b30;
+ 
+ CRetailTree_00bd8b30& CRetailTree_00bd8b30::operator=(const CRetailTree_00bd8b30& other)
+ {

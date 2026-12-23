@@ -1,0 +1,22 @@
+--- a/rebuild/include/engine/CEngineScreenEffectColourFilter.h
++++ b/rebuild/include/engine/CEngineScreenEffectColourFilter.h
+@@ -68,6 +68,9 @@
+     virtual unsigned long PeekSceneFilterFlags() const;
+ private:
+     unsigned char _pad_0xc[0xe0];               // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS
++private: void UpdateUVs(); public:
++#endif
+ };
+ #endif
+ FABLE_STATIC_ASSERT_AT(67, sizeof(CEngineScreenEffectColourFilter) == 0xec);
+@@ -106,6 +109,9 @@
+     long          OldViewport_BRY;                           // +0xd8 C2DBoxI::BRY
+     unsigned char ScreenCopyVertexShader[0x8];               // +0xdc CVertexShader
+     unsigned char ColourFilterPixelShader[0x8];              // +0xe4 CPixelShader
++#ifdef FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS
++private: void UpdateUVs(); public:
++#endif
+ };
+ #pragma pack(pop)
+ 

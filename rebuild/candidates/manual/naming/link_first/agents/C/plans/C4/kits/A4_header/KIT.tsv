@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b2fa40	C4	respell	self	respell_existing_model	?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	
+00b2fc50	C4	respell	self	respell_existing_model	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	00b2fc50	
+00b3b870	C4	respell	callee	respell_existing_model	?FrameEnd@CEngineResourceManager@@QAEXXZ	00b3ec90	
+00b54100	C4	respell	self	respell_existing_model	?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54100	
+00b54210	C4	respell	self	respell_existing_model	?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54210	
+00b54310	C4	respell	self	respell_existing_model	?RenderMist@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	00b54310	
+00b5a160	C4	respell	self	respell_existing_model	?UpdateUVs@CEngineScreenEffectColourFilter@@AAEXXZ	00b5a160	
+00b5ec90	C4	respell	self	respell_existing_model	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5ec90	
+00b5f8c0	C4	respell	self	respell_existing_model	?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5f8c0	
+00b61690	C4	respell	self	respell_existing_model	?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b61690	
+00b87680	C4	respell	self	respell_existing_model	?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ	00b87680	
+00b88bc0	C4	respell	self	respell_existing_model	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	00b88bc0	
+00b8fad0	C4	respell	self	respell_existing_model	?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z	00b8fad0	
+00b8fd40	C4	respell	callee	respell_existing_model	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z	00bad670,00bc7f70,00bcbc00,00bcd660	
+00bd9ab0	C4	respell	self	respell_existing_model	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	
+00bd9ae0	C4	respell	self	respell_existing_model	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	
+00bd9af0	C4	respell	callee	respell_existing_model	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z	00bf8030	
+00bd9b50	C4	respell	callee	respell_existing_model	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	00b3b1a0,00b3b4a0	
+00bd9b50	C4	respell	self	respell_existing_model	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9b50	
+00bddd70	C4	respell	self	respell_existing_model	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z	00bddd70	

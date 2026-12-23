@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveSprite_Update_00bad670.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveSprite_Update_00bad670.cpp
+@@ -18,6 +18,8 @@
+ //   The frame size is FableWin.pdb CGraphicInfoFrame::GetWidth / GetHeight (inline, unsigned long; FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE bodies).
+ //   FITTED: retail converts it signed (0x00BAD85F `movzx ; mov [esp+18h] ; fild dword`), so the quotient divides by `(float)(long)GetWidth()`;
+ //   a plain unsigned long conversion emits the 2^32-correction form (the landed row read the unsigned short header word directly).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETGRAPHICBANK
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+@@ -113,7 +115,6 @@
+     unsigned char RotateAroundZAxis : 1;
+     unsigned char IsParticle : 1;
+     unsigned char ZBuffer : 1;
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);   // 0x00B8FD40
+     void Update(const CEnginePrimitive& primitive, unsigned long flags);
+ };
+ 

@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp
+@@ -1,13 +1,13 @@
+ class CEnginePrimitiveManagerParticleLineGroup { public:
+-    void* vftable;
++    virtual ~CEnginePrimitiveManagerParticleLineGroup();
+ };
+ 
+-void __fastcall CEnginePrimitiveManagerParticleLineGroup_dtor(CEnginePrimitiveManagerParticleLineGroup* group);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEnginePrimitiveManagerParticleLineGroup_scalar_deleting_destructor(CEnginePrimitiveManagerParticleLineGroup* group, int edx_unused, unsigned int flags)
+ {
+-    CEnginePrimitiveManagerParticleLineGroup_dtor(group);
++    group->CEnginePrimitiveManagerParticleLineGroup::~CEnginePrimitiveManagerParticleLineGroup();
+     if (flags & 1)
+         operator delete(group);
+     return group;

@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
+@@ -1,13 +1,13 @@
+ class CEngineInternalPrimitiveAnimatedMesh { public:
+-    void* vftable;
++    virtual ~CEngineInternalPrimitiveAnimatedMesh();
+ };
+ 
+-void __fastcall CEngineInternalPrimitiveAnimatedMesh_dtor(CEngineInternalPrimitiveAnimatedMesh* mesh);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor(CEngineInternalPrimitiveAnimatedMesh* mesh, int edx_unused, unsigned int flags)
+ {
+-    CEngineInternalPrimitiveAnimatedMesh_dtor(mesh);
++    mesh->CEngineInternalPrimitiveAnimatedMesh::~CEngineInternalPrimitiveAnimatedMesh();
+     if (flags & 1)
+         operator delete(mesh);
+     return mesh;

@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnowBox_00b54210.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnowBox_00b54210.cpp
+@@ -17,6 +17,11 @@
+ // Shape: PrepareForRender(flags) is `__forceinline` in this model (VC7.1 inlined it into both weather boxes) and folds
+ // for the constant 5; the CArray data is the `size ? first : (T*)this` GetData select; the point count is
+ // `(long)(strength * 1024.0f)` through __ftol2.
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOW
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOWBOX
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore at offset 0), called
+@@ -142,12 +147,9 @@
+     float CurrentSnowStrength;                          // +0x4b8
+ };
+ 
+-struct CEngineWeatherRendererMethods : CEngineWeatherRenderer {
+-    CEngineWeatherSettingsView& GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
+-    void RenderSnowBox(const C3DVector& boxPos);
+-};
++inline CEngineWeatherSettingsView& CEngineWeatherRenderer::GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
+ 
+-void CEngineWeatherRendererMethods::RenderSnowBox(const C3DVector& boxPos)
++void CEngineWeatherRenderer::RenderSnowBox(const C3DVector& boxPos)
+ {
+     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, boxPos.X, boxPos.Y, boxPos.Z, GetSettings().SnowWeighting);
+     NEngineInternal::GPShaderRenderManager->PrepareForRender(5);

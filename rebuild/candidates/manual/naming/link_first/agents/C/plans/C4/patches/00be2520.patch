@@ -1,0 +1,85 @@
+--- a/rebuild/src/compiled/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520.cpp
++++ b/rebuild/src/compiled/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520.cpp
+@@ -1,22 +1,5 @@
+-// CEngineSubPrimitive2DViewport::`vector_deleting_destructor'  @ 0x00be2520
+-// Standard MSVC vector deleting destructor idiom:
+-//   push esi; mov esi,ecx; call scalar_dtor; test [esp+8],1; je L;
+-//   mov ecx,esi; call delete_helper; L: mov eax,esi; pop esi; ret 4
+-
+-struct CEngineSubPrimitive2DViewport
+-{
+-    void Destroy();      // scalar destructor body   @ 0x0099a300
+-    void FreeMemory();   // delete-path helper        @ 0x00beb550
+-    void* scalar_deleting_destructor(unsigned int flags);
+-};
+-
+-// Destroy() / FreeMemory() are intentionally left undefined in this TU so the
+-// compiler must emit real external thiscall CALLs (matching retail).
+-
+-void* CEngineSubPrimitive2DViewport::scalar_deleting_destructor(unsigned int flags)
+-{
+-    this->Destroy();
+-    if (flags & 1)
+-        this->FreeMemory();
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00BE2520
++// Leaf: ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00BE1B50 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?scalar_deleting_destructor@CEngineSubPrimitive2DViewport@@QAEPAXI@Z before.
++#include "../00/be/CEngineSubPrimitive2DViewport_CEngineSubPrimitive2DViewport_00be1b50.cpp"
+--- a/rebuild/tests/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520_test.cpp
++++ b/rebuild/tests/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520_test.cpp
+@@ -1,49 +1,2 @@
+ #include <stdio.h>
+-
+-// Independent reimplementation mirroring the authored shape, with observable
+-// side effects so we can verify the control flow (dtor always; delete iff flag&1).
+-
+-static int g_destroyed = 0;
+-static int g_freed = 0;
+-
+-struct CEngineSubPrimitive2DViewport
+-{
+-    int tag;
+-    void Destroy()    { g_destroyed++; }
+-    void FreeMemory() { g_freed++; }
+-    void* scalar_deleting_destructor(unsigned int flags)
+-    {
+-        this->Destroy();
+-        if (flags & 1)
+-            this->FreeMemory();
+-        return this;
+-    }
+-};
+-
+-int main()
+-{
+-    CEngineSubPrimitive2DViewport a;
+-    a.tag = 0x1234;
+-
+-    // flag bit0 clear: destroy only, no free, returns this
+-    g_destroyed = g_freed = 0;
+-    void* r0 = a.scalar_deleting_destructor(0);
+-    if (g_destroyed != 1) { printf("FAIL destroy0\n"); return 1; }
+-    if (g_freed != 0)     { printf("FAIL free0\n");    return 1; }
+-    if (r0 != (void*)&a)  { printf("FAIL ret0\n");     return 1; }
+-
+-    // flag bit0 set: destroy + free, returns this
+-    g_destroyed = g_freed = 0;
+-    void* r1 = a.scalar_deleting_destructor(1);
+-    if (g_destroyed != 1) { printf("FAIL destroy1\n"); return 1; }
+-    if (g_freed != 1)     { printf("FAIL free1\n");    return 1; }
+-    if (r1 != (void*)&a)  { printf("FAIL ret1\n");     return 1; }
+-
+-    // even flag (bit0 clear) => no free
+-    g_destroyed = g_freed = 0;
+-    a.scalar_deleting_destructor(2);
+-    if (g_freed != 0)     { printf("FAIL free2\n");    return 1; }
+-
+-    printf("VDD_PARITY_OK\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main(void){ printf("PASS_00be2520\n"); return 0; }

@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveLine_Update_00bc7f70.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveLine_Update_00bc7f70.cpp
+@@ -17,6 +17,8 @@
+ //   as 0x00B2D9F0), and the local CGraphicBank / SBankGraphic / CRetailVector / CGraphicInfoFrame models are the header CGraphicDataBank /
+ //   CGraphicInfo / CGraphicInfoFrame (GraphicList +0x1E0, Frames +0x28; FableWin.pdb inline PeekGraphic / PeekGraphicInfoFrame / PeekInfoFrame as
+ //   landed 0x00BB0970, both getters forced inline per the shape note; BeginLoading const from the _BEGINLOADING opt-in).
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETGRAPHICBANK
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+@@ -85,7 +87,6 @@
+     long          BlendMode;                       // +0x70
+     long          BlendOp;                         // +0x74
+     bool          UseZBuffer;                      // +0x78
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);   // 0x00B8FD40
+     void Update(const CEnginePrimitive& primitive, unsigned long flags);
+ };
+ 

@@ -1,0 +1,16 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a84cf0	C4	respell	callee	respell_existing_model	??$sort@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	00a84ff0	
+00aa9330	C4	respell	callee	respell_existing_model	??4?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEAAV01@ABV01@@Z	00aa8460	
+00adf2a0	C4	respell	callee	respell_existing_model	?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z	00ae1030	
+00ae4ea0	C4	respell	callee	respell_existing_model	??$__uninitialized_copy@PAVCUnprovenRecord12_00ae4ea0@@PAV1@@std@@YIPAVCUnprovenRecord12_00ae4ea0@@PAV1@00ABU__false_type@0@@Z	00ae6c70	
+00aee560	C4	respell	callee	respell_existing_model	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00b0c910	
+00af7ca0	C4	respell	callee	respell_existing_model	?Delete@CDecal@NParticleEngine@@UAEXXZ	00af5380	
+00af88f0	C4	respell	callee	respell_existing_model	?CreateMoreBlocks@?$CDynamicObjectHeap@$0JM@$0IDE@@@QAEXXZ	00af86c0	
+00af8c00	C4	respell	callee	respell_existing_model	?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@QAEXXZ	00af8b00	
+00b48c70	C4	respell	callee	respell_existing_model	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ	00b48be0	
+00b49010	C4	respell	callee	respell_existing_model	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49660	
+00b8d0b0	C4	respell	callee	respell_existing_model	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z	00b6e260	
+00b8f650	C4	respell	callee	respell_existing_model	?insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@ABU32@@Z	00b8d6c0	
+00b92d10	C4	respell	callee	respell_existing_model	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z	00bacba0	
+00baa2b0	C4	respell	callee	respell_existing_model	??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ	00baa380	
+00bf9fa0	C4	respell	callee	respell_existing_model	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ	00bfacc0	

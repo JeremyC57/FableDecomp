@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_Render_00bddd70.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_Render_00bddd70.cpp
+@@ -19,14 +19,12 @@
+     void RenderUpdate(float distance, CEngineCamera* camera, long flags);   // 0x00BDDA80
+ };
+ 
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER
+ #include "engine/CLocalDetailCacheMap.h"
+ 
+-struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {
+-    void Render(CEngineCamera* camera, float distance);
+-};
+ 
+-void CLocalDetailCacheMap_Methods::Render(CEngineCamera* camera, float distance)
+-{
++void CLocalDetailCacheMap::Render(class CEngineCamera const & camera_, float distance)
++{ class CEngineCamera * camera = (class CEngineCamera *)&camera_;
+     // Keeping the tree pointer in a local hoisted `add ecx,0Ch` above the flag test; retail
+     // tests `[ecx+54h]` through `this` and only forms the sub-object pointer for the call.
+     if (reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->Flags & 2)

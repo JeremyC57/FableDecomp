@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0.cpp
+@@ -38,7 +38,7 @@
+     CEmitterVectorMap() : m_first(0), m_last(0), m_end(0), Dirty(false) {}
+ };
+ 
+-struct CParticleEmitterDatabase {
++namespace NParticleEngine { struct CParticleEmitterDatabase {
+     CSymbolMap                                         SymbolMap;        // +0x00
+     bool                                               UsingSymbolMap;   // +0x24
+     CEmitterVectorMap                                  Emitters;         // +0x28
+@@ -47,7 +47,7 @@
+     CCharString                                        ParFilename;      // +0x44
+     CCharString                                        HeaderFilename;   // +0x48
+     CParticleEmitterDatabase();
+-};
++}; } using NParticleEngine::CParticleEmitterDatabase;
+ 
+ CParticleEmitterDatabase::CParticleEmitterDatabase()
+ {

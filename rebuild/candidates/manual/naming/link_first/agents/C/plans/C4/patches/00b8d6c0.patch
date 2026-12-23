@@ -1,0 +1,64 @@
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_AllocateOccluderHandleWithRetrivalID_00b8d6c0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_AllocateOccluderHandleWithRetrivalID_00b8d6c0.cpp
+@@ -8,23 +8,24 @@
+ // signed distance (`sar`), `count -= half + 1` as `or ebp,-1 ; sub ebp,edx ; add eax,ebp`; the map's address is computed
+ // once (ecx) for the insert; the pair temporary is built in the frame. The new entry is cleared by copying a zeroed
+ // local COccluderEntry (its two fields get separate zero registers, edx and esi) at the size read once into ecx.
++namespace std { template <class, class> struct pair; }
+ struct COccluderEntry {
+     unsigned long PixelCount;                   // +0x00
+     unsigned long Bits;                         // +0x04 SlotID:30, Testing:1, Completed:1
+ };
+ 
+-struct SHandlePair {                            // std::pair<unsigned long, unsigned long>
++namespace std {  template <> struct pair<unsigned long, unsigned long> {                            // std::pair<unsigned long, unsigned long>
+     unsigned long first;
+     unsigned long second;
+-    SHandlePair(unsigned long a, unsigned long b) : first(a), second(b) { }
+-};
++    pair(unsigned long a, unsigned long b) : first(a), second(b) { }
++}; } typedef std::pair<unsigned long, unsigned long> SHandlePair;
+ 
+-struct CHandleMapper {                          // STLport vector<pair<unsigned long, unsigned long> >
++namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > { public:                          // STLport vector<pair<unsigned long, unsigned long> >
+     SHandlePair* _M_start;
+     SHandlePair* _M_finish;
+     SHandlePair* _M_end_of_storage;
+     SHandlePair* insert(SHandlePair* position, const SHandlePair& value);   // 0x00B8F650
+-};
++}; } typedef std::vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > CHandleMapper;
+ 
+ static inline SHandlePair* LowerBound(SHandlePair* first, SHandlePair* last, unsigned long key)
+ {
+--- a/rebuild/tests/00/b8/CEngineOcclusionManager_AllocateOccluderHandleWithRetrivalID_00b8d6c0_test.cpp
++++ b/rebuild/tests/00/b8/CEngineOcclusionManager_AllocateOccluderHandleWithRetrivalID_00b8d6c0_test.cpp
+@@ -1,23 +1,24 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++namespace std { template <class, class> struct pair; }
+ struct COccluderEntry {
+     unsigned long PixelCount;                   // +0x00
+     unsigned long Bits;                         // +0x04 SlotID:30, Testing:1, Completed:1
+ };
+ 
+-struct SHandlePair {                            // std::pair<unsigned long, unsigned long>
++namespace std {  template <> struct pair<unsigned long, unsigned long> {                            // std::pair<unsigned long, unsigned long>
+     unsigned long first;
+     unsigned long second;
+-    SHandlePair(unsigned long a, unsigned long b) : first(a), second(b) { }
+-};
++    pair(unsigned long a, unsigned long b) : first(a), second(b) { }
++}; } typedef std::pair<unsigned long, unsigned long> SHandlePair;
+ 
+-struct CHandleMapper {                          // STLport vector<pair<unsigned long, unsigned long> >
++namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > { public:                          // STLport vector<pair<unsigned long, unsigned long> >
+     SHandlePair* _M_start;
+     SHandlePair* _M_finish;
+     SHandlePair* _M_end_of_storage;
+     SHandlePair* insert(SHandlePair* position, const SHandlePair& value);   // 0x00B8F650
+-};
++}; } typedef std::vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > CHandleMapper;
+ 
+ static inline SHandlePair* LowerBound(SHandlePair* first, SHandlePair* last, unsigned long key)
+ {

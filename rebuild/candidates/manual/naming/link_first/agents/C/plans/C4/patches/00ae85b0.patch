@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0.cpp
+@@ -17,13 +17,13 @@
+     bool FindSymbol(const CCharString& name, long& value) const;   // 0x009E5170 ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z (Ego_r / FableWin; the donor GetEmitterTemplateHandleFromName calls it)
+ };
+ 
+-struct CParticleEmitterDatabase {
++namespace NParticleEngine { struct CParticleEmitterDatabase {
+     CSymbolMap    SymbolMap;                         // +0x00
+     bool          UsingSymbolMap;                    // +0x24
+-    long GetEmitterTemplateHandleFromName(const CCharString& name);
+-};
++    long GetEmitterTemplateHandleFromName(const CCharString& name) const;
++}; } using NParticleEngine::CParticleEmitterDatabase;
+ 
+-long CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString& name)
++long CParticleEmitterDatabase::GetEmitterTemplateHandleFromName(const CCharString& name) const
+ {
+     long handle;
+     bool found = SymbolMap.FindSymbol(name.GetAsUpperCase(), handle);

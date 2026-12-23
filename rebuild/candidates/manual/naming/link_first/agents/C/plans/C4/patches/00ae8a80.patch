@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
+@@ -23,11 +23,11 @@
+ namespace NParticleEngine { class CParticleEmitter; }
+ typedef NParticleEngine::CParticleEmitter CEmitter;
+ 
+-struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter> (names as the landed twin 0x00AE89E0)
++template <class> class CCountedPointer; template <> class CCountedPointer<class NParticleEngine::CParticleEmitter> { public:                           // CCountedPointer<CParticleEmitter> (names as the landed twin 0x00AE89E0)
+     CEmitter*    Object;
+     SCountBlock* Block;
+-    CEmitterPointer() : Object(0), Block(0) { }
+-    ~CEmitterPointer()                             // inline here (the twin calls it out of line @ 0x00AE94A0)
++    CCountedPointer() : Object(0), Block(0) { }
++    ~CCountedPointer()                             // inline here (the twin calls it out of line @ 0x00AE94A0)
+     {
+         if (Block) {
+             if (--Block->m_count == 0) {
+@@ -36,7 +36,7 @@
+             }
+         }
+     }
+-};
++}; typedef CCountedPointer<class NParticleEngine::CParticleEmitter> CEmitterPointer;
+ 
+ struct CParticleEmitterInfo {
+     bool GetEmitterTemplate(CEmitterPointer& out, long forceLoad);   // 0x00AF1480 (bool in the PDB; the twin's spelling)

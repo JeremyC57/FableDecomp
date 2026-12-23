@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXLoader_scalardeletingdestructor_00aa7440.cpp
+@@ -1,13 +1,12 @@
+-class C3DMeshFileXLoader { public:
+-    void* vftable;
+-};
+ 
+-void __fastcall C3DMeshFileXLoader_dtor(C3DMeshFileXLoader* loader);
++
++
++#include "engine/C3DMeshFileLoader.h"
+ void operator delete(void*);
+ 
+-void* __fastcall C3DMeshFileXLoader_scalar_deleting_destructor(C3DMeshFileXLoader* loader, int edx_unused, unsigned int flags)
++void* __fastcall C3DMeshFileXLoader_scalar_deleting_destructor(C3DMeshFileLoader* loader, int edx_unused, unsigned int flags)
+ {
+-    C3DMeshFileXLoader_dtor(loader);
++    loader->C3DMeshFileLoader::~C3DMeshFileLoader();
+     if (flags & 1)
+         operator delete(loader);
+     return loader;

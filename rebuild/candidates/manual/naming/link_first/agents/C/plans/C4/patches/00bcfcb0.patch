@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_InitialiseSimulation_00bcfcb0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_InitialiseSimulation_00bcfcb0.cpp
+@@ -43,17 +43,17 @@
+ #include "engine/CEngineSimulationManager.h"
+ class CEngineSimulationBase;
+ struct SimulationCountInfo {int References;void(__fastcall* Destroy)(CEngineSimulationBase*);CEngineSimulationBase* Object;};
+-struct SimulationPointer {
++template <class> class CCountedPointer; template <> class CCountedPointer<class CEngineSimulationBase> { public:
+  CEngineSimulationBase* Data;SimulationCountInfo* Info;
+- SimulationPointer(CEngineSimulationBase*); //00BA7CF0
+- ~SimulationPointer(){if(Info){--Info->References;if(Info->References==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;}
+-};
++ CCountedPointer(CEngineSimulationBase*); //00BA7CF0
++ ~CCountedPointer(){if(Info){--Info->References;if(Info->References==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;}
++}; typedef CCountedPointer<class CEngineSimulationBase> SimulationPointer;
+ struct SimulationArray {SimulationPointer* Start;SimulationPointer* Finish;SimulationPointer* Limit;bool Empty()const{return Start==Finish;}};
+ // Native CIVCountedPointer pointee: actual unsigned IVRefCount and const Delete slot1 (0042D930).
+ class CEnginePrimitiveSimulationInfo:public CIVCountedPointeeBase { public:
+  SimulationArray Simulations;
+  CEnginePrimitiveSimulationInfo(); //00B81E00
+- void AddSimulation(unsigned int,const SimulationPointer&); //00B82330
++ void AddSimulation(unsigned long , const SimulationPointer&); //00B82330
+  void Release(){if(--IVRefCount==0)Delete();}   // CIVCountedPointeeBase::Delete, slot 1 (0x0042D930), as a virtual call
+ };
+ struct SimulationInfoPointer {
+@@ -81,7 +81,7 @@
+   Simulation(this).Set(new CEnginePrimitiveSimulationInfo);
+   for(unsigned int i=0;i<mesh.PrimitiveCount;++i){
+    if(!mesh.Primitives[i].ClothPrimitives.Empty()){
+-    SimulationPointer simulation(new CEngineClothSimulationAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation(i,simulation);
++    SimulationPointer simulation(new CEngineClothSimulationAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation((unsigned long)(i), simulation);
+    }
+   }
+   g_SimulationManager->AddSimulationInfo(Simulation(this),false,false);

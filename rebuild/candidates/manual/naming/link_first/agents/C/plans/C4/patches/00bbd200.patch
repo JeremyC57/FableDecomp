@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp
+@@ -13,7 +13,7 @@
+ //   sentinel), its resize out of line with a zero long temporary in the same frame word.
+ extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+ 
+-struct CHandleList {                                   // list<CEnginePrimitiveHandle> (4 bytes)
++struct CEnginePrimitiveHandleList {                                   // list<CEnginePrimitiveHandle> (4 bytes)
+     void* _M_node;
+     void clear();                                      // 0x00834F90
+     void resize(unsigned long count);                  // 0x00BBDCB0
+@@ -63,7 +63,7 @@
+     SLongListNode* _M_prev;
+     long           _M_data;
+ };
+-struct CLongList {                                     // STLport list<long> (4 bytes: the sentinel node)
++namespace std { template <class, class> class list; template <> class list<long, class std::allocator<long> > { public:                                     // STLport list<long> (4 bytes: the sentinel node)
+     SLongListNode* _M_node;
+     void clear()
+     {
+@@ -76,8 +76,8 @@
+         _M_node->_M_next = _M_node;
+         _M_node->_M_prev = _M_node;
+     }
+-    void resize(unsigned long newSize, const long& x = long());   // 0x00BBDA70
+-};
++    void resize(unsigned int newSize, const long& x = long());   // 0x00BBDA70
++}; } typedef std::list<long, class std::allocator<long> > CLongList;
+ 
+ struct CEngineInternalPrimitiveParticleGroup {
+     class CPrimitiveIterator {                         // Ego_r.pdb, 8 bytes: in-use flag and the list node
+@@ -87,7 +87,7 @@
+         CPrimitiveIterator() : Valid(false) { }
+     };
+     unsigned char _pad00[0x44];
+-    CHandleList     Primitives;                        // +0x48
++    CEnginePrimitiveHandleList     Primitives;                        // +0x48
+     std::vector<CPrimitiveIterator> PrimitiveIDToIterator;   // +0x4c
+     CLongList       FreePrimitiveIDs;                  // +0x58
+     virtual void ClearAllChildPrimitives();

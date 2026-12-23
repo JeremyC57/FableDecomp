@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp
+@@ -1,8 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEnginePrimitiveManagerMeshBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++   
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#include "engine/CEnginePrimitiveManagerOcclusionBase.h"
++struct CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase  {void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CEnginePrimitiveManagerMeshBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CEnginePrimitiveManagerOcclusionBase::~CEnginePrimitiveManagerOcclusionBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
++++ b/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
+@@ -10,22 +10,22 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
++template <class> class CCountedPointer; namespace NParticleEngine { class CParticleEmitter; } namespace std { template <class, class> struct pair; template <> struct pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > {
+     unsigned char _body[0xc];
+-};
++}; } typedef std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > SElement12;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > SCompare;
+ 
+ void __fastcall InsertionSort_00aea530(SElement12* first, SElement12* last, SCompare comp);   // 0x00AEA530
+-void __fastcall UnguardedInsertionSortAux_00ae9db0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00AE9DB0
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __unguarded_insertion_sort_aux(_A0, _A0, _A0, _A2); }   // 0x00AE9DB0
+ 
+ void __fastcall FinalInsertionSort_SElement12_00aea680(SElement12* first, SElement12* last, SCompare comp)
+ {
+     if (last - first > 16) {
+         InsertionSort_00aea530(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00ae9db0(first + 16, last, (SElement12*)0, comp);
++        std::__unguarded_insertion_sort_aux<struct std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > *, struct std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> >, class CKeyPairCompareLess<long, class CCountedPointer<class NParticleEngine::CParticleEmitter> > >(first + 16, last, (SElement12*)0, comp);
+     }
+     else
+         InsertionSort_00aea530(first, last, comp);

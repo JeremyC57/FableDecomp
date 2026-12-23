@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp
+@@ -5,12 +5,12 @@
+ // helper @ 0xb92d10 : native thiscall member
+ // bool CEngineSceneGrid::occ(C3DBoundingBox& bbox, int f58, int f5c)
+ class CEngineSceneGrid { public:
+-    bool occ(C3DBoundingBox& bbox, int f58, int f5c);
++    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
+ };
+ 
+ 
+ bool __fastcall CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(
+         CEngineInternalPrimitiveOcclusionGroup* self, int /*edx*/, C3DBoundingBox& bbox)
+ {
+-    return self->Grid->occ(bbox, self->GridX, self->GridY);
++    return self->Grid->GetCellBoundingBox(bbox, (unsigned long)(self->GridX), (unsigned long)(self->GridY));
+ }
+\ No newline at end of file
+--- a/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp
++++ b/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp
+@@ -5,14 +5,14 @@
+ 
+ class CEngineSceneGrid { public:
+     int tag;
+-    bool occ(C3DBoundingBox& bbox, int f58, int f5c);
++    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
+ };
+ 
+ static CEngineSceneGrid* g_self;
+ static C3DBoundingBox* g_bbox;
+ static int g_f58, g_f5c;
+ 
+-bool CEngineSceneGrid::occ(C3DBoundingBox& bbox, int f58, int f5c)
++bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c)
+ {
+     g_self = this;
+     g_bbox = &bbox;

@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_SetParticles_00ae1030.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_SetParticles_00ae1030.cpp
+@@ -18,7 +18,7 @@
+     unsigned int Size;
+     C4DVector* Positions; C4DVector* LastPositions; C4DVector* SavedPositions;
+     C4DVector* Accelerations; float* SimulationAlphas;
+-    bool AllocateArrays(CMovableResourceMemoryPool&); // 0x00adf2a0
++    private: bool AllocateArrays(CMovableResourceMemoryPool&); public: // 0x00adf2a0
+     void SetParticles(const CArray<C3DVector>&,const CArray<float>&,CMovableResourceMemoryPool&);
+ };
+ void CParticleSimulation::SetParticles(const CArray<C3DVector>& positions,const CArray<float>& alphas,CMovableResourceMemoryPool& pool) {
+--- a/rebuild/tests/00/ae/CParticleSimulation_SetParticles_00ae1030_test.cpp
++++ b/rebuild/tests/00/ae/CParticleSimulation_SetParticles_00ae1030_test.cpp
+@@ -31,7 +31,7 @@
+     unsigned int Size;
+     C4DVector* Positions; C4DVector* LastPositions; C4DVector* SavedPositions;
+     C4DVector* Accelerations; float* SimulationAlphas;
+-    bool AllocateArrays(CMovableResourceMemoryPool&); // 0x00adf2a0
++    private: bool AllocateArrays(CMovableResourceMemoryPool&); public: // 0x00adf2a0
+     void SetParticles(const CArray<C3DVector>&,const CArray<float>&,CMovableResourceMemoryPool&);
+ };
+ void CParticleSimulation::SetParticles(const CArray<C3DVector>& positions,const CArray<float>& alphas,CMovableResourceMemoryPool& pool) {
+@@ -56,7 +56,8 @@
+     float alphas[6]; unsigned int calls, expectedSize, overrideSize;
+     bool success; C3DVector* mutate;
+ };
+-bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool) {
++bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool)
++{
+     CMovableResourceMemoryPool* p=&pool;
+     ++p->calls;
+     if(Size!=p->expectedSize) { p->calls=999; return false; }

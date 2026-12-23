@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
+@@ -56,16 +56,16 @@
+ };
+ }
+ 
+-class CAttachedPrimitiveList {                          // list<CEngineInternalAttachedPrimitiveInfo> (retail 4 bytes)
++namespace std { template <class, class> class _List_base; template <> class _List_base<class CEngineInternalAttachedPrimitiveInfo, class std::allocator<class CEngineInternalAttachedPrimitiveInfo> > {                          // list<CEngineInternalAttachedPrimitiveInfo> (retail 4 bytes)
+ public:
+     std::_STLP_alloc_proxy<SAttachedPrimitiveNode*, SAttachedPrimitiveNode, std::allocator<SAttachedPrimitiveNode> > _M_node;
+     void clear();                                       // 0x00B3A760
+-    ~CAttachedPrimitiveList()
++    ~_List_base()
+     {
+         clear();
+         _M_node.deallocate(_M_node._M_data, 1);
+     }
+-};
++}; } typedef std::_List_base<class CEngineInternalAttachedPrimitiveInfo, class std::allocator<class CEngineInternalAttachedPrimitiveInfo> > CAttachedPrimitiveList;
+ 
+ class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent {
+ public:

@@ -1,0 +1,87 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_InvalidateEdge_00bdcbb0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_InvalidateEdge_00bdcbb0.cpp
+@@ -11,7 +11,7 @@
+ //   PeekMap (retail reloads it after every call).
+ #include "fable_compiler.h"
+ class CLandscapeBackgroundTreeNode { public:
+-    void InvalidateEdge(long x, long y, long length, long direction);   // 0x00BF67F0
++    void InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE );   // 0x00BF67F0
+ };
+ class CEngineLandscapeMap;
+ class CEngineMap { public:
+@@ -51,10 +51,10 @@
+     CLandscapeBackgroundTreeNode* BackgroundTree;  // +0x04
+     unsigned char                 _pad08[0xc];
+     CEngineMap*                   Map;             // +0x14
+-    void InvalidateEdge(long x, long y, long length, long direction);
++    void InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE direction);
+ };
+ 
+-void CEngineLandscapeMap::InvalidateEdge(long x, long y, long length, long direction)
++void CEngineLandscapeMap::InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE direction)
+ {
+     if (direction == 0 || direction == 1) {
+         long testX = x;
+@@ -69,7 +69,7 @@
+                         long count = y - walkY + length;
+                         if (other->MapHeight < count)
+                             count = other->MapHeight;
+-                        other->Landscape->InvalidateEdge(x, walkY, count, direction);
++                        other->Landscape->InvalidateEdge(x, walkY, count, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+                     }
+                     walkY += other->MapHeight;
+                 } else {
+@@ -80,15 +80,15 @@
+         if (y < Map->WorldPosY) {
+             CEngineMap* other = NEngineInternal::GPEngineWorldMap->PeekMap(testX, y);
+             if (other && other->Landscape)
+-                other->Landscape->InvalidateEdge(x, y, Map->WorldPosY - y, direction);
+-            InvalidateEdge(x, Map->WorldPosY, length + (y - Map->WorldPosY), direction);
++                other->Landscape->InvalidateEdge(x, y, Map->WorldPosY - y, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
++            InvalidateEdge(x, Map->WorldPosY, length + (y - Map->WorldPosY), (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+             return;
+         }
+         if (y + length > Map->WorldPosY + Map->MapHeight) {
+             CEngineMap* other = NEngineInternal::GPEngineWorldMap->PeekMap(testX, Map->WorldPosY + Map->MapHeight);
+             if (other && other->Landscape)
+-                other->Landscape->InvalidateEdge(x, Map->WorldPosY + Map->MapHeight, y + length - (Map->WorldPosY + Map->MapHeight), direction);
+-            InvalidateEdge(x, y, Map->WorldPosY + Map->MapHeight - y, direction);
++                other->Landscape->InvalidateEdge(x, Map->WorldPosY + Map->MapHeight, y + length - (Map->WorldPosY + Map->MapHeight), (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
++            InvalidateEdge(x, y, Map->WorldPosY + Map->MapHeight - y, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+             return;
+         }
+     } else {
+@@ -104,7 +104,7 @@
+                         long count = x - walkX + length;
+                         if (other->MapWidth < count)
+                             count = other->MapWidth;
+-                        other->Landscape->InvalidateEdge(walkX, y, count, direction);
++                        other->Landscape->InvalidateEdge(walkX, y, count, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+                     }
+                     walkX += other->MapWidth;
+                 } else {
+@@ -116,18 +116,18 @@
+         if (x < Map->WorldPosX) {
+             CEngineMap* other = NEngineInternal::GPEngineWorldMap->PeekMap(x, testY);
+             if (other && other->Landscape)
+-                other->Landscape->InvalidateEdge(x, y, Map->WorldPosX - x, direction);
+-            InvalidateEdge(Map->WorldPosX, y, length + (x - Map->WorldPosX), direction);
++                other->Landscape->InvalidateEdge(x, y, Map->WorldPosX - x, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
++            InvalidateEdge(Map->WorldPosX, y, length + (x - Map->WorldPosX), (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+             return;
+         }
+         if (x + length > Map->WorldPosX + Map->MapWidth) {
+             CEngineMap* other = NEngineInternal::GPEngineWorldMap->PeekMap(Map->WorldPosX + Map->MapWidth, testY);
+             if (other && other->Landscape)
+-                other->Landscape->InvalidateEdge(Map->WorldPosX + Map->MapWidth, y, x + length - (Map->WorldPosX + Map->MapWidth), direction);
+-            InvalidateEdge(x, y, Map->WorldPosX + Map->MapWidth - x, direction);
++                other->Landscape->InvalidateEdge(Map->WorldPosX + Map->MapWidth, y, x + length - (Map->WorldPosX + Map->MapWidth), (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
++            InvalidateEdge(x, y, Map->WorldPosX + Map->MapWidth - x, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+             return;
+         }
+     }
+     if (BackgroundTree)
+-        BackgroundTree->InvalidateEdge(x, y, length, direction);
++        BackgroundTree->InvalidateEdge(x, y, length, (enum LANDSCAPE_EDGE_STRIP_SIDE)((enum LANDSCAPE_EDGE_STRIP_SIDE)(direction)));
+ }
+\ No newline at end of file

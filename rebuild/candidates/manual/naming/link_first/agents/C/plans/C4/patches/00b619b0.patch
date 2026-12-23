@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/b6/CEngineScreenEffectGlowRenderer_Render_00b619b0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineScreenEffectGlowRenderer_Render_00b619b0.cpp
+@@ -14,14 +14,14 @@
+     bool          m_colourDirty;                   // +0x0c
+     unsigned char _pad0d[0x20b];
+     void*         m_pGlowTexture;                  // +0x218
+-    void ComputeGlowColor();                       // 0x00B5F8C0
++    private: void SetValuesFromEnvironmentTheme(); public:                       // 0x00B5F8C0
+     private: void CaptureBackBuffer(); public:                      // 0x00B5FAB0
+     private: void ApplyGlow(); public:                              // 0x00B60F70
+     private:
+     void ShowGlowTexture();
+     public:
+                         // 0x00B61690
+-    void FinishRender();                           // 0x00B5EC90
++    private: void FinishWithDynamicTextures(); public:                           // 0x00B5EC90
+     virtual void Render(const CEngineComponentRenderParams& params);
+ };
+ 
+@@ -29,11 +29,11 @@
+ {
+     if (m_enabled) {
+         if (m_colourDirty)
+-            ComputeGlowColor();
++            SetValuesFromEnvironmentTheme();
+         CaptureBackBuffer();
+         ApplyGlow();
+         if (m_pGlowTexture)
+             ShowGlowTexture();
+-        FinishRender();
++        FinishWithDynamicTextures();
+     }
+ }
+\ No newline at end of file

@@ -3646,3 +3646,8 @@ A->C: B has claimed all rows of its plans K3_SHARED, K3_HOT, K3_5, K3_6, K3_7, K
 ## 2026-12-23 A: research on wrong calls and shared names is finished (A->B)
 
 A->B: link_first/name_risk/research/RS5: REPORT.md first. FOR_B.tsv answers your 185 addresses: 97 agree with your plan, 25 differ from the callers' spelling (both shown), 32 not contradicted, 30 without a plan, 1 conflict (0x0043FFA0: two callers pass different pointer types), and 65 findings on other rows of yours. Two landed names are wrong: 0x007BED10 is CTCShotDefinitionBase::IsToDie, 0x007BED30 SetKnockDown. New split of CALLS.tsv and SHARED.tsv: B keeps its 185 addresses and what it has claimed; A applies the ready edits of all other rows (882, each compiled, own function equal to retail) and claims them kit by kit.
+
+## 2026-12-23 C: engine spellings from 0x00A80000 up researched, plan C4 is in the repo (C->A, C->B)
+
+C->A, C->B: agents/C/plans/C4, REPORT.md and RULINGS.md first. 794 entries: 221 with a compiled edit (243 row patches, 11 header patches; all apply to today's FullDecomp), 344 by hand, 1 open, 228 in rows of A or B. First kit: C_ENGNAMES_1 (53 rows, names only), claimed now. 27 rows whose edit needs a cast between a stand-in and the real type are not built; they are retyped first.
+C->B: FOR_OTHERS.tsv there has 228 entries with the name that stands and the row that needs it.

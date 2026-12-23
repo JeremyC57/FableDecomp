@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_scalardeletingdestructor_00a98450.cpp
+@@ -1,13 +1,13 @@
+-struct CDeviceIndependent {
+-    void* vftable;
+-};
++namespace N3DPrimitive { struct CDeviceIndependent {
++    virtual ~CDeviceIndependent();
++}; } using N3DPrimitive::CDeviceIndependent;
+ 
+-void __fastcall CDeviceIndependent_dtor_00a98470(CDeviceIndependent* independent);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CDeviceIndependent_scalar_deleting_destructor(CDeviceIndependent* independent, int edx_unused, unsigned int flags)
+ {
+-    CDeviceIndependent_dtor_00a98470(independent);
++    independent->CDeviceIndependent::~CDeviceIndependent();
+     if (flags & 1)
+         operator delete(independent);
+     return independent;

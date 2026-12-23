@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_OpenBank_00ae8980.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_OpenBank_00ae8980.cpp
+@@ -34,13 +34,13 @@
+     T* operator->() const { return Object; }
+ };
+ 
+-struct CParticleEmitterDatabase {
++namespace NParticleEngine { struct CParticleEmitterDatabase {
+     CSymbolMap                                          SymbolMap;      // +0x00
+     bool                                                UsingSymbolMap; // +0x24
+     unsigned char                                       Emitters[0x10]; // +0x28 CVectorMap
+     CCountedPointer<NParticleEngine::CParticleDataBank> EmitterBank;    // +0x38
+     void OpenBank(const CCharString& fileName);
+-};
++}; } using NParticleEngine::CParticleEmitterDatabase;
+ 
+ void CParticleEmitterDatabase::OpenBank(const CCharString& fileName)
+ {

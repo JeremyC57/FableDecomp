@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
+@@ -15,6 +15,7 @@
+ //   (core passed last; the member `state.Set(v)` swaps core/value registers at the third state). The shader enables are saved in a two-bool frame object whose inline ctor/dtor force and restore them.
+ // Layout: engine/CEngineScreenEffectDisplacementRenderer.h (DisplacementTexture +0x10, ScreenCopyVertexShader +0x124,
+ //   ScreenCopyPixelShader +0x12c, DisplacementToBackBufferVerts +0x148, EnableDisplacementTextureView +0x1a8).
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore / CRenderStateManager at
+@@ -39,11 +40,8 @@
+ 
+ extern const unsigned short g_QuadIndices_0139ab0c[6]; // 0x0139AB0C
+ 
+-struct CEngineScreenEffectDisplacementRenderer_Methods : CEngineScreenEffectDisplacementRenderer {
+-    void ShowDisplacementTexture();
+-};
+ 
+-void CEngineScreenEffectDisplacementRenderer_Methods::ShowDisplacementTexture()
++void CEngineScreenEffectDisplacementRenderer::ShowDisplacementTexture()
+ {
+     if (EnableDisplacementTextureView) {
+         CRenderStateScopedCaptureBlock capture;

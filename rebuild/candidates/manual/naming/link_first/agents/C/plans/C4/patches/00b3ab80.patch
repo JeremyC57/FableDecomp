@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineInternalAttachedPrimitiveInfo { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineInternalAttachedPrimitiveInfo::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00B3AB80
++// Leaf: ??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00B3AB10 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?ScalarDeletingDestructor@CEngineInternalAttachedPrimitiveInfo@@QAEPAXI@Z before.
++#include "../00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3ab10.cpp"
+--- a/rebuild/tests/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80_test.cpp
++++ b/rebuild/tests/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80_test.cpp
+@@ -1,2 +1,2 @@
+ #include <stdio.h>
+-int main(void){ printf("PASS_00b3ab80\n"); return 0; }
+\ No newline at end of file
++int main(void){ printf("PASS_00b3ab80\n"); return 0; }

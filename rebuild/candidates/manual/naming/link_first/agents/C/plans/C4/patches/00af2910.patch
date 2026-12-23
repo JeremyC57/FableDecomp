@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
++++ b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
+@@ -13,6 +13,7 @@
+ // Shape: the 20-byte pair temporary is built by an inline pair constructor: the out-of-line CCharString key copy, then
+ //   the info's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
+ //   copy); inner scope so the two string destructors (info first, key second) precede the Dirty store.
++namespace std { template <class, class> struct pair; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);   // 0x0099EC30
+@@ -33,18 +34,18 @@
+ 
+ }
+ 
+-struct SNamedEntryPair {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
++namespace std {  template <> struct pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
+     CCharString first;
+     NParticleEngine::CRegisteredPSCInfo second;
+-    SNamedEntryPair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
+-};
++    pair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
++}; } typedef std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> SNamedEntryPair;
+ 
+-struct SNamedEntryPairVector {
++namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > { public:
+     SNamedEntryPair* m_pFirst;
+     SNamedEntryPair* m_pLast;
+     SNamedEntryPair* m_pEnd;
+-    void PushBack(const SNamedEntryPair& pair);   // 0x00AF39C0
+-};
++    void push_back(const SNamedEntryPair& pair);   // 0x00AF39C0
++}; } typedef std::vector<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo>, class std::allocator<struct std::pair<class CCharString, class NParticleEngine::CRegisteredPSCInfo> > > SNamedEntryPairVector;
+ 
+ namespace NParticleEngine {
+ 
+@@ -60,7 +61,7 @@
+ {
+     {
+         SNamedEntryPair pair(name, info);
+-        RegisteredPSCs.PushBack(pair);
++        RegisteredPSCs.push_back(pair);
+     }
+     Dirty = true;
+ }

@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a8/C3DPrimitive2_SaveBinary_00a8fd40.cpp
++++ b/rebuild/src/compiled/00/a8/C3DPrimitive2_SaveBinary_00a8fd40.cpp
+@@ -59,10 +59,10 @@
+     unsigned char _0b[0x11];
+     long MaterialIndex;                                 // +0x1C
+ };
+-struct CAnimatedBlock {                                 // 0x30 bytes
++namespace N3DPrimitive { struct CAnimatedBlock {                                 // 0x30 bytes
+     unsigned char _body[0x30];
+-    void SaveBinary(CDataOutputStream& out) const;      // 0x00A8E770
+-};
++    void SaveBinary(CDataOutputStream& out);      // 0x00A8E770
++}; } using N3DPrimitive::CAnimatedBlock;
+ 
+ class C3DPrimitive2 { public:
+     virtual void v00();

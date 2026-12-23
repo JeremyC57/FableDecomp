@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CCompositeSurfaceCache { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CCompositeSurfaceCache::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00B2EE00
++// Leaf: ??_GCCompositeSurfaceCache@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00B2B910 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z before.
++#include "../00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2b910.cpp"
+--- a/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp
++++ b/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp
+@@ -1,2 +1,2 @@
+ #include <stdio.h>
+-int main(void){ printf("PASS_00b2ee00\n"); return 0; }
+\ No newline at end of file
++int main(void){ printf("PASS_00b2ee00\n"); return 0; }

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b6/std_uninitializedfilln_00b6bba0.cpp
++++ b/rebuild/src/compiled/00/b6/std_uninitializedfilln_00b6bba0.cpp
+@@ -8,15 +8,15 @@
+ //   copy inside the loop, the cursor kept in eax. The element type is not recoverable from the catalog label (CAppearanceModifierGraphics::
+ //   CEntry is propagated and is 0x28 bytes in the PDB); modelled as an opaque 0x38-byte record.
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00b6bba0 {
+-struct CLandscapeRecord {                      // 0x38 bytes, trivially copyable
++
++struct CLandscapeTheme {                      // 0x38 bytes, trivially copyable
+     unsigned long Words[14];
+ };
+-CLandscapeRecord* __fastcall __uninitialized_fill_n(CLandscapeRecord* first, unsigned int n, const CLandscapeRecord& x)
++namespace std { template <class _A0, class _A1, class _A2> _A0 __fastcall uninitialized_fill_n(_A0, _A1, _A2 const &); }
++template <> CLandscapeTheme * __fastcall std::uninitialized_fill_n<struct CLandscapeTheme *, unsigned int, struct CLandscapeTheme >(struct CLandscapeTheme * first, unsigned int n, struct CLandscapeTheme const & x)
+ {
+     for (; n > 0; --n, ++first)
+         if (first != 0)
+-            new (first) CLandscapeRecord(x);   // _Construct
++            new (first) CLandscapeTheme(x);   // _Construct
+     return first;
+ }
+-}
+\ No newline at end of file

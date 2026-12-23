@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/b2/CPSCSplineBase_Initialise_00b215a0.cpp
++++ b/rebuild/src/compiled/00/b2/CPSCSplineBase_Initialise_00b215a0.cpp
+@@ -39,11 +39,7 @@
+ 
+ #include "engine/CCountedPointer.h"
+ 
+-struct CSplineRandomOffsetData {
+-    void OffsetSplinePositions();                                       // 0x00B206B0
+-    void GetPointAtPos(C3DVector* out, float pos, float time);          // 0x00B20FD0
+-    void GetPointAtIndex(C3DVector* out, long index, float time);       // 0x00B21090
+-};
++
+ 
+ struct CSplinePosParamData {
+     CParticleSystem*      PParentParticleSystem;    // +0x00
+@@ -61,7 +57,11 @@
+     bool             Initialised : 1;       // +0x08 bit 1
+ };
+ 
+-class CPSCSplineBase : public CPSCBase { public:
++class CPSCSplineBase : public CPSCBase { public: struct CSplineRandomOffsetData {
++    void OffsetSplinePositions();                                       // 0x00B206B0
++    void GetPointAtPos(C3DVector* out, float pos, float time);          // 0x00B20FD0
++    void GetPointAtIndex(C3DVector* out, long index, float time);       // 0x00B21090
++}; public:
+     float                                     SplineAnimSpeed;        // +0x0c
+     CCardinalSpline                           Spline;                 // +0x10
+     CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData; // +0x24
+@@ -69,7 +69,7 @@
+     bool Initialise(void* owner, unsigned long flags, CParticleUpdateParameters* params, float time);
+     void GetPointAtPos(CParticleUpdateParameters* params, C3DVector* out, float pos, float time);
+     void GetPointAtIndex(CParticleUpdateParameters* params, C3DVector* out, long index, float time);
+-};
++}; typedef CPSCSplineBase::CSplineRandomOffsetData CSplineRandomOffsetData;
+ 
+ bool CPSCSplineBase::Initialise(void* owner, unsigned long flags, CParticleUpdateParameters* params, float time)
+ {

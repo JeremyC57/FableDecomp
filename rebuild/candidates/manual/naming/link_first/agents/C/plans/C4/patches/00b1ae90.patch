@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+@@ -1,13 +1,13 @@
+-struct CPSCLight {
+-    void* vftable;
+-};
++namespace NParticleEngine { struct CPSCLight {
++    virtual ~CPSCLight();
++}; } using NParticleEngine::CPSCLight;
+ 
+-void __fastcall CPSCLight_dtor(CPSCLight* light);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CPSCLight_scalar_deleting_destructor(CPSCLight* light, int edx_unused, unsigned int flags)
+ {
+-    CPSCLight_dtor(light);
++    light->CPSCLight::~CPSCLight();
+     if (flags & 1)
+         operator delete(light);
+     return light;

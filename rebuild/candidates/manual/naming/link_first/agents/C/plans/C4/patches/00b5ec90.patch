@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ReleaseGlowTextures_00b5ec90.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ReleaseGlowTextures_00b5ec90.cpp
+@@ -15,28 +15,19 @@
+ // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
+ // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
+ // spellings); were the address-named CEngine_Retail / g_pEngine_01436e98 / CTexturePool_Retail and local scratch-manager stand-ins.
++#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_STARTTEXTUREUSE
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CGPUScratchBufferTextureManager.h"
++#include "engine/CEngineScreenEffectGlowRenderer.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+-struct CEngineScreenEffectGlowRenderer_Retail {
+-    unsigned char   _pad[0x10];
+-    CTexture_Calls* GlowTexture256;                         // +0x10
+-    CTexture_Calls* GlowTexture64;                          // +0x14
+-    CTexture_Calls* GlowTexture64Alt;                       // +0x18
+-    CTexture_Calls* GlowTexture16;                          // +0x1c
+-    long            GlowTexture256Handle;                   // +0x20
+-    long            GlowTexture64Handle;                    // +0x24
+-    long            GlowTexture64AltHandle;                 // +0x28
+-    long            GlowTexture16Handle;                    // +0x2c
+-    void ReleaseGlowTextures();
+-};
+ 
+-void CEngineScreenEffectGlowRenderer_Retail::ReleaseGlowTextures()
++
++void CEngineScreenEffectGlowRenderer::FinishWithDynamicTextures()
+ {
+     CGPUScratchBufferTextureManager* pool = &NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+     pool->EndTextureUse(GlowTexture256Handle);

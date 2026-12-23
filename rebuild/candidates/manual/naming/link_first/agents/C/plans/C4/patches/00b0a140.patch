@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_scalardeletingdestructor_00b0a140.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_scalardeletingdestructor_00b0a140.cpp
+@@ -1,13 +1,13 @@
+-struct CPSCSingleSprite {
+-    void* vftable;
+-};
++namespace NParticleEngine { struct CPSCSingleSprite {
++    virtual ~CPSCSingleSprite();
++}; } using NParticleEngine::CPSCSingleSprite;
+ 
+-void __fastcall CPSCSingleSprite_dtor(CPSCSingleSprite* sprite);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CPSCSingleSprite_scalar_deleting_destructor(CPSCSingleSprite* sprite, int edx_unused, unsigned int flags)
+ {
+-    CPSCSingleSprite_dtor(sprite);
++    sprite->CPSCSingleSprite::~CPSCSingleSprite();
+     if (flags & 1)
+         operator delete(sprite);
+     return sprite;

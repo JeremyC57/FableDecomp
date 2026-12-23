@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a84110	C4	respell	callee	respell_existing_model	?clear@?$_List_base@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@QAEXXZ	00a84640,00a84be0	
+00ad4880	C4	respell	callee	respell_existing_model	??$__linear_insert@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@V123@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0V123@P6I_NABV123@2@Z@Z	00ad5b50	
+00adc250	C4	respell	callee	respell_existing_model	?clear@?$_List_base@VCVertexGroupBlock@@@std@@QAEXXZ	00adc830,00adc950	
+00adebc0	C4	respell	callee	respell_existing_model	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	00b98d50,00baa410	
+00aec840	C4	respell	callee	respell_existing_model	?clear@?$_List_base@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ	00aeb970,00aec910,00aec980,00aec9d0	
+00af43b0	C4	respell	callee	respell_existing_model	?GetParticleStats@CParticleSystem@NParticleEngine@@QAEXAAVCParticleStats@2@@Z	00aed290	
+00b0f630	C4	respell	callee	respell_existing_model	?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ	00b0f790,00b0f810	
+00b2ea90	C4	respell	callee	respell_existing_model	?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ	00b2ebb0,00b2ec50	
+00b3a760	C4	respell	callee	respell_existing_model	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ	00b3a850,00b3a8c0	
+00b43f80	C4	respell	callee	respell_existing_model	?_M_fill_insert@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXPAPAVCEngineMap@@IABQAV3@@Z	00b44170	
+00b6cd10	C4	respell	callee	respell_existing_model	?resize@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXIABVCTVertexLandscapeBackground@@@Z	00b6ccf0	
+00b903d0	C4	respell	callee	respell_existing_model	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z	00b90700,00b90cd0	
+00b919c0	C4	respell	callee	respell_existing_model	?GetCellBoundingBoxAndDrawDistance@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@AAMKK@Z	00b92d10	
+00bac800	C4	respell	callee	respell_existing_model	?_M_fill_insert@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@IABQAV3@@Z	00bac990	
+00bac990	C4	respell	callee	respell_existing_model	?Resize_CRetailVector_00bac990@CRetailVector_00bac990@@QAEXKABJ@Z	00bac320	
+00bd9af0	C4	respell	callee	respell_existing_model	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z	00bfb210,00bfbc80	
+00bfbc80	C4	respell	callee	respell_existing_model	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfb210	

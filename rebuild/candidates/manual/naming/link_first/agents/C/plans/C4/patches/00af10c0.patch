@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_scalardeletingdestructor_00af10c0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_scalardeletingdestructor_00af10c0.cpp
+@@ -1,13 +1,13 @@
+-struct CParticleEmitter {
+-    void* vftable;
+-};
++namespace NParticleEngine { struct CParticleEmitter {
++    virtual ~CParticleEmitter();
++}; } using NParticleEngine::CParticleEmitter;
+ 
+-void __fastcall CParticleEmitter_dtor(CParticleEmitter* emitter);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CParticleEmitter_scalar_deleting_destructor(CParticleEmitter* emitter, int edx_unused, unsigned int flags)
+ {
+-    CParticleEmitter_dtor(emitter);
++    emitter->CParticleEmitter::~CParticleEmitter();
+     if (flags & 1)
+         operator delete(emitter);
+     return emitter;

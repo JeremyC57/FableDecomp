@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RenderWithOcclusion_00be79d0.cpp
+@@ -29,7 +29,7 @@
+     unsigned long    QueryCount;                    // +0x401C
+     void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
+     void EndOcclusionTest(unsigned long handle);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
+-    unsigned long GetQueryResult(long handle, bool wait);   // 0x00B8D0B0
++    unsigned long GetResult(unsigned long handle, bool wait);   // 0x00B8D0B0
+     unsigned long RenderOcclusionBox(const CMatrix3x4& box); // 0x00B8D420 (Ego_r + FableWin QAEK)
+     FABLE_FORCEINLINE long AddQuery()
+     {
+@@ -79,7 +79,7 @@
+ {
+     if (g_pEngine->OcclusionEnabled) {
+         if (queryHandle >= 0) {
+-            if (NEngineInternal::GPOcclusionManager->GetQueryResult(queryHandle, true) == 0) {
++            if (NEngineInternal::GPOcclusionManager->GetResult((unsigned long)(queryHandle), true) == 0) {
+                 float y = (float)((Parent->Map->Header)->OriginY + MapY);
+                 float x = (float)((Parent->Map->Header)->OriginX + MapX);
+                 CMatrix3x4 box;

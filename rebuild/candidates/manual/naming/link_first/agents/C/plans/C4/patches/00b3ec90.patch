@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_FrameEnd_00b3ec90.cpp
+@@ -1,13 +1,15 @@
+ // CFrontendGameComponent::ChangeTextureColourDepth @ 0x00495610.
+ 
+-class CFrontendGameComponent_00495610
+-{
++   
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER_FRAMEEND
++#include "engine/CEngineResourceManager.h"
++class CFrontendGameComponent_00495610 : public CEngineResourceManager  {
+ public:
+-    bool InitGraphics_00b3b870();
++
+     void ChangeTextureColourDepth(long);
+ };
+ 
+ void CFrontendGameComponent_00495610::ChangeTextureColourDepth(long)
+ {
+-    InitGraphics_00b3b870();
++    FrameEnd();
+ }
+\ No newline at end of file

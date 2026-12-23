@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/ad/CParticleSimulation_ApplyForces_00adf760.cpp
++++ b/rebuild/src/compiled/00/ad/CParticleSimulation_ApplyForces_00adf760.cpp
+@@ -57,10 +57,10 @@
+     float          DraggingStrength;                // +0x40
+     bool           AccelerationEnable;              // +0x44
+     float          GlobalDamping;                   // +0x48
+-    void ApplyForces(const CParticleForceSource* forces);
++    private: void ApplyForces(class CParticleContext const & forces); public:
+ };
+-void CParticleSimulation::ApplyForces(const CParticleForceSource* forces)
+-{
++void CParticleSimulation::ApplyForces(class CParticleContext const & forces_)
++{ class CParticleForceSource const * forces = (class CParticleForceSource const *)&forces_;
+     if (AccelerationEnable) {
+         C3DVector gravity = forces->GetGravity();
+         C3DVector wind = forces->GetWind();

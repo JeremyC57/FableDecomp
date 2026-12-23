@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a8/CAnimatedBlock_SaveBinary_00a8e770.cpp
++++ b/rebuild/src/compiled/00/a8/CAnimatedBlock_SaveBinary_00a8e770.cpp
+@@ -26,7 +26,7 @@
+     void WriteULONG(unsigned long);   // 0x00993EA0
+ };
+ 
+-struct CAnimatedBlock {
++namespace N3DPrimitive { struct CAnimatedBlock {
+     unsigned long  m_firstIndex;                // +0x00 (base block)
+     unsigned long  m_count;                     // +0x04
+     bool           m_flagA;                     // +0x08
+@@ -38,11 +38,11 @@
+     bool           PalettedFlag;                // +0x16
+     unsigned char  GroupCount;                  // +0x17
+     unsigned char  Groups[18];                  // +0x18
+-    void SaveBinary(CDataOutputStream* stream) const;
+-};
++    void SaveBinary(class CDataOutputStream & stream);
++}; } using N3DPrimitive::CAnimatedBlock;
+ 
+-void CAnimatedBlock::SaveBinary(CDataOutputStream* stream) const
+-{
++void CAnimatedBlock::SaveBinary(class CDataOutputStream & stream_)
++{ class CDataOutputStream * stream = &stream_;
+     stream->WriteULONG(m_firstIndex);
+     stream->WriteULONG(m_count);
+     stream->WriteEBOOL(m_flagA);

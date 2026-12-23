@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AllocateDecal_00af5380.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AllocateDecal_00af5380.cpp
+@@ -86,7 +86,7 @@
+         AlphaFactor[1] = 1.0f;
+     }
+     static void* __fastcall operator new(unsigned int size);   // 0x00AF8B00 ??2CDecal@NParticleEngine@@SIPAXI@Z (Ego_r + FableWin)
+-    virtual void v00();
++    virtual void Delete();
+ };
+ 
+ template <class T> struct SListNode {
+--- a/rebuild/tests/00/af/NParticleEngineCParticleSystem_AllocateDecal_00af5380_test.cpp
++++ b/rebuild/tests/00/af/NParticleEngineCParticleSystem_AllocateDecal_00af5380_test.cpp
+@@ -81,7 +81,7 @@
+         AlphaFactor[1] = 1.0f;
+     }
+     static void* operator new(unsigned int size) { return AllocateParticleMemory_00af8b00(size); }
+-    virtual void v00();
++    virtual void Delete();
+ };
+ 
+ template <class T> struct SListNode {
+@@ -162,7 +162,8 @@
+ void CParticleEmitterList::ClearLowestPriorityNonVisibleEmitterDecals(CIEngine* engine) { ++g_clears; g_clearEngine = engine; }
+ static CParticleEmitterManager* g_manager;
+ CParticleEmitterManager* CParticleEmitterManager::Get() { return g_manager; }
+-void NParticleEngine::CDecal::v00() {}
++void NParticleEngine::CDecal::Delete()
++{}
+ int main()
+ {
+     static CParticleEmitterManager mgr; mgr.PEngine = (CIEngine*)0x4444; g_manager = &mgr;

@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_OnPostRelocation_00be5d80.cpp
+@@ -18,7 +18,7 @@
+ class CLandscapeBackgroundTreeNode;
+ class CLandscapeBackgroundPatch;
+ class CEngineLandscapeMemoryManager { public:
+-    void SetMovableResourceHandler(void* block, CMovableResource* handler);   // 0x00BD9AB0
++    void SetVirtualBlockMovableResource(void* block, CMovableResource* handler);   // 0x00BD9AB0
+ };
+ class CEngineLandscapeRenderer { public:
+     unsigned char                  _pad[0x6b0];
+@@ -66,20 +66,20 @@
+ {
+     CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
+     if (WaterSubPatch)
+-        memory->SetMovableResourceHandler(WaterSubPatch, this);
++        memory->SetVirtualBlockMovableResource(WaterSubPatch, this);
+     for (long i = 0; i < 4; ++i) {
+         if (BridgeIndexBuffers[i])
+-            memory->SetMovableResourceHandler(BridgeIndexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], this);
+         if (BridgeVertexBuffers[i])
+-            memory->SetMovableResourceHandler(BridgeVertexBuffers[i], this);
++            memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], this);
+         EdgeStrips[i].SetMovableResourceHandler(this);
+     }
+     if (Texture)
+-        memory->SetMovableResourceHandler(Texture, this);
++        memory->SetVirtualBlockMovableResource(Texture, this);
+     if (IndexBuffer && !SharedIndexBuffer)
+-        memory->SetMovableResourceHandler(IndexBuffer, this);
++        memory->SetVirtualBlockMovableResource(IndexBuffer, this);
+     if (VertexBuffer)
+-        memory->SetMovableResourceHandler(VertexBuffer, this);
++        memory->SetVirtualBlockMovableResource(VertexBuffer, this);
+     if (ZSorterHandle >= 0)
+         NEngineInternal::GPLandscapeRenderer->OnRegistedZSortingPatchRelocation(ZSorterHandle, this);
+ }
+\ No newline at end of file

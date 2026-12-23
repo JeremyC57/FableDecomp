@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRainBox_00b54100.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRainBox_00b54100.cpp
+@@ -21,6 +21,10 @@
+ // upload, the pixel-shader pair, the ambient/fog/light-globals updates, the combined projection and the camera
+ // position; the CArray data is the `size ? first : (T*)this` GetData select. The two counts are truncated with
+ // __ftol2 right to left (triangles = strength * 256 first, vertices = strength * 512 second).
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAINBOX
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore at offset 0), called
+@@ -143,12 +147,9 @@
+     float CurrentSnowStrength;                          // +0x4b8
+ };
+ 
+-struct CEngineWeatherRendererMethods : CEngineWeatherRenderer {
+-    CEngineWeatherSettingsView& GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
+-    void RenderRainBox(const C3DVector& boxPos);
+-};
++inline CEngineWeatherSettingsView& CEngineWeatherRenderer::GetSettings() { return *reinterpret_cast<CEngineWeatherSettingsView*>(Settings); }
+ 
+-void CEngineWeatherRendererMethods::RenderRainBox(const C3DVector& boxPos)
++void CEngineWeatherRenderer::RenderRainBox(const C3DVector& boxPos)
+ {
+     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, boxPos.X, boxPos.Y, boxPos.Z,
+                                                         GetSettings().RainVolumeDepthSelectMultiplier);

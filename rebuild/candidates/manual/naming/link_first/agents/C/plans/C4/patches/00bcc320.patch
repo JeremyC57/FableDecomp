@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveSpriteTrail_scalardeletingdestructor_00bcc320.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveSpriteTrail_scalardeletingdestructor_00bcc320.cpp
+@@ -1,13 +1,13 @@
+ class CEngineInternalPrimitiveSpriteTrail { public:
+-    void* vftable;
++    virtual ~CEngineInternalPrimitiveSpriteTrail();
+ };
+ 
+-void __fastcall CEngineInternalPrimitiveSpriteTrail_dtor(CEngineInternalPrimitiveSpriteTrail* trail);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEngineInternalPrimitiveSpriteTrail_scalar_deleting_destructor(CEngineInternalPrimitiveSpriteTrail* trail, int edx_unused, unsigned int flags)
+ {
+-    CEngineInternalPrimitiveSpriteTrail_dtor(trail);
++    trail->CEngineInternalPrimitiveSpriteTrail::~CEngineInternalPrimitiveSpriteTrail();
+     if (flags & 1)
+         operator delete(trail);
+     return trail;

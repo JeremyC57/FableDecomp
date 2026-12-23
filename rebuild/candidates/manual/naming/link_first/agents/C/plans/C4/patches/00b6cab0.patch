@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineLandscapeRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineLandscapeRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00B6CAB0
++// Leaf: ??_GCEngineLandscapeRenderer@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00B67920 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z before.
++#include "../00/b6/CEngineLandscapeRenderer_CEngineLandscapeRenderer_00b67920.cpp"
+--- a/rebuild/tests/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0_test.cpp
++++ b/rebuild/tests/00/b6/CEngineLandscapeRenderer_scalardeletingdestructor_00b6cab0_test.cpp
+@@ -1,2 +1,2 @@
+ #include <stdio.h>
+-int main(void){ printf("PASS_00b6cab0\n"); return 0; }
+\ No newline at end of file
++int main(void){ printf("PASS_00b6cab0\n"); return 0; }

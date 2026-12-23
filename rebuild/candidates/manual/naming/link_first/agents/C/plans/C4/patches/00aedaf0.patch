@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitter_WriteBinary_00aedaf0.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitter_WriteBinary_00aedaf0.cpp
+@@ -19,7 +19,7 @@
+ #include "engine/CDataOutputStream.h"
+ namespace NParticleEngine {
+ class CParticleSystem { public:
+-    void WriteBinary(CDataOutputStream* out);                       // 0x00AF4240
++    void WriteBinary(class CDataOutputStream & out) const;                       // 0x00AF4240
+ };
+ struct CParticleSystemPointer {                                     // CCountedPointer<CParticleSystem>
+     CParticleSystem* m_p;
+@@ -94,7 +94,7 @@
+     out->WriteEBOOL(CalcBoundingSphereOnceOnly);
+     out->WriteULONG(ParticleSystems_finish - ParticleSystems_start);
+     for (CParticleSystemPointer* it = ParticleSystems_start; it != ParticleSystems_finish; ++it) {
+-        (*it)->WriteBinary(destination);
++        (*it)->WriteBinary(*destination);
+         out->WriteUBYTE(0x26);
+     }
+ }

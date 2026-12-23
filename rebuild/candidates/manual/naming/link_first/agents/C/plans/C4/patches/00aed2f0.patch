@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitter_IsVisible_00aed2f0.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitter_IsVisible_00aed2f0.cpp
+@@ -145,7 +145,7 @@
+         return allValid;
+     }
+     C3DVector GetPosition() const;                     // 0x006E1B10
+-    bool IsVisible(float distance, const CEnginePrimitivePrepareInfo* info);
++    bool IsVisible(float distance, class CEnginePrimitivePrepareInfo const & info);
+ };
+ 
+ #pragma auto_inline(off)
+@@ -167,8 +167,8 @@
+ }
+ #pragma auto_inline(on)
+ 
+-bool CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareInfo* info)
+-{
++bool CParticleEmitter::IsVisible(float distance, class CEnginePrimitivePrepareInfo const & info_)
++{ class CEnginePrimitivePrepareInfo const * info = &info_;
+     bool is2D = Emitter2D;
+     float alpha = GetFadeAlpha(is2D ? 0.0f : DistanceToCam);
+     Visible = false;

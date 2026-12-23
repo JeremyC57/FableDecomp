@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_scalardeletingdestructor_00bc5f30.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_scalardeletingdestructor_00bc5f30.cpp
+@@ -1,13 +1,13 @@
+ struct CEngineInternalPrimitiveChanger {
+-    void* vftable;
++    virtual ~CEngineInternalPrimitiveChanger();
+ };
+ 
+-void __fastcall CEngineInternalPrimitiveChanger_dtor(CEngineInternalPrimitiveChanger* changer);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEngineInternalPrimitiveChanger_scalar_deleting_destructor(CEngineInternalPrimitiveChanger* changer, int edx_unused, unsigned int flags)
+ {
+-    CEngineInternalPrimitiveChanger_dtor(changer);
++    changer->CEngineInternalPrimitiveChanger::~CEngineInternalPrimitiveChanger();
+     if (flags & 1)
+         operator delete(changer);
+     return changer;

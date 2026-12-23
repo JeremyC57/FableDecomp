@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/b4/global_ResizeCRetailVector00b44170_00b44170.cpp
++++ b/rebuild/src/compiled/00/b4/global_ResizeCRetailVector00b44170_00b44170.cpp
+@@ -12,11 +12,11 @@
+ // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+-struct CRetailVector_00b44170 {
++class CEngineMap; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CEngineMap *, class std::allocator<class CEngineMap *> > { public:
+     long* first;                      // +0
+     long* last;                       // +4
+     long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x00B43F80
++    void _M_fill_insert(class CEngineMap ** where, unsigned int count, class CEngineMap *const & value);   // 0x00B43F80
+     static long* CopyDown(long* src, long* srcEnd, long* dest)
+     {
+         if (src == srcEnd)
+@@ -25,12 +25,12 @@
+         return (long*)((char*)memmove(dest, src, bytes) + bytes);
+     }
+     void Resize_CRetailVector_00b44170(unsigned long n, const long& value);
+-};
++}; } typedef std::vector<class CEngineMap *, class std::allocator<class CEngineMap *> > CRetailVector_00b44170;
+ 
+ void CRetailVector_00b44170::Resize_CRetailVector_00b44170(unsigned long n, const long& value)
+ {
+     if (n < (unsigned long)(last - first))
+         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+     else
+-        InsertN(last, n - (last - first), value);
++        _M_fill_insert((class CEngineMap **)(last), (unsigned int)(n - (last - first)), (class CEngineMap *const &)(value));
+ }
+\ No newline at end of file

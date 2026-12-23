@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CEngineResourceManager.h
++++ b/rebuild/include/engine/CEngineResourceManager.h
+@@ -444,6 +444,9 @@
+     unsigned char                 VSConstantLayoutParticles[0x14c]; // +0x3274 CEngineVSConstantLayoutParticles
+     unsigned char                 GPUScratchBufferTextureManager[0x44]; // +0x33c0 CGPUScratchBufferTextureManager
+     unsigned char                 ExternalTexturesAllocatedFromEnginePools[0xc];  // +0x3404 map<CTexture_*,CEngineResourceManager::CExternalTextureAllocationInfo,std::less<CTexture_*>,std::allocator<std::pair<CTexture_*_const,CEngineResourceManager::CExternalTextureAllocationInfo>_>_>
++#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_FRAMEEND
++public: void FrameEnd();
++#endif
+ };
+ #pragma pack(pop)
+ 

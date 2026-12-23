@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp
++++ b/rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_ClearLoadRequest_00bdda30.cpp
+@@ -1,6 +1,6 @@
+ // Leaf: ?CObjectCacheGroupCollection_ClearLoadRequest@@YIXPAUCObjectCacheGroupCollection@@PAXPAVCEngineStaticMapFileBlockManager@@@Z
+ class CEngineStaticMapFileBlockManager { public:
+-    void Release(void* block);  // __fastcall -> rewritten to __fastcall(this): ecx=this, stack arg
++    void ReleaseRequest(long block);  // __fastcall -> rewritten to __fastcall(this): ecx=this, stack arg
+ };
+ 
+ struct CObjectCacheGroupCollection {
+@@ -13,7 +13,7 @@
+ void __fastcall CObjectCacheGroupCollection_ClearLoadRequest(CObjectCacheGroupCollection* self, void* edx, CEngineStaticMapFileBlockManager* mgr)
+ {
+     if (self->flags & 8) {
+-        mgr->Release(self->field_34);
++        mgr->ReleaseRequest((long)(self->field_34));
+         self->flags &= 0xf7;
+     }
+ }
+\ No newline at end of file

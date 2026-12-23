@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_LoadSea_00b6d420.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_LoadSea_00b6d420.cpp
+@@ -11,12 +11,11 @@
+ struct CIndexBuffer_00b6d420 { unsigned char _body[0x14]; };
+ struct CVertexBufferWin32_00b6d420 { unsigned char _body[0x34]; };
+ 
+-struct CWaterSeaGenerator_00b6d420 {              // 4 bytes, built and destroyed out of line
++struct CWaterSeaGenerator {              // 4 bytes, built and destroyed out of line
+     long m_state;
+-    CWaterSeaGenerator_00b6d420();                 // 0x00BE9140
+-    ~CWaterSeaGenerator_00b6d420();                // 0x00BE9150
+-    void LoadSea(CMemoryDataInputStream* stream, CVertexBufferWin32_00b6d420* vertexBuffer, long* vertexCount,
+-                 CIndexBuffer_00b6d420* indexBuffer, long* polyCount);   // 0x00BE91E0
++    CWaterSeaGenerator();                 // 0x00BE9140
++    ~CWaterSeaGenerator();                // 0x00BE9150
++    void LoadSea(class CMemoryDataInputStream & stream, class CVertexBufferWin32 & vertexBuffer, long & vertexCount, class CIndexBuffer & indexBuffer, long & polyCount);   // 0x00BE91E0
+ };
+ 
+ class CEngineWaterRenderer { public:
+@@ -32,9 +31,9 @@
+ 
+ void CEngineWaterRenderer::LoadSea(CMemoryDataInputStream& stream)
+ {
+-    CWaterSeaGenerator_00b6d420 generator;
++    CWaterSeaGenerator generator;
+     long polyCount = 0;
+-    generator.LoadSea((&stream), &SeaBackgroundVertexBuffer, &SeaBackgroundVertexCount, &SeaBackgroundIndexBuffer, &polyCount);
++    generator.LoadSea(*((&stream)), *(class CVertexBufferWin32*)(&SeaBackgroundVertexBuffer), SeaBackgroundVertexCount, *(class CIndexBuffer*)(&SeaBackgroundIndexBuffer), polyCount);
+     SeaBackgroundPolyCount = polyCount - 2;
+     HaveBackgroundSea = true;
+ }
+\ No newline at end of file

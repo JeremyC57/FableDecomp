@@ -1,0 +1,22 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitiveBase.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveBase.h
+@@ -253,6 +253,9 @@
+     CEngineInternalPrimitiveBase** RefPrimitive;                   // +0x3c
+     CEngineInternalPrimitiveBase*  NextLayerMask;                  // +0x40
+     CEngineInternalPrimitiveBase** RefLayerMask;                   // +0x44
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
++protected: void SetFadeDistanceWithGamePrimitiveDefaults(float distance); public:
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(167, sizeof(CEngineInternalPrimitiveBase) == 0x48);
+ #else
+@@ -321,6 +324,9 @@
+     void*                         RefPrimitive;              // +0x3c CEngineInternalPrimitiveBase * *
+     CEngineInternalPrimitiveBase* NextLayerMask;             // +0x40
+     void*                         RefLayerMask;              // +0x44 CEngineInternalPrimitiveBase * *
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
++protected: void SetFadeDistanceWithGamePrimitiveDefaults(float distance); public:
++#endif
+ };
+ #pragma pack(pop)
+ 

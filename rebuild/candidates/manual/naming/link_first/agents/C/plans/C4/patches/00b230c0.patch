@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_scalardeletingdestructor_00b230c0.cpp
+@@ -1,13 +1,13 @@
+-struct CPSCSplineBase {
+-    void* vftable;
+-};
++namespace NParticleEngine { struct CPSCSplineBase {
++    virtual ~CPSCSplineBase();
++}; } using NParticleEngine::CPSCSplineBase;
+ 
+-void __fastcall CPSCSplineBase_dtor(CPSCSplineBase* spline);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CPSCSplineBase_scalar_deleting_destructor(CPSCSplineBase* spline, int edx_unused, unsigned int flags)
+ {
+-    CPSCSplineBase_dtor(spline);
++    spline->CPSCSplineBase::~CPSCSplineBase();
+     if (flags & 1)
+         operator delete(spline);
+     return spline;

@@ -1,0 +1,22 @@
+--- a/rebuild/include/engine/CEnginePrimitiveTypeInfo.h
++++ b/rebuild/include/engine/CEnginePrimitiveTypeInfo.h
+@@ -48,6 +48,9 @@
+ class CEnginePrimitiveManager;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER
++class CEnginePrimitiveManager;
++#endif
+ class CEnginePrimitiveTypeInfo {
+ public:
+     void*                    __vftable;                      // +0x00 vptr, or first dword of a flattened base subobject
+@@ -55,6 +58,9 @@
+     unsigned char            _pad_0x08[0x4];                 // +0x08
+     unsigned char            _pad_0x0c[0x4];                 // +0x0c
+     CEnginePrimitiveManager* PrimitiveManagers[47];          // +0x10
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER
++public: void RegisterPrimitiveManager(CEnginePrimitiveManager* manager);
++#endif
+ };
+ #pragma pack(pop)
+ 

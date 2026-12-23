@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/ad/std_list_T_00adc950_dtor_00adc950.cpp
++++ b/rebuild/src/compiled/00/ad/std_list_T_00adc950_dtor_00adc950.cpp
+@@ -4,10 +4,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC950, 25 bytes.
+ 
+ extern "C" void __cdecl free(void*);
++class CVertexGroupBlock;
+ namespace std {
+-struct list_T_00adc950 {
++template <class> class _List_base; template <> class _List_base<class CVertexGroupBlock> { public: void clear(); }; typedef _List_base<class CVertexGroupBlock> BaseOf_list_T_00adc950;   // 0x00ADC250 (_List_base::clear, out of line)
++struct list_T_00adc950 : public BaseOf_list_T_00adc950  {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00ADC250 (_List_base::clear, out of line)
++
+     ~list_T_00adc950();
+ };
+ }
+--- a/rebuild/tests/00/ad/std_list_T_00adc950_dtor_00adc950_test.cpp
++++ b/rebuild/tests/00/ad/std_list_T_00adc950_dtor_00adc950_test.cpp
+@@ -2,5 +2,6 @@
+ #include <cstdlib>
+ static int g_cleared = 0; static void* g_freed = 0;
+ static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_00adc950 { void* _M_node; void clear() { ++g_cleared; } ~list_T_00adc950() { clear(); if (_M_node) MyFree(_M_node); } }; }
++class CVertexGroupBlock;
++namespace std { template <class> class _List_base; template <> class _List_base<class CVertexGroupBlock> { public: void* _M_node; void clear() { ++g_cleared; } ~_List_base() { clear(); if (_M_node) MyFree(_M_node); } }; typedef _List_base<class CVertexGroupBlock> list_T_00adc950; }
+ int main() { void* n = std::malloc(8); { std::list_T_00adc950 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_00adc950 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00adc950_TEST PASS\n" : "00adc950_TEST FAIL\n"); return ok ? 0 : 1; }

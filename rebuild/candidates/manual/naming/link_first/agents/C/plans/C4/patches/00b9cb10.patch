@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSubPrimitiveStaticMesh_CEngineSubPrimitiveStaticMesh_00b9cb10.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSubPrimitiveStaticMesh_CEngineSubPrimitiveStaticMesh_00b9cb10.cpp
+@@ -15,7 +15,8 @@
+     CBaseClassNonCopyable();                                       // 0x0099A2F0
+ };
+ 
+-struct __declspec(novtable) CEngineSubPrimitiveBase : CBaseClassNonCopyable {   // vtable 0x012A3E7C (stored only by its own constructor @ 0x00B98A50)
++struct __declspec(novtable) CEngineSubPrimitiveBase : CBaseClassNonCopyable { public: static void __fastcall operator delete(void*);   // 0x00BEB550
++   // vtable 0x012A3E7C (stored only by its own constructor @ 0x00B98A50)
+     unsigned char _pad04[8];                       // +0x04 .. +0x0c
+     void*         m_pPrimitive;                    // +0x0c
+     long          m_pNext;                         // +0x10

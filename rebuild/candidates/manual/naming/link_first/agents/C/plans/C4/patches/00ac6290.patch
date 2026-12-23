@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_scalardeletingdestructor_00ac6290.cpp
+@@ -1,13 +1,13 @@
+ class C3DMeshFileEngineMaterialChunk { public:
+-    void* vftable;
++    virtual ~C3DMeshFileEngineMaterialChunk();
+ };
+ 
+-void __fastcall C3DMeshFileEngineMaterialChunk_dtor(C3DMeshFileEngineMaterialChunk* chunk);
++
+ void operator delete(void*);
+ 
+ void* __fastcall C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor(C3DMeshFileEngineMaterialChunk* chunk, int edx_unused, unsigned int flags)
+ {
+-    C3DMeshFileEngineMaterialChunk_dtor(chunk);
++    chunk->C3DMeshFileEngineMaterialChunk::~C3DMeshFileEngineMaterialChunk();
+     if (flags & 1)
+         operator delete(chunk);
+     return chunk;

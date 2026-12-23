@@ -1,0 +1,48 @@
+kind	address	C6	C4	result
+address	0x00A80EE0	??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z	same
+address	0x00A83D70	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	same
+address	0x00A84940	??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	same
+address	0x00A96E40	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	same
+address	0x00AACC60	?clear@?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXXZ	same
+address	0x00AB1480	??$__copy@PAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@J@std@@YIPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAJ@Z	??$__copy@PAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@J@std@@YIPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAJ@Z	same
+address	0x00AD26D0	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z	same
+address	0x00AD2730	??0?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@QAE@ABV01@@Z	same
+address	0x00ADCE60	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z	same
+address	0x00AE5D80	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	same
+address	0x00AF2C50	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	DIFFERENT: take C4's (PDB class letter)
+address	0x00B05890	?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	DIFFERENT: take C4's (PDB class letter)
+address	0x00B3A760	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ	same
+row	0x00A85740	edits this row	also edits this row (no patch)	merge by hand
+row	0x00A85870	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AACEA0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AB2160	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AC3E00	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AD76E0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AD9F10	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADC330	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADC3B0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADC440	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADCB90	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADCE60	edits this row	also edits this row (no patch)	merge by hand
+row	0x00ADCFD0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AE3920	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AE7EF0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AE7FA0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AE80F0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AF4EE0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00AFCC30	edits this row	also edits this row (no patch)	merge by hand
+row	0x00B01900	edits this row	also edits this row (no patch)	merge by hand
+row	0x00B03CA0	edits this row	also edits this row (no patch)	merge by hand
+row	0x00B21C90	edits this row	also edits this row (no patch)	merge by hand
+row	0x00B3AAD0	edits this row	also edits this row (patch)	merge by hand
+row	0x00B54100	edits this row	also edits this row (patch)	merge by hand
+row	0x00B54210	edits this row	also edits this row (patch)	merge by hand
+row	0x00B54310	edits this row	also edits this row (patch)	merge by hand
+row	0x00BA6DC0	edits this row	also edits this row (patch)	merge by hand
+row	0x00BABB50	edits this row	also edits this row (no patch)	merge by hand
+row	0x00BACE50	edits this row	also edits this row (patch)	merge by hand
+row	0x00BB1780	edits this row	also edits this row (patch)	merge by hand
+row	0x00BB6950	edits this row	also edits this row (patch)	merge by hand
+row	0x00BBA260	edits this row	also edits this row (patch)	merge by hand
+row	0x00BCC400	edits this row	also edits this row (patch)	merge by hand
+row	0x00BE1B50	edits this row	also edits this row (patch)	merge by hand

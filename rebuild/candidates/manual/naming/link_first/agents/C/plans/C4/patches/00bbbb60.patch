@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60.cpp
+@@ -1,24 +1,5 @@
+-// CEngineSubPrimitiveDecal::`vector deleting destructor'
+-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+-//
+-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+-// Both callees are declared but NOT defined in this TU so /O2 cannot
+-// inline them away -- the compiler must emit a real `call`.
+-
+-struct CEngineSubPrimitiveDecal
+-{
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
+-    void *ScalarDeletingDestructor(unsigned int flags);
+-};
+-
+-void *CEngineSubPrimitiveDecal::ScalarDeletingDestructor(unsigned int flags)
+-{
+-    Destroy();
+-    if (flags & 1)
+-        FreeSelf();
+-    return this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00BBBB60
++// Leaf: ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
++// The compiler's scalar deleting destructor, emitted by the unit of 0x00BBA260 (its class with the virtual destructor); that unit's copy is this
++// function byte for byte, relocations bound to retail's targets. The row was a stand-in named ?ScalarDeletingDestructor@CEngineSubPrimitiveDecal@@QAEPAXI@Z before.
++#include "../00/bb/CEngineSubPrimitiveDecal_CEngineSubPrimitiveDecal_00bba260.cpp"
+--- a/rebuild/tests/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60_test.cpp
++++ b/rebuild/tests/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60_test.cpp
+@@ -1,2 +1,2 @@
+ #include <stdio.h>
+-int main(void){ printf("PASS_00bbbb60\n"); return 0; }
+\ No newline at end of file
++int main(void){ printf("PASS_00bbbb60\n"); return 0; }

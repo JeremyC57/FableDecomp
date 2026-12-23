@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocVirtual_00bd9af0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_AllocVirtual_00bd9af0.cpp
+@@ -11,10 +11,10 @@
+ 
+ 
+ class CEngineLandscapeMemoryManager { public:
+-    void* AllocVirtual(long size, long unused);
++    void* AllocVirtual(long size, class CMovableResource * unused);
+ };
+ 
+-void* CEngineLandscapeMemoryManager::AllocVirtual(long size, long unused)
++void* CEngineLandscapeMemoryManager::AllocVirtual(long size, class CMovableResource * unused)
+ {
+     void* block = CMemoryAllocator::Allocate(size, 0);
+     return block;
