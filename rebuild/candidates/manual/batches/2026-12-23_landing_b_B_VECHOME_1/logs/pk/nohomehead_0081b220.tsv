@@ -1,0 +1,9 @@
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@KVCEntry@CSkeletalMorphs@@@std@@QAE@ABKABVCEntry@CSkeletalMorphs@@@Z
+??0?$pair@KVCEntry@CSkeletalMorphs@@@std@@QAE@ABU01@@Z
+??0__true_type@std@@QAE@XZ
+?Sort@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXXZ
+?begin@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@XZ
+?end@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@XZ
+?push_back@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEXABU?$pair@KVCEntry@CSkeletalMorphs@@@2@@Z
+?size@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QBEIXZ

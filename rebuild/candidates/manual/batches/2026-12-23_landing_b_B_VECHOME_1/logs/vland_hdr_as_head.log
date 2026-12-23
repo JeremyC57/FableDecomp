@@ -1,0 +1,56 @@
+addr       parity           behav  name
+00673f90   RELOCATION_MATCH PASS   _M_allocate_and_copy
+0081b220   RELOCATION_MATCH PASS   Add
+0086bc10   RELOCATION_MATCH PASS   AddTextureToTextureMorph
+0086cc50   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z -> 0086abf0 labelled '_global::UninitCopy_PairLongRecord12_0086abf0'
+0086cc50   RELOCATION_MATCH PASS   _M_insert_overflow
+008efa00   RELOCATION_MATCH PASS   AddNewCoin
+00a737b0   RELOCATION_MATCH PASS   Insert
+00674d80   RELOCATION_MATCH PASS   __copy
+
+WINS: 7
+  00673f90 RELOCATION_MATCH std::vector<pair<unsigned long, CTextureMorph> >::??$_M_allocate_and_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBU21@0@Z
+  0081b220 RELOCATION_MATCH CSkeletalMorphs::?Add@CSkeletalMorphs@@QAEXKABVCEntry@1@@Z
+  0086bc10 RELOCATION_MATCH CRandomAppearanceMorph::?AddTextureToTextureMorph@CRandomAppearanceMorph@@IAEXAAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@JABVCTextureMorph@1@@Z
+  0086cc50 RELOCATION_MATCH std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >::?_M_insert_overflow@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z
+  008efa00 RELOCATION_MATCH CTCTavernGameCoinBase::?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z
+  00a737b0 RELOCATION_MATCH CVectorMap<long, C3DMeshVolume>::?Insert@?$CVectorMap@JVC3DMeshVolume@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@@QAEXABJABVC3DMeshVolume@@@Z
+  00674d80 RELOCATION_MATCH std::??$__copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+006755e0   RELOCATION_MATCH PASS   operator=
+0081d8a0   RELOCATION_MATCH PASS   Insert
+0086bcc0   RELOCATION_MATCH PASS   AddTextureMorphToBodyPart
+0086d6c0   RELOCATION_MATCH PASS   Insert
+008efd50   RELOCATION_MATCH PASS   ~Coin
+00a83770   RELOCATION_MATCH PASS   Insert
+
+WINS: 6
+  006755e0 RELOCATION_MATCH std::vector<CRandomAppearanceMorph::CBodyPartMesh>::??4?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0081d8a0 RELOCATION_MATCH CVectorMap<unsigned long, CSkeletalMorphs::CEntry, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry> >::?Insert@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXABKABVCEntry@CSkeletalMorphs@@@Z
+  0086bcc0 RELOCATION_MATCH CRandomAppearanceMorph::?AddTextureMorphToBodyPart@CRandomAppearanceMorph@@QAEXKKKK@Z
+  0086d6c0 RELOCATION_MATCH CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >::?Insert@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEXABKABVCTextureMorph@CRandomAppearanceMorph@@@Z
+  008efd50 RELOCATION_MATCH Coin::??1Coin@@UAE@XZ
+  00a83770 RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXAB_KAB_N@Z
+addr       parity           behav  name
+007fdb10   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNotList (engine/CThingFilter_IsNotList.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsWithinArea (engine/CThingFilter_IsWithinArea.h)
+007fdb10   RELOCATION_MATCH PASS   GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>
+0086bb60   RELOCATION_MATCH PASS   AddSkeletalMorph
+0086bd20   RELOCATION_MATCH PASS   AddTextureMorphToMesh
+0086d740   RELOCATION_MATCH PASS   Insert
+009e1750   RELOCATION_MATCH PASS   _M_insert_overflow
+00a837e0   RELOCATION_MATCH PASS   Insert
+
+WINS: 6
+  007fdb10 RELOCATION_MATCH CThingSearchTools::?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z
+  0086bb60 RELOCATION_MATCH CRandomAppearanceMorph::?AddSkeletalMorph@CRandomAppearanceMorph@@QAEXKABVCCharString@@_N@Z
+  0086bd20 RELOCATION_MATCH CRandomAppearanceMorph::?AddTextureMorphToMesh@CRandomAppearanceMorph@@QAEXKKKK@Z
+  0086d740 RELOCATION_MATCH CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::?Insert@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXABJABVCSkeletalMorph@CRandomAppearanceMorph@@@Z
+  009e1750 RELOCATION_MATCH std::vector<CQuickDrawTriInfo>::?_M_insert_overflow@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXPAVCQuickDrawTriInfo@@ABV3@ABU__false_type@2@I_N@Z
+  00a837e0 RELOCATION_MATCH CVectorMap<unsigned __int64, CANavQuadTreeNode*>::?Insert@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXAB_KABQAVCANavQuadTreeNode@@@Z

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	252	252	same
+value	0	0	same
+bytes	92cc5f40ff9880cc46732519956a7a412c96685f	92cc5f40ff9880cc46732519956a7a412c96685f	same
+relocs	3	3	same
+  reloc	+32	type 20	_malloc
+  reloc	+d2	type 20	??$__uninitialized_copy@PAU?$pair@_K_N@std@@PAU12@@std@@YIPAU?$pair@_K_N@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+e0	type 20	_free
+IDENTICAL

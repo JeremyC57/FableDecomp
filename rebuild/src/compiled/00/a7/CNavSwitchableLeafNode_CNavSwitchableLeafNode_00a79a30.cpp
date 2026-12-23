@@ -1,5 +1,7 @@
 // CNavSwitchableLeafNode::CNavSwitchableLeafNode(const C2DVector& position, unsigned char quadTreeLevel, unsigned char navLayer, CAFile& file, const list<CNavRegion>& regions, bool readPreferability) -- load a switchable leaf node: the navigable leaf part, then the list of 64-bit unique ids of the switches that open it (all read as closed), blocked by default, no region, the id map sorted
 // Leaf: ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x00A82380 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A79A30, 245 bytes (+ int3 padding), `ret 18h`.
 // Identity: Ego_r.pdb ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@..@std@@_N@Z (engine/CNavSwitchableLeafNode.h
 //   FABLE_RETAIL_CNAVSWITCHABLELEAFNODE); vtable 0x0129DE04.

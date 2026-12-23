@@ -1,69 +1,68 @@
-// Behaviour test for 0x0081B220 CVectorMap<unsigned long,CSkeletalMorphs::CEntry>::Insert (model copy: push_back + Dirty + sort).
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-struct CEntry { int MorphName; short Priority; bool SupressesLowerMorphs; };   // CSkeletalMorphs::CEntry, 8 bytes
-struct E {
-    unsigned int first; CEntry second;
-    E(unsigned int k, const CEntry& v) : first(k), second(v) { }
-    E(const E& o) : first(o.first), second(o.second) { }
+// Behaviour test for 0x0081B220 CSkeletalMorphs::Add(type, entry): the entry goes into the map, which is sorted at once and left unmarked.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
 };
-struct Vec {
-    E* s; E* f; E* e;
-    void overflow(const E& x)
-    {
-        unsigned int old = (unsigned int)(f - s);
-        unsigned int len = old + (old > 1u ? old : 1u);
-        E* ns = (E*)std::malloc(len * sizeof(E));
-        E* nf = ns;
-        for (E* p = s; p != f; ++p, ++nf) new (nf) E(*p);
-        new (nf) E(x); ++nf;
-        if (s) std::free(s);
-        s = ns; f = nf; e = ns + len;
-    }
-    void push_back(const E& x)
-    {
-        if (f != e) { new (f) E(x); ++f; }
-        else overflow(x);
-    }
-};
-static void sort_model(E* first, E* last)
-{
-    for (E* i = first + 1; i < last; ++i) {
-        E v = *i;
-        E* j = i;
-        while (j != first && v.first < (j - 1)->first) { *j = *(j - 1); --j; }
-        *j = v;
-    }
 }
-struct Map {
-    Vec Data; unsigned char Compare; bool Dirty;
-    void Insert(unsigned int key, const CEntry& value)
-    {
-        Data.push_back(E(key, value));
-        Dirty = true;
-        sort_model(Data.s, Data.f);
-        Dirty = false;
-    }
+template <class K, class V> class CKeyPairCompareLess { };
+template <class T> class CArray : public std::vector<T> { };
+template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public CArray<std::pair<K, V> > {
+public:
+    C Compare;                                  // +0x0C
+    bool Dirty;                                 // +0x0D
+    void Insert(const K& key, const V& value);
 };
+class CDefString { public: long TablePos; };
+class CSkeletalMorphs {
+public:
+    class CEntry { public: CDefString MorphName; short Priority; bool SupressesLowerMorphs; };
+    void Add(unsigned long type, const CEntry& entry);
+    CVectorMap<unsigned long, CEntry> Morphs;
+};
+typedef std::pair<unsigned long, CSkeletalMorphs::CEntry> Element;
+static void Fill(Element* p, unsigned int v) { p->first = v; p->second.MorphName.TablePos = v * 3; p->second.Priority = (short)(v * 5); p->second.SupressesLowerMorphs = (v & 2) != 0; }
+static bool Is(const Element* p, unsigned int v) { return p->first == v && p->second.MorphName.TablePos == (long)(v * 3) && p->second.Priority == (short)(v * 5) && p->second.SupressesLowerMorphs == ((v & 2) != 0); }
+
+// The landed std::sort 0x0081E0F0; Update passes the map's comparator by value.
+static int g_sorts = 0;
+namespace std {
+template <class _It, class _Compare> void __fastcall sort(_It first, _It last, _Compare compare);
+template <> void __fastcall sort(Element* first, Element* last, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry>)
+{
+    ++g_sorts;
+    for (Element* i = first; i != last; ++i)
+        for (Element* j = i; j != first && j->first < (j - 1)->first; --j) { Element t = *j; *j = *(j - 1); *(j - 1) = t; }
+}
+}
+
 int main()
 {
-    Map m;
-    m.Data.s = 0; m.Data.f = 0; m.Data.e = 0; m.Compare = 0; m.Dirty = true;
-    unsigned int keys[5] = { 5u, 2u, 9u, 1u, 7u };
+    CSkeletalMorphs morphs;
+    CVectorMap<unsigned long, CSkeletalMorphs::CEntry>& m = morphs.Morphs;
+    m._M_start = m._M_finish = m._M_end_of_storage = 0;
+    m.Dirty = false;
+    static const unsigned int keys[6] = { 5, 2, 9, 1, 7, 3 };
+    static const unsigned int want[6] = { 1, 2, 3, 5, 7, 9 };
     int i;
-    for (i = 0; i < 5; ++i) {
-        CEntry v; v.MorphName = (int)keys[i] * 10; v.Priority = (short)-(int)keys[i]; v.SupressesLowerMorphs = (keys[i] & 1u) != 0;
-        m.Insert(keys[i], v);
+    for (i = 0; i < 6; ++i) {
+        Element e;
+        Fill(&e, keys[i]);
+        morphs.Add(e.first, e.second);
+        if (g_sorts != i + 1 || m.Dirty) { printf("FAIL sort %d\n", i); return 1; }
     }
-    int ok = (m.Data.f - m.Data.s == 5) && !m.Dirty && (m.Data.e - m.Data.s >= 5);
-    unsigned int want[5] = { 1u, 2u, 5u, 7u, 9u };
-    for (i = 0; i < 5 && ok; ++i) {
-        const E& r = m.Data.s[i];
-        if (r.first != want[i] || r.second.MorphName != (int)want[i] * 10 || r.second.Priority != (short)-(int)want[i] || r.second.SupressesLowerMorphs != ((want[i] & 1u) != 0)) ok = 0;
-    }
-    std::free(m.Data.s);
-    if (!ok) { std::printf("0081b220_TEST FAIL\n"); return 1; }
-    std::printf("0081b220_TEST PASS\n");
+    if (m._M_finish - m._M_start != 6) { printf("FAIL size\n"); return 1; }
+    for (i = 0; i < 6; ++i) if (!Is(m._M_start + i, want[i])) { printf("FAIL entry %d\n", i); return 1; }
+    printf("0081b220_TEST PASS\n");
     return 0;
 }

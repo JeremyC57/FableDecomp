@@ -1,5 +1,7 @@
 // CRenderManager2D::AddText(const C3DVector& position, float scale, const CWideString& text, const CFontBank& font, const CRGBColour& colour, unsigned long flags) -- queue a text record on the 2D quick-draw list (viewport window, screen-space position, string, metrics, colour, font) unless the viewport is offscreen
 // Leaf: ?AddText@CRenderManager2D@@AAEXABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x009E1750 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009DB700, length 266 bytes (`ret 18h`). Ego_r.pdb 0x00B2F040 / FableWin.pdb 0x030DF3D0
 //   ?AddText@CRenderManager2D@@AAEXABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z (private, the font by reference).
 // Callees: CWideString::CWideString() 0x0099AED0, CRenderManagerCore::GetCurrentAWindow() const 0x00A0AAA0 (Ego_r 0x00B74050, directly

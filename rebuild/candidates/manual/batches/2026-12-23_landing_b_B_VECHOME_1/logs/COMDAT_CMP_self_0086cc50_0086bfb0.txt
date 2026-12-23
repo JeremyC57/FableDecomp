@@ -1,0 +1,11 @@
+selection	2	2	same
+size	213	213	same
+value	0	0	same
+bytes	47a8c6aaf69e90ee0c0f3f874a1c6120358d1813	47a8c6aaf69e90ee0c0f3f874a1c6120358d1813	same
+relocs	5	5	same
+  reloc	+32	type 20	_malloc
+  reloc	+4c	type 20	??$__uninitialized_copy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+8f	type 20	??$__uninitialized_fill_n@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  reloc	+ab	type 20	??$__uninitialized_copy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+b9	type 20	_free
+IDENTICAL

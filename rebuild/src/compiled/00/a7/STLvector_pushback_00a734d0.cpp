@@ -1,73 +1,18 @@
-// std::vector::push_back(const SKeyedChunk& x) -- append a 16-byte (long key, {name, counted chunk}) record: copy-construct it at the finish when there is room, else grow through _M_insert_overflow
-// Leaf: ?push_back@?$vector@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A734D0, 93 bytes (+ int3 padding to 96), thiscall `ret 4`.
-// Callers: the landed 0x00A737B0 ("C3DAnimFile::AddKeyedChunk", the long-keyed record map's add). Callees: CCharString
-//   copy constructor 0x0099EC30, vector<...>::_M_insert_overflow(pointer, const T&, const __false_type&, size_type, bool)
-//   0x00A72CC0. The catalog label "Vector_PushBack_Refcounted" is descriptive.
-// Element: pair<long, {CCharString, CCountedPointer}> (the records sorted by the landed 0x00A73330 family).
-// Shape: STLport push_back: `if (_M_finish != _M_end_of_storage) { _Construct(_M_finish, x); ++_M_finish; } else
-//   _M_insert_overflow(_M_finish, x, __false_type(), 1, true);` -- the placement-new null test, pair's explicit copy
-//   ctor (key word, then the record's implicit copy through its own address: string copy call, inline counted copy),
-//   `add [ebx+4],10h`. The empty tag is homed on x's argument slot because _M_insert_overflow has a same-TU noinline
-//   body that reads x and leaves the tag unnamed (the 0x007CA350 recipe).
-inline void* operator new(unsigned int, void* p) { return p; }
+// std::vector<std::pair<long, C3DMeshVolume> >::push_back(const std::pair<long, C3DMeshVolume>& x) -- copy x at the end, or grow through _M_insert_overflow
+// Leaf: ?push_back@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@JVC3DMeshVolume@@@2@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A734D0, 93 bytes, thiscall, `ret 4`.
+// Identity: STLport 4.6 stl/_vector.h. The vector of CPhysicsMesh::NavigationContainmentVolumes, CVectorMap<long, C3DMeshVolume>
+//   (Ego_r.pdb): it grows through 0x00A72CC0, which is landed under this vector, and its only caller is the map's Insert 0x00A737B0.
+//   FableWin.pdb lists CArray's push_back for the pair; compiled as a member of its own that one is a jump to this body.
+// Callees: CCharString's copy constructor 0x0099EC30, _M_insert_overflow 0x00A72CC0 (the same unit, /Gr).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DMeshVolume.h"
 
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-
-#include "engine/CCountedPointer.h"
-
-
-class C3DAnimFileRootChunk;
-
-struct SNamedChunk {                                    // 12 bytes
-    CCharString                             Name;       // +0x00
-    CCountedPointer<C3DAnimFileRootChunk>   Chunk;      // +0x04
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class T> class vector {
-public:
-    typedef T value_type;
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    __declspec(noinline) void _M_insert_overflow(T* __position, const T& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x00A72CC0
-    void push_back(const T& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage) {
-            _Construct(this->_M_finish, __x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
-    }
-};
-
-// Same-TU stand-in for the out-of-line growth path (only the target row is graded): it reads the value through
-// its reference and never touches the empty tag.
-template <class T>
-void vector<T>::_M_insert_overflow(T* __position, const T& __x, const __false_type&, unsigned int __fill_len, bool __atend)
-{
-    if (__x.first == 0 && __atend)
-        this->_M_finish = __position + __fill_len;
-}
-}
-
-typedef std::pair<long, SNamedChunk> SKeyedChunk;      // 0x10 bytes
-template class std::vector<SKeyedChunk>;
+template void std::vector<std::pair<long, C3DMeshVolume> >::push_back(const std::pair<long, C3DMeshVolume>&);

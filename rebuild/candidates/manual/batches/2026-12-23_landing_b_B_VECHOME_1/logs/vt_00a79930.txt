@@ -1,0 +1,49 @@
+00a79930.obj ??_7CANavQuadTreeNode@@6B@ retail 0129cbbc slots 16 BAD notes 1
+  0 BAD 00a19c00 ??_ECANavQuadTreeNode@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  3 BAD 00bfea08 ?HasNeighbours@CANavQuadTreeNode@@UBE_NXZ want ;__purecall
+  5 BAD 00bfea08 ?GetRegionID@CANavQuadTreeNode@@UBEJXZ want ;__purecall
+  6 BAD 00bfea08 ?GetNodeType@CANavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ want ;__purecall
+  11 BAD 00bfea08 ?GetLeafNodeAt@CANavQuadTreeNode@@MBEPBV1@ABVC2DVector@@@Z want ;__purecall
+  12 BAD 00bfea08 ?MakeRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ;__purecall
+  13 BAD 00bfea08 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ;__purecall
+  14 BAD 00bfea08 ?RemoveRegionZero@CANavQuadTreeNode@@UAE_NXZ want ;__purecall
+  15 BAD 00bfea08 ?GetMemoryUsage@CANavQuadTreeNode@@UBEKAAK000@Z want ;__purecall
+  RETAIL_LONGER next dword 00a19bc0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 16 emitted (our table is short)
+00a79930.obj ??_7CNavNavigableLeafNode@@6B@ retail 0129dda4 slots 16 BAD notes 0
+  0 OK 00a80340 ??_ECNavNavigableLeafNode@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00a7f2a0 ?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  2 BAD 00a7f290 ?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  3 BAD 00a76520 ?HasNeighbours@CANavQuadTreeNode@@UBE_NXZ want ?HasNeighbours@CNavNavigableLeafNode@@UBE_NXZ
+  4 BAD 00a76c30 ?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z want ?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z
+  5 BAD 00a75a70 ?GetRegionID@CANavQuadTreeNode@@UBEJXZ want ?GetRegionID@CNavNavigableLeafNode@@UBEJXZ
+  6 BAD 00a7f2b0 ?GetNodeType@CANavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ want ?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+  7 BAD 00a75a80 ?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ want ?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ
+  8 BAD 00a75a90 ?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ want ?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ
+  11 BAD 00a75b40 ?GetLeafNodeAt@CANavQuadTreeNode@@MBEPBV1@ABVC2DVector@@@Z want ?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+  12 BAD 00a77b00 ?MakeRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?MakeRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  13 BAD 00a76490 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  14 BAD 00a75b50 ?RemoveRegionZero@CANavQuadTreeNode@@UAE_NXZ want ?RemoveRegionZero@CNavNavigableLeafNode@@MAE_NXZ
+  15 BAD 00a76500 ?GetMemoryUsage@CANavQuadTreeNode@@UBEKAAK000@Z want ?GetMemoryUsage@CNavNavigableLeafNode@@MBEKAAK000@Z
+  RETAIL_LONGER next dword 00a76b90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 16 emitted (our table is short)
+00a79930.obj ??_7CNavSwitchableLeafNode@@6B@ retail 0129de04 slots 16 BAD notes 0
+  0 OK 00a84ee0 ??_ECNavSwitchableLeafNode@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00a7f2a0 ?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  2 BAD 00a7f290 ?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  3 BAD 00a76530 ?HasNeighbours@CANavQuadTreeNode@@UBE_NXZ want ?CNavSwitchableLeafNode_HasNeighbours@@YI_NPAVCNavSwitchableLeafNode@@@Z
+  4 BAD 00a76c70 ?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z want ?IsNeighbourOf@CNavSwitchableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z
+  5 BAD 00a75be0 ?GetRegionID@CANavQuadTreeNode@@UBEJXZ want ?GetRegionID@CNavSwitchableLeafNode_Methods@@QAEJXZ
+  6 BAD 00a84e00 ?GetNodeType@CANavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ want ?GetNodeType@CNavSwitchableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+  7 BAD 00a75c00 ?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ want ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+  8 BAD 00a75c10 ?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ want ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+  9 BAD 00a84e10 ?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ want ?IsSwitchable@CNavSwitchableLeafNode@@UBE_NXZ
+  10 BAD 00a84e40 ?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z want ?IsSwitchableOn@CNavSwitchableLeafNode@@QAE_N_K@Z;IsSwitchableOn
+  11 BAD 00a75b40 ?GetLeafNodeAt@CANavQuadTreeNode@@MBEPBV1@ABVC2DVector@@@Z want ?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+  12 BAD 00a77b80 ?MakeRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?MakeRegion@CNavSwitchableLeafNode;?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  13 BAD 00a84e20 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CANavQuadTreeNode@@UAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  14 BAD 00a84e30 ?RemoveRegionZero@CANavQuadTreeNode@@UAE_NXZ want ?RemoveRegionZero@CNavSwitchableLeafNode@@MAE_NXZ
+  15 BAD 00a76550 ?GetMemoryUsage@CANavQuadTreeNode@@UBEKAAK000@Z want ?GetMemoryUsage@CNavSwitchableLeafNode@@MBEKAAK000@Z
+  RETAIL_LONGER next dword 00a76b90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 21, 16 emitted (our table is short)
+GATE2 BAD

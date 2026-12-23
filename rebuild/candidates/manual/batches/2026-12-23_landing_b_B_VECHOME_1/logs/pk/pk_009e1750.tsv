@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXPAVCQuickDrawTriInfo@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXPAVCQuickDrawTriInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCQuickDrawTriInfo@@@std@@QAEPAVCQuickDrawTriInfo@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCQuickDrawTriInfo@@@std@@QAEXPAVCQuickDrawTriInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@VCQuickDrawTriInfo@@V1@@std@@YIXPAVCQuickDrawTriInfo@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_fill_n@PAVCQuickDrawTriInfo@@IV1@@std@@YIPAVCQuickDrawTriInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CQuickDrawTriInfo@@QAE@XZ
+EQ	EQ	009e11a0	a,b	pickany	46	46	y	y	??$__uninitialized_copy@PAVCQuickDrawTriInfo@@PAV1@@std@@YIPAVCQuickDrawTriInfo@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCQuickDrawTriInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Destroy@VCQuickDrawTriInfo@@@std@@YIXPAVCQuickDrawTriInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__destroy_aux@PAVCQuickDrawTriInfo@@@std@@YIXPAVCQuickDrawTriInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$__destroy@PAVCQuickDrawTriInfo@@V1@@std@@YIXPAVCQuickDrawTriInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$_Destroy@PAVCQuickDrawTriInfo@@@std@@YIXPAVCQuickDrawTriInfo@@0@Z
+EQ	EQ	009e1650	a,b	pickany	58	58	y	y	?_M_clear@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXXZ

@@ -1,0 +1,36 @@
+orphan check: 31 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14232 live self addresses added)
+orphan check: 31 symbols lose their last address
+orphan check: 34422 landed candidate objects
+orphan check: preprocessor cache 33416 hits, 1705 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34385 hits (699 of them thin rows read from their unit), 37 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PBV?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAV?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBV21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@UElement@N0086e5c0@@@N0086e5c0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@UElement@N0086e5c0@@@N0086e5c0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@UElement@N0086e5c0@@@N0086e5c0@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@UElement@N0086e5c0@@@N0086e5c0@@YIXPAUElement@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_copy@U__false_type@QuickDraw@@@QuickDraw@@YIPAUCQuickDrawTriInfo@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0Buffer@N0086e5c0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement60_009de890@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuickDrawTriInfo@QuickDraw@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddKeyedChunk@C3DAnimFile@@QAEXABJABUSNamedChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTextureMorph@CRandomAppearanceMorph@@QAEXAAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@@@KABVCTextureMorph@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXKABVCEntry@CSkeletalMorphs@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement12_006b6840@@QAEXPAUCElement12_006b6840@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement60_009de890@@QAEXPAUCElement60_009de890@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement12_006b6840_006b7290@CRetailVector_CElement12_006b6840@@QAEXABUCElement12_006b6840@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement60_009de890_009e1870@CRetailVector_CElement60_009de890@@QAEXABUCElement60_009de890@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@UCQuickDrawTriInfo@QuickDraw@@@std@QuickDraw@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@UElement@N0086e5c0@@@N0086e5c0@@QAEXPAUElement@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@ABU32@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@QAEXPAU?$pair@_KPAVCANavQuadTreeNode@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAEXPAU?$pair@_K_N@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCQuickDrawTriInfo@QuickDraw@@@std@QuickDraw@@QAEXPAUCQuickDrawTriInfo@3@ABU43@ABU__false_type@3@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@N0086e5c0@@@N0086e5c0@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@V?$pair@JUSNamedChunk@@@std@@@std@@QAEXPAV?$pair@JUSNamedChunk@@@2@ABV32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CCoinVector@@QAEXPAVCoin@@ABV2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@V?$pair@JUSNamedChunk@@@std@@@std@@QAEXABV?$pair@JUSNamedChunk@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CKeyedChunkVector@@QAEXABUSKeyedChunk@@@Z: 0 landed objects define or reference it, 0 not cleared

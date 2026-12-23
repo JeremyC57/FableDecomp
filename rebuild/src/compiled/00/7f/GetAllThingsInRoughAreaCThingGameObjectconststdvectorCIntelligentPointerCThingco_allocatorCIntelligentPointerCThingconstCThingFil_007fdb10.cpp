@@ -1,5 +1,5 @@
 // 007fdb10 CThingSearchTools::GetAllThingsInRoughArea, 688 retail bytes.
-// Leaf: allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
+// Leaf: ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z
 // Layout: shared CThingSearchTools donor has a 16-byte debug vector at +0xc;
 // retail uses the first three words (12-byte STLport vector). No trailing
 // donor member is accessed. CThing's retail type flags are +0x6c (PDB +0x7c).
@@ -10,13 +10,15 @@
 //   header (opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_STATICS). They were the globals ?CThingSearchTools::NoLookups@@3JA / ?CThingSearchTools::NoThingsScanned@@3JA /
 //   ?CThingSearchTools::SearchID@@3KA.
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_STATICS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "stlport/fable_containers.h"
 #include "engine/CThingSearchTools.h"
 #include "engine/CTCMapwho.h"
 #include "engine/CTCBase.h"
 #include <stddef.h>
 #include <new>
 struct FalseType {FalseType(){}};
-extern "C" void* __cdecl memmove(void*,const void*,size_t); // 0x00bfeae6
 FABLE_FORCEINLINE void* CopyTrivial(const void* first,const void* last,void* result) {
  return last==first ? result : (char*)memmove(result,first,(const char*)last-(const char*)first)+((const char*)last-(const char*)first);
 }
@@ -45,7 +47,6 @@ class CTCCreatureModeManager { public:
 };
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 typedef std::pair<ETCInterfaceType, CTCBase*> InterfaceEntry;
@@ -60,27 +61,8 @@ class CThing { public:
 };
 template<class T> FABLE_FORCEINLINE bool IsThingOfType(const CThing* thing){unsigned long mask=T::ThingTypeMask;return (thing->ThingTypeFlags&mask)==mask;}
 class CThingCreatureBase;
-// Same-TU non-inlined STLport overflow model. Only GetAllThingsInRoughArea
-// is graded; this body gives RTM the original non-escaping value-reference fact.
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-struct ThingVector:RetailVector<CThingCreatureBase*> {
- void _M_insert_overflow(CThingCreatureBase**,CThingCreatureBase* const&,const FalseType&,unsigned int,bool); // 0x006f2680
- FABLE_FORCEINLINE void push_back(CThingCreatureBase* const& value){if(Finish!=End){new(Finish)CThingCreatureBase*(value);++Finish;}else _M_insert_overflow(Finish,value,FalseType(),1,true);}
-};
-#pragma auto_inline(off)
-void ThingVector::_M_insert_overflow(CThingCreatureBase** position,CThingCreatureBase* const& value,const FalseType&,unsigned int count,bool atEnd){
- unsigned int size=Finish-Start;
- unsigned int capacity=size+(size<count?count:size);
- CThingCreatureBase** storage=capacity?(CThingCreatureBase**)malloc(capacity*sizeof(CThingCreatureBase*)):0;
- CThingCreatureBase** out=storage;
- for(CThingCreatureBase** p=Start;p!=position;++p,++out)new(out)CThingCreatureBase*(*p);
- for(unsigned int i=0;i<count;++i,++out)new(out)CThingCreatureBase*(value);
- if(!atEnd)for(CThingCreatureBase** p=position;p!=Finish;++p,++out)new(out)CThingCreatureBase*(*p);
- if(Start)free(Start);
- Start=storage;Finish=out;End=storage+capacity;
-}
-#pragma auto_inline(on)
+// The result vector is the shared STLport one; its _M_insert_overflow 0x006F2680 stays out of line.
+struct ThingVector:std::vector<CThingCreatureBase*> {};
 class CThingCreatureBase:public CThing { public:enum {ThingTypeMask=15};};
 class CThingAICreature:public CThingCreatureBase { public:};
 class C2DBoxI { public:

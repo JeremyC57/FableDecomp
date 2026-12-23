@@ -1,88 +1,107 @@
-// 0086e5c0 N0086e5c0::vector<Element>::_M_fill_insert (STLport; catalog: Resize_CSharerParserEntry_24byte)
-// Flags: /O2 /Oy /W3
-// Leaf: _M_fill_insert
-// Layout: oracle element stride 24 bytes and local copy/destruction call offsets; uncertain element identity.
-#include "fable_compiler.h"
-namespace N0086e5c0 {
-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
+// Behaviour test for 0x0086E5C0 std::vector<CRandomAppearanceMorph::CBodyPartMesh>::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0,
+// x inside the vector, and growth when there is no room. Every element keeps a texture morph block of its own.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-extern "C" void __cdecl free(void*);
-struct Payload12 {unsigned int A,B,C;};
-struct Buffer {
- Payload12* _M_start;Payload12* _M_finish;Payload12* _M_end_of_storage;
- Buffer(); Buffer(const Buffer&); Buffer& operator=(const Buffer&);
- FABLE_FORCEINLINE ~Buffer() { if(_M_start) free(_M_start); }
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+    vector& operator=(const vector& other);
+    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
 };
-struct String { unsigned int W0; String(); String(const String&); ~String(); String& operator=(const String&); };
-struct EmptyAllocator {EmptyAllocator(){}};
-struct BufferWithFlag:Buffer {EmptyAllocator Allocator;unsigned char Flag;};
-struct Element {unsigned int W0,W1;BufferWithFlag B;};
-void _Construct(Element*,const Element&);
-#pragma auto_inline(off)
-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x,const __false_type&) { for(;n>0;--n,++first) _Construct(first,x); return first; }
-#pragma auto_inline(on)
-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag(),(int*)0); }
-template<class T> FABLE_FORCEINLINE T* UninitializedFillN(T* first,unsigned int n,const T& x){return __uninitialized_fill_n(first,n,x,__false_type());}
-template<class T> struct vector {
- T* _M_start; T* _M_finish; T* _M_end_of_storage;
- void _M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend=false);
- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+}
+template <class K, class V> class CKeyPairCompareLess { };
+template <class T> class CArray : public std::vector<T> { };
+template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public CArray<std::pair<K, V> > {
+public:
+    C Compare;                                  // +0x0C
+    bool Dirty;                                 // +0x0D
+    void Insert(const K& key, const V& value);
 };
-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
- if(n!=0) {
-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
-   T x_copy=x;
-   const unsigned int after=_M_finish-pos;
-   T* old_finish=_M_finish;
-   if(after>n) {
-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
-    _M_finish+=n;
-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
-    fill(pos,pos+n,x_copy);
-   } else {
-    UninitializedFillN(_M_finish,n-after,x_copy);
-    _M_finish+=n-after;
-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
-    _M_finish+=after;
-    fill(pos,old_finish,x_copy);
-   }
-  } else _M_insert_overflow(pos,x,__false_type(),n);
- }
-}
-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+class CRandomAppearanceMorph {
+public:
+    class CTextureMorph { public: unsigned long NewTexture; unsigned long GroupID; };
+    typedef CVectorMap<unsigned long, CTextureMorph> TTextureMorphMap;
+    class CBodyPartMesh { public: long MeshIndex; long Priority; TTextureMorphMap TextureMorphs; };
+};
+typedef CRandomAppearanceMorph::CBodyPartMesh Element;
+typedef std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> Morph;
 
+// The landed function it calls, 0x006741E0.
+namespace std {
+template <> vector<Morph, allocator<Morph> >& vector<Morph, allocator<Morph> >::operator=(const vector& other)
+{
+    if (this == &other) return *this;
+    const int n = other._M_finish - other._M_start;
+    free(_M_start);
+    _M_start = (Morph*)malloc((n + 1) * sizeof(Morph));
+    memcpy(_M_start, other._M_start, n * sizeof(Morph));
+    _M_finish = _M_start + n;
+    _M_end_of_storage = _M_finish + 1;
+    return *this;
+}
 }
 
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-namespace N0086e5c0 {
-static int overflowCalls;
-String::String(){W0=0;} String::String(const String& o) { W0=o.W0; } String::~String() {} String& String::operator=(const String& o) { W0=o.W0; return *this; }
-Buffer::Buffer(){_M_start=0;_M_finish=0;_M_end_of_storage=0;}
-Buffer::Buffer(const Buffer& o) { unsigned int n=o._M_start?(unsigned int)(o._M_finish-o._M_start):0; _M_start=n?(Payload12*)std::malloc(n*sizeof(Payload12)):0; _M_finish=n?_M_start+n:0; _M_end_of_storage=_M_finish; if(n) std::memcpy(_M_start,o._M_start,n*sizeof(Payload12)); }
-Buffer& Buffer::operator=(const Buffer& o) { if(this!=&o) {if(_M_start) std::free(_M_start); unsigned int n=o._M_start?(unsigned int)(o._M_finish-o._M_start):0; _M_start=n?(Payload12*)std::malloc(n*sizeof(Payload12)):0; _M_finish=n?_M_start+n:0; _M_end_of_storage=_M_finish; if(n) std::memcpy(_M_start,o._M_start,n*sizeof(Payload12));} return *this; }
-
-void _Construct(Element* p,const Element& o) { new(p) Element(o); }
-template<class T> void vector<T>::_M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool) { ++overflowCalls; }
-void SetKey(Element& e,unsigned int value) { e.B._M_start=(Payload12*)std::malloc(2*sizeof(Payload12));e.B._M_start[0].A=value;e.B._M_start[0].B=1;e.B._M_start[0].C=2;e.B._M_start[1].A=value+100;e.B._M_start[1].B=3;e.B._M_start[1].C=4;e.B._M_finish=e.B._M_start+2;e.B._M_end_of_storage=e.B._M_finish;e.W0=value;e.W1=0;e.B.Flag=(unsigned char)(value&1); }
-unsigned int Key(const Element& e) { return e.W0; }
+static void Fill(Element* p, unsigned int v)            // v & 3 texture morphs
+{
+    p->MeshIndex = v; p->Priority = v * 3; p->TextureMorphs.Dirty = (v & 1) != 0;
+    Morph* m = (Morph*)malloc(4 * sizeof(Morph));
+    p->TextureMorphs._M_start = m; p->TextureMorphs._M_finish = m + (v & 3); p->TextureMorphs._M_end_of_storage = m + 4;
+    for (unsigned int i = 0; i < 4; ++i) { m[i].first = v * 8 + i; m[i].second.NewTexture = v + i; m[i].second.GroupID = i; }
 }
-int main() { using namespace N0086e5c0;
- Element* a=(Element*)std::malloc(sizeof(Element)*12);
- for(int i=0;i<5;++i) {new(a+i)Element();SetKey(a[i],i+1);}
- Element x;SetKey(x,99);
- vector<Element> v={a,a+5,a+12}; v._M_fill_insert(a+1,2,x);
- unsigned int want[]={1,99,99,2,3,4,5}; if(v._M_finish-a!=7) return 1; for(int j=0;j<7;++j) if(Key(a[j])!=want[j]) return 2;
- if(a[1].B._M_start==x.B._M_start||a[1].B._M_start[1].A!=199||a[2].B._M_start==a[1].B._M_start)return 7;
- for(int k=0;k<7;++k) a[k].~Element(); for(int u=0;u<3;++u) {new(a+u)Element();SetKey(a[u],u+1);}
- v._M_finish=a+3; v._M_fill_insert(a+2,4,x); unsigned int want2[]={1,2,99,99,99,99,3}; if(v._M_finish-a!=7) return 3; for(int q=0;q<7;++q) if(Key(a[q])!=want2[q]) return 4;
- v._M_fill_insert(a+2,1,a[0]);if(v._M_finish-a!=8||Key(a[2])!=1)return 5;
- v._M_fill_insert(a,0,x); v._M_end_of_storage=v._M_finish; v._M_fill_insert(a,1,x); if(overflowCalls!=1||v._M_finish-a!=8) return 6;
- for(int z=0;z<8;++z) a[z].~Element();std::free(a);
- std::printf("0086e5c0_TEST PASS\n"); return 0;
+static bool Is(const Element* p, unsigned int v)
+{
+    const Morph* m = p->TextureMorphs._M_start;
+    if (p->MeshIndex != (long)v || p->Priority != (long)(v * 3) || p->TextureMorphs.Dirty != ((v & 1) != 0) || p->TextureMorphs._M_finish - m != (int)(v & 3)) return false;
+    for (unsigned int i = 0; i < (v & 3); ++i) if (m[i].first != v * 8 + i || m[i].second.NewTexture != v + i || m[i].second.GroupID != i) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    void FillInsert(int pos, unsigned int n, const Element& x) { _M_fill_insert(_M_start + pos, n, x); }
+};
+
+// size elements 1, 2, 3 .. in a block with room for cap, then n copies of 99 (or of element inside) before element pos
+static bool Run(int size, int cap, int pos, unsigned int n, int inside)
+{
+    CTestVector v;
+    int i;
+    v._M_start = (Element*)malloc(cap * sizeof(Element));
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_start + cap;
+    memset(v._M_start, 0, cap * sizeof(Element));
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Element* one = (Element*)calloc(1, sizeof(Element));
+    Fill(one, 99);
+    Element* block = v._M_start;
+    v.FillInsert(pos, n, inside < 0 ? *one : v._M_start[inside]);
+    const unsigned int x = inside < 0 ? 99 : inside + 1;
+    if (size + (int)n > cap ? !(v._M_end_of_storage - v._M_start == 2 * size) : v._M_start != block || v._M_end_of_storage != block + cap) return false;
+    if (v._M_finish - v._M_start != size + (int)n) return false;
+    for (i = 0; i < v._M_finish - v._M_start; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? x : i - (int)n + 1)) return false;
+    for (i = 1; i < v._M_finish - v._M_start; ++i) if (v._M_start[i].TextureMorphs._M_start == v._M_start[i - 1].TextureMorphs._M_start) return false;
+    return true;
+}
+
+int main()
+{
+    if (!Run(6, 12, 1, 2, -1)) { printf("FAIL two before a long tail\n"); return 1; }
+    if (!Run(6, 12, 5, 4, -1)) { printf("FAIL four before a short tail\n"); return 1; }
+    if (!Run(6, 12, 6, 3, -1)) { printf("FAIL three at the end\n"); return 1; }
+    if (!Run(6, 12, 1, 2, 4)) { printf("FAIL an element of the vector\n"); return 1; }
+    if (!Run(6, 12, 3, 0, -1)) { printf("FAIL none\n"); return 1; }
+    if (!Run(4, 5, 2, 3, -1)) { printf("FAIL no room\n"); return 1; }
+    printf("0086e5c0_TEST PASS\n");
+    return 0;
 }

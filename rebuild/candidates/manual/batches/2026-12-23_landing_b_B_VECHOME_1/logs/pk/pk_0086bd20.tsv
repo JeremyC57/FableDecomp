@@ -1,0 +1,5 @@
+# leaf ?AddTextureMorphToMesh@CRandomAppearanceMorph@@QAEXKKKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CTextureMorph@CRandomAppearanceMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QAEAAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEAAVCBodyPartMesh@CRandomAppearanceMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QBEIXZ

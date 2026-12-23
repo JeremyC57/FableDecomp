@@ -1,5 +1,7 @@
 // CRenderManager2D::Add2DTri(const CTVertexRHWColSpecTex1& v0, const CTVertexRHWColSpecTex1& v1, const CTVertexRHWColSpecTex1& v2, long blend_mode, CTexture* texture) -- queue a screen-space triangle: the three vertices converted to viewport space (x and y to -1..1, z 0, rhw 1) on the 2D vertex list, then a triangle record (window, blend mode, texture) on the 2D quick-draw list, unless the viewport is offscreen
 // Leaf: ?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x009E1750 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009DC030, length 645 bytes (`ret 14h`). Ego_r.pdb / FableWin.pdb
 //   ?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z (private).
 // Callees: CRenderManagerCore::GetCurrentAWindow() const 0x00A0AAA0 (Ego_r 0x00B74050; once per converted coordinate and once for the

@@ -15,6 +15,10 @@ public:
         bool SupressesLowerMorphs;                      // +0x06 (PDB spelling)
     };
     bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const;                // 0x0081AE50
+#ifdef FABLE_RETAIL_CSKELETALMORPHS_ADD
+    // Opt-in (row 0x0081B220): Ego_r.pdb / FableWin.pdb ?Add@CSkeletalMorphs@@QAEXKABVCEntry@1@@Z. Declaration only.
+    void Add(unsigned long type, const CEntry& entry);                                              // 0x0081B220
+#endif
 private:
     CVectorMap<unsigned long, CEntry, CKeyPairCompareLess<unsigned long, CEntry> > Morphs;
 #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL

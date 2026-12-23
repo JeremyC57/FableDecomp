@@ -1,0 +1,5 @@
+# leaf ??1Coin@@UAE@XZ  source_a=yes  
+EQ	EQ	008ee900	b,c	pickany	7	7	n	n	??1Mass@@UAE@XZ
+EQ	EQ	008ee910	c	pickany	31	31	n	y	??_GMass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?DestroyCoin@@YAXPAVCoin@@@Z

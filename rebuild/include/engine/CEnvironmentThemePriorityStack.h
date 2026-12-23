@@ -11,6 +11,10 @@ namespace NEnvironmentInternal {
 class CEnvironmentThemePriorityStack {
     CArray<CEnvironmentThemePriorityStackEntry> Ents;
 public:
+#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
+    // Opt-in (row 0x006B7290 push_back of the vector of stacks): the copy constructor, called out of line in retail. Declaration only.
+    CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);                    // 0x006B6840
+#endif
     CEnvironmentThemePriorityStackEntry& GetEntry(long index) { return Ents[index]; }
     void ProcessTransitions();
     void CalculateTheme(CBlendedEnvironmentTheme&,float,const CEnvironmentThemeResourcePallette&);

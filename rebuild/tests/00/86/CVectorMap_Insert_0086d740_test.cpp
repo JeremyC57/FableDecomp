@@ -1,37 +1,61 @@
-// Behaviour test for 0x0086D740: CVectorMap::Insert appends (key, value) at the end and marks the map unsorted (no sort).
-#include <cstdio>
-#include <vector>
-#include <algorithm>
+// Behaviour test for 0x0086D740 CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::Insert(key, value): the pair goes to the end, inside the spare room and through growth, and the map is marked.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-struct SKeyLess { template <class P> bool operator()(const P& a, const P& b) const { return a.first < b.first; } };
-
-template <class K, class V> struct SPair { K first; V second; SPair(const K& k, const V& v) : first(k), second(v) { } };
-
-template <class K, class V> class CVectorMap
-{ public:
-    std::vector<SPair<K, V> > Vector;
-    bool Dirty;
-    CVectorMap() : Dirty(false) { }
-    void Insert(const K& key, const V& value) { Vector.push_back(SPair<K, V>(key, value)); Dirty = true; }
-    void Sort() { std::stable_sort(Vector.begin(), Vector.end(), SKeyLess()); Dirty = false; }
-    void Update() { if (Dirty) Sort(); }
+class CDefString { public: long TablePos; };
+class CRandomAppearanceMorph { public: class CSkeletalMorph { public: long GroupID; CDefString Name; bool AllowVariation; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
 };
+}
+template <class K, class V> class CKeyPairCompareLess { };
+template <class T> class CArray : public std::vector<T> { };
+template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public CArray<std::pair<K, V> > {
+public:
+    C Compare;                                  // +0x0C
+    bool Dirty;                                 // +0x0D
+    void Insert(const K& key, const V& value);
+};
+typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> Element;
+static void Fill(Element* p, unsigned int v) { p->first = v; p->second.GroupID = v * 3; p->second.Name.TablePos = v * 5; p->second.AllowVariation = (v & 1) != 0; }
+static bool Is(const Element* p, unsigned int v) { return p->first == (long)v && p->second.GroupID == (long)(v * 3) && p->second.Name.TablePos == (long)(v * 5) && p->second.AllowVariation == ((v & 1) != 0); }
+typedef CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph> TMap;
 
-struct CSkeletalMorph { int GroupID; int NameTablePos; bool AllowVariation; };
 int main()
 {
-    int fails = 0;
-
-    CVectorMap<int, CSkeletalMorph> map;
-    CSkeletalMorph a = { 5, 50, true }, b = { 2, 20, false };
-    int k5 = 5, k2 = 2;
-    map.Insert(k5, a);
-    if (!map.Dirty || map.Vector.size() != 1u) ++fails;
-    map.Dirty = false;
-    map.Insert(k2, b);
-    if (!map.Dirty || map.Vector.size() != 2u || map.Vector[0].first != 5 || map.Vector[1].first != 2) ++fails;   // unsorted
-    if (map.Vector[1].second.NameTablePos != 20 || map.Vector[1].second.AllowVariation) ++fails;
-    if (fails) { std::printf("0086d740_TEST FAIL\n"); return 1; }
-    std::printf("0086d740_TEST PASS\n");
+    Element block[2];
+    TMap m;
+    Element e;
+    int i;
+    m._M_start = m._M_finish = block;
+    m._M_end_of_storage = block + 2;
+    for (i = 0; i < 5; ++i) {
+        Fill(&e, 9 - i);
+        m.Dirty = false;
+        m.Insert(e.first, e.second);
+        if (!m.Dirty) { printf("FAIL dirty %d\n", i); return 1; }
+        if (m._M_finish - m._M_start != i + 1 || (m._M_start == block) != (i < 2)) { printf("FAIL size %d\n", i); return 1; }
+        if (i == 1) {                           // the vector frees the block it grows out of
+            Element* p = (Element*)malloc(2 * sizeof(Element));
+            memcpy(p, block, sizeof(block));
+            m._M_start = p; m._M_finish = m._M_end_of_storage = p + 2;
+            Fill(&e, 7);
+            m.Dirty = false;
+            m.Insert(e.first, e.second);
+            ++i;
+            if (!m.Dirty || m._M_finish - m._M_start != 3 || m._M_end_of_storage - m._M_start != 4) { printf("FAIL growth\n"); return 1; }
+        }
+    }
+    for (i = 0; i < 5; ++i) if (!Is(m._M_start + i, 9 - i)) { printf("FAIL entry %d\n", i); return 1; }
+    printf("0086d740_TEST PASS\n");
     return 0;
 }

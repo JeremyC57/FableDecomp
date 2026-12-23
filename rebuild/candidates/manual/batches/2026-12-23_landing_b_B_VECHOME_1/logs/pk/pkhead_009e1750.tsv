@@ -1,0 +1,5 @@
+# leaf ?_M_insert_overflow@?$vector@UCQuickDrawTriInfo@QuickDraw@@@std@QuickDraw@@QAEXPAUCQuickDrawTriInfo@3@ABU43@ABU__false_type@3@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@QuickDraw@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@QuickDraw@@YAABIABI0@Z
+NEQ	NEQ	009e11a0	a	pickany	55	46	y	y	??$uninitialized_copy@U__false_type@QuickDraw@@@QuickDraw@@YIPAUCQuickDrawTriInfo@0@PAU10@00ABU__false_type@0@@Z

@@ -1,0 +1,2 @@
+00a79930 (owner) same verdict as its HEAD object
+00a79a30 (owner) same verdict as its HEAD object

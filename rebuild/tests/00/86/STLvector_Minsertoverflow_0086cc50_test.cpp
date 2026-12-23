@@ -1,50 +1,70 @@
-// Behaviour test for 0x0086CC50: STLport vector::_M_insert_overflow grows to old_size + max(old_size, fill_len), keeps the
-// head, places fill_len copies of x at the position, keeps the tail unless appending, and frees the old block.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x0086CC50 std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x
+// and (unless atEnd) the tail go into it, the old block is freed.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-struct CSkeletalMorph { int GroupID; int NameTablePos; unsigned int AllowVariationWord; };
-struct SPair { int first; CSkeletalMorph second; };
+class CDefString { public: long TablePos; };
+class CRandomAppearanceMorph { public: class CSkeletalMorph { public: long GroupID; CDefString Name; bool AllowVariation; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
+};
+}
+typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> Element;
+static void Fill(Element* p, unsigned int v) { p->first = v; p->second.GroupID = v * 3; p->second.Name.TablePos = v * 5; p->second.AllowVariation = (v & 1) != 0; }
+static bool Is(const Element* p, unsigned int v) { return p->first == (long)v && p->second.GroupID == (long)(v * 3) && p->second.Name.TablePos == (long)(v * 5) && p->second.AllowVariation == ((v & 1) != 0); }
 
-struct SVector
-{
-    SPair* _M_start;
-    SPair* _M_finish;
-    SPair* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void insert_overflow(SPair* position, const SPair& x, unsigned int fill_len, bool atend)
-    {
-        const unsigned int old_size = size();
-        const unsigned int len = old_size + (old_size < fill_len ? fill_len : old_size);
-        SPair* new_start = len != 0 ? (SPair*)std::malloc(len * sizeof(SPair)) : 0;
-        SPair* new_finish = new_start;
-        for (SPair* p = _M_start; p != position; ++p, ++new_finish) new (new_finish) SPair(*p);
-        if (fill_len == 1) { new (new_finish) SPair(x); ++new_finish; }
-        else for (unsigned int n = fill_len; n > 0; --n, ++new_finish) new (new_finish) SPair(x);
-        if (!atend) for (SPair* q = position; q != _M_finish; ++q, ++new_finish) new (new_finish) SPair(*q);
-        if (_M_start) std::free(_M_start);
-        _M_start = new_start; _M_finish = new_finish; _M_end_of_storage = new_start + len;
-    }
+static int g_hook = 0;                          // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
 };
 
-static SPair Make(int k) { SPair p; p.first = k; p.second.GroupID = k; p.second.NameTablePos = k * 10; p.second.AllowVariationWord = 1; return p; }
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static double old[8 * sizeof(Element) / 8];
+    static double one[sizeof(Element) / 8 + 1];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
+}
 
 int main()
 {
-    int fails = 0;
-    if (sizeof(SPair) != 16u) ++fails;
-    SVector v; v._M_start = v._M_finish = v._M_end_of_storage = 0;
-    v.insert_overflow(v._M_finish, Make(1), 1, true);                  // empty: capacity 1
-    if (v.size() != 1u || v._M_end_of_storage != v._M_start + 1 || v._M_start[0].first != 1) ++fails;
-    v.insert_overflow(v._M_finish, Make(2), 1, true);                  // full: capacity doubles to 2
-    if (v.size() != 2u || v._M_end_of_storage != v._M_start + 2 || v._M_start[1].second.NameTablePos != 20) ++fails;
-    v.insert_overflow(v._M_start + 1, Make(7), 3, false);              // middle insert of 3: capacity 2 + 3 = 5
-    if (v.size() != 5u || v._M_end_of_storage != v._M_start + 5) ++fails;
-    int expect[5] = { 1, 7, 7, 7, 2 };
-    for (int i = 0; i < 5; ++i) if (v._M_start[i].first != expect[i]) ++fails;
-    std::free(v._M_start);
-    if (fails) { std::printf("0086cc50_TEST FAIL\n"); return 1; }
-    std::printf("0086cc50_TEST PASS\n");
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("0086cc50_TEST PASS\n");
     return 0;
 }

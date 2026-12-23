@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0@Z
+??$_Destroy@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@QAE@ABJABVCSkeletalMorph@CRandomAppearanceMorph@@@Z
+??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@00@Z
+?allocate@?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@I@Z
+?deallocate@?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@I@Z
+?push_back@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXABU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@@Z
+?size@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QBEIXZ

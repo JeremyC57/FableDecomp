@@ -1,0 +1,9 @@
+selection	2	2	same
+size	252	252	same
+value	0	0	same
+bytes	18aa874055ac1b139cb42fe9d03a8dc35af02ef6	18aa874055ac1b139cb42fe9d03a8dc35af02ef6	same
+relocs	3	3	same
+  reloc	+32	type 20	_malloc
+  reloc	+d2	type 20	??$__uninitialized_copy@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+e0	type 20	_free
+IDENTICAL

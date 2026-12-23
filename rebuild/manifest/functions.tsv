@@ -16594,7 +16594,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006b6f50	__destroy_aux	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 006b6ff0	__destroy_aux<NEnvironmentInternal::CEnvironmentThemeSetDay*>	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 006b7130	_M_insert_overflow	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack, std::allocator<NEnvironmentInternal::CEnvironmentThemePriorityStack>>	unknown	undefined	0		0	yes	accepted									
-006b7290	PushBack_CElement12_006b6840_006b7290	_global	unknown	undefined	0		0	yes	accepted									
+006b7290	push_back	CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>	unknown	undefined	0		0	yes	accepted									
 006b7310	PeekWindDirection	CEnvironment	__thiscall	C3DVector const &	1	CEnvironment *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CEnvironment_PeekWindDirection_006b7310.cpp
 006b7320	PeekWindSpeed	CEnvironment	__thiscall	float	1	CEnvironment *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CEnvironment_PeekWindSpeed_006b7320.cpp
 006b7330	PeekSunVector	CEnvironment	__thiscall	C3DVector const &	1	CEnvironment *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CEnvironment_PeekSunVector_006b7330.cpp
@@ -24244,7 +24244,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0081aed0	TransferBinaryIn	CSkeletalMorphs	__thiscall	void	2	CSkeletalMorphs *,CMemoryDataInputStream *	1	yes	accepted									
 0081b0a0	GetAllMorphsOfType	CTextureMorphs	__thiscall	bool	3	CTextureMorphs *,EHeroMorphType,vector<CTextureMorphEntry,std::allocator<CTextureMorphEntry>_> *	1	yes	accepted									
 0081b160	GetAllMorphsOfType	CParticleMorphs	__thiscall	bool	3	CParticleMorphs *,EHeroMorphType,vector<CParticleMorphs::CEntry,std::allocator<CParticleMorphs::CEntry>_> *	1	yes	accepted									
-0081b220	Insert	CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >	unknown	undefined	0		0	yes	accepted									
+0081b220	Add	CSkeletalMorphs	unknown	undefined	0		0	yes	accepted									
 0081b2a0	AddEntry	CVectorMap_Morph20	__thiscall	void	2	CTextureMorphs *,CTextureMorphEntry *	1	yes	accepted									
 0081b300	TransferBinaryIn	CExpressionSet	__thiscall	void	2	CExpressionSet *,CMemoryDataInputStream *	1	yes	accepted									
 0081b490	Add	CParticleMorphs	__fastcall	void	3	CDebugSphere *,CDebugSphere *,CDebugSphere *	1	yes	accepted									
@@ -25977,7 +25977,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0086c950	_Sort_heap	std	__fastcall	void	3	pair<long,CRandomAppearanceMorph::CSkeletalMorph> *,pair<long,CRandomAppearanceMorph::CSkeletalMorph> *,CKeyPairCompareLess<long,CRandomAppearanceMorph::CSkeletalMorph>	1	yes	accepted									
 0086ca20	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 0086cb30	_M_insert_overflow	std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>>>	unknown	undefined	0		0	yes	accepted									
-0086cc50	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
+0086cc50	_M_insert_overflow	std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >	unknown	undefined	0		0	yes	accepted									
 0086cd70	_M_fill_insert	std::vector	unknown	undefined	0		0	yes	accepted									
 0086ceb0	_M_fill_insert	std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>>>	unknown	undefined	0		0	yes	accepted									
 0086cff0	FinalInsertionSort_SElement12_0086cff0	_global	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>	1	yes	accepted									
@@ -25993,7 +25993,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0086d5a0	__copy_backward	std	__fastcall	CQuestObjectiveDesc *	4	CQuestObjectiveDesc *,CQuestObjectiveDesc *,CQuestObjectiveDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0086d5e0	CopyBackward_SPairWithVectorMap18_0086d5e0	_global	__fastcall	CEntry *	4	CEntry *,CEntry *,CEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0086d6c0	Insert	CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >	unknown	undefined	0		0	yes	accepted									
-0086d740	Insert	CVectorMap	unknown	undefined	0		0	yes	accepted									
+0086d740	Insert	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>	unknown	undefined	0		0	yes	accepted									
 0086d7d0	push_back	std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph, std::allocator<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph>>	unknown	undefined	0		0	yes	accepted									
 0086d870	UninitCopy_PairVectorMapRecord_0086d870	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0086d8c0	__uninitialized_fill_n	std	__thiscall	__uint64 *	4	vector<unsigned___int64,std::allocator<unsigned___int64>_> *,__uint64 *,uint,__uint64 *	1	yes	accepted									
@@ -34844,7 +34844,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e16e0	`scalar deleting destructor'	CRenderManager2D	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CLandscapeBackgroundPatch_vectordeletingdestructor_009e16e0.cpp
 009e1750	_M_insert_overflow	std::vector<CQuickDrawTriInfo>	unknown	undefined	0		0	yes	accepted									
 009e1850	`scalar deleting destructor'	CVertexShaderConstantLayoutEmpty	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CLandscapeBackgroundPatch_vectordeletingdestructor_009e1850.cpp
-009e1870	PushBack_CElement60_009de890_009e1870	_global	unknown	undefined	0		0	yes	accepted									
+009e1870	push_back	std::vector<CQuickDrawTriInfo>	unknown	undefined	0		0	yes	accepted									
 009e18b0	GFStringToFloat	_global	__fastcall	float	1	char *	1	yes	accepted									
 009e1960	GFStringToInt	_global	__fastcall	long	1	char *	1	yes	accepted									
 009e19b0	GFStringToFloat	_global	unknown	undefined	0		0	yes	accepted									
@@ -37978,13 +37978,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a732b0	__insertion_sort	std	unknown	undefined	0		0	yes	accepted									
 00a73330	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00a733b0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
-00a734d0	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
+00a734d0	push_back	std::vector<std::pair<long, C3DMeshVolume> >	unknown	undefined	0		0	yes	accepted									
 00a73530	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
 00a735a0	Sort_SElement20_00a735a0	_global	unknown	undefined	0		0	yes	accepted									
 00a73600	sort<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>	std	unknown	undefined	0		0	yes	accepted									
 00a73770	Sort	CVectorMap<T_20_00a73770>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73770.cpp
 00a73790	Sort	CVectorMap<T_00a73790>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73790.cpp
-00a737b0	AddKeyedChunk	C3DAnimFile	__thiscall	undefined	2	C3DAnimFile *,CCountedPointer<C3DAnimFileRootChunk> *	0	yes	accepted									
+00a737b0	Insert	CVectorMap<long, C3DMeshVolume>	__thiscall	undefined	2	C3DAnimFile *,CCountedPointer<C3DAnimFileRootChunk> *	0	yes	accepted									
 00a73840	AddStringKeyedChunk	C3DAnimFile	__thiscall	undefined	2	C3DAnimFile *,CCountedPointer<C3DAnimFileRootChunk> *	0	yes	accepted									
 00a73910	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 00a73a00	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
@@ -38293,8 +38293,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a82210	list	std::list<T_0x8_00a82210>	unknown	undefined	0		0	yes	accepted									
 00a82230	~list	std::list<T_00a82230>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CActiveFile_OnReadFinished_00a82230.cpp
 00a82360	`scalar deleting destructor'	CNavConnectorNode	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CLandscapeBackgroundPatch_vectordeletingdestructor_00a82360.cpp
-00a82380	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-00a82480	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
+00a82380	_M_insert_overflow	std::vector<std::pair<unsigned __int64, bool> >	unknown	undefined	0		0	yes	accepted									
+00a82480	_M_insert_overflow	std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >	unknown	undefined	0		0	yes	accepted									
 00a82590	list	std::list	unknown	undefined	0		0	yes	accepted									
 00a825d0	pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
 00a82620	fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
@@ -38325,7 +38325,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a83600	sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DHelperPoint> *,pair<unsigned_long,C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
 00a83680	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 00a83770	Insert	CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool>>	unknown	undefined	0		0	yes	accepted									
-00a837e0	Insert	CVectorMap	unknown	undefined	0		0	yes	accepted									
+00a837e0	Insert	CVectorMap<unsigned __int64, CANavQuadTreeNode*>	unknown	undefined	0		0	yes	accepted									
 00a838f0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00a83a30	vector	std::vector<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>, std::allocator<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>>>	unknown	undefined	0		0	yes	accepted									
 00a83ab0	__introsort_loop<std::pair<unsigned __int64, bool> *, std::pair<unsigned __int64, bool>, int, CKeyPairCompareLess<unsigned __int64, bool>>	std	unknown	undefined	0		0	yes	accepted									

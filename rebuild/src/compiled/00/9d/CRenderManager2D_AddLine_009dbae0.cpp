@@ -1,5 +1,7 @@
 // CRenderManager2D::AddLine(const CTVertexRHWColSpecTex1& v0, const CTVertexRHWColSpecTex1& v1, long blend_mode, CTexture* texture) -- queue a world-overlay line: both vertices offset by the viewport's top-left corner and converted to viewport space (x and y to -1..1, rhw 1) on the line vertex list, then a Line record (window, blend mode, texture) on the line-record list, unless the viewport is offscreen
 // Leaf: ?AddLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x009E1750 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009DBAE0, length 557 bytes (`ret 10h`). Ego_r.pdb 0x00B2F4C0 / FableWin.pdb
 //   ?AddLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z (private).
 // Callees: CRenderManagerCore::GetCurrentAWindow() const 0x00A0AAA0 (Ego_r 0x00B74050; twice per converted coordinate and once for the

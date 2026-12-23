@@ -1,0 +1,7 @@
+# leaf ??$_M_allocate_and_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBU21@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@ABU10@@Z
+EQ	EQ	00673c60	b	pickany	53	53	n	n	??$__uninitialized_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z

@@ -1,5 +1,7 @@
 // CRenderManager2D::AddAlphaTri(const CTVertexRHWColSpecTex1& v0, const CTVertexRHWColSpecTex1& v1, const CTVertexRHWColSpecTex1& v2, long blend_mode, CTexture* texture) -- queue a world-overlay alpha triangle: the three vertices offset by the viewport's top-left corner and converted to viewport space on the alpha vertex list, then a triangle record (window, blend mode, texture, average depth) on the alpha record list, unless the viewport is offscreen
 // Leaf: ?AddAlphaTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x009E1750 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009DBD10, length 734 bytes (`ret 14h`). Ego_r.pdb 0x00B2F760 / FableWin.pdb
 //   ?AddAlphaTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z (private).
 // Callees: CRenderManagerCore::GetCurrentAWindow() const 0x00A0AAA0 (Ego_r 0x00B74050; twice per converted coordinate and once for the

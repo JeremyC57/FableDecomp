@@ -1,86 +1,61 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static int g_strings = 0, g_destroyed = 0;
-class CCharString { public:
-    char* m_pData;
-    CCharString(const char* s) { m_pData = (char*)std::malloc(std::strlen(s) + 1); std::strcpy(m_pData, s); ++g_strings; }
-    CCharString(const CCharString& o) { m_pData = (char*)std::malloc(std::strlen(o.m_pData) + 1); std::strcpy(m_pData, o.m_pData); ++g_strings; }
-    ~CCharString() { std::free(m_pData); --g_strings; }
+// Behaviour test for 0x00A737B0 CVectorMap<long, C3DMeshVolume>::Insert(key, value): the pair goes to the end, inside the spare room and through growth, the map is marked
+// and the temporary copies of the value are released.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// The string of the element: declared as retail has it, defined here with a count of the live ones.
+static int g_live = 0;
+class CCharString { public: void* PStringData; CCharString() : PStringData(0) { ++g_live; } CCharString(const CCharString& other); ~CCharString(); };
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_live; }
+CCharString::~CCharString() { --g_live; }
+struct CCPPointerInfo { long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };
+template <class T> class CCountedPointer { public: T* Data; CCPPointerInfo* Info; };
+class CContainmentVolume;
+class C3DMeshVolume { public: CCharString Name; CCountedPointer<CContainmentVolume> ConvexVolume; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
 };
-struct CCountedItem { void Destroy() { ++g_destroyed; } };
-struct SCountBlock {
-    long m_references;
-    void (CCountedItem::*m_pfnDestroy)();
-    CCountedItem* m_pItem;
+}
+template <class K, class V> class CKeyPairCompareLess { };
+template <class T> class CArray : public std::vector<T> { };
+template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public CArray<std::pair<K, V> > {
+public:
+    C Compare;                                  // +0x0C
+    bool Dirty;                                 // +0x0D
+    void Insert(const K& key, const V& value);
 };
-template <class T>
-class CCountedPointer { public:
-    T* m_pObject;
-    SCountBlock* m_pBlock;
-    CCountedPointer(T* o, SCountBlock* b) : m_pObject(o), m_pBlock(b) {}
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pBlock(other.m_pBlock)
-    {
-        if (m_pBlock) ++m_pBlock->m_references;
-    }
-    ~CCountedPointer()
-    {
-        if (m_pBlock) {
-            --m_pBlock->m_references;
-            if (m_pBlock->m_references == 0) {
-                (m_pBlock->m_pItem->*m_pBlock->m_pfnDestroy)();
-                delete m_pBlock;
-            }
-        }
-        m_pObject = 0;
-        m_pBlock = 0;
-    }
-};
-class C3DAnimFileRootChunk { public: int id; };
-struct SNamedChunk {
-    CCharString Name;
-    CCountedPointer<C3DAnimFileRootChunk> Chunk;
-    SNamedChunk(const CCharString& name, const CCountedPointer<C3DAnimFileRootChunk>& chunk) : Name(name), Chunk(chunk) {}
-};
-#include <new>
-struct SKeyedChunk {
-    long Key;
-    SNamedChunk Value;
-    SKeyedChunk(const long& key, const SNamedChunk& value) : Key(key), Value(value) {}
-};
-struct CVec {
-    SKeyedChunk* m_pFirst; SKeyedChunk* m_pLast; SKeyedChunk* m_pEnd;
-    CVec() { m_pFirst = (SKeyedChunk*)std::malloc(4 * sizeof(SKeyedChunk)); m_pLast = m_pFirst; m_pEnd = m_pFirst + 4; }
-    void push_back(const SKeyedChunk& r) { new (m_pLast) SKeyedChunk(r); ++m_pLast; }
-};
-class C3DAnimFile { public:
-    CVec m_Chunks; unsigned char m_flag0C; bool m_Changed;
-    void AddKeyedChunk(const long& key, const SNamedChunk& value)
-    {
-        m_Chunks.push_back(SKeyedChunk(key, value));
-        m_Changed = true;
-    }
-};
+typedef std::pair<long, C3DMeshVolume> Element;
+static CCPPointerInfo g_info = { 1, 0, 0 };
+static void Fill(Element* p, unsigned int v) { p->first = v; p->second.Name.PStringData = (void*)(v * 8); p->second.ConvexVolume.Data = (CContainmentVolume*)(v * 16); p->second.ConvexVolume.Info = &g_info; }
+static bool Is(const Element* p, unsigned int v) { return p->first == (long)v && p->second.Name.PStringData == (void*)(v * 8) && p->second.ConvexVolume.Data == (CContainmentVolume*)(v * 16) && p->second.ConvexVolume.Info == &g_info; }
+typedef CVectorMap<long, C3DMeshVolume> TMap;
+
 int main()
 {
-    CCountedItem item;
-    SCountBlock* block = new SCountBlock;
-    block->m_references = 1; block->m_pfnDestroy = &CCountedItem::Destroy; block->m_pItem = &item;
-    C3DAnimFileRootChunk root; root.id = 7;
-    {
-        C3DAnimFile f; f.m_Changed = false;
-        long key = 42;
-        SNamedChunk v(CCharString("bone"), CCountedPointer<C3DAnimFileRootChunk>(&root, block));
-        f.AddKeyedChunk(key, v);
-        SKeyedChunk& r = *f.m_Chunks.m_pFirst;
-        if (!f.m_Changed || f.m_Chunks.m_pLast - f.m_Chunks.m_pFirst != 1 || block->m_references != 2 || r.Key != 42 ||
-            std::strcmp(r.Value.Name.m_pData, "bone") != 0 || r.Value.Chunk.m_pObject != &root || g_strings != 2 || g_destroyed != 0) {
-            std::printf("00a737b0_TEST FAIL\n"); return 1;
-        }
-        r.~SKeyedChunk();
-        std::free(f.m_Chunks.m_pFirst);
+    TMap m;
+    Element* e = (Element*)calloc(1, sizeof(Element));
+    int i;
+    m._M_start = m._M_finish = (Element*)calloc(2, sizeof(Element));
+    m._M_end_of_storage = m._M_start + 2;
+    g_live = 1;                                 // the caller's string
+    for (i = 0; i < 5; ++i) {
+        Fill(e, 9 - i);
+        m.Dirty = false;
+        m.Insert(e->first, e->second);
+        if (!m.Dirty) { printf("FAIL dirty %d\n", i); return 1; }
+        if (m._M_finish - m._M_start != i + 1) { printf("FAIL size %d\n", i); return 1; }
+        if (g_live != i + 2 || g_info.RefCount != i + 2) { printf("FAIL copies %d\n", i); return 1; }
     }
-    if (g_destroyed != 1 || g_strings != 0) { std::printf("00a737b0_TEST FAIL\n"); return 1; }
-    std::printf("00a737b0_TEST PASS\n");
+    for (i = 0; i < 5; ++i) if (!Is(m._M_start + i, 9 - i)) { printf("FAIL entry %d\n", i); return 1; }
+    printf("00a737b0_TEST PASS\n");
     return 0;
 }

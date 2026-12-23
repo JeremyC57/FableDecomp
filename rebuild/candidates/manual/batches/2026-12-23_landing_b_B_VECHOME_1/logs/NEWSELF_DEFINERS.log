@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 33459 landed candidate objects
+orphan check: preprocessor cache 34085 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33459 hits (626 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBU21@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1Coin@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Add2DLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ?Add@CSkeletalMorphs@@QAEXKABVCEntry@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddAlphaTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Insert@?$CVectorMap@JVC3DMeshVolume@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@@QAEXABJABVC3DMeshVolume@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Insert@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXABKABVCEntry@CSkeletalMorphs@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEXABKABVCTextureMorph@CRandomAppearanceMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_fill_insert@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@IABV34@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@IAEXPAU?$pair@_KPAVCANavQuadTreeNode@@@2@ABU32@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@IAEXPAU?$pair@_K_N@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXPAVCQuickDrawTriInfo@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@JVC3DMeshVolume@@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEXABVCQuickDrawTriInfo@@@Z: 0 landed objects define or reference it, 0 not cleared

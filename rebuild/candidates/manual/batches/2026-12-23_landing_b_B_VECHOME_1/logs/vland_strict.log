@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00674d80   RELOCATION_MATCH PASS   __copy
+0086bfb0   RELOCATION_MATCH PASS   TransferBinaryIn
+009db810   RELOCATION_MATCH PASS   AddTri
+009dc030   RELOCATION_MATCH PASS   Add2DTri
+00a734d0   RELOCATION_MATCH PASS   push_back
+00a82380   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  00674d80 RELOCATION_MATCH std::??$__copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  0086bfb0 RELOCATION_MATCH CRandomAppearanceMorph::?TransferBinaryIn@CRandomAppearanceMorph@@QAEXAAVCMemoryDataInputStream@@@Z
+  009db810 RELOCATION_MATCH CRenderManager2D::?AddTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+  009dc030 RELOCATION_MATCH CRenderManager2D::?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+  00a734d0 RELOCATION_MATCH std::vector<std::pair<long, C3DMeshVolume> >::?push_back@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@JVC3DMeshVolume@@@2@@Z
+  00a82380 RELOCATION_MATCH std::vector<std::pair<unsigned __int64, bool> >::?_M_insert_overflow@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@IAEXPAU?$pair@_K_N@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+006b7290   WARN RELOC_NAME: ??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z -> 006b6840 labelled 'std::vector::vector'
+006b7290   RELOCATION_MATCH PASS   push_back
+0086e5c0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z -> 0086d870 labelled '_global::UninitCopy_PairVectorMapRecord_0086d870'
+0086e5c0   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@ABV34@ABU__false_type@2@I_N@Z -> 0086e3b0 labelled 'STL::Vector24_vector24::InsertGrow_0086e3b0'
+0086e5c0   RELOCATION_MATCH PASS   _M_fill_insert
+009dbae0   RELOCATION_MATCH PASS   AddLine
+009dc2c0   RELOCATION_MATCH PASS   Add2DLine
+00a79930   RELOCATION_MATCH PASS   CNavSwitchableLeafNode
+00a82480   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  006b7290 RELOCATION_MATCH CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z
+  0086e5c0 RELOCATION_MATCH std::vector<CRandomAppearanceMorph::CBodyPartMesh>::?_M_fill_insert@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@IABV34@@Z
+  009dbae0 RELOCATION_MATCH CRenderManager2D::?AddLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z
+  009dc2c0 RELOCATION_MATCH CRenderManager2D::?Add2DLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z
+  00a79930 RELOCATION_MATCH CNavSwitchableLeafNode::??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00a82480 RELOCATION_MATCH std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >::?_M_insert_overflow@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@IAEXPAU?$pair@_KPAVCANavQuadTreeNode@@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+0075bb00   RELOCATION_MATCH PASS   _M_fill_insert
+009db700   RELOCATION_MATCH PASS   AddText
+009dbd10   RELOCATION_MATCH PASS   AddAlphaTri
+009e1870   RELOCATION_MATCH PASS   push_back
+00a79a30   RELOCATION_MATCH PASS   CNavSwitchableLeafNode
+
+WINS: 5
+  0075bb00 RELOCATION_MATCH std::vector<C3DVector>::?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z
+  009db700 RELOCATION_MATCH CRenderManager2D::?AddText@CRenderManager2D@@AAEXABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z
+  009dbd10 RELOCATION_MATCH CRenderManager2D::?AddAlphaTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+  009e1870 RELOCATION_MATCH std::vector<CQuickDrawTriInfo>::?push_back@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEXABVCQuickDrawTriInfo@@@Z
+  00a79a30 RELOCATION_MATCH CNavSwitchableLeafNode::??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z

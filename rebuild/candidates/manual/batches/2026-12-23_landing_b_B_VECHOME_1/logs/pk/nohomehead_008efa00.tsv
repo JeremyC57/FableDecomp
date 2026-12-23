@@ -1,0 +1,12 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@W4ENullDef@@@Z
+??0C3DVector@@QAE@MMM@Z
+??0SScalarTag@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1Coin@@QAE@XZ
+??4?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QBEPBVCTavernGameCoinBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QBEPBVCTavernGameCoinBaseDef@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?push_back@CCoinVector@@QAEXABVCoin@@@Z

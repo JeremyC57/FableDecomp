@@ -166483,9 +166483,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e1870'
-        Module = '_global'
+        Module = 'std::vector<CQuickDrawTriInfo>'
         Source = '00/9e/global_PushBackCElement60009de890009e1870_009e1870.cpp'
         TestSource = '00/9e/global_PushBackCElement60009de890009e1870_009e1870_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009e1870_TEST PASS'
     }
     [pscustomobject]@{
@@ -166528,7 +166529,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b7290'
-        Module = '_global'
+        Module = 'CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>'
         Source = '00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp'
         TestSource = '00/6b/global_PushBackCElement12006b6840006b7290_006b7290_test.cpp'
         PassPattern = '006b7290_TEST PASS'
@@ -221570,9 +221571,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a737b0'
-        Module = 'C3DAnimFile'
+        Module = 'CVectorMap<long, C3DMeshVolume>'
         Source = '00/a7/C3DAnimFile_AddKeyedChunk_00a737b0.cpp'
         TestSource = '00/a7/C3DAnimFile_AddKeyedChunk_00a737b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a737b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -248489,6 +248491,7 @@ $catalog = @(
         Module = 'CNavSwitchableLeafNode'
         Source = '00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp'
         TestSource = '00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a79930_TEST PASS'
     }
     [pscustomobject]@{
@@ -251335,6 +251338,7 @@ $catalog = @(
         Module = 'CNavSwitchableLeafNode'
         Source = '00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp'
         TestSource = '00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a79a30_TEST PASS'
     }
     [pscustomobject]@{
@@ -258854,6 +258858,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_AddText_009db700.cpp'
         TestSource = '00/9d/CRenderManager2D_AddText_009db700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009db700_TEST PASS'
     }
     [pscustomobject]@{
@@ -263400,6 +263405,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_Add2DLine_009dc2c0.cpp'
         TestSource = '00/9d/CRenderManager2D_Add2DLine_009dc2c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009dc2c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -271164,6 +271170,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_AddTri_009db810.cpp'
         TestSource = '00/9d/CRenderManager2D_AddTri_009db810_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009db810_TEST PASS'
     }
     [pscustomobject]@{
@@ -271171,6 +271178,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_AddLine_009dbae0.cpp'
         TestSource = '00/9d/CRenderManager2D_AddLine_009dbae0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009dbae0_TEST PASS'
     }
     [pscustomobject]@{
@@ -271178,6 +271186,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_AddAlphaTri_009dbd10.cpp'
         TestSource = '00/9d/CRenderManager2D_AddAlphaTri_009dbd10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009dbd10_TEST PASS'
     }
     [pscustomobject]@{
@@ -271185,6 +271194,7 @@ $catalog = @(
         Module = 'CRenderManager2D'
         Source = '00/9d/CRenderManager2D_Add2DTri_009dc030.cpp'
         TestSource = '00/9d/CRenderManager2D_Add2DTri_009dc030_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009dc030_TEST PASS'
     }
     [pscustomobject]@{
@@ -275947,6 +275957,7 @@ $catalog = @(
         Module = 'std::vector<CRandomAppearanceMorph::CBodyPartMesh>'
         Source = '00/86/stdvectorCRandomAppearanceMorphCBodyPartMesh_Mfillinsert_0086e5c0.cpp'
         TestSource = '00/86/stdvectorCRandomAppearanceMorphCBodyPartMesh_Mfillinsert_0086e5c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086e5c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276647,6 +276658,7 @@ $catalog = @(
         Module = 'std::vector<CQuickDrawTriInfo>'
         Source = '00/9e/STLvectorCQuickDrawTriInfo_Minsertoverflow_009e1750.cpp'
         TestSource = '00/9e/STLvectorCQuickDrawTriInfo_Minsertoverflow_009e1750_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009e1750_TEST PASS'
     }
     [pscustomobject]@{
@@ -292941,6 +292953,7 @@ $catalog = @(
         Module = 'std::vector<pair<unsigned long, CTextureMorph> >'
         Source = '00/67/stdvectorpairunsignedlongCTextureMorph_Mallocateandcopy_00673f90.cpp'
         TestSource = '00/67/stdvectorpairunsignedlongCTextureMorph_Mallocateandcopy_00673f90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00673f90_TEST PASS'
     }
     [pscustomobject]@{
@@ -292955,6 +292968,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/67/std_copy_00674d80.cpp'
         TestSource = '00/67/std_copy_00674d80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00674d80_TEST PASS'
     }
     [pscustomobject]@{
@@ -296127,9 +296141,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081b220'
-        Module = 'CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >'
+        Module = 'CSkeletalMorphs'
         Source = '00/81/CVectorMapunsignedlongCSkeletalMorphsCEntryCKeyPairCompareLessunsignedlongCSkele_Insert_0081b220.cpp'
         TestSource = '00/81/CVectorMapunsignedlongCSkeletalMorphsCEntryCKeyPairCompareLessunsignedlongCSkele_Insert_0081b220_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0081b220_TEST PASS'
     }
     [pscustomobject]@{
@@ -297544,6 +297559,7 @@ $catalog = @(
         Module = 'CRandomAppearanceMorph'
         Source = '00/86/CRandomAppearanceMorph_AddSkeletalMorph_0086bb60.cpp'
         TestSource = '00/86/CRandomAppearanceMorph_AddSkeletalMorph_0086bb60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086bb60_TEST PASS'
     }
     [pscustomobject]@{
@@ -297551,6 +297567,7 @@ $catalog = @(
         Module = 'CRandomAppearanceMorph'
         Source = '00/86/CRandomAppearanceMorph_AddTextureToTextureMorph_0086bc10.cpp'
         TestSource = '00/86/CRandomAppearanceMorph_AddTextureToTextureMorph_0086bc10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086bc10_TEST PASS'
     }
     [pscustomobject]@{
@@ -297569,16 +297586,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086cc50'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >'
         Source = '00/86/STLvector_Minsertoverflow_0086cc50.cpp'
         TestSource = '00/86/STLvector_Minsertoverflow_0086cc50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086cc50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0086d740'
-        Module = 'CVectorMap'
+        Module = 'CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>'
         Source = '00/86/CVectorMap_Insert_0086d740.cpp'
         TestSource = '00/86/CVectorMap_Insert_0086d740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086d740_TEST PASS'
     }
     [pscustomobject]@{
@@ -302717,9 +302736,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a734d0'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<long, C3DMeshVolume> >'
         Source = '00/a7/STLvector_pushback_00a734d0.cpp'
         TestSource = '00/a7/STLvector_pushback_00a734d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a734d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -303006,9 +303026,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a837e0'
-        Module = 'CVectorMap'
+        Module = 'CVectorMap<unsigned __int64, CANavQuadTreeNode*>'
         Source = '00/a8/CVectorMap_Insert_00a837e0.cpp'
         TestSource = '00/a8/CVectorMap_Insert_00a837e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a837e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -314858,6 +314879,7 @@ $catalog = @(
         Module = 'CVectorMap'
         Source = '00/a8/CVectorMap_Insert_00a83770.cpp'
         TestSource = '00/a8/CVectorMap_Insert_00a83770_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a83770_TEST PASS'
     }
     [pscustomobject]@{
@@ -339227,6 +339249,7 @@ $catalog = @(
         Module = 'std::vector<CRandomAppearanceMorph::CBodyPartMesh>'
         Source = '00/67/stdvectorCRandomAppearanceMorphCBodyPartMesh_operator_006755e0.cpp'
         TestSource = '00/67/stdvectorCRandomAppearanceMorphCBodyPartMesh_operator_006755e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006755e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -339619,6 +339642,7 @@ $catalog = @(
         Module = 'std::vector<C3DVector>'
         Source = '00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp'
         TestSource = '00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0075bb00_TEST PASS'
     }
     [pscustomobject]@{
@@ -339899,6 +339923,7 @@ $catalog = @(
         Module = 'CVectorMap<unsigned long, CSkeletalMorphs::CEntry, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry> >'
         Source = '00/81/CVectorMapunsignedlongCSkeletalMorphsCEntryCKeyPairCompareLessunsignedlongCSkele_Insert_0081d8a0.cpp'
         TestSource = '00/81/CVectorMapunsignedlongCSkeletalMorphsCEntryCKeyPairCompareLessunsignedlongCSkele_Insert_0081d8a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0081d8a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -340067,6 +340092,7 @@ $catalog = @(
         Module = 'CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >'
         Source = '00/86/CVectorMapunsignedlongCRandomAppearanceMorphCTextureMorphCKeyPairCompareLessunsi_Insert_0086d6c0.cpp'
         TestSource = '00/86/CVectorMapunsignedlongCRandomAppearanceMorphCTextureMorphCKeyPairCompareLessunsi_Insert_0086d6c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086d6c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -351955,16 +351981,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a82380'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<unsigned __int64, bool> >'
         Source = '00/a8/stdvector_Minsertoverflow_00a82380.cpp'
         TestSource = '00/a8/stdvector_Minsertoverflow_00a82380_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a82380_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a82480'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >'
         Source = '00/a8/stdvector_Minsertoverflow_00a82480.cpp'
         TestSource = '00/a8/stdvector_Minsertoverflow_00a82480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a82480_TEST PASS'
     }
     [pscustomobject]@{
@@ -394137,6 +394165,7 @@ $catalog = @(
         Module = 'CRandomAppearanceMorph'
         Source = '00/86/CRandomAppearanceMorph_TransferBinaryIn_0086bfb0.cpp'
         TestSource = '00/86/CRandomAppearanceMorph_TransferBinaryIn_0086bfb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0086bfb0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	59446c98e10b657c28c0930d215e30e94498247d	59446c98e10b657c28c0930d215e30e94498247d	same
+relocs	2	2	same
+  reloc	+15	type 20	??0CQuickDrawTriInfo@@QAE@ABV0@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@IAEXPAVCQuickDrawTriInfo@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

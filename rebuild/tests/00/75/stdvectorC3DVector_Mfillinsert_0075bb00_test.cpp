@@ -1,46 +1,63 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-// Behaviour model of STLport vector::_M_fill_insert (in-place arms; the overflow arm is a callee).
-struct E { int v; E(int x) : v(x) { } E(const E& o) : v(o.v) { } E& operator=(const E& o) { v = o.v; return *this; } };
-struct V { E* s; E* f; E* e; int overflow; };
-static void fill_insert(V& vec, E* pos, unsigned int n, const E& x)
-{
-    if (n == 0) return;
-    if ((unsigned int)(vec.e - vec.f) >= n) {
-        E x_copy = x;
-        unsigned int after = (unsigned int)(vec.f - pos);
-        E* old_finish = vec.f;
-        if (after > n) {
-            E* d = vec.f; for (E* p = vec.f - n; p != vec.f; ++p, ++d) new (d) E(*p);
-            vec.f += n;
-            E* r = old_finish; for (E* p = old_finish - n; p != pos; ) *--r = *--p;
-            for (E* p = pos; p != pos + n; ++p) *p = x_copy;
-        } else {
-            E* d = vec.f; for (unsigned int k = n - after; k > 0; --k, ++d) new (d) E(x_copy);
-            vec.f += n - after;
-            d = vec.f; for (E* p = pos; p != old_finish; ++p, ++d) new (d) E(*p);
-            vec.f += after;
-            for (E* p = pos; p != old_finish; ++p) *p = x_copy;
-        }
-    } else
-        ++vec.overflow;
+// Behaviour test for 0x0075BB00 std::vector<C3DVector>::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0, x inside the vector,
+// and growth when there is no room.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+class C3DVector { public: float X, Y, Z; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+};
 }
+typedef C3DVector Element;
+static void Fill(Element* p, unsigned int v) { p->X = (float)v; p->Y = (float)(v * 3); p->Z = (float)(v * 5); }
+static bool Is(const Element* p, unsigned int v) { return p->X == (float)v && p->Y == (float)(v * 3) && p->Z == (float)(v * 5); }
+
+class CTestVector : public std::vector<Element> {
+public:
+    void FillInsert(int pos, unsigned int n, const Element& x) { _M_fill_insert(_M_start + pos, n, x); }
+};
+
+// size elements 1, 2, 3 .. in a block with room for cap, then n copies of 99 (or of element inside) before element pos
+static bool Run(int size, int cap, int pos, unsigned int n, int inside)
+{
+    CTestVector v;
+    int i;
+    v._M_start = (Element*)malloc(cap * sizeof(Element));
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_start + cap;
+    memset(v._M_start, 0, cap * sizeof(Element));
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Element* one = (Element*)calloc(1, sizeof(Element));
+    Fill(one, 99);
+    Element* block = v._M_start;
+    v.FillInsert(pos, n, inside < 0 ? *one : v._M_start[inside]);
+    const unsigned int x = inside < 0 ? 99 : inside + 1;
+    if (size + (int)n > cap ? !(v._M_end_of_storage - v._M_start == 2 * size) : v._M_start != block || v._M_end_of_storage != block + cap) return false;
+    if (v._M_finish - v._M_start != size + (int)n) return false;
+    for (i = 0; i < v._M_finish - v._M_start; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? x : i - (int)n + 1)) return false;
+    return true;
+}
+
 int main()
 {
-    E* buf = (E*)std::malloc(10 * sizeof(E));
-    V vec; vec.s = buf; vec.f = buf + 4; vec.e = buf + 10; vec.overflow = 0;
-    for (int i = 0; i < 4; ++i) new (buf + i) E(i + 1);          // 1 2 3 4
-    fill_insert(vec, buf + 1, 2, E(9));                           // 1 9 9 2 3 4  (after = 3 > 2)
-    static const int a[6] = { 1, 9, 9, 2, 3, 4 };
-    for (int i = 0; i < 6; ++i) if (buf[i].v != a[i]) { std::printf("0075bb00_TEST FAIL\n"); return 1; }
-    fill_insert(vec, buf + 5, 3, E(7));                           // 1 9 9 2 3 7 7 7 4 (after = 1 <= 3)
-    static const int b[9] = { 1, 9, 9, 2, 3, 7, 7, 7, 4 };
-    if (vec.f - vec.s != 9) { std::printf("0075bb00_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 9; ++i) if (buf[i].v != b[i]) { std::printf("0075bb00_TEST FAIL\n"); return 1; }
-    fill_insert(vec, buf, 0, E(5));                               // n == 0: nothing
-    fill_insert(vec, buf, 2, E(5));                               // room for 1 only: overflow arm
-    if (vec.overflow != 1 || vec.f - vec.s != 9) { std::printf("0075bb00_TEST FAIL\n"); return 1; }
-    std::printf("0075bb00_TEST PASS\n");
+    if (!Run(6, 12, 1, 2, -1)) { printf("FAIL two before a long tail\n"); return 1; }
+    if (!Run(6, 12, 5, 4, -1)) { printf("FAIL four before a short tail\n"); return 1; }
+    if (!Run(6, 12, 6, 3, -1)) { printf("FAIL three at the end\n"); return 1; }
+    if (!Run(6, 12, 1, 2, 4)) { printf("FAIL an element of the vector\n"); return 1; }
+    if (!Run(6, 12, 3, 0, -1)) { printf("FAIL none\n"); return 1; }
+    if (!Run(4, 5, 2, 3, -1)) { printf("FAIL no room\n"); return 1; }
+    printf("0075bb00_TEST PASS\n");
     return 0;
 }

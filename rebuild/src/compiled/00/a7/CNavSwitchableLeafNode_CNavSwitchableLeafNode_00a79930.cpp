@@ -1,5 +1,7 @@
 // CNavSwitchableLeafNode::CNavSwitchableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, unsigned char preferability, const vector<unsigned __int64>& uniqueIDs) -- build a switchable leaf node from the generator: the navigable leaf part (inline), blocked by default, every switch unique id added to the open-id map as closed, no region, the map sorted
 // Leaf: ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Compiled with /Gr, as its unit: the emitted vector member 0x00A82380 takes its helpers' first two arguments in ecx and edx.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A79930, 255 bytes (+ int3 padding), `ret 14h`.
 // NF76 port (2026-11-17): on the shared headers with the sibling file ctor 0x00A79A30's macro block (CANAVQUADTREENODE /
 //   CNAVNAVIGABLELEAFNODE / CNAVSWITCHABLELEAFNODE retail branches, STLP_VECTOR + OVERFLOW_OUTOFLINE, STLP_SORT_FASTCALL, the CVectorMap

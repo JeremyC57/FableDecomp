@@ -23,7 +23,13 @@ public:
  // the ??_G and CCountedPointer<CRandomAppearanceMorph>::DeleteData 0x00676720). Declaration only; not with ..._FULL_TYPES_PASS22.
  ~CRandomAppearanceMorph();                                       // 0x00675B10
 #endif
- class CTextureMorph { public: unsigned long NewTexture; unsigned long GroupID; };
+ class CTextureMorph { public:
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_ADD
+  // Opt-in of the Add members below: Ego_r.pdb / FableWin.pdb ??0CTextureMorph@CRandomAppearanceMorph@@QAE@KK@Z and ..@XZ, inline in retail.
+  CTextureMorph() {}
+  CTextureMorph(unsigned long new_texture,unsigned long group_id):NewTexture(new_texture),GroupID(group_id) {}
+#endif
+  unsigned long NewTexture; unsigned long GroupID; };
  typedef CVectorMap<unsigned long,CTextureMorph> TTextureMorphMap;
  class CBodyPartMesh { public:
 #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_TRANSFERBINARYIN
@@ -37,6 +43,10 @@ public:
   // Opt-in (chunk Q7, row 0x0086BFB0): Ego_r.pdb ??0CSkeletalMorph@CRandomAppearanceMorph@@QAE@XZ, inline in retail (the resize default
   // pair zeroes GroupID, sets Name to -1 and clears AllowVariation, 0x0086C29C..0x0086C2A8).
   CSkeletalMorph():GroupID(0),AllowVariation(false){}
+#endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_ADD
+  // Ego_r.pdb / FableWin.pdb ??0CSkeletalMorph@CRandomAppearanceMorph@@QAE@JABVCCharString@@_N@Z, inline in retail (0x0086BB7A..0x0086BB8B).
+  CSkeletalMorph(long group_id,const CCharString& name,bool allow_variation):GroupID(group_id),Name(name),AllowVariation(allow_variation) {}
 #endif
   long GroupID; CDefString Name; bool AllowVariation; };
  class CMorphSet {
@@ -65,12 +75,22 @@ public:
  // Declaration only: no layout change.
  void GetRandomMorphSet(unsigned long& seed,CMorphSet& morph_set,bool ignore_head) const;            // 0x0086BF70
 #endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_ADD
+ // Opt-in (rows 0x0086BB60, 0x0086BC10, 0x0086BC90, 0x0086BCC0, 0x0086BD20): the Add members, Ego_r.pdb and FableWin.pdb. Declarations only.
+ void AddSkeletalMorph(unsigned long group_id,const CCharString& name,bool allow_variation);         // 0x0086BB60
+ void AddTextureMorphToAll(unsigned long original_texture,unsigned long new_texture);                // 0x0086BC90
+ void AddTextureMorphToBodyPart(unsigned long body_part,unsigned long original_texture,unsigned long new_texture,unsigned long group_id); // 0x0086BCC0
+ void AddTextureMorphToMesh(unsigned long mesh_index,unsigned long original_texture,unsigned long new_texture,unsigned long group_id);    // 0x0086BD20
+#endif
 protected:
  CArray<CArray<CBodyPartMesh> > BodyParts;
  CArray<TTextureMorphMap> BodyPartTextureMorphs;
  CVectorMap<long,CSkeletalMorph> SkeletalMorphs;
  TTextureMorphMap GeneralTextureMorphs;
  unsigned long MaxTextureGroupID;
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_ADD
+ void AddTextureToTextureMorph(TTextureMorphMap& texture_morphs,long original_texture,const CTextureMorph& morph);                       // 0x0086BC10
+#endif
  void GetRandomBodyParts(unsigned long&,CMorphSet&,bool) const;
 #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_SKELETAL
  // Opt-in (chunk Q15, row 0x0086B9D0): Ego_r.pdb ?GetRandomSkeletalMorph@CRandomAppearanceMorph@@IBEXAAKAAVCMorphSet@1@@Z and

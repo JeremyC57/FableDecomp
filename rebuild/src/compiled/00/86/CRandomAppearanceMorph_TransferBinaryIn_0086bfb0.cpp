@@ -1,5 +1,6 @@
 // CRandomAppearanceMorph::TransferBinaryIn(CMemoryDataInputStream& stream) -- read the body-part count; for each body part resize its mesh array to the stored count and read every mesh's index, priority and texture-morph map; read each body part's texture-morph map; resize the skeletal-morph map to the stored count and read every entry's key, group, name and variation flag (marking the map sorted); then read the general texture-morph map and the highest texture group id
 // Leaf: ?TransferBinaryIn@CRandomAppearanceMorph@@QAEXAAVCMemoryDataInputStream@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0086BFB0, 1305 bytes (int3 padded to 1312), `ret 4`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<CBodyPartMesh>::erase 0x0086E150 / _M_fill_insert
 //   0x0086E5C0, vector<pair<long, CSkeletalMorph> >::erase 0x0086C720 / _M_fill_insert 0x0086CD70,
@@ -17,6 +18,8 @@
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #include "engine/CMemoryDataInputStream.h"
 #define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN                    // the assignment of the elements' maps is a call, not a copy of the words
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_CVECTORMAP_SETDIRTY

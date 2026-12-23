@@ -1,0 +1,7 @@
+selection	2	2	same
+size	114	114	same
+value	0	0	same
+bytes	29c62a42f4b34b669e70c8cc8aaa3076abaa0ee3	29c62a42f4b34b669e70c8cc8aaa3076abaa0ee3	same
+relocs	1	1	same
+  reloc	+61	type 20	?_M_insert_overflow@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

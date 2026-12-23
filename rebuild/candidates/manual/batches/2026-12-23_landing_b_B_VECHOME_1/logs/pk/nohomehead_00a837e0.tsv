@@ -1,0 +1,5 @@
+??$_Construct@U?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@@std@@YAXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@ABU10@@Z
+??0?$pair@_KPAVCANavQuadTreeNode@@@std@@QAE@ABU01@@Z
+??0?$pair@_KPAVCANavQuadTreeNode@@@std@@QAE@AB_KABQAVCANavQuadTreeNode@@@Z
+??0__false_type@std@@QAE@XZ
+?push_back@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@QAEXABU?$pair@_KPAVCANavQuadTreeNode@@@2@@Z

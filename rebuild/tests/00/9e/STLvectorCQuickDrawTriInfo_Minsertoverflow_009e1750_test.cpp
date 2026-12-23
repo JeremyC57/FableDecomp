@@ -1,51 +1,80 @@
-// 009e1750 std::vector<CQuickDrawTriInfo>::_M_insert_overflow
-// Flags: /O2 /Oy /W3 
-// Leaf: _M_insert_overflow
+// Behaviour test for 0x009E1750 std::vector<CQuickDrawTriInfo>::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x
+// and (unless atEnd) the tail go into it, the old block is freed.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
 #include <stdlib.h>
-#include <new>
-#include "engine/CTexture.h"
-namespace QuickDraw {
-// Layout: retail vector has start/finish/storage at +0,+4,+8; 60-byte objects use the landed copy constructor 009de890.
-struct C2DBoxF{float TLX,TLY,BRX,BRY;};
-struct CWideStringData;struct CWideString{CWideStringData*Object;};
-// Layout: PDB CQuickDrawTriInfo60: Line/IsText bits0/1; Window+4, String+20, active CTexture+24, union+32, StringZ+40, StringScale+44, StringFlags+48, Colour+52, PFont+56.
-struct CQuickDrawTriInfo {unsigned char Line:1;unsigned char IsText:1;C2DBoxF Window;CWideString String;::CTexture UploadedTexture;unsigned PositionOrIndices[2];float StringZ,StringScale;unsigned StringFlags;unsigned char Colour[4];void*PFont;CQuickDrawTriInfo();CQuickDrawTriInfo(const CQuickDrawTriInfo&);~CQuickDrawTriInfo();};
-struct __false_type {__false_type(){}};
-template<class Tag>__declspec(noinline) CQuickDrawTriInfo* __fastcall uninitialized_copy(CQuickDrawTriInfo*a,CQuickDrawTriInfo*b,CQuickDrawTriInfo*c,const Tag&){while(a!=b){if(c)new(c)CQuickDrawTriInfo(*a);++a;++c;}return c;}
-template<class T>inline const T&max(const T&a,const T&b){return a<b?b:a;}
+#include <string.h>
+
+// The three landed functions of an element that growth calls: its copy constructor 0x009DE890 and, for its string at +0x14 and its texture
+// at +0x18, the string's destructor and CTexture::Uninitialise 0x009F9F70. They count here.
+class CWideString { public: void* PStringData; ~CWideString(); };
+class CTexture { public: unsigned long W[2]; void Uninitialise(); };
+class CQuickDrawTriInfo { public: unsigned long W[15]; CQuickDrawTriInfo(const CQuickDrawTriInfo& other); };
 namespace std {
-template<class T>struct vector {T*_M_start,*_M_finish,*_M_end_of_storage;
- void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned,bool);
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
-template<class T>void vector<T>::_M_insert_overflow(T*pos,const T&v,const __false_type&,unsigned n,bool atEnd){
- unsigned old=_M_finish-_M_start;unsigned capacity=old+max(old,n);
- T*buffer=capacity?(T*)malloc(capacity*sizeof(T)):0;
- T*out=buffer;
- for(T*p=_M_start;p!=pos;++p,++out)if(out)new(out)T(*p);
- if(n==1){if(out)new(out)T(v);++out;}
- else for(unsigned count=n;count>0;--count,++out)if(out)new(out)T(v);
- if(!atEnd)out=uninitialized_copy(pos,_M_finish,out,__false_type());
- _M_clear();_M_start=buffer;_M_finish=out;_M_end_of_storage=buffer+capacity;
 }
-template struct vector<CQuickDrawTriInfo>;
-}
+typedef CQuickDrawTriInfo Element;
+static int g_copies = 0;
+static int g_strings = 0;
+static int g_textures = 0;
+CWideString::~CWideString() { if ((unsigned long)PStringData % 16 == 5) ++g_strings; }
+void CTexture::Uninitialise() { if (W[0] % 16 == 6) ++g_textures; }
+CQuickDrawTriInfo::CQuickDrawTriInfo(const CQuickDrawTriInfo& other) { ++g_copies; for (int i = 0; i < 15; ++i) W[i] = other.W[i]; }
+static void Fill(Element* p, unsigned int v) { for (int i = 0; i < 15; ++i) p->W[i] = v * 16 + i; }
+static bool Is(const Element* p, unsigned int v) { for (int i = 0; i < 15; ++i) if (p->W[i] != v * 16 + i) return false; return true; }
+
+static int g_hook = 0;                          // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
+};
+
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static double old[8 * sizeof(Element) / 8];
+    static double one[sizeof(Element) / 8 + 1];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = g_copies = g_strings = g_textures = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    if (g_copies != (atEnd ? pos : size) + (int)n || g_strings != size || g_textures != size) return false;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
 }
 
-#include <stdio.h>
-#include <assert.h>
-#include <string.h>
-struct IDirect3DTexture9{virtual int QueryInterface()=0;virtual unsigned AddRef()=0;virtual unsigned Release()=0;};
-struct Texture:IDirect3DTexture9{unsigned refs;Texture():refs(1){}int QueryInterface(){return 0;}unsigned AddRef(){return ++refs;}unsigned Release(){return --refs;}};
-namespace QuickDraw {
-// Fixture storage follows retail wide string16-byte data, refs+12 and free-owned text.
-struct CWideStringData{unsigned short*text,*finish,*storage;int refs;};
-CQuickDrawTriInfo::CQuickDrawTriInfo(){Line=0;IsText=0;memset(&Window,0,sizeof(Window));String.Object=0;memset(&UploadedTexture,0,sizeof(UploadedTexture));memset(PositionOrIndices,0,sizeof(PositionOrIndices));StringZ=0;StringScale=0;StringFlags=0;memset(Colour,0,sizeof(Colour));PFont=0;}
-CQuickDrawTriInfo::CQuickDrawTriInfo(const CQuickDrawTriInfo&r){Line=r.Line;IsText=r.IsText;Window=r.Window;String=r.String;if(String.Object)++String.Object->refs;UploadedTexture=r.UploadedTexture;if(UploadedTexture.PD3DTexture)UploadedTexture.PD3DTexture->AddRef();PositionOrIndices[0]=r.PositionOrIndices[0];PositionOrIndices[1]=r.PositionOrIndices[1];StringZ=r.StringZ;StringScale=r.StringScale;StringFlags=r.StringFlags;memcpy(Colour,r.Colour,4);PFont=r.PFont;}
-CQuickDrawTriInfo::~CQuickDrawTriInfo(){if(String.Object&&--String.Object->refs<=0){free(String.Object->text);delete String.Object;}if(UploadedTexture.PD3DTexture)UploadedTexture.PD3DTexture->Release();}
-namespace std {template<>void vector<CQuickDrawTriInfo>::_M_clear(){for(CQuickDrawTriInfo*p=_M_start;p!=_M_finish;++p)p->~CQuickDrawTriInfo();free(_M_start);}}
+int main()
+{
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("009e1750_TEST PASS\n");
+    return 0;
 }
-int main(){using namespace QuickDraw;Texture texture;QuickDraw::std::vector<CQuickDrawTriInfo>v;memset(&v,0,sizeof(v));CQuickDrawTriInfo seed;seed.Line=1;seed.IsText=1;seed.PositionOrIndices[0]=17;seed.String.Object=new CWideStringData;seed.String.Object->refs=1;seed.String.Object->text=(unsigned short*)malloc(4*sizeof(unsigned short));seed.String.Object->finish=seed.String.Object->text+1;seed.String.Object->storage=seed.String.Object->text+4;seed.String.Object->text[0]=65;seed.String.Object->text[1]=0;seed.UploadedTexture.PD3DTexture=&texture;texture.AddRef();__false_type tag;
-v._M_insert_overflow(v._M_start,seed,tag,1,false);assert(v._M_finish-v._M_start==1&&v._M_start[0].PositionOrIndices[0]==17&&seed.String.Object->refs==2&&texture.refs==3);
-v._M_insert_overflow(v._M_start,seed,tag,2,false);assert(v._M_finish-v._M_start==3&&v._M_start[2].Line&&v._M_start[2].IsText&&seed.String.Object->refs==4&&texture.refs==5);
-v._M_insert_overflow(v._M_finish,seed,tag,0,true);assert(v._M_finish-v._M_start==3&&seed.String.Object->refs==4);
-v._M_insert_overflow(v._M_finish,seed,tag,1,true);assert(v._M_finish-v._M_start==4&&seed.String.Object->refs==5);v._M_clear();assert(seed.String.Object->refs==1&&texture.refs==2);puts("009e1750_TEST PASS");return 0;}

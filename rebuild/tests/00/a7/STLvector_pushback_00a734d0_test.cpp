@@ -1,47 +1,52 @@
-// Behaviour test for 0x00A734D0 std::vector::push_back: room -> copy-construct at the finish and advance it (the counted
-// pointer's reference count goes up); full -> the overflow path gets (finish, x, tag, 1, true).
-#include <cstdio>
-#include <new>
+// Behaviour test for 0x00A734D0 std::vector<std::pair<long, C3DMeshVolume> >::push_back(x): a copy at the end, inside the spare room and through growth; the string and
+// the counted pointer are copied, and growth releases the old ones.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-struct SCount { long refs; };
-struct SRec {
-    long key; const char* name; void* object; SCount* count;
-    SRec() : key(0), name(0), object(0), count(0) { }
-    SRec(const SRec& o) : key(o.key), name(o.name), object(o.object), count(o.count) { if (count) ++count->refs; }
+// The string of the element: declared as retail has it, defined here with a count of the live ones.
+static int g_live = 0;
+class CCharString { public: void* PStringData; CCharString() : PStringData(0) { ++g_live; } CCharString(const CCharString& other); ~CCharString(); };
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_live; }
+CCharString::~CCharString() { --g_live; }
+struct CCPPointerInfo { long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };
+template <class T> class CCountedPointer { public: T* Data; CCPPointerInfo* Info; };
+class CContainmentVolume;
+class C3DMeshVolume { public: CCharString Name; CCountedPointer<CContainmentVolume> ConvexVolume; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    void push_back(const _Tp& x);
 };
-struct SVec {
-    SRec* start; SRec* finish; SRec* end;
-    int overflowCalls; SRec* overflowPos; unsigned int overflowFill; bool overflowAtEnd;
-    void InsertOverflow(SRec* pos, const SRec&, unsigned int fill, bool atend)
-    { ++overflowCalls; overflowPos = pos; overflowFill = fill; overflowAtEnd = atend; }
-    void push_back(const SRec& x)
-    {
-        if (finish != end) {
-            if (finish) new (finish) SRec(x);
-            ++finish;
-        }
-        else
-            InsertOverflow(finish, x, 1, true);
-    }
-};
-
+}
+typedef std::pair<long, C3DMeshVolume> Element;
+static CCPPointerInfo g_info = { 1, 0, 0 };
+static void Fill(Element* p, unsigned int v) { p->first = v; p->second.Name.PStringData = (void*)(v * 8); p->second.ConvexVolume.Data = (CContainmentVolume*)(v * 16); p->second.ConvexVolume.Info = &g_info; }
+static bool Is(const Element* p, unsigned int v) { return p->first == (long)v && p->second.Name.PStringData == (void*)(v * 8) && p->second.ConvexVolume.Data == (CContainmentVolume*)(v * 16) && p->second.ConvexVolume.Info == &g_info; }
 
 int main()
 {
-    SRec storage[2];
-    SVec v; v.start = storage; v.finish = storage; v.end = storage + 2;
-    v.overflowCalls = 0; v.overflowPos = 0; v.overflowFill = 0; v.overflowAtEnd = false;
-    SCount c; c.refs = 1;
-    SRec r; r.key = 7; r.name = "n"; r.object = &c; r.count = &c;
-    v.push_back(r);
-    v.push_back(r);
-    if (v.finish != storage + 2 || storage[1].key != 7 || storage[0].count != &c || c.refs != 3 || v.overflowCalls != 0) {
-        std::printf("00a734d0_TEST FAIL\n"); return 1;
-    }
-    v.push_back(r);
-    if (v.overflowCalls != 1 || v.overflowPos != storage + 2 || v.overflowFill != 1 || !v.overflowAtEnd || c.refs != 3) {
-        std::printf("00a734d0_TEST FAIL\n"); return 1;
-    }
-    std::printf("00a734d0_TEST PASS\n");
+    Element* block = (Element*)calloc(2, sizeof(Element));
+    std::vector<Element> v;
+    Element* one = (Element*)calloc(1, sizeof(Element));
+    v._M_start = v._M_finish = block;
+    v._M_end_of_storage = block + 2;
+    Fill(one, 5);
+    v.push_back(*one);
+    Fill(one, 6);
+    v.push_back(*one);
+    if (v._M_start != block || v._M_finish != block + 2 || !Is(block, 5) || !Is(block + 1, 6) || g_live != 2 || g_info.RefCount != 3) { printf("FAIL spare room\n"); return 1; }
+    Fill(one, 7);
+    v.push_back(*one);
+    if (v._M_finish - v._M_start != 3 || v._M_end_of_storage - v._M_start != 4 || g_live != 3 || g_info.RefCount != 4) { printf("FAIL growth\n"); return 1; }
+    for (int i = 0; i < 3; ++i) if (!Is(v._M_start + i, i + 5)) { printf("FAIL element %d\n", i); return 1; }
+    printf("00a734d0_TEST PASS\n");
     return 0;
 }

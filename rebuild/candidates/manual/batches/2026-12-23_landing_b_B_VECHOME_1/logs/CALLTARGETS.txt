@@ -1,0 +1,16 @@
+stand-in 006755e0 -> 00674fa0 ??$__uninitialized_copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12 | home self ?__uninitialized_copy@std@@YIPAUCBodyPartMesh@FableCopy_00674fa0@@PBU2
+stand-in 006755e0 -> 00674fa0 ??$__uninitialized_copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12 | home self ?__uninitialized_copy@std@@YIPAUCBodyPartMesh@FableCopy_00674fa0@@PBU2
+stand-in 006b7290 -> 006b6840 ??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z | home self ??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@
+stand-in 007fdb10 -> 0049c6f0 ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$R | home self ?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@
+stand-in 007fdb10 -> 0049c700 ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AV | home self ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBox
+stand-in 0086bb60 -> 009d5060 ??0CDefString@@QAE@ABVCCharString@@@Z | home self ?SetString@CDefString@@QAEXABVCCharString@@@Z
+stand-in 0086bc10 -> 0086dd20 ??$sort@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKe | home self ?Sort_SElement12_0086dd20@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 0086bfb0 -> 0086deb0 ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C | home self ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C
+stand-in 0086bfb0 -> 0086deb0 ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C | home self ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C
+stand-in 0086bfb0 -> 0086deb0 ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C | home self ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$C
+stand-in 0086e5c0 -> 0086d870 ??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12 | home self ?UninitCopy_PairVectorMapRecord_0086d870@@YIPAUSVectorMapRecord24@@PBU
+stand-in 0086e5c0 -> 0086d5e0 ??$__copy_backward@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@st | home self ?CopyBackward_SPairWithVectorMap18_0086d5e0@@YIPAUSPairWithVectorMap18
+stand-in 0086e5c0 -> 0086d870 ??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12 | home self ?UninitCopy_PairVectorMapRecord_0086d870@@YIPAUSVectorMapRecord24@@PBU
+stand-in 0086e5c0 -> 0086e3b0 ?_M_insert_overflow@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V? | home self ?InsertGrow@?$Vector_0086e3b0@UElement_0086e3b0@@@@QAEXPAUElement_0086
+stand-in 00a79a30 -> 00a772d0 ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCN | home self ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionLis
+CALLTARGETS B_VECHOME_1: 245 references, 0 BAD, 0 BAD VALUE, 15 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

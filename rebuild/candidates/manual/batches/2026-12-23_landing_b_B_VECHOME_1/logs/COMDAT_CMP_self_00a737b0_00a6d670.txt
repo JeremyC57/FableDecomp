@@ -1,0 +1,10 @@
+selection	2	2	same
+size	138	138	same
+value	0	0	same
+bytes	3b70eded592f8be6c8ab8e1bb73a57e8d5dc0a1f	3b70eded592f8be6c8ab8e1bb73a57e8d5dc0a1f	same
+relocs	4	4	same
+  reloc	+1b	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+3b	type 20	?push_back@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@JVC3DMeshVolume@@@2@@Z
+  reloc	+5e	type 20	??3@YAXPAX@Z
+  reloc	+7a	type 20	??1CCharString@@QAE@XZ
+IDENTICAL
