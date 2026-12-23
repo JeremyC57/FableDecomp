@@ -7,6 +7,8 @@ S=os.environ['S'];k=sys.argv[1];K=os.environ['KITS']+'/'+k;SD=open(os.environ['L
 R=open(K+'/rows.txt').read().split();cl=re.findall(r'CLASH\t0x(\w{8}) .*? v 0x(\w{8}) \(\w+\): (\S+) \[(.*?)\]',SD);kn={}
 ok=['Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.',
  'Shown by the text of each line; where it names no source, by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).']
+st=[l for l in SD.splitlines() if l.startswith('CLASH') and '(strong)' in l.split(':')[0]]
+if st: print('\n'.join(st)); sys.exit('STOP: %d landed rows define a home of the kit STRONGLY: such a row comes into the kit, or the home goes out (main, 2026-12-23); no list is written'%len(st))
 DF={(m[1].lower(),m[2].lower()) for l in SD.splitlines() for m in [re.match(r'\w+\t0x(\w{8}) .*? v 0x(\w{8}) ',l)] if m and ('DIFFERENT' in l or l.startswith('CLASH'))}   # what step 6b reads as differing now
 bad=0
 SH={}   # own evidence: KEEP/HOME_2/SHOWN.tsv (home row shown), used where RS4 has no complete proof
@@ -18,7 +20,7 @@ for h in R:
         if (h,a) not in DF: continue      # equal by now: the kit gave the home its landed names
         t=H.kind(r);v=H.cov.get((h,a,r['function']))
         if t not in 'ac' and (h,a) not in SH: bad+=1;print('NOT SHOWN',h,a,t)
-        w=SH[h,a] if t not in 'ac' and (h,a) in SH else 'same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
+        w=SH[h,a] if (h,a) in SH else 'same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
         kn[h,a]=(r['function'],w); ok.append('- home 0x%s %s: 0x%s, %s; %s'%(h.upper(),r['function'],a.upper(),'used '+r['used_in_the_object'] if r['used_in_the_object']!='no' else 'not used in its object',w))
 for m in re.finditer(r'^\w+\t0x(\w{8}) .*? v 0x(\w{8}) \(\w+\): (\S+) \[(.*DIFFERENT.*)\]',SD,re.M):      # copies step 6b sees and RS4 does not list
     h,a=m[1].lower(),m[2].lower()

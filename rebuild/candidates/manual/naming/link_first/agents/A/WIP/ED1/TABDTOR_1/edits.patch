@@ -125,22 +125,28 @@ index c1f73fcd15..d91086e91a 100644
  
  CTCActionUseBase::CTCActionUseBase(CThing& owner)
 diff --git a/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp b/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp
-index 93e063859d..3c74fbd9bd 100644
+index 93e063859d..d0f463fbe1 100644
 --- a/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp
-@@ -10,25 +10,41 @@
+@@ -10,25 +10,45 @@
  //   (RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@).
  // Layout: Ego_r.pdb CTCCreatureItemLevitationNymph::PTarget at retail +0x28 (Ego_r.pdb +0x30: the base's list is 12 bytes there); the members before it have trivial constructors. CTCBase and the
  //   intelligent pointers are modelled locally as the landed TC constructors do (engine/CTCBase.h has no constructor), Review at landing.
+-#pragma optimize("s", on)
 +#define FABLE_RETAIL_CTCBASE
 +#include "engine/CTCBase.h"
 +class CCharString; enum ETCInterfaceType;
- #pragma optimize("s", on)
  class CThing;
- class C2DVector { public: float X, Y; };                  // 8 bytes, trivial
+-class C2DVector { public: float X, Y; };                  // 8 bytes, trivial
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
  #include "engine/CIntelligentPointer.h"
 -class CTCBase {                                            // retail 0x0C bytes
++// Fidelity: scaffolding, not retail: declared before the size pragma, so the deleting destructor of this pointer class gets the speed form of its home 0x0048A4F0.
++template <> inline CIntelligentPointer<const CThing>::~CIntelligentPointer() { }
++template <> inline CIntelligentPointer<const CThing>::CIntelligentPointer() { }
++FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<const CThing>) == 8);
++#pragma optimize("s", on)
++class C2DVector { public: float X, Y; };                  // 8 bytes, trivial
 +class CTCCreatureItemLevitationBase : public CTCBase {
 +// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
  public:
@@ -2271,10 +2277,10 @@ index 093238a46c..1175090b43 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8c50.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8c50.cpp
-index ddd2d14efd..90e959cb1c 100644
+index ddd2d14efd..f7a6c0eb5e 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8c50.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8c50.cpp
-@@ -2,9 +2,38 @@
+@@ -2,9 +2,39 @@
  // Leaf: ??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@AAVCThingCreatureBase@@0@Z
  // Identity: proven; own RTTI 01287A4C and both PDB two-creature-reference constructor; base00858030(Creature&,long,constCSoundPair&), PEnemy donor300->retail276, actual tracked-pointer ctor00A01B10/SetPItem00A01B90 and vtable0123E7D8.
  // Layout: generated headers flatten real CBaseClass/CBaseObject/action inheritance and tracked-pointer API; exact original base chain and combat276/PEnemy8 view retained. CThing tags supply reference and pointer conversions only, no fields or object size used. No shared CSoundPair header.
@@ -2295,6 +2301,7 @@ index ddd2d14efd..90e959cb1c 100644
 +#define FABLE_RETAIL_CTHINGCREATUREBASE
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // its deleting destructor in the size form of 0x004D6915
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
@@ -2697,10 +2704,10 @@ index cc4e0cfe7d..be05d0a98e 100644
  CCreatureActionBase* CCreatureAction_PutDownTankard::Clone()const{return new CCreatureAction_PutDownTankard(*this);}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_009572a0.cpp b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_009572a0.cpp
-index aa0bd1521e..cbb1fcc1b1 100644
+index aa0bd1521e..e6a808da12 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_009572a0.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_009572a0.cpp
-@@ -2,9 +2,39 @@
+@@ -2,9 +2,40 @@
  // Leaf: ??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z
  // Identity: proven; own RTTI 01294CD4 and both PDB two-creature-reference constructor; base00858030(Creature&,long,constCSoundPair&), PEnemy donor300->retail276, actual tracked-pointer ctor00A01B10/SetPItem00A01B90 and vtable0123E7D8.
  // Layout: generated headers flatten real CBaseClass/CBaseObject/action inheritance and tracked-pointer API; exact original base chain and combat276/PEnemy8 view retained. CThing tags supply reference and pointer conversions only, no fields or object size used. No shared CSoundPair header.
@@ -2721,6 +2728,7 @@ index aa0bd1521e..cbb1fcc1b1 100644
 +#define FABLE_RETAIL_CTHINGCREATUREBASE
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // its deleting destructor in the size form of 0x004D6915
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
@@ -2748,10 +2756,10 @@ index aa0bd1521e..cbb1fcc1b1 100644
 +public:CIntelligentPointer<CThingCreatureBase> PEnemy;CCreatureAction_BriarRoseForcePush(CThingCreatureBase&,CThingCreatureBase&);};
 +CCreatureAction_BriarRoseForcePush::CCreatureAction_BriarRoseForcePush(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,250,CSoundPair()),PEnemy(&enemy){}
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957210.cpp b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957210.cpp
-index f55b87e6ea..1886c3078e 100644
+index f55b87e6ea..294d65153e 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957210.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957210.cpp
-@@ -2,9 +2,39 @@
+@@ -2,9 +2,40 @@
  // Leaf: ??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@AAVCThingCreatureBase@@0@Z
  // Identity: proven; own RTTI 01294B8C and both PDB two-creature-reference constructor; base00858030(Creature&,long,constCSoundPair&), PEnemy donor300->retail276, actual tracked-pointer ctor00A01B10/SetPItem00A01B90 and vtable0123E7D8.
  // Layout: generated headers flatten real CBaseClass/CBaseObject/action inheritance and tracked-pointer API; exact original base chain and combat276/PEnemy8 view retained. CThing tags supply reference and pointer conversions only, no fields or object size used. No shared CSoundPair header.
@@ -2772,6 +2780,7 @@ index f55b87e6ea..1886c3078e 100644
 +#define FABLE_RETAIL_CTHINGCREATUREBASE
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // its deleting destructor in the size form of 0x004D6915
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
