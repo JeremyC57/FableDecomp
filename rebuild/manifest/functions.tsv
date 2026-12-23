@@ -15851,7 +15851,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00697b10	SetRightStickLookAroundVector	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,C2DVector *	1	yes	accepted									
 00697b60	Forward_OnEngineSurveyLMBHeld_via0x98_00697b60	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00697b60.cpp
 00697b70	SetGameScriptedCameraMode	CGameCameraManager	__thiscall	void	3	CGameCameraManager *,CCountedPointer<NCameraModes::CScriptModuleBase>,bool	1	yes	accepted									
-00697c10	AssignTarget_00697c10	CGameCameraManager	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+00697c10	SetMainThing	CGameCameraManager	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 00697c60	UpdateCleanupFlags	CGameCameraManager	__thiscall	void	1	CMapInfo *	1	yes	accepted									
 00697cc0	UpdateRightStickLookAround	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00697e20	SetCameraMode	_global	__thiscall	void	2	CGameCameraManager *,CCountedPointer<NCameraModes::CBase>	1	yes	accepted									

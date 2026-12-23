@@ -21,6 +21,9 @@ class CEventHitBy:public CEventHitBase {public:CEventHitBy(const CHitParameters&
 class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);
  static EEventType FABLE_FASTCALL StatGetType(){return (EEventType)27;}
  virtual EEventType GetType()const;
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
+ virtual bool IsFlourish()const;   // slot 5, 0x00812310 (FableWin.pdb; row 0x00811830 stores the class table 0x012723F0)
+#endif
 private:EHeroAbility Ability;bool Aggressive;};
 #else
 class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);private:EHeroAbility Ability;bool Aggressive;};

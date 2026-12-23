@@ -1,0 +1,12 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCHeroAbilityDef@@@@QBEPBVCHeroAbilityDef@@XZ
+??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QBEPBVCHeroAbilityDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ

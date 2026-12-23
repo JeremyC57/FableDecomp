@@ -1,0 +1,17 @@
+# leaf ?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CIsFreeLogPile@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Dconst_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Econst_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9const_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0const_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$IsThingOfType@VCThingObject@@@@YA_NPBVCThing@@@Z
+EQ	EQ	00916b10	b	pickany	177	177	n	y	??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AUconst_iterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AUconst_iterator@12@XZ
+NEQ	NEQ	00916f30	a,b	pickany	137	137	y	y	??$GetPBestThing@VCIsFreeLogPile@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeLogPile@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z

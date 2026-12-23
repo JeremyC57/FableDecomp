@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	005f89f2	split_fixable	->	agree_pdb	1	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+MOVE	00697c10	rtti_identified	->	agree_pdb	1	?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

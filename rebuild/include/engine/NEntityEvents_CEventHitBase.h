@@ -107,6 +107,15 @@ public:
 // 0x01272344 (agentFAM03 proof, re-verified by agentFAM05); spelling from the Ego_r / FableWin name sets.
     virtual bool IsFlourish() const;                     // slot 5, 0x00810EF0
 #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME
+    // Add-only opt-in (row 0x00811830): the class's own GetLifeTime, ?GetLifeTime@CEventHitBase@NEntityEvents@@UBEJXZ in both PDBs, slot 3 of the class
+    // table 0x01272344. Declaration only. It takes slot 3 where CEventBase declares its five virtual functions in order (FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26).
+    virtual long GetLifeTime() const;                    // 0x00810E50
+#endif
+#if defined(FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH) && !defined(FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3)
+    // Add-only opt-in (row 0x00811830): the declaration of IsFlourish without the CEventBase of the opt-in above; both PDBs. Declaration only.
+    virtual bool IsFlourish() const;                     // slot 5, 0x00810EF0
+#endif
     CCountedPointer<CHitParameters> PHitParams;          // +0x08
 };
 } // namespace NEntityEvents

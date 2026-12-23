@@ -19,6 +19,7 @@
 // bitset<274> +0x20, Components CVectorMap +0x44, Dead bit 0 of +0x91 (Ego_r +0xA1 minus 0x10: bitset, CVectorMap, list).
 // Getter identities (Ego_r.pdb donor order = retail order 0x008FCF40..0x008FD010): Terminate 0x008FCF40, PeekWorld
 // 0x008FCFA0, GetWorld 0x008FCFC0, GetPWorldSeed 0x008FCFD0, PeekThingSearchTools 0x008FD000, IsStopping 0x008FD010.
+// Pick-any: ?IsIncludedInThingScans@CThing@@QBE_NXZ (home 0x0048BC40) is unused here; the copy is byte for byte that of the landed row 0x00916F30.
 #include "engine/CAIBrain.h"                           // Creature +0x18
 class CCharStringData;
 class CCharString {
@@ -35,7 +36,7 @@ public:
 class CClass : public CBaseObject { };
 class CThing : public CClass {
 public:
-    unsigned char _pad04[0x14];
+    unsigned char _pad08[0x10];                         // after the 8-byte CBaseObject
     unsigned __int64 UID;                               // +0x18
     unsigned long UsingComponents[9];                   // +0x20 bitset<274>
     unsigned char Components[0x10];                     // +0x44 CVectorMap<ETCInterfaceType, CTCBase*, ...>

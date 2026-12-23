@@ -1,0 +1,3 @@
+00917050 pk debt (EXTRA_RULES 2026-11-24): ?IsIncludedInThingScans@CThing@@QBE_NXZ @ 0048bc40 object-identical to landed 00916f30's copy
+009170b0 pk debt (EXTRA_RULES 2026-11-24): ?IsIncludedInThingScans@CThing@@QBE_NXZ @ 0048bc40 object-identical to landed 00916f30's copy
+009652c0 pk debt (EXTRA_RULES 2026-11-24): ?IsIncludedInThingScans@CThing@@QBE_NXZ @ 0048bc40 object-identical to landed 00916f30's copy

@@ -1,0 +1,9 @@
+005f89f2 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+008111f0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+00811830 no-home debt copy changed: ??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+00917050 debt copy changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_b_B_HEROABILITY_1/pk/debtcmp)
+00917050 no-home debt copy changed: ??$IsThingOfType@VCThingObject@@@@YA_NPBVCThing@@@Z
+009170b0 debt copy changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_b_B_HEROABILITY_1/pk/debtcmp)
+009170b0 no-home debt copy changed: ??$IsThingOfType@VCThingObject@@@@YA_NPBVCThing@@@Z
+009652c0 debt copy changed: ?IsIncludedInThingScans@CThing@@QBE_NXZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_b_B_HEROABILITY_1/pk/debtcmp)
+009652c0 no-home debt copy changed: ??$IsThingOfType@$$CBVCThingMarker@@@@YA_NPBVCThing@@@Z
