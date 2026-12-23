@@ -1,0 +1,80 @@
+row	own_function_name	compiled	leaf	tabs	copies	verdict	why	respell	sha
+00a98ab0	?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			af1c533e2825
+00a999b0	??0C3DAnimFileLoader@@QAE@XZ	yes	equal	right (1)		proven			ab825e0e029e
+00a9a7c0	??1C3DAnimFileBoneMaskChunk@@UAE@XZ	yes	equal	right (1)		proven			c34011abe288
+00a9a8c0	?CreateNewInstance@C3DMeshFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			adc1c738f052
+00a9d330	??1CMirroredTextureHighlightsChunk@@UAE@XZ	yes	equal	right (1)		proven			7f38cc57d4c1
+00a9d360	??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			6c95085abf26
+00aa4530	?CreateNewInstance@C3DAnimFileXAllocationSizeChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			97841b3f0408
+00aa46b0	?CreateNewInstance@C3DAnimFileXSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			19c84097e11b
+00aa4710	??0C3DAnimFileXLoader@@QAE@XZ	yes	equal	right (2)		proven			bc805845ffc6
+00aa49f0	??_GC3DAnimFileXSequenceChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			8345cc35a8b4
+00aa59c0	?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	proven, copy differs			501ea4bf8756
+00aa5a60	?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			c3835b005851
+00aa5b30	?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	proven, copy differs			766c0413cd44
+00aa7250	??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			ff78b43d4f4b
+00aa72a0	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			d62b6a10899f
+00aa7590	??0CChunkedFileChunk_Retail@@QAE@PBD@Z	yes	equal	right (1)	??_GCChunkedFileChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CChunkedFileChunk_Retail@@QAE@PBD@Z -> ??0CChunkedFileChunk@@IAE@PBD@Z	381d179e167c
+00aa76d0	??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z -> ??0CChunkedFileRawDataChunk@@QAE@PBD@Z	624544845d41
+00aa7850	?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ -> ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ (PDB)	69021e9de600
+00aa8360	??0CChunkedFileSuperChunk@@IAE@PBD@Z	yes	equal	right (2)		proven			41094f2b119a
+00aa83b0	??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??1CChunkedFileChunk@@UAE@XZ	proven, copy differs, with respell		own function: ??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z -> ??0CChunkedFileSuperChunk@@QAE@ABUSChunkInfo@@@Z	4389d988caf9
+00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CChunkedFileSuperChunk_Retail@@UAE@XZ -> ??1CChunkedFileSuperChunk@@UAE@XZ	b4046997d1b7
+00aa8d50	??_GCChunkedFileChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			7c3f4c11a11b
+00aa8d80	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			e3992b983d52
+00aa9650	??0C3DMeshFileHelpersChunk@@QAE@XZ	yes	equal	right (1)		proven			02e9c00ec7cc
+00aa9670	?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			182abfa6aa4d
+00aa9b20	??0C3DMeshFileHelperPointChunk@@QAE@XZ	yes	equal	right (1)		proven			68b7e8f26eaf
+00aa9da0	?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			74f95c42b149
+00aa9e10	??0C3DMeshFileDummyObjectChunk@@QAE@XZ	yes	equal	right (2)		proven			b9839872c8c0
+00aaaa10	??0C3DMeshFileConvexVolumeChunk@@QAE@XZ	yes	equal	right (1)		proven			2d80d6e566b4
+00aae090	??0C3DAnimFileHelpersChunk@@QAE@XZ	yes	equal	right (1)		proven			17a751471fbc
+00aae0b0	?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			799626a08b8e
+00aae170	??0C3DAnimFileTimingEventChunk@@QAE@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z	proven, copy differs			ccc891e4c97b
+00aae250	?CreateNewInstance@C3DAnimFileTimingEventChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z	proven, copy differs			9e3183b657b5
+00aae2a0	??0C3DAnimFileMovementVectorChunk@@QAE@XZ	yes	equal	right (1)		proven			4a21cb842252
+00aae400	?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			eebb14b1e663
+00aaf730	??0C3DAnimFileSequenceChunk@@QAE@XZ	yes	equal	right (1)		proven			6a628e8646f3
+00aaf7a0	?CreateNewInstance@C3DAnimFileSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			8ec323369c6e
+00ab0020	??0C3DAnimFileObjectChunk@@QAE@XZ	yes	equal	right (1)	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z	proven, copy differs			0955a0974257
+00ab00c0	?CreateNewInstance@C3DAnimFileObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z	proven, copy differs			52e75c0bcce1
+00ab0700	??0C3DAnimFileBoneMaskChunk@@QAE@XZ	yes	equal	right (1)		proven			c5abf967fa53
+00ab0730	?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			8722d04a4702
+00ab0b50	??_GC3DAnimFileBoneMaskChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			5bd0a947a059
+00ab9a70	??0C3DMeshFileSubMeshChunk@@QAE@XZ	yes	equal	right (1)		proven			e1178cf6a4d5
+00ab9bb0	??0C3DMeshFileTransformationChunk@@QAE@ABVCMatrix3x4@@@Z	yes	equal	right (1)		proven			6c6284595754
+00ab9be0	??0C3DMeshFileTransformationChunk@@QAE@XZ	yes	equal	right (1)		proven			456d86a4384f
+00ab9d50	??0C3DMeshFileBoneChunk@@QAE@JABVCMatrix3x4@@@Z	yes	equal	right (1)		proven			ae421c690261
+00ab9da0	??0C3DMeshFileBoneChunk@@QAE@XZ	yes	equal	right (1)		proven			07a39b6104a1
+00abc470	??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ	yes	equal	right (1)		proven			88a56889b9af
+00abc4a0	??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ	yes	equal	right (1)		proven			b5dd26eb4e9f
+00abc500	?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			205886d04de9
+00abc560	??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ	yes	equal	right (1)		proven			3eb80ffba794
+00abc590	??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ	yes	equal	right (1)		proven			672b8db38cea
+00abc5f0	?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			b9fade4422a3
+00abc650	??0C3DMeshFileGroupChunk@@QAE@XZ	yes	equal	right (1)		proven			67e57bfdced5
+00abc680	??1C3DMeshFileGroupChunk@@UAE@XZ	yes	equal	right (1)		proven			4ac4a36a985b
+00abc780	??0C3DMeshFileVerticesChunk@@QAE@XZ	yes	equal	right (1)		proven			968e24d357a8
+00abc7b0	??1C3DMeshFileVerticesChunk@@UAE@XZ	yes	equal	right (1)		proven			5f0fb9327f2a
+00abc800	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			dbd81ddad875
+00abc860	??0C3DMeshFileTrianglesChunk@@QAE@XZ	yes	equal	right (1)		proven			baa9c1209931
+00abc890	??1C3DMeshFileTrianglesChunk@@UAE@XZ	yes	equal	right (1)		proven			ab628411c26a
+00abc8e0	?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			14041cca9ca5
+00abd080	??0C3DMeshFilePrimitiveChunk@@QAE@XZ	yes	equal	right (1)		proven			389430285333
+00abd0d0	?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			f78495c128d7
+00abecb0	??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			08369d3d6b98
+00abecf0	??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z	yes	equal	right (2)		proven			114596626f9f
+00abedd0	??_GC3DMeshFileGroupChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			6f71c3875856
+00abee10	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			a8d3c8da1f81
+00abee50	??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			9789520bb997
+00abfb90	??0C3DMeshFileMaterialListChunk@@QAE@XZ	yes	equal	right (1)		proven			4001b4cff413
+00abfbb0	?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			15e805685f25
+00ac02b0	??0C3DMeshFileMaterialExtChunk@@QAE@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileMaterialExtChunk@@UAEPAXI@Z	proven, copy differs			94051200bdfc
+00ac03b0	?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			0dcaff977e4e
+00ac0ab0	??0C3DMeshFileMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			e8b062406932
+00ac29c0	?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven, with respell		own function: ?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ -> ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ (PDB)	b394ad9a6dde
+00ac4fe0	?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CBaseClassNonCopyable@@MAE@XZ ??_GCBaseClassNonCopyable@@MAEPAXI@Z	proven, copy differs			dcde1cf0fb11
+00ac5190	??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			1fe3bb8ed98f
+00ac56f0	??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			3bf5c3726f7f
+00ac66a0	??0C3DMeshFileClothChunk@@QAE@XZ	yes	equal	right (1)		proven			d57ec6413283
+00ac66e0	?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			46195dabce94
