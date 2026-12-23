@@ -90,11 +90,6 @@ row	kind	address	old	new	note
 009edfe0	test		00/9e/global_Consval_009edfe0_test.cpp	unchanged	PASS
 009edfe0	call	0129c3e4	??_7CGenericVar@FableCons_009edfe0@@6B@	??_7CGenericVar@@6B@	evidence Ego_d; self of target: none
 009edfe0	call	0099ec30	??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
-009ee180	self	009ee180	?_Cons_val@FableCons_009ee180@@YIXPAUCConsoleCommandLine@1@ABU21@@Z	??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z	evidence none (STLport form)
-009ee180	source		00/9e/global_Consval_009ee180.cpp	<plans>/src4/009ee180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-009ee180	test		00/9e/global_Consval_009ee180_test.cpp	unchanged	PASS
-009ee180	call	0129c400	??_7CConsoleCommandLine@FableCons_009ee180@@6B@	??_7CConsoleCommandLine@@6B@	evidence Ego_d; self of target: none
-009ee180	call	0099ec30	??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
 00a31e70	self	00a31e70	?_Cons_val@FableCons_00a31e70@@YIXPAUC3DGeneratorObject@1@ABU21@@Z	??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z	evidence none (STLport form)
 00a31e70	source		00/a3/global_Consval_00a31e70.cpp	<plans>/src4/00a31e70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a31e70	test		00/a3/global_Consval_00a31e70_test.cpp	unchanged	PASS
@@ -135,10 +130,9 @@ row	kind	address	old	new	note
 00786d60	move	00786d60	standin	agree_std	
 0088ab90	move	0088ab90	standin	agree_std	
 0099b720	stays_open	0099b720	split_fixable	stays: 004b8330 binds ??0CCharString@N_0099b720@@QAE@ABU01@@Z 00565400 binds ??0CSecond_0099b720@@QAE@ABU0@@Z 00565440 binds ??0CSecond_0099b720@@QAE@ABU0@@Z	
-0099ec30	stays_open	0099ec30	split_fixable	stays: 006e68a0 binds ??0CCharString@FableCopy_006e68a0@@QAE@ABU01@@Z 00cbc940 binds ??0CCharString@Row00cbc940@@QAE@ABU01@@Z 009eb590 binds ??0CCharString@X_009eb590@@QAE@ABU01@@Z	
+0099ec30	stays_open	0099ec30	split_fixable	stays: 009ee180 binds ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z 006e68a0 binds ??0CCharString@FableCopy_006e68a0@@QAE@ABU01@@Z 00cbc940 binds ??0CCharString@Row00cbc940@@QAE@ABU01@@Z	
 009e5f60	move	009e5f60	standin	agree_std	
 009edfe0	move	009edfe0	standin	agree_std	
-009ee180	move	009ee180	standin	agree_std	
 009eee50	move	009eee50	standin	agree_std	
 009f8780	move	009f8780	standin	agree_std	
 00a31e70	move	00a31e70	standin	agree_std	
@@ -152,4 +146,3 @@ row	kind	address	old	new	note
 00cb60b0	move	00cb60b0	standin	agree_std	
 00cd4e30	move	00cd4e30	standin	agree_std	
 0129c3e4	move	0129c3e4	split_fixable	agree_pdb	
-0129c400	move	0129c400	split_fixable	agree_pdb	

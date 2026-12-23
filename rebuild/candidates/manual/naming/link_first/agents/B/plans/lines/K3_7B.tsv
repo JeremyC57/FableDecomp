@@ -1,0 +1,14 @@
+row	kind	address	old	new	note
+00cdc000	self	00cdc000	?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z	??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z	evidence none
+00cdc000	source		00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp	<plans>/src3/SCRIPTHEAPS_B/src/00cdc000.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cdc000	test		00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000_test.cpp	unchanged	PASS
+00cdd0d0	self	00cdd0d0	(no line)	??1?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ	evidence Ego_r+FableWin
+00cdd0d0	source		00/cd/stdvector_vector_00cdd0d0.cpp	<plans>/src3/SCRIPTHEAPS_B/src/00cdd0d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cdd0d0	test		00/cd/stdvector_vector_00cdd0d0_test.cpp	unchanged	PASS
+00f0c140	self	00f0c140	(no line)	?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ	evidence Ego_r+FableWin
+00f0c140	source		00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp	<plans>/src3/SCRIPTHEAPS_B/src/00f0c140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00f0c140	test		00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140_test.cpp	unchanged	PASS
+00f0d600	self	00f0d600	(no line)	?_M_clear@?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@IAEXXZ	evidence none
+00f0d600	source		00/f0/stdvector_Mclear_00f0d600.cpp	<plans>/src3/SCRIPTHEAPS_B/src/00f0d600.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00f0d600	test		00/f0/stdvector_Mclear_00f0d600_test.cpp	unchanged	PASS
+00cdc000	move	00cdc000	split_unknown	agree_std	

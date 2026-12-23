@@ -75,6 +75,9 @@ row	kind	address	old	new	note
 00a39460	self	00a39460	??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z	evidence none
 00a39460	source		00/a3/std_copy_00a39460.cpp	<plans>/src3/LIPSYNC/src/00a39460.cpp	HEAD grade MATCH; new grade MATCH
 00a39460	test		00/a3/std_copy_00a39460_test.cpp	unchanged	PASS
+00a39610	self	00a39610	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	same
+00a39610	source		00/a3/stdvector_Mrangeinsert_00a39610.cpp	<plans>/src3/LIPSYNC/src/00a39610.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a39610	test		00/a3/stdvector_Mrangeinsert_00a39610_test.cpp	unchanged	PASS
 00a3d380	self	00a3d380	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	same
 00a3d380	source		00/a3/STLvector_pushback_00a3d380.cpp	<plans>/src3/LIPSYNC/src/00a3d380.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a3d380	test		00/a3/STLvector_pushback_00a3d380_test.cpp	unchanged	PASS
@@ -140,6 +143,7 @@ row	kind	address	old	new	note
 00a376a0	stays_open	00a376a0	split_unknown	stays: 00a37850 binds ?AutoTinyCompositeDestructor_00a376a0@@YIXPAX@Z	
 00a37af0	move	00a37af0	split_unknown	agree_std	
 00a39460	move	00a39460	split_unknown	agree_std	
+00a39610	stays_open	00a39610	split_unknown	stays: 00a39a00 binds ??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@st	
 00a3d060	move	00a3d060	split_unknown	agree_std	
 00a49c10	move	00a49c10	split_unknown	agree_std	
 00a49c60	move	00a49c60	split_pdb_multi	agree_pdb	

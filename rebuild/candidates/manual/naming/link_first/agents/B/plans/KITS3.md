@@ -90,7 +90,9 @@ Drafts: src3/CALLERS/src and include/engine. Lines (selves, calls, sources, test
   00bf6d50 (00bdc150).
 - Not tested: the gate itself.
 
-## K3_12 CHUNKED FILES (class S, marks 1 and 2): READY, 16 rows
+## K3_12 CHUNKED FILES (class S, marks 1 and 2): READY, 17 rows (B4 builds it as B_CHUNKEDFILE_1; PLANS/K3_12.md)
+- 00aa7710 added as a thin row of 00aa8830: as a unit of its own it defines ??1CChunkedFileChunk@@UAE@XZ strong beside 00aa75c0. Full run with 17 rows: 17 of 17
+  match, tests PASS, no wrong target, 72 used copies all equal, selpick 0 STOP 0 LOOK.
 Drafts: src3/CHUNKEDFILE/src and include/engine. Lines: K3_12_lines.tsv. LAST IN ORDER: closes.py counts 2 addresses (00aa7590 00aa8490).
 - Reworked: 00aa8490 00a9a2e0 00a9ce20 00a9c960 use engine/CChunkedFileSuperChunk.h; it gets one add-only, off-by-default opt-in,
   FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS (143 rows and 29 tests reach the header, none sets the macro). Graded and tested again.
@@ -105,6 +107,8 @@ Drafts: src3/CHUNKEDFILE/src and include/engine. Lines: K3_12_lines.tsv. LAST IN
   constructor from a made-up SChunkInfo.
 - Grade in the overlay tree: 16 of 16 RELOCATION_MATCH. Tests: 16 of 16 PASS, no new text. Targets: none wrong; the one NEW name,
   RemoveAllSubChunks, is the Leaf of its landed home 00aa8400. Copies: none gained that differs (2 rows without a HEAD entry in the cache).
+- New-self check 2026-12-23: 00ac4fe0 (landed, outside) holds an unused pick-any copy of ??1CChunkedFileChunk@@UAE@XZ, which 00aa75c0 emits strong; step 6b stops
+  on it. B4's text p9_b4/k10/src/00ac4fe0.cpp declares the destructor and has no copy: it lands before this kit or in it.
 - Stays split afterwards: 00aa75c0 (00aa7370 has a non-virtual ~CChunkedFileChunk on a class of unknown name).
 - Not tested: the gate itself, for this kit and the two below.
 - CHANGED 2026-12-23 after A's class tables: 00a9a2e0 is ??_GC3DAnimFileRootChunk@@UAEPAXI@Z, 00a9ce20 is ??_GC3DMeshFileRootChunk@@UAEPAXI@Z
@@ -165,7 +169,8 @@ Drafts: src3/PARTICLESYSTEM (with K3_3A, same headers). All eight match in singl
 - 00af7ca0 is ?Delete@CDecal@NParticleEngine@@UAEXXZ (two PDBs, slot 0 of 0x0129F4FC); 00af7c80 is ??_GCDecal@NParticleEngine@@QAEPAXI@Z
   (FableWin; was named for CEngineSubPrimitiveGameMesh).
 
-## K3_6 QUADRICS (class S, unit of the quadric optimiser): READY, 24 rows, after K3_SHARED and after C_STLOPTIN_1
+## K3_6 QUADRICS (class S, unit of the quadric optimiser): READY, 24 rows, after K3_SHARED and after C_LOCALBODIES_1 (cures 00ac96e0)
+- 00aca830's differing copy of 00ad6740 behaves the same: K3_6_DIFFCOPY_OK.txt and K3_6_DIFFCOPY_REF.tsv. So the kit need not wait for C_STLOPTIN_1.
 Drafts: src3/QUADRICS/src. Lines: K3_6_lines.tsv. Lands after K3_SHARED (00ad5240 closes with it). No header edit.
 - READY run 2026-12-23: 24 of 24 match, tests PASS, no wrong target, 181 used copies equal retail, 4 as at HEAD, lmpre 3 new models OK, vtpre OK,
   selpick 0 STOP (39 LOOK: the unused ?CTCCarryable_OnKill), closes 24 (all PART3), no name split anew.
@@ -197,12 +202,16 @@ Drafts: src3/SHARED/src and include/engine; new test text src3t/00aacd80_test.cp
 - 00a3f470 is OUT (coordinator, 2026-12-23): neither Ego_r.pdb nor FableWin.pdb has a pair record with CSoundAtmosChannelLH, and Ego_d has no name.
 - 00b97d90 / 00b98040: A accepts the one-object proof (EXTRA_RULES, RC1); the pair lands with B6's B_BANKTREES_1. The table of CEngineScene
   (0x012A3E68) is stored only in 00b94a80 and 00b94b50, so 00b94a80..00b98a10 (its deleting destructor) is one object; both twins lie inside.
+- New-self check 2026-12-23: 189 outside copies, 184 identical; 5 unused ones differ and are as at HEAD: 009b8990 in 00a38fe0 00a39010, 009b8ab0 in 00a39010,
+  009e7ec0 in 009e5c30 009e5c60.
 
-## K3_HOT (the HOT lines of K3_5, K3_10, K3_13 and the calls that belong to them): READY, 37 rows
+## K3_HOT (the HOT lines of K3_5, K3_10, K3_13 and the calls that belong to them): READY, 38 rows
 Drafts: src3/HOT/src and include/engine. Lines: K3_HOT_lines.tsv, K3_HOT_residual_ok.tsv.
-- READY run 2026-12-23: 37 of 37 match, tests PASS, no wrong target, 170 used copies equal retail, 25 whose name leaves the address, 9 as at HEAD;
-  lmpre 0 new models OK, vtpre OK (26 rows with a class table), selpick 0 STOP 2 LOOK; closes 12 (all PART3), no name split anew.
-- Homes that go from strong to pick-any with outside copies: 00a98600 (00a92900 equal, used), 00ab4690 (00ab3b10 equal, used).
+- READY run 2026-12-23 (38 rows): 38 of 38 match, tests PASS, no wrong target, 171 used copies equal retail, 25 whose name leaves the address, 9 as at HEAD;
+  lmpre 0 new models OK, vtpre OK (27 rows with a class table), selpick 0 STOP 2 LOOK; closes 12 (all PART3), no name split anew.
+- 00ab3b10 added after that run (38 rows): its used copy of ??_GCVertexShaderInput (home 00ab4690) called ~CBaseClass, because its class did not declare
+  ~CVertexShaderInput. One added line; matches, copy IDENTICAL (comdat_cmp). The earlier note here, that this copy was equal, was wrong: that check read no target.
+- Homes that go from strong to pick-any with outside copies: 00a98600 (00a92900 identical, used).
 - Headers: CVertexShaderInput.h add-only (new macro that no landed file sets, two landed users); new: CVertexStreamConverter.h,
   N3DPrimitive_CVertexShaderInputStatic.h, N3DPrimitive_CVertexShaderInputAnimated.h, NParticleEngine_CParticleEmitterInfo.h.
 - First run 33 of 33 match, tests PASS, targets none wrong; lmpre stopped it. 13 rows were then moved to shared headers (three new headers, one
@@ -213,23 +222,29 @@ Drafts: src3/HOT/src and include/engine. Lines: K3_HOT_lines.tsv, K3_HOT_residua
 - New header NParticleEngine_CParticleEmitterInfo.h (one model for 00af1b30 and 00af2010). K3_HOT_vt_gone.tsv: the class that HEAD calls CVertexFormat
   in 00a98760 and 00a987b0 is CVertexStreamFormat (table 0x0129D578, RTTI); put the file into the kit folder as VT_GONE.tsv for vtpre.sh.
 
-## K3_8 LIPSYNC AND ANIMATION: READY, 32 rows
+## K3_8 LIPSYNC AND ANIMATION: READY, 33 rows, one kit with K3_6 (B6)
 Drafts: src3/LIPSYNC/src. No header edit. Lines: K3_8_lines.tsv. closes.py count: 15; 0099ec30 and 00a376a0 stay split.
-- READY run 2026-12-23: 32 of 32 match, tests PASS, no wrong target, 48 used copies equal retail, 6 as at HEAD, 3 whose name leaves the address, 2
+- READY run 2026-12-23 (33 rows): 33 of 33 match, tests PASS, no wrong target, 52 used copies equal retail, 6 as at HEAD, 3 whose name leaves the address, 2
   unreferenced; lmpre 1 new model OK, vtpre OK (4 rows with a class table), selpick 0 STOP 2 LOOK (??1CClassFactory@@UAE, unused);
   closes 15 (all PART3), no name split anew.
 - Homes that go from strong to pick-any with outside copies, all equal and used: 00a11210 (00a12ee0 00a13720 00aab570), 00a32020 (00a2f740),
   00a49c10 (00a4ac60). Pick-any already or without a name at HEAD, equal and used: 00a33d90 and 00a34950 (00a2f740), 00a4aa10 (00a495f0 00a4af00 00a4b020),
-  00a4aa70 (00a495f0 00a4b020). Differing and used, as at HEAD: 00a39460 (00a39610), 00a38080 (00a373b0, the same name at HEAD).
-- 00a39610 is out (it needs an edit of 00a39a00 that gains no used differing copy).
+  00a4aa70 (00a495f0 00a4b020). Differing and used, as at HEAD: 00a38080 (00a373b0, the same name at HEAD).
+- 00a39610 added (33 rows): its copies of 00a39460, 009b3100 and 009b25c0 are byte for byte the homes. 00a39a00 is untouched; its stand-in keeps the
+  name split of 00a39610 (SR28). Local model: stlport/fable_containers.h cannot be used, its opt-in _M_range_insert calls the tagged __copy directly where
+  retail calls std::copy (00a39460); so __copy, __copy_ptrs and __copy_backward are repeated in the row. lmpre for this row alone: "1 row sources, 0 new models, OK".
+- 00a38080: one merged text (shared header engine/CBaseClassNonCopyable.h of SR28's text, list destructor with body of mine); only in this kit.
 - 2026-12-23: 00a33510 added (now 25 rows): it ran its own differing copy of 00a32170. Run queued.
 - 00a3d380 also defines FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32 (landed opt-in): the class overrides GetType and Validate, so the table of
   C3DAnimationStateAlpha (0x01265128) names 0070fe20 and 00a3be20.
 - 2026-12-23, second round: 00a13650 00a26830 00a26aa0 00a26ad0 00a2d650 00a2def0 00a38080 added (now 32 rows). They ran differing copies of 00a11210,
   00a23f30, 00a2cfe0, 00a290e0 and 00a37af0; cured, all match in single trials. 00a2d770 (landed, thin row of 00a2d650, text unchanged) follows:
-  it needs the OPTION_S line in K3_OPTION_S.tsv. 00a39610 stays out and keeps its differing copy of 00a39460 (its name waits, see above).
+  it needs the OPTION_S line in K3_OPTION_S.tsv.
 
-## K3_7 SCRIPT HEAPS: 16 rows, after B_CALLERNAMES_7 has landed; rerun queued
+## K3_7 SCRIPT HEAPS: READY, 17 rows, after B_CALLERNAMES_7 has landed
+- READY run 2026-12-23: 17 of 17 match, tests PASS, no wrong target, 97 used copies equal retail, 59 as at HEAD; lmpre OK, vtpre OK (2 rows), selpick 0 STOP
+  0 LOOK; closes 9: 00cd25e8 00cd2613 00cd2725 00cd2afd 00cd2e65 00cd2e90 00cd3625 00d34ec0 00f37ad0. Only outside copy: 00f37ad0 (00f37f60, identical).
+- 00cd3a79 (push_back of the CScriptGameResourceObjectScriptedThingBase vector) added as the 17th row.
 Drafts: src3/SCRIPTHEAPS/src and include/engine (four add-only opt-ins). All 11 match in single trials. 00f37d30 is open.
 - ADDED 2026-12-23, callers that ran their own differing copies: 00cd36df 00cd378d 00cd3dcd 00d35020 00f381f0 00cbfb7d.
 - 00cbfb7d: my text is src3/SCRIPTHEAPS/src/00cbfb7d.cpp = HEAD's text plus two lines after the declaration of ~vector<CScreenFilterSThingByPass>
@@ -244,7 +259,10 @@ Drafts: src3/SCRIPTHEAPS/src and include/engine (four add-only opt-ins). All 11 
   (trial text <lane>/00cbfb7d.cpp), so either order works.
 - 00f381f0 is cured after all: its copies of 00f37ad0 and 00f37cc0 equal their homes; its copy of 00f37d30 (open) differs as at HEAD.
 
-## K3_7B SCRIPT HEAPS, second part: 3 rows (00cdc000 00cdd0d0 00f0d600), after C_SCRIPTTAB_01 (C's line in 00cfa340); run queued
+## K3_7B SCRIPT HEAPS, second part: READY, 4 rows (00cdc000 00cdd0d0 00f0d600 00f0c140); C_SCRIPTTAB_01 has landed, nothing to wait for
+- READY run 2026-12-23: 4 of 4 match, tests PASS, no wrong target, 12 used copies equal retail, 2 as at HEAD (004ab130 and 004115a0 in 00f0c140, RS4: same);
+  lmpre 0 new models OK, vtpre OK (1 row), selpick 0 STOP 0 LOOK; closes 00cdc000. New-self check: 2 outside copies, both identical.
+- 00f0c140 added: it used its own differing copy (49 bytes) of ~vector<TeleportData>, home 00cdd0d0 (37 bytes). One line, extern template, as in 00cfa340.
 Drafts: src3/SCRIPTHEAPS_B/src, header CQ_AmbushTradersScript.h there. The home 00cdc000 goes from strong to pick-any; 00cfa340 is its one outside
 user with a differing copy.
 

@@ -1,0 +1,32 @@
+row	kind	address	old	new	note
+009a64b0	self	009a64b0	?InitWindow@CSystemManager@@AAE_NJJ@Z	?InitWindow@CSystemManager@@AAE_NJJ@Z	same
+009a64b0	source		00/9a/CSystemManager_InitWindow_009a64b0.cpp	<plans>/src2/009a64b0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+009a64b0	test		00/9a/CSystemManager_InitWindow_009a64b0_test.cpp	unchanged	not run
+009a64b0	call	0099af00	??BCWideString@N_0099af00@@QBEPBGXZ	??BCWideString@@QBEPBGXZ	evidence none; self of target: none
+00a3e4b0	self	00a3e4b0	?PlayMusic@CSoundManagerLH@@QAEXABUCCharString@N_0099af10@@JJJJJ@Z	?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z	evidence none
+00a3e4b0	source		00/a3/CSoundManagerLH_PlayMusic_00a3e4b0.cpp	<plans>/src2/00a3e4b0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00a3e4b0	test		00/a3/CSoundManagerLH_PlayMusic_00a3e4b0_test.cpp	unchanged	not run
+00a3e4b0	call	0099af10	??BCCharString@N_0099af10@@QBEPBDXZ	?GetAsCharArray@CWideString@@QBEPBGXZ	evidence none; self of target: none
+00a3e800	self	00a3e800	?ExtractMetaData@CSoundManagerLH@@QAEXABUCCharString@N_0099af10@@J@Z	?ExtractMetaData@CSoundManagerLH@@UAEXABVCWideString@@PAVCBinaryFileDataWriter@@@Z	evidence none
+00a3e800	source		00/a3/CSoundManagerLH_ExtractMetaData_00a3e800.cpp	<plans>/src2/00a3e800.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00a3e800	test		00/a3/CSoundManagerLH_ExtractMetaData_00a3e800_test.cpp	unchanged	not run
+00a3e800	call	0099af10	??BCCharString@N_0099af10@@QBEPBDXZ	?GetAsCharArray@CWideString@@QBEPBGXZ	evidence none; self of target: none
+00406f70	self	00406f70	?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ	evidence Ego_r+FableWin
+00406f70	source		00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp	<plans>/src2/00406f70.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00406f70	test		00/40/CUserProfileManager_GetAutoSavePathName_00406f70_test.cpp	unchanged	not run
+00406f70	call	00406e30	@CreateSaveGame@24	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	evidence none; is the self
+00406f70	call	0099bff0	?WConcat@@YI?AVCWideString@@PBGABV1@@Z	??H@YI?AVCWideString@@PBGABV0@@Z	evidence none; is the self
+0099cc80	self	0099cc80	(no line)	?push_back@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXG@Z	evidence none
+0099cc80	source		00/99/STLbasicstringunsignedshort_pushback_0099cc80.cpp	<plans>/src2/0099cc80.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+0099cc80	test		00/99/STLbasicstringunsignedshort_pushback_0099cc80_test.cpp	unchanged	not run
+0099cc80	call	0099c550	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@IBEXXZ	evidence none; self of target: none
+00a3e4b0	descriptive	00a3e4b0		?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z	no PDB line found by ev(); see note in KITS2.md
+00a3e800	descriptive	00a3e800		?ExtractMetaData@CSoundManagerLH@@UAEXABVCWideString@@PAVCBinaryFileDataWriter@@@Z	no PDB line found by ev(); see note in KITS2.md
+00406e30	move	00406e30	split_unknown	agree_descriptive	
+00406f70	move	00406f70	split_fixable	agree_pdb	
+0099af00	move	0099af00	split_unknown	agree_descriptive	
+0099af10	stays_open	0099af10	split_unknown	stays: 00a0b6e0 binds ??BCCharString@N_0099af10@@QBEPBDXZ	
+0099bff0	move	0099bff0	split_unknown	agree_unverified	
+0099c550	stays_open	0099c550	split_unknown	stays: 0099ca70 binds ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@ 0099b9a0 binds ?_M_throw_length_error@CWideBasicString@@QBEXXZ	
+00a3e4b0	move	00a3e4b0	standin	agree_descriptive	
+00a3e800	move	00a3e800	standin	agree_descriptive	
