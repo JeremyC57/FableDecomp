@@ -8,6 +8,10 @@
 #   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
 #   All paths absolute. Stops at the first step that fails.
 #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
+#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+#   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
+#   SITES     list of places (WRONG_BODY.tsv) for which check_copies.py states the verdict
+# `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
 # `tests` runs the test programs on an existing $OUT, one after the other.
 set -u -o pipefail
 mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
@@ -30,6 +34,8 @@ loose() {
   done
   REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
   CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
+  COPIES=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --cut "$O/cut" --link "$O/link_reach")
+  FADDR=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp")
   DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
         --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
   CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
@@ -39,9 +45,21 @@ PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}
 CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
        --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
 LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv" --vendor "$O/vendor" --vendor "$O/strmbase" --source libogg-1.1.1 --source libvorbis-1.0.1
-     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
+     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib" --lib "$UUID")
 export FABLE_VENDOR_OBJ=$O/vendor/cache
 loose
+if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
+  E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
+  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
+  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"
+    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; exit; fi
+  py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
+  LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
+  TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
+  py check_exe "${CE[@]}" --out "$E/check"
+  py exe_size --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}" --out "$E/size.tsv"
+  echo "CHAIN ${BAD:-OK}"; exit
+fi
 if [ "${1:-}" = tests ]; then
   TESTS=1; TAIL=${TAIL:-90}
   W=${WORK:?}; mkdir -p "$W"
@@ -55,7 +73,13 @@ if [ "${1:-}" = tests ]; then
   py test_small --pdb "$PDBDIR/FableWin.pdb" --pdb-exe "$PDBDIR/FableWin.exe"
   py test_vars --link "$LINKEXE" --work "$W/tr" --cut "$O/cut" --made "$O/vars" "${CDATA[@]}" --out "$W/cd"
   py test_data --link "$LINKEXE" --work "$W/td" "${CDATA[@]}" --out "$W/cd" -- "${DATA[@]:2}"
+  py test_blocks --work "$W/tb" "${CDATA[@]}" --out "$W/cd"
   py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
+  py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
+  py test_open_report
+  py test_addresses "${FADDR[@]}"
+  py test_lists --work "$W/tli" --data "$O/data" "${FADDR[@]}"
+  py test_copies --work "$W/tcopies" "${COPIES[@]}"
   echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
 fi
 mkdir -p "$O/trap"
@@ -65,7 +89,7 @@ py uses "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "+$O/unres_names.tx
 py gen_implibs --exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --out "$O/libs" --libdir "$FABLE_VS2003_LIB" --libdir "$FABLE_VC71/lib" \
   --ordinals "$SYS/wsock32.dll" --ordinals "$SYS/oleaut32.dll"
 TAIL=2 LABEL="check_implibs, for the vendor objects" py check_implibs "${CHECK[@]}" --out "$O/check" --link "$LINKEXE"
-py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --names "$O/check/names.tsv" --out "$O/vendor"
+py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --names "$O/check/names.tsv" --not "$STUBS" --out "$O/vendor"
 LABEL="gen_vendor_objs, stubs" py gen_vendor_objs --exe "$FABLE_EXE" --root "$R" --stubs "$STUBS" --rows "$LP/rows.tsv" --out "$O/strmbase"
 tail -n +2 "$O/strmbase/vendor.tsv" | cut -f2 > "$O/strmbase/vendor.stubs"
 loose
@@ -86,6 +110,10 @@ py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp"
 LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
 py check_data "${CDATA[@]}" --out "$O/check_data"
 if [ -n "${BEFORE:-}" ]; then
-  py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} --out "$O/report"
+  TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
+    --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
 fi
+py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
+py gap_words --data "$O/data" "${FADDR[@]}" --out "$O/gap_words.tsv"
+LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" ${SITES:+--sites "$SITES"} --out "$O/copies"
 echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]

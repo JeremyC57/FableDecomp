@@ -874,10 +874,10 @@ index 1f82b92d30..fce1d33593 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
-index 9a60a5dcef..c774c9fd2a 100644
+index 9a60a5dcef..0f724901c8 100644
 --- a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
 +++ b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
-@@ -1,26 +1,15 @@
+@@ -1,26 +1,19 @@
 -// CMorphAction_00c3dcd0::CMorphAction_00c3dcd0() -- a pooled character-morph action whose +0x48 word starts at 0x80000000
 -// Leaf: ??0CMorphAction_00c3dcd0@@QAE@XZ
 -// Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CBase_00c4cf20@@QAE@XZ)
@@ -893,12 +893,14 @@ index 9a60a5dcef..c774c9fd2a 100644
 -//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
 +// CCodaListener::CCodaListener() -- a listener that is not created: m_ffUpdate = 0x80000000
 +// Leaf: ??0CCodaListener@@QAE@XZ
++// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3CE50, 25 bytes, thiscall, plain `ret`; its class table is 0x012B5A80. Its only reference is the
 +//   `eh vector constructor iterator` push in CCodaContext::Create 0x00C3DFD0, which makes an array of listeners of 0x4C bytes.
 +// Name: GameCODA 2.10 SDK CODAApi.lib, CodaContext.obj ??0CCodaListener@@QAE@XZ, an in-class body used at the same place (one source).
 +// Callees: CCodaObject::CCodaObject 0x00C4CF20.
++// Shape: the body stands in the class (engine/CCodaListener.h), as in the SDK, so CreateListener 0x00C3DCD0 has it in line. This is the copy that the array form calls.
 +#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
++#define FABLE_RETAIL_CCODALISTENER_LIFETIME
  #define FABLE_RETAIL_CCODAOBJECT_CTOR
  #include "engine/CCodaObject.h"
 -class CMorphAction_00c3dcd0 : public CCodaObject {      // vtable 0x012B5A80, 0x4C bytes
@@ -910,18 +912,21 @@ index 9a60a5dcef..c774c9fd2a 100644
 -};
 -CMorphAction_00c3dcd0::CMorphAction_00c3dcd0()
 -    : m_48(0x80000000)
-+#include "engine/CCodaListener.h"
-+
-+CCodaListener::CCodaListener():m_ffUpdate(0x80000000)
- {
+-{
 -}
 \ No newline at end of file
++#include "engine/CCodaListener.h"
++
++// Fidelity: scaffolding, not retail text: the same array form as in CCodaContext::Create, which makes the compiler emit the constructor and the class table
++// with its vector deleting destructor 0x00C3D9A0. Never called.
++namespace {
++CCodaListener* CreateListeners(unsigned int count) { return new CCodaListener[count]; }
 +}
 diff --git a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
-index afb4592b49..621ed7cf00 100644
+index afb4592b49..859c566e8d 100644
 --- a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
 +++ b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
-@@ -1,67 +1,40 @@
+@@ -1,67 +1,46 @@
 -// CTCHeroStats_00c3dcd0::CreateCharacterMorphAction() -- EH-framed action factory: with a positive budget at +0x74 an action is taken from the pool at +0x44 (@ 0x00C3C9A0; 0 when empty); with a budget of -1 a 0x4c-byte morph action is allocated through the module allocator (@ 0x00C3C360, null-checked; base @ 0x00C4CF20, vtable 0x012B5A80, +0x48 = 0x80000000; state 0 frees it if the base throws); any other budget records error -9 once in the global at 0x0143BB48 (reported through the hook at 0x0143BBD4) and yields 0; the action is initialised (@ 0x00C40410) or discarded (@ 0x00C3D660), the pool touched for a positive budget (@ 0x00C3CA30) and the action registered (@ 0x00C3C9B0) and returned
 -// Leaf: ?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
 -// Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CActionBase_00c3dcd0@@QAE@XZ)
@@ -1022,6 +1027,12 @@ index afb4592b49..621ed7cf00 100644
 +        m_Listeners.RemoveFree();
 +    m_Listeners.Add(pListener);
 +    return pListener;
++}
++
++// Fidelity: scaffolding, not retail text: CCodaContext::Create 0x00C3DFD0, in the same SDK file, makes the listeners as an array, so the class table holds the
++// vector deleting destructor 0x00C3D9A0. The array form here makes this unit emit the same one. Never called.
++namespace {
++CCodaListener* CreateListeners(unsigned int count) { return new CCodaListener[count]; }
 +}
 diff --git a/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp b/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp
 index cb882fee8d..5ac63ac378 100644
@@ -1710,13 +1721,14 @@ index 5cdd428ad7..e3344575df 100644
 +    return CODA.Create2DSource(ffCaps);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
-index cc8ceed4b1..d3801b8f06 100644
+index cc8ceed4b1..df65535773 100644
 --- a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 @@ -1,11 +1,11 @@
  // 00c3f110 CCombatRenderer_SetRenderScale
  // Flags: /O2 /Oy /W3
- // Leaf: SetRenderScale
+-// Leaf: SetRenderScale
++// Leaf: ?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
 +#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
  namespace X_00c3f110{
  // Layout: interface methods identified by virtual slots only. Object +20 is current setting; original names remain unknown.
@@ -3047,9 +3059,16 @@ index 9e473675a9..0057cd8449 100644
      if (pan > 0.0f) {
          *left = 1.0f - pan;
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
-index 3bab43e46f..077f9d9943 100644
+index 3bab43e46f..674df3756d 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
+@@ -1,5 +1,5 @@
+ // CAudioSource::SetPitchProperties(const SPitchProperties* pitch, __int64 now) -- reset the pitch state of a source: clear the pitch flag bits, derive the pitch period from the clock rate and the requested rate (at least one tick), reset the pitch to 1.0 and start the pitch timer at `now`
+-// Leaf: ?SetPitchProperties@CAudioSource
++// Leaf: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71F10, length 109 bytes, ret 0Ch (the time is an __int64 by value). Callee: __ftol2 0x00BFEA70. Called by
+ //   InitializeProperties 0x00C72B91 and the source updates 0x00C728D5 / 0x00C72F4C.
+ // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
 @@ -8,7 +8,7 @@
  //   clock rate is the __int64 0x0139CA20.
  // Shape: the flag mask is written twice (before the test and again in the else arm), which VC7.1 keeps as a second
@@ -3091,9 +3110,16 @@ index 24248995e2..08603592cf 100644
      float length = (float)ticks;
      if (length != 0.0f)
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
-index 4aa9bd6ce8..fdaadb6767 100644
+index 4aa9bd6ce8..0e1ffa6f2e 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
+@@ -1,5 +1,5 @@
+ // CAudioSource::StartLinearFade(__int64 now, float duration) -- start a linear gain fade of `duration` seconds: the fade length in clock ticks, the per-tick gain step 1/ticks and the end time when the remaining (1 - gain) is covered; an empty fade jumps to gain rate 1.0 and ends now
+-// Leaf: ?StartLinearFade@CAudioSource
++// Leaf: ?StartLinearFade@CAudioSource@@QAEX_JM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72130, length 116 bytes, ret 0Ch. Callee: __ftol2 0x00BFEA70 (twice). Callers 0x00C72289, 0x00C7229E.
+ // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
+ //   CAudioSource::InitializeProperties 0x00C72AF0 (Flags +0x28, FadeGain +0x30, SourceId +0x58, FadeEndTime +0x68,
 @@ -7,7 +7,7 @@
  //   clock rate is the __int64 0x0139CA20.
  // Shape: the length is converted from the stored member (fild [esi+70h]); the rate store is an `fst` the end-time

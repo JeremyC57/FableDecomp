@@ -1719,13 +1719,14 @@ index 5cdd428..e334457 100644
 +    return CODA.Create2DSource(ffCaps);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
-index cc8ceed..d3801b8 100644
+index cc8ceed..df65535 100644
 --- a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 @@ -1,11 +1,11 @@
  // 00c3f110 CCombatRenderer_SetRenderScale
  // Flags: /O2 /Oy /W3
- // Leaf: SetRenderScale
+-// Leaf: SetRenderScale
++// Leaf: ?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
 +#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
  namespace X_00c3f110{
  // Layout: interface methods identified by virtual slots only. Object +20 is current setting; original names remain unknown.
@@ -3049,9 +3050,16 @@ index 9e47367..ae5949d 100644
      if (pan > 0.0f) {
          *left = 1.0f - pan;
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
-index 3bab43e..077f9d9 100644
+index 3bab43e..674df37 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
+@@ -1,5 +1,5 @@
+ // CAudioSource::SetPitchProperties(const SPitchProperties* pitch, __int64 now) -- reset the pitch state of a source: clear the pitch flag bits, derive the pitch period from the clock rate and the requested rate (at least one tick), reset the pitch to 1.0 and start the pitch timer at `now`
+-// Leaf: ?SetPitchProperties@CAudioSource
++// Leaf: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71F10, length 109 bytes, ret 0Ch (the time is an __int64 by value). Callee: __ftol2 0x00BFEA70. Called by
+ //   InitializeProperties 0x00C72B91 and the source updates 0x00C728D5 / 0x00C72F4C.
+ // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
 @@ -8,7 +8,7 @@
  //   clock rate is the __int64 0x0139CA20.
  // Shape: the flag mask is written twice (before the test and again in the else arm), which VC7.1 keeps as a second
@@ -3093,9 +3101,16 @@ index 2424899..0860359 100644
      float length = (float)ticks;
      if (length != 0.0f)
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
-index 4aa9bd6..fdaadb6 100644
+index 4aa9bd6..0e1ffa6 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
+@@ -1,5 +1,5 @@
+ // CAudioSource::StartLinearFade(__int64 now, float duration) -- start a linear gain fade of `duration` seconds: the fade length in clock ticks, the per-tick gain step 1/ticks and the end time when the remaining (1 - gain) is covered; an empty fade jumps to gain rate 1.0 and ends now
+-// Leaf: ?StartLinearFade@CAudioSource
++// Leaf: ?StartLinearFade@CAudioSource@@QAEX_JM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72130, length 116 bytes, ret 0Ch. Callee: __ftol2 0x00BFEA70 (twice). Callers 0x00C72289, 0x00C7229E.
+ // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
+ //   CAudioSource::InitializeProperties 0x00C72AF0 (Flags +0x28, FadeGain +0x30, SourceId +0x58, FadeEndTime +0x68,
 @@ -7,7 +7,7 @@
  //   clock rate is the __int64 0x0139CA20.
  // Shape: the length is converted from the stored member (fild [esi+70h]); the rate store is an `fst` the end-time
