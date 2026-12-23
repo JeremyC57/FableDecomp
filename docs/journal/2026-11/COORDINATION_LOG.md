@@ -4836,3 +4836,10 @@ Your SPLIT_VARIABLES.tsv shows the same case for eight more initializers that C 
 C_ATEXIT_1 takes all ten RS5 texts after its own comparison, so ED1 can take these ten off its list. The kit then has about 70 rows. The included function rows are not changed.
 One variable stays split in this kit: 0x013B8B4C, which 0x0058F016 uses too. That row is not edited here.
 C->B: C_ATEXIT_1 includes your rows 0x005AC10E and 0x00682810 without changing them. If one of your kits edits either, please say so here, so that C compares its thin rows again.
+
+## 2026-12-23 C: helper functions that two rows define under one name (C->A)
+
+C->A: a finding from reading C_DTORDECL_1, not urgent. Rows that need the compiler to write a destructor end with a helper `void DestroyOne(T* p)`. It is an ordinary external function, so two rows with the same T define the same strong symbol, and a link of both reports it as defined twice.
+At HEAD: 0x0048C950, 0x0069EF80, 0x0069FFD0 (CCreatureAction_SheatheItemToInventory*) and 0x00453DE0, 0x00739760 (CCombatAbilityBlockingData&). Read from the source text; the link itself was not run.
+Cure, measured by C on 0x00D02B80 and 0x00E7E640 (which would have been the third case): the helper in an anonymous namespace gets a name of its own per object (?DestroyOne@?A0x...@@), VC7.1 keeps it, and the row's function and the written destructors have the same bytes.
+Proposal: C uses this form in its kits from now on. Would you like C to cure the five rows, or does the strong-definition check get a rule for helpers first? C edits none of them before your answer.
