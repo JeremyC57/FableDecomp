@@ -8,6 +8,13 @@
 // fee provided these notices are retained. Provided as is, without warranty.
 #include "stlport/fable_containers.h"   // overlay copy: the repo file sits next to it in rebuild/include/stlport
 #include <string.h>
+#ifdef FABLE_RETAIL_STLP_STRING_APPEND_RETAIL
+// Retail opt-in for the LHNetworkLib units (rows 0x00567400, 0x00567D60 append; 0x005693B0 assign, together with FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28):
+// append and assign as retail has them. char_traits copy is STLport 4.6.2's guarded memcpy, assign ends with erase().
+// Inline-budget: uninitialized_copy(const char*, ...) is forced in line, as in the landed rows; retail expands all three copies in append.
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#endif
 #ifdef _MSC_VER
 #pragma intrinsic(strlen,memcmp,memcpy,memset)
 #endif
@@ -95,6 +102,9 @@ public:
     // defines retail's out-of-line copy (STLport 4.6.2 char_traits.h: `return (__n == 0 ? __s1 : (char*)memcpy(__s1, __s2, __n))`,
     // 0x00564D50 `test ecx,ecx ; jne` + `rep movsd / rep movsb`). Default unchanged.
     static char* __cdecl copy(char* a,const char* b,size_t n);
+#elif defined(FABLE_RETAIL_STLP_STRING_APPEND_RETAIL)
+    // __fastcall: these units are /Gr, so their expanded copy is not retail's __cdecl 0x00564D50.
+    static char* FABLE_FASTCALL copy(char* a,const char* b,size_t n) { return n==0?a:(char*)memcpy(a,b,n); }
 #else
     static char* copy(char* a,const char* b,size_t n) { return (char*)memmove(a,b,n); }
 #endif
@@ -103,7 +113,12 @@ public:
     static bool eq(const char& a,const char& b) { return a==b; }
 #endif
 };
-inline char* uninitialized_copy(const char* first,const char* last,char* result) {
+#ifdef FABLE_RETAIL_STLP_STRING_APPEND_RETAIL
+FABLE_FORCEINLINE
+#else
+inline
+#endif
+char* uninitialized_copy(const char* first,const char* last,char* result) {
     return (char*)__copy_trivial(first,last,result);
 }
 #ifdef FABLE_RETAIL_STLP_STRING_FIND

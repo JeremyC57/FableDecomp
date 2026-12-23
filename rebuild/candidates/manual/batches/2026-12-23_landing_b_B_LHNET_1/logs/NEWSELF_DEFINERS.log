@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 30230 landed candidate objects
+orphan check: preprocessor cache 30930 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30230 hits (700 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z: 18 landed objects define or reference it, 18 not cleared
+  ??1LHHttp2@LHNetworkLib@@QAE@XZ: 23 landed objects define or reference it, 23 not cleared
+  ?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z: 18 landed objects define or reference it, 18 not cleared
+  ?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z: 19 landed objects define or reference it, 19 not cleared
+  ?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z: 19 landed objects define or reference it, 19 not cleared
+  ?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ: 19 landed objects define or reference it, 19 not cleared
+  ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ: 19 landed objects define or reference it, 19 not cleared
+  ?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ: 19 landed objects define or reference it, 19 not cleared
+  ?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z: 0 landed objects define or reference it, 0 not cleared

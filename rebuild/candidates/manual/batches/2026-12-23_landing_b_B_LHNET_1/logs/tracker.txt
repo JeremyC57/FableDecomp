@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00567120	split_unknown	->	agree_std	1	??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z
+MOVE	00777db0	split_fixable	->	agree_std	1	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+MOVE	0083ebd0	split_fixable	->	agree_std	1	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+MOVE	00841790	split_fixable	->	agree_std	1	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

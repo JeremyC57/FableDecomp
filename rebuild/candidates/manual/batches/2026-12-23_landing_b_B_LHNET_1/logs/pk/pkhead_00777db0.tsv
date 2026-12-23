@@ -1,0 +1,9 @@
+# leaf ?reserve@basic_string@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?uninitialized_copy@std@@YAPADPBD0PAD@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@basic_string@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@basic_string@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@basic_string@std@@QAEPADI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@basic_string@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?_M_construct_null@basic_string@std@@QAEXPAD@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z

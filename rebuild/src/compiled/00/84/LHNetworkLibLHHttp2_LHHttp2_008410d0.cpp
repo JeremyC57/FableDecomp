@@ -20,11 +20,14 @@
 //   written here inline, as the LHHttp TU saw it (its out-of-line copy is the landed 0x00840070). Respelled bindings: erase
 //   0x00841FC0, assign 0x005693B0, ~vector<string> 0x00569940 (were the CRetailString* stand-ins), LSocket::Close 0x008F8C70 and
 //   ~LSocket 0x008F9780 (were the global LSocket; both PDBs: LHNetworkLib).
+// B_LHNET_1 (2026-12-23): LHHttpHeaders::Reset 0x0083FBC0 is a strong function of the one file of LHHttp.obj. The opt-in FABLE_RETAIL_LHHTTP2_DTOR_RESET_EXPANDED (Fidelity: scaffolding,
+//   not retail; engine/LHHttp2.h says why) puts its two statements into ~LHHttpHeaders, so that this row leaves no second copy of it.
 #include <string.h>
 #pragma intrinsic(strlen)
 #define FABLE_RETAIL_LHHTTP2
 #define FABLE_RETAIL_LHHTTP2_DTOR
 #define FABLE_RETAIL_LHHTTP2_RESET
+#define FABLE_RETAIL_LHHTTP2_DTOR_RESET_EXPANDED
 #define FABLE_RETAIL_LSOCKET_DTOR
 #define FABLE_RETAIL_LSOCKET_SEND_PASS23
 #include "rebuild_abi.h"

@@ -1,5 +1,6 @@
 // LHNetworkLib::LHHttp2::SendRequestAsync() -- push the next block (at most 1 KiB) of the prepared request down the socket: -104 with no request, 2 (and a reset for the response) once everything is sent, -100 when the send fails, -102 when nothing went out for longer than the time-out, else 1
 // Leaf: ?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+// Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008405F0, 322 bytes (+ int3 padding), thiscall `ret`.
 // Identity: Ego_r.pdb ?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ; callers 0x0055FBA8 (the online
 //   scoreboard code) and LHHttp2::HandleResponse-side 0x00841202 (0x008411D0). The catalog's "LHHttp2_SendRequest" is
@@ -14,83 +15,13 @@
 // Shape: `PreparedRequest == ""` is STLport's size test then the zero-length memcmp (`repe cmpsb`); the finished branch
 //   expands ResetRequest and ReceivedHeaders.Reset() (HeaderString = "", the vector's clear through erase); the failed
 //   send also clears CurrentHeaderPart (memset intrinsic, `rep stosd`); the idle test is `time(0) > start + time-out`
-//   and an active send restamps ActionStartTime through time(&ActionStartTime). SendRawData's body is in the TU
-//   (noinline): knowing it only writes through bytesSent keeps the count in esi across time() (an opaque callee
+//   and an active send restamps ActionStartTime through time(&ActionStartTime). SendRawData's and ResetRequest's bodies are in the TU, as in
+//   retail (rows 0x0083F8B0 and 0x0083F980 include this file); VC7.1 calls SendRawData by itself: knowing it only writes through bytesSent keeps the count in esi across time() (an opaque callee
 //   forces reloads); bytesSent is declared after the 1 KiB clamp (its zero store lands after the pushes), and the
 //   block start is &PreparedRequest[sent] (STLport operator[]; `c_str() + sent` swaps the add's registers).
 // NF123 (2026-11-20, q4193): the local std::vector / basic_string / CRetailString / CRetailStringVector / LAddress / LSocket /
 //   LHHttpHeaders / LHHttp2 models replaced by the shared engine/LHHttp2.h (retail branch) and engine/LSocket.h, with the NF123
-//   opt-in LHHTTP2_SENDREQUEST; the same-TU SendRawData / ResetRequest bodies are kept as the landed row had them. Respelled
+//   opt-in LHHTTP2_SENDREQUEST. Respelled
 //   bindings: erase 0x00841FC0, assign 0x005693B0 (were the CRetailString* stand-ins).
-#include <string.h>
-#pragma intrinsic(memcmp, memset, strlen)
-extern "C" long __cdecl time(long* timer);                       // 0x00BFED22
-#pragma intrinsic(memcpy)
-#include "rebuild_abi.h"
-#define FABLE_RETAIL_LHHTTP2
-#define FABLE_RETAIL_LHHTTP2_SENDREQUEST
-#define FABLE_RETAIL_LSOCKET_SEND_PASS23
-#define FABLE_RETAIL_LSOCKET_LADDRESS_CTOR_OUTOFLINE
-#include "engine/LHHttp2.h"
-#include "engine/LSocket.h"
-
-namespace LHNetworkLib {
-
-#pragma auto_inline(off)
-LH_RETURN LHHttp2::SendRawData(char* data, unsigned long size, unsigned long* bytesSent, bool wait)   // 0x0083F8B0 (landed)
-{
-    if (!Host)
-        return LH_FAIL;
-    std::vector<char> buffer;
-    buffer.resize(size);
-    memcpy(&buffer[0], data, size);
-    Host->Send(buffer, LAddress(), LAddress());
-    *bytesSent = Host->NrLastDataSent;
-    return LH_OK;
-}
-#pragma auto_inline(on)
-
-void LHHttp2::ResetRequest()
-{
-    PreparedRequest = "";
-    RequestBytesSent = 0;
-    RequestLength = 0;
-    DocumentEstimatedLength = 0;
-    DocumentLength = 0;
-}
-
-LH_HTTP_STATUS LHHttp2::SendRequestAsync()
-{
-    if (PreparedRequest == "")
-        return HTTP_STATUS_NO_REQUEST_PREPARED;
-    if (RequestBytesSent >= RequestLength) {
-        ResetRequest();
-        ReceivedHeaders.Reset();
-        ActionStarted = false;
-        CurrentAction = 1;
-        return HTTP_STATUS_REQUEST_SENT;
-    }
-    unsigned long size = RequestLength - RequestBytesSent;
-    if (size >= 1024)
-        size = 1024;
-    unsigned long bytesSent = 0;
-    if (SendRawData(&PreparedRequest[RequestBytesSent], size, &bytesSent, true) == LH_ERROR) {
-        ResetRequest();
-        memset(CurrentHeaderPart, 0, sizeof(CurrentHeaderPart));
-        CurrentHeaderPos = 0;
-        return HTTP_STATUS_SENDING_ERROR;
-    }
-    if (bytesSent == 0 && ActionStarted) {
-        if ((unsigned long)time(0) > ActionStartTime + TimeOutValue) {
-            ResetRequest();
-            return HTTP_STATUS_TIMEOUT_ERROR;
-        }
-    } else {
-        time((long*)&ActionStartTime);
-        ActionStarted = true;
-    }
-    RequestBytesSent += bytesSent;
-    return HTTP_STATUS_SENDING_REQUEST;
-}
-
-}
+// B_LHNET_1 (2026-12-23): Ego_r.pdb and FableWin.pdb have this function in LHHttp.obj, the object of toLowerCase (0x0083EBD0). Its body is in that file; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/83/LHNetworkLib_toLowerCase_0083ebd0.cpp"

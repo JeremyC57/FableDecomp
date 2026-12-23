@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00567120   MATCH            PASS   search
+0083ebd0   RELOCATION_MATCH PASS   toLowerCase
+0083f650   RELOCATION_MATCH PASS   GetHeader
+0083fce0   WARN RELOC_NAME: ??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z -> 00841b70 labelled 'std::operator+<char,std::char_traits<char>,std::allocator<char> >'
+0083fce0   RELOCATION_MATCH PASS   GetHeaderString
+008405f0   RELOCATION_MATCH PASS   SendRequestAsync
+00841790   RELOCATION_MATCH PASS   find
+0083f980   RELOCATION_MATCH PASS   ResetRequest
+
+WINS: 7
+  00567120 MATCH std::??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z
+  0083ebd0 RELOCATION_MATCH LHNetworkLib::?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+  0083f650 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z
+  0083fce0 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::?GetHeaderString@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  008405f0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+  00841790 RELOCATION_MATCH std::basic_string<char>::?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+  0083f980 RELOCATION_MATCH LHNetworkLib::LHHttp2::?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ
+addr       parity           behav  name
+00777db0   RELOCATION_MATCH PASS   reserve
+0083ecf0   RELOCATION_MATCH PASS   toUpperCase
+0083fbc0   RELOCATION_MATCH PASS   Reset
+0083ff80   RELOCATION_MATCH PASS   Reset
+00840740   RELOCATION_MATCH PASS   ReceiveHeaderAsync
+0083f420   RELOCATION_MATCH PASS   ParseLocationData
+00840b60   RELOCATION_MATCH PASS   GetHeader
+
+WINS: 7
+  00777db0 RELOCATION_MATCH std::basic_string<char>::?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+  0083ecf0 RELOCATION_MATCH LHNetworkLib::?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+  0083fbc0 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ
+  0083ff80 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Reset@LHHttp2@LHNetworkLib@@QAEXXZ
+  00840740 RELOCATION_MATCH LHNetworkLib::LHHttp2::?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+  0083f420 RELOCATION_MATCH LHNetworkLib::LHHttpHeaderStatus::?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ
+  00840b60 RELOCATION_MATCH LHNetworkLib::LHHttp2::?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
+addr       parity           behav  name
+0083ea10   RELOCATION_MATCH PASS   ~LHHttpDocumentParts
+0083ee10   RELOCATION_MATCH PASS   StartsWith
+0083fc00   RELOCATION_MATCH PASS   AddHeader
+008400b0   WARN RELOC_NAME: ??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z -> 00841c50 labelled 'std::operator+<char,std::char_traits<char>,std::allocator<char> >'
+008400b0   RELOCATION_MATCH PASS   PrepareRequest
+008410d0   RELOCATION_MATCH PASS   ~LHHttp2
+0083f8b0   RELOCATION_MATCH PASS   SendRawData
+
+WINS: 6
+  0083ea10 RELOCATION_MATCH LHNetworkLib::LHHttpDocumentParts::??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ
+  0083ee10 RELOCATION_MATCH LHNetworkLib::?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+  0083fc00 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+  008400b0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z
+  008410d0 RELOCATION_MATCH LHNetworkLib::LHHttp2::??1LHHttp2@LHNetworkLib@@QAE@XZ
+  0083f8b0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z
