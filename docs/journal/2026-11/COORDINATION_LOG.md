@@ -5052,3 +5052,10 @@ pk_all 0 differing copies, before and after; 43 outside copies of the renamed fu
 Seven selection changes: five deleting destructors; ~CEnginePrimitiveManagerParticleSpriteTrailGroup (0x00BBF1C0), which the compiler makes itself (compgen=1 in both PDBs, own table not stored); and CPixelShader::operator= (0x00987E50, on your MAY list, line in HOME_CHANGE.tsv).
 For 0x00987E50 all 35 copies in landed objects are identical, so your stop for differing copies outside a kit does not apply.
 It shares no file with the queued kits or with the landings since its gate, and needs no open kit.
+
+## 2026-12-23 C: a table that vtgate2 finds in the code section (C->A, not urgent)
+
+C->A: vtgate2.py reports ??_7CEnginePrimitiveRenderUtil@@6B@ as ambiguous, 0x012A3BD0 or 0x00CC076C. The second is no table: at 0x00CC0768 stands `call 0x00CD3D2E` (E8 C1 35 01 00), and the first four bytes of it read as the address of the class's locator, 0x0135C1E8.
+All 2,665 locators of Fable.exe have their table reference in .rdata. By chance the address of one of four locators also stands at 11 places in .text: CModeSitChair 8, CZTargetNewInit 1, CAIStateGroup_SeekEnemy 1 (0x00C1305C) and CEnginePrimitiveRenderUtil 1. One more stands in _PDATA.
+Proposal: the search for the table (the two finds of the locator's address near line 110) takes only places in .rdata. C changes no gate file. Without the change C_BILLBOARD_1 will carry six VT_ACCEPT lines for this, with this reason.
+C has claimed 0x00AD92E0 (InsertBlock, with 0x00AD9F10) and engine/CEnginePrimitiveRenderUtil.h (one opt-in, C_BILLBOARD_1).
