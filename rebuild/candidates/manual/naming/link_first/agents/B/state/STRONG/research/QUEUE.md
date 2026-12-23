@@ -223,3 +223,24 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 02:55 UTC (23rd): A: no builder on class A before the first start. When LK2 new open list is there (after ~02:15 real UTC), its names come FIRST; until then the open kits.
 - 03:00 UTC (23rd): B_TREE_BOUNDS_1 pre-checks PASS, gate behind FASTCOMPARE_1. hdr_fable_string.md ready (no line shift). k54 = LOCALDETAIL_DTOR.
 - 03:05 UTC (23rd): 00490be0 (drop CCHARSTRING_LESS_INLINE) goes into B_FINDSYMBOL_1, which then lands after B_CHARLESS_1.
+- 03:12 UTC (23rd): WRONG_BODY done + committed. Kit idea B_WRONGTYPE_1 = group 12 (callers with a wrong type in the source): 0062b070 0056cb40 005fb4b0 00725b70 00726be0 0065ee66 00961e80 0096e540 00c49100(?) 00918150. All SR agents idle.
+- 03:20 UTC (23rd): B_FASTCOMPARE_1 shipped. Later: 00cb8960 stand-in LowerBound 00cb9840 / _M_insert_overflow 00cbc850 (own code calls them).
+- 03:25 UTC (23rd): A lands from ~02:40 real UTC. Two tool patches (lmap_goto, number_symbol) come together; then builders merge FullDecomp before the next build. 12 vendor names taken by LK2: no kit.
+- 03:35 UTC (23rd): B_DSHOW_2 60 rows (+00caf820 012172c0), builds. Next DSHOW kit (~20 rows): 00a3b510, 00cb0bc0 + 7 binders, 00caf820 -> CCmdQueue::Run, local lock classes 00caff70 00caf680 00cadd00 00cadc10 00caabe0 00caab30 00ca6a30 00caf890.
+- 03:45 UTC (23rd): sr/kit_overlap.py = rows in more than one open kit; run before every review. TREE_BOUNDS_1 gate PASS but 00cba190 00cba1f0 overlap FASTCOMPARE_1 -> out, 24 rows, rebuild; the two go to B7 with 00cb8960 (B_SCRIPT_SLOTS_1).
+- 03:52 UTC (23rd): 00c33590 00c1c700 released to A (GEN6); offered the other 4 rows of CODA_OUTPUTCONFIG (00c3ea60 00c3ea80 00c59960 00c599c0) too: do not build until A answers.
+- 03:56 UTC (23rd): all six CODA_OUTPUTCONFIG rows are A (GEN6): B_SH_SAL_SYSMIXERCTRL without them.
+- 04:10 UTC (23rd): B_CTIMER_1 (b6, 22 rows claimed; more definers may exist, CLASSIFY.part2 lines 264/521). VECCLEAR_3: 00460ea7 00461009 asked from A (GEN5). DELDTOR_4 13 rows (00d9f6c0 -> CTIMER). TREE_BOUNDS_1 24 rows rebuilding.
+- 04:15 UTC (23rd): B_SCRIPTMAP_1 (b7) 00cb8960 00cba190 00cba1f0 + CEntityScriptBindingBase.h, after FASTCOMPARE_1. B_CALLTARGETS_1 last pre-check.
+- 04:25 UTC (23rd): 00460ea7 00461009 released by A + claimed: B_VECCLEAR_3 31 rows. A lands from 02:10-02:40 real UTC.
+- 04:32 UTC (23rd): B_SCRIPTMAP_1 11 rows (+00cbdef0 00cbdfd0 00cbe010 00cbdf70 00cbdff0 00cbe030 00cbd5d0 00cb8930). B_CALLTARGETS_1 22 rows (00c5c130 out: asm note without asm in the thin row).
+- 04:45 UTC (23rd): owner ruling in A session (2026-12-23): class tables allowed per row where retail surely did it so (ctor/dtor proven in exe, all slots proven); NE4 gate patch first, build nothing before A names the commit. TODO: list our rows. sr/draft_literals.py compares literals draft vs landed.
+- 04:52 UTC (23rd): class table numbers: only A rows 00c1fea0 00c1fef0 (text scan); nothing to do for B.
+- 04:58 UTC (23rd): SR29 follow-up: ten private names of A + 23 unread + 43 uncompared pairs, same sheet WRONG_BODY.
+- 05:12 UTC (23rd): B_TREE_BOUNDS_1 shipped (24 rows): must land BEFORE B_CHARLESS_1; CHARLESS takes its 3 PK_DEBT lines out. B_CTIMER_1 24 rows, sources done.
+- 05:25 UTC (23rd): B_DELDTOR_4 shipped (13 rows). CTIMER_1 27 rows. CALLTARGETS_1 24 rows (+004dce88 007f50b0). Later family ~CLevelScriptBase<T> copies (149 entries raw, same behaviour). T3_PORT_QUEUE debt lines at 009e6530: A removes at booking of CHARLESS_1 (asked).
+- 05:35 UTC (23rd): B_SH_LISTBASE_2 = 24 rows; out 005fbd90 00936c70 00936910 (builder: gained unreferenced ~list copy at a retired binding). B6 writes a respell_batch patch + tests, then a small kit. Builder patches pending: B4 second patch (kit flags, funclet self, offsets), B6 this one.
+- 05:42 UTC (23rd): B_OWN_3 23 rows (+00744fb0, CThingNoiseFilters.h; released 0041c150 0041c700 CGraphicFrame.h CTCCreatureOpinionOfHero.h).
+- Open: names of 0041c150 0041c700 (~CGraphicFrame / ReleaseData, only PDB order; 12+ landed copies).
+- 05:50 UTC (23rd): B_DSHOW_2 gate stopped at 3d: +00cab770 00cac300 claimed (local struct PIN_INFO -> _PinInfo), 62 rows. BUILD NOTE for all: run kit/orphan_check.py before the gate, the pre-check leaves 3d out.
+- 06:00 UTC (23rd): B6 retired_copy patch read + tests pass: allowed for the small kit 005fbd90 00936c70 00936910 (name B_LISTDTOR_3). To A after that gate.

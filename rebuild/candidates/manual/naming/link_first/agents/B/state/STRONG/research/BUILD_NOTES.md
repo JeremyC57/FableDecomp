@@ -293,3 +293,4 @@ All of these, else the row stays as at HEAD:
 - 23rd 13:10, from A: DIFFCOPY_OK.txt must account for EVERY outside copy that gate step 6b counts ('N pre-existing outside' in the new-self check line), per home: address, bytes, called or not, home first in catalog order. review_kit.sh compares the two numbers.
 - Correction, 23rd 13:30: gate step 6b prints an outside copy once per emitting kit row (B_THINGALIVE_1: 37 lines = 15 copies, all named). Name every DISTINCT copy.
 - 23rd: precheck_7b.py PF_FOLDER [KIT_FOLDER] in /opt/fable_lane/sr (by B4) finds LNK2005 clashes among a kit's own rows before the gate.
+- 05:50 UTC (23rd), main: LAND_PRE=1 leaves out step 3d (orphaned spellings). Run kit/orphan_check.py on the pre-check tree for every kit that retires names, before you queue the gate (B_DSHOW_2 lost a gate to it).
