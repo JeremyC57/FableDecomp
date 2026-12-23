@@ -4094,3 +4094,4 @@ date	account	item	kind	status	note
 2026-12-23	A	008e72d0	naming	claimed	editor ED2: copies that differ (RS4); released by B
 2026-12-23	C	00404f00,00405650,0048e012,004900f5,00497a60,00498410,00498490,00540320,00540980,0054f4b0,0054f8e0,0054fb10,009a14e0,009a3c20,009bc900,009bcef0,009bd460,00a0fd90,00a0fdb0,00a10310,00a10390,00a10560,00ab7b00	naming	claimed	C_WIDETEXT_1: names with native wchar_t back to unsigned short, G (owner 2026-10-29; asked by A)
 2026-12-23	C	rebuild/include/engine/CFontBank.h,rebuild/include/engine/CStaticFontBank.h,rebuild/include/engine/WordWrapWideChar.h,rebuild/include/fable_ime.h	naming	claimed	C_WIDETEXT_1: names with native wchar_t back to unsigned short, G (owner 2026-10-29; asked by A)
+2026-12-23	B	00625ed0,0045228f,00452256,00463bff,00675e20,007e1e30,009c8990,00472033,0047200d,005dcf70,00ada240,00adcb90,004507a1,004b7980	naming	claimed	B_LEFTOVER_1: callers and copies of the last names
