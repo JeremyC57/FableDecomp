@@ -3110,3 +3110,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NUISystem_CYesNo.h	naming	claimed	plan K1_4: add-only opt-in, declarations only
 2026-12-23	B	rebuild/include/engine/NUISystem_COk.h	naming	claimed	plan K1_4: add-only opt-in, declarations only
 2026-12-23	B	rebuild/include/engine/NUISystem_CControllerDisconnect.h	naming	claimed	plan K1_4: add-only opt-in, declarations only
+2026-12-23	B	0076d270	naming	claimed	B_MELEEVEC_1: copies cured instead of booked
