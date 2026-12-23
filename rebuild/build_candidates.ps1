@@ -3629,7 +3629,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450855'
-        Module = '_global'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/45/CGuiControlTreePane_SortTreeRecursively_00450855.cpp'
         TestSource = '00/45/CGuiControlTreePane_SortTreeRecursively_00450855_test.cpp'
         PassPattern = 'CGuiControlTreePane_00450855_TEST PASS'
@@ -30821,14 +30821,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471c9a'
-        Module = 'CNearestBuildingWithProperty'
+        Module = 'COpinionTransientOffset'
         Source = '00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a.cpp'
         TestSource = '00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a_test.cpp'
         PassPattern = 'OK_0x00471c9a'
     }
     [pscustomobject]@{
         Address = '00479359'
-        Module = '_global'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/47/global_CalcStringLength_00479359.cpp'
         TestSource = '00/47/global_CalcStringLength_00479359_test.cpp'
         PassPattern = 'OK_0x00479359'
@@ -64404,7 +64404,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471c79'
-        Module = '_global'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/47/global_Alloc_00471c79.cpp'
         TestSource = '00/47/global_Alloc_00471c79_test.cpp'
         PassPattern = 'ALLOC_OK'
@@ -123712,7 +123712,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450d90'
-        Module = '_global'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/45/global_LinkedListInitialize_00450d90.cpp'
         TestSource = '00/45/global_LinkedListInitialize_00450d90_test.cpp'
         PassPattern = 'LINKED_LIST_INITIALIZE32_PASS'

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	77	DIFF
+value	0	0	same
+bytes	7ae2d3af4de68bfd61d2ead7d591b1ea23878736	777342fd5f301ae29998ab68b802fce10304705f	DIFF
+relocs	1	1	DIFF
+  reloc	+8	type 20	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
+DIFFERENT

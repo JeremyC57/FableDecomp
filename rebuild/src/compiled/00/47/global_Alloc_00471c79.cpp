@@ -1,22 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: Alloc
-// Reconstruction of Alloc @ 0x00471c79
-#include <new>
-extern "C" void* __cdecl malloc(unsigned int size);   // MSVCR71 import thunk 0x00BFEA0E
-
-class CScriptDataBase;
-
-// Subobject at +8 whose constructor takes the long arg (native thiscall, value-returning).
-struct SubObj {
-    SubObj(long a);   // extern ctor
-    int pad[6];
-};
-
-CScriptDataBase* __stdcall Alloc(long a) {
-    void* base = malloc(0x20);
-    SubObj* p = (SubObj*)((char*)base + 8);
-    if (p) {
-        new (p) SubObj(a);   // placement construct -> native thiscall, arg on stack
-    }
-    return (CScriptDataBase*)base;
-}
+// std::list<COpinionTransientOffset>::_M_create_node(const COpinionTransientOffset&) -- STLport 4.6: allocate a 0x20-byte node and copy-construct its value
+// Leaf: ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+#pragma optimize("s", on)
+template std::_List_node<COpinionTransientOffset>* std::list<COpinionTransientOffset>::_M_create_node(const COpinionTransientOffset&);

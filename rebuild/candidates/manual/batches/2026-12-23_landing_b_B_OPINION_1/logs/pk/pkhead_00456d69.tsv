@@ -1,0 +1,5 @@
+# leaf ??0COpinionDeedEffectsDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCOpinionDeedReactionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCOpinionTransientOffset@@@@QAE@XZ
+NEQ	NEQ	00456da4	b,c	pickany	30	28	n	y	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z

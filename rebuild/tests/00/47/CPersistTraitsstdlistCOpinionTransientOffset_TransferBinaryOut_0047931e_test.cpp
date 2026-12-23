@@ -1,153 +1,52 @@
+// Behaviour test for 0x0047931E CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryOut(CDataOutputStream&, const std::list<COpinionTransientOffset>&):
+// writes the count, then each 0x18-byte record in list order; an empty list writes the count 0 alone.
 #include <stdio.h>
-#include <string.h>
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#include "stlport/fable_containers.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+typedef std::list<COpinionTransientOffset> COffsets;
+template<> void CPersistTraits<COffsets>::TransferBinaryOut(CDataOutputStream& os, const COffsets& value);   // the row
+template unsigned int std::list<COpinionTransientOffset>::size() const;                                       // 0x00479359, the header's body
 
-// ---- Mock circular doubly-linked list node/container: value at +0x8 ----
-struct OpinionNode
-{
-    OpinionNode* next;          // +0x00
-    OpinionNode* prev;          // +0x04
-    unsigned char value[0x18];  // +0x08
-};
+static int g_writes = 0, g_counts = 0;
+static long g_count = -1, g_sizes[8];
+static const void* g_data[8];
+static void* g_this = 0;
+// Stands for 0x00993EB0
+void CDataOutputStream::WriteSLONG(long value) { g_this = this; g_count = value; ++g_counts; }
 
-struct OpinionList
-{
-    OpinionNode* head;          // +0x00  sentinel pointer
-};
-
-// Recording state for verification.
-namespace
-{
-    const int    MAX_REC = 8;
-    const void*  g_recSrc[MAX_REC];
-    int          g_recLen[MAX_REC];
-    int          g_recCount;
-    unsigned int g_lastCount;
-    void*        g_sizeThis;
-    void*        g_putThis;
-    unsigned int g_fakeSize;
-
-    void Reset()
-    {
-        memset(g_recSrc, 0, sizeof(g_recSrc));
-        memset(g_recLen, 0, sizeof(g_recLen));
-        g_recCount = 0;
-        g_lastCount = 0;
-        g_sizeThis = 0;
-        g_putThis = 0;
-    }
-}
-
-// ---- Stream must match the source's layout and NAME exactly: 5 virtuals
-//      (TransferBytes = slot 4), plus a non-virtual PutCount.  source.obj leaves
-//      OpinionStream::PutCount (?PutCount@OpinionStream@@QAEXI@Z) undefined and
-//      mangles the target's OpinionStream* parameter as PAUOpinionStream@@; giving
-//      this struct the identical name + members makes both the callee definition
-//      and the target's mangled reference resolve on the fallback link. ----
-struct OpinionStream
-{
+struct FakeStream {   // the stream's table: Write is slot 4
     virtual void v0() {}
     virtual void v1() {}
     virtual void v2() {}
     virtual void v3() {}
-    virtual void TransferBytes(const void* src, int len)
-    {
-        if (g_recCount < MAX_REC)
-        {
-            g_recSrc[g_recCount] = src;
-            g_recLen[g_recCount] = len;
-        }
-        ++g_recCount;
-    }
-    // Non-virtual member the source calls directly (reloc-masked rel32 call).
-    // Declared here, DEFINED out-of-line below so it is always emitted into
-    // test.obj (an inline body would be discarded because the test never calls it).
+    virtual void Write(const void* data, long size) { if (g_writes < 8) { g_data[g_writes] = data; g_sizes[g_writes] = size; } ++g_writes; }
 };
+struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
 
-// Out-of-line so this definition satisfies source.obj's undefined
-// ?PutCount@OpinionStream@@QAEXI@Z even though the test never calls PutCount itself.
-// Naming (NF443, 2026-11-25; NF438 q2): the callee stub follows the row's rebind to the PDB spelling
-// ?WriteSLONG@CDataOutputStream@@QAEXJ@Z (was ?PutCount@OpinionStream@@QAEXI@Z).
-class CDataOutputStream { public: void WriteSLONG(long count); };
-void CDataOutputStream::WriteSLONG(long count)
+int main(void)
 {
-    g_lastCount = (unsigned int)count;
-    g_putThis = reinterpret_cast<OpinionStream*>(this);
-}
-
-// ---- Reloc-masked helper stub (matches the source's extern "C" __fastcall decl:
-//      undefined symbol @OpinionList_Size_0047931e@4) ----
-extern "C" unsigned int __fastcall OpinionList_Size_0047931e(OpinionList* list)
-{
-    g_sizeThis = list;
-    return g_fakeSize;
-}
-
-// The function under test is DEFINED in source_cpp, declared there WITHOUT
-// extern "C", so it mangles as
-//   ?CPersistTraits_OpinionList_TransferBinaryOut_0047931e@@YIXPAX0PAUOpinionStream@@PAUOpinionList@@@Z
-// Declare it here with the IDENTICAL C++ signature (plain __fastcall, same struct
-// names) so this reference produces that same mangled symbol and resolves to the
-// source.obj definition on the fallback link.  (No extern "C" here -- that was the
-// LINK_FAIL: it produced @...@16 which source.obj never defines.)
-void __fastcall
-CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
-    void* self_ecx, void* edx, OpinionStream* stream, OpinionList* list);
-
-int main()
-{
-    OpinionStream stream;
-
-    // Populated list: sentinel + two value nodes, circular.
-    OpinionNode sentinel, a, b;
-    memset(&sentinel, 0, sizeof(sentinel));
-    memset(&a, 0, sizeof(a));
-    memset(&b, 0, sizeof(b));
-    a.value[0] = 0xAA;
-    b.value[0] = 0xBB;
-    sentinel.next = &a;   sentinel.prev = &b;
-    a.next = &b;          a.prev = &sentinel;
-    b.next = &sentinel;   b.prev = &a;
-    OpinionList list;
-    list.head = &sentinel;
-
-    Reset();
-    g_fakeSize = 2;
-    CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
-        (void*)0xF00D, (void*)0, &stream, &list);
-
-    bool okPopulated =
-        g_sizeThis == &list &&
-        g_putThis == &stream &&
-        g_lastCount == 2 &&
-        g_recCount == 2 &&
-        g_recSrc[0] == a.value && g_recLen[0] == 0x18 &&
-        g_recSrc[1] == b.value && g_recLen[1] == 0x18;
-
-    // Empty list: sentinel points to itself.
-    OpinionNode emptySentinel;
-    memset(&emptySentinel, 0, sizeof(emptySentinel));
-    emptySentinel.next = &emptySentinel;
-    emptySentinel.prev = &emptySentinel;
-    OpinionList emptyList;
-    emptyList.head = &emptySentinel;
-
-    Reset();
-    g_fakeSize = 0;
-    CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
-        (void*)0xF00D, (void*)0, &stream, &emptyList);
-
-    bool okEmpty =
-        g_sizeThis == &emptyList &&
-        g_putThis == &stream &&
-        g_lastCount == 0 &&
-        g_recCount == 0;
-
-    if (!okPopulated || !okEmpty)
-    {
-        printf("CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST FAIL\n");
-        return 1;
-    }
-
-    printf("CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST PASS\n");
-    return 0;
+    static Node head, a, b;
+    head.next = &a; a.next = &b; b.next = &head;
+    head.prev = &b; b.prev = &a; a.prev = &head;
+    Node* storage = &head;                      // the list is one word: the sentinel pointer
+    FakeStream fake; char traits[4];
+    CDataOutputStream& stream = *(CDataOutputStream*)(void*)&fake;
+    ((CPersistTraits<COffsets>*)(void*)traits)->TransferBinaryOut(stream, *(const COffsets*)(const void*)&storage);
+    bool ok = sizeof(COffsets) == 4 && sizeof(COpinionTransientOffset) == 0x18 && g_this == (void*)&fake && g_counts == 1 && g_count == 2 && g_writes == 2
+        && g_data[0] == a.value && g_sizes[0] == 0x18 && g_data[1] == b.value && g_sizes[1] == 0x18;
+    head.next = head.prev = &head; g_writes = g_counts = 0; g_count = -1;
+    ((CPersistTraits<COffsets>*)(void*)traits)->TransferBinaryOut(stream, *(const COffsets*)(const void*)&storage);
+    ok = ok && g_counts == 1 && g_count == 0 && g_writes == 0;
+    printf(ok ? "CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST PASS\n" : "CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

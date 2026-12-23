@@ -127,6 +127,8 @@
 #include "engine/COpinionPersonalityDef.h"
 #include "engine/CTCCreatureOpinionOfHero.h"
 #include "engine/ThingAlive.h"
+// push_back 0x00479449 is out of line in retail and this row only calls it: declared as instantiated elsewhere, so that the object holds no copy of its own (it would be speed code, the home is size code)
+extern template void std::list<COpinionTransientOffset>::push_back(const COpinionTransientOffset&);
 // IS_THING_ALIVE<T> (engine/ThingAlive.h): retail calls the <CThingAICreature*> COMDAT 0x004A88F0 (2 sites) and the
 // <CIntelligentPointer<CThing> > COMDAT 0x004CC340 (3 sites) and expands the <CThing*> tests of hero_thing inline.
 

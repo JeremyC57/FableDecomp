@@ -25,6 +25,10 @@ class CPersistContext;
 class COpinionDeedReactionDef : public CParentDefClassBase {
 public:
     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
+#ifdef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECL
+    // Opt-in (B6, row 0x00456DA4): the copy constructor, out of line in retail and landed. Declaration only.
+    COpinionDeedReactionDef(const COpinionDeedReactionDef&);           // 0x00471F60
+#endif
     virtual ~COpinionDeedReactionDef();                 // slot 0 0x0047200d (scalar deleting); ~ 0x0047955B (??1COpinionDeedReactionDef@@UAE@XZ)
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19

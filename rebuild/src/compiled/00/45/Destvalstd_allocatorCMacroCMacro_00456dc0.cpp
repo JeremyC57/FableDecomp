@@ -1,26 +1,26 @@
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// COpinionDeedEffectsDef::~COpinionDeedEffectsDef() -- the implicit destructor: WarningText, Reaction, Effects, then ~CParentDefClassBase
+// Leaf: ??1COpinionDeedEffectsDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00456DC0, 35 bytes.
+// Identity: called by the deleting destructor 0x00456DA4. It calls ~vector<CCharString> 0x00414EA0 at +0x64, ~vector<COpinionDeedReactionDef> 0x00453483
+//   at +0x54, ~_List_base<COpinionTransientOffset> 0x00450DAB at +0x4C and jumps to ~CParentDefClassBase 0x00430300. No class table is stored: the
+//   implicit destructor. Was the free function Dest_val.
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-struct MA { char pad[0x4c]; char a; };
-// Leaf: ?Dest_val@@YIXPAD@Z
-struct MB { char pad[0x54-0x4c]; char b; };
-struct MC { char pad[0x64-0x54]; char c; };
-struct Obj {
-    char base[0x4c];
-    MA ma;   /* +0x4c */
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+#include "engine/COpinionDeedReactionDef.h"
+#include "engine/COpinionDeedEffectsDef.h"
 
-extern "C" void __fastcall sub_A(void* p);   /* dtor for +0x64 */
-extern "C" void __fastcall sub_B(void* p);   /* dtor for +0x54 */
-extern "C" void __fastcall sub_C(void* p);   /* dtor for +0x4c */
- /* dtor for this */
-
-void __fastcall Dest_val(char* self)
-{
-    sub_A(self + 0x64);
-    sub_B(self + 0x54);
-    sub_C(self + 0x4c);
-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+namespace {   // Fidelity: scaffolding, not retail (never called): one local object makes VC7.1 emit the implicit destructor
+void DropOne() { COpinionDeedEffectsDef def; }
 }

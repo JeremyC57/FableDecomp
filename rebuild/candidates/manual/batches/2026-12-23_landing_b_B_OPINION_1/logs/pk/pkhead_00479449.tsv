@@ -1,0 +1,4 @@
+# leaf ?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCOpinionTransientOffset@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCOpinionTransientOffset@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?insert@?$list@VCOpinionTransientOffset@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@@2@U32@ABVCOpinionTransientOffset@@@Z

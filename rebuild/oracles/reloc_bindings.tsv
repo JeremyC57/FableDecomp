@@ -257,9 +257,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7COpinionDeedMaskDef@@6B@	01233dec	00456d25
 ?MemberAt3C_dtor@@YIXPAX@Z	004519c2	00456d43
 ??_7COpinionDeedEffectsDef@@6B@	01233e54	00456d69
-@sub_A@4	00414ea0	00456dc0
-@sub_B@4	00453483	00456dc0
-@sub_C@4	00450dab	00456dc0
 ??_7CCombatDialogueDef@@6B@	01233ebc	00456de3
 ??0CDefString@@QAE@XZ	0042d9d0	00457178
 ??_7CSpecialAbilitiesMultiStrikeDef@@6B@	0123412c	00457178
@@ -362,7 +359,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7CAbilityTrackDef@@6B@	0123649c	004786cf
 ??_7CAbilityTrackLevelDef@@6B@	01236504	004787f6
 ??0CElement72_004787f6@@QAE@ABU0@@Z	004787f6	00478ebc
-@OpinionList_Size_0047931e@4	00479359	0047931e
 ?InsertOverflow@ObjectiveVector@@QAEXPAUObjective@@ABU2@ABUAllocator@@K_N@Z	0047c030	0047a8e0
 ?Sprintf@CCharString@@QAAXPBDZZ	0099f1f0	0047a8e0
 ??4Str@@QAEAAU0@ABU0@@Z	0099ec30	0047b630
@@ -4789,7 +4785,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??_7COpinionPersonalityDef@@6B@	01233f8c	00456f71
 ??_H@YGXPAXIHP6EPAX0@Z@Z	004038c0	00456f71
 ?member_dtor@@YIXPAX@Z	00451a03	00456fd8
-??0SubObj@@QAE@J@Z	00471c9a	00471c79
 ??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXAAW4EHeroTrainingStatus@@@Z	004ddecb	004ddeaa
 ?Transfer_004522f4@CPersistContext@@QAEXPAX@Z	004522f4	004de36b
 ??$Transfer@W4EGiftType@@@CPersistContext@@QAEXAAW4EGiftType@@@Z	004de566	004de545
@@ -7567,10 +7562,6 @@ __itow	00bfedee	00a0dac0
 ??_7CPlayerInventoryDef@@6B@	01235274	00459af3
 ?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0	00464d23
 ?resize@?$vector@M@std@@QAEXIABM@Z	00442770	00464d23
-??0?$list@VCOpinionTransientOffset@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	00450d90	004792cf
-??1?$list@VCOpinionTransientOffset@@@std@@QAE@XZ	00450dab	004792cf
-?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@@std@@@Z	00479369	004792cf
-?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@@std@@@Z	0047931e	004792cf
 ?_M_insert_overflow@?$vector@U?$pair@MW4EConversationAttitude@@@@@@QAEXPAU?$pair@MW4EConversationAttitude@@@@ABU2@ABU__false_type@@I_N@Z	004d1250	004d1e20
 ??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea2ae	004ea21e
 ??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea2bb	004ea21e
@@ -10387,7 +10378,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4CCombatAbilityUseProjectileWeaponDef@@QAEAAV0@ABV0@@Z	00453f93	00453f8e
 ??4CSnowTrollDef@@QAEAAV0@ABV0@@Z	004541df	004541da
 ?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	00676be0	00454b8e
-??0?$list@VCOpinionTransientOffset@@@@QAE@ABU?$allocator@VCOpinionTransientOffset@@@@@Z	00450d90	00456d69
 ??$Transfer@VCPhysicalPrimitiveInit@@@CPersistContext@@QAEXAAVCPhysicalPrimitiveInit@@@Z	00458833	004585fe
 ?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ	0044f3b2	00458833
 ?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCMemoryDataInputStream@@PAVCPhysicalPrimitiveInit@@@Z	0067f870	00458833
@@ -10472,7 +10462,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4CAppearanceDef@@QAEAAV0@ABV0@@Z	004717c7	004717c2
 ??4CAnimationSet@@QAEAAV0@ABV0@@Z	00471832	004717c7
 ??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z	00471a77	00471a72
-?_M_create_node@?$list@VCOpinionTransientOffset@@@std@@QAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c40
 ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z	00450a14	00472bdd
 ??$__copy_backward_ptrs@VCQuickAccessItemButtonGuiDef@@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	00476497	00476212
 ?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z	004763af	00476212
@@ -12315,7 +12304,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CAppearanceModifierDef_dtor@CAppearanceModifierDef@@QAEXXZ	0045641a	004563fe
 ?CFactionDef_dtor@CFactionDef@@QAEXXZ	00456531	00456515
 ?scalar_dtor@CCameraManagerDef@@QAIXXZ	004567db	004567bf
-@COpinionDeedEffectsDef_dtor@4	00456dc0	00456da4
 ?COpinionPersonalityDef_dtor@@YIXPAVCOpinionPersonalityDef@@@Z	00456fd8	00456fbc
 ?CSpecialAbilitiesMultiStrikeDef_dtor@@YIXPAVCSpecialAbilitiesMultiStrikeDef@@@Z	0045720a	004571ee
 ?CSpecialAbilitiesMultiArrowDef_dtor@@YIXPAVCSpecialAbilitiesMultiArrowDef@@@Z	004572a7	0045728b
@@ -29526,8 +29514,6 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ?UpdateMarkers@CDrawMiniMap@NPlayerGui@@QAEX_N@Z	00643e9a	004378c0
 ??0COpinionTransientOffset@@QAE@XZ	006815f0	00479369
 ?TransferBinaryIn@COpinionTransientOffset@@QAEXAAVCMemoryDataInputStream@@@Z	004793f8	00479369
-?clear@?$list@VCOpinionTransientOffset@@@std@@QAEXXZ	00450855	00479369
-?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449	00479369
 ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	0043b570	00487fb0
 ?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z	004195af	00487fb0
 ??$Transfer@W4EClockHandType@@@CPersistContext@@QAEXAAW4EClockHandType@@@Z	004e44ae	004e448d
@@ -47491,3 +47477,12 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ?Update@CSoundPlayer@@QAEXXZ	00c15c70	00c092d0
 ??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z	00469149	00469012
 ?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b	00469012
+??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	00450d90	00450d90
+??_GCOpinionDeedEffectsDef@@UAEPAXI@Z	00456da4	00456da4
+??1COpinionDeedEffectsDef@@UAE@XZ	00456dc0	00456da4
+??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z	00471c40	00471c40
+?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c40
+??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c9a	00471c79
+?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	0047931e	004792cf
+?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	00479369	004792cf
+?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	00479359	0047931e

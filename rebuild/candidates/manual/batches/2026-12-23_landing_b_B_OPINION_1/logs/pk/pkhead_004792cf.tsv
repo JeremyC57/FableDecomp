@@ -1,0 +1,5 @@
+# leaf ??$Transfer@V?$list@VCOpinionTransientOffset@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCOpinionTransientOffset@@@std@@QAE@XZ
+EQ	EQ	00450d90	a	pickany	27	27	y	y	??0?$list@VCOpinionTransientOffset@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QAE@XZ

@@ -509,7 +509,7 @@ address	name	length	bytes
 0044f6ba	CPhysicsDef::`scalar deleting destructor'	34	568bf1c706a00b2301e888ce5a00f644240801740756e8e7f27a00598bc65ec20400
 0044faba	CHairCardDef::`scalar deleting destructor'	34	568bf1c706a00b2301e888ca5a00f644240801740756e8e7ee7a00598bc65ec20400
 00450b79	CThingMultiArrowShotDef::`scalar deleting destructor'	34	568bf1c706a00b2301e8c9b95a00f644240801740756e828de7a00598bc65ec20400
-00450855	_global::StdList_Clear_00450855	39	56578bf98b078b303bf0740f8bc68b3650e8a9e17a003b375975f18b0789008b3f897f045f5ec3
+00450855	std::_List_base<COpinionTransientOffset>::clear	39	56578bf98b078b303bf0740f8bc68b3650e8a9e17a003b375975f18b0789008b3f897f045f5ec3
 004516e7	std::vector<float,std::allocator<float> >::vector	40	56ff7424108bf1ff74240ce843f7ffffff74240c8b0e8b54240ce85ac9feff8946048bc65ec20c00
 00450e92	_global::RbTree_Clear_00450e92	41	568bf1837e0400741e8b06ff7004e81bf8ffff8b068940088b06836004008b0689400c836604005ec3
 00450edf	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, float> > >::clear	41	568bf1837e0400741e8b06ff7004e8fbf7ffff8b068940088b06836004008b0689400c836604005ec3
@@ -4345,8 +4345,8 @@ address	name	length	bytes
 0046fece	CAppearanceModifierGraphics::CAppearanceModifierGraphics	13	8bc133c98908894804894808c3
 0047040e	CNavQuadTree::CNavigationLayer::CNavigationLayer	28	8bc133c9890889480489480888480d89481089481489481888481dc3
 00471954	CAnimationEntry::CAnimationEntry	38	8bc18b4c24048b1189108b51048950048b51088950088b490c85c989480c7403ff4104c20400
-00471c9a	CNearestBuildingWithProperty::CNearestBuildingWithProperty	43	8bc18b4c24048b1189108b51048950048b51088950088b510c89500c8b51108950108b4914894814c20400
-00479359	CBasicString<char>::CalcStringLength	16	8b118b0a33c0eb038b09403bca75f9c3
+00471c9a	COpinionTransientOffset::COpinionTransientOffset	43	8bc18b4c24048b1189108b51048950048b51088950088b510c89500c8b51108950108b4914894814c20400
+00479359	std::list<COpinionTransientOffset>::size	16	8b118b0a33c0eb038b09403bca75f9c3
 0047cfc2	CUserProfileManager::GetSoundVolume	17	80790c007407d981e4000000c3d94124c3
 0048bc40	CThing::IsIncludedInThingScans	36	8a8191000000a8047417a80874138ac8f6d1f6c101740aa8207506b801000000c333c0c3
 0048da89	CFontBank::GetStringWidth	25	558bec51518b016a00ff75088d55f852ff5004d900c9c20400
@@ -9127,7 +9127,7 @@ address	name	length	bytes
 0045e2e9	COpinionDeedMaskDef::Transfer	33	568bf18b4c24088d463950e8514efdff8b4c240883c63c56e8040000005ec20400
 0046b81d	std::fill<C3DClothQuad*,C3DClothQuad>	33	85d28bc17618565785c0740a8b74240c8bf8a5a5a5a583c0104a75ec5f5ec20400
 004717a1	CFactionDef::Transfer	33	568bf18b4c24088d463c50e8481afcff8b4c240883c64856e83b1afcff5ec20400
-00471c79	_global::StdList_CreateNode_sz0x20_00471c79	33	566a20e88dcd78008bf0598d4e0885c97409ff742408e8060000008bc65ec20400
+00471c79	std::list<COpinionTransientOffset>::_M_create_node	33	566a20e88dcd78008bf0598d4e0885c97409ff742408e8060000008bc65ec20400
 00477cb1	CEngineLocalDetailLayerDef::Transfer	33	568bf18b4c24088d463c50e8fecffeff8b4c240883c64856e8040000005ec20400
 00478722	CAbilityTrackDef::~CAbilityTrackDef	33	56578bf98d77408b56048b0ee81e0000008bcee8090000008bcf5f5ee9bd7bfbff
 0047b300	_global::ScalarDeletingDtor_0047b300	33	568bf18d4e04e8d5375200f644240801740956e8a436780083c4048bc65ec20400
@@ -13989,7 +13989,7 @@ address	name	length	bytes
 0042a5af	RBTreeIterator_MoveToMax_C	17	568bf1ff36e829efffff8906598bc65ec3
 0042b687	std::list<long, std::allocator<long>>::push_back	26	558becff75088b11518bc489108d450850e896f4ffff5dc20400
 0042b6b8	std::list<NUISystem::CComponent*>::push_back	26	558becff75088b11518bc489108d450850e8bcf4ffff5dc20400
-00450d90	LinkedList_Initialize	27	568bf18326006a20e871dc7a0089008940048906598bc65ec20400
+00450d90	std::_List_base<COpinionTransientOffset>::_List_base	27	568bf18326006a20e871dc7a0089008940048906598bc65ec20400
 008702d0	Handle_InitInvalid_008702d0	17	8bc133c9c700ffffffff894804884808c3
 00c44b50	InputEvent_CheckKeyAndGetFrames	34	568db1800000008bcee862d001008b4c24083bc87308518bcee872d001005ec20400
 0045c4d2	std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType >, std::allocator<std::pair<ECombatCreatureType const, long> > >::_M_create_node	34	6a18e835257a00598d481085c974108b542404568b3289318b52048951045ec20400
