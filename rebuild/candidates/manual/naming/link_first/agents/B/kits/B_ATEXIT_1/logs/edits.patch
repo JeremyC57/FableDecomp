@@ -1,0 +1,3143 @@
+diff --git a/rebuild/include/engine/CComponentInstance.h b/rebuild/include/engine/CComponentInstance.h
+index d717d52fbd..9a1a9cb580 100644
+--- a/rebuild/include/engine/CComponentInstance.h
++++ b/rebuild/include/engine/CComponentInstance.h
+@@ -6,6 +6,22 @@
+ // native B0DC20 member accesses use the original retail container sizes.
+ namespace NParticleEngine {
+ class CComponentInstance:public CBaseClass {
++#ifdef FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR
++public:
++ // Opt-in (row 0x00AF4530): the default constructor, inline in retail. No layout change.
++ CComponentInstance() : Enabled(true) {}
++#endif
++#ifdef FABLE_RETAIL_CCOMPONENTINSTANCE_ASSIGN_BODY
++public:
++ // Opt-in (row 0x00AF6690): the memberwise assignment written out, inline. No layout change.
++ CComponentInstance& operator=(const CComponentInstance& other)
++ {
++  Component=other.Component;
++  Enabled=other.Enabled;
++  InstanceName=other.InstanceName;
++  return *this;
++ }
++#endif
+ public:CCountedPointer<CPSCBase> Component;bool Enabled;unsigned long InstanceName;
+ };
+ }
+diff --git a/rebuild/include/engine/CIPhysicsFacesSegmentBase.h b/rebuild/include/engine/CIPhysicsFacesSegmentBase.h
+index 34e436032f..a15bdda32e 100644
+--- a/rebuild/include/engine/CIPhysicsFacesSegmentBase.h
++++ b/rebuild/include/engine/CIPhysicsFacesSegmentBase.h
+@@ -8,6 +8,9 @@
+ #include "engine/CPlane.h"
+ #include "engine/C3DTriangle2.h"
+ #endif
++#ifdef FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
++#include "engine/CArray.h"
++#endif
+ class CPhysicsMesh;
+ class C3DVector;
+ // Both original PDBs: Ego_r TPI0xd4a5, FableWin TPI0xd2b3, size4.
+@@ -26,6 +29,11 @@ public:
+     void GetCollidedWithTriangles(const CPhysicsMesh*,float,const C3DVector&,
+         const C3DVector&,std::vector<long>&) const;
+ protected:
++#ifdef FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
++    // Opt-in (static initializer pair 0x01224420 / 0x0122AAF0): Ego_d exact, protected statics. Declaration only: no layout change.
++    static long LastSearchIdentifier;       // 0x013D2D44
++    static CArray<long> LastSearchIndex;    // 0x013D2D48
++#endif
+ #ifdef FABLE_RETAIL_CIPHYSICS_DIVIDING_PLANE_PASS24
+     // Retail opt-in (Codex pass 24): both PDBs spell the protected static at 0x00A86110.
+     static CPlane FABLE_FASTCALL CalculateDividingPlane(const CArray<C3DVector>& point_list, const CArray<C3DTriangle2>& faces_list, const CArray<unsigned short>& triangle_indices, long level);
+diff --git a/rebuild/include/engine/CPSCBase.h b/rebuild/include/engine/CPSCBase.h
+index a9c9ee1e98..0daa7f14bb 100644
+--- a/rebuild/include/engine/CPSCBase.h
++++ b/rebuild/include/engine/CPSCBase.h
+@@ -115,6 +115,10 @@ public:
+ public:
+  bool GetUpdateStarted() const { return UpdateStarted; }
+ #endif
++#ifdef FABLE_RETAIL_CPSCBASE_SETPARTICLESYSTEM
++ // Opt-in (row 0x00AF4530): the PDB's ?SetParticleSystem@CPSCBase@NParticleEngine@@QAEXPBVCParticleSystem@2@@Z, inline in retail. No layout change.
++ void SetParticleSystem(const CParticleSystem* system) { ParticleSystem = system; }
++#endif
+ private: const CParticleSystem* ParticleSystem;bool UpdateStarted:1;
+ protected: bool Initialised:1;
+ };
+diff --git a/rebuild/include/engine/CParticleEmitter.h b/rebuild/include/engine/CParticleEmitter.h
+index 68abe73d7c..7ca254cb4f 100644
+--- a/rebuild/include/engine/CParticleEmitter.h
++++ b/rebuild/include/engine/CParticleEmitter.h
+@@ -111,6 +111,11 @@ public:
+ #ifdef FABLE_RETAIL_CPARTICLEEMITTER_UPDATE
+  bool IsEmitter2D()const{return Emitter2D;}
+  void Update();
++#endif
++#ifdef FABLE_RETAIL_CPARTICLEEMITTER_HASALLOCATED
++ // Opt-in (rows 0x00AED1B0 / 0x00AED220): both PDBs, out of line in retail. Declarations only.
++ bool HasAllocatedParticles();                                         // 0x00AED1B0
++ bool HasAllocatedDecals();                                            // 0x00AED220
+ #endif
+  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
+ #ifdef FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
+diff --git a/rebuild/include/engine/CPhysicsMesh.h b/rebuild/include/engine/CPhysicsMesh.h
+index e871765532..d3ebd62657 100644
+--- a/rebuild/include/engine/CPhysicsMesh.h
++++ b/rebuild/include/engine/CPhysicsMesh.h
+@@ -43,7 +43,14 @@ class C3DMeshFile;
+ class CCharString;
+ #include "stlport/fable_containers.h"
+ #endif
++#ifdef FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET
++#include "stlport/fable_containers.h"
++#endif
+ class CPhysicsMesh : public CIVCountedPointeeBase {
++#ifdef FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET
++    // Opt-in (static initializer pair 0x012243C0 / 0x0122AAB0): Ego_d exact, private static. Declaration only: no layout change.
++    static std::vector<long> SingleInstanceCollisionSet;   // 0x013D2D1C
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CPHYSICSMESH_GETNOHELPERS
+     // LF5 opt-in (link-first, rows 0x00A11750 / 0x00A11800, the CPhysicsMeshObject forwarders): Ego_r.pdb 0x00B4D9B0 / 0x00B4D9F0 + FableWin.pdb
+diff --git a/rebuild/include/engine/CTCShapeManager.h b/rebuild/include/engine/CTCShapeManager.h
+index 74a1cb4961..f5a852660a 100644
+--- a/rebuild/include/engine/CTCShapeManager.h
++++ b/rebuild/include/engine/CTCShapeManager.h
+@@ -26,6 +26,9 @@ namespace NShape { class CShape; }
+ namespace NShape { class CShape; enum EShape; }
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
++#include "stlport/fable_containers.h"
++#endif
+ // Ego_r TPI0x2cd5b; original CTCBase and vector reduction put complete native extent at30.
+ class CTCShapeManager : public CTCBase {
+ public:
+@@ -90,6 +93,10 @@ private:
+ #endif
+     bool Activated,NewShapeActivated,LeavingShape;
+     C2DBoxF ClosedShapeBounds;
++#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
++    // Opt-in (static initializer pair 0x0121EE20 / 0x01229AB0): Ego_d exact, private static. Declaration only: no layout change.
++    static std::vector<CTCShapeManager*> RegisteredInstantiations;   // 0x013BAD80
++#endif
+ #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS
+     // agentFAM03 (2026-11-11): retail virtuals the declarations above lack, declaration only (no layout change; the
+     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index 576566a508..f4b370f22b 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -105,6 +105,12 @@ public:
+     // of line in retail at 0x00406DF0 (drops the static counted pointer 0x013B7D4C; between ClampResolution 0x00406D90 and CreateSaveGame
+     // 0x00406E30, as in Ego_r). Declaration only.
+     static void __fastcall Release();                                     // 0x00406DF0
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS_MEMBER
++// Opt-in (row 0x00406DF0): declaration only, no layout change. Needs engine/CCountedPointer.h first.
++private:
++    static CCountedPointer<CUserProfileManager> PClass;                   // 0x013B7D4C (Ego_r / FableWin dynamic initializer; as in fable_user_profile.h)
++public:
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
+     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile
+diff --git a/rebuild/include/engine/NSpeechGainManager.h b/rebuild/include/engine/NSpeechGainManager.h
+index cee80d89c1..bd6dd4ecc6 100644
+--- a/rebuild/include/engine/NSpeechGainManager.h
++++ b/rebuild/include/engine/NSpeechGainManager.h
+@@ -11,9 +11,9 @@
+ //   constructors are inline in retail: the default one stores nothing (0x006E3F3E passes an unwritten frame temporary to
+ //   _M_fill_insert); the (MM) one turns the layer's attack / release times in seconds into gain deltas per frame
+ //   (0x006E3F6E..0x006E3FC3, body reconstructed from those bytes).
+-// Statics (descriptive names, the established spellings of the landed same-TU rows; no data-symbol name source):
+-//   g_LastUpdateFrame 0x013BAB8C, g_LayerSpeakerCounts 0x013BAB94 (vector<unsigned short>: its fill insert is the shared COMDAT
+-//   vector<unsigned short>::_M_fill_insert 0x005149F0, called at 0x006E3F06), g_ActiveDialogue 0x013BABA0, g_ResponseTimes 0x013BABA4.
++// Statics (Ego_d exact spellings; Ego_r has the dynamic initializers of LayerCount, ActiveDialogue, LayerResponseTimes in this order):
++//   LastUpdateFrame 0x013BAB8C, LayerCount 0x013BAB94 (vector<unsigned short>: its fill insert is the shared COMDAT
++//   vector<unsigned short>::_M_fill_insert 0x005149F0, called at 0x006E3F06), ActiveDialogue 0x013BABA0, LayerResponseTimes 0x013BABA4.
+ #include "rebuild_abi.h"
+ #include "fable_compiler.h"
+ #include "stlport/fable_containers.h"
+@@ -105,10 +105,10 @@ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vecto
+ class CActiveDialogueInfo;
+ #endif
+ 
+-extern long g_LastUpdateFrame;                                           // 0x013BAB8C
+-extern std::vector<unsigned short> g_LayerSpeakerCounts;                 // 0x013BAB94
+-extern std::list<CActiveDialogueInfo> g_ActiveDialogue;                  // 0x013BABA0
+-extern std::vector<CResponseTimes> g_ResponseTimes;                      // 0x013BABA4
++extern long LastUpdateFrame;                                           // 0x013BAB8C
++extern std::vector<unsigned short> LayerCount;                 // 0x013BAB94
++extern std::list<CActiveDialogueInfo> ActiveDialogue;                  // 0x013BABA0
++extern std::vector<CResponseTimes> LayerResponseTimes;                      // 0x013BABA4
+ 
+ void __fastcall Initialise(const CWorld& world);                         // 0x006E3EC0
+ 
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h b/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
+index 19e0c7ee70..292e20105f 100644
+--- a/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
+@@ -19,6 +19,12 @@ protected:
+     float GetSpeechDurationSeconds() const;
+     bool IsSoundPlaying() const { return SoundStartedPlaying; }
+     virtual void DisplayText() = 0;
++#ifdef FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
++    // Opt-in (row 0x0121EC80): the private static of Ego_d.pdb (0x013BAD18). No layout change.
++private:
++    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;
++protected:
++#endif
+     CScriptThing PTargetThing;
+     long UpdateCounter;
+     double TimeCurrentLineStarted;
+diff --git a/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp b/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
+index fe6157e273..f839805493 100644
+--- a/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
++++ b/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
+@@ -12,35 +12,15 @@
+ // Name (CX1, link-first group 1): Ego_r.pdb 0x00405E00 + FableWin.pdb 0x0187A860 ?Release@CUserProfileManager@@SIXXZ; the retail run
+ //   ClampResolution 0x00406D90, this row, CreateSaveGame 0x00406E30 is the Ego_r run 0x00405DA0, 0x00405E00, 0x00405E40. Declared by the
+ //   shared engine/CUserProfileManager.h (opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE); the pointer model below is the row's own.
+-#include "fable_compiler.h"
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS_MEMBER
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIRTUAL_DTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "fable_compiler.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CUserProfileManager.h"
+-struct SCountBlock {
+-    long m_references;
+-    void (__fastcall* m_pfnDestroy)(void*);
+-    void* m_pObject;
+-};
+-
+-struct CCountedPointerStatic {
+-    void* m_pObject;
+-    SCountBlock* m_pCount;
+-    FABLE_FORCEINLINE void Reset(void* object)
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pCount = 0;
+-        m_pObject = object;
+-    }
+-};
+-
+-extern CCountedPointerStatic g_pointer_013b7d4c;   // 0x013B7D4C
+ 
+ void CUserProfileManager::Release()
+ {
+-    g_pointer_013b7d4c.Reset(0);
+-}
+\ No newline at end of file
++    PClass.Reset(0);                                        // 0x013B7D4C
++}
+diff --git a/rebuild/src/compiled/00/6e/NSpeechGainManager_GetTargetGain_006e2b70.cpp b/rebuild/src/compiled/00/6e/NSpeechGainManager_GetTargetGain_006e2b70.cpp
+index d2ee4b6ae7..f73bdb2d06 100644
+--- a/rebuild/src/compiled/00/6e/NSpeechGainManager_GetTargetGain_006e2b70.cpp
++++ b/rebuild/src/compiled/00/6e/NSpeechGainManager_GetTargetGain_006e2b70.cpp
+@@ -1,5 +1,5 @@
+ // NSpeechGainManager::GetTargetGain(const CActiveDialogueInfo& info, const vector<CDialogueLayerDef>& layerDefs) -- the gain a speaking line should fade to: 1 when speech-gain management is off, otherwise the layer def's high/mid/low level picked from the line's layer, whether it heads its layer and how many lines speak on the layers above it
+-// Leaf: ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z
++// Leaf: ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E2B70, 137 bytes (+ int3 padding), `__fastcall` (ecx = info, edx = layerDefs),
+ //   float in st(0), plain `ret`.
+@@ -19,7 +19,8 @@
+ //   Ego_d.pdb LF_FIELDLIST 0x14C96, installed-game header_enums.csv): DIALOGUE_LAYER_FOREGROUND 0, _MIDGROUND 1, _BACKGROUND 2, _LAST 3;
+ //   were the stand-ins DIALOGUE_LAYER_0 / _1 / _2 / _NONE / _COUNT or a bare cast.
+ namespace std {
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -57,7 +58,7 @@ public:
+     float FocusShiftDistanceThreshold;                      // +0x3C
+ };
+ 
+-extern std::vector<short> g_LayerSpeakerCounts;             // 0x013BAB94
++extern std::vector<unsigned short> LayerCount;             // 0x013BAB94
+ 
+ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layerDefs)
+ {
+@@ -69,17 +70,17 @@ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vecto
+         gain = layerDefs[0].GainLevelHigh;
+         break;
+     case DIALOGUE_LAYER_MIDGROUND:
+-        if (g_LayerSpeakerCounts[0] == 0 && info.IsLayerHead)
++        if (LayerCount[0] == 0 && info.IsLayerHead)
+             gain = layerDefs[1].GainLevelHigh;
+         else
+             gain = layerDefs[1].GainLevelLow;
+         break;
+     case DIALOGUE_LAYER_BACKGROUND:
+-        if (g_LayerSpeakerCounts[0] == 0)
++        if (LayerCount[0] == 0)
+             gain = layerDefs[2].GainLevelHigh;
+         else
+             gain = layerDefs[2].GainLevelLow;
+-        if (!(gain > 0.0f) || g_LayerSpeakerCounts[1] != 0)
++        if (!(gain > 0.0f) || LayerCount[1] != 0)
+             gain = layerDefs[2].GainLevelMid;
+         break;
+     }
+diff --git a/rebuild/src/compiled/00/6e/NSpeechGainManager_Initialise_006e3ec0.cpp b/rebuild/src/compiled/00/6e/NSpeechGainManager_Initialise_006e3ec0.cpp
+index 23b0ac9e54..2be9ad8c5d 100644
+--- a/rebuild/src/compiled/00/6e/NSpeechGainManager_Initialise_006e3ec0.cpp
++++ b/rebuild/src/compiled/00/6e/NSpeechGainManager_Initialise_006e3ec0.cpp
+@@ -42,14 +42,14 @@ enum EDialogueLayer { DIALOGUE_LAYER_LAST = 3 };
+ 
+ void __fastcall Initialise(const CWorld& world)
+ {
+-    g_LastUpdateFrame = 0;
+-    g_LayerSpeakerCounts.resize(DIALOGUE_LAYER_LAST, 0);
+-    g_ActiveDialogue.clear();
+-    g_ResponseTimes.resize(DIALOGUE_LAYER_LAST);
++    LastUpdateFrame = 0;
++    LayerCount.resize(DIALOGUE_LAYER_LAST, 0);
++    ActiveDialogue.clear();
++    LayerResponseTimes.resize(DIALOGUE_LAYER_LAST);
+     const std::vector<CDialogueLayerDef>& layers = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
+-    g_ResponseTimes[0] = CResponseTimes(layers[0].ResponseTimeSecsAttack, layers[0].ResponseTimeSecsRelease);
+-    g_ResponseTimes[1] = CResponseTimes(layers[1].ResponseTimeSecsAttack, layers[1].ResponseTimeSecsRelease);
+-    g_ResponseTimes[2] = CResponseTimes(layers[2].ResponseTimeSecsAttack, layers[2].ResponseTimeSecsRelease);
++    LayerResponseTimes[0] = CResponseTimes(layers[0].ResponseTimeSecsAttack, layers[0].ResponseTimeSecsRelease);
++    LayerResponseTimes[1] = CResponseTimes(layers[1].ResponseTimeSecsAttack, layers[1].ResponseTimeSecsRelease);
++    LayerResponseTimes[2] = CResponseTimes(layers[2].ResponseTimeSecsAttack, layers[2].ResponseTimeSecsRelease);
+ }
+ 
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0.cpp b/rebuild/src/compiled/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0.cpp
+index e3f909014c..d329ce6544 100644
+--- a/rebuild/src/compiled/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0.cpp
++++ b/rebuild/src/compiled/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0.cpp
+@@ -14,7 +14,7 @@
+ //   CThing::GetPos 0x004C73D0, CBaseIntelligentPointer() 0x00A01B10 / SetPItem 0x00A01B90 / ~ 0x00A01C10 (the CActiveDialogueInfo
+ //   temporary), list<CActiveDialogueInfo>::_M_create_node 0x006E4CB0 (landed; this TU's out-of-line copy grades RELOCATION_MATCH at that
+ //   address too), GetTargetGain 0x006E2B70 (landed), CTCSoundPlayer::SetSpecificSampleVolume 0x0066AFF0.
+-// Globals: g_ActiveDialogue 0x013BABA0, g_LayerSpeakerCounts 0x013BAB94 (NSpeechGainManager.h).
++// Globals: ActiveDialogue 0x013BABA0, LayerCount 0x013BAB94 (NSpeechGainManager.h).
+ // Shape: FableWin's walk tests `layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)` as ONE condition: a dead or null speaker on
+ //   the same layer falls to the `else if (layer < it->Layer)` arm (FableWin 0x023E8E1B and retail 0x006E329A both jump there); the
+ //   nested form keeps layer in ebp and the stored offset's squares come out z, y, x (retail: y, z, x). The gain is the chained
+@@ -72,7 +72,7 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
+         if (ptc_sound_player->IsAttachedSoundPlaying(sound_id)) {
+             const std::vector<CDialogueLayerDef>& layer_defs = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
+             std::list<CActiveDialogueInfo>::iterator it;
+-            for (it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) {
++            for (it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) {
+                 if (layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)) {
+                     const CThingPlayerCreature* pthing_player = world.PeekMyPlayer()->GetPControlledCreature();
+                     if (IS_THING_ALIVE(pthing_player)) {
+@@ -85,8 +85,8 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
+                 else if (layer < it->Layer)
+                     break;
+             }
+-            it = g_ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
+-            ++g_LayerSpeakerCounts[layer];
++            it = ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
++            ++LayerCount[layer];
+             ptc_sound_player->SetSpecificSampleVolume(sound_id, it->OutputGain = GetTargetGain(*it, layer_defs));
+         }
+     }
+diff --git a/rebuild/src/compiled/00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp b/rebuild/src/compiled/00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp
+index 07f01a42e7..6ffbd59fb2 100644
+--- a/rebuild/src/compiled/00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp
++++ b/rebuild/src/compiled/00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp
+@@ -90,7 +90,8 @@ inline float __fastcall GFFloatAbs(float f)
+ extern const float DELTA_NOTIONAL_ZERO;  // 0x0129BA3C (1e-4f)
+ 
+ namespace std {
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -123,7 +124,7 @@ public:
+     float ReleaseMaxDeltaPerFrame;                          // +0x04
+ };
+ 
+-extern std::vector<CResponseTimes> g_ResponseTimes;         // 0x013BABA4
++extern std::vector<CResponseTimes> LayerResponseTimes;         // 0x013BABA4
+ 
+ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layerDefs);   // 0x006E2B70
+ 
+@@ -138,8 +139,8 @@ bool __fastcall UpdateDialogueElement(CActiveDialogueInfo& info, long elapsedFra
+                 float targetGain = GetTargetGain(info, layerDefs);
+                 float diff = targetGain - info.OutputGain;
+                 if (GFFloatAbs(diff) > DELTA_NOTIONAL_ZERO) {
+-                    float step = elapsedFrames * (diff > 0.0f ? g_ResponseTimes[info.Layer].AttackMaxDeltaPerFrame
+-                                                              : g_ResponseTimes[info.Layer].ReleaseMaxDeltaPerFrame);
++                    float step = elapsedFrames * (diff > 0.0f ? LayerResponseTimes[info.Layer].AttackMaxDeltaPerFrame
++                                                              : LayerResponseTimes[info.Layer].ReleaseMaxDeltaPerFrame);
+                     info.OutputGain = GFFloatAbs(diff) > GFFloatAbs(step) ? step + info.OutputGain : targetGain;
+                     player->SetSpecificSampleVolume(info.SoundID, info.OutputGain);
+                 }
+diff --git a/rebuild/src/compiled/00/6e/NSpeechGainManager_Update_006e37d0.cpp b/rebuild/src/compiled/00/6e/NSpeechGainManager_Update_006e37d0.cpp
+index 3d8cd4ab66..ab77bb6211 100644
+--- a/rebuild/src/compiled/00/6e/NSpeechGainManager_Update_006e37d0.cpp
++++ b/rebuild/src/compiled/00/6e/NSpeechGainManager_Update_006e37d0.cpp
+@@ -26,7 +26,8 @@
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ 
+ namespace std {
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -52,7 +53,7 @@ template <class T> struct _List_iterator {
+     bool operator==(const _List_iterator& x) const { return _M_node == x._M_node; }
+     bool operator!=(const _List_iterator& x) const { return _M_node != x._M_node; }
+ };
+-template <class T> class list {
++template <class T, class A = allocator<T> > class list {
+ public:
+     typedef _List_iterator<T> iterator;
+     _List_node<T>* _M_node;                                 // the sentinel node
+@@ -130,28 +131,28 @@ namespace NSpeechGainManager {
+ bool __fastcall UpdateDialogueElement(CActiveDialogueInfo& info, long elapsedFrames,
+                                       const std::vector<CDialogueLayerDef>& layerDefs);   // 0x006E3440
+ 
+-extern std::list<CActiveDialogueInfo> g_ActiveDialogue;     // 0x013BABA0
+-extern std::vector<short> g_LayerSpeakerCounts;             // 0x013BAB94
+-extern long g_LastUpdateFrame;                              // 0x013BAB8C
++extern std::list<CActiveDialogueInfo> ActiveDialogue;     // 0x013BABA0
++extern std::vector<unsigned short> LayerCount;             // 0x013BAB94
++extern long LastUpdateFrame;                              // 0x013BAB8C
+ 
+ void __fastcall Update(const CWorld& world)
+ {
+-    if (!g_ActiveDialogue.empty()) {
+-        long elapsedFrames = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame() - g_LastUpdateFrame;
++    if (!ActiveDialogue.empty()) {
++        long elapsedFrames = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame() - LastUpdateFrame;
+         const std::vector<CDialogueLayerDef>& layerDefs = world.PDefinitionManager->PGlobalDef->DialogueLayers;
+-        std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin();
++        std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin();
+         std::list<CActiveDialogueInfo>::iterator next = it;
+-        while (it != g_ActiveDialogue.end()) {
++        while (it != ActiveDialogue.end()) {
+             ++next;
+-            it->IsLayerHead = it == g_ActiveDialogue.begin();
++            it->IsLayerHead = it == ActiveDialogue.begin();
+             if (!UpdateDialogueElement(*it, elapsedFrames, layerDefs)) {
+-                --g_LayerSpeakerCounts[it->Layer];
+-                next = g_ActiveDialogue.erase(it);
++                --LayerCount[it->Layer];
++                next = ActiveDialogue.erase(it);
+             }
+             it = next;
+         }
+     }
+-    g_LastUpdateFrame = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
++    LastUpdateFrame = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
+ }
+ 
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/stdListbase_clear_006e4b90.cpp b/rebuild/src/compiled/00/6e/stdListbase_clear_006e4b90.cpp
+index 9f51644f38..a35867be30 100644
+--- a/rebuild/src/compiled/00/6e/stdListbase_clear_006e4b90.cpp
++++ b/rebuild/src/compiled/00/6e/stdListbase_clear_006e4b90.cpp
+@@ -1,5 +1,5 @@
+ // std::_List_base::clear() -- (list<<CActiveDialogueInfo>>) STLport 4.6 list clear: walk the nodes from the sentinel's next, destroy each element and free its node, then relink the sentinel to itself
+-// Leaf: ?clear@?$_List_base@VCActiveDialogueInfo@@V?$allocator@VCActiveDialogueInfo@@@std@@@std@@QAEXXZ
++// Leaf: ?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E4B90, 56 bytes (+ int3 padding to 64), thiscall, plain `ret`.
+ // Identity (proven): list<<CActiveDialogueInfo>>; evidence: it is the clear of the static list at 0x013BABA0 -- the landed at-exit destructor 0x01229510 / initialiser 0x0121E3F0 and the landed NSpeechGainManager::Update 0x006E37D0, which walks it as list<CActiveDialogueInfo> (0x20-byte nodes, ThingSpeaking +0); CWorld_InitGuiTreePane 0x006E3EC0 clears it too
+@@ -11,6 +11,7 @@ extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++namespace NSpeechGainManager {
+ enum EDialogueLayer { };
+ class CActiveDialogueInfo {                          // 0x18 bytes (Ego_r.pdb)
+ public:
+@@ -20,6 +21,7 @@ public:
+     bool IsLayerHead;                                   // +0x10
+     float OutputGain;                                   // +0x14
+ };
++}   // namespace NSpeechGainManager
+ 
+ namespace std {
+ 
+@@ -66,4 +68,4 @@ void _List_base<_Tp, _Alloc>::clear()
+ }
+ }   // namespace std
+ 
+-template class std::_List_base<CActiveDialogueInfo, std::allocator<CActiveDialogueInfo > >;
+\ No newline at end of file
++template class std::_List_base<NSpeechGainManager::CActiveDialogueInfo, std::allocator<NSpeechGainManager::CActiveDialogueInfo> >;
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp
+index 4cc50df79f..735a8f1c1d 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp
+@@ -100,8 +100,8 @@ protected:
+     static unsigned __int64 ListenerUniqueID;                                   // 0x013BAD10 (descriptive)
+     static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
+     static long ConversationCameraSide;                                         // 0x013BAD00 (descriptive)
+-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18
+ private:
++    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
+     CGameCameraManager& GetCameraManager() const                                // Ego_r ?GetCameraManager@..@@ABEAAVCGameCameraManager@@XZ
+     {
+         CGameCameraManager* manager;
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp
+index f32870cbe6..3aa94b916c 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp
+@@ -146,8 +146,8 @@ protected:
+     float ThingLookingFromPos[3], ThingLookingAtPos[3];                         // +0x74 C3DVector x2
+     bool ThingLookingPosSet, ParentIsDemonDoor, GettingUp, SkippedCurrentLine;  // +0x8C
+     static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
+-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18
+ private:
++    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
+     bool IsCameraToBeSetupDueToMovedSetupPositions(const CSubtitledMessage::CCameraTag& tag) const;   // 0x00713010
+     void SetUpCamera(const CSubtitledMessage::CCameraTag& tag);                 // 0x00715A70
+     void SetUpTextAndSpeech();                                                  // 0x00716B30
+diff --git a/rebuild/src/compiled/00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp b/rebuild/src/compiled/00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp
+index 46f627252e..c7ccc71762 100644
+--- a/rebuild/src/compiled/00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp
+@@ -15,7 +15,6 @@ class CThing;
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* PItem;                                              // +0x04
+     CBaseIntelligentPointer();                                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
+@@ -25,7 +24,6 @@ struct CBaseIntelligentPointer {
+ 
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+ public:
+-    virtual void v00();
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -43,8 +41,8 @@ template <class T, class _Alloc = allocator<T> > class list { public:
+ }
+ 
+ class CTCAISummon {
++    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14 (private, Ego_d)
+ public:
+-    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14
+     static std::list<CIntelligentPointer<CThing> >& __fastcall GetAllSummonedCreatures();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/7f/CTCAISummon_GetNumberCanSummon_007fdf60.cpp b/rebuild/src/compiled/00/7f/CTCAISummon_GetNumberCanSummon_007fdf60.cpp
+index 7bd93b1c4d..f5a1ec49da 100644
+--- a/rebuild/src/compiled/00/7f/CTCAISummon_GetNumberCanSummon_007fdf60.cpp
++++ b/rebuild/src/compiled/00/7f/CTCAISummon_GetNumberCanSummon_007fdf60.cpp
+@@ -17,7 +17,6 @@ class CThing;
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* PItem;                                              // +0x04
+     CBaseIntelligentPointer();                                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
+@@ -26,7 +25,6 @@ struct CBaseIntelligentPointer {
+ 
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+ public:
+-    virtual void v00();
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -80,7 +78,9 @@ public:
+     CDefPointer<const CSummonDef>          PSummonDef;          // +0x0c
+     std::list<CIntelligentPointer<CThing> >  MySummonedCreatures; // +0x10
+     long                                   LastSummonTick;      // +0x14
+-    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14
++private:
++    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14 (private, Ego_d)
++public:
+     static std::list<CIntelligentPointer<CThing> >& __fastcall GetAllSummonedCreatures()
+     {
+         AllSummonedCreatures.remove(CIntelligentPointer<CThing>(0));
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_Drink_00948880.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_Drink_00948880.cpp
+index f1106b2fb0..afb356a1bc 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_Drink_00948880.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_Drink_00948880.cpp
+@@ -1,6 +1,5 @@
+ // CAIStateGroup_GoToPub::Drink()
+ // Leaf: ?Drink@CAIStateGroup_GoToPub@@IAE_NXZ
+-// Flags: default
+ #define FABLE_RETAIL_GOTOPUB_DRINK_PASS27
+ #define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB
+ #define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_UPDATE_PASS24
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp
+index b22b2ec55d..8e88c71362 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp
+@@ -1,5 +1,6 @@
+-// CParticleEmitter::DatabaseCopy(const CParticleEmitter* source) -- refresh this emitter from its database template: copy the name, update (or clone in) every particle system the template has, erase the systems the template no longer has, then copy the template's render flags and distances
+-// Leaf: DatabaseCopy
++// NParticleEngine::CParticleEmitter::DatabaseCopy(const CParticleEmitter& source) -- refresh this emitter from its database template: copy the name, update (or clone in) every particle system the template has, erase the systems the template no longer has, then copy the template's render flags and distances
++// Leaf: ?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z
++// Name: both PDBs (in the namespace, source by reference); DatabaseClone 0x00AF0650 calls it.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEEFE0, length 528 bytes (`ret 4`).
+ // Callees: CCharString::operator= @ 0x0099EFB0, CParticleEmitter::GetPParticleSystemFromName @ 0x00AEE180 (non-const,
+ //   on this) and @ 0x00AEE1E0 (const, on the source), NParticleEngine::CParticleSystem::DatabaseClone @ 0x00AF5960,
+@@ -16,13 +17,11 @@ class CCharString { public:
+     const CCharString& operator=(const CCharString& other);                  // 0x0099EFB0
+ };
+ void __cdecl operator delete(void* p);                                 // 0x00BFE9BC
+-struct SCountBlock {
+-    long  m_references;                                                // +0
+-    void (__fastcall* m_pfnDestroy)(void*);                            // +4
+-    void* m_pObject;                                                   // +8
+-};
+-class CParticleEmitter;
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_STLP_COPY_NOINLINE              // std::__copy 0x00AF0D00: body visible, called
++#include "stlport/fable_containers.h"
+ namespace NParticleEngine {
++class CParticleEmitter;
+ class CParticleSystem { public:
+     void*             __vftable;                                       // +0x00
+     CParticleEmitter* PEmitter;                                        // +0x04
+@@ -32,53 +31,10 @@ class CParticleSystem { public:
+     void DatabaseCopy(const CParticleSystem& source);                  // 0x00AF4EE0
+ };
+ }
+-struct CParticleSystemPtr {                                            // CCountedPointer<CParticleSystem> (8 bytes)
+-    NParticleEngine::CParticleSystem* Data;
+-    SCountBlock*                      Info;
+-    CParticleSystemPtr& operator=(const CParticleSystemPtr& other)
+-    {
+-        SCountBlock* count = other.Info;
+-        NParticleEngine::CParticleSystem* object = other.Data;
+-        if (Info != count) {
+-            if (Info) {
+-                --Info->m_references;
+-                if (Info->m_references == 0) {
+-                    Info->m_pfnDestroy(Info->m_pObject);
+-                    delete Info;
+-                }
+-            }
+-            Data = object;
+-            Info = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-    ~CParticleSystemPtr()
+-    {
+-        if (Info) {
+-            --Info->m_references;
+-            if (Info->m_references == 0) {
+-                Info->m_pfnDestroy(Info->m_pObject);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-struct random_access_iterator_tag { random_access_iterator_tag() {} };
++typedef CCountedPointer<NParticleEngine::CParticleSystem> CParticleSystemPtr;   // 8 bytes
+ #pragma auto_inline(off)
+ // Same-TU body of the STLport random-access __copy back end (0x00AF0D00): VC7.1 then sees that the empty tag is never
+ // read, so the tag temporary and the spilled `position + 1` share the dead `source` argument slot as in retail.
+-__declspec(noinline) CParticleSystemPtr* __fastcall __copy(CParticleSystemPtr* first, CParticleSystemPtr* last,
+-                                                           CParticleSystemPtr* result, const random_access_iterator_tag& tag,
+-                                                           int* distance)   // 0x00AF0D00
+-{
+-    for (int n = (int)(last - first); n > 0; --n, ++first, ++result)
+-        *result = *first;
+-    return result;
+-}
+ #pragma auto_inline(on)
+ struct CParticleSystemPtrVector {                                      // retail vector<CCountedPointer<CParticleSystem> >
+     CParticleSystemPtr* _M_start;
+@@ -87,12 +43,13 @@ struct CParticleSystemPtrVector {                                      // retail
+     CParticleSystemPtr* erase(CParticleSystemPtr* position)
+     {
+         if (position + 1 != _M_finish)
+-            __copy(position + 1, _M_finish, position, random_access_iterator_tag(), (int*)0);
++            std::__copy(position + 1, _M_finish, position, std::random_access_iterator_tag(), (int*)0);
+         --_M_finish;
+         _M_finish->~CParticleSystemPtr();
+         return position;
+     }
+ };
++namespace NParticleEngine {
+ class CParticleEmitter {
+ public:
+     void*                    __vftable;                                // +0x00
+@@ -136,13 +93,14 @@ public:
+     NParticleEngine::CParticleSystem* GetPParticleSystemFromName(const CCharString& name);                   // 0x00AEE180
+     const NParticleEngine::CParticleSystem* GetPParticleSystemFromName(const CCharString& name) const;       // 0x00AEE1E0
+     void AddParticleSystem(NParticleEngine::CParticleSystem* system);                                        // 0x00AEEF40
+-    void DatabaseCopy(const CParticleEmitter* source);
++    void DatabaseCopy(const CParticleEmitter& source);
+ };
++}
+ 
+-void CParticleEmitter::DatabaseCopy(const CParticleEmitter* source)
++void NParticleEngine::CParticleEmitter::DatabaseCopy(const CParticleEmitter& source)
+ {
+-    Name = source->Name;
+-    for (CParticleSystemPtr* it = source->ParticleSystems._M_start; it != source->ParticleSystems._M_finish; ++it) {
++    Name = source.Name;
++    for (CParticleSystemPtr* it = source.ParticleSystems._M_start; it != source.ParticleSystems._M_finish; ++it) {
+         NParticleEngine::CParticleSystem* system = it->Data;
+         NParticleEngine::CParticleSystem* mine = GetPParticleSystemFromName(system->Name);
+         if (mine == 0) {
+@@ -154,28 +112,28 @@ void CParticleEmitter::DatabaseCopy(const CParticleEmitter* source)
+         }
+     }
+     for (CParticleSystemPtr* it = ParticleSystems._M_start; it != ParticleSystems._M_finish; ) {
+-        if (source->GetPParticleSystemFromName(it->Data->Name) == 0)
++        if (source.GetPParticleSystemFromName(it->Data->Name) == 0)
+             it = ParticleSystems.erase(it);
+         else
+             ++it;
+     }
+-    ContinuousEmitter = source->ContinuousEmitter;
+-    MaxSpawnDistance = source->MaxSpawnDistance;
+-    MaxDrawDistance = source->MaxDrawDistance;
+-    FadeOutStart = source->FadeOutStart;
+-    FadeInEnd = source->FadeInEnd;
+-    FadeInStart = source->FadeInStart;
+-    Priority = source->Priority;
+-    IsScreenDisplacement = source->IsScreenDisplacement;
+-    ReadZBuffer = source->ReadZBuffer;
+-    Emitter2D = source->Emitter2D;
+-    Emitter2DLayer = source->Emitter2DLayer;
+-    PreWaterEffect = source->PreWaterEffect;
+-    WaterEffect = source->WaterEffect;
+-    ZBufferWriteable = source->ZBufferWriteable;
+-    DieIfOffsceen = source->DieIfOffsceen;
+-    OffscreenUpdate = source->OffscreenUpdate;
+-    ClipEffectToWeatherMask = source->ClipEffectToWeatherMask;
+-    EnableDithering = source->EnableDithering;
+-    CalcBoundingSphereOnceOnly = source->CalcBoundingSphereOnceOnly;
+-}
+\ No newline at end of file
++    ContinuousEmitter = source.ContinuousEmitter;
++    MaxSpawnDistance = source.MaxSpawnDistance;
++    MaxDrawDistance = source.MaxDrawDistance;
++    FadeOutStart = source.FadeOutStart;
++    FadeInEnd = source.FadeInEnd;
++    FadeInStart = source.FadeInStart;
++    Priority = source.Priority;
++    IsScreenDisplacement = source.IsScreenDisplacement;
++    ReadZBuffer = source.ReadZBuffer;
++    Emitter2D = source.Emitter2D;
++    Emitter2DLayer = source.Emitter2DLayer;
++    PreWaterEffect = source.PreWaterEffect;
++    WaterEffect = source.WaterEffect;
++    ZBufferWriteable = source.ZBufferWriteable;
++    DieIfOffsceen = source.DieIfOffsceen;
++    OffscreenUpdate = source.OffscreenUpdate;
++    ClipEffectToWeatherMask = source.ClipEffectToWeatherMask;
++    EnableDithering = source.EnableDithering;
++    CalcBoundingSphereOnceOnly = source.CalcBoundingSphereOnceOnly;
++}
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
+index ef031a684c..cba75cae70 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
+@@ -1,5 +1,6 @@
+ // CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) -- returns the first particle system whose Name equals `name` (inline CCharString ==: same data block, or equal lengths and Compare == 0), else null
+-// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z
++// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z
++// Name: both PDBs (class in the namespace); the caller DatabaseCopy 0x00AEEFE0 uses it.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEE180, length 86 bytes (`ret 4`).
+ // Overloads: this is the non-const lookup (called on `this` by CParticleEmitter::DatabaseCopy
+ // 0x00AEF00D); the byte-identical const twin 0x00AEE1E0 is called on the source emitter (0x00AEF059).
+@@ -28,7 +29,9 @@
+ #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+ #include "fable_string.h"
+ 
+-struct CParticleSystem {
++namespace NParticleEngine {
++class CParticleSystem {
++public:
+     unsigned char _state[0x6c];
+     CCharString   Name;                                                   // +0x6c
+     const CCharString& GetName() const { return Name; }
+@@ -45,14 +48,16 @@ struct CParticleSystemPtrVector {                                         // ret
+     CParticleSystemPtr* m_end;
+ };
+ 
+-struct CParticleEmitter {
++class CParticleEmitter {
++public:
+     virtual void v00();
+     unsigned char            _base4[4];                                   // +0x04
+     CParticleSystemPtrVector ParticleSystems;                             // +0x08
+     CParticleSystem* GetPParticleSystemFromName(const CCharString& name);
+ };
++}
+ 
+-CParticleSystem* CParticleEmitter::GetPParticleSystemFromName(const CCharString& name)
++NParticleEngine::CParticleSystem* NParticleEngine::CParticleEmitter::GetPParticleSystemFromName(const CCharString& name)
+ {
+     for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
+         const CCharString* systemName = &it->m_pObject->GetName();
+@@ -60,4 +65,4 @@ CParticleSystem* CParticleEmitter::GetPParticleSystemFromName(const CCharString&
+             return it->m_pObject;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
+index d3bca6b135..976cb296d1 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
+@@ -1,5 +1,6 @@
+ // CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const -- returns the first particle system whose Name equals `name` (inline CCharString ==: same data block, or equal lengths and Compare == 0), else null
+-// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z
++// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z
++// Name: both PDBs (class in the namespace); the caller DatabaseCopy 0x00AEEFE0 uses it.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEE1E0, length 86 bytes (`ret 4`).
+ // Overloads: this is the const lookup (called on the SOURCE emitter by CParticleEmitter::DatabaseCopy
+ // 0x00AEF059); the byte-identical non-const twin 0x00AEE180 is called on `this` (0x00AEF00D).
+@@ -28,7 +29,9 @@
+ #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+ #include "fable_string.h"
+ 
+-struct CParticleSystem {
++namespace NParticleEngine {
++class CParticleSystem {
++public:
+     unsigned char _state[0x6c];
+     CCharString   Name;                                                   // +0x6c
+     const CCharString& GetName() const { return Name; }
+@@ -45,14 +48,16 @@ struct CParticleSystemPtrVector {                                         // ret
+     CParticleSystemPtr* m_end;
+ };
+ 
+-struct CParticleEmitter {
++class CParticleEmitter {
++public:
+     virtual void v00();
+     unsigned char            _base4[4];                                   // +0x04
+     CParticleSystemPtrVector ParticleSystems;                             // +0x08
+     const CParticleSystem* GetPParticleSystemFromName(const CCharString& name) const;
+ };
++}
+ 
+-const CParticleSystem* CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const
++const NParticleEngine::CParticleSystem* NParticleEngine::CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const
+ {
+     for (const CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
+         const CCharString* systemName = &it->m_pObject->GetName();
+@@ -60,4 +65,4 @@ const CParticleSystem* CParticleEmitter::GetPParticleSystemFromName(const CCharS
+             return it->m_pObject;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp
+index c49872078f..2490e49add 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp
+@@ -1,27 +1,22 @@
+-struct CDecalThing {
+-    int __fastcall GetDecalCount();
+-};
++// NParticleEngine::CParticleEmitter::HasAllocatedParticles() -- true when any of the emitter's particle systems has active particles
++// Leaf: ?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AED1B0.
++// Name: both PDBs; the landed caller 0x00AEAF20 uses it, and the body calls CParticleSystem::GetNoActiveParticles (0x00AF3F30).
++//   Was the stand-in CParticleEmitter_HasAllocatedDecals.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CPARTICLEEMITTER_HASALLOCATED
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CParticleEmitter.h"
++#include "engine/CParticleSystem.h"
+ 
+-struct Pair {
+-    CDecalThing* obj;
+-    void* other;
+-};
+-
+-struct CParticleEmitter {
+-    char pad[8];
+-    Pair* begin;
+-    Pair* end;
+-};
+-
+-bool __fastcall CParticleEmitter_HasAllocatedDecals(CParticleEmitter* self)
++bool NParticleEngine::CParticleEmitter::HasAllocatedParticles()
+ {
+-    Pair* it = self->begin;
+-    if (it != self->end) {
+-        do {
+-            if (it->obj->GetDecalCount() > 0)
+-                return true;
+-            it++;
+-        } while (it != self->end);
+-    }
++    for (std::vector<CCountedPointer<CParticleSystem> >::iterator it = ParticleSystems.begin(); it != ParticleSystems.end(); ++it)
++        if ((*it)->GetNoActiveParticles() > 0)
++            return true;
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp
+index 386226e321..041a3a9a32 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp
+@@ -1,28 +1,22 @@
+-struct CDecalGroup {
+-    int GetCount() const;  // extern method, returns int
+-};
++// NParticleEngine::CParticleEmitter::HasAllocatedDecals() -- true when any of the emitter's particle systems has active decals
++// Leaf: ?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AED220.
++// Name: both PDBs; the landed caller 0x00AEAF80 uses it, and the body calls CParticleSystem::GetNoActiveDecals (0x00AF3F70).
++//   Was the stand-in CParticleEmitter_HasAllocatedDecals.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CPARTICLEEMITTER_HASALLOCATED
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CParticleEmitter.h"
++#include "engine/CParticleSystem.h"
+ 
+-struct Pair {
+-    CDecalGroup* group;
+-    int other;
+-};
+-
+-struct CParticleEmitter {
+-    int a;
+-    int b;
+-    Pair* begin;   // +0x8
+-    Pair* end;     // +0xc
+-};
+-
+-bool __fastcall CParticleEmitter_HasAllocatedDecals(const CParticleEmitter* self)
++bool NParticleEngine::CParticleEmitter::HasAllocatedDecals()
+ {
+-    Pair* it = self->begin;
+-    if (it != self->end) {
+-        do {
+-            if (it->group->GetCount() > 0)
+-                return true;
+-            ++it;
+-        } while (it != self->end);
+-    }
++    for (std::vector<CCountedPointer<CParticleSystem> >::iterator it = ParticleSystems.begin(); it != ParticleSystems.end(); ++it)
++        if ((*it)->GetNoActiveDecals() > 0)
++            return true;
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/CParticleEmitter_DatabaseClone_00af0650.cpp b/rebuild/src/compiled/00/af/CParticleEmitter_DatabaseClone_00af0650.cpp
+index 769008ac66..932890d51e 100644
+--- a/rebuild/src/compiled/00/af/CParticleEmitter_DatabaseClone_00af0650.cpp
++++ b/rebuild/src/compiled/00/af/CParticleEmitter_DatabaseClone_00af0650.cpp
+@@ -1,5 +1,6 @@
+ // CParticleEmitter::DatabaseClone() const -- allocates a new emitter (0x16c bytes, default constructor) and copies this emitter's database state into it; returns the clone
+-// Leaf: DatabaseClone
++// Leaf: ?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ
++// Name: both PDBs; the landed caller 0x00AEABE0 uses it.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF0650, length 58 bytes (`ret`).
+ // Callees: operator new @ 0x00BFEA1A, CParticleEmitter::CParticleEmitter() @ 0x00AF0380,
+ //          CParticleEmitter::DatabaseCopy(const CParticleEmitter&) @ 0x00AEEFE0.
+@@ -9,17 +10,20 @@
+ // their own copy of the DatabaseCopy call and the epilogue (VC7.1 tail-duplicates the join), the
+ // null arm copying into a null `this` exactly as the source asks.
+ 
+-struct CParticleEmitter {
++namespace NParticleEngine {
++class CParticleEmitter {
++public:
+     virtual void v00();
+     unsigned char _body[0x168];                                           // +0x04 .. +0x16c
+     CParticleEmitter();                                                   // 0x00AF0380
+     void DatabaseCopy(const CParticleEmitter& other);                     // 0x00AEEFE0
+     CParticleEmitter* DatabaseClone() const;
+ };
++}
+ 
+-CParticleEmitter* CParticleEmitter::DatabaseClone() const
++NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitter::DatabaseClone() const
+ {
+     CParticleEmitter* clone = new CParticleEmitter;
+     clone->DatabaseCopy(*this);
+     return clone;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp b/rebuild/src/compiled/00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp
+index 62a05cf58e..6792334c9d 100644
+--- a/rebuild/src/compiled/00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp
+@@ -1,5 +1,5 @@
+ // CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle*) -- runs ClearDecal on every decal of the system's decal list
+-// Leaf: ClearAllDecals
++// Leaf: ?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF58D0, 47 bytes (`ret 4`, the handle argument unused).
+ // Callees: CParticleSystem::ClearDecal(const iterator&) @ 0x00AF5430.
+ // Label: the decal half of the 0x00AF58A0 / 0x00AF58D0 pair (walks Decals, +0x20, calling ClearDecal).
+@@ -10,45 +10,40 @@
+ // frame after every call (retail was built with whole-program optimisation and knew ClearDecal leaves it
+ // alone); a temporary copy stores it right before the call. Walking the node and re-pointing the iterator
+ // object after each step is the source form that gives the retail order.
+-namespace NParticleEngine { class CParticle; class CDecal; }
+-class CEnginePrimitiveHandle;
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#include "engine/CParticleSystem.h"
+ 
+-// STLport list (retail: ONE word, the sentinel node pointer): node = next, prev, data.
+-template <class T> struct SListNode {
+-    SListNode* _M_next;
+-    SListNode* _M_prev;
+-    T          _M_data;
+-};
+-
+-template <class T> struct CRetailList {
+-    struct iterator {
+-        SListNode<T>* _M_node;
+-        iterator() {}
+-        iterator(SListNode<T>* n) : _M_node(n) {}
+-        T& operator*() const { return _M_node->_M_data; }
+-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-    };
+-    SListNode<T>* _M_node;
+-    iterator begin() const { return iterator(_M_node->_M_next); }
+-    iterator end() const { return iterator(_M_node); }
+-};
+-
+-struct CParticleSystem {
+-    unsigned char                           m_pad00[0x1c];
+-    CRetailList<NParticleEngine::CParticle*> Particles;   // +0x1c
+-    CRetailList<NParticleEngine::CDecal*>    Decals;      // +0x20
+-    void ClearDecal(const CRetailList<NParticleEngine::CDecal*>::iterator& it);         // 0x00AF5430
+-    void ClearAllDecals(CEnginePrimitiveHandle* handle);
+-};
+-
+-void CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle* handle)
++namespace NParticleEngine {
++void CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle&)
+ {
+-    CRetailList<NParticleEngine::CDecal*>::iterator it = Decals.begin();
+-    SListNode<NParticleEngine::CDecal*>* node = it._M_node;
+-    while (node != Decals._M_node) {
++    std::list<CDecal*>::iterator it = Decals.begin();
++    std::_List_node_base* node = it._M_node;                         // retail keeps the node in a register over the call
++    while (node != Decals.end()._M_node) {
+         ClearDecal(it);
+         node = node->_M_next;
+         it._M_node = node;
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp b/rebuild/src/compiled/00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp
+index f5790257c8..9292c09797 100644
+--- a/rebuild/src/compiled/00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp
+@@ -1,5 +1,5 @@
+ // CParticleSystem::ClearAllParticles(CEnginePrimitiveHandle*) -- runs ClearParticle on every particle of the system's particle list
+-// Leaf: ClearAllParticles
++// Leaf: ?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF58A0, 47 bytes (`ret 4`, the handle argument unused).
+ // Callees: CParticleSystem::ClearParticle(const iterator&) @ 0x00AF5090.
+ // Label: the chunk label "ClearAllDecals" is propagated from its twin 0x00AF58D0; this one walks Particles (+0x1c)
+@@ -11,45 +11,44 @@
+ // frame after every call (retail was built with whole-program optimisation and knew ClearParticle leaves it
+ // alone); a temporary copy stores it right before the call. Walking the node and re-pointing the iterator
+ // object after each step is the source form that gives the retail order.
+-namespace NParticleEngine { class CParticle; class CDecal; }
+-class CEnginePrimitiveHandle;
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_ALL_PASS33
++#include "engine/CParticleSystem.h"
+ 
+-// STLport list (retail: ONE word, the sentinel node pointer): node = next, prev, data.
+-template <class T> struct SListNode {
+-    SListNode* _M_next;
+-    SListNode* _M_prev;
+-    T          _M_data;
+-};
+-
+-template <class T> struct CRetailList {
+-    struct iterator {
+-        SListNode<T>* _M_node;
+-        iterator() {}
+-        iterator(SListNode<T>* n) : _M_node(n) {}
+-        T& operator*() const { return _M_node->_M_data; }
+-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-    };
+-    SListNode<T>* _M_node;
+-    iterator begin() const { return iterator(_M_node->_M_next); }
+-    iterator end() const { return iterator(_M_node); }
+-};
+-
+-struct CParticleSystem {
+-    unsigned char                           m_pad00[0x1c];
+-    CRetailList<NParticleEngine::CParticle*> Particles;   // +0x1c
+-    CRetailList<NParticleEngine::CDecal*>    Decals;      // +0x20
+-    void ClearParticle(const CRetailList<NParticleEngine::CParticle*>::iterator& it);   // 0x00AF5090
+-    void ClearAllParticles(CEnginePrimitiveHandle* handle);
+-};
+-
+-void CParticleSystem::ClearAllParticles(CEnginePrimitiveHandle* handle)
++namespace NParticleEngine {
++void CParticleSystem::ClearAllParticles(CEnginePrimitiveHandle&)
+ {
+-    CRetailList<NParticleEngine::CParticle*>::iterator it = Particles.begin();
+-    SListNode<NParticleEngine::CParticle*>* node = it._M_node;
+-    while (node != Particles._M_node) {
++    std::list<CParticle*>::iterator it = Particles.begin();
++    std::_List_node_base* node = it._M_node;                         // retail keeps the node in a register over the call
++    while (node != Particles.end()._M_node) {
+         ClearParticle(it);
+         node = node->_M_next;
+         it._M_node = node;
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/af/CParticleSystem_DeleteDecal_00af5690.cpp b/rebuild/src/compiled/00/af/CParticleSystem_DeleteDecal_00af5690.cpp
+index a90daabf8f..2106f71961 100644
+--- a/rebuild/src/compiled/00/af/CParticleSystem_DeleteDecal_00af5690.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_DeleteDecal_00af5690.cpp
+@@ -1,4 +1,5 @@
+ // CParticleSystem::DeleteDecal(iterator&) -- clears the decal at the iterator, destroys and frees it, unlinks and frees its list node, decrements the live-decal count and returns the iterator to the next decal
++// Leaf: ?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF5690, 78 bytes (`ret 8`: the hidden result pointer and the iterator reference).
+ // Callees: CParticleSystem::ClearDecal @ 0x00AF5430, NParticleEngine::CDecal::~CDecal @ 0x00AF7C10 (labelled
+ // "Catch@0047e8cc", propagated), CDecal::operator delete @ 0x00AF8AD0 (a `__fastcall` free-list push of the decal
+@@ -6,59 +7,39 @@
+ // Shape: as DeleteParticle (0x00AF5330) with a non-polymorphic CDecal: `delete decal` is the null test, the
+ // out-of-line destructor and the class's static `__fastcall operator delete`, the decal held in ebx across both.
+ // NoActiveDecals (+0x4c, PDB +0x68) is decremented with a load/dec/store after the node is freed.
+-namespace NParticleEngine {
+-class CDecal { public:
+-    ~CDecal();                                                        // 0x00AF7C10
+-    static void __fastcall operator delete(void* p);                  // 0x00AF8AD0
+-};
+-}
+-
+-extern "C" void __cdecl free(void* memory);         // 0x00BFEA14 (the STLport node allocator's deallocate)
+-
+-// STLport list (retail: ONE word, the sentinel node pointer): node = next, prev, data.
+-template <class T> struct SListNode {
+-    SListNode* _M_next;
+-    SListNode* _M_prev;
+-    T          _M_data;
+-};
+-
+-template <class T> struct CRetailList {
+-    struct iterator {
+-        SListNode<T>* _M_node;
+-        iterator() {}
+-        iterator(SListNode<T>* n) : _M_node(n) {}
+-        T& operator*() const { return _M_node->_M_data; }
+-    };
+-    SListNode<T>* _M_node;
+-    iterator erase(iterator pos)
+-    {
+-        SListNode<T>* next = pos._M_node->_M_next;
+-        SListNode<T>* prev = pos._M_node->_M_prev;
+-        SListNode<T>* n = pos._M_node;
+-        prev->_M_next = next;
+-        next->_M_prev = prev;
+-        free(n);
+-        return iterator(next);
+-    }
+-};
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#include "engine/CParticleSystem.h"
++#include "engine/CDecal.h"
+ 
+-struct CParticleSystem {
+-    typedef CRetailList<NParticleEngine::CDecal*>::iterator DecalIterator;
+-    unsigned char                         m_pad00[0x1c];
+-    void*                                 Particles;              // +0x1c
+-    CRetailList<NParticleEngine::CDecal*> Decals;                 // +0x20
+-    unsigned char                         UpdateParameters[0x24]; // +0x24
+-    long                                  NoActiveParticles;      // +0x48
+-    long                                  NoActiveDecals;         // +0x4c
+-    void ClearDecal(DecalIterator& it);                            // 0x00AF5430
+-    DecalIterator DeleteDecal(DecalIterator& it);
+-};
+-
+-CParticleSystem::DecalIterator CParticleSystem::DeleteDecal(DecalIterator& it)
++namespace NParticleEngine {
++std::list<CDecal*>::iterator CParticleSystem::DeleteDecal(std::list<CDecal*>::iterator& it)
+ {
+     ClearDecal(it);
+     delete *it;
+-    DecalIterator next = Decals.erase(it);
++    std::list<CDecal*>::iterator next = Decals.erase(it);
+     --NoActiveDecals;
+     return next;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCComponentInstance_operator_00af6690.cpp b/rebuild/src/compiled/00/af/NParticleEngineCComponentInstance_operator_00af6690.cpp
+index 06327ce787..3050f86bbe 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCComponentInstance_operator_00af6690.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCComponentInstance_operator_00af6690.cpp
+@@ -1,57 +1,19 @@
+-// CCountedRecord_00af6690::operator=(const CCountedRecord_00af6690& other) -- assign the counted pointer at +4, the byte at +0xc and the word at +0x10; return *this
+-// Leaf: ??4CCountedRecord_00af6690
++// NParticleEngine::CComponentInstance::operator=(const CComponentInstance& other) -- assign the counted pointer at +4, the byte at +0xc and the word at +0x10; return *this
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF6690, length 86 bytes; two callers: 0x00AF6CA2 inside a pair assignment
+ // (0x00AF6C90: key word copied, then this on the pair's +4 value) and 0x00AF7841 in the skeletal-morph map code. The chunk
+ // label "CTCRandomAppearanceMorph::Copy" is a propagated BSim name (the body is the same counted-pointer assignment as
+-// 0x00728400 at other offsets, then `mov eax,esi`). The record type is unidentified, so it is named by address; +0 is not
++// 0x00728400 at other offsets, then `mov eax,esi`). The type is the pair's value type, NParticleEngine::CComponentInstance (FableWin.pdb); +0 is not
+ // copied (a vtable pointer).
+ // Callees: the counted block's destroy function (`mov ecx,[eax+8] ; call [eax+4]`), operator delete @ 0x00BFE9BC.
+ // Shape: the inlined CCountedPointer::operator= (source object then block read into ebp / edi before the block compare, the
+ // destination block released with the member re-read after the decrement, then adopt + add-ref), the byte and word copies in
+ // member order, and `return *this` (eax = esi).
+-struct SCountBlock {
+-    long m_references;                                      // +0
+-    void (__fastcall* m_pfnDestroy)(void*);                 // +4
+-    void* m_pObject;                                        // +8
+-};
++// Leaf: ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCOMPONENTINSTANCE_ASSIGN_BODY      // operator= is the pick-any function 0x00AF6690
++#include "engine/CComponentInstance.h"
+ 
+-struct CCountedObject;
+-struct CCountedPointer {
+-    CCountedObject* m_pObject;                               // +0
+-    SCountBlock*   m_pCount;                                // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        CCountedObject* object = other.m_pObject;
+-        SCountBlock* count = other.m_pCount;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct CCountedRecord_00af6690 {
+-    virtual void v00();                                     // +0x00 (not assigned)
+-    CCountedPointer m_pObject;                              // +0x04
+-    unsigned char   m_flag;                                 // +0x0c
+-    long            m_value;                                // +0x10
+-    CCountedRecord_00af6690& operator=(const CCountedRecord_00af6690& other);
+-};
+-
+-CCountedRecord_00af6690& CCountedRecord_00af6690::operator=(const CCountedRecord_00af6690& other)
+-{
+-    m_pObject = other.m_pObject;
+-    m_flag = other.m_flag;
+-    m_value = other.m_value;
+-    return *this;
+-}
+\ No newline at end of file
++// Fidelity: scaffolding, not retail. The helper only makes the compiler emit the inline assignment.
++namespace {
++void EmitAssignment(NParticleEngine::CComponentInstance& instance, const NParticleEngine::CComponentInstance& other) { instance = other; }
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0.cpp
+index 9c9b33bd1e..c64b4e3c05 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0.cpp
+@@ -5,7 +5,7 @@
+ // Label correction: the catalog's "CCreatureAction_DragonFireBlastBase::~CCreatureAction_DragonFireBlastBase" is a propagated label;
+ // the body and its only caller belong to NParticleEngine::CParticleEmitter (graphics/particle layer -- owner note: replacement work).
+ // Callees: ~CCharString 0x0099EAE0 (Name), CBaseClass::~CBaseClass 0x0099A2E0 (the two interpolators and the handle's base),
+-// the handle's persistent primitive virtual slots 3 (last-handle notification) and 1 (destroy), SUpdateParameters dtor 0x006E2500,
++// the handle's persistent primitive virtual slots 3 (last-handle notification) and 1 (destroy), the CParticleUpdateParameters<unsigned long, unsigned long> destructor 0x006E2500,
+ // the `__fastcall` std::__destroy_aux<CCountedPointer<NParticleEngine::CParticleSystem>*> 0x00AF0D80 (first in ecx, last in edx, the
+ // std::__false_type tag in the high byte of the `push ecx` slot), free 0x00BFEA14, CBaseObject::~CBaseObject 0x0099A430 (vtable 0x0129A7D8).
+ // Shape: the emitter's own body is empty, so its vtable is never re-stored; the CEnginePrimitiveHandle (vtable 0x0122F598) inline
+@@ -14,10 +14,14 @@
+ // ParticleSystems +0x08, UpdateParameters +0x14, PrimitiveGroupHandle +0x38, OrientationInterpolator +0x60,
+ // PositionInterpolator +0x94, Transform/InverseTransform/EndTransform +0xb0, Name +0x140.
+ #include "fable_compiler.h"
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+-#include "stlport/fable_containers.h"                 // std::__destroy_aux (declaration-only /Gr COMDAT), std::__false_type
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30       // the parameter descriptor inherits the base destructor
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+ 
++#include "engine/CParticleUpdateParameters.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+ class CEnginePrimitiveHandle;
+@@ -66,9 +70,10 @@ class CCharString { public:
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ 
+-namespace NParticleEngine {
++namespace NParticleEngine { class CParticleSystem; }
++namespace std { template <> void FABLE_FASTCALL __destroy_aux(CCountedPointer<NParticleEngine::CParticleSystem>*, CCountedPointer<NParticleEngine::CParticleSystem>*, const __false_type&); }   // 0x00AF0D80, called out of line
+ 
+-class CParticleSystem;
++namespace NParticleEngine {
+ 
+ struct SParticleSystemVector {                     // std::vector<CCountedPointer<CParticleSystem>> (retail 12 bytes)
+     CCountedPointer<CParticleSystem>* _M_start;
+@@ -82,11 +87,6 @@ struct SParticleSystemVector {                     // std::vector<CCountedPointe
+     }
+ };
+ 
+-struct SUpdateParameters {                         // CParticleUpdateParameters<unsigned long, unsigned long>
+-    unsigned char _body[0x24];
+-    ~SUpdateParameters();                          // 0x006E2500
+-};
+-
+ struct C3DOrientationInterpolator : CBaseClass {   // 0x34 bytes
+     unsigned char _body[0x30];
+ };
+@@ -96,7 +96,7 @@ struct C3DPositionInterpolator : CBaseClass {      // 0x1c bytes
+ 
+ struct __declspec(novtable) CParticleEmitter : CBaseObject {   // vtable 0x0129F348 (novtable here: the destructor never re-stores it)
+     SParticleSystemVector  ParticleSystems;        // +0x08
+-    SUpdateParameters      UpdateParameters;       // +0x14
++    CParticleUpdateParameters<unsigned long, unsigned long> UpdateParameters;   // +0x14, ~ 0x006E2500
+     CEnginePrimitiveHandle PrimitiveGroupHandle;   // +0x38
+     unsigned char          _flags40[0x20];         // +0x40 bit-fields, OldPos, Velocity
+     C3DOrientationInterpolator OrientationInterpolator;   // +0x60
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AddComponent_00af4530.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AddComponent_00af4530.cpp
+index 3c47edecbb..05f7c008c0 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AddComponent_00af4530.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_AddComponent_00af4530.cpp
+@@ -24,94 +24,57 @@
+ //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z for 0x00AF6010, storing
+ //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
+ //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
+-#include "engine/CCountedPointer.h"
+-class CCharString { public: void* PData; };
+-namespace NParticleEngine {
+-
+-class CParticleSystem;
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
++#define FABLE_RETAIL_CPARTICLESYSTEM_ADDCOMPONENT
++#define FABLE_RETAIL_CPSCBASE_SETPARTICLESYSTEM
++#define FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET
++#include "engine/CParticleSystem.h"
++namespace std { template <> pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>* vector<pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >::insert(pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, const pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>&); }   // 0x00AF7730, called out of line
+ 
+-class CPSCBase {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual long GetType() const;                  // slot 4
+-    CParticleSystem* ParticleSystem;               // +0x04
+-};
+-
+-class CPSCManager {
+-public:
+-    CPSCBase* AllocatePSC(const CCharString& typeName);   // 0x00AF28C0
+-};
+-CPSCManager& __fastcall GetPSCManager();           // 0x00AEAB00
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-}   // the retail root is file scope
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ namespace NParticleEngine {
+-
+-class CComponentInstance : public CBaseClass {     // 0x14 bytes, vtable 0x0129F478
+-public:
+-    CCountedPointer<CPSCBase> Component;           // +0x04
+-    bool                      Enabled;             // +0x0c
+-    unsigned long             InstanceName;        // +0x10
+-    CComponentInstance() : Enabled(true) {}
+-};
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) {}
+-};
+-typedef pair<long, CComponentInstance> SComponentEntry;
+-
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* insert(T* position, const T& x);            // 0x00AF7730 for this T
+-};
+-
+-template <class K, class V> struct CVectorMap {    // 0x10 bytes
+-    vector<pair<K, V> > Vector;
+-    unsigned char       Compare;
+-    bool                Dirty;
+-    pair<K, V>* UpperBound(const K& key);          // 0x00AF6120 for this map
+-};
+-
+-#pragma auto_inline(off)
+-template <class K, class V> __declspec(noinline) pair<K, V>* CVectorMap<K, V>::UpperBound(const K& key)
+-{
+-    pair<K, V>* first = Vector._M_start;
+-    long count = Vector._M_finish - first;
+-    while (count > 0) {
+-        long half = count / 2;
+-        if (!(key < first[half].first)) { first += half + 1; count -= half + 1; }
+-        else count = half;
+-    }
+-    return first;
+-}
+-#pragma auto_inline(on)
+-class CParticleSystem {
++class CPSCManager {
+ public:
+-    virtual ~CParticleSystem();
+-    void*                                  PParentEmitter;   // +0x04
+-    void*                                  PEngine;          // +0x08
+-    CVectorMap<long, CComponentInstance>   Components;       // +0x0c
+-    CPSCBase& AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool unused);
++    CPSCBase* AllocatePSC(const CCharString& typeName);              // 0x00AF28C0
+ };
++CPSCManager& __fastcall GetPSCManager();                             // 0x00AEAB00
+ 
+ CPSCBase& CParticleSystem::AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool)
+ {
+     CPSCBase* component = GetPSCManager().AllocatePSC(typeName);
+-    component->ParticleSystem = this;
++    component->SetParticleSystem(this);
+     CComponentInstance instance;
+     instance.Component.Reset(component);
+     instance.Enabled = enabled;
+     instance.InstanceName = instanceName;
+-    long type = component->GetType();
+-    Components.Vector.insert(Components.UpperBound(type), SComponentEntry(type, instance));
++    EPSCType type = component->GetComponentType();
++    Components.insert(Components.UpperBound(type), std::pair<EPSCType, CComponentInstance>(type, instance));
+     return *component;
+ }
+-
+-} // namespace NParticleEngine
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp
+index a2092e3a61..f4e6fc94ce 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp
+@@ -96,6 +96,7 @@ class CParticleSystem : public CBaseClass { public:              // vtable 0x012
+     C3DVector Scale;                               // +0x60
+     CCharString Name;                              // +0x6C
+     CParticleSystem();
++    ~CParticleSystem();                            // 0x00AF5900
+ };
+ 
+ CParticleSystem::CParticleSystem()
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
+index 821ab55919..9be98fdb2d 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
+@@ -10,82 +10,41 @@
+ // `__fastcall` _Destroy_range 0x00AF6F90 (first in ecx, last in edx, the empty allocator temporary by
+ // const reference in the high byte of the `push ecx` frame slot) and `free` 0x00BFEA14 of the block;
+ // finally the base destructor 0x0099A2E0 (a call: the frame slot is popped after it).
+-// Leaf: ??1CParticleSystem@NParticleEngine@@QAE@XZ
+-
++// Leaf: ??1CParticleSystem@NParticleEngine@@UAE@XZ
++// Name: both PDBs (virtual). The base is CBaseClass: its destructor is 0x0099A2E0.
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
++#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
++#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30                      // the parameter descriptor inherits the base destructor
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-
+-namespace NParticleEngine {
+-
+-struct SScalarTag {
+-    SScalarTag() { }
+-};
+-
+-struct CComponentEntry;                            // pair<EPSCType, CComponentInstance>
+-void __fastcall _Destroy_range(CComponentEntry* first, CComponentEntry* last, const SScalarTag& tag);  // 0x00AF6F90
+-
+-struct SComponentMap {                             // CVectorMap<EPSCType, CComponentInstance, ...>
+-    CComponentEntry* _M_start;
+-    CComponentEntry* _M_finish;
+-    CComponentEntry* _M_end_of_storage;
+-    unsigned long m_compare;
+-    ~SComponentMap()
+-    {
+-        _Destroy_range(_M_start, _M_finish, SScalarTag());
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-class CParticle;
+-class CDecal;
++#include "engine/CParticleSystem.h"
++namespace std { template <> void FABLE_FASTCALL __destroy_aux(pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, const __false_type&); }   // 0x00AF6F90, called out of line
+ 
+-struct SUpdateParameters {                         // CParticleUpdateParameters<unsigned long, unsigned long>
+-    unsigned char _body[0x24];
+-    ~SUpdateParameters();                          // 0x006E2500
+-};
+-
+-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                // 0x0099EAE0
+-};
+ namespace NParticleEngine {
+-
+-struct CBase {
+-    virtual void v00();
+-    ~CBase();                                      // 0x0099A2E0
+-};
+-
+-class CParticleEmitter;
+-struct CIEngine;
+-
+-class CParticleSystem : public CBase { public:                   // vtable 0x0129F4E8
+-    CParticleEmitter* PParentEmitter;              // +0x04
+-    CIEngine* PEngine;                             // +0x08
+-    SComponentMap Components;                      // +0x0C
+-    std::list<CParticle*> Particles;               // +0x1C, ~_List_base 0x00AF6710
+-    std::list<CDecal*> Decals;                     // +0x20, ~_List_base 0x00AF6770
+-    SUpdateParameters UpdateParameters;            // +0x24
+-    long NoActiveParticles;                        // +0x48
+-    long NoActiveDecals;                           // +0x4C
+-    unsigned long m_flags;                         // +0x50 Initialised/Enabled/Dead/... bit-fields
+-    float GlobalAlpha;                             // +0x54
+-    float FadeAlpha;                               // +0x58
+-    float NormalisedTime;                          // +0x5C
+-    float Scale[3];                                // +0x60
+-    CCharString Name;                              // +0x6C
+-    virtual void v00();
+-    void DeleteAllParticles();                     // 0x00AF56E0
+-    void DeleteAllDecals();                        // 0x00AF5770
+-    ~CParticleSystem();
+-};
+-
+ CParticleSystem::~CParticleSystem()
+ {
+     DeleteAllParticles();
+     DeleteAllDecals();
+ }
+-
+-}   // namespace NParticleEngine
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360.cpp
+index fc1898c6d4..e41c348749 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360.cpp
+@@ -14,60 +14,48 @@
+ // Shape: the bounded walk `for (i = 0; i < index; ++i) { if (it == last) return 0; ++it; }` then
+ //   `if (it != last) return <component>; return 0;` -- the positive test keeps the value return on the fall-through and
+ //   merges both `return 0`s into one block at the function end (`if (it == last) return 0;` splits them).
+-namespace NParticleEngine {
+-
+-enum EPSCType { PSC_TYPE_NONE = 0 };
+-
+-class CPSCBase;
+-struct CCountBlock;
+-
+-#include "engine/CCountedPointer.h"
+-
+-class CComponentInstance {
+-public:
+-    virtual ~CComponentInstance();
+-    CCountedPointer<CPSCBase> Component;                    // +0x04
+-    bool                      Enabled;                      // +0x0c
+-    unsigned long             InstanceName;                 // +0x10
+-};
+-
+-struct CComponentEntry {                                    // pair<EPSCType, CComponentInstance>, 0x18 bytes
+-    EPSCType           first;                               // +0x00
+-    CComponentInstance second;                              // +0x04
+-};
+-
+-class CComponentMap {                                       // CVectorMap<EPSCType, CComponentInstance>, 0x10 bytes
+-public:
+-    CComponentEntry* Start;                                 // +0x0
+-    CComponentEntry* Finish;                                // +0x4
+-    CComponentEntry* EndOfStorage;                          // +0x8
+-    bool             Compare;                               // +0xc
+-    bool             Dirty;                                 // +0xd
+-    CComponentEntry* LowerBound(const EPSCType& key);       // 0x00AF60C0
+-    CComponentEntry* UpperBound(const EPSCType& key);       // 0x00AF6120
+-};
+-
+-class CParticleSystem {
+-public:
+-    virtual ~CParticleSystem();
+-    void*         PParentEmitter;                           // +0x04
+-    void*         PEngine;                                  // +0x08
+-    CComponentMap Components;                               // +0x0c
+-    CPSCBase* GetComponentOfType(EPSCType type, unsigned long index);
+-};
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
++#define FABLE_RETAIL_CPARTICLESYSTEM_GENERATEPARTICLE
++#include "engine/CParticleSystem.h"
+ 
++namespace NParticleEngine {
+ CPSCBase* CParticleSystem::GetComponentOfType(EPSCType type, unsigned long index)
+ {
+-    CComponentEntry* it = Components.LowerBound(type);
+-    CComponentEntry* last = Components.UpperBound(type);
++    std::pair<EPSCType, CComponentInstance>* it = Components.LowerBound(type);
++    std::pair<EPSCType, CComponentInstance>* last = Components.UpperBound(type);
+     for (unsigned long i = 0; i < index; ++i) {
+         if (it == last)
+             return 0;
+         ++it;
+     }
+     if (it != last)
+-        return it->second.Component.Data;
++        return it->second.Component.Get();
+     return 0;
+ }
+-
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0.cpp
+index e4d6cc36c0..8c1ee5878b 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0.cpp
+@@ -1,8 +1,4 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CParticleSystem { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CParticleSystem::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticleSystem::`scalar deleting destructor'(unsigned int) -- slot 0 of the vtable 0x0129F4E8
++// Leaf: ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF7CC0. The compiler emits it with the destructor 0x00AF5900.
++#include "../src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp"
+diff --git a/rebuild/src/compiled/00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp b/rebuild/src/compiled/00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp
+index 35b001d86a..49ce39b08e 100644
+--- a/rebuild/src/compiled/00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp
+@@ -1,70 +1,10 @@
+-// _global::CopyBackward_PairPSCTypeComponentInstance_00af6e10(pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance>*, pair<..>*, pair<..>*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over the particle system's (component type, component instance) pairs
+-// Leaf: CopyBackward_PairPSCTypeComponentInstance_00af6e10
++// std::__copy_backward for std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> -- STLport 4.6
++// Leaf: ??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF6E10, length 181 bytes (+ int3 padding).
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
+-// ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); count = (last - first)
+-// / 0x18, kept in a frame word; the result pointer stays in ecx and is spilled to its argument slot across the
+-// operator delete call; the moved-back result is returned.
+-// Identity: the manifest's `pair<long,CCountedPointer<CNavConnectorNode> >` label is propagated (that pair is 12
+-// bytes). The 0x18-byte element skips the word at +4 when it copies -- a vtable pointer -- and the TU neighbour
+-// 0x00AF6ED0 is `_Move<pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*>` over the same stride.
+-// Ego_r.pdb CComponentInstance (0x14): vtable +0, CCountedPointer<CPSCBase> Component +4, bool Enabled +0xC,
+-// unsigned long InstanceName +0x10; so the element is pair<EPSCType, CComponentInstance>. Its implicit operator=
+-// copies the key, leaves the vtable alone, runs the inlined CCountedPointer::operator= (source fields read first;
+-// when the count blocks differ release the old block -- destroy function at +4 with the object, then operator delete
+-// @ 0x00BFE9BC -- adopt both words and add a reference; landed model 0x0084F130), then Enabled and InstanceName.
+-struct SCountBlock {
+-    long m_references;                       // +0
+-    void (__fastcall* m_pfnDestroy)(void*);  // +4
+-    void* m_pObject;                         // +8
+-};
+-
+-struct CCountedPointer {                     // CCountedPointer<NParticleEngine::CPSCBase>, 8 bytes
+-    void*        m_pObject;                  // +0
+-    SCountBlock* m_pCount;                   // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-namespace NParticleEngine {
+-enum EPSCType { PSC_TYPE_NONE = 0 };
+-
+-class CComponentInstance {                   // Ego_r.pdb, 0x14 bytes
+-public:
+-    virtual void v00();                      // +0x00 vtable (not copied by the implicit operator=)
+-    CCountedPointer Component;               // +0x04 CCountedPointer<CPSCBase>
+-    bool            Enabled;                 // +0x0C
+-    unsigned long   InstanceName;            // +0x10
+-};
+-}
+-
+-struct PairPSCTypeComponentInstance {        // std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>
+-    NParticleEngine::EPSCType           first;   // +0x00
+-    NParticleEngine::CComponentInstance second;  // +0x04
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-PairPSCTypeComponentInstance* __fastcall CopyBackward_PairPSCTypeComponentInstance_00af6e10(PairPSCTypeComponentInstance* first, PairPSCTypeComponentInstance* last, PairPSCTypeComponentInstance* result, const random_access_iterator_tag& tag, int* distance)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CComponentInstance.h"
++template std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>* __fastcall std::__copy_backward(std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp b/rebuild/src/compiled/00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp
+index f18d2e8893..83685864ce 100644
+--- a/rebuild/src/compiled/00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp
++++ b/rebuild/src/compiled/00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp
+@@ -1,51 +1,8 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF0D00, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 14 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00af0d00(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++// std::__copy(first, last, result, const random_access_iterator_tag&, int*) over CCountedPointer<NParticleEngine::CParticleSystem>.
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF0D00, __fastcall, `ret 0Ch`, /O2. Callers 0x00AEEFE0, 0x00AF0E10.
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++namespace NParticleEngine { class CParticleSystem; }
++typedef CCountedPointer<NParticleEngine::CParticleSystem> CParticleSystemPtr;
++namespace std { template CParticleSystemPtr* FABLE_FASTCALL __copy(CParticleSystemPtr*,CParticleSystemPtr*,CParticleSystemPtr*,const random_access_iterator_tag&,int*); }
+diff --git a/rebuild/src/compiled/00/af/stdvector_insert_00af7730.cpp b/rebuild/src/compiled/00/af/stdvector_insert_00af7730.cpp
+index 88a471b957..b95b12c257 100644
+--- a/rebuild/src/compiled/00/af/stdvector_insert_00af7730.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_insert_00af7730.cpp
+@@ -61,14 +61,9 @@ public:
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+ 
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
++_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                                                    _BidirectionalIter __result,
+-                                                                   const random_access_iterator_tag&, _Distance*)
+-{                                                                                              // 0x00AF6E10
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
++                                                                   const random_access_iterator_tag&, _Distance*);   // 0x00AF6E10, defined in its own row
+ template <class _BidirectionalIter1, class _BidirectionalIter2>
+ inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+                                                 _BidirectionalIter2 __result, const __false_type&)
+diff --git a/rebuild/src/compiled/00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp b/rebuild/src/compiled/00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp
+index 892575c1a5..6c637a8d73 100644
+--- a/rebuild/src/compiled/00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp
++++ b/rebuild/src/compiled/00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp
+@@ -1,21 +1,16 @@
+-// ~vector<T>: destroy every element through its vtable slot 0 (flag arg 0, stride 8),
++// CArray<CEnginePrimitiveHandle>::~CArray(): destroy every element through its vtable slot 0 (flag arg 0, stride 8),
+ // then release the block. __fastcall this=ecx, no args.
+-struct Elem {
+-    virtual void Destroy(int flags);
+-    int extra;                       // stride 8
+-};
+-struct Vec {
+-    Elem* first;
+-    Elem* last;
+-    void Destroy();
+-};
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void Vec::Destroy() {
+-    Elem* p = this->first;
+-    Elem* end = this->last;
+-    while (p != end) {
+-        p->Destroy(0);
+-        ++p;
+-    }
+-    if (this->first) free(this->first);
+-}
+\ No newline at end of file
++// Leaf: ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#include "engine/CArray.h"
++#include "engine/CEnginePrimitiveHandle.h"
++
++template CArray<CEnginePrimitiveHandle>::~CArray();
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0.cpp
+index 3514d90501..32c437faa6 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0.cpp
+@@ -1,11 +1,23 @@
++// Leaf: ?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00af7210(void* member);
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
++#include "engine/CArray.h"
++#include "engine/CEnginePrimitiveHandle.h"
++template <> CArray<CEnginePrimitiveHandle>::~CArray();                 // 0x00AF7210, out of line in retail
+ // Naming (NF423 gen, 2026-11-25): the callee 0x00B9C660 now binds its PDB spelling ??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CEngineInternalPrimitiveGroup_Destruct@@YIXPAX@Z.
+ class CEngineInternalPrimitiveOcclusionBase { public: virtual ~CEngineInternalPrimitiveOcclusionBase(); };
+ void* __fastcall CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor(void* group, int, unsigned int flags)
+ {
+-    DestructMember_00af7210(static_cast<unsigned char*>(group) + 80);
++    reinterpret_cast<CArray<CEnginePrimitiveHandle>*>(static_cast<unsigned char*>(group) + 80)->~CArray();
+     reinterpret_cast<CEngineInternalPrimitiveOcclusionBase*>(group)->CEngineInternalPrimitiveOcclusionBase::~CEngineInternalPrimitiveOcclusionBase();
+     if (flags & 1)
+         operator delete(group);
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp
+index 81a1484d41..c0ea825ec2 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp
+@@ -1,18 +1,16 @@
+-// dynamic initializer for CStatic_012288d0 g_CStatic_012288d0_012288d0 @ 0x012288D0 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01219EB0, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x12288d0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_012288d0
+-// living at 0x012288D0: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x012288D0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_012288d0 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_012288d0();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CUserProfileManager::PClass'' (0x013B7D4C): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x012288D0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01219EB0, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x012288D0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CUSERPROFILEMANAGER
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "fable_user_profile.h"
+ 
+-CStatic_012288d0 g_CStatic_012288d0_012288d0;
+\ No newline at end of file
++CCountedPointer<CUserProfileManager> CUserProfileManager::PClass;   // 0x013B7D4C
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp
+index 07198812a0..d3e0a1f419 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp
+@@ -1,18 +1,49 @@
+-// dynamic initializer for CStatic_01228f14 g_CStatic_01228f14_01228f14 @ 0x01228F14 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A8B5, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1228f14 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228f14
+-// living at 0x01228F14: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01228F14 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 6 bodies of this shape.
+-struct CStatic_01228f14 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01228f14();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CTCInventory::ContextSensitivePreferredItems'' (0x013B8B40): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x01228F14 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A8B5, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x00591B7F binds it.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01228F14. The former generated stand-in class and object are gone.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
++#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
++#define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CRGBColour.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CContextSensitiveItemDef.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CFadeInFadeOutBase.h"
++#include "engine/CTCInventory.h"
++#include "engine/CWorld.h"
+ 
+-CStatic_01228f14 g_CStatic_01228f14_01228f14;
+\ No newline at end of file
++std::vector<CTCInventory::CContextSensitiveItem> CTCInventory::ContextSensitivePreferredItems;   // 0x013B8B40
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp
+index cc3f72c68d..1b2c6a9f7a 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp
+@@ -1,18 +1,21 @@
+-// dynamic initializer for CStatic_012294f0 g_CStatic_012294f0_012294f0 @ 0x012294F0 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3E0, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x12294f0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_012294f0
+-// living at 0x012294F0: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x012294F0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_012294f0 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_012294f0();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'NSpeechGainManager::LayerCount'' (0x013BAB94): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x012294F0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3E0, 12 bytes
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, first of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x012294F0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
++#define FABLE_RETAIL_CTHING
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/NSpeechGainManager.h"
+ 
+-CStatic_012294f0 g_CStatic_012294f0_012294f0;
+\ No newline at end of file
++std::vector<unsigned short> NSpeechGainManager::LayerCount;   // 0x013BAB94
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp
+index 2b00180f90..15fadd0b12 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp
+@@ -1,18 +1,21 @@
+-// dynamic initializer for CStatic_01229530 g_CStatic_01229530_01229530 @ 0x01229530 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E410, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229530 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229530
+-// living at 0x01229530: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229530 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229530 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229530();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'NSpeechGainManager::LayerResponseTimes'' (0x013BABA4): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x01229530 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E410, 12 bytes
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, third of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229530. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
++#define FABLE_RETAIL_CTHING
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/NSpeechGainManager.h"
+ 
+-CStatic_01229530 g_CStatic_01229530_01229530;
+\ No newline at end of file
++std::vector<NSpeechGainManager::CResponseTimes> NSpeechGainManager::LayerResponseTimes;   // 0x013BABA4
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp
+index 4aa41874d6..2f2995b164 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp
+@@ -1,18 +1,21 @@
+-// dynamic initializer for CStatic_01229990 g_CStatic_01229990_01229990 @ 0x01229990 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EC80, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229990 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229990
+-// living at 0x01229990: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229990 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229990 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229990();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'NTCScriptedControl::CActionTalkBase::DefaultCameraTags'' (0x013BAD18): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x01229990 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EC80, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x007167E0 fills it.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229990. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThing.h"
++#include "engine/NTCScriptedControl_CActionTalkBase.h"
+ 
+-CStatic_01229990 g_CStatic_01229990_01229990;
+\ No newline at end of file
++std::vector<CSubtitledMessage::CCameraTag> NTCScriptedControl::CActionTalkBase::DefaultCameraTags;   // 0x013BAD18
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp
+index d1745981f2..e27d324c48 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp
+@@ -1,18 +1,17 @@
+-// dynamic initializer for CStatic_01229ab0 g_CStatic_01229ab0_01229ab0 @ 0x01229AB0 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EE20, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229ab0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229ab0
+-// living at 0x01229AB0: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229AB0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229ab0 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229ab0();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CTCShapeManager::RegisteredInstantiations'' (0x013BAD80): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x01229AB0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EE20, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; the constructor 0x00762090 pushes this.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229AB0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CTCShapeManager.h"
+ 
+-CStatic_01229ab0 g_CStatic_01229ab0_01229ab0;
+\ No newline at end of file
++std::vector<CTCShapeManager*> CTCShapeManager::RegisteredInstantiations;   // 0x013BAD80
+diff --git a/rebuild/src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp b/rebuild/src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp
+index 15bd26fba7..5471c02274 100644
+--- a/rebuild/src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp
+@@ -1,20 +1,21 @@
+-// dynamic initializer for CRetailList_node0x20 g_list_013baba0 @ 0x013BABA0 -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3F0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x20 ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13baba0],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
+-// 0x20 bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
+-// to itself, then registers the destructor thunk @ 0x01229510 with _atexit @ 0x004012BC. The
+-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'NSpeechGainManager::ActiveDialogue'' (0x013BABA0): the list constructor allocates and self-links the sentinel node, then registers the
++//   destructor thunk 0x01229510 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3F0, 31 bytes
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, second of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229510. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
++#define FABLE_RETAIL_CTHING
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/NSpeechGainManager.h"
+ 
+-struct CRetailList_node0x20 {
+-    struct node { node* next; node* prev; unsigned char value[0x20 - 8]; };
+-    node* head;
+-    CRetailList_node0x20() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CRetailList_node0x20();
+-};
+-
+-CRetailList_node0x20 g_list_013baba0;
+\ No newline at end of file
++std::list<NSpeechGainManager::CActiveDialogueInfo> NSpeechGainManager::ActiveDialogue;   // 0x013BABA0
+diff --git a/rebuild/src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp b/rebuild/src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp
+index acfb7583af..d862747b41 100644
+--- a/rebuild/src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp
+@@ -1,20 +1,19 @@
+-// dynamic initializer for CRetailList_node0x10 g_list_013baef8 @ 0x013BAEF8 -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F3F0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x10 ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13baef8],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
+-// 0x10 bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
+-// to itself, then registers the destructor thunk @ 0x01229E40 with _atexit @ 0x004012BC. The
+-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'CTCAvoidRegionExit::ExitMarkers'' (0x013BAEF8): the list constructor allocates and self-links the sentinel node, then registers the
++//   destructor thunk 0x01229E40 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F3F0, 31 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229E40. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CTCAvoidRegionExit.h"
+ 
+-struct CRetailList_node0x10 {
+-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
+-    node* head;
+-    CRetailList_node0x10() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CRetailList_node0x10();
+-};
+-
+-CRetailList_node0x10 g_list_013baef8;
+\ No newline at end of file
++std::list<CIntelligentPointer<CThing> > CTCAvoidRegionExit::ExitMarkers;   // 0x013BAEF8
+diff --git a/rebuild/src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp b/rebuild/src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp
+index 8a6f7bade6..e228e96829 100644
+--- a/rebuild/src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp
+@@ -1,20 +1,19 @@
+-// dynamic initializer for CRetailList_node0x10 g_list_013baefc @ 0x013BAEFC -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F410, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x10 ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13baefc],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
+-// 0x10 bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
+-// to itself, then registers the destructor thunk @ 0x01229E60 with _atexit @ 0x004012BC. The
+-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'CTCAvoidRegionExit::EntranceMarkers'' (0x013BAEFC): the list constructor allocates and self-links the sentinel node, then registers the
++//   destructor thunk 0x01229E60 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F410, 31 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229E60. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CTCAvoidRegionExit.h"
+ 
+-struct CRetailList_node0x10 {
+-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
+-    node* head;
+-    CRetailList_node0x10() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CRetailList_node0x10();
+-};
+-
+-CRetailList_node0x10 g_list_013baefc;
+\ No newline at end of file
++std::list<CIntelligentPointer<CThing> > CTCAvoidRegionExit::EntranceMarkers;   // 0x013BAEFC
+diff --git a/rebuild/src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp b/rebuild/src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp
+index b5586130ec..b58f94fc87 100644
+--- a/rebuild/src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp
+@@ -1,20 +1,20 @@
+-// dynamic initializer for CRetailList_node0x10 g_list_013baf14 @ 0x013BAF14 -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F490, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x10 ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13baf14],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
+-// 0x10 bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
+-// to itself, then registers the destructor thunk @ 0x01229EF0 with _atexit @ 0x004012BC. The
+-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'CTCAISummon::AllSummonedCreatures'' (0x013BAF14): the list constructor allocates and self-links the sentinel node, then registers the
++//   destructor thunk 0x01229EF0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F490, 31 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x01229EF0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUMMONDEF_VIRTUAL_MODEL
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++class C3DVector;                       // CTCAISummon::SummonCreatures only names it
++#include "engine/CTCAISummon.h"
+ 
+-struct CRetailList_node0x10 {
+-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
+-    node* head;
+-    CRetailList_node0x10() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CRetailList_node0x10();
+-};
+-
+-CRetailList_node0x10 g_list_013baf14;
+\ No newline at end of file
++std::list<CIntelligentPointer<CThing> > CTCAISummon::AllSummonedCreatures;   // 0x013BAF14
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_01228f14.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_01228f14.cpp
+index 5e03ccd116..421736acbc 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_01228f14.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_01228f14.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject != 0)
+-        free(g_AutoTinyOptionalObject);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CTCInventory::ContextSensitivePreferredItems'' -- destroys the static (0x013B8B40) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01228F14, 17 bytes (the `_$E2` the initializer row 0x0121A8B5 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x00591B7F binds it.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_012294f0.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_012294f0.cpp
+index a40152b546..5d258d0914 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_012294f0.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_012294f0.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013bab94;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013bab94 != 0)
+-        free(g_AutoTinyOptionalObject_013bab94);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'NSpeechGainManager::LayerCount'' -- destroys the static (0x013BAB94) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x012294F0, 17 bytes (the `_$E2` the initializer row 0x0121E3E0 registers with _atexit).
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, first of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_01229530.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_01229530.cpp
+index 015a44dc2c..ffb5021976 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_01229530.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_01229530.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013baba4;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013baba4 != 0)
+-        free(g_AutoTinyOptionalObject_013baba4);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'NSpeechGainManager::LayerResponseTimes'' -- destroys the static (0x013BABA4) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229530, 17 bytes (the `_$E2` the initializer row 0x0121E410 registers with _atexit).
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, third of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_01229990.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_01229990.cpp
+index 333843f93f..82ed5033c3 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_01229990.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_01229990.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013bad18;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013bad18 != 0)
+-        free(g_AutoTinyOptionalObject_013bad18);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'NTCScriptedControl::CActionTalkBase::DefaultCameraTags'' -- destroys the static (0x013BAD18) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229990, 17 bytes (the `_$E2` the initializer row 0x0121EC80 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x007167E0 fills it.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_01229ab0.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_01229ab0.cpp
+index 290871fba8..299893614b 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_01229ab0.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_01229ab0.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013bad80;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013bad80 != 0)
+-        free(g_AutoTinyOptionalObject_013bad80);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CTCShapeManager::RegisteredInstantiations'' -- destroys the static (0x013BAD80) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229AB0, 17 bytes (the `_$E2` the initializer row 0x0121EE20 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; the constructor 0x00762090 pushes this.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_0122a660.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_0122a660.cpp
+index 09ef3ed3d8..bb8a60c2b6 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_0122a660.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_0122a660.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013c5a88;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013c5a88 != 0)
+-        free(g_AutoTinyOptionalObject_013c5a88);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for '(anonymous namespace)::GFontPixelLookupTable'' -- destroys the static (0x013C5A88) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122A660, 17 bytes (the `_$E2` the initializer row 0x01223EF0 registers with _atexit).
++// Name of the static: DESCRIPTIVE, the landed name of 0x013C5A88 (descriptive_names.tsv).
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aa80.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aa80.cpp
+index d32dbbac2c..b085321356 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aa80.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aa80.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013d2828;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013d2828 != 0)
+-        free(g_AutoTinyOptionalObject_013d2828);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CSuspendableProcessMicrothread::ProcessStack'' -- destroys the static (0x013D2828) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122AA80, 17 bytes (the `_$E2` the initializer row 0x01224310 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aab0.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aab0.cpp
+index 341ca904cb..0fe08de701 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aab0.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aab0.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013d2d1c;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013d2d1c != 0)
+-        free(g_AutoTinyOptionalObject_013d2d1c);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CPhysicsMesh::SingleInstanceCollisionSet'' -- destroys the static (0x013D2D1C) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122AAB0, 17 bytes (the `_$E2` the initializer row 0x012243C0 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x00A6CBB0 binds it.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aaf0.cpp b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aaf0.cpp
+index fdbba466cb..9ef71fb2db 100644
+--- a/rebuild/src/compiled/01/22/global_DisplayProgress_0122aaf0.cpp
++++ b/rebuild/src/compiled/01/22/global_DisplayProgress_0122aaf0.cpp
+@@ -1,8 +1,7 @@
+-extern void* g_AutoTinyOptionalObject_013d2d48;
+-// Leaf: DisplayProgress
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-void __fastcall DisplayProgress()
+-{
+-    if (g_AutoTinyOptionalObject_013d2d48 != 0)
+-        free(g_AutoTinyOptionalObject_013d2d48);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CIPhysicsFacesSegmentBase::LastSearchIndex'' -- destroys the static (0x013D2D48) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122AAF0, 17 bytes (the `_$E2` the initializer row 0x01224420 registers with _atexit).
++// Name of the static: Ego_d exact protected static; Ego_r dynamic initializer; 0x00A86EA0 grows it.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_Release013b7d4c_012288d0.cpp b/rebuild/src/compiled/01/22/global_Release013b7d4c_012288d0.cpp
+index f52ffd6e7d..137076e5ff 100644
+--- a/rebuild/src/compiled/01/22/global_Release013b7d4c_012288d0.cpp
++++ b/rebuild/src/compiled/01/22/global_Release013b7d4c_012288d0.cpp
+@@ -1,40 +1,7 @@
+-// Release_013b7d4c() -- drops the static counted pointer @ 0x013B7D4C: Reset(0) inlined
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x012288D0, oracle length 57 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[0x13b7d50] ; push esi ; xor esi,esi ; cmp eax,esi ; je Z ; dec dword ptr [eax] ; mov eax,[0x13b7d50] ; cmp [eax],esi ; jne Z ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[0x13b7d50] ; push eax ; call operator delete ; add esp,4 ; Z: mov [0x13b7d4c],esi ; mov [0x13b7d50],esi ; pop esi ; ret
+-// A static CCountedPointer {object @ 0x013B7D4C, count block @ 0x013B7D50} being released: the
+-// inlined Reset(0) decrements the block, destroys the object through the block's function pointer
+-// and frees the block (operator delete @ 0x00BFE9BC) on the last reference, then nulls both
+-// fields (the "adopt new object" half folds away for a null argument). One of 25 bodies.
+-#include "fable_compiler.h"
+-struct SCountBlock {
+-    long m_references;
+-    void (__fastcall* m_pfnDestroy)(void*);
+-    void* m_pObject;
+-};
+-
+-struct CCountedPointerStatic {
+-    void* m_pObject;
+-    SCountBlock* m_pCount;
+-    FABLE_FORCEINLINE void Reset(void* object)
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = object;                 // retail stores the object word first
+-        m_pCount = 0;
+-    }
+-};
+-
+-extern CCountedPointerStatic g_pointer_013b7d4c;   // 0x013B7D4C
+-
+-void Release_013b7d4c()
+-{
+-    g_pointer_013b7d4c.Reset(0);
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CUserProfileManager::PClass'' -- destroys the static (0x013B7D4C) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x012288D0, 57 bytes (the `_$E2` the initializer row 0x01219EB0 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229510.cpp b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229510.cpp
+index df949cc9c0..79a73f6083 100644
+--- a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229510.cpp
++++ b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229510.cpp
+@@ -1,17 +1,7 @@
+-// CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks @ 0x01229510 (retail, 27 bytes; catalog name propagated, not this body's identity).
+-// True shape: the compiler-generated at-exit destructor of a static STLport list at 0x013BABA0:
+-// the inline ~list() clears the nodes (out-of-line clear @ 0x006E4B90) and frees the sentinel node with
+-// free (MSVCR71 thunk 0x00BFEA14; STLport's node allocator is malloc/free). The list object and its one
+-// word (the sentinel pointer) are the same address, so one global models both reads. __fastcall, no args.
+-struct CList_006e4b90 {                    // STLport list (one word: the sentinel node); clear @ 0x006E4B90
+-    void* _M_node;                          // +0x0 sentinel node
+-    void clear();                           // 0x006E4B90
+-};
+-extern CList_006e4b90 g_List_013baba0;             // 0x013BABA0
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __fastcall RenderMeshPrimitiveBlocks()
+-{
+-    g_List_013baba0.clear();
+-    if (g_List_013baba0._M_node != 0)
+-        free(g_List_013baba0._M_node);
+-}
++// `dynamic atexit destructor for 'NSpeechGainManager::ActiveDialogue'' -- destroys the static (0x013BABA0) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229510, 27 bytes (the `_$E2` the initializer row 0x0121E3F0 registers with _atexit).
++// Name of the static: Ego_d exact; Ego_r dynamic initializer, second of three in this order.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e40.cpp b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e40.cpp
+index c80dd39dcc..ec40681a53 100644
+--- a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e40.cpp
++++ b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e40.cpp
+@@ -1,21 +1,7 @@
+-// Leaf: ?ClearGlobalList_01229e40@@YIXXZ
+-// Name: ClearGlobalList_01229e40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ClearGlobalList) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-// CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks @ 0x01229E40 (retail, 27 bytes; catalog name propagated, not this body's identity).
+-// True shape: the compiler-generated at-exit destructor of a static STLport list at 0x013BAEF8:
+-// the inline ~list() clears the nodes (out-of-line clear @ 0x004B8050) and frees the sentinel node with
+-// free (MSVCR71 thunk 0x00BFEA14; STLport's node allocator is malloc/free). The list object and its one
+-// word (the sentinel pointer) are the same address, so one global models both reads. __fastcall, no args.
+-struct CRetailList_004b8050 {                    // STLport list (one word: the sentinel node); clear @ 0x004B8050 (label clear_CRetailList_004b8050)
+-    void* _M_node;                          // +0x0 sentinel node
+-    void clear();                           // 0x004B8050
+-};
+-extern CRetailList_004b8050 g_List_013baef8;             // 0x013BAEF8
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __fastcall ClearGlobalList_01229e40()
+-{
+-    g_List_013baef8.clear();
+-    if (g_List_013baef8._M_node != 0)
+-        free(g_List_013baef8._M_node);
+-}
++// `dynamic atexit destructor for 'CTCAvoidRegionExit::ExitMarkers'' -- destroys the static (0x013BAEF8) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229E40, 27 bytes (the `_$E2` the initializer row 0x0121F3F0 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e60.cpp b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e60.cpp
+index a37f62e627..ac49f481ad 100644
+--- a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e60.cpp
++++ b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229e60.cpp
+@@ -1,21 +1,7 @@
+-// Leaf: ?ClearGlobalList_01229e60@@YIXXZ
+-// Name: ClearGlobalList_01229e60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ClearGlobalList) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-// CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks @ 0x01229E60 (retail, 27 bytes; catalog name propagated, not this body's identity).
+-// True shape: the compiler-generated at-exit destructor of a static STLport list at 0x013BAEFC:
+-// the inline ~list() clears the nodes (out-of-line clear @ 0x004B8050) and frees the sentinel node with
+-// free (MSVCR71 thunk 0x00BFEA14; STLport's node allocator is malloc/free). The list object and its one
+-// word (the sentinel pointer) are the same address, so one global models both reads. __fastcall, no args.
+-struct CRetailList_004b8050 {                    // STLport list (one word: the sentinel node); clear @ 0x004B8050 (label clear_CRetailList_004b8050)
+-    void* _M_node;                          // +0x0 sentinel node
+-    void clear();                           // 0x004B8050
+-};
+-extern CRetailList_004b8050 g_List_013baefc;             // 0x013BAEFC
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __fastcall ClearGlobalList_01229e60()
+-{
+-    g_List_013baefc.clear();
+-    if (g_List_013baefc._M_node != 0)
+-        free(g_List_013baefc._M_node);
+-}
++// `dynamic atexit destructor for 'CTCAvoidRegionExit::EntranceMarkers'' -- destroys the static (0x013BAEFC) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229E60, 27 bytes (the `_$E2` the initializer row 0x0121F410 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229ef0.cpp b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229ef0.cpp
+index b95750f42e..97759e7860 100644
+--- a/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229ef0.cpp
++++ b/rebuild/src/compiled/01/22/global_RenderMeshPrimitiveBlocks_01229ef0.cpp
+@@ -1,21 +1,7 @@
+-// Leaf: ?ClearGlobalList_01229ef0@@YIXXZ
+-// Name: ClearGlobalList_01229ef0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ClearGlobalList) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-// CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks @ 0x01229EF0 (retail, 27 bytes; catalog name propagated, not this body's identity).
+-// True shape: the compiler-generated at-exit destructor of a static STLport list at 0x013BAF14:
+-// the inline ~list() clears the nodes (out-of-line clear @ 0x004B8050) and frees the sentinel node with
+-// free (MSVCR71 thunk 0x00BFEA14; STLport's node allocator is malloc/free). The list object and its one
+-// word (the sentinel pointer) are the same address, so one global models both reads. __fastcall, no args.
+-struct CRetailList_004b8050 {                    // STLport list (one word: the sentinel node); clear @ 0x004B8050 (label clear_CRetailList_004b8050)
+-    void* _M_node;                          // +0x0 sentinel node
+-    void clear();                           // 0x004B8050
+-};
+-extern CRetailList_004b8050 g_List_013baf14;             // 0x013BAF14
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __fastcall ClearGlobalList_01229ef0()
+-{
+-    g_List_013baf14.clear();
+-    if (g_List_013baf14._M_node != 0)
+-        free(g_List_013baf14._M_node);
+-}
++// `dynamic atexit destructor for 'CTCAISummon::AllSummonedCreatures'' -- destroys the static (0x013BAF14) at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229EF0, 27 bytes (the `_$E2` the initializer row 0x0121F490 registers with _atexit).
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x01228BF0): VC7.1 emits a static's atexit destructor only in the unit that defines
++//   the static, so this row is an Option S thin row of the initializer: it includes that file and has no code of its own.
++#include "../src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp"
+diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp
+index 23a6c83fe1..8c92b2de54 100644
+--- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp
+@@ -1,18 +1,11 @@
+-// dynamic initializer for CStatic_0122a660 g_CStatic_0122a660_0122a660 @ 0x0122A660 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01223EF0, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x122a660 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122a660
+-// living at 0x0122A660: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x0122A660 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_0122a660 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_0122a660();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for '(anonymous namespace)::GFontPixelLookupTable'' (0x013C5A88): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x0122A660 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01223EF0, 12 bytes
++// Name of the static: DESCRIPTIVE, the landed name of 0x013C5A88 (descriptive_names.tsv).
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x0122A660. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CARRAY
++#include "engine/CArray.h"
+ 
+-CStatic_0122a660 g_CStatic_0122a660_0122a660;
+\ No newline at end of file
++namespace { CArray<unsigned char> GFontPixelLookupTable; }   // 0x013C5A88 (descriptive)
+diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp
+index 21e8b1d17a..216336495d 100644
+--- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp
+@@ -1,18 +1,11 @@
+-// dynamic initializer for CStatic_0122aa80 g_CStatic_0122aa80_0122aa80 @ 0x0122AA80 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224310, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x122aa80 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122aa80
+-// living at 0x0122AA80: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x0122AA80 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_0122aa80 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_0122aa80();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CSuspendableProcessMicrothread::ProcessStack'' (0x013D2828): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x0122AA80 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224310, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x0122AA80. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_MICROTHREAD_PROCESS_STACK_PASS30
++#include "engine/CSuspendableProcessMicrothread.h"
+ 
+-CStatic_0122aa80 g_CStatic_0122aa80_0122aa80;
+\ No newline at end of file
++std::vector<CSuspendableProcessMicrothread*> CSuspendableProcessMicrothread::ProcessStack;   // 0x013D2828
+diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp
+index 9d1b1ed399..9d3f13dc52 100644
+--- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp
+@@ -1,18 +1,13 @@
+-// dynamic initializer for CStatic_0122aab0 g_CStatic_0122aab0_0122aab0 @ 0x0122AAB0 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x012243C0, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x122aab0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122aab0
+-// living at 0x0122AAB0: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x0122AAB0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_0122aab0 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_0122aab0();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CPhysicsMesh::SingleInstanceCollisionSet'' (0x013D2D1C): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x0122AAB0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x012243C0, 12 bytes
++// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x00A6CBB0 binds it.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x0122AAB0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
++#define FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET
++#include "engine/CPhysicsMesh.h"
+ 
+-CStatic_0122aab0 g_CStatic_0122aab0_0122aab0;
+\ No newline at end of file
++std::vector<long> CPhysicsMesh::SingleInstanceCollisionSet;   // 0x013D2D1C
+diff --git a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp
+index f9ff9f8afe..49648569aa 100644
+--- a/rebuild/src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp
+@@ -1,18 +1,11 @@
+-// dynamic initializer for CStatic_0122aaf0 g_CStatic_0122aaf0_0122aaf0 @ 0x0122AAF0 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224420, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x122aaf0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122aaf0
+-// living at 0x0122AAF0: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x0122AAF0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_0122aaf0 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_0122aaf0();                // 0x00000000, reached through the atexit thunk
+-};
++// `dynamic initializer for 'CIPhysicsFacesSegmentBase::LastSearchIndex'' (0x013D2D48): the constructor folds to static zero data, then registers the
++//   destructor thunk 0x0122AAF0 with _atexit 0x004012BC.
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224420, 12 bytes
++// Name of the static: Ego_d exact protected static; Ego_r dynamic initializer; 0x00A86EA0 grows it.
++// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
++//   thunk row 0x0122AAF0. The former generated stand-in class and object are gone.
++#define FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
++#include "engine/CIPhysicsFacesSegmentBase.h"
+ 
+-CStatic_0122aaf0 g_CStatic_0122aaf0_0122aaf0;
+\ No newline at end of file
++CArray<long> CIPhysicsFacesSegmentBase::LastSearchIndex;   // 0x013D2D48
+diff --git a/rebuild/tests/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0_test.cpp b/rebuild/tests/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0_test.cpp
+index 57e4175dfe..a0b43e568e 100644
+--- a/rebuild/tests/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0_test.cpp
++++ b/rebuild/tests/00/6e/NSpeechGainManager_OnDialogueStart_006e31e0_test.cpp
+@@ -61,7 +61,7 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
+         if (ptc_sound_player->IsAttachedSoundPlaying(sound_id)) {
+             const std::vector<CDialogueLayerDef>& layer_defs = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
+             std::list<CActiveDialogueInfo>::iterator it;
+-            for (it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) {
++            for (it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) {
+                 if (layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)) {
+                     const CThingPlayerCreature* pthing_player = world.PeekMyPlayer()->GetPControlledCreature();
+                     if (IS_THING_ALIVE(pthing_player)) {
+@@ -74,8 +74,8 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
+                 else if (layer < it->Layer)
+                     break;
+             }
+-            it = g_ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
+-            ++g_LayerSpeakerCounts[layer];
++            it = ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
++            ++LayerCount[layer];
+             ptc_sound_player->SetSpecificSampleVolume(sound_id, it->OutputGain = GetTargetGain(*it, layer_defs));
+         }
+     }
+@@ -121,8 +121,8 @@ float __fastcall NSpeechGainManager::GetTargetGain(const CActiveDialogueInfo& in
+     return 0.5f + 0.125f * (float)info.Layer;
+ }
+ 
+-std::list<NSpeechGainManager::CActiveDialogueInfo> NSpeechGainManager::g_ActiveDialogue;
+-std::vector<unsigned short> NSpeechGainManager::g_LayerSpeakerCounts;
++std::list<NSpeechGainManager::CActiveDialogueInfo> NSpeechGainManager::ActiveDialogue;
++std::vector<unsigned short> NSpeechGainManager::LayerCount;
+ 
+ // ---- harness ------------------------------------------------------------------------------------------------------------------------
+ using namespace NSpeechGainManager;
+@@ -152,21 +152,21 @@ static void SetDead(CThing* t, bool dead) { unsigned char* b = (unsigned char*)t
+ 
+ static void ClearList()
+ {
+-    while (!g_ActiveDialogue.empty()) {
+-        std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin();
++    while (!ActiveDialogue.empty()) {
++        std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin();
+         std::_List_node_base* n = it._M_node; n->_M_prev->_M_next = n->_M_next; n->_M_next->_M_prev = n->_M_prev;
+         ((std::_List_node<CActiveDialogueInfo>*)n)->_M_data.~CActiveDialogueInfo(); free(n);
+     }
+-    for (int i = 0; i < 3; ++i) g_LayerSpeakerCounts[i] = 0;
++    for (int i = 0; i < 3; ++i) LayerCount[i] = 0;
+ }
+ static void Push(CThing* t, unsigned long id, EDialogueLayer layer)
+ {
+-    g_ActiveDialogue.insert(g_ActiveDialogue.end(), CActiveDialogueInfo(*t, id, layer, false));
++    ActiveDialogue.insert(ActiveDialogue.end(), CActiveDialogueInfo(*t, id, layer, false));
+ }
+ static int Order(unsigned long* ids, int max)
+ {
+     int n = 0;
+-    for (std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end() && n < max; ++it) ids[n++] = it->SoundID;
++    for (std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin(); it != ActiveDialogue.end() && n < max; ++it) ids[n++] = it->SoundID;
+     return n;
+ }
+ static int SameOrder(const unsigned long* want, int n)
+@@ -178,13 +178,13 @@ static int SameOrder(const unsigned long* want, int n)
+ }
+ static const CActiveDialogueInfo* Find(unsigned long id)
+ {
+-    for (std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) if (it->SoundID == id) return &*it;
++    for (std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) if (it->SoundID == id) return &*it;
+     return 0;
+ }
+ 
+ int main()
+ {
+-    g_LayerSpeakerCounts.push_back(0); g_LayerSpeakerCounts.push_back(0); g_LayerSpeakerCounts.push_back(0);
++    LayerCount.push_back(0); LayerCount.push_back(0); LayerCount.push_back(0);
+     // world -> definition manager (+0x10) -> global def (+0xD0) -> DialogueLayers (+0x10C: start, finish, end of storage)
+     *(void**)(world_image + 0x10) = defman_image;
+     *(void**)(defman_image + 0xD0) = globaldef_image;
+@@ -203,14 +203,14 @@ int main()
+     // 1. layer at or past DIALOGUE_LAYER_LAST: nothing
+     check(OnDialogueStart(world, *speaker, 7, DIALOGUE_LAYER_LAST) == false, "returns false (layer last)");
+     check(OnDialogueStart(world, *speaker, 7, (EDialogueLayer)9) == false, "returns false (layer 9)");
+-    check(g_playing_calls == 0 && g_ActiveDialogue.empty(), "layer >= LAST does nothing");
++    check(g_playing_calls == 0 && ActiveDialogue.empty(), "layer >= LAST does nothing");
+     // 2. dead speaker: nothing
+-    check(OnDialogueStart(world, *dead, 7, DIALOGUE_LAYER_FOREGROUND) == false && g_playing_calls == 0 && g_ActiveDialogue.empty(), "dead speaker does nothing");
++    check(OnDialogueStart(world, *dead, 7, DIALOGUE_LAYER_FOREGROUND) == false && g_playing_calls == 0 && ActiveDialogue.empty(), "dead speaker does nothing");
+     // 3. the sound is not playing: queried on the speaker's sound player, nothing inserted
+     g_playing = 0;
+     check(OnDialogueStart(world, *speaker, 7, DIALOGUE_LAYER_FOREGROUND) == false, "returns false (not playing)");
+     check(g_playing_calls == 1 && g_last_query == 7 && g_last_player == (const CTCSoundPlayer*)sound_players[1], "IsAttachedSoundPlaying on the speaker's player");
+-    check(g_ActiveDialogue.empty() && g_volume_calls == 0, "not playing: nothing inserted");
++    check(ActiveDialogue.empty() && g_volume_calls == 0, "not playing: nothing inserted");
+     g_playing = 1;
+     // 4. empty list: inserted as layer head with the target gain, counted, volume set
+     check(OnDialogueStart(world, *speaker, 11, DIALOGUE_LAYER_MIDGROUND) == false, "returns false (insert)");
+@@ -219,7 +219,7 @@ int main()
+       check(i && i->Layer == DIALOGUE_LAYER_MIDGROUND && i->IsLayerHead && i->OutputGain == 0.625f, "new line fields");
+       check(i && i->ThingSpeaking.GetPItem() == (CBaseObject*)speaker, "new line speaker");
+       check(g_gain_info == i && g_gain_defs == (const void*)layers, "GetTargetGain on the inserted line and the global def's layers"); }
+-    check(g_LayerSpeakerCounts[1] == 1 && g_LayerSpeakerCounts[0] == 0 && g_LayerSpeakerCounts[2] == 0, "layer count bumped");
++    check(LayerCount[1] == 1 && LayerCount[0] == 0 && LayerCount[2] == 0, "layer count bumped");
+     check(g_volume_calls == 1 && g_last_sample == 11 && g_last_volume == 0.625f && g_last_player == (const CTCSoundPlayer*)sound_players[1], "volume set");
+ 
+     // 5. ahead of the first line on a later layer; behind earlier layers
+@@ -259,7 +259,7 @@ int main()
+     { unsigned long w[] = { 5, 26, 2 }; check(SameOrder(w, 3), "dead same-layer speaker skipped"); }
+     // 12. same-layer line with a null speaker: skipped too
+     ClearList(); Push(a, 1, DIALOGUE_LAYER_FOREGROUND);
+-    g_ActiveDialogue.begin()->ThingSpeaking.SetPItem(0);
++    ActiveDialogue.begin()->ThingSpeaking.SetPItem(0);
+     OnDialogueStart(world, *speaker, 27, DIALOGUE_LAYER_FOREGROUND);
+     { unsigned long w[] = { 1, 27 }; check(SameOrder(w, 2), "null same-layer speaker skipped"); }
+     // 13. dead hero: no distance test, no break
+@@ -280,9 +280,9 @@ int main()
+     OnDialogueStart(world, *speaker, 30, DIALOGUE_LAYER_FOREGROUND);
+     { unsigned long w[] = { 30, 1 }; check(SameOrder(w, 2), "far same-layer line passed"); }
+     // 16. counts accumulate per layer
+-    check(g_LayerSpeakerCounts[0] == 1 && g_LayerSpeakerCounts[1] == 0 && g_LayerSpeakerCounts[2] == 0, "count per layer after reset");
++    check(LayerCount[0] == 1 && LayerCount[1] == 0 && LayerCount[2] == 0, "count per layer after reset");
+     OnDialogueStart(world, *speaker, 31, DIALOGUE_LAYER_FOREGROUND);
+-    check(g_LayerSpeakerCounts[0] == 2, "count accumulates");
++    check(LayerCount[0] == 2, "count accumulates");
+     ClearList();
+     if (!g_fail) printf("006e31e0_TEST PASS\n");
+     return g_fail;

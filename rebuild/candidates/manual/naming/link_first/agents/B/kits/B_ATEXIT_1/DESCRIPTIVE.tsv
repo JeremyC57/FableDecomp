@@ -1,0 +1,5 @@
+action	address	symbol	basis	note
+delete	013bab8c	?g_LastUpdateFrame@NSpeechGainManager@@3JA	retired	was:?g_LastUpdateFrame@NSpeechGainManager@@3JA
+delete	01229e40	?ClearGlobalList_01229e40@@YIXXZ	retired	was:?ClearGlobalList_01229e40@@YIXXZ
+delete	01229e60	?ClearGlobalList_01229e60@@YIXXZ	retired	was:?ClearGlobalList_01229e60@@YIXXZ
+delete	01229ef0	?ClearGlobalList_01229ef0@@YIXXZ	retired	was:?ClearGlobalList_01229ef0@@YIXXZ

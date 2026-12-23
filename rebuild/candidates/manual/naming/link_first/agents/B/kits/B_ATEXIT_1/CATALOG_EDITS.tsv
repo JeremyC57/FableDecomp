@@ -1,0 +1,13 @@
+address	field	old	new	evidence
+00af0d00	Module	_global	std	an STLport template instance (README)
+00af6e10	Module	_global	std	an STLport template instance (README)
+00af7210	Module	~vector<CConversation,std	CArray<CEnginePrimitiveHandle>	the element type of its callers 0x00BE25F0 and 0x00BC67D0; the old class label is wrong (README)
+00aed1b0	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00aed220	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00aee180	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00aee1e0	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00aeefe0	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00af0650	Module	CParticleEmitter	NParticleEngine::CParticleEmitter	both PDBs: the class stands in NParticleEngine (README)
+00af5690	Module	CParticleSystem	NParticleEngine::CParticleSystem	both PDBs: the class stands in NParticleEngine (README)
+00af58a0	Module	CParticleSystem	NParticleEngine::CParticleSystem	both PDBs: the class stands in NParticleEngine (README)
+00af58d0	Module	CParticleSystem	NParticleEngine::CParticleSystem	both PDBs: the class stands in NParticleEngine (README)
