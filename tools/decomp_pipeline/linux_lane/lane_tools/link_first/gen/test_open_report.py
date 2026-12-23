@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """test_open_report.py
 The columns `kit` and `claimed_by` of open_report.py on a made-up tree: a kit counts only if it takes the name out of a row or holds another text than the
-tree, a claim only while it is open, an announcement only inside its addresses."""
+tree, a claim only while it is open, an announcement only inside its addresses. A name counts as respelled only if
+no object defines or uses it."""
 import os
 import sys
 import tempfile
@@ -44,5 +45,8 @@ with tempfile.TemporaryDirectory() as d:
     f = R.announced(d + "/known.tsv")
     say([f("?a@@3HA", t) for t in ("0143bb57", "0143bb58", "0143bbff", "0143bc00", "")] + [f("?n@@3HA", "")] == [None, "span", "span", None, None, "name"], "announcements: first and last address")
     say(R.announced(None)("?a@@3HA", "0143bb58") is None, "no announcements")
+    put(d + "/coff.tsv", "00401000\tD\t?def@@3HA\t.data\t2\n00402000\tU\t?use@@3HA\n00403000\tR\t?def@@3HA\t.text\t?f@@YAXXZ\n")
+    n = {"?def@@3HA", "?use@@3HA", "?old@@3HA"}
+    say(R.respelled(d + "/coff.tsv", n) == {"?old@@3HA"} and not R.respelled(None, n), "only a name in no object is respelled; without coff.tsv nothing is")
 print("TEST " + ("FAILED" if fails else "OK"))
 sys.exit(bool(fails))

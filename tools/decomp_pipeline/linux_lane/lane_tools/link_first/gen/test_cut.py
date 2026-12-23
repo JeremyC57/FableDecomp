@@ -140,6 +140,8 @@ def main():
     old |= away
     # a use that gen_cut.py bound to the row at its own address, when that row is not one of the picked
     old |= {q[3] for q in (l.split("\t") for l in open(f"{a.cut}/moved.tsv", encoding="utf-8").read().splitlines()[1:]) if q[0] in pick and q[3] != q[4] and q[3] not in here}
+    # a use of a copy that was taken out names its home row, when that row is not one of the picked (choose() leaves only rows of a generated name out)
+    old |= {h for o, v in cuts.items() for _, k, h in v if k == "alias" and L.own_row(h) and h not in here}
     print(f"  names that go to a row outside the picked objects, by an alias to its generated name: {len(away & set().union(*({n for n, _, _ in v} for v in cuts.values())))} of the cut ones")
 
     def judge(tag, objs):

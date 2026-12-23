@@ -3,7 +3,8 @@
 gen_vendor_objs.py --stubs on landed vendor rows (first column: addresses, at least two, of one vendor, whose source is on disk; `Vendor-proof`
 rows will do). The objects must define exactly the listed names; with one changed byte of one row in a copy of the exe no object may be written.
 With --cut (made with these objects as --loose) the real linker joins them with vft.obj and the objects that lost a copy of one of the names: no
-LNK2005, every name comes from the vendor object, and every slot and use of it holds its address."""
+LNK2005, every name comes from the vendor object, and every slot and use of it holds its address.
+As names of the link (--names) the same rows give an object, and none with `--not <their vendor>`."""
 import argparse
 import os
 import re
@@ -46,6 +47,16 @@ want = {x[2] for x in log}
 have = [n for b in objs.values() for n in {s[0] for s in L.Obj(b).syms.values() if s[1] > 0 and s[3] == 2 and not s[0].startswith(("??_C@", "__real@"))}]
 say(all(x[3] == "MATCH" for x in log) and len(log) > 1, f"{len(log)} rows are a MATCH")
 say(sorted(have) == sorted(want), f"{len(objs)} objects define exactly these names ({len(have)})")
+t = int(log[0][1], 16)
+c = L.library_claims(a.root)[t]
+open(f"{a.work}/names.tsv", "w").write(f"symbol\tclass\tresult\thow_or_reason\n{log[0][2]}\tc_crt_lib\trefused\tno library here defines it; retail has {c['lib']}({c['member']}) at {t:08x}\n")
+for more, n in ((), 1), (("--not", c["lib"]), 0):
+    out = f"{a.work}/names"
+    shutil.rmtree(out, ignore_errors=True)
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_vendor_objs.py"), "--exe", a.exe, "--root", a.root, "--names", f"{a.work}/names.tsv", *more, "--out", out],
+                       capture_output=True, text=True)
+    k = sum(f.endswith(".obj") for f in os.listdir(out))
+    say(r.returncode == 0 and k == n, f"--names {' '.join(more)}: {k} objects")
 if a.cut:
     wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
     win = lambda p: "Z:" + os.path.abspath(p).replace("/", "\\") if wine else os.path.abspath(p)

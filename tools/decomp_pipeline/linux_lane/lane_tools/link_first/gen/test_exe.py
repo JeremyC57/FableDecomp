@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""test_exe.py --work <folder outside every git tree> <the arguments of check_exe.py without --out>
+"""test_exe.py --work <folder outside every git tree> [--only <words of one mistake>] <the arguments of check_exe.py without --out>
 Deliberate mistakes in copies of the linked exe: each must give an error of its own kind that the exe as it is does not give. A header field, the entry point, a
-byte of a resource, the start-up pointers exchanged, one of them doubled, a byte of a row, a call that ends at another function, a constant."""
+byte of a resource, an export directory, the start-up pointers exchanged, one of them doubled, a byte of a row, a call that ends at another function, the last letter of a text, a use of the variable next to the right one."""
 import os
 import re
 import struct
@@ -13,6 +13,8 @@ import gen_vars as V
 import lkcommon as L
 
 argv = sys.argv[1:]
+only = argv[argv.index("--only") + 1] if "--only" in argv else ""
+argv = [x for i, x in enumerate(argv) if x != "--only" and (not i or argv[i - 1] != "--only")]
 i = argv.index("--work")
 work = argv[i + 1]
 argv = argv[:i] + argv[i + 2:]
@@ -46,6 +48,8 @@ def patch(va, b):
 
 def tell(what, b, hit):
     global fails
+    if only not in what:
+        return
     n, es, ls, found = errors(b)
     good = n > n0 and hit(es, ls, found)
     fails += not good
@@ -61,6 +65,7 @@ head = lambda o, f, v: base[:at + o] + struct.pack(f, v) + base[at + o + struct.
 first = lambda text: lambda es, ls, found: any(x.startswith(text) for x in es)
 tell("the stack reserve doubled", head(72, "<I", 0x200000), first("header: stack_reserve"))
 tell("the entry point four bytes further", head(16, "<I", struct.unpack_from("<I", base, at + 16)[0] + 4), lambda es, ls, found: any("map says" in x for x in es))
+tell("an export directory", base[:at + 96] + struct.pack("<II", pe.secs[1][1] - pe.base, 40) + base[at + 104:], first("export directory: 40 bytes, retail 0"))
 r = X.resources(pe)
 d = max(r, key=lambda x: len(x[4]))[4]
 k = base.index(d)
@@ -76,25 +81,31 @@ tell("a start-up pointer doubled", patch(a, struct.pack("<I", pe.u32(b))), lambd
 G = C.G                                                  # the next places come from what the check has read
 paths = [p for p in open(val("--objs")).read().split() if os.path.basename(p) not in ("vft.obj", "data.obj")]
 G["new"] = pe
-row = call = const = None
+row = call = text = var = None
 for p in paths:
-    o, rs, us, code = C.follow(p)
+    o, rs, us, code, ds = C.follow(p)
     ok = [x for x in rs if x[2]]
-    row = row or next((x for x in ok if pe.read(x[1], 1) == b"\x55" or pe.read(x[1], 1) == b"\x56"), None)
-    for t_, x, use, fn, lit, nm in us:
-        if t_ and pe.region(x or 0) and x != pe.base:
-            home = next((r for r in rs if int(r[0], 16) <= use), None)
-            if not call and any(int(r[0], 16) == t_ for r in rs):
-                call = (o, t_, x, use, [h for v, h in code if v <= use], [v for v, h in code if v <= use])
-            if not const and lit == 4 and pe.read(x, 4) == G["pe"].read(t_, 4):
-                const = t_, x
-    if row and call and const:
+    row = row or next((x for x in ok if pe.read(x[1], 1) in (b"\x55", b"\x56")), None)
+    for u in us:
+        k = next((c for c in code if c[0] and c[0] <= u.at < c[0] + c[2]), None)              # the function around it
+        if not k or not u.build or pe.region(u.build) is None:
+            continue
+        if not call and any(int(r[0], 16) == u.retail for r in rs):
+            call = u, k[1] + u.at - k[0]
+        d = next((d for d in ds if d[0] == u.here == u.build), None)
+        if not text and u.name.startswith("??_C@_0") and d and d[1] > 12:
+            text = u, d
+        if not var and d and d[4] and d[1] == 4 and u.name.startswith("?") and sum(x.retail == u.retail for x in us) > 1:
+            var = u, k[1] + u.at - k[0]
+    if row and call and text and var:
         break
 tell(f"the first byte of row {row[0]}", patch(row[1], b"\x90"), lambda es, ls, found: any("other bytes" in x for x in new(ls, "rows")))
-v = max(call[5])
-field = call[4][call[5].index(v)] + call[3] - v
-tell(f"the use at {call[3]:08x} four bytes further", patch(field, struct.pack("<I", (pe.u32(field) + 4) & 0xFFFFFFFF)), lambda es, ls, found: any("%08x" % call[3] in x for x in new(ls, "uses")))
-tell(f"the constant for {const[0]:08x}", patch(const[1], bytes([pe.read(const[1], 1)[0] ^ 1])), lambda es, ls, found: any("%08x" % const[0] in x for x in new(ls, "values")))
+u, field = call
+tell(f"the call at {u.at:08x} four bytes further", patch(field, struct.pack("<I", (pe.u32(field) + 4) & 0xFFFFFFFF)), lambda es, ls, found: any("%08x" % u.at in x for x in new(ls, "uses")))
+u, d = text
+tell(f"the last letter of the text for {u.retail:08x} ({d[1]} bytes)", patch(d[0] + d[1] - 2, bytes([pe.read(d[0] + d[1] - 2, 1)[0] ^ 1])), lambda es, ls, found: any(x.startswith("%08x" % u.retail) for x in new(ls, "values")))
+u, field = var
+tell(f"the variable that {u.at:08x} uses, moved by four bytes", patch(field, struct.pack("<I", pe.u32(field) + 4)), lambda es, ls, found: any("%08x" % u.at in x for x in new(ls, "uses")))
 os.remove(work + "/changed.exe")
 print("TEST " + ("FAILED" if fails else "OK"))
 sys.exit(bool(fails))

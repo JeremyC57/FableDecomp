@@ -180,6 +180,17 @@ def loose_names(paths):
     return {s[0] for p in paths for s in Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
 
 
+def lib_index(rsp, more=()):
+    """every external name that the libraries of the link offer: rsp lists libraries, more are others (the linker's own index at the head of each file)"""
+    out = set()
+    for p in open(rsp).read().split() + list(more):
+        b = open(p, "rb").read()
+        if b[:8] != b"!<arch>\n" or b[8:24].rstrip() != b"/":
+            raise SystemExit(f"{p}: no index")
+        out |= {x.decode("latin-1") for x in b[72 + 4 * struct.unpack_from(">I", b, 68)[0]:68 + int(b[56:66])].split(b"\0") if x}
+    return out
+
+
 def own_name(row):
     """The name a build copy gives to a function whose self name belongs to several rows: from its address, visibly generated."""
     return "__lkfn_" + row

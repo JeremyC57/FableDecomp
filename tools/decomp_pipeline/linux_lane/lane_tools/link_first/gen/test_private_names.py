@@ -79,14 +79,15 @@ def step(script, *args, need=True):
 
 src = ["--exe", a.exe, "--root", a.root, "--rows", W + "/rows.tsv", "--self", W + "/self.tsv"]
 ob_, coff, names, drop = ["--objdir", W + "/obj"], ["--coff", W + "/coff.tsv"], ["--libnames", a.libnames], ["--dropped", W + "/dropped.txt"]
+libs = ["--libs", os.path.join(os.path.dirname(os.path.abspath(a.libnames)), "../libs/imports.rsp")]
 pdb = [x for p in a.pdb for x in ("--pdb", p)]
 step(os.path.join(HERE, "../probe/coffscan.py"), W + "/obj", W + "/coff.tsv")
 for plus, out in (("", "uses"), ("+", "uses_all")):
     step("uses", W + "/obj", W + "/rows.tsv", W + "/self.tsv", a.exe, plus + W + "/unres_names.txt", f"{W}/{out}.tsv")
 step("gen_alias", *src, "--uses", W + "/uses_all.tsv", "--defined", "--unresolved", W + "/unresolved.tsv", *coff, *ob_, *names, *drop, "--out", W + "/alias")
 step("vft_census", W + "/obj", W + "/rows.tsv", W + "/self.tsv", a.exe, W + "/alias/names_alias.tsv", a.libnames, a.root, W + "/vft", *drop)
-step("gen_cut", *src, *ob_, *coff, "--alias", W + "/alias", "--vft", W + "/vft", *names, *drop, *pdb, "--out", W + "/cut")
-step("check_link", *src, *names, "--dropped", W + "/dropped.tsv", *ob_, "--vft", W + "/vft/vft_names.tsv", "--objs", W + "/cut/objs.txt", "--alias", W + "/cut/alias.rsp", "--out", W + "/link", need=False)
+step("gen_cut", *src, *ob_, *coff, "--alias", W + "/alias", "--vft", W + "/vft", *names, *libs, *drop, *pdb, "--out", W + "/cut")
+step("check_link", *src, *names, *libs, "--dropped", W + "/dropped.tsv", *ob_, "--vft", W + "/vft/vft_names.tsv", "--objs", W + "/cut/objs.txt", "--alias", W + "/cut/alias.rsp", "--out", W + "/link", need=False)
 step("gen_vars", *src, *ob_, "--cut", W + "/cut", *pdb, "--out", W + "/vars")
 step("gen_data", *src, *ob_, *coff, "--uses", W + "/uses_all.tsv", "--alias", W + "/alias", "--vft", W + "/vft", "--cut", W + "/cut", "--vars", W + "/vars", "--open", W + "/link/open.tsv",
      *names, *drop, *pdb, "--pdb-exe", a.pdb_exe, "--out", W + "/data")

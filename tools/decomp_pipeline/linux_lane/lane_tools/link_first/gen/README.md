@@ -17,11 +17,11 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
-| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private, and the tables no object has right are written from the exe |
+| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private (also a function that an import library defines too), an order to export something is taken out, and the tables no object has right are written from the exe |
 | `coffedit.py`, `pdbslots.py` | its COFF writer; slot counts of class tables from a PDB |
 | `check_link.py` | plays the link from the objects on disk and follows every use to its function; `--map` compares with the real linker |
 | `test_cut.py` | the real linker on a few objects before and after the cut, and two deliberate mistakes |
-| `test_names.py` | the real linker on shared names and private functions, and deliberate mistakes: two rows by one name in one object, a use of the wrong row, a shared name that keeps a definition, a private function needed from outside |
+| `test_names.py` | the real linker on shared names and private functions, and deliberate mistakes: two rows by one name in one object, a use of the wrong row, a shared name that keeps a definition, a private function needed from outside, a function defined twice, an export |
 | `gen_dropped.py` | objects to leave out because a library member gives the same code: by rule, with the `lib_verify.py` proof per object |
 | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
 | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
@@ -40,11 +40,14 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
 | `test_open_report.py` | the kit and claim columns on a made-up tree |
 | `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
-| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
-| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
+| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases begins, and gives the objects short names while it does (see "Link time") |
+| `test_run_link.py` | the same objects linked with their paths and through `run_link.py`: equal exe, map and messages |
+| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads: a function by its place or its whole body, a text, table or variable by all its bytes |
 | `exe_size.py` | what the exe consists of: landed rows, private copies, other copies, data, each split into reached and not reached |
 | `gap_words.py` | the words between the variables of data.obj that are zero in the build and look like an address in retail: what they belong to, and whether reached code uses it |
-| `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
+| `test_exe.py` | ten deliberate mistakes in copies of the linked exe |
+| `row_data.py` | one row's object, its address and Fable.exe: the texts, constants, exception types, jump tables and read-only data that the row's code points at, against retail (0.1 s a row; `--all` for a probe folder) |
+| `test_row_data.py` | ten deliberate mistakes in copies of objects; `row_data.py` must report each at its place |
 | `test_lists.py` | `gap_words.py` and `exe_size.py` on cases whose answer is known |
 | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
 | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
@@ -100,9 +103,10 @@ python3 $G/gen_alias.py $COMMON --uses $OUT/uses_all.tsv --defined --unresolved 
 python3 $G/check_alias.py $FABLE_ROOT $LP/rows.tsv $CENSUS $OUT/alias/names_alias.tsv
 python3 $G/vft_census.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/alias/names_alias.tsv $OUT/check/names.tsv $FABLE_ROOT $OUT/vft \
   --dropped $OUT/dropped/dropped.txt $LOOSE                                # reads coff.tsv beside rows.tsv
-python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv \
+LIBS="--libs $OUT/libs/imports.rsp --lib $FABLE_VS2003_LIB/oldnames.lib --lib $UUID"
+python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv $LIBS \
   --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 170 MB of objects
-python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LOOSE \
+python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LIBS $LOOSE \
   --dropped $OUT/dropped/dropped.tsv --out $OUT/link                       # add --map link.map after a real link
 python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
 python3 $G/test_cut.py --objdir $LP/obj --cut $OUT/cut --link $FABLE_VC71/bin/link.exe --work <work folder> \
@@ -121,7 +125,7 @@ REACH="$COMMON --objdir $LP/obj --libnames $OUT/check/names.tsv --dropped $OUT/d
 python3 $G/gen_reach.py $REACH --objs $OUT/vars/objs.txt --alias $OUT/cut/alias.rsp --list --out $OUT/list        # changes nothing
 python3 $G/gen_data.py $COMMON --unreached $OUT/list/functions.tsv --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
   --vars $OUT/vars --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
-DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
+DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv $LIBS"
 python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --vars $OUT/vars/vars.tsv --out $OUT/check_data
 python3 $G/test_vars.py --link $FABLE_VC71/bin/link.exe --work <work folder> --cut $OUT/cut --made $OUT/vars <the arguments of check_data.py>
 python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py> \
@@ -222,9 +226,25 @@ and stays open. Checked 2026-12-23 (39 blocks, none refused):
 Seven variables of FableWin.pdb carry a wrong type record (listed in `test_small.py`), so their size from the PDB is wrong too; none is a name the link needs.
 
 All of the above in one call: `chain.sh` (its head names the variables), `chain.sh tests` for the test programs. A probe folder is made by `../probe/build_objs.py` and
-`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. carry.sh is not proven yet: carry.py passes its test on a made-up repository, but the
-script has not carried a real snapshot. Until one has been carried and compared, build a new folder instead.
+`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. It is proven on a real case: from fa48c665c6
+to d9be0fb1ba 509 of 55,371 objects were compiled again; of 420 kept ones that were compiled for the test none differed.
 
 Names that need no kit any more: the vendor data above; `?gSkinIME@@3UIMEUI_APPEARANCE@@A` (its class in the PDBs says that the word 0x00404040 is a colour, not an address);
 `?ApplyFilterOrder2_quad@CReverbFnsSSE@@...` (the member `ReverbFns_SSE.obj` of the CODA library is proven for this function and cut down to it, because its other
 functions are landed rows); a library member is always cut down to the proven names.
+
+## Link time
+
+link.exe 7.10 compares the name of each new object with the names of all earlier ones. With full paths that share their first 130 or so letters the reading grows with
+the square of the number of objects and takes more than two hours for the whole link. `run_link.py` therefore links through names of four letters that differ from the
+first one on (hard links, same files, same order) and puts the real names back into the log and the map. Processor seconds until the linker stops at its open names, first objects of the link:
+
+| Objects | Full paths | `o\<address>.obj` | Address backwards |
+|---|---|---|---|
+| 1,000 | 3.2 | 0.5 | |
+| 2,000 | 12.3 | 1.5 | |
+| 4,000 | 46 | 5.5 | 1.9 |
+| 8,000 | | 14.5 | 7.0 |
+| 16,000 | | | 30 |
+
+The 9,730 aliases cost nothing that can be measured (4.9 against 3.2 s at 1,000 objects, 12.0 against 12.3 s at 2,000).

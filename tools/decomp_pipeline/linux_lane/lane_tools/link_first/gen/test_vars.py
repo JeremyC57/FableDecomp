@@ -223,6 +223,13 @@ def main():
     pair = next((x, y) for x in two for y in two if x[2] == y[2] and x[1] != y[1])
     some = sorted({extra, only, pair[0][2]} | set(ext[4].split()) | split | mixed)
     most = [p for o, p in path.items() if o not in some][::12]
+    lay = collections.defaultdict(list)                  # check_data.py finds the place of each section of the data object by a use: some objects for the sections with few names
+    for s in load(a.data).syms.values():
+        if s[1] > 0 and s[3] == 2:
+            lay[s[1]].append(s[0].encode("latin-1"))
+    for ns in (v for v in lay.values() if len(v) < 20):
+        most += [p for p in path.values() if any(x in open(p, "rb").read() for x in ns)][:3]
+    most = [p for p in dict.fromkeys(most) if p not in {path[o] for o in some}]
 
     def judged(change, state=None):
         if state is None:

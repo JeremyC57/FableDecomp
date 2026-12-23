@@ -5,6 +5,13 @@ The shared names and the private functions of gen_cut.py, with the real linker o
             means two rows by one name; so one is made: in the exe (in memory) one of two uses of a name points at another of its rows
   private   objects that have a private function each, with exception funclets of its own among them: no LNK2005, and every use holds the
             address of the object's own copy; also uses that cl wrote through a weak name with the private function as its default
+  alike     two objects with equal copies of a function that cl marked `no duplicates`: they link; with the old mark the linker reports LNK2005 and
+            check_link.py says `defined twice`
+  library   an object that defines a function which an import library defines too, with an object that imports it and the libraries: with the function external the
+            linker reports LNK2005 and check_link.py says `defined twice`; the cut object links
+  binding   a use of a copy that was taken out, when a library has the name as well: it holds the address of the home row. Cut as gen_cut.py did it before, without the home's
+            name in the use, the linker takes the library's function, and gen_cut.py's own reading and check_link.py both say so
+  export    an object that orders an export: linked as cl made it the image has an export directory, after the cut none
   mistakes  one use bound to the wrong row; a shared name that keeps a definition; a private function that an object without a copy needs"""
 import argparse
 import collections
@@ -43,10 +50,10 @@ def main():
     path = {os.path.basename(p)[:-4]: p for p in open(f"{a.cut}/objs.txt").read().split()}
     obj = lambda o: L.Obj(open(path[o], "rb").read())
 
-    def link(tag, objs):
+    def link(tag, objs, libs=()):
         """({code: count}, {name: address} of the external names, the image, unresolved names)"""
         f = f"{a.work}/{tag}"
-        open(f + ".rsp", "w").write("".join(f'"{win(p)}"\n' for p in objs))
+        open(f + ".rsp", "w").write("".join(f'"{win(p)}"\n' for p in [*objs, *libs]))
         r = subprocess.run(wine + [a.link, "/nologo", "/DLL", "/NOENTRY", "/NODEFAULTLIB", "/FORCE:UNRESOLVED", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO", "/MAP:" + win(f + ".map"),
                                    "/out:" + win(f + ".dll"), "@" + win(f + ".rsp"), "@" + win(f"{a.cut}/alias.rsp")], capture_output=True, text=True, errors="replace",
                            env={k: v for k, v in os.environ.items() if k != "LINK"})
@@ -68,7 +75,7 @@ def main():
         lst = f"{a.work}/{tag}.txt"
         open(lst, "w").write("".join(p + "\n" for p in objs))
         r = subprocess.run([sys.executable, f"{HERE}/check_link.py", *rest, "--objs", lst, "--alias", f"{a.cut}/alias.rsp", "--out", f"{a.work}/{tag}_check"], capture_output=True, text=True)
-        if r.returncode:
+        if r.stderr:                                        # 1 is an answer here: the mistakes give errors
             sys.exit(r.stderr[-800:])
         rd = lambda f: [l.split("\t") for l in open(f"{a.work}/{tag}_check/{f}", encoding="utf-8").read().splitlines()[1:]]
         return r.stdout, rd("open.tsv"), rd("wrong.tsv")
@@ -234,6 +241,72 @@ def main():
     _, _, _, un = link("needed", objs)
     say(x in {q[0] for q in op} and x in un, f"{x[:60]} needed from outside: open in check_link.py {x in {q[0] for q in op}}, unresolved in the linker {x in un}")
     os.remove(f)
+    # equal copies marked `no duplicates`
+    twice = None
+    for x, _, os_ in tsv("duplicates.tsv"):
+        os_ = [o for o in os_.split() if o in path]
+        v = [{s[0] for s in obj(o).syms.values() if s[1] > 0 and s[3] == 2 and not obj(o).secs[s[1] - 1][9] & coffedit.COMDAT} for o in os_[:2]]
+        if len(v) == 2 and not v[0] & v[1]:
+            twice = x, os_[:2]
+            break
+    say(bool(twice), "a function with equal copies marked `no duplicates` in two objects")
+    if twice:
+        x, os_ = twice
+        codes, _, im, _ = link("alike", [path[o] for o in os_])
+        txt, _, _ = check("alike", [path[o] for o in os_])
+        say(im is not None and "LNK2005" not in codes and "defined twice" not in txt, f"{x[:60]} in {' '.join(os_)}: linked")
+        old = []
+        for o in os_:
+            old.append(f"{a.work}/{o}.obj")
+            open(old[-1], "wb").write(coffedit.edit(open(path[o], "rb").read(), select={x: 1}))
+        codes, _, _, _ = link("alike1", old)
+        txt, _, _ = check("alike1", old)
+        say(codes["LNK2005"] > 0 and f"defined twice (LNK2005): {x}" in txt, f"with the old mark: LNK2005 {codes['LNK2005']} from the linker, `defined twice` in check_link.py {'defined twice' in txt}")
+        for f in old:
+            os.remove(f)
+    # a function of an import library that an object defines too
+    first = lambda o: f"{opt['--objdir']}/{o}.obj"
+    libs = open(os.path.dirname(os.path.abspath(a.cut)) + "/libs/imports.rsp").read().split()
+    both = [(x, have[x][0]) for x in sorted(priv) if "import library" in "\t".join(priv[x]) and have[x]]
+    say(bool(both), f"functions that an object and an import library define: {len(both)}")
+    for x, o in both:
+        user = next((u for u in sorted(path) if u != o and f"__imp_{x}\0".encode("latin-1") in open(path[u], "rb").read()), None)
+        if not user:
+            say(False, f"no object imports {x[:60]}")
+            continue
+        codes, _, im, _ = link("library", [path[o], path[user]], libs)
+        txt, _, _ = check("library", [path[o], path[user]])
+        say(im is not None and "LNK2005" not in codes and "defined twice" not in txt, f"{x[:60]} in {o}, imported by {user}: linked")
+        codes, _, _, _ = link("library1", [first(o), path[user]], libs)
+        txt, _, _ = check("library1", [first(o), path[user]])
+        say(codes["LNK2005"] > 0 and f"defined twice (LNK2005): {x}" in txt, f"as cl made it: LNK2005 {codes['LNK2005']} from the linker, `defined twice` in check_link.py {f'defined twice (LNK2005): {x}' in txt}")
+    # a use of a copy that was taken out must end at the home, also when a library has the name
+    given = {q[0] for q in (l.split("\t") for l in open(opt["--libnames"], encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
+    offered = L.lib_index(opt["--libs"]) - given
+    one = next((q for q in tsv("cut.tsv") if q[2] == "alias" and q[1] in offered), None)
+    say(bool(one), "a copy taken out whose name a library has: " + (f"{one[1][:60]} in {one[0]}" if one else "none"))
+    if one:
+        o, x, _, to = one
+        home = next(h for h in sorted(path) if to.encode("latin-1") in open(path[h], "rb").read() and any(s[0] == to and s[1] > 0 and s[3] == 2 for s in obj(h).syms.values()))
+        f = f"{a.work}/{o}.obj"
+        open(f, "wb").write(coffedit.cut(open(first(o), "rb").read(), {q[1] for q in tsv("cut.tsv") if q[0] == o and q[2] != "table"}))
+        ends = {}
+        for tag, p in (("binding", path[o]), ("binding1", f)):
+            GC.G.update(objdir=opt["--objdir"], now={o: p}, cuts={o: {x: ("alias", to)}}, offered=offered, given=given, at={to: home}, alias={x: to}, shared={}, went={})
+            ends[tag] = sorted({q[2] for q in GC.followed(o)[1]})
+            _, at, im, _ = link(tag, [p, path[home]], libs)
+            txt, _, _ = check(tag, [p, path[home]])
+            ends[tag] += ["library" if any(n == x for (_, n) in at if at[(_, n)] and _ not in (o, home)) or (im and any(v[1] == x for v in im.iat.values())) else "home", f"\n   {x}" in txt]
+        say(ends["binding"] == ["home", "home", False], f"its uses end at {to[:50]} in {home}: gen_cut.py {ends['binding'][:-2]}, linker {ends['binding'][-2]}")
+        say(ends["binding1"] == ["library", "library", True], f"without the home's name: gen_cut.py {ends['binding1'][:-2]}, linker {ends['binding1'][-2]}, check_link.py reports it {ends['binding1'][-1]}")
+        os.remove(f)
+    # an object that orders an export
+    out = sorted({q[0] for q in tsv("exports.tsv")})
+    say(bool(out), f"objects that order an export: {len(out)}")
+    for o in out:
+        _, _, im0, _ = link("export0", [first(o)])
+        _, _, im1, _ = link("export1", [path[o]])
+        say(im0.dirs[0][1] > 0 and im1.dirs[0][1] == 0, f"{o}: export directory {im0.dirs[0][1]} bytes as cl made it, {im1.dirs[0][1]} after the cut")
     print("TEST " + ("FAILED" if fails else "OK"))
     return 1 if fails else 0
 

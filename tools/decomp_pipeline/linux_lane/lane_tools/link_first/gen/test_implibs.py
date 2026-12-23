@@ -26,8 +26,10 @@ def main(argv):
         nonlocal bad
         a, d = list(args), f"{td}/{what.replace(' ', '_')}"
         shutil.copytree(libs, d)
-        rsp = open(f"{libs}/imports.rsp").read().replace(libs + "/", d + "/")
-        open(f"{d}/imports.rsp", "w").write(rsp)
+        there = lambda p: os.path.realpath(os.path.dirname(p)) == os.path.realpath(libs)          # the list can name the folder through a link
+        rsp = open(f"{libs}/imports.rsp").read().splitlines()
+        assert any(map(there, rsp)), "imports.rsp names no library of this folder"
+        open(f"{d}/imports.rsp", "w").write("".join((f"{d}/{os.path.basename(p)}" if there(p) else p) + "\n" for p in rsp))
         if lib:
             ar = C.Archive(f"{libs}/{lib}")
             recs = [i for _, i in ar.imports()]

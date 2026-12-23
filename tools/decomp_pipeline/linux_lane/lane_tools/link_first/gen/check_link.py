@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """check_link.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
-                --libnames names.tsv [--loose <vendor .obj> ...] [--dropped dropped.tsv] [--map link.map] --out <folder> [--jobs N]
+                --libnames names.tsv --libs imports.rsp [--lib <library> ...] [--loose <vendor .obj> ...] [--dropped dropped.tsv] [--map link.map] --out <folder> [--jobs N]
                 [--vft vft_names.tsv] [--reach <folder of gen_reach.py>]
 Plays the link of the objects in objs.txt (gen_cut.py) as link.exe 7.10 does it: the first definition of a name counts, an alias
 is used for a name nobody defines, then the libraries. It reads the objects as they are on disk, not the lists of the generator. Then every call, pointer and table
@@ -22,11 +22,14 @@ address too, whether or not verified code of that object leads to it, and counte
 --reach checks what gen_reach.py took out, without its lists of what is reached: every landed row's function is still in its object; the
 names nobody defines are the ones it left open, no other (a cut function that something still refers to would be a new one); and
 nothing that the finished link reaches (reach.py, worked out again) uses `__lk_unreached`. Any of the three is an error.
+A name that no object defines goes to a library that has it, even when it has an alias: if it is not one of the names that names.tsv lists, that is an error (a function of
+the game with the name of a function of MSVCP71.dll).
 An alias to a library's name works only if something else asks for that name (link.exe does not search the libraries for the default of a weak
 name and gives no message): an object that uses it, or /INCLUDE in the alias file. Those that lack it are counted and are an error.
 Writes open.tsv (names nobody defines, number of objects), double.tsv (names with several strong definitions: LNK2005) and
 wrong.tsv (object, place, use, name, bound to, retail). --map: also compares with a map file of the real linker: the object that supplies each
-name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees, a table store is wrong or --reach finds an error."""
+name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees, a table store is wrong, a name with a
+strong definition has another one (double.tsv, LNK2005; a variable only with --reach), an object and an import library define one name or --reach finds an error."""
 import argparse
 import collections
 import multiprocessing as mp
@@ -81,6 +84,8 @@ def bind(n, weak=None):
         if x and x in G["first"]:
             return G["first"][x], x
         if x and (x in G["libs"] or x in G["vendor"]):
+            return "library", x
+        if x == n and x in G["offered"]:                 # before any alias
             return "library", x
     x = (weak or {}).get(n)
     if x and G["al"].get(x) in G["first"]:
@@ -208,8 +213,9 @@ def reached(a, paths, op, ctx):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "libnames", "out"):
+    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "libnames", "libs", "out"):
         ap.add_argument("--" + x, required=True)
+    ap.add_argument("--lib", action="append", default=[])
     ap.add_argument("--loose", action="append", default=[])
     ap.add_argument("--map")
     ap.add_argument("--dropped")
@@ -228,11 +234,12 @@ def main():
     G["claims"] = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
     G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
     G["libs"] = {q[0] for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
-    G["vendor"] = L.loose_names(a.loose)
+    G["vendor"], G["offered"] = L.loose_names(a.loose), set()
     if a.dropped:                                        # names whose objects were left out because a library member supplies them
         for q in (l.split("\t") for l in open(a.dropped, encoding="utf-8").read().splitlines()[1:]):
             if q[4] == "left out":
                 G["libs"] |= {n for n in q[3].split() if "=" not in n}
+    G["offered"] = L.lib_index(a.libs, a.lib) - G["libs"]
     G["same"] = collections.defaultdict(set)             # library names that mean one address (__alloca_probe and __chkstk)
     many = [n for n, k in collections.Counter(G["claims"].values()).items() if k > 1 and n in G["vendor"]]
     for t, n in G["claims"].items():
@@ -274,7 +281,8 @@ def main():
             weakof[n][o] = t
     silent = sorted({y for x, y in G["al"].items() if x in need and x not in G["first"] and x not in G["libs"] | G["vendor"] and
                      y not in G["first"] and y in G["libs"] and y not in need and y not in asked})
-    op = sorted((n, len(os_)) for n, os_ in need.items() if bind(n)[0] is None)
+    foreign = sorted(n for n in need if n not in G["first"] and n not in G["vendor"] and n in G["offered"])
+    op = sorted((n, len(os_)) for n, os_ in need.items() if bind(n)[0] is None or n in foreign and n not in G["al"])      # gen_data.py defines those from retail
     with open(f"{a.out}/open.tsv", "w", encoding="utf-8") as f:
         f.write("name\tobjects\n")
         f.writelines(f"{n}\t{k}\n" for n, k in op)
@@ -296,6 +304,7 @@ def main():
     print(f"library names that only an alias asks for {len(silent)}" + "".join("\n   " + n for n in silent[:8]))
     if a.loose:
         print(f"vendor objects {len(a.loose)}: functions and constants {len(G['vendor'])}, functions that an object of the link defines too {len(twice)}, with more than one landed address {len(many)}" + "".join("\n   " + n for n in twice[:5]))
+    print(f"names that a library would supply unasked {len(foreign)}" + "".join(f"\n   {n} for {' '.join(sorted(need[n])[:4])}" for n in foreign[:8]))
     for n in left[:5]:
         print("   still defined:", n)
     c = collections.Counter()
@@ -306,7 +315,13 @@ def main():
             f.writelines("\t".join(x) + "\n" for x in bad)
     for w in ("row", "table", "tables written", "vendor objects", "other code", "private"):
         print(("  uses of private functions: " if w == "private" else f"  uses in {w}: ") + ", ".join(f"{r} {c[(w, r)]}" for r in ("right", "same", "other", "no_row", "open")))
-    wrong = len(silent)
+    for x in G["libs"]:                                  # the record of an import library defines X as well as __imp_X
+        if x.startswith("__imp_") and x[6:] in G["first"] and x[6:] in isfunc:
+            double.setdefault(x[6:], [G["first"][x[6:]], "an import library"])
+    twin = [n for n in sorted(double) if n in isfunc or a.reach]             # gen_vars.py takes the variables out after the first run
+    for n in twin[:5]:
+        print(f"  defined twice (LNK2005): {n} in {' '.join(double[n][:4])}")
+    wrong = len(silent) + len([n for n in foreign if a.reach or n in G["al"]]) + len(twin)       # gen_data.py defines the others
     if a.vft:
         for w in ("row", "other code"):
             print(f"  addresses of tables in {w}: " + ", ".join(f"{r} {c[('stores in ' + w, r)]}" for r in ("right", "other", "unknown", "open")))

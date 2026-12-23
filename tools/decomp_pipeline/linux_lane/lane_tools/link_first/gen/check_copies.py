@@ -105,14 +105,16 @@ def means(n, t):
 
 
 def right(n, t):
-    """does the link give the function at t to a use of n: the name means it, and the object that supplies the name is the home of that row (or a library)?"""
-    return means(n, t) and (n in G["given"] if n not in G["defined"] else G["defined"][n] == G["homeof"].get(t))
+    """does the link give the function at t to a use of n: the name means it, and the object that supplies the name is the home of that row (or a library, or a vendor object
+    whose function a landed row proves at t)?"""
+    d = G["defined"].get(n)
+    return n in G["claims"].get(t, ()) if d in G["loose"] else means(n, t) and (n in G["given"] if d is None else d == G["homeof"].get(t))
 
 
-def taken(o, x, t):
+def taken(o, x, t, own=False):
     """the object whose copy of x the linker gives to a use in object o has retail's bytes at t: o itself for a private name, else the one that defines it. A name with a
-    home row must come from the home or from o itself"""
-    d = o if x in G["private"] else G["defined"].get(x)
+    home row must come from the home or from o itself. own: x is a static of o"""
+    d = o if own or x in G["private"] else G["defined"].get(x)
     if d is None or d != o and L.blank(x) in G["homes"] and d not in G["loose"]:
         return False
     if (d, x, t) not in TAKEN:
@@ -147,6 +149,9 @@ def callers(o):
                 to = G["moved"].get((o, sec, ra))
                 if to:
                     v = ("settled", "moved to the row") if right(to, r) else ("fault", f"moved to {to}, which is not the function there")
+                elif s[1] > 0 and s[3] == 3 and x not in G["private"]:                      # a static: no other object can supply it
+                    v = ("settled", "its own name") if means(x, r) and G["homeof"].get(r) == o else \
+                        ("settled", "a static with retail's bytes") if taken(o, x, t, True) else ("settled", "in a copy that the linker leaves out") if kind != "row" and nm not in fin else ("fault", "the static of " + o)
                 elif right(x, r):
                     v = "settled", "its own name"
                 elif x in G["alias"] and x not in G["defined"] and right(G["alias"][x], r):
@@ -208,7 +213,8 @@ def main(argv=None):
     G["loose"] = {os.path.basename(p)[:-4] for p in a.loose}
     G["path"], G["homes"] = {os.path.basename(p)[:-4]: p for p in paths + a.loose}, {L.blank(n) for n in G["self"].values()}
     G["defined"], G["given"] = {n: x[0] for n, x in g.first.items()}, gen_reach.library(a.libnames, a.dropped, a.loose)
-    G["moved"] = {(q[0], int(q[1]), int(q[2], 16)): q[3] for q in tsv(f"{a.cut}/moved.tsv") if q[3]}
+    # an empty `goes_to` of a row's use: the same name, which gen_cut.py made external there
+    G["moved"] = {(q[0], int(q[1]), int(q[2], 16)): q[3] or q[4] for q in tsv(f"{a.cut}/moved.tsv") if q[3] or q[6] == "row at the use's own address"}
     size = {q[0].lower(): q[2] for q in tsv(f"{a.root}/rebuild/oracles/auto-re-candidates.tsv")}
     # 1. private copies
     P = collections.defaultdict(list)
@@ -244,8 +250,9 @@ def main(argv=None):
     n, out = collections.Counter(), []
     asked = [l.split("\t") for l in open(a.sites, encoding="utf-8").read().splitlines()] if a.sites else [[]]
     col, sites = {x: i for i, x in enumerate(asked[0])}, collections.defaultdict(list)
-    site = lambda q: int(q[col["call_site"]][:8], 16) if re.match(r"[0-9a-f]{8}", q[col["call_site"]]) else 0
-    G["sites"] = {site(q) for q in asked[1:]} - {0}
+    # `<address>` is a call or jump, its use one byte behind; `<address>(addr)` the use itself; several with spaces
+    places_of = lambda q: [int(x, 16) + (not more) for x, more in re.findall(r"\b([0-9a-f]{8})(\(addr\))?", q[col["call_site"]])]
+    G["sites"] = {x for q in asked[1:] for x in places_of(q)}
     drop = {q[0] for q in tsv(a.dropped) if q[4] == "left out"}
     objs = [o for o in L.link_set(L.read_rows(a.rows), a.objdir, G["self"])[0] if o not in drop]
     with ctx.Pool(a.jobs) as p:
@@ -274,14 +281,17 @@ def main(argv=None):
         with open(f"{a.out}/sites.tsv", "w", encoding="utf-8") as f:
             f.write("caller\tcall_site\tname_bound\tretail_address\tclass\tresult\twhy\tobject\tfinal_link\n")
             for q in asked[1:]:
-                xs = [x for x in sites.get(site(q), ()) if x[3] == q[col["retail_address"]]]
-                xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
-                x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
-                c = q[col["class"]] if "class" in col else ""
-                w = wrong.get((x[0], q[col["call_site"]][:8]), [""] * 7)[6] if x else ""
-                k[(c, "not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link")] += 1
+                each, c = [], q[col["class"]] if "class" in col else ""
+                for y in places_of(q) or [0]:
+                    xs = [x for x in sites.get(y, ()) if x[3] == q[col["retail_address"]]]
+                    xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
+                    x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
+                    w = wrong.get((x[0], "%08x" % y), [""] * 7)[6] if x else ""
+                    each.append((("not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link"), x, w))
+                    k[(c, each[-1][0])] += 1
+                _, x, w = min(each, key=lambda e: e[0] == "settled")          # the first place that is not settled stands for the line
                 f.write("\t".join((q[col["caller"]], q[col["call_site"]], q[col["name_bound"]], q[col["retail_address"]], c, *((x[4], x[5], x[0]) if x else ("not read", "", "")), w)) + "\n")
-        print(f"   given places {len(asked) - 1}: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
+        print(f"   given places {sum(k.values())} in {len(asked) - 1} lines: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
     # 3. class tables
     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
     where = {os.path.basename(p)[:-4]: p for p in paths}

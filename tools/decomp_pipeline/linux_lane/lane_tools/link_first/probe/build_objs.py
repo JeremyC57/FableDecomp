@@ -48,6 +48,8 @@ jobs = []
 for gi, ((want, flags), lst) in enumerate(sorted(groups.items())):
     todo = [(a, s) for a, s in lst if (ONLY is None or a in ONLY) and not os.path.exists(f'{objd}/{a}.obj')]
     for i in range(0, len(todo), 60): jobs.append((gi, want, list(flags), todo[i:i + 60]))
+# BUILD_ORDER=down: highest addresses first, over all flag groups (when something else compiles the same rows upwards)
+if os.environ.get('BUILD_ORDER') == 'down': jobs.sort(key=lambda j: j[3][-1][0], reverse=True)
 print(f'{sum(len(v) for v in groups.values())} objects in {len(groups)} flag groups; {sum(len(j[3]) for j in jobs)} to compile in {len(jobs)} batches', flush=True)
 envs = {}
 for want in set(g[0] for g in groups):

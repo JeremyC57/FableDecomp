@@ -152,7 +152,7 @@ def main():
         open(f"{W}/cut/tables_written.tsv", "w").write(open(f"{OUT}/cut/tables_written.tsv").read())
         open(f"{W}/cut/objs.txt", "w").write(open(f"{OUT}/cut/objs.txt").read().replace(f"{OUT}/cut/vft.obj", f"{W}/cut/vft.obj"))
         r = run("check_link.py", "--exe", EXE, "--root", ROOT, "--rows", f"{LP}/rows.tsv", "--self", f"{LP}/self.tsv", "--objdir", f"{LP}/obj", "--objs", f"{W}/cut/objs.txt",
-                "--alias", f"{OUT}/cut/alias.rsp", "--libnames", f"{OUT}/check/names.tsv", "--dropped", f"{OUT}/dropped/dropped.tsv", *loose, "--out", f"{W}/link")
+                "--alias", f"{OUT}/cut/alias.rsp", "--libnames", f"{OUT}/check/names.tsv", "--libs", f"{OUT}/libs/imports.rsp", "--dropped", f"{OUT}/dropped/dropped.tsv", *loose, "--out", f"{W}/link")
         n = re.search(r"tables written: right (\d+), same 0, other (\d+), no_row 0, open 0", r.stdout)
         say(bool(n) and n.group(2) == "2", "two slots exchanged in vft.obj: check_link.py finds 2 wrong slots")
     args = [ROOT, f"{LP}/rows.tsv", CACHE, f"{OUT}/alias/names_alias.tsv"]

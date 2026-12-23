@@ -3,20 +3,23 @@
 edit()   a copy of an object in which definitions have another name, single uses go to another name, functions are private, variables are references;
 cut()    a copy of an object without some of its external functions or tables. The name stays as an undefined external where the rest of
          the object still uses it, so it binds to the one definition the link keeps;
+silent() a copy without the orders to export something;
 tables() an object of virtual tables: words that are relocations against named functions."""
+import re
 import struct
 import lkcommon as L
 
 COMDAT, ASSOC = 0x1000, 5
 
 
-def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=None):
+def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=None, select=None):
     """rename: {external name: new name} for definitions of this object; frame data follows, other undefined uses of the old name keep it.
     moves: {(section number, offset of the field): name}: this one use goes to that name (defined here or, if not, undefined).
     private: external functions that become static, in the form cl gives a static function under /Gy: storage class 3 and, for a COMDAT,
     the selection `no duplicates`. An undefined or weak name whose last use has moved away is taken out: link.exe reports it even without a use.
     away: {(name, section, value) of a variable: name}: its definition, external or file-local, becomes a reference to that external name; the bytes
     stay unused in the section (for a COMDAT use cut()). public: {(name, section, value) of a file-local variable or function: external name}. nulls: {(section number, offset)}: the address there becomes a zero word.
+    select: {external COMDAT function: selection}: 1 `no duplicates`, 2 `any` (as cl marks an inline function).
     Section numbers, contents and relocation offsets stay as they are."""
     rename, moves = rename or {}, moves or {}
     ob = L.Obj(b)
@@ -74,6 +77,12 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
                 if struct.unpack_from("<I", b, q + 4)[0] in twin:
                     lost.add(struct.unpack_from("<I", b, q + 4)[0])
                     struct.pack_into("<I", out, q + 4, here[old])
+    for nm, how in (select or {}).items():
+        s = raw[here[nm]][1]
+        if not ob.secs[s - 1][9] & COMDAT:
+            raise ValueError(f"{nm} is no COMDAT")
+        j = next(j for j, (v, x, c, a) in raw.items() if x == s and c == 3 and v == 0 and a)
+        struct.pack_into("<B", out, sp + 18 * (j + 1) + 14, how)
     for nm in private:
         i = here[nm]
         s = raw[i][1]
@@ -217,6 +226,23 @@ def cut(b, names, word_before=(), alone=False, sections=()):
                             s[9] & ~COMDAT if k in free else s[9])
         body += d + r + ln
     return struct.pack("<HHIIIHH", mach, n, stamp, at + len(body), ns, 0, ch) + head + body + bytes(sym) + st
+
+
+def exports(b):
+    """[(offset in the file, length, text)] of the `/EXPORT:` orders that an object gives the linker"""
+    out = []
+    for s in L.Obj(b).secs:
+        if s[0].startswith(b".drectve") and s[3]:
+            out += [(s[4] + m.start(), len(m[0]), m[0].decode("latin-1")) for m in re.finditer(rb'(?i)[/-]export:(?:"[^"]*"|[^ \0])+', b[s[4]:s[4] + s[3]])]
+    return out
+
+
+def silent(b):
+    """the object without these orders: blanks stand there"""
+    b = bytearray(b)
+    for at, n, _ in exports(bytes(b)):
+        b[at:at + n] = b" " * n
+    return bytes(b)
 
 
 def tables(ts):

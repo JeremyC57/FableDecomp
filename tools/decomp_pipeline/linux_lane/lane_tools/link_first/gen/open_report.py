@@ -2,9 +2,9 @@
 """open_report.py --before <LINK_OPEN_NOW.tsv> --alias <alias folder> --cut <folder of gen_cut.py> --data <folder of gen_data.py>
                   --reach <folder of gen_reach.py> --libnames names.tsv --link <folder of check_link.py on the finished objects> --out <folder>
                   [--tables <list of tables whose copy was open: table, address, reason>]
-                  [--uses uses.tsv] [--kits <folder of kits> ...] [--inflight <list of addresses> ...] [--claims COORDINATION_CLAIMS.tsv] [--known <list>]
+                  [--coff coff.tsv] [--uses uses.tsv] [--kits <folder of kits> ...] [--inflight <list of addresses> ...] [--claims COORDINATION_CLAIMS.tsv] [--known <list>]
 Says for every name of the list `before` what became of it in the build copy, and lists what is still open. Names, addresses and objects only: both files can be committed.
-LINK_CLOSED.tsv  name, reason_before, how (one or more of: bound by address / alias / library / data object / defined / function cut / trapped),
+LINK_CLOSED.tsv  name, reason_before, how (one or more of: bound by address / alias / library / data object / defined / function cut / trapped / no object has the name any more: a kit respelled it, proven by --coff),
                  bound_to (`retail address=name`, for bound uses; the address for data), bound_uses, unreached_functions (`object:function` of every
                  use that nothing reaches)
 LINK_STILL_OPEN.tsv  name, reason, retail_address, reached_uses, path (`object:function` from a landed row to the use), to_do,
@@ -98,11 +98,20 @@ def announced(p):
     return lambda n, t: exact.get(n) or next((x for lo, hi, x in spans if t and lo <= int(t, 16) <= hi), None)
 
 
+def respelled(coff, names):
+    """those of names that no object of the snapshot defines or uses (coff.tsv lists every external and static symbol); without the list none"""
+    if not coff or not names:
+        return set()
+    seen = {q[2] for q in (l.rstrip("\n").split("\t", 3) for l in open(coff, encoding="utf-8", errors="replace")) if len(q) > 2}
+    return names - seen
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for x in ("before", "alias", "cut", "data", "reach", "libnames", "link", "out"):
         ap.add_argument("--" + x, required=True)
     ap.add_argument("--tables")
+    ap.add_argument("--coff")
     ap.add_argument("--uses")
     ap.add_argument("--root", default=".")
     ap.add_argument("--kits", action="append", default=[])
@@ -146,6 +155,9 @@ def main():
     for n in left:
         if n in made:
             how[n].add("defined")
+    gone = respelled(a.coff, {n for n in left if not how[n]})
+    for n in gone:
+        how[n].add("no object has the name any more")
     os.makedirs(a.out, exist_ok=True)
     bad = [n for n in before if n not in now and not how[n]]
     with open(f"{a.out}/LINK_CLOSED.tsv", "w", encoding="utf-8") as f:
