@@ -19,6 +19,9 @@ Each accepted relocation prints a `LEAFEQ_DATA_ADDEND ...` line before PASS. Any
 (B, 2026-12-22) A map line may carry a third column, the hex offset of one relocation: it holds for that relocation only and only between
 two `__real@` constants, for a row where one wrong constant becomes two right ones. An offset where HEAD does not name the old constant is a FAIL.
 The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here.
+(NE4, 2026-12-23) `--number-symbol KIT ROW FABLE_EXE BINDINGS` (optional, before the positional arguments): a retail address HEAD's function holds as a plain
+number and the new one names as a symbol, one line per place in the kit's NUMBER_SYMBOL.tsv, each proven by number_symbol.py; prints LEAFEQ_NUMBER_SYMBOL lines.
+Never with --eh. Everything outside the accepted places is compared as without it.
 (B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
 (funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
 import sys, os
@@ -29,8 +32,10 @@ if '--eh' in sys.argv[1:]:
     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
 retail = None
 daddr = None
-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend'):
+nsym = None
+while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol'):
     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
+    elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
 h, n, hl, nl = sys.argv[1:5]
 hl, nl = N(hl), N(nl)
@@ -59,6 +64,11 @@ def align(ch):
 hr2 = [(o, t, at[o][1] if o in at and at[o][0] == x else mp.get(x, x)) for o, t, x in hr]
 unused = [o for o in at if not any(q == o and x == at[o][0] for q, _, x in hr)]
 if unused: bad.append('per-offset map lines that name no relocation of HEAD: ' + ' '.join('+0x%x' % o for o in unused))
+nused = []
+if nsym:
+    import number_symbol
+    nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl); bad += nbad
+    hraw_, (hr, hr2) = number_symbol.apply(nok, hs['raw'], (hr, hr2)); hs = dict(hs, raw=hraw_)
 relok = hr2 == nr
 dacc = []
 if not relok and daddr and len(hr) == len(nr) and hs['size'] == ns['size'] and hs['ch'] == ns['ch']:
@@ -95,6 +105,7 @@ if (hs['size'], hs['raw']) == (ns['size'], ns['raw']) and hs['ch'] != ns['ch'] a
     else: bad.append(f'section alignment differs only ({why}) but is not an improvement: retail 0x{retail:08X} mod {na} = {retail % na}, mod {ha} = {retail % ha}')
 elif (hs['size'], hs['ch'], hs['raw']) != (ns['size'], ns['ch'], ns['raw']): bad.append('section size / characteristics / bytes differ')
 if not relok: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2, nr) if a != b][:4])
+for u in nused: print(u)
 if accept and not bad: print(accept)
 if not bad:
     for d in dacc: print(d)
