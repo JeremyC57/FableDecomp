@@ -26,7 +26,10 @@ if len(argv) > 2 and os.path.exists(argv[2]):
     for l in open(argv[2]).read().splitlines()[1:]:
         q = l.split('\t')
         if len(q) > 1 and q[0]: par[q[0].lower()] = q[1].lower()
-key = lambda x: par.get(x.lower(), x.lower())
+def key(x):   # through every step (account B, 2026-12-23): a funclet row includes its parent's file, and the parent can be a thin row itself
+    x = x.lower(); seen = {x}
+    while x in par and par[x] not in seen: x = par[x]; seen.add(x)
+    return x
 def read(p):
     d = {}; rep = {}
     for l in open(p, errors='replace'):

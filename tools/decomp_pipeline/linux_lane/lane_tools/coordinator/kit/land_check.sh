@@ -496,7 +496,8 @@ p, L, rows = sys.argv[1], sys.argv[2], sys.argv[3:]
 par = dict(l.split('\t')[:2] for l in open(p).read().splitlines()[1:] if l.strip()) if os.path.exists(p) else {}
 seen = set(); out = []
 for a in sorted(rows, key=lambda a: (a not in set(par.values()), rows.index(a))):
-    k = par.get(a, a)
+    k, on = a, {a}
+    while k in par and par[k] not in on: k = par[k]; on.add(k)   # (account B, 2026-12-23) every step: funclet row -> thin row -> unit
     if k in seen: continue
     seen.add(k); out.append(f"{L}/lv/{a[:2]}/{a[2:4]}/{a}/{a}.obj")
 print(' '.join(out))
