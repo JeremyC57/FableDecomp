@@ -1,0 +1,1495 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_Alloc_004df1cc.cpp b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_Alloc_004df1cc.cpp
+index 66ee0665bf..1bf7e34a25 100644
+--- a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_Alloc_004df1cc.cpp
++++ b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_Alloc_004df1cc.cpp
+@@ -16,13 +16,12 @@ class CThing;
+ struct CTCSoundAtmosphereVillage {
+     static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0x1c];       // sizeof(CTCSoundAtmosphereVillage) = 0x1c
+-    CTCSoundAtmosphereVillage(void* owner);                   // 0x004DCE57
++    CTCSoundAtmosphereVillage(CThing& thing);                 // 0x004DCE57
+ };
+ 
+ // Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
+-// the new component is returned as its CTCBase, which starts the object; the constructor binding is unchanged).
++// the new component is returned as its CTCBase, which starts the object; the constructor takes the CThing&, both PDBs).
+ CTCBase* __fastcall CTCSoundAtmosphereVillage::Alloc(CThing& thing)
+ {
+-    void* owner = (void*)&thing;
+-    return (CTCBase*)new CTCSoundAtmosphereVillage(owner);
++    return (CTCBase*)new CTCSoundAtmosphereVillage(thing);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_CTCSoundAtmosphereVillage_004dce57.cpp b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_CTCSoundAtmosphereVillage_004dce57.cpp
+index 644fb8ac02..eff49a9014 100644
+--- a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_CTCSoundAtmosphereVillage_004dce57.cpp
++++ b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_CTCSoundAtmosphereVillage_004dce57.cpp
+@@ -1,25 +1,12 @@
+-#pragma optimize("s",on)
+-// CTCSoundAtmosphereVillage::CTCSoundAtmosphereVillage(long) -- base CComponentContainer(argument) then this class's vtable
++// CTCSoundAtmosphereVillage::CTCSoundAtmosphereVillage(CThing& thing) -- base CTCSoundAtmosphere(thing) then this class's vtable
++// Leaf: ??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DCE57, oracle length 24 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CComponentContainer::CComponentContainer ; mov dword ptr [esi],offset CTCSoundAtmosphereVillage::`vftable' ; mov eax,esi ; pop esi ; ret 4
++// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CTCSoundAtmosphere::CTCSoundAtmosphere ; mov dword ptr [esi],offset CTCSoundAtmosphereVillage::`vftable' ; mov eax,esi ; pop esi ; ret 4
+ // One-argument constructor of a polymorphic class that only forwards the argument to its base
+ // constructor @ 0x007F5370; the compiler then stores this class's vtable (0x0124111C, named
+ // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
+-
+-struct CComponentContainer {
+-    virtual void v00();
+-    CComponentContainer(long argument);            // 0x007F5370
+-};
+-
+-struct CTCSoundAtmosphereVillage : CComponentContainer {
+-    virtual void v00();
+-    CTCSoundAtmosphereVillage(long argument);
+-};
+-
+-CTCSoundAtmosphereVillage::CTCSoundAtmosphereVillage(long argument)
+-    : CComponentContainer(argument)
+-{
+-}
+\ No newline at end of file
++// Names: Ego_r.pdb and FableWin.pdb spell both constructors with (CThing&); RTTI of vtable 0x01271DFC, which the base stores, is CTCSoundAtmosphere.
++// TU (strong-copy rows, 2026-12-23): Option S, one compiland with 0x004DCE88, the class's deleting destructor, whose file holds the constructor inline and
++//   emits it beside the class table; this row adds no code.
++#include "../src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp"
+diff --git a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
+index 9e596b7b75..e700c2a87e 100644
+--- a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
++++ b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
+@@ -6,6 +6,8 @@
+ //   CTCSoundAtmosphereVillage_Destruct): the destructor it calls is FableWin.pdb ??1CTCSoundAtmosphere@@UAE@XZ 0x004DB47D, operator delete 0x00BFE9BC.
+ // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+ //   Local models: no engine header (the base CTCSoundAtmosphere as in the landed ??_G 0x007F5620); CTCBase is the shared header.
++// Vtable (2026-12-23): the overrides of slots 6, 8, 9 and the new slot 28 are declared with their Ego_r.pdb / FableWin.pdb names, as retail's table
++//   0x0124111C holds them (0x007F50B0, 0x004DCE75, 0x007F53B0, 0x007F5150); the code is unchanged.
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"
+@@ -14,6 +16,10 @@ class CTCSoundAtmosphere : public CTCBase {
+ public:
+     CTCSoundAtmosphere(CThing& thing);                                   // Ego_r.pdb ??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z
+     virtual ~CTCSoundAtmosphere();                                       // 0x004DB47D
++    virtual void OnInitialActivate();                                    // CTCBase slot 6, 0x007F53A0
++    virtual bool HasFrameUpdate() const;                                 // CTCBase slot 8, 0x004DCE75
++    virtual void FrameUpdate();                                          // CTCBase slot 9, 0x007F53B0
++    virtual float GetGain(const CCharString& name);                      // slot 28
+ };
+ 
+ class CTCSoundAtmosphereVillage : public CTCSoundAtmosphere {
+@@ -21,6 +27,8 @@ public:
+     CTCSoundAtmosphereVillage(CThing& thing) : CTCSoundAtmosphere(thing) { }
+     virtual ETCInterfaceType GetInterfaceType() const;                   // CTCBase slot 21 (declared: the vtable is emitted here)
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
++    virtual void OnInitialActivate();                                    // CTCBase slot 6, 0x007F50B0
++    virtual float GetGain(const CCharString& name);                      // slot 28, 0x007F5150
+ };
+ 
+ // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+diff --git a/rebuild/src/compiled/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40.cpp b/rebuild/src/compiled/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40.cpp
+index ac7a941eff..a187155d71 100644
+--- a/rebuild/src/compiled/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40.cpp
++++ b/rebuild/src/compiled/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40.cpp
+@@ -1,36 +1,21 @@
+-// std::make_pair<unsigned long,CAnimationEntry>(const unsigned long& x, const CAnimationEntry& y) -- return a (key, animation entry) pair by value: copy the key, copy-construct the entry into the hidden result
+-// Leaf: make_pair
++// std::make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>(CMenuEntry* const& x, const CBoast& y) -- return a (menu entry, boast) pair by value: copy the key, copy-construct the boast into the hidden result
++// Leaf: ??$make_pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@YA?AU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@0@ABQAVCMenuEntry@NUISystem@@ABVCBoast@CQuestManager@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056CB40, length 30 bytes (`ret`: __cdecl, the hidden result pointer is the
+ //   first stack argument and comes back in eax).
+-// Caller: 0x0056BA3A (`push entry ; lea eax,[key] ; push eax ; lea ecx,[result] ; push ecx ; call ; add esp,0Ch`), whose
+-//   result goes straight into 0x0056CB60, the landed copy constructor of pair<unsigned long, CAnimationEntry> (the map's
+-//   value_type built from the make_pair temporary).
+-// Label correction: the manifest's `_Pair_base<NUISystem::CComponent* const, std::pair<CWideString,long> >` is propagated;
+-//   the second member's copy constructor is 0x004B73A0 (three dwords then the counted pointer at +0xc), the 16-byte
+-//   Ego_r.pdb CAnimationEntry {BankIndex, AnimName, GroupName, Components}, and the body is not a constructor.
+-// Callee: CAnimationEntry::CAnimationEntry(const CAnimationEntry&) @ 0x004B73A0.
++// Caller: 0x0056BA3A in the landed CTCBoastUI::Activate 0x0056AD40 (`BoastGroups.insert(std::make_pair(menuEntry, boast))`), which
++//   binds this name; the result goes straight into 0x0056CB60, the pair copy that builds the map's value_type.
++// Callee: CQuestManager::CBoast::CBoast(const CBoast&) @ 0x004B73A0 (Ego_r.pdb).
++// Name correction: was make_pair<unsigned long, CAnimationEntry>; 0x004B73A0 copies the 32-byte CBoast, not the 16-byte CAnimationEntry
++//   (whose copy constructor is 0x00471954).
+ // Shape: STLport `make_pair(const T1& x, const T2& y) { return pair<T1, T2>(x, y); }` with the pair constructor inlined
+ //   straight into the hidden result; the key is loaded and the entry reference fetched before `push esi`.
+-class CAnimationEntry { public:                                // 0x10 bytes (Ego_r.pdb)
+-    long  BankIndex;                                    // +0x00
+-    void* AnimName;                                     // +0x04 CDefString
+-    void* GroupName;                                    // +0x08 CDefString
+-    void* Components;                                   // +0x0c CIVCountedPointer<CAnimComponentMap>
+-    CAnimationEntry(const CAnimationEntry& other);      // 0x004B73A0
+-};
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CQuestManager.h"
++namespace NUISystem { class CMenuEntry; }
+ 
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-
+-template <class T1, class T2>
+-inline pair<T1, T2> make_pair(const T1& x, const T2& y)
+-{
+-    return pair<T1, T2>(x, y);
+-}
+-}
+-
+-template std::pair<unsigned long, CAnimationEntry> std::make_pair<unsigned long, CAnimationEntry>(const unsigned long&, const CAnimationEntry&);
+\ No newline at end of file
++template std::pair<NUISystem::CMenuEntry*, CQuestManager::CBoast> __cdecl std::make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>(NUISystem::CMenuEntry* const&, const CQuestManager::CBoast&);
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_CreateEditBoxActions_0058301a.cpp b/rebuild/src/compiled/00/58/CTCInventory_CreateEditBoxActions_0058301a.cpp
+index e31b74e180..e013ddbcc5 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_CreateEditBoxActions_0058301a.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_CreateEditBoxActions_0058301a.cpp
+@@ -8,7 +8,7 @@
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (FindChild's by-value argument); CComponent::FindChild
+ //   (slot 3, Ego_r ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z); the CEditBox virtuals SetPasswordBox (152),
+ //   SetMaxLength (153), SetText (143), SetActive (150), SetAllowedCharacters (154), AddActionOnEnter (148); operator new
+-//   0x00BFEA1A; NUISystem::CAction::CAction 0x0042BE50; CCountedPointer<CAction>(CAction*) 0x0042AA29 / ~ 0x00429160;
++//   0x00BFEA1A; NUISystem::CAction::CAction 0x0042BE50; CCountedPointer<CAction>(CAction*) 0x0042AA29 / ReleaseData 0x00429160;
+ //   list<CActionParam*>::push_back 0x0042B646; CComponent::AddActionOnLeftClicked (slot 71) and AddActionOnBack (slot 68)
+ //   on the button; list<CEditBox*>::push_back 0x005939EE.
+ // Slots: CEditBox's own block 142..155 follows the Ego_r.pdb definition order of its 16 virtuals against the retail
+@@ -32,6 +32,7 @@
+ //   (+0) + CObserver (+4, 0x14 bytes) + CActionParam (+0x18) as the landed CEditBox::Initialise; CAction as there.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ #define CTCInventory CTCInventoryLayout
+ #include "engine/CTCInventory.h"
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
+index a2d3249c55..b99568d68d 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpCamera_00715a70.cpp
+@@ -114,7 +114,7 @@ class CScriptModuleGoToLookAt : public CScriptModuleBase { public:
+     CScriptModuleGoToLookAt(const C3DVector& goTo, const C3DVector& lookAt)
+         : CScriptModuleBase(), m_pLookAtThing(), m_goToPosition(goTo), m_lookAtPosition(lookAt) { }
+     virtual ~CScriptModuleGoToLookAt();
+-    CIntelligentPointer<CThing> m_pLookAtThing;                                 // +0x4C
++    CIntelligentPointer<const CThing> m_pLookAtThing;                           // +0x4C (vtable 0x01237F1C)
+     C3DVector m_goToPosition;                                                   // +0x54
+     C3DVector m_lookAtPosition;                                                 // +0x60
+ };
+diff --git a/rebuild/src/compiled/00/74/CTCCreatureGenerator_InitialiseCreatureGenerator_0074b770.cpp b/rebuild/src/compiled/00/74/CTCCreatureGenerator_InitialiseCreatureGenerator_0074b770.cpp
+index 799d5c2f7e..ab21dee1a1 100644
+--- a/rebuild/src/compiled/00/74/CTCCreatureGenerator_InitialiseCreatureGenerator_0074b770.cpp
++++ b/rebuild/src/compiled/00/74/CTCCreatureGenerator_InitialiseCreatureGenerator_0074b770.cpp
+@@ -7,7 +7,7 @@
+ //   CMainGameComponent::PMainGameComponent 0x013B86A0; CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410;
+ //   CTCBase::GetThingSearchTools 0x00686D80 / PeekThingSearchTools 0x00686D90 / PeekWorldMap 0x00686D20 / GetWorld 0x00686A70;
+ //   CThingSearchTools::GetAllThings<CThingMarker, vector<CThingMarker*>, CThingFilter_HasDefGlobalIndex> 0x0074D940;
+-//   CVectorMap LowerBound 0x004365B0 (inside the forced-inline CThing::GetTC<CTCShapeManager>); free 0x00BFEA14 (the STLport vector);
++//   CVectorMap LowerBound 0x004365B0 (inside the forced-inline CThing::PeekTC<const CTCShapeManager>, FableWin.pdb tc_creature_generator.obj); free 0x00BFEA14 (the STLport vector);
+ //   CThing::GetPos 0x004C73D0; NCreatureHiding::GetValidPositions 0x0074A5D0 (__fastcall); CWorld::PeekMyPlayer 0x0049D9D0;
+ //   CBaseIntelligentPointer::GetPItem 0x00A01B50 (inline CPlayer::GetPPlayerCharacter); DoNavCheck 0x0074A4E0; CreateCreatures 0x0074B2B0.
+ // Global: the bool at 0x013824AC (initialised true; its only reference is this function; no data-symbol name source: descriptive).
+@@ -59,7 +59,7 @@ void CTCCreatureGenerator::InitialiseCreatureGenerator(bool restoring)
+         if (!markers.empty()) {
+             CThingMarker* marker = markers[0];
+             if (marker && !marker->IsDead())
+-                marker->GetTC(&PExclusionArea);
++                marker->PeekTC(const_cast<const CTCShapeManager**>(&PExclusionArea));
+         }
+     }
+     NCreatureHiding::GetValidPositions(OpenPositions, PeekWorldMap(), PeekThingSearchTools(), GetParentThing().GetPos(),
+diff --git a/rebuild/src/compiled/00/74/stdvectorCThingObjectstdallocatorCThingObject_pushback_0074fae0.cpp b/rebuild/src/compiled/00/74/stdvectorCThingObjectstdallocatorCThingObject_pushback_0074fae0.cpp
+index 36b6c65c1a..1584abe523 100644
+--- a/rebuild/src/compiled/00/74/stdvectorCThingObjectstdallocatorCThingObject_pushback_0074fae0.cpp
++++ b/rebuild/src/compiled/00/74/stdvectorCThingObjectstdallocatorCThingObject_pushback_0074fae0.cpp
+@@ -1,32 +1,10 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x0074F900 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074FAE0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x0074F900 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_0074f900(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0074F900
+-    void PushBack_dword_0074fae0(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_0074fae0(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_0074f900(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<CThingObject*>::push_back(CThingObject* const&) -- construct at the end when there is room, else _M_insert_overflow 0x0074F900 for one element
++// Leaf: ?push_back@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074FAE0, 50 bytes.
++// Identity: the landed caller 0x00938DB0 (vector<CThingObject*> SeatList) binds this address under this spelling; its callee 0x0074F900 is the
++//   overflow insert of the same vector. Same code as vector<CThing*>::push_back 0x00436C80 apart from the call. Was the stand-in
++//   CRetailVector_dword::PushBack_dword_0074fae0.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CThingObject;
++template void std::vector<CThingObject*>::push_back(CThingObject* const&);
+diff --git a/rebuild/src/compiled/00/74/stdvector_Minsertoverflow_0074f900.cpp b/rebuild/src/compiled/00/74/stdvector_Minsertoverflow_0074f900.cpp
+index 3aba21197f..eb88606ac0 100644
+--- a/rebuild/src/compiled/00/74/stdvector_Minsertoverflow_0074f900.cpp
++++ b/rebuild/src/compiled/00/74/stdvector_Minsertoverflow_0074f900.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CThingObject*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@IAEX
++// Leaf: ?_M_insert_overflow@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@IAEXPAPAVCThingObject@@ABQAV3@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074F900, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+ // Identity: element `CThingObject*`; evidence: the landed CTCContainerRewardHero::ReleaseItems caller (`vector<CThingObject*>::_M_insert_overflow(pos, x, __true_type, 1, true) @ 0x0074F900`); Ego_r holds vector<CThingObject*>.
+ //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
+@@ -10,85 +10,8 @@
+ // Shape: speed TU (the fill loop head aligned with `lea esp,[esp]`): `(max)` through its references (`lea ecx,[esp+20h]` /
+ //   `jb` / `lea ecx,[esp+0Ch]`), new_start homed in the dead fill_len slot and len in the pushed-ecx local, the fill
+ //   re-reading x through its reference each pass, then `_M_clear()` and `_M_set()`.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+ class CThingObject;
+-
+-namespace std {
+-
+-struct __true_type { };
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-                               : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-                                     + ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class _OutputIter, class _Size, class _Tp>
+-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        *__first = __value;
+-    return __first;
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                            bool __atend = false)
+-    {
+-        const size_type __old_size = size();
+-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-        pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
+-        // handle insertion
+-        __new_finish = fill_n(__new_finish, __fill_len, __x);
+-        if (!__atend)
+-            // copy remainder
+-            __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
+-        _M_clear();
+-        _M_set(__new_start, __new_finish, __new_start + __len);
+-    }
+-};
+-
+-template void vector<CThingObject* >::_M_insert_overflow(CThingObject**, CThingObject* const&, const __true_type&, unsigned int, bool);
+-
+-} // namespace std
+\ No newline at end of file
++template void std::vector<CThingObject*>::_M_insert_overflow(CThingObject**, CThingObject* const&, const std::__true_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0.cpp b/rebuild/src/compiled/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0.cpp
+index 0b12cdea0b..d26d0e000e 100644
+--- a/rebuild/src/compiled/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0.cpp
+@@ -1,8 +1,8 @@
+ // CTCSoundAtmosphereVillage::OnInitialActivate() -- the sound-atmosphere activation, then count the village's living spaces by summing the def value of every village building
+-// Leaf: ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ
++// Leaf: ?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
+ // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F50B0, length 156 bytes (padded row 160); CTCSoundAtmosphereVillage vtable 0x0124111C
+-// slot 6 ("vfunc_6" on CTC classes is CTCBase::OnInitialActivate; the source names it vfunc_6 to keep the catalog leaf).
++// slot 6 (CTCBase::OnInitialActivate). Name: Ego_r.pdb and FableWin.pdb ?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ.
+ // Callees: CTCSoundAtmosphere::OnInitialActivate @ 0x007F53A0 (base vtable 0x01271DFC slot 6; GetSubDef into PDef +0x10; manifest label
+ // "CTCInventoryAbilities::AddLearnedExpression" is a byte twin), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined
+ // lookup of the village component, interface 0x22 = bit 2 of CThing+0x24), CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingBuilding
+@@ -115,10 +115,10 @@ struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
+             village = (CTCVillage*)ParentThing->GetTC(0x22);
+         return village;
+     }
+-    void vfunc_6();
++    virtual void OnInitialActivate();           // slot 6, 0x007F50B0
+ };
+ 
+-void CTCSoundAtmosphereVillage::vfunc_6()
++void CTCSoundAtmosphereVillage::OnInitialActivate()
+ {
+     CTCSoundAtmosphere::OnInitialActivate();
+     CTCVillage* village = GetVillage();
+diff --git a/rebuild/src/compiled/00/80/CTCDExplosion_FrameUpdate_0080d750.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_FrameUpdate_0080d750.cpp
+index 1008df3a90..92596a1de9 100644
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_FrameUpdate_0080d750.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_FrameUpdate_0080d750.cpp
+@@ -11,7 +11,7 @@
+ // Layout: Ego_r.pdb CTCDExplosion: ParentThing +0x04, ExplosionLifeTimer +0x1c, StartPos +0x20, EndPos +0x2c,
+ //   PExplosionDef +0x38, CreatedEmitter +0x3c, NeedToTriggerExplosion +0x3d, Emitters (vector<pair<CIntelligentPointer<
+ //   CThing>, long> >, retail 12 bytes) +0x40; CExplosionDef's dynamic ring vector at +0x58/+0x5c (descriptive).
+-// Shape: `Emitters.erase(remove_if(begin, end, CEmitterThingIs(CIntelligentPointer<CThing>(0))), end)` in one statement:
++// Shape: `Emitters.erase(remove_if(begin, end, CIsFirstElementEqualTo(CIntelligentPointer<CThing>(0))), end)` in one statement:
+ //   the outer end() read first, the intelligent-pointer temporary built in the frame and copied into the by-value predicate
+ //   argument, destroyed after the erase; the first ring test reads begin/end directly, the second goes through the def
+ //   vector's inline empty() (`add eax,58h` forms its `this`); the kill tail is early returns (a ternary on CreatedEmitter
+@@ -24,15 +24,17 @@ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct SEmitter {                               // pair<CIntelligentPointer<CThing>, long> (12 bytes)
+-    CIntelligentPointer<CThing> first;
+-    long                second;
++typedef std::pair<CIntelligentPointer<CThing>, long> SEmitter;   // 12 bytes
++namespace {
++class CIsFirstElementEqualTo { public:          // remove_if predicate (file-local in Ego_r.pdb): the emitter's thing equals the held pointer
++    CIntelligentPointer<CThing> Value;
++    CIsFirstElementEqualTo(const CIntelligentPointer<CThing>& value) : Value(value) { }
+ };
+-struct CEmitterThingIs {                        // remove_if predicate: the emitter's thing equals the held pointer
+-    CIntelligentPointer<CThing> Thing;
+-    CEmitterThingIs(const CIntelligentPointer<CThing>& thing) : Thing(thing) { }
+-};
+-SEmitter* __fastcall remove_if(SEmitter* first, SEmitter* last, CEmitterThingIs pred);   // 0x0080E2F0
++}
++namespace std {
++template <class _ForwardIter, class _Predicate>
++_ForwardIter __fastcall remove_if(_ForwardIter first, _ForwardIter last, _Predicate pred);   // 0x0080E2F0
++}
+ struct CEmitterVector {                         // STLport vector (12 bytes)
+     SEmitter* _M_start;
+     SEmitter* _M_finish;
+@@ -104,7 +106,7 @@ void CTCDExplosion::FrameUpdate()
+         NeedToTriggerExplosion = false;
+     }
+     UpdateExplosiveAdditionalImpulse();
+-    Emitters.erase(remove_if(Emitters.begin(), Emitters.end(), CEmitterThingIs(CIntelligentPointer<CThing>(0))), Emitters.end());
++    Emitters.erase(std::remove_if(Emitters.begin(), Emitters.end(), CIsFirstElementEqualTo(CIntelligentPointer<CThing>(0))), Emitters.end());
+     if (!PExplosionDef->DynamicRings.empty()) {
+         if (IsDynamicExplosionFinished())
+             ParentThing->Kill(true);
+diff --git a/rebuild/src/compiled/00/80/CTCDExplosion_UpdateExplosiveAdditionalImpulse_0080c590.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_UpdateExplosiveAdditionalImpulse_0080c590.cpp
+index f99e6c2da7..20cba9925d 100644
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_UpdateExplosiveAdditionalImpulse_0080c590.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_UpdateExplosiveAdditionalImpulse_0080c590.cpp
+@@ -9,40 +9,33 @@
+ // Layout: Ego_r.pdb CTCDExplosion (retail 12-byte vectors): ParentThing +0x04, DamageRadius +0x0c, StartPos +0x20, EndPos +0x2c,
+ //   PExplosionDef +0x38, CurrentExplosionRing +0x50, HitThings +0x54; CExplosionDef ring vector (16-byte entries, radius first)
+ //   +0x58.
+-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#include "stlport/fable_containers.h"             // std::vector, std::back_insert_iterator
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+-struct CThingVector {
+-    CThing** _M_start;
+-    CThing** _M_finish;
+-    CThing** _M_end_of_storage;
+-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CThingVector() { if (_M_start) free(_M_start); }
+-};
++namespace std {
++template <class _InputIter, class _OutputIter, class _UnaryOperation>
++_OutputIter __fastcall transform(_InputIter first, _InputIter last, _OutputIter result, _UnaryOperation opr);   // 0x0080EBE0
++}
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CBackInserter {
+-    CThingVector* container;
+-    explicit CBackInserter(CThingVector& v) : container(&v) { }
+-};
+-struct CGetPItem { };
+-CBackInserter __fastcall TransformHitThings(CBaseIntelligentPointer* first, CBaseIntelligentPointer* last,
+-                                            CBackInserter out, CGetPItem op);   // 0x0080EBE0
+-struct CRingImpulse {                           // 20 bytes
+-    C3DVector Centre;
+-    float     Inner;
+-    float     Outer;
+-    CRingImpulse(const C3DVector& centre, float inner, float outer) : Centre(centre), Inner(inner), Outer(outer) { }
+-};
+-struct CLineImpulse {                           // 28 bytes
++#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
++#include "engine/tcd_explosion_filters.h"         // CGetThingFromIntelligentPointer
++namespace {                                     // file-local in Ego_r.pdb
++class CThingFilter_IsThrownByExplosion { public: CThingFilter_IsThrownByExplosion() { } bool operator()(CThing* thing) const; };
++}
++#include "engine/CApplyAdditionalExplosiveImpulseIfInsideRing.h"       // 20 bytes
++inline CApplyAdditionalExplosiveImpulseIfInsideRing::CApplyAdditionalExplosiveImpulseIfInsideRing(const C3DVector& centre, float inner, float outer)
++    : BasePosition(centre), InnerRadius(inner), OuterRadius(outer) { }     // expanded in retail
++class CApplyAdditionalExplosiveImpulseIfInsideSmearedLine { public:   // 28 bytes
+     C3DVector Start;
+     C3DVector End;
+     float     Radius;
+-    CLineImpulse(const C3DVector& start, const C3DVector& end, float radius) : Start(start), End(end), Radius(radius) { }
++    CApplyAdditionalExplosiveImpulseIfInsideSmearedLine(const C3DVector& start, const C3DVector& end, float radius) : Start(start), End(end), Radius(radius) { }
+ };
+-struct SIterTag { SIterTag() { } };
+-void __fastcall ApplyRingImpulse(CThing** first, CThing** last, SIterTag tag, CRingImpulse f);   // 0x0080E530
+-void __fastcall ApplyLineImpulse(CThing** first, CThing** last, SIterTag tag, CLineImpulse f);   // 0x0080E5D0
++template <class _InputIter, class _Predicate, class _Function>
++void __fastcall ForEachIf(_InputIter first, _InputIter last, _Predicate pred, _Function f);   // 0x0080E530 (Ring), 0x0080E5D0 (SmearedLine)
+ struct SRing { float Radius; float _pad[3]; };
+ struct CRingVector {
+     SRing* _M_start;
+@@ -66,9 +59,9 @@ class CTCDExplosion { public:
+     const CExplosionDef* PExplosionDef;         // +0x38
+     unsigned char _pad3c[0x50 - 0x3c];
+     long CurrentExplosionRing;                  // +0x50
+-    CBaseIntelligentPointer* HitThings_first;   // +0x54
+-    CBaseIntelligentPointer* HitThings_last;    // +0x58
+-    CBaseIntelligentPointer* HitThings_end;     // +0x5c
++    CIntelligentPointer<CThing>* HitThings_first;   // +0x54
++    CIntelligentPointer<CThing>* HitThings_last;    // +0x58
++    CIntelligentPointer<CThing>* HitThings_end;     // +0x5c
+     private:
+     void UpdateExplosiveAdditionalImpulse();
+     public:
+@@ -78,15 +71,15 @@ void CTCDExplosion::UpdateExplosiveAdditionalImpulse()
+ {
+     float damageRadius = DamageRadius;
+     const C3DVector& pos = ParentThing->GetPos();
+-    CThingVector things;
+-    TransformHitThings(HitThings_first, HitThings_last, CBackInserter(things), CGetPItem());
++    std::vector<CThing*> things;
++    std::transform(HitThings_first, HitThings_last, std::back_insert_iterator<std::vector<CThing*> >(things), CGetThingFromIntelligentPointer());
+     const CExplosionDef* def = PExplosionDef;
+     if (!def->Rings.empty()) {
+         long ring = CurrentExplosionRing;
+         float inner = (ring >= 0 && (unsigned long)ring < def->Rings.size() && ring != 0) ? damageRadius + def->Rings._M_start[ring - 1].Radius : 0.0f;
+         float outer = (ring >= 0 && (unsigned long)ring < def->Rings.size()) ? damageRadius + def->Rings._M_start[ring].Radius : 0.0f;
+-        ApplyRingImpulse(things._M_start, things._M_finish, SIterTag(), CRingImpulse(pos, inner, outer));
++        ForEachIf(things.begin(), things.end(), CThingFilter_IsThrownByExplosion(), CApplyAdditionalExplosiveImpulseIfInsideRing(pos, inner, outer));
+     } else {
+-        ApplyLineImpulse(things._M_start, things._M_finish, SIterTag(), CLineImpulse(StartPos, EndPos, damageRadius));
++        ForEachIf(things.begin(), things.end(), CThingFilter_IsThrownByExplosion(), CApplyAdditionalExplosiveImpulseIfInsideSmearedLine(StartPos, EndPos, damageRadius));
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0.cpp b/rebuild/src/compiled/00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0.cpp
+index d9ea770bb3..299866d7c1 100644
+--- a/rebuild/src/compiled/00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0.cpp
++++ b/rebuild/src/compiled/00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0.cpp
+@@ -1,5 +1,5 @@
+ // ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the explosive-impulse functor
+-// Leaf: ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x
++// Leaf: ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x
+ // Retail: Fable.exe @ 0x0080E5D0, 158 bytes, `__fastcall` (first in ecx, last in edx), `ret 20h` (the empty filter's 4-byte slot +
+ // the 0x1c-byte functor by value). Caller CTCDExplosion::UpdateExplosiveAdditionalImpulse.
+ // Identity: byte-identical (modulo the functor callee and its size) to the landed twin 0x0080E530; the same model ported (retry12)
+@@ -70,7 +70,8 @@ public:
+ };
+ 
+ namespace {
+-struct CThingFilter_IsThrownByExplosion {
++class CThingFilter_IsThrownByExplosion {
++public:
+     FABLE_FORCEINLINE bool operator()(CThing* thing) const
+     {
+         if (thing && !thing->Dead && thing->HasTC(0x31)
+diff --git a/rebuild/src/compiled/00/80/global_ForEachIfCThingCThingFilterIsThrownByExplosionCA_0080e530.cpp b/rebuild/src/compiled/00/80/global_ForEachIfCThingCThingFilterIsThrownByExplosionCA_0080e530.cpp
+index ac8b8c2e33..955da5155b 100644
+--- a/rebuild/src/compiled/00/80/global_ForEachIfCThingCThingFilterIsThrownByExplosionCA_0080e530.cpp
++++ b/rebuild/src/compiled/00/80/global_ForEachIfCThingCThingFilterIsThrownByExplosionCA_0080e530.cpp
+@@ -1,5 +1,5 @@
+ // ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the extra explosive impulse inside the ring
+-// Leaf: ??$ForEachIf
++// Leaf: ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x
+ // Retail: Fable.exe @ 0x0080E530, 156 bytes, `__fastcall` (first in ecx, last in edx), `ret 18h` (the empty filter's 4-byte slot +
+ // the 0x14-byte functor by value). Ego_r.pdb ??$ForEachIf@V?$_Vector_iterator<CThing*>@@VCThingFilter_IsThrownByExplosion@?A0x41ace303@@
+ // VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIX... (Dinkumware iterator there; retail STLport uses the plain pointer).
+@@ -62,7 +62,8 @@ public:
+ };
+ 
+ namespace {
+-struct CThingFilter_IsThrownByExplosion {
++class CThingFilter_IsThrownByExplosion {
++public:
+     FABLE_FORCEINLINE bool operator()(CThing* thing) const
+     {
+         if (thing && !thing->Dead && thing->HasTC(0x31)
+diff --git a/rebuild/src/compiled/00/80/std_transform_0080ebe0.cpp b/rebuild/src/compiled/00/80/std_transform_0080ebe0.cpp
+index 9b75cc7c88..1ad9cbde1b 100644
+--- a/rebuild/src/compiled/00/80/std_transform_0080ebe0.cpp
++++ b/rebuild/src/compiled/00/80/std_transform_0080ebe0.cpp
+@@ -1,100 +1,27 @@
+ // std::transform(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, std::back_insert_iterator<std::vector<CThing*> > result, CGetThingFromIntelligentPointer opr) -- STLport transform of an intelligent-pointer array into a vector of raw thing pointers through a back inserter, returning the inserter
+-// Leaf: ??$transform@
++// Leaf: ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x
+ // Retail: Fable.exe @ 0x0080EBE0, 107 bytes (+ int3 padding), `ret 0Ch`: __fastcall (the algorithm TUs are /Gr) returning
+ //   the 4-byte back_insert_iterator through the hidden pointer in ecx (it has a user constructor), first in edx; last,
+ //   the inserter and the empty functor (a pushed byte) on the stack.
+ // Caller: CTCDExplosion::UpdateExplosiveAdditionalImpulse 0x0080C5D0. Callees: CBaseIntelligentPointer::GetPItem
+-//   0x00A01B50, vector<CThing*>::_M_insert_overflow 0x00436AC0 (stand-in body below).
++//   0x00A01B50, vector<CThing*>::_M_insert_overflow 0x00436AC0 (the shared body, kept out of line).
+ // Identity: Ego_r.pdb `??$_Transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@...
+ //   VCGetThingFromIntelligentPointer@?A0x41ace303@@` (the CTCDExplosion TU's anonymous-namespace functor; FableWin.pdb has
+ //   the same functor in the TLC TU). Label: catalogued `std_vector_CopyToIntelligentPointer` (descriptive, direction wrong).
+ // Shape: STLport `for (; first != last; ++first, ++result) *result = opr(*first); return result;` -- the inserter's
+ //   container pointer is held in esi and its argument slot reused for the pushed value AND the overflow's __true_type tag
+-//   (same-TU auto_inline(off)/noinline overflow body that never touches its tag -- GOTCHA 1276).
+-extern "C" void* __cdecl malloc(unsigned int size);          // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
++//   (the overflow body is visible, out of line and never touches its tag -- GOTCHA 1276).
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+-class CThing;
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-
+-template <class T> class vector {
+-public:
+-    typedef T value_type;
+-    T* _M_start;                                             // +0x00
+-    T* _M_finish;                                            // +0x04
+-    T* _M_end_of_storage;                                    // +0x08
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned int fill_len, bool atend);
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) T(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);
+-    }
+-};
+-
+-// Same-TU stand-in for the out-of-line STLport growth path (GOTCHAS: it reads x only through its reference and never
+-// touches the tag, so the caller homes the tag temporary on a dead argument slot as retail does).
+-#pragma auto_inline(off)
+-template <class T>
+-__declspec(noinline) void vector<T>::_M_insert_overflow(T* position, const T& x, const __true_type&,
+-                                                        unsigned int fill_len, bool atend)
+-{
+-    const unsigned int old_size = size();
+-    const unsigned int len = old_size + (max)(old_size, fill_len);
+-    T* new_start = (T*)malloc(len * sizeof(T));
+-    T* new_finish = new_start;
+-    for (T* p = _M_start; p != position; ++p, ++new_finish)
+-        *new_finish = *p;
+-    for (unsigned int n = fill_len; n > 0; --n, ++new_finish)
+-        *new_finish = x;
+-    if (!atend)
+-        for (T* q = position; q != _M_finish; ++q, ++new_finish)
+-            *new_finish = *q;
+-    if (_M_start)
+-        free(_M_start);
+-    _M_start = new_start;
+-    _M_finish = new_finish;
+-    _M_end_of_storage = new_start + len;
+-}
+-#pragma auto_inline()
+-
+-template <class Container> class back_insert_iterator {
+-protected:
+-    Container* container;
+-public:
+-    explicit back_insert_iterator(Container& x) : container(&x) { }
+-    back_insert_iterator<Container>& operator=(const typename Container::value_type& value)
+-    {
+-        container->push_back(value);
+-        return *this;
+-    }
+-    back_insert_iterator<Container>& operator*() { return *this; }
+-    back_insert_iterator<Container>& operator++() { return *this; }
+-};
+-}
+-class CBaseObject;
+-class CBaseIntelligentPointer {
+-public:
+-    virtual void v00();
+-    CBaseObject* GetPItem() const;                           // 0x00A01B50
+-    CBaseObject* PData;                                      // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
++#include "engine/CThing.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ namespace {
+ class CGetThingFromIntelligentPointer {                      // empty functor (anonymous namespace of the TU)
+ public:
+-    CThing* operator()(const CIntelligentPointer<CThing>& p) const { return p.GetPItem(); }
++    CThing* operator()(const CIntelligentPointer<CThing>& p) const { return p.Get(); }
+ };
+ }
+ namespace std {
+diff --git a/rebuild/src/compiled/00/80/stdbackinsertiteratorstdvectorCThing_operator_0080eb40.cpp b/rebuild/src/compiled/00/80/stdbackinsertiteratorstdvectorCThing_operator_0080eb40.cpp
+index ba73e4ec06..86bce9879a 100644
+--- a/rebuild/src/compiled/00/80/stdbackinsertiteratorstdvectorCThing_operator_0080eb40.cpp
++++ b/rebuild/src/compiled/00/80/stdbackinsertiteratorstdvectorCThing_operator_0080eb40.cpp
+@@ -1,82 +1,17 @@
+ // std::back_insert_iterator<std::vector<CThing*> >::operator=(CThing* const& value) -- STLport back inserter assignment: push the thing pointer onto the target vector, returning the inserter
+-// Leaf: ??4?$back_insert_iterator@
++// Leaf: ??4?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z
+ // Retail: Fable.exe @ 0x0080EB40, 61 bytes, `ret 4`: __fastcall (this = the inserter -> esi), the value reference on the
+ //   stack; returns this.
+ // No callers (an unreferenced COMDAT of the CTCDExplosion TU's transform into back_inserter(vector<CThing*>)).
+ // Callee: vector<CThing*>::_M_insert_overflow(pointer, const T&, const __true_type&, size_type, bool) 0x00436AC0
+-//   (stand-in body below; landed callers declare it for vector<CThing*>).
++//   (the shared body, kept out of line as in its own row).
+ // Label: catalogued `Vector_PushBack_U32` (descriptive).
+ // Shape: STLport `container->push_back(value); return *this;` with push_back inlined (placement-new null test,
+ //   `add [ecx+4],4`; else the overflow with the empty __true_type temporary homed on the value parameter's slot, which
+-//   needs the same-TU auto_inline(off)/noinline overflow body that never touches its tag -- GOTCHA 1276).
+-extern "C" void* __cdecl malloc(unsigned int size);          // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
++//   needs the overflow body visible and out of line, which never touches its tag -- GOTCHA 1276).
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+ class CThing;
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-
+-template <class T> class vector {
+-public:
+-    typedef T value_type;
+-    T* _M_start;                                             // +0x00
+-    T* _M_finish;                                            // +0x04
+-    T* _M_end_of_storage;                                    // +0x08
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned int fill_len, bool atend);
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) T(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);
+-    }
+-};
+-
+-// Same-TU stand-in for the out-of-line STLport growth path (GOTCHAS: it reads x only through its reference and never
+-// touches the tag, so the caller homes the tag temporary on a dead argument slot as retail does).
+-#pragma auto_inline(off)
+-template <class T>
+-__declspec(noinline) void vector<T>::_M_insert_overflow(T* position, const T& x, const __true_type&,
+-                                                        unsigned int fill_len, bool atend)
+-{
+-    const unsigned int old_size = size();
+-    const unsigned int len = old_size + (max)(old_size, fill_len);
+-    T* new_start = (T*)malloc(len * sizeof(T));
+-    T* new_finish = new_start;
+-    for (T* p = _M_start; p != position; ++p, ++new_finish)
+-        *new_finish = *p;
+-    for (unsigned int n = fill_len; n > 0; --n, ++new_finish)
+-        *new_finish = x;
+-    if (!atend)
+-        for (T* q = position; q != _M_finish; ++q, ++new_finish)
+-            *new_finish = *q;
+-    if (_M_start)
+-        free(_M_start);
+-    _M_start = new_start;
+-    _M_finish = new_finish;
+-    _M_end_of_storage = new_start + len;
+-}
+-#pragma auto_inline()
+-
+-template <class Container> class back_insert_iterator {
+-protected:
+-    Container* container;
+-public:
+-    explicit back_insert_iterator(Container& x) : container(&x) { }
+-    back_insert_iterator<Container>& operator=(const typename Container::value_type& value)
+-    {
+-        container->push_back(value);
+-        return *this;
+-    }
+-    back_insert_iterator<Container>& operator*() { return *this; }
+-    back_insert_iterator<Container>& operator++() { return *this; }
+-};
+-}
+-
+-template class std::back_insert_iterator<std::vector<CThing*> >;
+\ No newline at end of file
++template std::back_insert_iterator<std::vector<CThing*> >& std::back_insert_iterator<std::vector<CThing*> >::operator=(CThing* const&);
+diff --git a/rebuild/src/compiled/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150.cpp b/rebuild/src/compiled/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150.cpp
+index d416113f70..cccf302f7b 100644
+--- a/rebuild/src/compiled/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150.cpp
++++ b/rebuild/src/compiled/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150.cpp
+@@ -1,42 +1,27 @@
+-// _Dest_val for std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo>>
+-// Leaf: ?_Dest_val_CSymbolInfo___@@YIXPAUPair@@H@Z
+-// Plan phase 3 (2026-11-04): the Leaf was `CSymbolInfo>_>`, the tail of this row's old display name std::_Dest_val<..CSymbolMap::CSymbolInfo>_> (renamed 2026-10-24); it named no symbol, so recheck graded the largest function (a 30/48-byte ??_G) and reported DIFFER. It now names the 27-byte stand-in helper the bytes were landed on.
+-// Retail 0x00918150. The pair pointer arrives in ecx (this-in-ecx); allocator arg unused.
+-//   push esi; mov esi,ecx
+-//   lea ecx,[esi+0x14]; call 0xa01c10   (dtor of sub-object at +0x14)
+-//   lea ecx,[esi+0x0c]; call 0x99eae0   (dtor of sub-object at +0x0c)
+-//   mov ecx,esi; pop esi; jmp 0x99a2e0  (tail dtor of first CCharString at +0x0)
+-
+-class CCharString { public:
+-    char* buf;      // +0
+-    int   a;        // +4
+-    int   b;        // +8
+-    ~CCharString(); // 0x0099a2e0
+-};
+-
+-struct SubB {
+-    char* p;   // +0xC
+-    int   q;   // +0x10
+-    ~SubB();   // 0x0099eae0
+-};
+-
+-struct SubA {
+-    char* p;   // +0x14
+-    int   q;   // +0x18
+-    int   r;   // +0x1C
+-    ~SubA();   // 0x00a01c10
+-};
+-
+-struct Pair {
+-    CCharString first; // +0x0
+-    SubB        b;      // +0xC
+-    SubA        a;      // +0x14
+-};
+-
+-// this-in-ecx = pair pointer; second (unused) param = allocator/edx.
+-void __fastcall _Dest_val_CSymbolInfo___(Pair* _Ptr, int /*edx*/)
++// CAIStateGroup_Gaze::~CAIStateGroup_Gaze() -- the implicit destructor: GazeMarker (CIntelligentPointer<CThingGameObject> +0x14), then the base
++//   ~CAIStateGroupBase expanded (Name CCharString +0x0C, tail jump to ~CBaseClass 0x0099A2E0); no vtable store.
++// Leaf: ??1CAIStateGroup_Gaze@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00918150, 27 bytes: push esi ; mov esi,ecx ; lea ecx,[esi+14h] ; call 0x00A01C10 ; lea ecx,[esi+0Ch] ;
++//   call 0x0099EAE0 ; mov ecx,esi ; pop esi ; jmp 0x0099A2E0.
++// Identity: its only callers are the deleting destructors 0x00918F30 (GazeOutside), 0x00918F70 (GazeAtHome) and 0x00918F90 (GazeAtWork), whose
++//   base is CAIStateGroup_Gaze (RTTI); Gaze's own deleting destructor 0x00918EE0 has the same three calls expanded. FableWin.pdb
++//   ??1CAIStateGroup_Gaze@@UAE@XZ (ai_state_group_gaze_out_of_window.obj); the class declares no destructor. Was a _Dest_val stand-in on a
++//   {CCharString, SubB, SubA} pair, whose first destructor bound the name of 0x0099EAE0 to 0x0099A2E0.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUP_GAZE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CThing; class CWorld; class CThingAICreature;
++#include "engine/CAIStateGroupBase.h"
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CAIStateGroup_Gaze.h"
++namespace {
++// Fidelity: scaffolding, not retail: a use of the implicit destructor, so that this object emits it as a pick-any COMDAT. Never called.
++// VC7.1 generates the destructor in the TU's /O2 mode and expands ~CAIStateGroupBase in it, as retail does (in a size-mode use it jumps to it).
++void DestroyGaze(CAIStateGroup_Gaze& stateGroup)
+ {
+-    _Ptr->a.~SubA();   // +0x14  -> 0x00a01c10
+-    _Ptr->b.~SubB();   // +0x0c  -> 0x0099eae0
+-    _Ptr->first.~CCharString(); // +0x0 -> 0x0099a2e0 (tail)
+-}
+\ No newline at end of file
++    stateGroup.CAIStateGroup_Gaze::~CAIStateGroup_Gaze();
++}
++}
+diff --git a/rebuild/src/compiled/00/93/CAddFreeSeatToList_operator_00938db0.cpp b/rebuild/src/compiled/00/93/CAddFreeSeatToList_operator_00938db0.cpp
+index 7bf12dca95..56955e097a 100644
+--- a/rebuild/src/compiled/00/93/CAddFreeSeatToList_operator_00938db0.cpp
++++ b/rebuild/src/compiled/00/93/CAddFreeSeatToList_operator_00938db0.cpp
+@@ -1,17 +1,21 @@
+ // CAddFreeSeatToList::operator()(const CIntelligentPointer<CThing>& thing) const -- appends an object thing with state-flag bit 16 or 17 (a seat) whose user-action point is free to the functor's vector
+ // Leaf: ??RCAddFreeSeatToList
+-// Grade: RELOCATION_MATCH -- chunk-422 recipe: push_back(const T&) 0x0074FAE0 receives `seat`'s address; a same-TU noinline stand-in that never keeps it lets VC7.1 keep `seat` in esi (home: the push-ecx slot) and the LowerBound key in the dead `thing` slot, as retail. Earlier forms (inner scope, function scope, inline/forceinline helper, F88 tail, LowerBound stand-in) stayed 163v159.
++// Form: vector<CThingObject*>::push_back(const T&) 0x0074FAE0 receives `seat`'s address. Its real STLport body is visible but out of line, so VC7.1 sees that the
++//   address does not escape: `seat` stays in esi (home: the push-ecx slot) and the LowerBound key takes the dead `thing` slot, as retail.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00938DB0, 159 bytes, `ret 4`. Caller: the for_each at 0x00938E90 (landed caller of
+ // the for_each: CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding 0x00938BF0). Callees: GetPItem @ 0x00A01B50, LowerBound @
+ // 0x004365B0, IsActionPointFree @ 0x007FEBF0, vector<CThingObject*>::push_back(const T&) @ 0x0074FAE0.
+ // Tried: seat in an inner scope, seat at function scope after early returns, an inline (then __forceinline) Consider(CThing* seat)
+ // helper with a by-value parameter -- all give the same 163-byte body.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"               // vector<CThingObject*>::push_back 0x0074FAE0, _M_insert_overflow 0x0074F900
+ class CTCBase;
+ // A thing's component table: the presence bitset at +0x20 (bit N of dword N/32) and the sorted {type, component}
+ // CVectorMap at +0x44 searched by LowerBound (non-const copy 0x0040F020, const copy 0x004365B0).
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+ template <class K, class V> class CKeyPairCompareLess;
+ template <class K, class V, class TCompare> class CVectorMap;
+ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+@@ -89,28 +93,6 @@ struct CTCUserActionPointBase {
+     long GetNumberOfActionPointsInUse();          // 0x007FEC10
+ };
+ 
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    void push_back(const _Tp& __x);               // 0x0074FAE0 for vector<CThingObject*> (out of line)
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-in for vector<CThingObject*>::push_back 0x0074FAE0 (reads the element, never keeps its address): with it VC7.1
+-// treats `seat` as uncaptured, keeps it in esi with its home in the push-ecx slot and puts the LowerBound key in the dead
+-// `thing` slot, as retail.
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void vector<_Tp, _Alloc>::push_back(const _Tp& __x)
+-{
+-    if (_M_finish != _M_end_of_storage)
+-        *_M_finish++ = __x;
+-}
+-#pragma auto_inline(on)
+-}
+-
+ // CThingObject derives CThing (RTTI); Ego_r.pdb / FableWin.pdb ??0CAddFreeSeatToList@@QAE@AAV?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z:
+ // the functor fills a vector<CThingObject*> (landing 2026-11-03: was vector<CThing*>, whose push_back is 0x00436C80, not 0x0074FAE0).
+ class CThingObject : public CThing { };
+diff --git a/rebuild/src/compiled/00/94/CAddOccupiedSeatToList_operator_009438f0.cpp b/rebuild/src/compiled/00/94/CAddOccupiedSeatToList_operator_009438f0.cpp
+index b1441195d2..1182d34a44 100644
+--- a/rebuild/src/compiled/00/94/CAddOccupiedSeatToList_operator_009438f0.cpp
++++ b/rebuild/src/compiled/00/94/CAddOccupiedSeatToList_operator_009438f0.cpp
+@@ -1,17 +1,21 @@
+ // CAddOccupiedSeatToList::operator()(const CIntelligentPointer<CThing>& thing) const -- appends an object thing with state-flag bit 16 or 17 (a seat) whose user-action point is occupied to the functor's vector
+ // Leaf: ??RCAddOccupiedSeatToList
+-// Grade: RELOCATION_MATCH -- chunk-422 recipe: push_back(const T&) 0x0074FAE0 receives `seat`'s address; a same-TU noinline stand-in that never keeps it lets VC7.1 keep `seat` in esi (home: the push-ecx slot) and the LowerBound key in the dead `thing` slot, as retail. Earlier forms (inner scope, function scope, inline/forceinline helper, F88 tail, LowerBound stand-in) stayed 163v159.
++// Form: vector<CThingObject*>::push_back(const T&) 0x0074FAE0 receives `seat`'s address. Its real STLport body is visible but out of line, so VC7.1 sees that the
++//   address does not escape: `seat` stays in esi (home: the push-ecx slot) and the LowerBound key takes the dead `thing` slot, as retail.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009438F0, 159 bytes, `ret 4`. Caller: the for_each at 0x00943990 (landed caller of
+ // the for_each: CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding 0x00938BF0). Callees: GetPItem @ 0x00A01B50, LowerBound @
+-// 0x004365B0, IsActionPointFree @ 0x007FEBF0, vector<CThing*>::push_back(const T&) @ 0x0074FAE0.
++// 0x004365B0, IsActionPointFree @ 0x007FEBF0, vector<CThingObject*>::push_back(const T&) @ 0x0074FAE0.
+ // Tried: seat in an inner scope, seat at function scope after early returns, an inline (then __forceinline) Consider(CThing* seat)
+ // helper with a by-value parameter -- all give the same 163-byte body.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "stlport/fable_containers.h"               // vector<CThingObject*>::push_back 0x0074FAE0, _M_insert_overflow 0x0074F900
+ class CTCBase;
+ // A thing's component table: the presence bitset at +0x20 (bit N of dword N/32) and the sorted {type, component}
+ // CVectorMap at +0x44 searched by LowerBound (non-const copy 0x0040F020, const copy 0x004365B0).
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+ template <class K, class V> class CKeyPairCompareLess;
+ template <class K, class V, class TCompare> class CVectorMap;
+ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+@@ -89,41 +93,22 @@ struct CTCUserActionPointBase {
+     long GetNumberOfActionPointsInUse();          // 0x007FEC10
+ };
+ 
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    void push_back(const _Tp& __x);               // 0x0074FAE0 for vector<CThing*> (out of line)
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-in for vector<CThing*>::push_back 0x0074FAE0 (reads the element, never keeps its address): with it VC7.1
+-// treats `seat` as uncaptured, keeps it in esi with its home in the push-ecx slot and puts the LowerBound key in the dead
+-// `thing` slot, as retail.
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void vector<_Tp, _Alloc>::push_back(const _Tp& __x)
+-{
+-    if (_M_finish != _M_end_of_storage)
+-        *_M_finish++ = __x;
+-}
+-#pragma auto_inline(on)
+-}
+-
++// CThingObject derives CThing (RTTI). FableWin.pdb: the functor constructor takes a vector<CThingObject*>&; vector<CThing*>::push_back is
++// 0x00436C80, not 0x0074FAE0 (same correction as the landed twin 0x00938DB0).
++class CThingObject;                                       // only pointers are used here
+ class CAddOccupiedSeatToList {
+ public:
+-    std::vector<CThing*>* m_pSeats;                       // +0x00
++    std::vector<CThingObject*>* m_pSeats;                 // +0x00
+     void operator()(const CIntelligentPointer<CThing>& thing) const;
+ };
+ void CAddOccupiedSeatToList::operator()(const CIntelligentPointer<CThing>& thing) const
+ {
+     if (!thing.GetPItem() || thing.GetPItem()->m_thingType != 5)
+         return;
+-    CThing* seat = thing.GetPItem();
+-    if (((unsigned char)(seat->GetStateFlags() >> 16) & 1) || ((unsigned char)(seat->GetStateFlags() >> 17) & 1)) {
++    CThingObject* seat = reinterpret_cast<CThingObject*>(thing.GetPItem());
++    if (((unsigned char)(reinterpret_cast<CThing*>(seat)->GetStateFlags() >> 16) & 1) || ((unsigned char)(reinterpret_cast<CThing*>(seat)->GetStateFlags() >> 17) & 1)) {
+         CTCUserActionPointBase* actionPoint;
+-        if (seat->GetInterfaceConst(0x2d, &actionPoint) && !actionPoint->IsActionPointFree())
++        if (reinterpret_cast<CThing*>(seat)->GetInterfaceConst(0x2d, &actionPoint) && !actionPoint->IsActionPointFree())
+             m_pSeats->push_back(seat);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/STLvector_operator_00a5e4d0.cpp b/rebuild/src/compiled/00/a5/STLvector_operator_00a5e4d0.cpp
+index c542893c26..5dc3bdab73 100644
+--- a/rebuild/src/compiled/00/a5/STLvector_operator_00a5e4d0.cpp
++++ b/rebuild/src/compiled/00/a5/STLvector_operator_00a5e4d0.cpp
+@@ -1,107 +1,22 @@
+-// std::vector::operator=(const vector& x) -- STLport vector assignment for an 8-byte trivially-copyable element (SElement8, descriptive): reallocate-and-copy when x outgrows the capacity, else copy over the live prefix and copy-construct any tail; the finish pointer set to start + x.size()
+-// Leaf: ??4?$vector@
++// std::vector::operator=(const vector& x) -- STLport vector assignment for vector<CVertexStreamFormat::CDataElement>, 8-byte elements: reallocate-and-copy when x outgrows the capacity, else copy over the live prefix and copy-construct any tail; the finish pointer set to start + x.size()
++// Leaf: ??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5E4D0, 198 bytes, `ret 4`.
+ // Callers: 0x00A5E618 (a CArray<> operator= wrapper @ 0x00A5E610) and the implicit copy assignments @ 0x00A5E730 /
+ //   0x00A5E790 / 0x00A5E830 of three classes holding such an array. Callees: vector::_M_allocate_and_copy @ 0x00A5DEE0,
+ //   free @ 0x00BFEA14 (_M_clear's deallocate), __copy_ptrs(first, last, result, __false_type) @ 0x00A5DF30 and
+ //   __uninitialized_copy(first, last, result, __false_type) @ 0x00A5DDE0 (both out of line, __fastcall: first ecx,
+ //   last edx, then the result and the tag reference on the stack).
+-// Label: the manifest's `StdVector_Assign_PairFloatEnum_v2` is propagated from an Ego_r Dinkumware body; the retail element
+-//   type is not named by any table (an 8-byte struct copied as two dwords). STLport 4.6 `vector::operator=`.
++// Label: the manifest's `StdVector_Assign_PairFloatEnum_v2` is propagated from an Ego_r Dinkumware body; the element is
++//   CVertexStreamFormat::CDataElement {Register, DataType} (Ego_r.pdb): callees 0x00A5DEE0 / 0x00A5DF30 are landed for it, and 0x00A5E830 copies
++//   CVertexShaderInput::CStreamInfo, whose StreamFormat.DataElements it assigns. STLport 4.6 `vector::operator=`.
+ // Shape: the __false_type tag (user ctor: no store) is homed in x's dead argument slot (x lives in ebp).
+-#include <stddef.h>
+-
+-extern "C" void __cdecl free(void* p);          // 0x00BFEA14
+-
+-struct SElement8 {                              // 8 bytes, copied memberwise as two dwords
+-    long m_00;
+-    long m_04;
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() {} };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() {}
+-    void deallocate(_Tp* __p, size_t) { if (__p) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }
+-
+-template <class _InputIter, class _OutputIter>
+-_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&);   // 0x00A5DF30
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+-                                             const __false_type&);                                               // 0x00A5DDE0
+-
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                                  // +0x00
+-    _Tp* _M_finish;                                                 // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;         // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef const _Tp* const_pointer;
+-    typedef size_t size_type;
+-    typedef __false_type _TrivialAss;
+-    typedef __false_type _IsPODType;
+-
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+-    protected:
+-    template <class _ForwardIterator>
+-    pointer _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last);   // 0x00A5DEE0
+-    public:
+-    protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    public:
+-    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);
+-};
+-
+-template <class _Tp, class _Alloc>
+-vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
+-{
+-    if (&__x != this) {
+-        const size_type __xlen = __x.size();
+-        if (__xlen > capacity()) {
+-            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
+-            _M_clear();
+-            this->_M_start = __tmp;
+-            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
+-        }
+-        else if (size() >= __xlen) {
+-            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0,
+-                                      (pointer)this->_M_start, _TrivialAss());
+-            _Destroy(__i, this->_M_finish);
+-        }
+-        else {
+-            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start,
+-                        _TrivialAss());
+-            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0, this->_M_finish,
+-                                 _IsPODType());
+-        }
+-        this->_M_finish = this->_M_start + __xlen;
+-    }
+-    return *this;
+-}
+-
+-template class vector<SElement8>;
+-
+-}   // namespace std
+\ No newline at end of file
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CVertexStreamFormat.h"
++
++typedef CVertexStreamFormat::CDataElement Element;
++template std::vector<Element>& std::vector<Element>::operator=(const std::vector<Element>&);
+diff --git a/rebuild/src/compiled/00/a5/global_UninitCopySElement800a5dde0_00a5dde0.cpp b/rebuild/src/compiled/00/a5/global_UninitCopySElement800a5dde0_00a5dde0.cpp
+index ccbdb64976..ce3c55b3ae 100644
+--- a/rebuild/src/compiled/00/a5/global_UninitCopySElement800a5dde0_00a5dde0.cpp
++++ b/rebuild/src/compiled/00/a5/global_UninitCopySElement800a5dde0_00a5dde0.cpp
+@@ -1,28 +1,15 @@
+-// __uninitialized_copy<SElement8*> -- placement-copy [first, last) to dest (8-byte POD elements), return the advanced dest
++// std::__uninitialized_copy(const CVertexStreamFormat::CDataElement* first, const CDataElement* last, CDataElement* result, const __false_type&) -- placement-copy [first, last) to result (8-byte elements), return the advanced result
++// Leaf: ??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5DDE0, oracle length 44 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  cmp ecx,edx ; mov eax,[dest] ; je E ; push esi ; L: test eax,eax ; je S ; (copy 8 bytes) ; S: add ecx,0x8 ; add eax,0x8 ; cmp ecx,edx ; jne L ; pop esi ; E: ret 8
+ // STLport 4.6 `__uninitialized_copy(first, last, result, const __false_type&)` (`__fastcall`: first in ecx, last in
+-// edx, dest and the tag reference on the stack -- the `ret 8`; the tag is never read) for 8-byte trivially-copyable
+-// elements: each element is copied in place under the placement-new null test (`_Construct`) and the advanced
+-// destination is returned. Only caller: the STLport vector<8-byte element>::operator= 0x00A5E4D0 (agent420: it pushes
+-// x's dead argument slot as the __false_type reference). The element type is not named by any table (SElement8 is
+-// descriptive). One of 14 bodies of this shape.
+-#include <new>
++// edx, dest and the tag reference on the stack -- the `ret 8`; the tag is never read): each element is copied in place under the
++// placement-new null test (`_Construct`) and the advanced destination is returned. Only caller: vector<CVertexStreamFormat::CDataElement>::
++// operator= 0x00A5E4D0, whose other callees 0x00A5DEE0 / 0x00A5DF30 are landed for this element (Ego_r.pdb: Register, DataType).
++// Was the descriptive UninitCopy_SElement8_00a5dde0. One of 14 bodies of this shape.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CVertexStreamFormat.h"
+ 
+-struct SElement8 {                        // dword members: the copy is memberwise (a byte array copies through pointer registers)
+-    long m_00;
+-    long m_04;
+-};
+-
+-struct __false_type { };
+-
+-SElement8* __fastcall UninitCopy_SElement8_00a5dde0(SElement8* first, SElement8* last, SElement8* dest, const __false_type&)
+-{
+-    SElement8* d = dest;
+-    for (; first != last; ++first, ++d)
+-        new (d) SElement8(*first);
+-    return d;
+-}
+\ No newline at end of file
++typedef CVertexStreamFormat::CDataElement Element;
++template Element* __fastcall std::__uninitialized_copy<const Element*, Element*>(const Element*, const Element*, Element*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a5/std_copyCVertexShaderInputCStreamInfoconstCVertexShaderInputCStreamInfoint_00a5e830.cpp b/rebuild/src/compiled/00/a5/std_copyCVertexShaderInputCStreamInfoconstCVertexShaderInputCStreamInfoint_00a5e830.cpp
+index 1fbf09a781..0a250caf00 100644
+--- a/rebuild/src/compiled/00/a5/std_copyCVertexShaderInputCStreamInfoconstCVertexShaderInputCStreamInfoint_00a5e830.cpp
++++ b/rebuild/src/compiled/00/a5/std_copyCVertexShaderInputCStreamInfoconstCVertexShaderInputCStreamInfoint_00a5e830.cpp
+@@ -1,28 +1,11 @@
+ // std::__copy(CVertexShaderInput::CStreamInfo const* first, CVertexShaderInput::CStreamInfo const* last, CVertexShaderInput::CStreamInfo* result, std::random_access_iterator_tag const&, int*) -- STLport 4.6 _algobase.h: random-access counted forward copy `for (n = last - first; n > 0; --n) *result++ = *first++`, return the advanced result
+ // Leaf: ??$__copy@PBVCStreamInfo@CVertexShaderInput@@PAV12@H@std@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+-// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5E830, 75 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 0xc`.
+ // Identity: caller 00a5e9c0 std::vector<CVertexShaderInput::CStreamInfo, std::allocator<CVertexShaderInput::CStreamInfo>>::operator=; caller 00a5e9c0 std::vector<CVertexShaderInput::CStreamInfo, std::allocator<CVertexShaderInput::CStreamInfo>>::operator=; binder ??$__copy@PBVCStreamInfo@CVertexShaderInput@@PAV12@H@std@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+ // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over CVertexShaderInput::CStreamInfo.
++// The element assignment expands to StreamIndex and vector<CVertexStreamFormat::CDataElement>::operator= 0x00A5E4D0 (StreamFormat.DataElements, +8).
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_D3DVERTEXELEMENT9
+ #include "stlport/fable_containers.h"
+-struct SVector {                             // 12-byte STL vector (first, last, end of storage)
+-    void* m_pFirst;                          // +0x00
+-    void* m_pLast;                           // +0x04
+-    void* m_pEnd;                            // +0x08
+-    SVector& operator=(const SVector& other);              // 0x00A5E4D0
+-};
+-
+-class CVectorHolder {                        // 0x10 bytes
+-public:
+-    virtual void v00();                      // +0x00 vtable
+-    SVector Items;                           // +0x04
+-};
+-class CVertexShaderInput {
+-public:
+-class CStreamInfo {
+-public:               // 0x14 bytes
+-    long          first;                     // +0x00
+-    CVectorHolder second;                    // +0x04
+-};
+-};
++#include "engine/CVertexShaderInput.h"
+ template CVertexShaderInput::CStreamInfo* std::__copy<CVertexShaderInput::CStreamInfo const*,CVertexShaderInput::CStreamInfo*,int >(CVertexShaderInput::CStreamInfo const*, CVertexShaderInput::CStreamInfo const*, CVertexShaderInput::CStreamInfo*, std::random_access_iterator_tag const&, int*);
+diff --git a/rebuild/src/compiled/00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0.cpp b/rebuild/src/compiled/00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0.cpp
+index ca3722e0c0..be521addb5 100644
+--- a/rebuild/src/compiled/00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0.cpp
++++ b/rebuild/src/compiled/00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0.cpp
+@@ -1,39 +1,10 @@
+-// CRetailVector_CElement12_00a87090::push_back(const CElement12_00a87090*) -- placement-copy at `last` when there is room (12-byte elements, copy ctor @ 0x00A87090), else InsertGrow @ 0x00F3F890
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F3FAA0, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement12_00a87090::CElement12_00a87090(const CElement12_00a87090&) ; S: add dword ptr [esi+4],0xc ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 12-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x00A87090 and `last` advances; when full, the reallocating
+-// insert @ 0x00F3F890 is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 11 bodies.
+-#include <new>
+-
+-struct CElement12_00a87090 {
+-    unsigned char _body[0xc];
+-    CElement12_00a87090(const CElement12_00a87090& other);           // 0x00A87090
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement12_00a87090 {
+-    CElement12_00a87090* first;
+-    CElement12_00a87090* last;
+-    CElement12_00a87090* end;
+-    void InsertGrow(CElement12_00a87090* where, const CElement12_00a87090& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00F3F890
+-    void PushBack_CElement12_00a87090_00f3faa0(const CElement12_00a87090& value);
+-};
+-
+-void CRetailVector_CElement12_00a87090::PushBack_CElement12_00a87090_00f3faa0(const CElement12_00a87090& value)
+-{
+-    if (last != end) {
+-        new (last) CElement12_00a87090(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<CArray<unsigned short> >::push_back(const CArray<unsigned short>& x) -- STLport 4.6: copy in place, or grow by one
++// Leaf: ?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00F3FAA0, 59 bytes, thiscall, `ret 4`.
++// Identity: the growth callee 0x00F3F890 is landed as _M_insert_overflow of this vector, and the element copy is vector<unsigned short>'s 0x00A87090.
++//   Was a stand-in on a 12-byte record. The empty __false_type temporary lives in the dead argument slot.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#include "engine/CArray.h"
++
++template void std::vector<CArray<unsigned short> >::push_back(const CArray<unsigned short>&);
+diff --git a/rebuild/src/compiled/00/f3/stdvectorCArrayunsignedshort_Mfillinsert_00f3f960.cpp b/rebuild/src/compiled/00/f3/stdvectorCArrayunsignedshort_Mfillinsert_00f3f960.cpp
+index b467e5a211..26e224086a 100644
+--- a/rebuild/src/compiled/00/f3/stdvectorCArrayunsignedshort_Mfillinsert_00f3f960.cpp
++++ b/rebuild/src/compiled/00/f3/stdvectorCArrayunsignedshort_Mfillinsert_00f3f960.cpp
+@@ -28,5 +28,5 @@ template<class I,class T>NOINLINE void __fastcall fill(I first,I last,const T& x
+ template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:typedef unsigned int size_type;vector(){this->_M_start=this->_M_finish=this->_M_end_of_storage._M_data=0;}vector(const vector&);vector& operator=(const vector&);FABLE_FORCEINLINE ~vector(){for(T* p=this->_M_start;p!=this->_M_finish;++p)p->~T();if(this->_M_start)free(this->_M_start);}void _M_fill_insert(T*,size_type,const T&);protected:NOINLINE void _M_insert_overflow(T*,const T&,const __false_type&,size_type,bool=false);};
+ template<class T,class A>void vector<T,A>::_M_fill_insert(T* position,size_type n,const T& value){if(n!=0){if((size_type)(this->_M_end_of_storage._M_data-this->_M_finish)>=n){T copy=value;const size_type elemsAfter=(size_type)(this->_M_finish-position);T* oldFinish=this->_M_finish;if(elemsAfter>n){__uninitialized_copy(this->_M_finish-n,this->_M_finish,this->_M_finish,__false_type());this->_M_finish+=n;__copy_backward(position,oldFinish-n,oldFinish,random_access_iterator_tag(),(int*)0);fill(position,position+n,copy);}else{__uninitialized_fill_n(this->_M_finish,n-elemsAfter,copy,__false_type());this->_M_finish+=n-elemsAfter;__uninitialized_copy(position,oldFinish,this->_M_finish,__false_type());this->_M_finish+=elemsAfter;fill(position,oldFinish,copy);}}else _M_insert_overflow(position,value,__false_type(),n,false);}}
+ }
+-template<class T>class CArray:public std::vector<T>{};template<>class CArray<unsigned short>:public std::vector<unsigned short>{public:CArray(){}CArray(const CArray&);};
++template<class T>class CArray:public std::vector<T>{public:CArray(){}CArray(const CArray& other):std::vector<T>(other){}};
+ template void std::vector<CArray<unsigned short> >::_M_fill_insert(CArray<unsigned short>*,unsigned int,const CArray<unsigned short>&);
+\ No newline at end of file
+diff --git a/rebuild/tests/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40_test.cpp b/rebuild/tests/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40_test.cpp
+index e9f97139a1..bd87c3a62a 100644
+--- a/rebuild/tests/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40_test.cpp
++++ b/rebuild/tests/00/56/std_makepairunsignedlongCAnimationEntry_0056cb40_test.cpp
+@@ -1,16 +1,18 @@
+-// Behaviour test for 0056cb40: std::make_pair<unsigned long,CAnimationEntry>(const unsigned long&, const CAnimationEntry&)
+-// -- returns a pair holding the key and a copy of the animation entry (made through its copy constructor).
++// Behaviour test for 0056cb40: std::make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>(CMenuEntry* const&, const CBoast&)
++// -- returns a pair holding the key and a copy of the boast (made through its copy constructor).
++// The two model types stand for the shared classes; the record copies the four words the pair must carry.
+ #include <cstdio>
+ 
+ static int g_copies = 0;
+-class CAnimationEntry { public:
+-    long  BankIndex;
+-    void* AnimName;
+-    void* GroupName;
+-    void* Components;
+-    CAnimationEntry(long bank) : BankIndex(bank), AnimName(0), GroupName(0), Components(0) { }
+-    CAnimationEntry(const CAnimationEntry& other)
+-        : BankIndex(other.BankIndex), AnimName(other.AnimName), GroupName(other.GroupName), Components(other.Components)
++class SMenuEntryModel { public: long id; };
++class SBoastModel { public:
++    long  ID;
++    long  Cost;
++    long  Reward;
++    void* ScriptName;
++    SBoastModel(long id) : ID(id), Cost(0), Reward(0), ScriptName(0) { }
++    SBoastModel(const SBoastModel& other)
++        : ID(other.ID), Cost(other.Cost), Reward(other.Reward), ScriptName(other.ScriptName)
+     {
+         ++g_copies;
+     }
+@@ -27,12 +29,14 @@ template <class T1, class T2> inline SPair<T1, T2> make_pair_model(const T1& x,
+ 
+ int main()
+ {
+-    CAnimationEntry anim(12);
++    SBoastModel boast(12);
+     static int marker;
+-    anim.AnimName = &marker;
+-    unsigned long key = 0xDEADBEEFUL;
+-    SPair<unsigned long, CAnimationEntry> entry = make_pair_model(key, anim);
+-    if (entry.first != 0xDEADBEEFUL || entry.second.BankIndex != 12 || entry.second.AnimName != &marker || g_copies < 1) {
++    static SMenuEntryModel menu;
++    boast.Reward = 500;
++    boast.ScriptName = &marker;
++    SMenuEntryModel* key = &menu;
++    SPair<SMenuEntryModel*, SBoastModel> entry = make_pair_model(key, boast);
++    if (entry.first != &menu || entry.second.ID != 12 || entry.second.Reward != 500 || entry.second.ScriptName != &marker || g_copies < 1) {
+         std::printf("0056cb40_TEST FAIL\n");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0_test.cpp b/rebuild/tests/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0_test.cpp
+index 17dbd47856..e5c79c327e 100644
+--- a/rebuild/tests/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0_test.cpp
++++ b/rebuild/tests/00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 007f50b0: body copied from src/007f50b0.cpp (CTCSoundAtmosphereVillage::vfunc_6 = OnInitialActivate), callees stubbed.
++// Behaviour test for 007f50b0: body copied from src/007f50b0.cpp (CTCSoundAtmosphereVillage::OnInitialActivate), callees stubbed.
+ #include "fable_compiler.h"
+ #include <cstdio>
+ #include <cstring>
+@@ -104,12 +104,11 @@ public:
+ };
+ static int g_baseActivate = 0;
+ struct CTCSoundAtmosphere {
+-    void* __vfptr;
+     CThing* ParentThing;
+     unsigned char _base08[4];
+     float TimeUntilNextUpdate;
+     void* PDef;
+-    void OnInitialActivate() { ++g_baseActivate; }
++    virtual void OnInitialActivate() { ++g_baseActivate; }
+ };
+ struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
+     long NumLivingSpaces;
+@@ -121,9 +120,9 @@ struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
+             village = (CTCVillage*)ParentThing->GetTC(0x22);
+         return village;
+     }
+-    void vfunc_6();
++    virtual void OnInitialActivate();
+ };
+-void CTCSoundAtmosphereVillage::vfunc_6()
++void CTCSoundAtmosphereVillage::OnInitialActivate()
+ {
+     CTCSoundAtmosphere::OnInitialActivate();
+     CTCVillage* village = GetVillage();
+@@ -146,15 +145,15 @@ int main()
+     village.VillageBuildings.head = &head; head.next = &n[0]; n[0].next = &n[1]; n[1].next = &n[2]; n[2].next = &head;
+     n[0].value.m_pItem = &bA; n[1].value.m_pItem = &bNone; n[2].value.m_pItem = &bB;
+     CTCSoundAtmosphereVillage tc; memset(&tc, 0, sizeof(tc)); tc.ParentThing = &thing; tc.NumLivingSpaces = 99;
+-    tc.vfunc_6();
++    tc.OnInitialActivate();
+     CHECK(g_baseActivate == 1); CHECK(g_getDef == 3); CHECK(tc.NumLivingSpaces == 7);
+     CHECK(defA.m_count == 1 && defB.m_count == 1); CHECK(g_destroyed == 0);
+     // a def held only by the temporary is destroyed when it is released
+     defA.m_count = 0; g_getDef = 0; head.next = &n[0]; n[0].next = &head;
+-    tc.vfunc_6();
++    tc.OnInitialActivate();
+     CHECK(tc.NumLivingSpaces == 3); CHECK(g_destroyed == 1); CHECK(g_baseActivate == 2);
+     // empty village
+-    head.next = &head; tc.vfunc_6(); CHECK(tc.NumLivingSpaces == 0);
++    head.next = &head; tc.OnInitialActivate(); CHECK(tc.NumLivingSpaces == 0);
+     if (fails == 0) printf("007f50b0_TEST PASS\n"); else printf("007f50b0_TEST FAIL\n");
+     return fails;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150_test.cpp b/rebuild/tests/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150_test.cpp
+index 9fd3aa6950..b18ea37d40 100644
+--- a/rebuild/tests/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150_test.cpp
++++ b/rebuild/tests/00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150_test.cpp
+@@ -1,54 +1,24 @@
+ #include <cstdio>
+-
+-static int g_seq = 0;
+-static int g_order[3] = { 0, 0, 0 };
+-
+-class CCharString { public:
+-    char* buf;
+-    int   a;
+-    int   b;
+-    ~CCharString() { g_order[g_seq++] = 3; } // 0x99a2e0
+-};
+-struct SubB {
+-    char* p;
+-    int   q;
+-    ~SubB() { g_order[g_seq++] = 2; } // 0x99eae0
+-};
+-struct SubA {
+-    char* p;
+-    int   q;
+-    int   r;
+-    ~SubA() { g_order[g_seq++] = 1; } // 0xa01c10
+-};
+-struct Pair {
+-    CCharString first;
+-    SubB        b;
+-    SubA        a;
+-};
+-
+-void __fastcall _Dest_val_CSymbolInfo___(Pair* _Ptr, int)
+-{
+-    _Ptr->a.~SubA();
+-    _Ptr->b.~SubB();
+-    _Ptr->first.~CCharString();
+-}
+-
++// CAIStateGroup_Gaze::~CAIStateGroup_Gaze() (retail 0x00918150): the implicit destructor -- GazeMarker +0x14, then the base chain
++//   (~CAIStateGroupBase: Name +0x0C, then ~CBaseClass). Self-contained, the form of the 0x008FD544 test: the classes have implicit destructors.
++static long g_seq[16]; static int g_n = 0; static char* g_base = 0;
++static void Note(void* p) { if (g_n < 16) g_seq[g_n] = (long)((char*)p - g_base); g_n++; }
++class SBaseModel { public: virtual ~SBaseModel(); };
++class SNameModel { public: ~SNameModel(); void* PString; };
++class SPointerModel { public: virtual ~SPointerModel(); void* PData; };
++class SBrainModel;
++class SStateGroupBaseModel : public SBaseModel { public: SBrainModel* PBrain; long ScriptAIPriority; SNameModel Name; bool Terminated; unsigned char Priority; bool Enabled; };
++SBaseModel::~SBaseModel() { Note(this); }
++SNameModel::~SNameModel() { Note(this); }
++SPointerModel::~SPointerModel() { Note(this); }
++class SGazeModel : public SStateGroupBaseModel { public: SPointerModel GazeMarker; };
+ int main()
+ {
+-    // raw storage so we don't double-destroy
+-    char storage[sizeof(Pair)];
+-    Pair* p = (Pair*)storage;
+-    p->first.buf = 0; p->first.a = 0; p->first.b = 0;
+-    p->b.p = 0; p->b.q = 0;
+-    p->a.p = 0; p->a.q = 0; p->a.r = 0;
+-
+-    _Dest_val_CSymbolInfo___(p, 0);
+-
+-    // Expect reverse-member order: SubA(1), SubB(2), CCharString(3)
+-    if (g_seq == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3) {
+-        printf("DESTVAL_ORDER_OK\n");
+-        return 0;
+-    }
+-    printf("DESTVAL_ORDER_BAD seq=%d %d %d %d\n", g_seq, g_order[0], g_order[1], g_order[2]);
+-    return 1;
+-}
+\ No newline at end of file
++    void* buf[0x60] = {(void*)0x1234};
++    g_base = (char*)buf;
++    ((SGazeModel*)buf)->SGazeModel::~SGazeModel();
++    static const long want[] = {0x14, 0xc, 0x0};
++    if (g_n != 3) { std::printf("BAD_COUNT %d\n", g_n); return 1; }
++    for (int i = 0; i < 3; i++) if (g_seq[i] != want[i]) { std::printf("BAD_ORDER %d %ld\n", i, g_seq[i]); return 1; }
++    std::printf("DESTVAL_ORDER_OK\n"); return 0;
++}
+diff --git a/rebuild/tests/00/a5/global_UninitCopySElement800a5dde0_00a5dde0_test.cpp b/rebuild/tests/00/a5/global_UninitCopySElement800a5dde0_00a5dde0_test.cpp
+index 46f0fab8c4..eb6634c297 100644
+--- a/rebuild/tests/00/a5/global_UninitCopySElement800a5dde0_00a5dde0_test.cpp
++++ b/rebuild/tests/00/a5/global_UninitCopySElement800a5dde0_00a5dde0_test.cpp
+@@ -1,17 +1,20 @@
+-// Link test for 0x00A5DDE0: the source object's __uninitialized_copy (first, last, dest, const __false_type&) copies
+-// 8-byte elements in place and returns the advanced destination.
++// Link test for 0x00A5DDE0: the source object's std::__uninitialized_copy (first, last, result, const __false_type&) copies
++// 8-byte vertex stream elements in place and returns the advanced destination.
+ #include <cstdio>
+-struct SElement8 { long m_00; long m_04; };
+-struct __false_type { };
+-SElement8* __fastcall UninitCopy_SElement8_00a5dde0(SElement8* first, SElement8* last, SElement8* dest, const __false_type&);
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL      // declared only: the call goes to the row's object
++#include "stlport/fable_containers.h"
++#include "engine/CVertexStreamFormat.h"
++typedef CVertexStreamFormat::CDataElement Element;
+ int main()
+ {
+-    SElement8 src[3] = { { 1, 2 }, { 3, 4 }, { 5, 6 } };
+-    SElement8 dst[3] = { { 0, 0 }, { 0, 0 }, { 9, 9 } };
+-    __false_type tag;
+-    SElement8* e = UninitCopy_SElement8_00a5dde0(src, src + 2, dst, tag);
+-    int ok = e == dst + 2 && dst[0].m_00 == 1 && dst[0].m_04 == 2 && dst[1].m_00 == 3 && dst[1].m_04 == 4 && dst[2].m_00 == 9;
+-    ok = ok && UninitCopy_SElement8_00a5dde0(src, src, dst + 1, tag) == dst + 1;
++    Element src[3] = { Element(1, VERTEX_STREAM_DATA_TYPE_FLOAT3), Element(3, VERTEX_STREAM_DATA_TYPE_D3DCOLOR), Element(5, VERTEX_STREAM_DATA_TYPE_SHORT4) };
++    Element dst[3] = { Element(0, VERTEX_STREAM_DATA_TYPE_FLOAT1), Element(0, VERTEX_STREAM_DATA_TYPE_FLOAT1), Element(9, VERTEX_STREAM_DATA_TYPE_SHORT2) };
++    std::__false_type tag;
++    Element* e = std::__uninitialized_copy((const Element*)src, (const Element*)src + 2, (Element*)dst, tag);
++    int ok = e == dst + 2 && dst[0].Register == 1 && dst[0].DataType == VERTEX_STREAM_DATA_TYPE_FLOAT3 && dst[1].Register == 3
++        && dst[1].DataType == VERTEX_STREAM_DATA_TYPE_D3DCOLOR && dst[2].Register == 9 && dst[2].DataType == VERTEX_STREAM_DATA_TYPE_SHORT2;
++    ok = ok && std::__uninitialized_copy((const Element*)src, (const Element*)src, (Element*)dst + 1, tag) == dst + 1;
+     if (!ok) { std::printf("00a5dde0_TEST FAIL\n"); return 1; }
+     std::printf("00a5dde0_TEST PASS\n");
+     return 0;

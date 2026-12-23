@@ -78,7 +78,7 @@ for p in paths:
     if o not in G["covers"] or taken and use:
         continue
     K.TAKEN.clear()
-    n, out = K.callers(o)
+    n, out, _ = K.callers(o)
     good = [k for k, v in K.TAKEN.items() if v and k[0] == o and k[1] not in G["private"] and k[1] in G["defined"] and k[1] != (x or (0, 0))[1] and
             not any(l[4] == k[1] for l in table(work + "/first", "callers"))]
     if good and not taken:

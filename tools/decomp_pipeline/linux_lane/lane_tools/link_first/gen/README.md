@@ -41,7 +41,10 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
 | `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
 | `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
+| `exe_size.py` | what the exe consists of: landed rows, private copies, other copies, data, each split into reached and not reached |
+| `gap_words.py` | the words between the variables of data.obj that are zero in the build and look like an address in retail: what they belong to, and whether reached code uses it |
 | `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
+| `test_lists.py` | `gap_words.py` and `exe_size.py` on cases whose answer is known |
 | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
 | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
 | `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |

@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+0056cb40	std	make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>	make_pair<unsigned long,CAnimationEntry>	std
+0080e5d0	_global	ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>	ForEachIf<std::_Vector_iterator<std::_Vector_val<CThing*,std::allocator<CThing*>_>_>,_anon_41ACE303::ForEachIf<std::_Vector_iterator<std::_Vector_val<CThing*,std::allocator<CThing*>_>_>,_anon_41ACE303::CThingFilter_IsThrownByExplosion,CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>	_global
+00918150	CAIStateGroup_Gaze	~CAIStateGroup_Gaze	Dtor_SharedBaseOf3_00918150	_global
+00a5dde0	std	__uninitialized_copy	UninitCopy_SElement8_00a5dde0	_global
+00a5e4d0	std::vector<CVertexStreamFormat::CDataElement>	operator=	operator=	std::vector
+00f3faa0	std::vector<CArray<unsigned short> >	push_back	PushBack_CElement12_00a87090_00f3faa0	_global
