@@ -1,0 +1,2 @@
+start	length	name	evidence
+00c2e0a0	19	CSubEventName::CSubEventName	B_SUBEVENT_1: starts after padding at a 16-byte boundary and ends with ret 4 before padding; gap line of rebuild/manifest/manifest-gaps.tsv
