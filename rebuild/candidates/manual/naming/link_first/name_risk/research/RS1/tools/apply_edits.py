@@ -2,7 +2,7 @@
 """apply_edits.py [--check] [--names-later] GROUP|ADDRESS ... : applies the patches of this folder to the checkout you stand in (repo root). Stands alone: needs only this folder and git.
   G00_HEADERS             the three new shared headers (before every RESLOT group)
   G01_RESLOT_01 ...       all rows of a group; or single row addresses; `list` prints the groups
-A row is left alone, with the reason, when its file is no longer the one the patch was made from, when the headers it needs are missing, or when a function that its class table now names still
+A row whose file changed since the proof is patched when the patch still fits, and named. A row is left alone, with the reason, when the patch does not fit, when the headers it needs are missing, or when a function that its class table now names still
 has the old name in the checkout (PROVEN.tsv names_first; --names-later applies it anyway, for a kit that respells those rows too). --check changes nothing. Exit 1 when a row was left alone."""
 import csv, glob, hashlib, os, re, subprocess, sys
 ME = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); args = [a for a in sys.argv[1:] if not a.startswith('--')]; opt = set(sys.argv[1:]) - set(args)
@@ -25,14 +25,16 @@ def main():
     for o in rows:
         t = open(P[o], 'rb').read().decode('latin-1'); p = re.search(r'^--- a/(.*)$', t, re.M).group(1).strip(); pre = re.search(r'^index ([0-9a-f]+)\.\.', t, re.M).group(1); why = ''
         if not os.path.exists(p): why = 'no file ' + p
-        elif not blob(open(p, 'rb').read()).startswith(pre): why = 'the file is not the one the patch was made from'
         elif re.search(r'^\+#include "engine/(fable_slot_types|\w+Slots)\.h"', t, re.M) and not os.path.exists('rebuild/include/engine/fable_slot_types.h') and '--check' not in opt: why = 'apply G00_HEADERS first'
         elif '--names-later' not in opt:
             old = [x for x in first.get(o, []) if x in nm and os.path.exists(nm[x]['file_or_row']) and nm[x]['old'].split('@')[0] in open(nm[x]['file_or_row'], encoding='utf-8', errors='replace').read() and nm[x]['new'] not in open(nm[x]['file_or_row'], encoding='utf-8', errors='replace').read()]
             if old: why = 'names first: ' + ' '.join(old)
+        moved = os.path.exists(p) and not blob(open(p, 'rb').read()).startswith(pre)
         if not why:
             r = ap(P[o]); why = r.stderr.strip().splitlines()[-1] if r.returncode else ''
         if why: print(o, 'left alone:', why); bad += 1
-        else: n += 1
+        else:
+            n += 1
+            if moved: print(o, 'applied to a file that changed since the proof: build and step6.sh judge it anew')
     print(n, 'rows', 'would apply' if '--check' in opt else 'applied', '-', bad, 'left alone'); return bool(bad)
 if __name__ == '__main__': sys.exit(main())

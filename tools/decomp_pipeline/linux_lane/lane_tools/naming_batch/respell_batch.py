@@ -38,6 +38,11 @@ KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, sid
                                                      leafeq-equal; pk_all gains no NEQ on either. Home and thin row prove or revert together.
                                                      The kit's NOHOME_BOOK.tsv books each home's ??_G copy at the ??_G row's address (addr: shape).
 --pickany: rule 4 (owner 2026-12-18): a pick-any copy against a strong home may also become a declaration (off by default).
+--model MODEL.tsv (optional; class tables of the script classes, 2026-12-23): rows (first column) whose edit changes only what a local class
+                                                     declares (the slots of its class table). Nothing is respelt in them, so there is no pair; the unchanged self
+                                                     is proven like any other: objeq, or leafeq with the self as its own pair (LEAFEQ.tsv takes the line). A row
+                                                     outside the file is reverted as before. The build does NOT judge the tables: vtgate2 / vtbetter do (gate step
+                                                     6), so run them before the hand-over. The file may name rows this build does not change.
 --pk-debt PKD.tsv (optional; coordinator ruling 2026-12-18, EXTRA_RULES "unreferenced pick-any debt copy", P3_CTS_1): lines `address symbol
 emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused only when (a) nothing refers to it but its own `.debug$F` /
 associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
@@ -439,6 +444,8 @@ def build(a):
     ssl_ = self_lines(); pl_ = planned(rows, L, hand, P_, ssl_, ent, fun_); stop_stale(rows, pl_[0], pl_[1], ent)
     nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
     num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
+    model, merr = read_model(a.model) if a.model else (set(), '')
+    if merr: sys.exit('--model: ' + merr)
     if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
     tgt_of = collections.defaultdict(set); wit = {}
@@ -754,7 +761,7 @@ def build(a):
             if not P_.get(o + '#self') and new == _lf: ln['fs'] = 'y'   # the parent's own name in a funclet row: the self of the leafeq proof only, no self line
             mp.append((old, new, ln)); seen.add((old, new))
         if o in fun_: mp = unwind_self(o, P_.get(o + '#self') or ssl_.get(o), selfs, ent, hs, ns, mp)
-        if not mp and o not in eqd and o not in num: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+        if not mp and not pairless(o, eqd, num, model): revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
         # 4. second-target refusal and one-target X
         bad = ''
         for x, p, ln in mp:
@@ -796,7 +803,7 @@ def build(a):
         elif r.returncode != 0:
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
             if selfm is None: selfm, calls = leafeq_plan(mp, _hs)   # a funclet row without a self line
-            if o in num: selfm, calls = leafeq_plan(mp, _hs, True)   # the unchanged self needs no pair
+            if o in num or o in model: selfm, calls = leafeq_plan(mp, _hs, True)   # the unchanged self needs no pair
             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
@@ -1247,6 +1254,19 @@ def leafeq_plan(mp, hs, alone=False):
     if not selfm and (calls or alone) and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
     return (selfm[0] if len(selfm) == 1 else None), calls
 
+def read_model(p):
+    """--model lines (first column the row address, a header line and further columns allowed): ({address}, error)"""
+    out = set()
+    for i, l in enumerate(open(p, encoding='utf-8').read().splitlines()):
+        a_ = l.split('\t')[0].strip().lower().replace('0x', '')
+        if not l.strip() or l.startswith('#') or (i == 0 and a_ in ('row', 'address')): continue
+        if not re.fullmatch(r'[0-9a-f]{8}', a_): return set(), 'line %d: the first column is not an 8-digit address' % (i + 1)
+        out.add(a_)
+    return out, ''
+def pairless(o, eqd, num, model):
+    """may row o be proven although the kit respells nothing in it? A changed header reaches it, NUMBER_SYMBOL.tsv names it, or --model does"""
+    return o in eqd or o in num or o in model
+
 def read_pkd(p):
     """--pk-debt lines (address symbol emitter): ([(address, symbol, emitter)], error)"""
     out = []
@@ -1468,7 +1488,7 @@ def verify_moves(out, tch, selfs, pred):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
     a = ap.parse_args()
     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,

@@ -262,7 +262,7 @@ table	state	rows_with_a_wrong_copy	rows_left	rows	cause
 ??_7CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	auto	2	0		
 ??_7CInvisibleCage@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
 ??_7CInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@6B@	auto	3	0		
-??_7CIsThingAlive@NScript@@6B@	hand	93	6	00ce15e0 00d22880 00e86e60 00ef5cb0 00ef6fe0 00ef87d0	HAND_DTOR_VIEW HAND_PREDICATE
+??_7CIsThingAlive@NScript@@6B@	hand	93	7	00ce15e0 00d22880 00e86e60 00ef5cb0 00ef6fe0 00ef87d0 00efeb60	HAND_DTOR_VIEW HAND_PREDICATE
 ??_7CIsThingConscious@NScript@@6B@	open	10	10	00d1e3e0 00d68810 00dc7100 00dc72a0 00df4610 00df4be0 00e0cff0 00e16a80 00e16c40 00e386e0	OPEN_CONSCIOUS
 ??_7CJames@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
 ??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@	auto	3	0		
@@ -373,7 +373,7 @@ table	state	rows_with_a_wrong_copy	rows_left	rows	cause
 ??_7CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
 ??_7CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@6B@	auto	3	0		
 ??_7CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	auto	2	0		
-??_7CPredicateBase@NScript@@6B@	open	85	14	00ce15e0 00d1e3e0 00d22880 00d68810 00dc7100 00dc72a0 00df4610 00df4be0 00e0cff0 00e16a80 00e16c40 00e86e60 00ef5cb0 00ef87d0	HAND_DTOR_VIEW HAND_PREDICATE OPEN_CONSCIOUS
+??_7CPredicateBase@NScript@@6B@	open	85	15	00ce15e0 00d1e3e0 00d22880 00d68810 00dc7100 00dc72a0 00df4610 00df4be0 00e0cff0 00e16a80 00e16c40 00e86e60 00ef5cb0 00ef87d0 00efeb60	HAND_DTOR_VIEW HAND_PREDICATE OPEN_CONSCIOUS
 ??_7CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
 ??_7CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	4	0		
 ??_7CPrisonKeyDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	auto	3	0		
@@ -478,13 +478,13 @@ table	state	rows_with_a_wrong_copy	rows_left	rows	cause
 ??_7CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@6B@	auto	4	0		
 ??_7CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@6B@	auto	4	0		
 ??_7CScriptBase@@6B@	auto	2	0		
-??_7CScriptConversation@@6B@	auto	1	0		
+??_7CScriptConversation@@6B@	hand	1	1	00717e60	HAND_ENGINE
 ??_7CScriptConversation@NTCScriptedControl@@6B@	hand	1	1	00714d30	HAND_ENGINE
 ??_7CScriptDef@@6B@	hand	1	1	00f28f90	HAND_ENGINE
 ??_7CScriptDefinitionManager@@6B@	open	3	3	00c331a0 00cd3f00 00cd4330	OPEN_TABLE
 ??_7CScriptGameResourceObjectBaseDtor@@6B@	open	21	21	00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00ddd030 00deb000 00df4be0 00e1bc70 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00ef3f00 00efc500 00efeb60 00f14770	HAND_DTOR_VIEW OPEN_CONSCIOUS
 ??_7CScriptGameResourceObjectMovieBase@@6B@	open	22	19	006e7630 00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00deb000 00df4be0 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00efc500	HAND_DTOR_VIEW HAND_ENGINE OPEN_CONSCIOUS
-??_7CScriptGameResourceObjectScriptedThingBase@@6B@	open	102	11	00ce15e0 00d22880 00ddd030 00df4be0 00e1bc70 00e292c0 00e96660 00ef3f00 00efc500 00efeb60 00f14770	HAND_DTOR_VIEW OPEN_CONSCIOUS
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	open	102	12	00ce15e0 00d22880 00ddd030 00df4be0 00e1bc70 00e292c0 00e96660 00ef3f00 00efc500 00efeb60 00f051d0 00f14770	HAND_DTOR_VIEW HAND_VIEW OPEN_CONSCIOUS
 ??_7CScriptModuleBase@NCameraModes@@6B@	hand	11	3	005ed070 005ed150 00854410	HAND_CAMERA
 ??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@	auto	1	0		
 ??_7CScriptModuleDolly@NCameraModes@@6B@	auto	2	0		
