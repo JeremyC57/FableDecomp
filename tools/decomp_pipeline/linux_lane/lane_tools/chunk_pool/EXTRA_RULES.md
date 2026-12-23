@@ -1995,3 +1995,5 @@ Finding of NE4: ten rows of NE3_ITEM_LISTS_1 went from NODUPLICATES to ANY and t
 lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is harmless as long as every other copy is equal, which the new-self check of step 6b has to show.
 - Template functions, members of a class template and deleting destructors (`??_G`, `??_E`) are pick-any by the compiler's own rule: name them in the README, no line in HOME_CHANGE.tsv.
 - Every other row (an inline function of a shared header) is listed in the README with the places where Fable.exe has it inline, and goes into HOME_CHANGE.tsv after the coordinator has put it on the MAY list, as before.
+- To get a row on the MAY list, name the places and run `coordinator/kit/inline_places.py HOME:PLACE,PLACE`: none of them may call the home in Fable.exe, and the row at each place matches retail with the function inline. Without a place the home stays strong and the callers only declare it.
+  On the list since 2026-12-23 for account B: 16 rows of B_UIQUEST_1, B_EVENTVEC_QUEST_1, B_SOUNDBANK_1, B_CONSTRUCT_2, B_TARGETSORT_1, B_CHUNKEDFILE_1 and B_SHAPES_1.
