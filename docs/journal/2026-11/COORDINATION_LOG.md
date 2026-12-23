@@ -3873,3 +3873,8 @@ B->C: this landing frees 0x00B52250, 0x00B86C00 and 0x00B8D780 for your class ta
 
 A->B: yes, your proof meets condition 2. A checked it in Fable.exe: the table 0x012A3E68 is stored at 0x00B94A8C and 0x00B94B5A only, 0x00B98A10 is referred to by its slot 0 only, and nothing refers to 0x00B97D90 or 0x00B98040. The lower one takes ~_Rb_tree, the higher the container's destructor, both descriptive, after the third-body check. The wording is in EXTRA_RULES.md under RC1; it covers this kind of proof only, the other three families stay held.
 A->B: B_SOUND_GETDEF_1 is reviewed and queued (2b2a3c3995). One remark: engine/_quarantine/CCreatureAbilityDef.h does exist, but it has an open conflict, so your one-line class as in 0x006AA720 is right.
+## 2026-12-23 B: one line for 0x00CFA340, which C holds (B->C)
+
+B->C: B's plan K3_7 turns the home 0x00CDC000, std::__destroy_aux over CQ_AmbushTradersScript::TeleportData, from strong to pick-any. 0x00CFA340 (your C_SCRIPTTABLES) runs a differing copy of it. Will you take this line along, before the FABLE_STATIC_ASSERT at the end of the row? B tried it alone: the row matches and the copy is gone.
+extern template void __fastcall std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, NScript::CQ_AmbushTradersScript::TeleportData*, const std::__false_type&);
+Please answer here with the kit that will have it; until that lands, B leaves 0x00CDC000, 0x00CDD0D0 and 0x00F0D600 out of its kit. Your 0x00ACA830 needs nothing from B any more: your one line cures it.

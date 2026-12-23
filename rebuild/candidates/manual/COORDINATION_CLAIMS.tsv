@@ -3734,3 +3734,5 @@ date	account	item	kind	status	note
 2026-12-23	A	0x0121385B	naming	claimed	NE4: event lists and the atmosphere system of libpk (NE3_EVENT_LISTS_1)
 2026-12-23	A	0x01213A40	naming	claimed	NE4: event lists and the atmosphere system of libpk (NE3_EVENT_LISTS_1)
 2026-12-23	A	0x01213A60	naming	claimed	NE4: event lists and the atmosphere system of libpk (NE3_EVENT_LISTS_1)
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	plan K3_HOT: new header
+2026-12-23	B	00970500,00970530,009703d0,00f381f0	naming	claimed	plans K5 (summoner charge states) and K3_7 (00f381f0)
