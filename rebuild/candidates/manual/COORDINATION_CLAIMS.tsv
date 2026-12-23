@@ -3035,3 +3035,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NAnimationEvents_CManager.h	naming	claimed	B_LISTNAMES_1: EVENT_NAMES, one add-only opt-in
 2026-12-23	B	rebuild/include/engine/C3DAnimationStats.h	naming	claimed	B_LISTNAMES_1: GETALLEVENTNAMES, one add-only opt-in
 2026-12-23	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_STRONG_31B, then B_LISTNAMES_1: LIST_ERASE_FORCEINLINE, one add-only opt-in
+2026-12-23	A	005da680	naming	claimed	NE4: the row orders an export that Fable.exe does not have
