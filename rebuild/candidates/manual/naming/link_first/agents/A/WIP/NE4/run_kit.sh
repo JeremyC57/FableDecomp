@@ -7,4 +7,6 @@ nice -n 10 python3 $T/naming_batch/respell_batch.py prep $D/$k.tsv $KITS/$k 2>&1
 git apply $E/edits.patch || { echo "## END apply"; exit 1; }
 nice -n 10 python3 $T/naming_batch/respell_batch.py build $D/$k.tsv $KITS/$k --hand $D/HAND.tsv --headers 2>&1 | tail -8 | cut -c1-420; echo "-- FINDINGS"; cat $KITS/$k/FINDINGS.tsv | head -40; echo "-- builder's EXPECTED_MOVES"; head -20 $KITS/$k/EXPECTED_MOVES.tsv
 for f in DESCRIPTIVE.tsv EXPECTED_MOVES.tsv; do [ -f $E/$f ] && cp $E/$f $KITS/$k/; done; sed "s/Built at BASE/Built at $(git rev-parse --short=10 HEAD)/" $E/README_draft.md > $KITS/$k/README.md; mkdir -p $KITS/$k/logs; cp $D/{$k.tsv,HAND.tsv} $E/edits.patch $KITS/$k/logs/
+[ -f $E/EXTRA_TABLE.tsv ] && cat $E/EXTRA_TABLE.tsv >> $KITS/$k/TABLE_CHANGES.tsv; [ -f $E/VT_ACCEPT.tsv ] && cp $E/VT_ACCEPT.tsv $KITS/$k/; for f in $E/class_table.patch; do [ -f $f ] && cp $f $KITS/$k/; done; [ -f $E/mutants.log ] && cp $E/mutants.log $KITS/$k/logs/
+echo "-- class tables"; bash $KEEP/vtk.sh $k $KITS/$k/_work/obj write
 bash $KEEP/finish.sh $k "$3"

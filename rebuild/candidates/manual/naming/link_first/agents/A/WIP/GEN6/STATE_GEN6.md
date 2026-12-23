@@ -73,3 +73,15 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
 ## 04:25 UTC
 - CODA kit, first full build: tests 85/85, leafeq 39/39. Repaired after it: ??0CCodaListener stood twice (0x00C3CE50 strong, inline copy in 0x00C3DCD0), both units now make the listeners as an array (slot = ??_E 0x00C3D9A0); binding of ??_7CSalOutputConfig 0x012B5BA0; residual answers.
 - Follow-up kit GEN_TICK_1 (closes the open name ?Tick@CAudioResources@@UAEXXZ): 0x00C1C110 becomes CAudioResources::Tick on libpk/CAudioResources.h (PManager->UpdatePlaybacks 0x00C11F50, PManager->Owner->... 0x00C092D0), 0x01212460 follows, 0x00C092D0 (CPixelShader_00c092d0::Close) becomes a CSoundSystem member. After the CODA kit, 0x00C092D0 needs a claim.
+
+## 04:55 UTC
+- CODA kit: build at 1aabe282ae, tests 85/85, leafeq 39/39, 0 clashes, no copy gained; VT_ACCEPT for 0x00C3FD20 written, 56 tracker moves read and recorded; last pre-check runs, then ship.sh dry and hand-over.
+- GEN_TICK_1: inputs complete in GEN_TICK_1/ (six rows, two headers); all three functions match. Build after the CODA kit has landed (`both.sh GEN_TICK_1 <keep>/GEN_TICK_1 tick --headers`); 0x00C1C110 is based on the CODA kit's text.
+- 05:05: GEN_CODA_1 handed over (85 rows; pre-check 56/56, tests 85/85, leafeq 39/39, ship.sh dry rc 0). Next: GEN_TICK_1 once the CODA kit is on FullDecomp; then LK2's list.
+- 2026-12-23 05:1x: main: LINK_STILL_OPEN.tsv is out of date (LK2's full snapshot: three open names, all cured by B_LINKREPAIR_2, f072bd21f4). No edits from it. Order: hold GEN_TICK_1 until GEN_CODA_1
+  is on FullDecomp, then build (both.sh GEN_TICK_1 KDIR tick --headers); new work comes from main after LK2's second run.
+- Checked at 09b271d122: no line of the old list is an open name any more. Second names left at one address (the alias tool resolves them, so cosmetic): 0095ede0 g_dbgtable and 0122a460 (013bb768);
+  00985f40 g_WifeAppearanceLinePrefix (013bab40); 0122a6a0 and 01229270 thunk stand-ins (013ca79c, 013ba89c); 009f83d0 and 00a09f20 CUnprovenGlobal_013ca7b0 (inside GBankFileManager, +14);
+  file-private pairs TIME_TO_LEAVE_* (0094b740/01221cc0, 0093dfc0/01221c10, 0096eb40/01223c80) and GFontTextureCache (009a23e0, 009a25d0, 009a3640 / 0122a600).
+- GEN_TICK_1: respell_batch build reads an empty HAND.tsv without an exit (read in the source, not run). edits.patch does not apply before CODA, as expected.
+- Tool: openscan.py (list line against today's census pairs, claims, kits), syms.py (data symbols of an object).

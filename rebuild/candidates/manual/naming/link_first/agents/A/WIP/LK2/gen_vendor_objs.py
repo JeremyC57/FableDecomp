@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv | --stubs <list.tsv>) --out <dir>
+"""gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv [--not <tag>] | --stubs <list.tsv>) --out <dir>
 Build-only: the vendor objects behind the names no import or C runtime library defines. The landed stub at the name's retail
 address names the vendor file; lib_verify.py's own routines fetch it and prove it, this script only writes the object:
   <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir) and cut down to the proven names: the
@@ -8,6 +8,7 @@ address names the vendor file; lib_verify.py's own routines fetch it and prove i
   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
 --stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
 list is a MATCH, and are cut down to exactly these names, so that they define no landed row a second time; the rest becomes undefined.
+--not: a vendor of vendor_libs.tsv that --stubs makes in its own run; its names are left to that run, which cuts the objects (one object of each vendor file in the link).
 Writes the objects and vendor.tsv (object, address, result of lib_verify). An object without a MATCH is not written."""
 import argparse
 import os
@@ -88,6 +89,7 @@ def main():
     ap.add_argument("--names")
     ap.add_argument("--stubs")
     ap.add_argument("--rows")
+    ap.add_argument("--not", dest="other", action="append", default=[])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if bool(a.names) == bool(a.stubs):
@@ -99,12 +101,16 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     os.environ["FABLE_EXE"] = a.exe
     os.environ["FABLE_VENDOR_OBJ"] = os.path.abspath(a.out) + "/cache"      # vendor_lib's default is inside the shared vendor tree
-    todo = {}
+    todo, left = {}, []
     for l in open(a.names, encoding="utf-8").read().splitlines()[1:] if a.names else ():
         q = l.split("\t")
         m = re.search(r"; retail has .* at ([0-9a-f]{8})$", q[3])
         if q[2] == "refused" and m:
-            todo[int(m.group(1), 16)] = q[0]
+            c = LV.parse_claim(Path(LV.catalog_source(int(m.group(1), 16))).read_text(encoding="utf-8", errors="replace"))
+            if c["lib"] in a.other:
+                left.append(q[0])
+            else:
+                todo[int(m.group(1), 16)] = q[0]
     log, bad = stubs(a, LV, pe, cfg) if a.stubs else [], 0
     bad = sum(x[3] != "MATCH" for x in log)
     for t, name in sorted(todo.items()):
@@ -134,6 +140,8 @@ def main():
     open(f"{a.out}/vendor.tsv", "w", encoding="utf-8").write("object\taddress\tsymbol\tresult\treason\n" + "".join("\t".join(x) + "\n" for x in log))
     for x in log:
         print("  ".join(x[:4]), "" if x[3] == "MATCH" else x[4])
+    if left:
+        print(f"left to the run with --stubs {' '.join(a.other)}: {len(left)} names")
     print(f"vendor names {len(log)}, objects written {len({x[0] for x in log if x[3] == 'MATCH'})}, not written {bad}")
 
 

@@ -16,3 +16,6 @@ tool: $KEEP/ITEM_TABLE/tab.py TABLE COUNT ... | dis ADDR LEN
 Identities (2026-12-23): 00c1ed80 = ~CItem (21 funclets jump to it), 00c1edb0 = ~CItemTable (4 funclets), 00c1f540 = ~CSingleItemTable (called by its ??_G 00c35190), 00c1f550 = ~ of 012b3528 class (called by ??_G 00c20053), 00c1ff20 = ~012b34bc class,
  00c200d0 = ~012b3594 class. CItemTable slots 1, 2 (-1): no override, no caller in libpk (scan of 00c08000..00c70000) -> best-guess names GetMaxRowCount / GetMaxColumnCount, say so in the basis. Slot 2 of CItem = GetName (named classes return the CString at +0x10).
 PLAN: KIT 1 = base classes: 00c1ec60 00c1ed80 00c1ed90 00c1edb0 00c1edc0 00c1edd0 00c1ede0 00c1f540 00c1fea0 00c1feb0 00c1fed0 00c1fef0 00c35190 (class_table.patch needed for 00c1fea0, 00c1fef0). KIT 2 = the rest (items with other tables, four table classes).
+NAME QUESTION SETTLED (2026-12-23): the game's class is NInventory::CItem in Ego_r (005a0a80 ??0CItem@NInventory@@QAE@ABV01@@Z) and FableWin; landed 005bec40 ??0CItem@@... only lacks the namespace. So libpk's global CItem is free.
+B's sheet IPTR_CTORS plans its own new header with CSingleItemTable for 00c1f640/00c1f720/00c20230: ask main that B takes libpk/CItem.h's opt-in instead.
+Slots 1/2 checked in 012b4fbc, 012b4fec, 012b501c, 012b504c: always 00c1edc0/00c1edd0, no override.
