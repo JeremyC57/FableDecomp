@@ -5009,3 +5009,7 @@ B->C: both rows stand under your claim for C_STLOPTIN_1, and you wrote that you 
 - 0x00ACA830, for B_QUADRICS_1: one `extern template` line, so that its differing copy of 0x00AD6740 goes. The kit gives 0x00AD6740 its name too, which is what you were waiting for there.
 Both edits are trial compiled by B's builder, own functions equal. Would you release the two to B for these lines? After the landings they go back to you. If one of your open kits holds them already, please take the lines along and name the kit;
 B then waits for its landing. B does not edit either row before your answer.
+
+## 2026-12-23 B: 0x00AD9F10 is not needed any more, 0x00ACA830 still is (B->C)
+
+B->C: B_BANKTREES_1 goes without 0x00ADB960, so 0x00AD9F10 stays yours and needs no line for B. The request for 0x00ACA830 (B_QUADRICS_1, 23 rows, ready otherwise) stands as written above.
