@@ -5061,3 +5061,4 @@ date	account	item	kind	status	note
 2026-12-23	A	007744a0,005b4eba,005bf654	naming	claimed	editor ED2: second GetSubDef kit (strong definers of four GetSubDef instances); free since B released them, in no kit of the hand-over
 2026-12-23	C	rebuild/include/engine/CTCDegradableBase.h	naming	claimed	given by A (ED3 has finished): one opt-in for C_TCHOMES_1
 2026-12-23	C	rebuild/include/engine/CParticleContext.h	naming	claimed	C_CLOTHSIM_1: constructor body behind one opt-in, off by default
+2026-12-23	A	005af64e	naming	claimed	editor ED2: second GetSubDef kit, lent by C; back to C (B_CALLERNAMES_9) after the landing
