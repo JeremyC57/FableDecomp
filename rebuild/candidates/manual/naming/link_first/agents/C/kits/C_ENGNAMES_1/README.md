@@ -64,11 +64,30 @@ Account C link-first kit, plan C4 (link_first/agents/C/plans/C4), groups A1_use_
 - Call targets: every reference in each row's own function (142) was compared with the address Fable.exe holds at that place, and none points elsewhere (kit/calltargets.py, logs/calltargets.log).
 - Pre-check: logs/precheck.log. Steps 5 and 6b and the selection report, run on all rows before the gate: logs/step5_6b.log (the four callers' copies named under Copies, and those of the unit 0x00A90900, stand there as `HEAD debt, unchanged`). Full gate: logs/land_check.log.
 
-**Not checked.** The game was not run. Other rows that hold copies of the same functions were not searched for more than the names of this kit.
+**Not checked.** The game was not run. Other rows that hold copies of the same functions were not searched for more than the names of this kit (section Outside copies).
 
 **Plan entries.** 47 entries of plan C4 are closed.
 
 **Names this kit helps to close.** 0x0099A300 (CBaseClassNonCopyable's destructor): ten callers of the wrong spelling go, 0x00AAC7F0, 0x00B9C150, 0x00B9C170, 0x00BA7BE0, 0x00BB17B0, 0x00BB6C20, 0x00BBBB60, 0x00BCC4F0, 0x00BD7CB0 and 0x00BE2520. The other seven names of account A's list have no caller in this kit.
+
+## Outside copies
+
+Gate step 6b lists 20 landed objects outside the kit that already hold a copy of a new name (OUTSIDE_COPIES.txt). Ten copies are identical to their home. The other ten are not. They are the copies of HEAD, the kit changes none of them: before the kit the function of the home stood under a stand-in name, so these copies were alone; now each stands beside a right one. Compared with `comdat_cmp.py` (gate) and by disassembly; behaviour with `emu_valid.py --mut` on the objects of HEAD against Fable.exe: 90 runs each (12 for 0x00BE8E60), every block of home and copy ran, every deliberate mistake was found (4 of 4; heap constructor 1 of 1 and 10 of 10).
+
+| Name | Row with the copy | Home | What differs | Used in its object | Behaviour | Line in link_order.txt, home / copy | Cure |
+|---|---|---|---|---|---|---|---|
+| `??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z` | 0x00AAB850 | 0x00AAC7F0 | 30 bytes for 40: the string at +0x1c is not destroyed | yes, slot 0 of its class table | differs | 38770 / 38738, copy first | C_ENGCOPIES_1 |
+| `??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z` | 0x00B98B40 | 0x00B9C150 | 30 bytes for 28: calls `~CEngineSubPrimitiveMeshBase`, which no row defines, for 0x0099A300, and the global `operator delete` for the class's 0x00BEB550 | yes, slot 0 | differs | 42050 / 42046, copy first | C_ENGCOPIES_1 |
+| `??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z` | 0x00BB6AB0 | 0x00BB6C20 | the same two calls | yes, slot 0 | differs | 42244 / 42241, copy first | C_ENGCOPIES_1 |
+| `??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z` | 0x00BBA340 | 0x00BBBB60 | the same two calls | yes, slot 0 | differs | 42274 / 42266, copy first | C_ENGCOPIES_1 |
+| `??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z` | 0x00BCC700 | 0x00BCC4F0 | the same two calls | yes, slot 0 | differs | 42468 / 42470, home first | C_ENGCOPIES_1 |
+| `??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z` | 0x00BE1BA0 | 0x00BE2520 | 30 bytes for 28: the global `operator delete` for the class's 0x00BEB550; the destructor call is right | yes, slot 0 | differs when the object is freed (22 of 90 runs) | 42777 / 42761, copy first | C_ENGCOPIES_1 |
+| `??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z` | 0x00B496B0 | 0x00B48BE0 | 20 bytes for 84: only the base and the class table, no free list and no counters | no, unreferenced | differs | 41260 / 41259, copy first | C_ENGCOPIES_1 |
+| the same | 0x012246E0 | 0x00B48BE0 | 84 bytes both: one `lea` of the free-list loop stands three instructions later | no, unreferenced | same | 41260 / 55055, home first | none needed |
+| the same | 0x0122AD00 | 0x00B48BE0 | the same as in 0x012246E0 | no, unreferenced | same | 41260 / not in the list | none needed |
+| `??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z` | 0x00BE8E60 | 0x00BFC860 | 30 bytes both: calls `~CBaseClass` 0x0099A2E0 directly, the home goes through the class's own destructor 0x00BFC410 | yes, slot 0 | same | 43103 / 42835, copy first | none needed |
+
+In the first six rows a class table reaches the copy, and in five of them the copy stands before its home, so a link takes the wrong one. That was so before the kit too, when no right one existed under the name. The seven rows whose copy behaves differently are claimed for the small kit C_ENGCOPIES_1, which follows directly. Its edit is the one that nine units get here: the class's `operator delete`, and the destructor left to the compiler.
 
 ## Landing
 

@@ -7,7 +7,7 @@ OUT={a:s for a,s in OUT.items() if BASIS[a][3]!='clear' or a in LATER}
 for a in LATER:
     e=BASIS[a][5]; o='that of the landed callee 0x%s.'%e.upper(); assert o in OUT[a],a; OUT[a]=OUT[a].replace(o,'that of the callee 0x%s (_M_erase, named in the same kit).'%e.upper())
 for a,s in OUT.items(): open(root+'/'+src(a),'w').write(s)
-for f in ('dtors.py','companions.py','extra.py'):
+for f in ('dtors.py','companions.py','extra.py','tests.py'):
     q=subprocess.run([sys.executable,K+f,root],capture_output=True,text=True); print(q.stdout.strip()[:300]); assert q.returncode==0,f+q.stderr
 dt,cp,ex=(json.load(open(K+'part_%s.json'%x)) for x in('dt','cp','ex'))
 for a in dt['rows']:

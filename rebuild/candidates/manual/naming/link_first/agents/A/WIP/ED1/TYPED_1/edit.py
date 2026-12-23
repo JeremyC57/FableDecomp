@@ -45,8 +45,6 @@ for a in rows5:
 
 template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<%s>&);
 
-// The unit also emits the pointer's deleting destructor. Retail kept the size-optimised one of 0x0065E3A3; this makes the copy here equal to it.
-#pragma optimize("s", on)
 '''%(c.upper(),c,c); BASIS[a]=(leaf,'pdb1','CIntelligentPointer<CVillageTaskBase>','CIntelligentPointer<%s>'%c,'','')
     else:
         OUT[a]=t.rstrip('\n')+'\n'; m=re.search(r'// (?:void )?(CVectorMap<.*>)::(\w+)\(\)',t); BASIS[a]=(leaf,'pdb1',m[1],m[2],'','')

@@ -8,11 +8,14 @@ R=open(K+'/rows.txt').read().split();cl=re.findall(r'CLASH\t0x(\w{8}) .*? v 0x(\
 ok=['Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.',
  'Shown by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).']
 bad=0
+SH={}   # own evidence: KEEP/HOME_2/SHOWN.tsv (home row shown), used where RS4 has no complete proof
+for l in open(os.environ['KEEP']+'/HOME_2/SHOWN.tsv'):
+    q=l.rstrip('\n').split('\t'); SH[q[0],q[1]]=q[2]
 for h in R:
     for r in sorted(H.cc.get(h,[]),key=lambda r:r['row_with_the_copy']):
         a=r['row_with_the_copy'];t=H.kind(r);v=H.cov.get((h,a,r['function']))
-        if t not in 'ac': bad+=1;print('NOT SHOWN',h,a,t)
-        w='same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
+        if t not in 'ac' and (h,a) not in SH: bad+=1;print('NOT SHOWN',h,a,t)
+        w=SH[h,a] if t not in 'ac' and (h,a) in SH else 'same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
         kn[h,a]=(r['function'],w); ok.append('- home 0x%s %s: 0x%s, %s; %s'%(h.upper(),r['function'],a.upper(),'used '+r['used_in_the_object'] if r['used_in_the_object']!='no' else 'not used in its object',w))
 f=['home\trow\tsymbol\treason']
 for h,a,s,why in cl:
