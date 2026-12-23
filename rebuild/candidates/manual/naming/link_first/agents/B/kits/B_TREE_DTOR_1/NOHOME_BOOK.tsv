@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ	addr:004df98d	B_TREE_DTOR_1	retail's ~map of this type: the 5-byte jump to 0x004DD470, no landed row
+??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ	addr:0090b970	B_TREE_DTOR_1	retail's ~list of this type: the 5-byte jump to 0x0090B7D0, no landed row
+??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ	addr:008fa060	B_TREE_DTOR_1	retail's ~list of this type: the 5-byte jump to 0x008F9F50, no landed row

@@ -1,0 +1,4 @@
+address	source	move	note
+004dbad3	tracker	split_unknown->agree_descriptive	measured by the build tracker check (has a descriptive_names.tsv line at HEAD, which stays); listed in EXPECTED_MOVES
+004e4108	tracker	split_unknown->agree_descriptive	measured by the build tracker check (has a descriptive_names.tsv line at HEAD, which stays); listed in EXPECTED_MOVES
+008f9f50	tracker	split_fixable->agree_std	measured by the build tracker check (its second name ~list<LSocket*> leaves the table); listed in EXPECTED_MOVES

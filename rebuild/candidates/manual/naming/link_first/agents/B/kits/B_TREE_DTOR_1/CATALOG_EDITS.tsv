@@ -1,0 +1,9 @@
+address	field	old	new	evidence
+004dbb49	Module	_global	std	an STLport template instance (README)
+004dd32b	Module	_global	std	an STLport template instance (README)
+004dd42f	Module	_global	std	an STLport template instance (README)
+004dd446	Module	_global	std	an STLport template instance (README)
+004dd470	Module	_global	std	an STLport template instance (README)
+004e6df5	Module	_global	std	an STLport template instance (README)
+004df974	Module	std::map<T_004df974>	std	an STLport template instance (README)
+0090b7d0	Module	std::list<LHNetworkLib::DatagrammPacket*,std::allocator<LHNetworkLib::DatagrammPacket*>>	std	an STLport template instance (README)
