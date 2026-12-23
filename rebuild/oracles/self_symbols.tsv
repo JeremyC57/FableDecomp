@@ -19241,7 +19241,7 @@ address	symbol	status	leaf_given
 00a67ff0	?CalcByteLength@CVolumeTexture@@IAEXXZ	RELOCATION_MATCH	?CalcByteLength@CVolumeTexture@@
 00a68060	?Uninitialise@CVolumeTexture@@QAEXXZ	RELOCATION_MATCH	Uninitialise
 00a68130	?CopyFromVolumeTexture@CVolumeTexture@@QAEXABV1@K@Z	RELOCATION_MATCH	CopyFromVolumeTexture
-00a68250	?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z	RELOCATION_MATCH	CreateTexture
+00a68250	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	RELOCATION_MATCH	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
 00a682a0	??4CVolumeTexture@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CVolumeTexture
 00a69550	?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z	RELOCATION_MATCH	?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z
 00a696d0	?Uninitialise@CTextureManager@@QAEXXZ	MATCH	Uninitialise

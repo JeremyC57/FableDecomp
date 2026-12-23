@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a0aa70	split_fixable	->	agree_pdb	1	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z
+MOVE	00a68250	agree_unverified	->	agree_pdb	1	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

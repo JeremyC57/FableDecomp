@@ -1,0 +1,4 @@
+??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ

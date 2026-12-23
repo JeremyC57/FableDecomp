@@ -1,0 +1,4 @@
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ

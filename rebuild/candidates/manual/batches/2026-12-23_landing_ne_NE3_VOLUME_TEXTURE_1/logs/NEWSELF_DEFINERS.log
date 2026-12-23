@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 735 landed candidate objects
+orphan check: preprocessor cache 735 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 735 hits, 0 compiled ($S/orphan_cache)
+  ?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z: 2 landed objects define or reference it, 2 not cleared

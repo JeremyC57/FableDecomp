@@ -3484,7 +3484,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?g_VolumeMemoryBytes@@3KA	013d28dc	00a67770
 ??_7CVolumeTexture@@6B@	0129dc18	00a67dd0
 ?ReleaseTexture@CVolumeTexture@@IAEXXZ	00a67f60	00a68060
-?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z	00a0aa70	00a68060
 ?Uninitialise@CVolumeTexture@@QAEXXZ	00a68060	00a682a0
 ?SetAsMRU@CManagedTextureData@@QAEXXZ	009fc4a0	00a69830
 ??_7CManagedTextureData@@6B@	0129dc24	00a69980
@@ -47537,3 +47536,4 @@ __ehhandler$??0CFloatLongReverb@@QAE@XZ	0121682e	00c75980
 ?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z	00c1c210	00c12040
 ?UpdateReverb@CSoundEventManager@@QAEXXZ	00c12040	00c12040
 _DefaultReverbParameters	012b3238	00c1c220
+?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	00a68250	00a68250

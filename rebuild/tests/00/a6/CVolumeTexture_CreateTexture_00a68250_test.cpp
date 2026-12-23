@@ -1,43 +1,62 @@
-#include <cstdio>
-#include <cstring>
-struct IDirect3DDevice9 { int id; };
-struct CRenderSystem { IDirect3DDevice9* m_pDevice; };
-class CSystemManager { public: CRenderSystem* m_pRender; };
-static IDirect3DDevice9 g_device; static CRenderSystem g_render; static CSystemManager g_system;
-CSystemManager* GFGetSystemManager() { g_render.m_pDevice = &g_device; g_system.m_pRender = &g_render; return &g_system; }
-struct IDirect3DVolumeTexture9 { int id; };
-static IDirect3DVolumeTexture9 g_created; static long g_args[8]; static long g_result;
-long D3DXCreateVolumeTexture(IDirect3DDevice9* device, unsigned long w, unsigned long h, unsigned long d, unsigned long mips,
-    unsigned long usage, long format, long pool, IDirect3DVolumeTexture9** out)
+// Behaviour test of CVolumeTexture::CreateTexture (0x00A68250). Links the row's own object; the callees are stand-ins that record their arguments.
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
+#include "engine/Direct3D9Types.h"
+#include "engine/C3DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/Direct3DVolumeTexture9.h"
+#include "engine/CVolumeTexture.h"
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+#include <stdio.h>
+#include <string.h>
+
+static unsigned char g_system[0x180], g_display[0x200], g_device[4], g_texture[4];
+static const void* g_seen_device; static unsigned long g_seen[7]; static long g_result; static int g_calls;
+const CD3DFormatInfo GD3DFormats[3] = { { (_D3DFORMAT)21 }, { (_D3DFORMAT)22 }, { (_D3DFORMAT)50 } };
+
+CSystemManager* __fastcall GFGetSystemManager() { return (CSystemManager*)g_system; }
+extern "C" long __stdcall D3DXCreateVolumeTexture(IDirect3DDevice9* device, UINT width, UINT height, UINT depth, UINT mip_levels, DWORD usage,
+    D3DFORMAT format, D3DPOOL pool, IDirect3DVolumeTexture9** volume_texture)
 {
-    g_args[0] = device == &g_device; g_args[1] = w; g_args[2] = h; g_args[3] = d; g_args[4] = mips; g_args[5] = usage; g_args[6] = format; g_args[7] = pool;
-    if (g_result >= 0) *out = &g_created;
+    ++g_calls; g_seen_device = device; g_seen[0] = width; g_seen[1] = height; g_seen[2] = depth; g_seen[3] = mip_levels;
+    g_seen[4] = usage; g_seen[5] = format; g_seen[6] = pool;
+    if (g_result >= 0) *volume_texture = (IDirect3DVolumeTexture9*)g_texture;
     return g_result;
 }
-struct C3DVectorI { long X, Y, Z; };
-struct SPixelFormatInfo { long d3dFormat; long rest[8]; };
-static SPixelFormatInfo g_pixelFormatInfo[3] = { { 21, {0} }, { 22, {0} }, { 50, {0} } };
-class CPixelFormat { public: long m_format; };
-class CVolumeTexture { public:
-    IDirect3DVolumeTexture9* m_pTexture; long m_format; long m_levels;
-    bool CreateTexture(const C3DVectorI& size, unsigned long mipLevels, unsigned long usage, const CPixelFormat& format, long pool, long)
+struct STest : CVolumeTexture {                                                        // reaches the protected member
+    static bool Create(CVolumeTexture* volume, const C3DExtentsI& size, long levels, unsigned long usage, const CPixelFormat& format, EVolumePool pool)
     {
-        IDirect3DDevice9* device = GFGetSystemManager()->m_pRender->m_pDevice;
-        long d3dFormat = g_pixelFormatInfo[format.m_format].d3dFormat;
-        return D3DXCreateVolumeTexture(device, size.X, size.Y, size.Z, mipLevels, usage, d3dFormat, pool, &m_pTexture) >= 0 ? true : false;
+        return ((STest*)volume)->CreateTexture(size, levels, usage, format, pool, true);
     }
 };
+
 int main()
 {
     int ok = 1;
-    CVolumeTexture v; v.m_pTexture = 0; v.m_format = 0; v.m_levels = 0;
-    C3DVectorI size; size.X = 8; size.Y = 16; size.Z = 32; CPixelFormat f; f.m_format = 2;
-    bool r = v.CreateTexture(size, 1, 0x200, f, 1, 99);
-    if (!r || v.m_pTexture != &g_created || !g_args[0] || g_args[1] != 8 || g_args[2] != 16 || g_args[3] != 32) ok = 0;
-    if (g_args[4] != 1 || g_args[5] != 0x200 || g_args[6] != 50 || g_args[7] != 1) ok = 0;
-    g_result = -5;
-    if (v.CreateTexture(size, 1, 0, f, 0, 0)) ok = 0;
-    if (!ok) { std::printf("00a68250_TEST FAIL\n"); return 1; }
-    std::printf("00a68250_TEST PASS\n");
-    return 0;
+    *(void**)(g_system + 0x60) = g_display; *(void**)(g_display + 0x58) = g_device;    // retail 0x00A68258 and 0x00A6825B
+    unsigned char memory[sizeof(CVolumeTexture)]; memset(memory, 0, sizeof(memory));   // no constructor: the row does not touch the vptr
+    CVolumeTexture* volume = (CVolumeTexture*)memory;
+    long extents[3] = { 8, 16, 32 }; long format = 2;                                  // X, Y, Z; the index into GD3DFormats
+    const C3DExtentsI& size = *(const C3DExtentsI*)extents; const CPixelFormat& pixels = *(const CPixelFormat*)&format;
+
+    static const unsigned long expected[7] = { 8, 16, 32, 3, 0x200, 50, 2 };
+    if (!STest::Create(volume, size, 3, 0x200, pixels, VOLUME_POOL_SYSTEM_MEM)) ok = 0;
+    if (g_calls != 1 || g_seen_device != g_device || memcmp(g_seen, expected, sizeof(expected))) ok = 0;
+    if (volume->PD3DVolumeTexture != (IDirect3DVolumeTexture9*)g_texture || volume->ByteLength || volume->PData) ok = 0;
+
+    g_result = 1; volume->PD3DVolumeTexture = 0;                                       // a positive result counts as success
+    if (!STest::Create(volume, size, 1, 0, pixels, VOLUME_POOL_MANAGED) || !volume->PD3DVolumeTexture) ok = 0;
+    g_result = -5; volume->PD3DVolumeTexture = 0;
+    if (STest::Create(volume, size, 1, 0, pixels, VOLUME_POOL_MANAGED) || volume->PD3DVolumeTexture) ok = 0;
+    printf(ok ? "00a68250_TEST PASS\n" : "00a68250_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

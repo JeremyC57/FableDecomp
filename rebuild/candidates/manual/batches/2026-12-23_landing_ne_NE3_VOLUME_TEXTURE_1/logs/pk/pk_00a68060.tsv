@@ -1,0 +1,5 @@
+# leaf ?Uninitialise@CVolumeTexture@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ

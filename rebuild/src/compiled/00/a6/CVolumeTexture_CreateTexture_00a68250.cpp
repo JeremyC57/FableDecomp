@@ -1,41 +1,35 @@
-// CVolumeTexture::CreateTexture(const C3DVectorI& size, unsigned long mipLevels, unsigned long usage, const CPixelFormat& format, long pool, long flags) -- D3DXCreateVolumeTexture on the render device into m_pTexture; true on success
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A68250, length 80 bytes. `ret 18h` (six arguments, the sixth unused).
-// Leaf: CreateTexture
-// Callees: GFGetSystemManager @ 0x009A4EC0 (device = system +0x60 -> +0x58), D3DXCreateVolumeTexture @ 0x00BFEFF2 (static D3DX,
-// __stdcall). The format's D3DFORMAT comes from the 0x24-byte pixel-format table @ 0x0129BA40 (`lea eax,[eax+eax*8]` then `*4`).
-// Shape: the device fetched first, the D3D format read into a named local next (before `add esi,4` forms &m_pTexture), then
-// the arguments right to left; `test eax,eax ; setge al` needs `cond ? true : false` (a bare bool return goes through ecx).
-struct CRenderStatistics {
-    void RemoveTexture(void* texture, float weight);    // 0x00A0AA70
+// CVolumeTexture::CreateTexture(size, no_levels, usage, format, pool, flag) -- makes the Direct3D volume texture; true when D3DX made it
+// Leaf: ?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A68250, 80 bytes, `ret 18h`; the last argument is not used. Name: Ego_r.pdb and FableWin.pdb.
+// Callees: GFGetSystemManager 0x009A4EC0, D3DXCreateVolumeTexture 0x00BFEFF2. The Direct3D format comes from GD3DFormats 0x0129BA40.
+// Shape: the body is the shared inline one of engine/CVolumeTexture.h, which 0x00A68370 and 0x00A68690 expand; `cond ? true : false` gives `test eax,eax ; setge al`.
+// Home: rule 3, shape (b) (owner, 2026-12-19): this object emits that body as a pick-any COMDAT, like the two rows above.
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
+#define FABLE_RETAIL_CVOLUMETEXTURE_CREATE_BODY
+#include "engine/Direct3D9Types.h"
+#include "engine/C3DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/Direct3DVolumeTexture9.h"
+#include "engine/CVolumeTexture.h"
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared CVolumeTexture::CreateTexture out of line as a pick-any COMDAT (retail 0x00A68250 is
+// that out-of-line copy). The derived name only reaches the protected member. Internal to this TU; never called.
+struct SReferenceCreateTexture : CVolumeTexture {
+    static bool (CVolumeTexture::* Get())(const C3DExtentsI&, long, unsigned long, const CPixelFormat&, EVolumePool, bool);
 };
-struct IDirect3DDevice9;
-struct CRenderSystem {
-    unsigned char      _pad00[8];
-    CRenderStatistics* m_pStatistics;       // +0x08
-    unsigned char      _pad0c[0x58 - 0x0c];
-    IDirect3DDevice9*  m_pDevice;           // +0x58
-};
-class CSystemManager { public:
-    unsigned char  _pad00[0x60];
-    CRenderSystem* m_pRender;               // +0x60
-};
-CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
-struct IDirect3DVolumeTexture9;
-extern "C" long __stdcall D3DXCreateVolumeTexture(IDirect3DDevice9* device, unsigned long width, unsigned long height,
-    unsigned long depth, unsigned long mipLevels, unsigned long usage, long format, long pool, IDirect3DVolumeTexture9** out);  // 0x00BFEFF2
-struct C3DVectorI { long X, Y, Z; };
-#include "engine/CD3DFormatInfo.h"   // CD3DFormatInfo + GD3DFormats 0x0129BA40 (name-fix NF29, both PDBs ?GD3DFormats@@3QBVCD3DFormatInfo@@B: was the local SPixelFormatInfo table g_pixelFormatInfo)
-class CPixelFormat { public: long m_format; };
-class CVolumeTexture { public:
-    virtual ~CVolumeTexture();
-    IDirect3DVolumeTexture9* m_pTexture;    // +0x04
-    long                     m_format;      // +0x08
-    long                     m_levels;      // +0x0c
-    bool CreateTexture(const C3DVectorI& size, unsigned long mipLevels, unsigned long usage, const CPixelFormat& format, long pool, long flags);
-};
-bool CVolumeTexture::CreateTexture(const C3DVectorI& size, unsigned long mipLevels, unsigned long usage, const CPixelFormat& format, long pool, long)
+bool (CVolumeTexture::* SReferenceCreateTexture::Get())(const C3DExtentsI&, long, unsigned long, const CPixelFormat&, EVolumePool, bool)
 {
-    IDirect3DDevice9* device = GFGetSystemManager()->m_pRender->m_pDevice;
-    long d3dFormat = GD3DFormats[format.m_format].D3DFormat;
-    return D3DXCreateVolumeTexture(device, size.X, size.Y, size.Z, mipLevels, usage, d3dFormat, pool, &m_pTexture) >= 0 ? true : false;
+    return &SReferenceCreateTexture::CreateTexture;
+}
 }

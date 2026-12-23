@@ -1,0 +1,8 @@
+00a68060	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ	listed: unbooked, unreached
+00a68060	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+00a68060	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+00a68060	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ	listed: unbooked, unreached
+00a68250	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+00a68250	?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ	listed: unbooked, unreached
+00a68250	?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ	listed: unbooked, unreached
+00a68250	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	listed: unbooked, unreached

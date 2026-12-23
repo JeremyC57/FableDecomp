@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/a6/CVolumeTexture_CreateTexture_00a68250.cpp: new local class SReferenceCreateTexture (no shared header)
+NOTE	rebuild/tests/00/a6/CVolumeTexture_CreateTexture_00a68250_test.cpp: new local class STest (no shared header)

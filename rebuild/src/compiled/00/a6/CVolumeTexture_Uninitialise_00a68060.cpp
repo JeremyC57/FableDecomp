@@ -1,52 +1,47 @@
-// CVolumeTexture::Uninitialise() -- if a texture is held: probe its reference count (AddRef + Release), when this is the last user tell the render statistics it is gone, release it and clear the members
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A68060, length 85 bytes.
-// Leaf: Uninitialise
-// Callees: COM AddRef (+0x04) / Release (+0x08), GFGetSystemManager @ 0x009A4EC0 (__fastcall), the render statistics'
-// texture-removal method @ 0x00A0AA70 (system +0x60 -> +0x08; the manifest label "$E2" there is wrong), CVolumeTexture::ReleaseTexture @ 0x00A67F60.
-// Shape: `Release() == 1` compare; the system manager taken into a named local before the texture argument is loaded
-// (call first, then the chained member loads); the three clears in +0x0c, +0x04, +0x08 order.
-struct CRenderStatistics {
-    void RemoveTexture(void* texture, float weight);    // 0x00A0AA70
-};
-struct IDirect3DDevice9;
-struct CRenderSystem {
-    unsigned char      _pad00[8];
-    CRenderStatistics* m_pStatistics;       // +0x08
-    unsigned char      _pad0c[0x58 - 0x0c];
-    IDirect3DDevice9*  m_pDevice;           // +0x58
-};
-class CSystemManager { public:
-    unsigned char  _pad00[0x60];
-    CRenderSystem* m_pRender;               // +0x60
-};
-CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
-struct IDirect3DVolumeTexture9 {
-    virtual long __stdcall QueryInterface(const void* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
-class CVolumeTexture { public:
-    virtual ~CVolumeTexture();
-    IDirect3DVolumeTexture9* m_pTexture;    // +0x04
-    long                     m_format;      // +0x08
-    long                     m_levels;      // +0x0c
-    void Uninitialise();
-    protected:
-    void ReleaseTexture();
-    public:
-                  // 0x00A67F60
-};
+// CVolumeTexture::Uninitialise() -- lets go of the volume texture and clears the object; the last user first waits until the device is done with the texture
+// Leaf: ?Uninitialise@CVolumeTexture@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A68060, 85 bytes. Name: Ego_r.pdb and FableWin.pdb.
+// Callees: GFGetSystemManager 0x009A4EC0, CRenderManagerCore::WaitWhileResourceIsBusy 0x00A0AA70 (empty in the release build), CVolumeTexture::ReleaseTexture 0x00A67F60.
+// Shape: AddRef and Release read the reference count; the system manager is held in a local before the texture is loaded.
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_CRENDERMANAGER2D
+#define FABLE_RETAIL_PASS22_CORE_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
+#define FABLE_RETAIL_PASS22_RENDERSTATE_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
+#define FABLE_RETAIL_CVOLUMETEXTURE_UNINITIALISE
+#include "engine/Direct3D9Types.h"
+#include "engine/C3DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/Direct3DVolumeTexture9.h"
+#include "engine/CVolumeTexture.h"
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+#include "engine/CRenderManager.h"
+
 void CVolumeTexture::Uninitialise()
 {
-    if (m_pTexture) {
-        m_pTexture->AddRef();
-        if (m_pTexture->Release() == 1) {
+    if (PD3DVolumeTexture) {
+        PD3DVolumeTexture->AddRef();
+        if (PD3DVolumeTexture->Release() == 1) {
             CSystemManager* system = GFGetSystemManager();
-            system->m_pRender->m_pStatistics->RemoveTexture(m_pTexture, 1.0f);
+            system->GetDisplayManager()->GetRenderManager().WaitWhileResourceIsBusy(PD3DVolumeTexture, 1.0f);
         }
         ReleaseTexture();
-        m_levels = 0;
-        m_pTexture = 0;
-        m_format = 0;
+        PData = 0;
+        PD3DVolumeTexture = 0;
+        ByteLength = 0;
     }
 }

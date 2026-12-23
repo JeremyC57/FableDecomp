@@ -1,0 +1,7 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14298 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: 735 landed candidate objects
+orphan check: preprocessor cache 719 hits, 16 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 735 hits, 0 compiled ($S/orphan_cache)
+  ?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z: 0 landed objects define or reference it, 0 not cleared

@@ -29,6 +29,9 @@ public:
     unsigned long Sizeof() const;
 protected:
     void CalcByteLength();
+#ifdef FABLE_RETAIL_CVOLUMETEXTURE_UNINITIALISE
+    void ReleaseTexture();                                               // 0x00A67F60, Ego_r.pdb + FableWin.pdb ?ReleaseTexture@CVolumeTexture@@IAEXXZ (NE4 opt-in, row 0x00A68060)
+#endif
     bool CreateTexture(const C3DExtentsI& size, long no_levels, unsigned long usage,
                        const CPixelFormat& format, EVolumePool pool, bool flag);
 public:

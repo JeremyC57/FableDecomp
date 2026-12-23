@@ -1,0 +1,2 @@
+SAME	0x00A68250 new self (pickany) v 0x00A68370 (pickany): ?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z [comdat_cmp IDENTICAL]
+SAME	0x00A68250 new self (pickany) v 0x00A68690 (pickany): ?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z [comdat_cmp IDENTICAL]

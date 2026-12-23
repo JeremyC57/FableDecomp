@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a68060   RELOCATION_MATCH PASS   Uninitialise
+
+WINS: 1
+  00a68060 RELOCATION_MATCH CVolumeTexture::?Uninitialise@CVolumeTexture@@QAEXXZ
+addr       parity           behav  name
+00a68250   WARN RELOC_ALIAS: _D3DXCreateVolumeTexture@36 -> 00bfeff2 is the import thunk 'D3DX9_25.DLL::D3DXCreateVolumeTexture'
+00a68250   RELOCATION_MATCH PASS   CreateTexture
+
+WINS: 1
+  00a68250 RELOCATION_MATCH CVolumeTexture::?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z

@@ -1,0 +1,2 @@
+?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z	00a68250
+?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z	00a0aa70

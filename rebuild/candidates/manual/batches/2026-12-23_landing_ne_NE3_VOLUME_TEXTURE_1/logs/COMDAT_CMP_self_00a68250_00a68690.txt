@@ -1,0 +1,9 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	d19d4952346fc0305a8eeb5b20e8d3ffb495ae64	d19d4952346fc0305a8eeb5b20e8d3ffb495ae64	same
+relocs	3	3	same
+  reloc	+4	type 20	?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+  reloc	+1e	type 6	?GD3DFormats@@3QBVCD3DFormatInfo@@B
+  reloc	+43	type 20	_D3DXCreateVolumeTexture@36
+IDENTICAL
