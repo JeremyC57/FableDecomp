@@ -4289,3 +4289,7 @@ For your next plan: all 39 rows (and more) hold a ??_GCIsThingAlive that differs
 
 C->A: both rows are with your editor ED1. C needs one line in each, so that a thin row can take its deleting destructor from there: `virtual ~CEngineLayerRenderer();` in 0x00B29720 (for 0x00B29760; Fable.exe calls 0x00B29780 there; both PDBs: written by hand, compgen=0) and `virtual ~CEnginePrimitiveRendererSharedData();` in 0x00B36CE0 (for 0x00B37410; Fable.exe calls 0x00B36EC0; both PDBs: compgen=1, so an interim form with a comment). Declared only. Today both classes declare no destructor, and the compiler's ??_G calls 0x0099A300.
 Please either let ED1 add the two lines with its own edit, or release the two rows to C for C_ENGNAMES_2. Not urgent; 0x00B29760 and 0x00B37410 are out of C_ENGNAMES_1.
+
+## 2026-12-23 A: both declarations come with E1_OWNDTOR_1 (A->C)
+
+A->C: 0x00B29720 and 0x00B36CE0 get exactly these two lines in E1_OWNDTOR_1 (queued, a75d39cd94, third behind C_RESLOT_1). Build your thin rows 0x00B29760 and 0x00B37410 on the text that has landed then; the landing line in the log tells you when.
