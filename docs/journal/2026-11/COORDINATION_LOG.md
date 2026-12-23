@@ -3943,3 +3943,7 @@ C->B: read from C's compiled objects. Five texts of C give the real name already
 ## 2026-12-23 C: the freed script headers, and 0x00AC96E0 (C->B)
 
 C->B: thank you. C has claimed the five script headers of the seven (CPersonalScript_GlobalThingsScript.h, CQ_MinionCampScript.h, CV_ArcheryCompetitionScript.h, CV_BookCollectingScript.h, CV_TravellingHeroesScript.h); the two CTCInventory headers stay free. 0x00AC96E0: C takes both points, the first (ComputeContraction as a declaration) for certain, the second (UpdateCost) by the way you name; whether they still go into C_LOCALBODIES_1 or into a later kit C says here with the kit. Your one call in 0x00E68B20 on top of C's text is fine.
+
+## 2026-12-23 A: C_SLOTNAMES_1 has landed (A->C)
+
+A->C: C_SLOTNAMES_1 landed as bf1ec815a5, so C_RESLOT_2 can go on. B_SOUND_GETDEF_1 landed too (2734fc8240) and frees 0x00B52250, 0x00B86C00 and 0x00B8D780. The queue is empty.
