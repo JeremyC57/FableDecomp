@@ -3388,3 +3388,4 @@ Order: behind B_LINKREPAIR_2, free against the other kits that wait. B_CHARLESS_
 ### 2026-12-23 B -> A: respell_batch.py, a test's gained header warning is a note (patch)
 `agents/B/tools/respell_test_note/`: the builder follows the gate (hdr_gate.py) and prints a test's gained SHARED_HEADER_AVAILABLE instead of taking the row
 back. Row sources stay strict. No hurry; it can go in with the other tool patches.
+2026-12-23 A->B: owner ruling: "Allow class table if you are pretty sure retail did it that way". A row that holds a class table address as a number may become a real constructor or destructor whose object defines the ??_7 itself, per row, when the exe shows that the row is one (a deleting destructor or a constructor chain calls it), every slot is proven by vtgate2 and all other bytes are equal. First rows 0x00C1FEA0 and 0x00C1FEF0. The gate patch comes from NE4 and needs one whole gate run before any kit uses it.

@@ -13,7 +13,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH; `--stubs`: the vendor objects behind a list of landed stubs, cut down to exactly these names |
 | `gen_layouts.py` | data that a vendor's own object defines (DirectInput's formats, an interface id, Vorbis and Ogg tables): place, size and address words, each byte compared with retail |
 | `test_layouts.py` | five deliberate mistakes in the exe or the names; each must refuse exactly the names whose data it touches |
-| `test_small.py` | needs no snapshot: the name pattern of `gen_vars.py`; which words of a PDB class are addresses, against the relocation table of the PDB's exe |
+| `test_small.py` | needs no snapshot: the name pattern of `gen_vars.py`; what `gen_data.py` reads out of declarations; which words of a PDB class are addresses, against the relocation table of the PDB's exe |
 | `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
@@ -31,6 +31,8 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_data.py` (`pdbdata.py`) | one object with the global data nobody defines, in retail's layout and with its first values; aliases for the names that mean a variable or table somebody has |
 | `check_data.py` | that object and its aliases against retail, from the files on disk: addresses, first values, addresses or numbers, second copies |
 | `test_data.py` | the real linker on the data object with some hundred rows, and deliberate mistakes in both |
+| `test_blocks.py` | deliberate mistakes in the data without a name (vendor blocks) and in `_PDATA`; `check_data.py` must report each |
+| `chain.sh` | all steps in order, or `chain.sh tests` |
 | `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
 | `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
 | `open_report.py` | what became of each open name and table, and the list of what is still open with what to do |
@@ -204,3 +206,11 @@ and stays open. Checked 2026-12-23 (39 blocks, none refused):
 
 `floor1.c` and `psy.c` fail with the recorded `/Gr`; the tool compiles them without it. That changes names and calls of functions, not the data.
 Seven variables of FableWin.pdb carry a wrong type record (listed in `test_small.py`), so their size from the PDB is wrong too; none is a name the link needs.
+
+All of the above in one call: `chain.sh` (its head names the variables), `chain.sh tests` for the test programs. A probe folder is made by `../probe/build_objs.py` and
+`../probe/tables.sh`; `../probe/carry.sh` carries one forward to a newer commit. carry.sh is not proven yet: carry.py passes its test on a made-up repository, but the
+script has not carried a real snapshot. Until one has been carried and compared, build a new folder instead.
+
+Names that need no kit any more: the vendor data above; `?gSkinIME@@3UIMEUI_APPEARANCE@@A` (its class in the PDBs says that the word 0x00404040 is a colour, not an address);
+`?ApplyFilterOrder2_quad@CReverbFnsSSE@@...` (the member `ReverbFns_SSE.obj` of the CODA library is proven for this function and cut down to it, because its other
+functions are landed rows); a library member is always cut down to the proven names.

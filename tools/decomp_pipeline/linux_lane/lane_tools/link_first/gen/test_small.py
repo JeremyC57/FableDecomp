@@ -2,6 +2,7 @@
 """test_small.py [--pdb <x.pdb> --pdb-exe <its exe>] ...
 Tests of the readers that need no snapshot.
   names     gen_vars.py leaves the compiler's exception data alone and takes variables whose names only begin like it
+  declared  what gen_data.py reads out of the rows' declarations (sizes, numbers, classes of pointers), on made-up rows; what it does not understand must give 0
   words     Pdb.words() of pdbdata.py (which words of a class are addresses) against the relocation table of the PDB's exe, over all variables of class
             type and arrays of them. check_data.py uses the same words() as gen_data.py, so only this test can see a mistake in it. WRONG lists the variables
             of FableWin.pdb whose type record is of something else (read one by one: Lua's string tables are recorded as Windows structures, an enum
@@ -11,6 +12,7 @@ import collections
 import os
 import struct
 import sys
+import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_data as D
 import gen_vars as V
@@ -60,6 +62,37 @@ for x in ("_TIME_TO_LEAVE_SHOUT_MESSAGE", "__TIME__x", "_CTRL_KEYS", "_TITLE", "
     if V.NOT.match(x):
         say(False, f"names: the variable {x} is taken as exception data")
 say(not fails, "names: exception data and variables that begin like it")
+with tempfile.TemporaryDirectory() as d:
+    os.makedirs(d + "/rebuild/src/compiled")
+    os.makedirs(d + "/rebuild/include/engine")
+    put = lambda f, x: open(d + "/rebuild/" + f, "w").write(x)
+    put("include/engine/H.h", "typedef unsigned short WORD;\nstruct InHeader { WORD a; float b[3]; };\nextern int g_h[6];\n")
+    ROW = {"00000001": """#include "engine/H.h"
+extern float g_f[2 * 4]; extern int g_open[]; extern int g_n[N]; extern char* g_p; extern int g_two[3];   // extern int g_f[99];
+extern const unsigned short g_2d[5][0x1f]; extern int (*g_fn[4])(void); extern InHeader g_in; extern InHeader g_ins[3];
+struct Bits { unsigned int a : 3; }; extern Bits g_bits; struct Ptr { void* a; const char *b; }; extern Ptr g_ptr; struct Mix { void* a; int b; }; extern Mix g_mix;
+struct Der : Bits { int x; }; extern Der g_der; extern "C" short c_tab[7]; extern "C" char* c_ptr; extern "C" long c_one;
+""", "00000002": "extern int g_two[4]; struct Ptr { void* a; const char *b; }; extern Ptr g_ptr;\n"}
+    put("build_candidates.ps1", "".join("[pscustomobject]@{\n    Address = '%s'\n    Source = 'r%s.cpp'\n    }\n" % (x, x) for x in ROW))
+    for x, y in ROW.items():
+        put(f"src/compiled/r{x}.cpp", y)
+    f, bad = D.Facts([], None, d), []
+
+    def want(what, got, need):
+        if got != need:
+            bad.append(f"{what}: {got}, not {need}")
+    for n, k in (("?g_f@@3PAMA", 32), ("?g_open@@3PAHA", 0), ("?g_n@@3PAHA", 0), ("?g_p@@3PADA", 0), ("?g_2d@@3QAY0BP@$$CBGA", 0), ("?g_in@@3UInHeader@@A", 16), ("?g_ins@@3PAUInHeader@@A", 48),
+                 ("?g_h@@3PAHA", 24), ("?g_bits@@3UBits@@A", 0), ("?g_ptr@@3UPtr@@A", 0), ("?g_mix@@3UMix@@A", 0), ("?g_der@@3UDer@@A", 0), ("_c_tab", 14), ("_c_ptr", 0), ("_c_one", 4)):
+        want("declared " + n, f.declared(n, {"00000001"}), k)
+    want("two rows that disagree", f.declared("?g_two@@3PAHA", {"00000001", "00000002"}), 0)
+    want("pointers only", f.pointers_only("?g_ptr@@3UPtr@@A", {"00000001", "00000002"}), 8)
+    want("a pointer and a number", f.pointers_only("?g_mix@@3UMix@@A", {"00000001"}), 0)
+    # `T*` and `T[]` have one spelling: the members of T say something only if the name is known to be an array
+    f.shapes["?g_x@@3PAUT@@A"] = f.shapes["?g_t@@3UT@@A"] = 8, {0: False, 4: True}
+    for n, form, k, need in (("?g_x@@3PAUT@@A", None, 0, None), ("?g_x@@3PAUT@@A", "pointer", 0, True), ("?g_x@@3PAUT@@A", "array", 8, False), ("?g_x@@3PAUT@@A", "array", 12, True),
+                             ("?g_t@@3UT@@A", None, 0, False), ("?g_t@@3UT@@A", None, 4, True), ("?g_t@@3UT@@A", None, 8, None)):
+        want(f"decide {n} {form} +{k}", D.decide(n, k, f, form, True, b"\0\0\x40\0")[0], need)
+    say(not bad, "declared: " + ("; ".join(bad) if bad else "sizes and words from made-up rows"))
 a = sys.argv[1:]
 for path, exe in zip(a[1::4], a[3::4]):
     p = pdbdata.Pdb(path)
