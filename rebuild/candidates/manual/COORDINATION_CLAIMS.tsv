@@ -2892,3 +2892,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0042a990	naming	claimed	B_CHARLESS_1: new row, retail's own CCharString::operator< (agreed with A)
 2026-12-23	B	00490be0	naming	claimed	B_FINDSYMBOL_1: operator< declared only, its differing copy goes
 2026-12-23	B	00caf820,012172c0	naming	claimed	B_DSHOW_2: last binder of ~CScopedSectionLock and its funclet
+2026-12-23	B	00c33590,00c1c700	naming	released	to A (GEN6): the CODA global kit; research sheet CODA_OUTPUTCONFIG
