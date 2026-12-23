@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CScriptGameResourceObjectScriptedThingBaseSlots.h	c38a0c4a62ad7fbb2957dbd86bf1dbe79bf7f640	96	stage/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBaseSlots.h	add	
+rebuild/include/engine/CScriptThingSlots.h	837a032e0b36267a8ce65a7a71031f65790ab449	243	stage/rebuild/include/engine/CScriptThingSlots.h	add	
+rebuild/include/engine/fable_slot_types.h	bc188a086232c99b9c3e7a93696df5fe46de0844	23	stage/rebuild/include/engine/fable_slot_types.h	add	

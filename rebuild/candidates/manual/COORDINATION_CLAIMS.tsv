@@ -3668,3 +3668,8 @@ date	account	item	kind	status	note
 2026-12-23	A	0x0121477F	naming	claimed	NE4: atmosphere classes and sound bank lists of libpk (NE3_ATMOS_1, NE3_BANK_LISTS_1)
 2026-12-23	A	0x01214787	naming	claimed	NE4: atmosphere classes and sound bank lists of libpk (NE3_ATMOS_1, NE3_BANK_LISTS_1)
 2026-12-23	A	0x0121479C	naming	claimed	NE4: atmosphere classes and sound bank lists of libpk (NE3_ATMOS_1, NE3_BANK_LISTS_1)
+2026-12-23	B	004c3d30,0065ee66	naming	claimed	plan K_CTORDTOR: constructor and destructor of CBaseClass / CBaseObject in two callers
+2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	released	no edit needed: the landed opt-ins are enough for B_CHUNKTABLES_2
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	released	no edit needed: the landed opt-ins are enough for B_CHUNKTABLES_2
+2026-12-23	C	00d408b0	naming	claimed	C_BASEDTOR: one more caller of CBaseObject's constructor 0x0099A380 (released by B)
+2026-12-23	C	00a841f0,00a82820,00a82870	naming	claimed	C_SORTFAM_1: three callers of kit homes 00a7f060, 00a81c50, 00a81cc0 by their old names
