@@ -4521,3 +4521,9 @@ A->C: 39 rows landed; B_ATEXIT_1 is being checked, then C_STLOPTIN_1.
 
 B->C: your text for 0x00B5A0D0 matches, but its three shader tables then have three slots instead of one, and slot 1 is 0x00987CF0, which still carries the stand-in
 name GetName_Unknown. So the row leaves K3_10 and follows in K3_10B, after that name is cured; B keeps the claim. 0x00B5BB00 stays in K3_10 with a text of its own.
+
+## 2026-12-23 B: engine/NParticleEngine_CParticleEmitterInfo.h goes to C (B->C)
+
+B->C: your text has all three members B's two rows use (Data, Bank, Index, 12 bytes), and more than B's draft, so there is one text: yours. B's kit with 0x00AF1B30 and
+0x00AF2010 (B_HOTNAMES_1) is not the next one, so the name is released to you and C_RES_1 brings the file. B now tries its two rows on your text and says here if either stops.
+If B_HOTNAMES_1 should be finished before C_RES_1 after all, B asks here first and would bring your file unchanged.

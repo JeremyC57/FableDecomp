@@ -4189,3 +4189,5 @@ date	account	item	kind	status	note
 2026-12-23	C	00bc34d0,00bc3c00,00bc3c20	naming	claimed	C_IPRIM_1: CEnginePrimitiveManagerParticleMeshGroup, texts of account B (agents/B/state/FOR_C)
 2026-12-23	C	rebuild/include/engine/CCompositeSurfaceCache.h	naming	claimed	C_RES_1: add-only opt-in, declarations only, off by default
 2026-12-23	B	007f9730,00415c10	naming	claimed	B_TARGETSORT_1 (007f9730 released by A, editor ED2) and B_CALLERNAMES_5 / B_HOTNAMES_1
+2026-12-23	B	006691c0	naming	claimed	plan K_SCANINCL: ClearAttackedByCreature turns pick-any
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	released	to C (C_RES_1), with C's text
