@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	00994520	00994870	respell_batch NE3_STREAM_UNIT_1: every binder of this spelling is respelt (00994870)
+add	?GetPosition@CDataInputStream@@UBEKXZ	00405fa0	00405fa0	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00405fa0
+add	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	009944a0	009944a0	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 009944a0
+add	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510	00994510	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00994510
+add	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870	00994870	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00994870
+add	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994520	00994870	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00994870
+add	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	00994a40	00994a40	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00994a40
+add	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	00994d20	00994d20	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00994d20
+add	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	00995fb0	00995fb0	respell_batch NE3_STREAM_UNIT_1: the PDB spelling, bound by 00995fb0

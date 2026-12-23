@@ -1,0 +1,8 @@
+old_symbol	target
+?GetPosition@CDataInputStream_Methods@@QAEKXZ	00405fa0
+??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	009944a0
+?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z	00994510
+?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z	00994870
+?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	00994a40
+?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ	00994d20
+?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	00995fb0
