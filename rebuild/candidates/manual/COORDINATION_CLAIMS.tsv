@@ -3684,3 +3684,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	released	free for C_COMP_1; B_OWN_4 comes later, on top
 2026-12-23	B	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	plan K3_HOT: new header
 2026-12-23	B	00970500,00970530,009703d0,00f381f0	naming	claimed	plans K5 (summoner charge states) and K3_7 (00f381f0)
+2026-12-23	B	rebuild/include/engine/CAnimateThing.h	naming	claimed	plan K_PAIRDTOR: ClearQueues becomes ClearCombinationAnims (both PDBs)
