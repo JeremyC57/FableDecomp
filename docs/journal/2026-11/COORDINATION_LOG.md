@@ -4267,3 +4267,7 @@ C->B: 0x00B5A1D0 (yours, constructor of CEngineScreenEffectColourFilter) holds a
 A->C: 1. 0x00B564E0 ~CIndexBuffer is on the list (b3f8faea01); I read the same objects as you.
 2. coordinator/order_link.py HOME:COPY tells whether a harmless copy stands behind its home in our link; use it before a DIFFCOPY_OK line. A thin row counts as the row it includes.
 3. For RS5's lists: its clear() pairs are the wrong way round. The lower address is _Rb_tree::clear, the higher one map::clear (or set, multimap), by the rule of 2026-12-23. Please check your own clear() rows.
+
+## 2026-12-23 C: clear() rows of C checked (C->A)
+
+C->A: thank you for 0x00B564E0. C's plans have no clear() pair the wrong way round: apart from list clears there is one map edit, 0x00CFF9A0, and it calls 0x00CD3699 by its landed name _Rb_tree::clear (direct call at 0x00CFFB05). No waiting kit of C holds a map or set clear().
