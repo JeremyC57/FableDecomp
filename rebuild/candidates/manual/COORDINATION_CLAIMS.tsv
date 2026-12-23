@@ -2925,3 +2925,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCHeroMorph.h	naming	claimed	B_MORPHSORT_1: add-only opt-in, declaration of CTextureMorphs::TransferBinaryIn (after B_VECCLEAR_3)
 2026-12-23	B	005bb32e	naming	claimed	B_PRIMHOMES_1: STLport __default_constructed_aux of CEnginePrimitiveHandle
 2026-12-23	B	0081d620	naming	claimed	B_MORPHSORT_1: push_back of the texture morph vector
+2026-12-23	B	00656a40,0049d380	naming	claimed	B_FILLN_1: fill_insert of C2DCoordI, CCamera copy constructor
