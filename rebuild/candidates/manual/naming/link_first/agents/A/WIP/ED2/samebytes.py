@@ -35,6 +35,8 @@ def check(p,h,f):
     return ' ; '.join(m) or 'SAME'
 if __name__=='__main__':
     for h in sys.argv[2:]:
+        if ':' in h:      # HOME:ROW:SYMBOL, a pair that RS4 does not list
+            h,a,f=h.split(':',2); w=check('%s/%s.obj'%(sys.argv[1],a),int(h,16),f); n+=1; bad+=w!='SAME'; print(h,a,w[:300]); continue
         for r in H.cc.get(h,[]):
             if not r['proof'].startswith('same bytes'): continue
             w=check('%s/%s.obj'%(sys.argv[1],r['row_with_the_copy']),int(h,16),r['function']); n+=1; bad+=w!='SAME'; print(h,r['row_with_the_copy'],w[:300])

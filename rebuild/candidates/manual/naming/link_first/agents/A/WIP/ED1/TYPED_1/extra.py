@@ -26,7 +26,7 @@ for a,(h,s,mod,nm,was) in X.items():
     open(root+'/'+src(a),'w').write(h+common+thin+was+inc); T.append('\t'.join((a,'ED1','self','self','hand_port',s,a,''))); B.append('\t'.join((a,mod+'::'+nm,'FableWin.pdb, Ego_r.pdb')))
     if man[a]!=(nm,mod): M.append('\t'.join((a,mod,nm,man[a][0],man[a][1])))
 # ~CModeStandBase over the shared classes (ED2's name and slots)
-a='0073d860'; open(root+'/'+src(a),'w').write(open(KK+'TYPED_1/0073d860.cpp').read())
+pass   # 0073d860 left this kit (small kit with 008db030 008db0e0 008db190)
 T.append('\t'.join((a,'ED1','self','self','hand_port','??1CModeStandBase@@UAE@XZ',a,'')))
 # CTCBoastingCrowdControl: implicit destructor, deleting destructor thin on the constructor's unit
 h_='rebuild/include/engine/CTCBoastingCrowdControl.h'; t=subprocess.run(['git','show','HEAD:'+h_],capture_output=True,text=True).stdout; o=' virtual ~CTCBoastingCrowdControl();\n'; assert t.count(o)==1
@@ -56,4 +56,4 @@ for a in OUT:
     D.append('\t'.join(('replace' if a in have else 'add',a,leaf,'one-source:callee-tree','%s::clear over the _M_erase 0x%s. %s No PDB set lists this STLport instance.%s'%(mod.split('::')[1],e.upper(),why,'; was:'+have[a] if a in have else ''))))
     B.append('\t'.join((a,mod+'::'+name,'descriptive (callee tree)')))
     if man[a]!=(name,mod): M.append('\t'.join((a,mod,name,man[a][0],man[a][1])))
-json.dump(dict(rows=['00458994','0073d860','00784180']+sorted(X)+sorted(OUT),T=T,D=D,B=B,M=M),open(KK+'TYPED_1/part_ex.json','w')); print('extra',5+len(OUT),'rows')
+json.dump(dict(rows=['00458994','00784180']+sorted(X)+sorted(OUT),T=T,D=D,B=B,M=M),open(KK+'TYPED_1/part_ex.json','w')); print('extra',5+len(OUT),'rows')
