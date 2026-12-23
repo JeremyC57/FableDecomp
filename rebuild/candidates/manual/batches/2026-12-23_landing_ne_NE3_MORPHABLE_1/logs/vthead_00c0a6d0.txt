@@ -1,0 +1,10 @@
+00c0a6d0.obj ??_7CInnerContainer_00c0a6d0@@6B@ retail 012b1b78 slots 1 BAD notes 0
+  BOUND 012b1b78 from the landed bindings; stored by the instruction at 00c09b8d, 00c0a640, 00c0a726
+  0 BAD 00c09d20 ?v00@CRoot_00c0a6d0@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+  RETAIL_LONGER next dword 00c09d50 is a manifest function start
+00c0a6d0.obj ??_7COuterContainer_00c0a6d0@@6B@ retail 012b1c40 slots 1 BAD notes 0
+  BOUND 012b1c40 from the landed bindings; stored by the instruction at 00c09f4d, 00c0a5f0, 00c0a6ff
+  0 BAD 00c0a010 ?v00@CRoot_00c0a6d0@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+  RETAIL_LONGER next dword 00c0a040 is a manifest function start
+??_7CRoot_00c0a6d0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

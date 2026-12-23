@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L340 in HEAD, $L430 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CItemList@@QAE@J@Z -> ??0CItemList@@QAE@J@Z
+LEAFEQ_EH map line used: ??0CListImpl@@QAE@J@Z -> ??0PKCTRMorphable@@QAE@J@Z
+LEAFEQ_EH map line used: __ehhandler$??0CItemList@@QAE@J@Z -> __ehhandler$??0CItemList@@QAE@J@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 3 map lines used)

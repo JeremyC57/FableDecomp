@@ -44331,9 +44331,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c17850	Release	PKCAutoDelete<CUnprovenPKObject_00c17850>	unknown	undefined	0		0	yes	accepted									
 00c17910	ReleaseWaypointData	CWaypointDataOwner_00c17910	__thiscall	void	1	CActiveFile *	1	yes	accepted									
 00c17940	PKSerialiseLoad<CBankData>	_global	unknown	undefined	0		0	yes	accepted									
-00c17ad0	SetMemberConst_00c17ad0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c17ad0.cpp
-00c17af0	ScalarDeletingDestructor	CVtable_012b2db0	unknown	undefined	0		0			discovered	gapscan							
-00c17b10	~CMember_00c17b10	CMember_00c17b10	__thiscall	void	1	CPixelShaderData *	1	yes	accepted									
+00c17ad0	~PKCContainer_00c17b70	PKCContainer_00c17b70	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c17ad0.cpp
+00c17af0	`scalar deleting destructor'	PKCContainer_00c17b70	unknown	undefined	0		0			discovered	gapscan							
+00c17b10	~PKCTRMorphable	PKCTRMorphable	__thiscall	void	1	CPixelShaderData *	1	yes	accepted									
 00c17b70	MoveAllItems	_global	unknown	undefined	0		0	yes	accepted									
 00c17be0	MorphToTree	PKCTRMorphable	unknown	undefined	0		0			discovered	gapscan							
 00c17d90	Slot4	CUnprovenMorphableHandle_00C185B0	unknown	undefined	0		0			discovered	gapscan							
@@ -44346,11 +44346,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c18340	Slot11	CMorphableNode_00c185b0	unknown	undefined	0		0			discovered	gapscan							
 00c18410	Slot12	CMorphableNode_00c185b0	unknown	undefined	0		0			discovered	gapscan							
 00c184e0	Slot13	CUnprovenMorphableHandle_00C185B0	unknown	undefined	0		0			discovered	gapscan							
-00c185b0	Initialize	CCombatAbilityStrafeDef::CCombatAbilityStrafeDef	unknown	undefined	0		0	yes	accepted									
+00c185b0	PKCTRMorphable	PKCTRMorphable	unknown	undefined	0		0	yes	accepted									
 00c186d0	Slot00	CMorphableNode_00c185b0	unknown	undefined	0		0			discovered	gapscan							
 00c187a0	Slot01	CMorphableNode_00c185b0	unknown	undefined	0		0			discovered	gapscan							
 00c18870	MorphToArray	PKCTRMorphable	unknown	undefined	0		0			discovered	gapscan							
-00c18a20	`scalar deleting destructor'	CVtable_012b2dec	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c18a20.cpp
+00c18a20	`scalar deleting destructor'	PKCTRMorphable	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c18a20.cpp
 00c18a40	sub_00c18a40	_global	unknown	undefined	0		0			discovered	gapscan							
 00c18a50	sub_00c18a50	_global	unknown	undefined	0		0			discovered	gapscan							
 00c18a60	sub_00c18a60	_global	unknown	undefined	0		0			discovered	gapscan							

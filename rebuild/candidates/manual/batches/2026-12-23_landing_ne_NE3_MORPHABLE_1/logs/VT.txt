@@ -1,0 +1,56 @@
+00c09b70 GATE2 OK (owner: HEAD verdict unchanged)
+00c09f30 GATE2 OK (owner: HEAD verdict unchanged)
+00c0a5c0 GATE2 OK (owner: HEAD verdict unchanged)
+00c0a610 GATE2 OK (owner: HEAD verdict unchanged)
+00c0a6d0 GATE2 OK (owner: HEAD verdict unchanged)
+00c0ece0 GATE2 OK (owner: HEAD verdict unchanged)
+00c0edf0 GATE2 OK (owner: HEAD verdict unchanged)
+00c0f580 GATE2 OK (owner: HEAD verdict unchanged)
+00c0f780 GATE2 OK (owner: HEAD verdict unchanged)
+00c0fdf0 GATE2 OK (owner: HEAD verdict unchanged)
+00c0fe40 GATE2 OK (owner: HEAD verdict unchanged)
+00c0fe90 GATE2 OK (owner: HEAD verdict unchanged)
+00c0fee0 GATE2 OK (owner: HEAD verdict unchanged)
+00c10320 GATE2 OK (owner: HEAD verdict unchanged)
+00c10400 GATE2 OK (owner: HEAD verdict unchanged)
+00c104f0 GATE2 OK (owner: HEAD verdict unchanged)
+00c17ad0 GATE2 OK
+00c17af0 GATE2 OK
+00c17b10 GATE2 OK
+00c185b0 GATE2 OK
+00c18a20 GATE2 OK
+00c19250 GATE2 OK (owner: better than HEAD, VTBETTER_00c19250.txt)
+00c19660 GATE2 OK (owner: better than HEAD, VTBETTER_00c19660.txt)
+00c302b0 GATE2 OK (owner: HEAD verdict unchanged)
+00c30300 GATE2 OK (owner: HEAD verdict unchanged)
+00c30350 GATE2 OK (owner: HEAD verdict unchanged)
+00c30400 GATE2 OK (owner: HEAD verdict unchanged)
+00c30450 GATE2 OK (owner: HEAD verdict unchanged)
+00c304a0 GATE2 OK (owner: HEAD verdict unchanged)
+00c304f0 GATE2 OK (owner: HEAD verdict unchanged)
+00c30550 GATE2 OK (owner: HEAD verdict unchanged)
+00c305e0 GATE2 OK (owner: HEAD verdict unchanged)
+00c30640 GATE2 OK (owner: HEAD verdict unchanged)
+00c306d0 GATE2 OK (owner: HEAD verdict unchanged)
+00c30730 GATE2 OK (owner: HEAD verdict unchanged)
+01210c80 GATE2 OK (owner: HEAD verdict unchanged)
+01210d80 GATE2 OK (owner: HEAD verdict unchanged)
+0121138a GATE2 OK (owner: HEAD verdict unchanged)
+01211392 GATE2 OK (owner: HEAD verdict unchanged)
+0121139a GATE2 OK (owner: HEAD verdict unchanged)
+012113a2 GATE2 OK (owner: HEAD verdict unchanged)
+012113b4 GATE2 OK (owner: HEAD verdict unchanged)
+012113bc GATE2 OK (owner: HEAD verdict unchanged)
+012113c4 GATE2 OK (owner: HEAD verdict unchanged)
+012113cc GATE2 OK (owner: HEAD verdict unchanged)
+012113d4 GATE2 OK (owner: HEAD verdict unchanged)
+012113dc GATE2 OK (owner: HEAD verdict unchanged)
+012113e4 GATE2 OK (owner: HEAD verdict unchanged)
+012113ec GATE2 OK (owner: HEAD verdict unchanged)
+01211f10 GATE2 OK
+01211ffb GATE2 OK
+01212003 GATE2 OK
+0121200e GATE2 OK
+01212019 GATE2 OK
+012120ac GATE2 OK (owner: better than HEAD, VTBETTER_012120ac.txt)
+012120b4 GATE2 OK (owner: better than HEAD, VTBETTER_012120b4.txt)

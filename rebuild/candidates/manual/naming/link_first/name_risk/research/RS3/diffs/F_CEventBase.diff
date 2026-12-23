@@ -1,0 +1,652 @@
+--- a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp
++++ b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_CEventDied_00669300.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventDied : public CEventBase {   // Ego_r.pdb 24 bytes
++public:
++    // slot 0: the implicit destructor, 0x00669360
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00669350
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x008115A0
+ public:
+     CEventDied(CThing* killedBy, CThing* deadBody);
+     CIntelligentPointer<CThing> PKilledBy;                  // +0x08
+--- a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
++++ b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventDied : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x0125AAF4
++public:
++    // slot 0: the implicit destructor, 0x00669360
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00669350
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x008115A0
+ public:
+     CEventDied(CThing* a, CThing* b) : PKilledBy(a), PDeadBody(b) { }   // J108 (0x00669300)
+     CIntelligentPointer<CThing> PKilledBy;                  // +0x08
+--- a/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp
++++ b/rebuild/src/compiled/00/69/NEntityEventsCEventCutSceneAnimEvent_scalardeletingdestructor_006957e0.cpp
+@@ -16,13 +16,24 @@
+     CCharString();
+     ~CCharString();                                         // 0x0099EAE0
+ };
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                         // vtable 0x0124F2C4
+ public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long EventType;                                         // +0x04
+ };
+ class CEventCutSceneAnimEvent : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x006957E0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00692370
+ public:
+     CCharString EventName;                    // +0x08
+ };
+--- a/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp
++++ b/rebuild/src/compiled/00/6a/NEntityEventsCEventItemUsed_CEventItemUsed_006a0750.cpp
+@@ -19,14 +19,26 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventItemUsed : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x006A07A0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x006A0790
+ public:
+     CEventItemUsed(CThing& thing);
+     CIntelligentPointer<CThing> UsedBy;            // +0x08
+--- a/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp
++++ b/rebuild/src/compiled/00/83/NEntityEventsCEventTriggered_CEventTriggered_0083cf20.cpp
+@@ -19,14 +19,26 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventTriggered : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0083CF70
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0083CF60
+ public:
+     CEventTriggered(CThing& thing);
+     CIntelligentPointer<CThing> TriggeredBy;            // +0x08
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventShownItem_CEventShownItem_0084aee0.cpp
+@@ -21,14 +21,26 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventShownItem : public CEventBase {   // Ego_r.pdb 24 bytes
++public:
++    // slot 0: the implicit destructor, 0x00812130
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00812100
+ public:
+     CEventShownItem(CThing& thingShowingItem, CThing& itemShown);
+     CIntelligentPointer<CThing> ThingShowingItem;                  // +0x08
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedTo_CEventTalkedTo_0084af90.cpp
+@@ -19,14 +19,26 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventTalkedTo : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0084AFE0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0084AFD0
+ public:
+     CEventTalkedTo(CThing& thing);
+     CIntelligentPointer<CThing> TalkedToBy;            // +0x08
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
+@@ -19,14 +19,26 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventOpenedChest : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0084B0D0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0084B0C0
+ public:
+     CEventOpenedChest(CThing& thing);
+     CIntelligentPointer<CThing> PChest;            // +0x08
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_CEventTalkedToAnyone_0084b100.cpp
+@@ -19,14 +19,26 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventTalkedToAnyone : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0084B150
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0084B140
+ public:
+     CEventTalkedToAnyone(CThing& thing);
+     CIntelligentPointer<CThing> PThingTalkedTo;            // +0x08
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventTalkedToAnyone_scalardeletingdestructor_0084b150.cpp
+@@ -14,13 +14,24 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                         // vtable 0x0124F2C4
+ public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long EventType;                                         // +0x04
+ };
+ class CEventTalkedToAnyone : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0084B150
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0084B140
+ public:
+     CIntelligentPointer<CThing> PThingTalkedTo; // +0x08
+ };
+--- a/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp
++++ b/rebuild/src/compiled/00/84/CEvent0084b690_CEvent0084b690_0084b690.cpp
+@@ -32,12 +32,23 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x0057A502 for size
+ class CEventBase { public:                        // vtable 0x0124F2C4
+-    virtual void v00();
++public:
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long m_eventType;                      // +4
+-    ~CEventBase() { }
++    
+ };
++#pragma optimize("",on)
+ }
+ 
+ struct __declspec(novtable) CEvent_0084b690 : NEntityEvents::CEventBase {
+--- a/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp
++++ b/rebuild/src/compiled/00/87/NEntityEventsCEventKillLocked_CEventKillLocked_0087fed0.cpp
+@@ -19,14 +19,27 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventKillLocked : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x0087FF30
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0087FF10
++    virtual long GetLifeTime() const;                                                          // slot 3  0x0087FF20
+ public:
+     CEventKillLocked(const CThing* thing);
+     CIntelligentPointer<const CThing> PKiller;            // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_CEventHeroHasBeenSpottedPickpocketing_008ab7b0.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedPickpocketing : public CEventBase {   // Ego_r.pdb 24 bytes
++public:
++    // slot 0: the implicit destructor, 0x008AB810
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB800
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810EB0
+ public:
+     CEventHeroHasBeenSpottedPickpocketing(CThing* target, CThing* spotter);
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedPickpocketing : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781B0
++public:
++    // slot 0: the implicit destructor, 0x008AB810
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB800
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810EB0
+ public:
+     CEventHeroHasBeenSpottedPickpocketing(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB7B0)
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_CEventHeroHasBeenSpottedPickingLock_008ab840.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedPickingLock : public CEventBase {   // Ego_r.pdb 24 bytes
++public:
++    // slot 0: the implicit destructor, 0x008AB8A0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB890
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810EC0
+ public:
+     CEventHeroHasBeenSpottedPickingLock(CThing* target, CThing* spotter);
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedPickingLock : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781C8
++public:
++    // slot 0: the implicit destructor, 0x008AB8A0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB890
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810EC0
+ public:
+     CEventHeroHasBeenSpottedPickingLock(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB840)
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_CEventHeroHasBeenSpottedStealing_008ab8d0.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedStealing : public CEventBase {   // Ego_r.pdb 24 bytes
++public:
++    // slot 0: the implicit destructor, 0x008AB930
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB920
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810ED0
+ public:
+     CEventHeroHasBeenSpottedStealing(CThing* target, CThing* spotter);
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
+@@ -21,14 +21,27 @@
+ #include "engine/CThing.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                          // Ego_r.pdb 8 bytes, vtable 0x0124F2C4
+ public:
+     CEventBase() : WorldFrame(0) { }
++public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                        // +0x04
+ };
+ class CEventHeroHasBeenSpottedStealing : public CEventBase {   // Ego_r.pdb 24 bytes, vtable 0x012781E0
++public:
++    // slot 0: the implicit destructor, 0x008AB930
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008AB920
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810ED0
+ public:
+     CEventHeroHasBeenSpottedStealing(CThing* a, CThing* b) : PTarget(a), PSpotter(b) { }   // J108 (0x008AB8D0)
+     CIntelligentPointer<CThing> PTarget;                  // +0x08
+--- a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp
++++ b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_CEventFiredShot_008bfe20.cpp
+@@ -19,14 +19,27 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventFiredShot : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x008BFE80
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008BFE60
++    virtual long GetLifeTime() const;                                                          // slot 3  0x008BFE70
+ public:
+     CEventFiredShot(CThing& thing);
+     CIntelligentPointer<CThing> PTarget;            // +0x08
+--- a/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp
++++ b/rebuild/src/compiled/00/8b/NEntityEventsCEventFiredShot_scalardeletingdestructor_008bfe80.cpp
+@@ -14,13 +14,25 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                         // vtable 0x0124F2C4
+ public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long EventType;                                         // +0x04
+ };
+ class CEventFiredShot : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x008BFE80
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x008BFE60
++    virtual long GetLifeTime() const;                                                          // slot 3  0x008BFE70
+ public:
+     CIntelligentPointer<CThing> PTarget;      // +0x08
+ };
+--- a/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h
++++ b/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h
+@@ -52,6 +52,7 @@
+ #ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+     CEventExpressionPerformedTo(CThingCreatureBase*, long, const CDefPointer<const CExpressionDef>&, long, long);
+     virtual EEventType GetType() const;
++    virtual long GetLifeTime() const;                                    // slot 3 of 0x01274240: 0x00810EE0 (Ego_r.pdb + FableWin.pdb)
+ #endif
+ #ifdef FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+     static EEventType FABLE_FASTCALL StatGetType() { return EVENT_EXPRESSION_PERFORMED_TO; }
+--- a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp
++++ b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_CEventChildHurtGoToMother_009156c0.cpp
+@@ -19,14 +19,27 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {
+ public:
+     CEventBase() : WorldFrame(0) {}
++public:
+     virtual ~CEventBase() {}
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                         // +0x04
+ };
+ class CEventChildHurtGoToMother : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x00915720
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00915700
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x00915710
+ public:
+     CEventChildHurtGoToMother(const CThing* thing);
+     CIntelligentPointer<const CThing> PChild;            // +0x08
+--- a/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp
++++ b/rebuild/src/compiled/00/91/NEntityEventsCEventChildHurtGoToMother_scalardeletingdestructor_00915720.cpp
+@@ -14,13 +14,25 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase {                                         // vtable 0x0124F2C4
+ public:
+     virtual ~CEventBase() { }
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long EventType;                                         // +0x04
+ };
+ class CEventChildHurtGoToMother : public CEventBase {
++public:
++    // slot 0: the implicit destructor, 0x00915720
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00915700
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x00915710
+ public:
+     CIntelligentPointer<const CThing> PChild; // +0x08
+ };

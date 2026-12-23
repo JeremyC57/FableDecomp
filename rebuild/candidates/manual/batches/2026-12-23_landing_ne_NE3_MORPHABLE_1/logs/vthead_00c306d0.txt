@@ -1,0 +1,12 @@
+00c306d0.obj ??_7CContainer_00c306d0@@6B@ retail 012b4bd8 slots 7 BAD notes 0
+  BOUND 012b4bd8 from the landed bindings; stored by the instruction at 00c3036d, 00c304d0, 00c306fd
+  0 BAD 00c30210 ?v00@CRoot_00c306d0@@UAEXXZ want ?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z
+  1 BAD 00c30230 ?v01@CContainer_00c306d0@@UAEXXZ want ?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z
+  2 BAD 00c30250 ?v02@CContainer_00c306d0@@UAEXXZ want ?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z
+  3 BAD 00c30270 ?v03@CContainer_00c306d0@@UAEXXZ want ?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z
+  4 BAD 00c303e0 ?v04@CContainer_00c306d0@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2f6e0 ?v05@CContainer_00c306d0@@UAEXXZ want ?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  6 BAD 00c2f6f0 ?Init@CContainer_00c306d0@@UAEXXZ want ?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  RETAIL_LONGER next dword 00c2f700 is a manifest function start
+??_7CRoot_00c306d0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

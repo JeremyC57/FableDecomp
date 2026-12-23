@@ -1,0 +1,4 @@
+# leaf ??1CPixelShaderData@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c17ad0	a	pickany	7	7	y	y	??1CPixelShaderDataBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L344
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CPixelShaderData@@QAE@XZ

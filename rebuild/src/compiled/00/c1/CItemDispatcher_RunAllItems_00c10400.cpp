@@ -12,33 +12,27 @@
 // Vtables: the local list 0x012B1B78 (base 0x012B1AB0, dead in both directions), the collect-all visitor 0x012B2624
 //   (Visit 0x00C10720 = m_pList->Add(item); out-of-line ctor 0x00C10700) over the visitor base 0x012B260C.
 // Shape: the 8-byte action whose address is taken inside the loop gives the `and esp,-8` aligned frame.
-struct CListItem;
+// The member at +8 is built on libpk/PKCTRMorphable.h (constructor 0x00C185B0 and destructor 0x00C17B10) since kit NE3_MORPHABLE_1, 2026-12-23; a local model stood here under the name CListImpl.
+#define FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#include "libpk/PKCTRMorphable.h"
 
-struct CListImpl {                              // the list's implementation object (+0x8 of the typed list)
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Add(void* owner, CListItem* item);        // slot 5 (+0x14)
-    virtual bool Remove(void* owner, CListItem* item);     // slot 6 (+0x18)
-    virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10();
-    virtual CListItem* GetFirst();                         // slot 11 (+0x2c)
-    void* m_data;
-    CListImpl(long mode);                       // 0x00C185B0
-    ~CListImpl();                               // 0x00C17B10
-};
+struct CListItem;
 
 struct CTypedListBase {                         // vtable 0x012B1AB0
     virtual void Slot0();
-    CListImpl* m_pImpl;                         // +0x4
-    CTypedListBase(CListImpl* impl) : m_pImpl(impl) { }
+    PKCTRMorphable* m_pImpl;                         // +0x4
+    CTypedListBase(PKCTRMorphable* impl) : m_pImpl(impl) { }
     ~CTypedListBase() { }
 };
 
 struct CItemList : public CTypedListBase {      // vtable 0x012B1B78
-    CListImpl m_impl;                           // +0x8
+    PKCTRMorphable m_impl;                           // +0x8
     virtual void Slot0();
     CItemList(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
     ~CItemList() { }
-    bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }
-    CListItem* GetFirst() { return m_pImpl->GetFirst(); }
+    void Remove(CListItem* item) { m_pImpl->Remove(this, item); }
+    CListItem* GetFirst() { return static_cast<CListItem*>(m_pImpl->GetFirst()); }
 };
 
 #include "engine/CItemVisitor.h"   // CItemVisitor and its three visitors (descriptive libpk model)

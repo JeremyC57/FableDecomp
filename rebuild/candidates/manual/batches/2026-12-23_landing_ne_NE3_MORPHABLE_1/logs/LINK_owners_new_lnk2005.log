@@ -1,0 +1,5 @@
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c09f30.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c104f0.obj

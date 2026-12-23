@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14180 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 856 landed candidate objects
+orphan check: preprocessor cache 1029 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 856 hits (173 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CFlatNode_00c185b0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CListImpl@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_00c185b0@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMorphableNode_00c185b0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNode@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNode_00c0a6d0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSmallNode_00c0edf0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTreeNode_00c185b0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CListImpl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMember_00c17b10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPixelShaderData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSmallNode_00c0ece0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMorphableNode_00c185b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPixelShaderDataBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2db0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b2db0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CPixelShaderData@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,19 @@
+00c19250.obj ??_7PKCContainer_00c17b70@@6B@ retail 012b2db0 slots 15 OK notes 0
+  BOUND 012b2db0 from the landed bindings; stored by the instruction at 00c17ad0, 00c17ae2, 00c17af8
+  14 OK 00c17af0 ??_EPKCContainer_00c17b70@@UAEPAXI@Z ??_G by name
+  END next table 012b2dec starts here, stored by the instruction at 00c17b2d
+00c19250.obj ??_7PKCTRRedblackTree@@6B@ retail 012b2f0c slots 15 BAD notes 0
+  BOUND 012b2f0c from the landed bindings; stored by the instruction at 00c1926f, 00c1951e
+  0 BAD 00c18a40 ?IsArray@PKCTRRedblackTree@@UAEHXZ want ?ReturnZero_00c18a40@T@@QAEHXZ
+  1 BAD 00c18a50 ?IsTree@PKCTRRedblackTree@@UAEHXZ want ?GetIntMember_00c18a50@T@@QAEHXZ
+  3 BAD 00c18a60 ?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z want ?DoNothing_00c18a60@T@@QAEXH@Z
+  4 BAD 00c18a70 ?Reserve@PKCTRRedblackTree@@UAEXJ@Z want ?DoNothing_00c18a70@T@@QAEXH@Z
+  7 BAD 00c19080 ?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z want ?Find@PKCTRRedblackTree_00c18b20@@UAEPAXPAVPKCTRComparator_00c19010@@PBX@Z
+  8 BAD 00c19010 ?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z want ?FindByKey@PKCTRRedblackTree_00c18b20@@UAEPAXPAVPKCTRComparator_00c19010@@PBX@Z
+  9 BAD 00c190f0 ?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z want ?GetItemByIndex@CVtable_012b2f0c@@QAEPAXJ@Z
+  10 BAD 00c19130 ?GetCount@PKCTRRedblackTree@@UAEJXZ want ?GetCount@PKCTRRedblackTree_00c18df0@@UAEJXZ
+  11 BAD 00c19150 ?GetFirst@PKCTRRedblackTree@@UAEPAXXZ want ?GetFirst@PKCTRRedblackTree_00c18b20@@UAEPAXXZ
+  12 BAD 00c19180 ?GetLast@PKCTRRedblackTree@@UAEPAXXZ want ?GetLast@PKCTRRedblackTree_00c18b20@@UAEPAXXZ
+  13 BAD 00c19110 ?ForEach@PKCTRRedblackTree@@UAEXPAX@Z want ?ForEach@PKCTRRedblackTree_00c18d50@@UAEXPAVPKCTRVisitor_00c18d50@@@Z
+  14 OK 00c19660 ??_EPKCTRRedblackTree@@UAEPAXI@Z ??_G by name
+GATE2 BAD

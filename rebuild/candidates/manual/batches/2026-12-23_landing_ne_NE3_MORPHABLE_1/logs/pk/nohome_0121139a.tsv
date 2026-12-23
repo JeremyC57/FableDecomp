@@ -1,0 +1,7 @@
+??0CCollectAllItems@@QAE@PAUCItemList@@@Z
+??0CItemVisitor@@QAE@XZ
+??0CTypedListBase@@QAE@PAVPKCTRMorphable@@@Z
+??1CItemVisitor@@UAE@XZ
+??1CTypedListBase@@QAE@XZ
+?GetFirst@CItemList@@QAEPAUCListItem@@XZ
+?Remove@CItemList@@QAEXPAUCListItem@@@Z

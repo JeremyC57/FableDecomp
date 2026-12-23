@@ -1,0 +1,2575 @@
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+@@ -17,10 +17,13 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:    // vtable 0x01237F1C
++    
++    CIntelligentPointer() {}
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;
+ struct CVillageTask {
+     virtual void v00();
+     void* m_pVillage;                       // +0x04
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+@@ -12,7 +12,7 @@
+ class CThingCreatureBase;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;
+     CBaseIntelligentPointer();                      // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+@@ -20,8 +20,10 @@
+     void SetPItem(CBaseObject* item);               // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -39,7 +41,7 @@
+ void CThingCreatureBase::SetAttackedByCreature(CThingCreatureBase* attacker)
+ {
+     WFLastAttackedByCreature = CWorld::GetFrame();
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)attacker);
+     PLastAttackedByCreature.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693c70.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693c70.cpp
+@@ -32,14 +32,20 @@
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CCreaturePointer : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CCreaturePointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
+-struct CThingPointer : CBaseIntelligentPointer {        // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CThingPointer() : CBaseIntelligentPointer() {}
++typedef CIntelligentPointer<CThingCreatureBase> CCreaturePointer;
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:        // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
++    CIntelligentPointer() : CBaseIntelligentPointer() {}
+ };
++typedef CIntelligentPointer<CThing> CThingPointer;
+ class CCPPointerInfo { public:
+     long Count;
+ };
+--- a/rebuild/src/compiled/00/6d/CTCFollowed_AddFollower_006d50c0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCFollowed_AddFollower_006d50c0.cpp
+@@ -20,24 +20,29 @@
+ class CThingAICreature;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                                // +0x04
+     CBaseIntelligentPointer();                      // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+     void SetPItem(CBaseObject* item);               // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    
++    CIntelligentPointer(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerAICreature;
+ 
+ struct CThingPointerList {                          // retail std::list: one sentinel pointer
+     void* head;
+-    void push_back(const CIntelligentPointer& value);   // 0x004BA4E0
++    void push_back(const CIntelligentPointer<CThing>& value);   // 0x004BA4E0
+ };
+ struct CAICreaturePointerList {
+     void* head;
+@@ -76,7 +81,7 @@
+ void CTCFollowed::AddFollower(CThing& follower, bool aiFollower)
+ {
+     if (!IsFollower(&follower)) {
+-        Followers.push_back(CIntelligentPointer(&follower));
++        Followers.push_back(CIntelligentPointer<CThing>(&follower));
+         AddEmoteIcon(follower);
+         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
+     }
+--- a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_CTCDParticleEmitter_006dff30.cpp
++++ b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_CTCDParticleEmitter_006dff30.cpp
+@@ -27,14 +27,20 @@
+ };
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C
+-    virtual void v01();
+-    CIntelligentPointerEmitter() {}
++template <class T> class CIntelligentPointer;
++namespace NParticleEngine { class CParticleEmitter; }
++template <> class CIntelligentPointer<NParticleEngine::CParticleEmitter> : public CBaseIntelligentPointer { public:   // vtable 0x0125A26C
++    
++    CIntelligentPointer() {}
+ };
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {     // vtable 0x01238C6C
+-    virtual void v01();
+-    CIntelligentPointerThing() {}
++typedef CIntelligentPointer<NParticleEngine::CParticleEmitter> CIntelligentPointerEmitter;
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:     // vtable 0x01238C6C
++    
++    CIntelligentPointer() {}
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ #include "engine/CCountedPointer.h"
+ struct CParticleCreationParameters;
+ class CTCDParticleEmitter : public CTCDriverBase { public:
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp
+@@ -25,24 +25,27 @@
+ //   0x00A01B90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z (was ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z)
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;                              // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     void* GetPItem() const;                     // 0x00A01B50
+     void SetPItem(CBaseObject*);                  // 0x00A01B90
+ };
+-struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C
+-    virtual void v00();
+-    CIntelligentPointerEmitter() {}
+-    CIntelligentPointerEmitter(NParticleEngine::CParticleEmitter* item) { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+-    CIntelligentPointerEmitter& operator=(const CIntelligentPointerEmitter& other)
++template <class T> class CIntelligentPointer;
++namespace NParticleEngine { class CParticleEmitter; }
++template <> class CIntelligentPointer<NParticleEngine::CParticleEmitter> : public CBaseIntelligentPointer { public:   // vtable 0x0125A26C
++    
++    CIntelligentPointer() {}
++    CIntelligentPointer(NParticleEngine::CParticleEmitter* item) { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+         SetPItem(reinterpret_cast<CBaseObject*>(other.CBaseIntelligentPointer::GetPItem()));
+         return *this;
+     }
+     NParticleEngine::CParticleEmitter* GetPItem() const { return (NParticleEngine::CParticleEmitter*)CBaseIntelligentPointer::GetPItem(); }
+ };
++typedef CIntelligentPointer<NParticleEngine::CParticleEmitter> CIntelligentPointerEmitter;
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x006E0E80 ?SendCreationCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z (was ?SendCreationCriteriaSound@@YIXPAVCThing@@@Z)
+--- a/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
+@@ -14,7 +14,7 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -22,8 +22,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+@@ -34,7 +36,7 @@
+     bool Blocked;                          // +0x00
+     C3DVector Prong;                       // +0x04
+     long ProngBlockageTimer;               // +0x10
+-    CIntelligentPointer POccupier;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> POccupier;         // +0x14
+ };
+ 
+ struct CCombatRing {
+@@ -52,5 +54,5 @@
+ {
+     RingThickness = 0.0f;
+     for (CProng* prong = Prongs_first; prong != Prongs_last; ++prong)
+-        prong->POccupier = CIntelligentPointer(0);
++        prong->POccupier = CIntelligentPointer<CThingCreatureBase>(0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
++++ b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+@@ -11,7 +11,7 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+@@ -19,8 +19,10 @@
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -45,7 +47,7 @@
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         POccupier.SetPItem(pointer.GetPItem());
+     }
+--- a/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
++++ b/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+@@ -10,7 +10,7 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+@@ -18,8 +18,10 @@
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -39,7 +41,7 @@
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         CBaseObject* occupier = pointer.GetPItem();
+         POccupier.SetPItem(occupier);
+--- a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
++++ b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingObject> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_AimMissileWeapon(const CCreatureAction_AimMissileWeapon& other);
+ };
+--- a/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00719dd0.cpp
++++ b/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00719dd0.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_ReloadMissileWeapon : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingObject> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_ReloadMissileWeapon(const CCreatureAction_ReloadMissileWeapon& other);
+ };
+--- a/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
+@@ -8,7 +8,7 @@
+ class CThing;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -16,8 +16,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+@@ -26,7 +28,7 @@
+ class CThingCreatureBase;
+ 
+ struct CShopperList {
+-    void PushBack(const CIntelligentPointer& shopper);   // 0x0074DA40
++    void PushBack(const CIntelligentPointer<CThingCreatureBase>& shopper);   // 0x0074DA40
+ };
+ 
+ class CTCShop { public:
+@@ -39,7 +41,7 @@
+ void CTCShop::AddShopper(CThingCreatureBase* shopper)
+ {
+     RemoveShopper(shopper);
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)shopper);
+     m_shoppers.PushBack(pointer);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
++++ b/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
+@@ -13,13 +13,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ struct CTargetAndThing_0078e700 {
+     CIntelligentPointerCreature PTargetCreature;   // +0x00
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00792430_CTargetAndThing00792430_00792430.cpp
+@@ -13,13 +13,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ struct CTargetAndThing_00792430 {
+     CIntelligentPointerCreature PTargetCreature;   // +0x00
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00793c00_CTargetAndThing00793c00_00793c00.cpp
+@@ -13,13 +13,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ struct CTargetAndThing_00793c00 {
+     CIntelligentPointerCreature PTargetCreature;   // +0x00
+--- a/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp
++++ b/rebuild/src/compiled/00/79/CTargetAndThing00797890_CTargetAndThing00797890_00797890.cpp
+@@ -13,13 +13,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ struct CTargetAndThing_00797890 {
+     CIntelligentPointerCreature PTargetCreature;   // +0x00
+--- a/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
++++ b/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
+@@ -42,14 +42,16 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;                               // +4
+     CBaseIntelligentPointer();                   // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+     CBaseObject* GetPItem() const;                    // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -88,10 +90,10 @@
+     long                    m_OnhitEveryFrame;   // +0x6c
+     long                    m_nFrameCount;       // +0x70
+     CSpecialAbilitiesLightningSpellDef* PDef;    // +0x74 CDefPointer
+-    void Deactivate(CIntelligentPointer player);
++    void Deactivate(CIntelligentPointer<CThingCreatureBase> player);
+ };
+ 
+-void CLightningBeam::Deactivate(CIntelligentPointer player)
++void CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase> player)
+ {
+     if (m_lsState == 3 || m_lsState == 2 || m_lsState == 1) {
+         m_vDestination = m_vEndPos;
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+@@ -22,18 +22,20 @@
+ class CThing;
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     void* m_pItem;                               // +4
+     CBaseIntelligentPointer();                   // 0x00A01B10
+     CBaseObject* GetPItem() const;                    // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
+ struct CLightningBeam {
+     long m_lsState;                              // +0x00 ELightningState
+-    void Deactivate(CIntelligentPointer player); // 0x0079FE90
++    void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
+ };
+ class CTCWillLightning { public:
+     void* __vftable;                             // +0x00
+@@ -42,7 +44,7 @@
+     float m_fTimeBase;                           // +0x64
+     CRetailList<CCountedPointer<CLightningBeam> > m_lbBeams;     // +0x68
+     long m_lsState;                              // +0x6c ELightningState
+-    CIntelligentPointer m_cbpPlayer;             // +0x70
++    CIntelligentPointer<CThingCreatureBase> m_cbpPlayer;             // +0x70
+     private:
+     void Deactivate();
+     public:
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp
+@@ -121,24 +121,29 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+     CBaseObject* GetPItem() const;                           // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                        // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:  // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
+     CIntelligentPointer() { }
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+-struct CCreaturePointer : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CCreaturePointer() { }
+-    CCreaturePointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CCreaturePointer& operator=(const CCreaturePointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++};
++typedef CIntelligentPointer<CThingCreatureBase> CCreaturePointer;
+ 
+ 
+ // (NF34: the local empty EHeroAbility enum is replaced by engine/EHeroAbility.h, included above)
+@@ -164,7 +169,7 @@
+ class CTCWillLightning : public CTCBase { public:               // vtable 0x0126C724
+     long  WeaponState;                                  // +0x0c
+     bool  LeftHandAnim;                                 // +0x10
+-    CIntelligentPointer PItemRemoved;                   // +0x11
++    CIntelligentPointer<CThing> PItemRemoved;                   // +0x11
+     unsigned char _pad19[3];
+     long  AIHoldingDownTimer;                           // +0x1c
+     long  PrimaryHandEffect;                            // +0x20
+@@ -176,9 +181,9 @@
+     CBeamList m_lbBeams;                                // +0x68
+     long  m_lsState;                                    // +0x6c
+     CCreaturePointer m_cbpPlayer;                       // +0x70
+-    CIntelligentPointer m_tpLeftHandEffect;             // +0x78
+-    CIntelligentPointer m_tpRightHandEffect;            // +0x80
+-    CIntelligentPointer PTargetOverride;                // +0x88
++    CIntelligentPointer<CThing> m_tpLeftHandEffect;             // +0x78
++    CIntelligentPointer<CThing> m_tpRightHandEffect;            // +0x80
++    CIntelligentPointer<CThing> PTargetOverride;                // +0x88
+     unsigned long InitSound;                            // +0x90
+     bool  StartCostingStamina;                          // +0x94
+     bool  BeamsInitialised;                             // +0x95
+--- a/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
++++ b/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
+@@ -12,7 +12,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                        // +0x04
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -20,18 +20,20 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer() {}
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ struct COccupantVector {                            // STLport vector<CIntelligentPointer<CThing> >
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    CIntelligentPointer* begin() { return _M_start; }
+-    CIntelligentPointer& operator[](long n) { return *(begin() + n); }
++    CIntelligentPointer<CThingObject>* _M_start;
++    CIntelligentPointer<CThingObject>* _M_finish;
++    CIntelligentPointer<CThingObject>* _M_end_of_storage;
++    CIntelligentPointer<CThingObject>* begin() { return _M_start; }
++    CIntelligentPointer<CThingObject>& operator[](long n) { return *(begin() + n); }
+ };
+ struct CSeatTable_007b85f0 {
+     unsigned char        _pad00[0x28];
+@@ -40,5 +42,5 @@
+ };
+ void CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant)
+ {
+-    m_occupants[seat] = CIntelligentPointer(occupant);
++    m_occupants[seat] = CIntelligentPointer<CThingObject>(occupant);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
+@@ -30,13 +30,15 @@
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0125A858
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x0125A858
++    
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -47,7 +49,7 @@
+ };
+ 
+ class CCreatureAction_AddRealObjectToInventory : public CCreatureActionBase { public:   // vtable 0x01270D5C
+-    CIntelligentPointer PObject;            // +0xa8: the real object to add
++    CIntelligentPointer<CThingObject> PObject;            // +0xa8: the real object to add
+     virtual void v00();
+     CCreatureAction_AddRealObjectToInventory(CThingCreatureBase* owner, CThing* object);
+ };
+--- a/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb420.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb420.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_AddRealObjectToInventory : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingObject> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_AddRealObjectToInventory(const CCreatureAction_AddRealObjectToInventory& other);
+ };
+--- a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
+@@ -28,14 +28,20 @@
+ };
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CBuildingPointer() { }
++template <class T> class CIntelligentPointer;
++class CThingBuilding;
++template <> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer { public:          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    
++    CIntelligentPointer() { }
+ };
+-struct CAICreaturePointer : CBaseIntelligentPointer {        // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CAICreaturePointer() { }
++typedef CIntelligentPointer<CThingBuilding> CBuildingPointer;
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:        // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    
++    CIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThingAICreature> CAICreaturePointer;
+ #include "engine/CCountedPointer.h"
+ class CCharStringData;
+ class CCharString { public:
+--- a/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
+@@ -32,14 +32,20 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    
++    CIntelligentPointer(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {     // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerBuilding(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerAICreature;
++template <class T> class CIntelligentPointer;
++class CThingBuilding;
++template <> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    
++    CIntelligentPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<CThingBuilding> CIntelligentPointerBuilding;
+ 
+ class CCreatureAction_DowseFire : public CCreatureActionBase { public:   // vtable 0x01274D0C
+     CIntelligentPointerAICreature PAICreature;  // +0xa8 (PDB +0xb4)
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
+@@ -31,13 +31,15 @@
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
++    
+     CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -48,7 +50,7 @@
+ };
+ 
+ class CCreatureAction_FillBucket : public CCreatureActionBase { public:   // vtable 0x01274E2C
+-    CIntelligentPointer PCreatureFilling;   // +0xa8: the owner again
++    CIntelligentPointer<CThingAICreature> PCreatureFilling;   // +0xa8: the owner again
+     virtual void v00();
+     CCreatureAction_FillBucket(CThingCreatureBase* owner);
+ };
+--- a/rebuild/src/compiled/00/84/CCreatureActionShowLove_CCreatureActionShowLove_008438c0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShowLove_CCreatureActionShowLove_008438c0.cpp
+@@ -31,13 +31,15 @@
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
++    
+     CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -48,7 +50,7 @@
+ };
+ 
+ class CCreatureAction_ShowLove : public CCreatureActionBase { public:   // vtable 0x01274F4C
+-    CIntelligentPointer PCreatureLoving;   // +0xa8: the owner again
++    CIntelligentPointer<CThingAICreature> PCreatureLoving;   // +0xa8: the owner again
+     virtual void v00();
+     CCreatureAction_ShowLove(CThingCreatureBase* owner);
+ };
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+@@ -10,14 +10,16 @@
+ };
+ 
+ struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     void SetPItem(void* item);                     // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
++    
+     CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
+ class CIVCountedPointeeBase { public:
+@@ -46,7 +48,7 @@
+ 
+ namespace NEntityEvents {
+ class CEventExpressionPerformedTo : public CEventBase_NEntityEvents { public:   // vtable 0x01274240
+-    CIntelligentPointer m_target;                  // +0x08
++    CIntelligentPointer<CThingCreatureBase> m_target;                  // +0x08
+     CIVCountedPointer   m_data;                    // +0x10
+     long                m_expression;              // +0x14
+     long                m_a;                       // +0x18
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_0084c5f0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_0084c5f0.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_FillBucket : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingAICreature> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_FillBucket(const CCreatureAction_FillBucket& other);
+ };
+--- a/rebuild/src/compiled/00/84/CCreatureActionShowLove_CCreatureActionShowLove_0084c750.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShowLove_CCreatureActionShowLove_0084c750.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_ShowLove : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingAICreature> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_ShowLove(const CCreatureAction_ShowLove& other);
+ };
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_008678b0.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_008678b0.cpp
+@@ -27,17 +27,27 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst(const CThing* item) { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    
++    CIntelligentPointer(const CThing* item) { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointer_CThingConst;
+ 
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
+ 
+ class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase { public:   // vtable 0x01264734
+     CIntelligentPointer_CThingConst PThingThatHit;  // +0x114
+@@ -53,7 +63,23 @@
+     float DustTravelDirection_X;            // +0x13c
+     float DustTravelDirection_Y;            // +0x140
+     float DustTravelDirection_Z;            // +0x144
+-    virtual void v00();
++public:
++    virtual ~CCombatAction_GenericStrikeResponseBase();                                        // slot 0  0x006F84A0
++    virtual void FinishAction();                                                               // slot 4  0x008663D0
++    virtual long GetAnimationTransitionInTime() const;                                         // slot 8  0x006F56B0
++    virtual void Initialise();                                                                 // slot 12  0x00865F40
++    virtual bool IsOverrideableByActionOfSamePriority() const;                                 // slot 24  0x00865E70
++    virtual bool IsActionReadyForInterruption() const;                                         // slot 27  0x00865CF0
++    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;                               // slot 33  0x00865B50
++    virtual void SetHitter(const CThing &);                                                    // slot 40  0x006F5720
++    virtual void SetHitDirection(C3DVector);                                                   // slot 41  0x006F56C0
++    virtual void SetHitPosition(C3DVector);                                                    // slot 42  0x006F56E0
++    virtual bool IsToCauseRecoil() const;                                                      // slot 46  0x00865E00
++    virtual void FrameUpdate();                                                                // slot 56  0x00865C20
++protected:
++    virtual bool IsUsingAnimationMovement() const;                                             // slot 57  0x006F5700
++public:
++    
+     CCombatAction_GenericStrikeResponseBase(CThingCreatureBase& owner, const CThing* thingThatHit,   // Ego_r / FableWin signature (plan 3 kit S2_03)
+                                             const C3DVector& pointOfHit, const C3DVector& directionOfHit);
+ };
+--- a/rebuild/src/compiled/00/86/NCreatureModeCModeDrained_CModeDrained_00868220.cpp
++++ b/rebuild/src/compiled/00/86/NCreatureModeCModeDrained_CModeDrained_00868220.cpp
+@@ -40,8 +40,15 @@
+ 
+ class CCRC { public: static unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length); };   // 0x004014A0: CRC
+ 
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -55,11 +62,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+     virtual void v00();
+@@ -121,8 +131,6 @@
+     }
+ };
+ 
+-
+-
+ class CTCCreatureModeManager { public:
+     class CModeBase { public:
+     virtual void v00();
+--- a/rebuild/src/compiled/00/88/CIntelligentPointer01238c6c_CIntelligentPointer01238c6c_008840b0.cpp
++++ b/rebuild/src/compiled/00/88/CIntelligentPointer01238c6c_CIntelligentPointer01238c6c_008840b0.cpp
+@@ -11,13 +11,16 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_01238c6c : CBaseIntelligentPointer {
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
+     unsigned char m_locked;                     // +0x08
+-    virtual void v00();                         // own vtable 0x01238C6C
+-    CIntelligentPointer_01238c6c();
++                             // own vtable 0x01238C6C
++    CIntelligentPointer();
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointer_01238c6c;
+ 
+-CIntelligentPointer_01238c6c::CIntelligentPointer_01238c6c()
++CIntelligentPointer<CThing>::CIntelligentPointer()
+ {
+     SetPItem(0);
+     m_locked = 0;
+--- a/rebuild/src/compiled/00/8a/CTCTargetingAI_SetScriptTargetOverride_008abba0.cpp
++++ b/rebuild/src/compiled/00/8a/CTCTargetingAI_SetScriptTargetOverride_008abba0.cpp
+@@ -12,7 +12,7 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -20,8 +20,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -33,7 +35,7 @@
+ 
+ void CClass_008abba0::AssignTarget_008abba0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c7fd0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c7fd0.cpp
+@@ -35,12 +35,15 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem(other.GetPItem()); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ class CCreatureAction_BanditKingThrowWeapons : public CCreatureActionBase { public:   // vtable 0x0128193C
+     CIntelligentPointerCreature Target;     // +0xa8 (PDB +0xb4)
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c9790.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c9790.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_BanditKingThrowWeapons : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingCreatureBase> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_BanditKingThrowWeapons(const CCreatureAction_BanditKingThrowWeapons& other);
+ };
+--- a/rebuild/src/compiled/00/8d/CCreatureActionReloadMissileWeapon_FinishAction_008d5480.cpp
++++ b/rebuild/src/compiled/00/8d/CCreatureActionReloadMissileWeapon_FinishAction_008d5480.cpp
+@@ -21,15 +21,17 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                                  // +4
+     CBaseIntelligentPointer();                        // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
+     CBaseObject* GetPItem() const;                         // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                      // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0125A858
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:   // vtable 0x0125A858
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -66,7 +68,7 @@
+         carrying->RemoveThing(*((CThing*)PAmmo.GetPItem()));
+         ((CThing*)PAmmo.GetPItem())->Kill(true);
+         {
+-            CIntelligentPointer none;
++            CIntelligentPointer<CThingObject> none;
+             none.SetPItem(0);
+             PAmmo.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+         }
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_CModeDragonHover_008d8580.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_CModeDragonHover_008d8580.cpp
+@@ -16,62 +16,56 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
+     CIntelligentPointer() { }
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ 
+ namespace NCreatureMode {
+ 
+ class CModeDragonHover : public CModeStandBase { public:   // vtable 0x0126845C
+     CAnimFilterOfGroup  Filter;            // +0x68
+-    CIntelligentPointer PTarget;           // +0x74
++    CIntelligentPointer<CThing> PTarget;           // +0x74
+     bool                UseHeadTurning;    // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeDragonHover();                                                               // slot 0  0x00741C10
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741BF0
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6FF0
++    virtual void FrameUpdate();                                                                // slot 3  0x008DB460
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741C00
++    virtual void OnActivate();                                                                 // slot 5  0x008D6A30
++public:
++    
+     CModeDragonHover(CThing& thing, CThing& target);
+ };
+ 
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_008e78c0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_008e78c0.cpp
+@@ -26,47 +26,32 @@
+ class CBriarRoseDef;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+-};
+-
+-class CCRC { public: static unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length); };   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    
++    CIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+ template <class T> struct CAllocator {     // STLport allocator<T>: empty
+     CAllocator() { }
+@@ -90,11 +75,16 @@
+     CDefPointer() : Object(0) { }
+ };
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -107,7 +97,16 @@
+     CDefPointer<const CBriarRoseDef>    PDef;         // +0x90
+     CIntelligentPointerThing            PBodyEffect;  // +0x94
+     CIntelligentPointerThing            PSwordEffect; // +0x9c
+-    virtual void v00();
++public:
++    virtual ~CModeBriarRoseConcentrate();                                                      // slot 0  0x00743100
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741FB0
++    virtual void FrameUpdate();                                                                // slot 3  0x008E8760
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741FC0
++    virtual void OnActivate();                                                                 // slot 5  0x008E8060
++    virtual void OnDeactivate();                                                               // slot 6  0x008E7E70
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00741FD0
++public:
++    
+     CModeBriarRoseConcentrate(CThing& thing, CThingCreatureBase& target, bool imposter);
+ };
+ 
+--- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
+@@ -18,15 +18,17 @@
+ };
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseObject* m_pItem;                   // +0x04
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;          // 0x00A01B50
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:         // vtable 0x01238C6C
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+@@ -42,7 +44,7 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BriarRoseConcentrateInto : public CCombatActionBase { public:   // vtable 0x01287904; retail sizeof 0x11d
+     unsigned char       Imposter;           // +0x114 (engine header: bool at PDB +0x12c)
+-    CIntelligentPointer PTarget;            // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
++    CIntelligentPointer<CThingCreatureBase> PTarget;            // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
+     virtual void v00();
+     CCreatureAction_BriarRoseConcentrateInto(CThingCreatureBase* owner, CBaseObject* target, bool imposter);
+     CCreatureAction_BriarRoseConcentrateInto(const CCreatureAction_BriarRoseConcentrateInto& other);
+--- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp
+@@ -12,15 +12,17 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseObject* m_pItem;                   // +0x04
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;          // 0x00A01B50
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x01238C6C
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:         // vtable 0x01238C6C
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+@@ -35,7 +37,7 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_BriarRoseConcentrateInto : public CCombatActionBase { public:   // vtable 0x01287904; retail sizeof 0x11d
+     unsigned char       Imposter;           // +0x114 (engine header: bool at PDB +0x12c)
+-    CIntelligentPointer PTarget;            // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
++    CIntelligentPointer<CThingCreatureBase> PTarget;            // +0x115 CIntelligentPointer<CThing> (byte-packed after the bool)
+     virtual void v00();
+     CCreatureAction_BriarRoseConcentrateInto(CThingCreatureBase* owner, CBaseObject* target, bool imposter);
+     CCreatureAction_BriarRoseConcentrateInto(const CCreatureAction_BriarRoseConcentrateInto& other);
+--- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_BriarRoseInvulnerableTeleport : public CBase_0062f3b0 { public:
+     unsigned char _pad[0x110];
+-    CIntelligentPointer m_target;                       // +0x114
++    CIntelligentPointer<CThingCreatureBase> m_target;                       // +0x114
+     virtual void v00();
+     CCreatureAction_BriarRoseInvulnerableTeleport(const CCreatureAction_BriarRoseInvulnerableTeleport& other);
+ };
+--- a/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
+@@ -14,13 +14,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:        // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    CIntelligentPointerConstThing() : CBaseIntelligentPointer() { }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:   // vtable 0x01237F1C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;
+ 
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Initialise_00902233.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Initialise_00902233.cpp
+@@ -25,7 +25,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;                          // +4
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -33,7 +33,9 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01231C4C
++template <class T> class CIntelligentPointer;
++class CThingPlayerCreature;
++template <> class CIntelligentPointer<CThingPlayerCreature> : public CBaseIntelligentPointer { public:    // vtable 0x01231C4C
+     // __forceinline: under optimize("s") VC7.1 otherwise calls these small inline members out of line
+     FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+@@ -49,7 +51,7 @@
+     void* m_pWarningSource;                 // +0x14
+     long m_frameWarned;                     // +0x18
+     long m_lastWarningId;                   // +0x1c
+-    CIntelligentPointer PPlayer;            // +0x20 CIntelligentPointer<CThingPlayerCreature>
++    CIntelligentPointer<CThingPlayerCreature> PPlayer;            // +0x20 CIntelligentPointer<CThingPlayerCreature>
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority, const CCharString& name);
+ };
+ 
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
+@@ -183,11 +183,14 @@
+ public:
+     static long __fastcall GetFrame();   // 0x0049D870
+ };
+-struct CIntelligentPointerGossip : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7E0)
+-    virtual void v00();
+-    CIntelligentPointerGossip(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerGossip& operator=(const CIntelligentPointerGossip& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7E0)
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++};
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerGossip;
+ class CTCGossip { public:                              // interface 0xC1
+     unsigned char _pad[0x0c];
+     CIntelligentPointerGossip PGossipTarget;    // +0x0c
+--- a/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
+@@ -76,7 +76,6 @@
+     unsigned char _pad_0x13;
+ protected:
+     CWorld& GetWorld() const;    // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+-public:
+ };
+ 
+ // Retail builds message filters as an expression chain: `IsOfType(n) && HasExtraData() && IsForThing(t)`.
+@@ -130,23 +129,40 @@
+ struct CAIStateGroupBaseW : CAIStateGroupBase {
+ };
+ 
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class __declspec(novtable) CEventBase { public:   // vtable never stored by a derived constructor
+-    virtual void v00();
++public:
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long m_eventType;                           // +0x04
+     CEventBase() : m_eventType(0) { }
+ };
+ }
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;
+ 
+ namespace NEntityEvents {
+ class CEventChildHurtGoToMother : public NEntityEvents::CEventBase { public:   // vtable 0x0128FA80
+     CIntelligentPointerConstThing m_child;      // +0x08
+-    virtual void v00();
++public:
++    virtual ~CEventChildHurtGoToMother();                                                      // slot 0  0x00915720
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00915700
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x00915710
++public:
++    
+     FABLE_FORCEINLINE CEventChildHurtGoToMother(CThing* child) : NEntityEvents::CEventBase(), m_child(child) { }
+ };
+ }
+--- a/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp
++++ b/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp
+@@ -12,7 +12,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+@@ -20,7 +20,9 @@
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:    // vtable 0x0123E7D8
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+@@ -30,7 +32,7 @@
+     bool m_flag58;                              // +0x58
+     bool m_flag59;                              // +0x59
+     unsigned char _pad5a[0xe];
+-    CIntelligentPointer PBuilding;              // +0x68
++    CIntelligentPointer<CThingCreatureBase> PBuilding;              // +0x68
+     void Cleanup();
+ };
+ 
+--- a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
+@@ -63,11 +63,14 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    FABLE_FORCEINLINE CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ #pragma pack(push, 1)
+ class CTCNymph { public:
+     unsigned char _pad0[0x40];
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
+@@ -107,20 +107,26 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureBase* PCreature;              // +0x18
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+@@ -127,11 +127,14 @@
+     unsigned char _pad[0x20];
+     CThingSearchTools* m_pSearchTools;          // +0x20
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
+     CIntelligentPointerCreature PSpaceInvader;  // +0x14
+--- a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
++++ b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
+@@ -12,7 +12,7 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -20,8 +20,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -33,7 +35,7 @@
+ 
+ void CClass_00933280::AssignTarget_00933280(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingAICreature> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00934000.cpp
++++ b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00934000.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_KickCreature : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingCreatureBase> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_KickCreature(const CCreatureAction_KickCreature& other);
+ };
+--- a/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_IsRunnable_0093ae80.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_IsRunnable_0093ae80.cpp
+@@ -85,16 +85,19 @@
+ };
+ class CThingObject;
+ 
+-struct CIntelligentPointerThingObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
+-    virtual void v00();
+-    CIntelligentPointerThingObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThingObject& operator=(const CIntelligentPointerThingObject& other)
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+         CThing* item = ((CThing*)other.GetPItem());       // fetched before the member address is formed (GOTCHAS chunk 148)
+         SetPItem((CBaseObject*)item);
+         return *this;
+     }
+ };
++typedef CIntelligentPointer<CThingObject> CIntelligentPointerThingObject;
+ 
+ class CMainGameComponent {
+ protected:
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
+@@ -28,7 +28,7 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;                              // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+@@ -42,12 +42,15 @@
+     unsigned char _pad[8];
+     CBaseIntelligentPointer PTorch;             // +0x08 CIntelligentPointer<CThing>
+ };
+-struct CTaskPointer : CBaseIntelligentPointer { // CIntelligentPointer<CVillageTaskTorch>, vtable 0x0128B088
+-    virtual void v00();
+-    CTaskPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CTaskPointer& operator=(const CTaskPointer& other) { void* item = other.GetPItem(); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CVillageTaskTorch;
++template <> class CIntelligentPointer<CVillageTaskTorch> : public CBaseIntelligentPointer { public: // CIntelligentPointer<CVillageTaskTorch>, vtable 0x0128B088
++    
++    CIntelligentPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { void* item = other.GetPItem(); SetPItem((CBaseObject*)item); return *this; }
+     CVillageTaskTorch* GetTask() const { return (CVillageTaskTorch*)GetPItem(); }
+ };
++typedef CIntelligentPointer<CVillageTaskTorch> CTaskPointer;
+ class CThingAICreature;
+ class CTCVillageMember;
+ class CTCVillage { public:
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
+@@ -23,11 +23,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B098
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CVillageTaskSecuritySweep;
++template <> class CIntelligentPointer<CVillageTaskSecuritySweep> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x0128B098
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CVillageTaskSecuritySweep> CIntelligentPointerThing;
+ 
+ class CTCVillage { public:
+     CThing* GetSecuritySweepThing(CThing* creature);   // 0x006590F4
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp
+@@ -46,11 +46,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CVillageTaskPickCrops;
++template <> class CIntelligentPointer<CVillageTaskPickCrops> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CVillageTaskPickCrops> CIntelligentPointerThing;
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_Cleanup_00940240.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_Cleanup_00940240.cpp
+@@ -61,11 +61,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CVillageTaskPickCrops;
++template <> class CIntelligentPointer<CVillageTaskPickCrops> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CVillageTaskPickCrops> CIntelligentPointerThing;
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -83,10 +86,13 @@
+     unsigned char _pad_0x13;
+ };
+ 
+-struct CIntelligentPointerTask : CBaseIntelligentPointer {   // CIntelligentPointer<CVillageTaskBase>, vtable 0x0125A8A4
+-    virtual void v00();
+-    CIntelligentPointerTask(const CBaseIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++template <class T> class CIntelligentPointer;
++class CVillageTaskBase;
++template <> class CIntelligentPointer<CVillageTaskBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CVillageTaskBase>, vtable 0x0125A8A4
++    
++    CIntelligentPointer(const CBaseIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
++typedef CIntelligentPointer<CVillageTaskBase> CIntelligentPointerTask;
+ 
+ class CTCVillage { public:
+     void RemoveThingFromTask(CIntelligentPointerTask task, CThing* creature);   // 0x00659EFC
+--- a/rebuild/src/compiled/00/94/CCreatureActionPickCrop_CCreatureActionPickCrop_009406e0.cpp
++++ b/rebuild/src/compiled/00/94/CCreatureActionPickCrop_CCreatureActionPickCrop_009406e0.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_PickCrop : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingObject> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_PickCrop(const CCreatureAction_PickCrop& other);
+ };
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
+@@ -16,11 +16,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A8
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CVillageTaskHorn;
++template <> class CIntelligentPointer<CVillageTaskHorn> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x0128B0A8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CVillageTaskHorn> CIntelligentPointerThing;
+ 
+ class CTCVillage { public:
+     CThing* GetHornForCreature(CThing* creature);   // 0x006590D4
+--- a/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp
++++ b/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_00944470.cpp
+@@ -16,15 +16,21 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCrate : CBaseIntelligentPointer {      // vtable 0x0128B0B0
+-    virtual void v00();
+-    CIntelligentPointerCrate(const CIntelligentPointerCrate& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++template <class T> class CIntelligentPointer;
++class CVillageTaskCarryCrate;
++template <> class CIntelligentPointer<CVillageTaskCarryCrate> : public CBaseIntelligentPointer { public:      // vtable 0x0128B0B0
++    
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
++typedef CIntelligentPointer<CVillageTaskCarryCrate> CIntelligentPointerCrate;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:      // vtable 0x0123E7E0
++    
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerThing;
+ 
+ struct CAIFilter_ShouldStillBeWorkingInWarehouse {
+     CTCVillage*              m_pVillage;                // +0x04
+--- a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp
+@@ -16,7 +16,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     void* m_pItem;                          // +4
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -24,7 +24,9 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:    // vtable 0x0123E7D8
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+@@ -42,7 +44,7 @@
+ 
+ struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroupBase {
+     long m_hawkState;                       // +0x14
+-    CIntelligentPointer PStall;             // +0x18 CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer<CThingCreatureBase> PStall;             // +0x18 CIntelligentPointer<CThingCreatureBase>
+     virtual void OnReplace();
+ };
+ 
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp
+@@ -34,14 +34,20 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer { // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public: // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
++typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480.cpp
+@@ -12,7 +12,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+@@ -20,14 +20,16 @@
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7E0
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:    // vtable 0x0123E7E0
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ struct CAIStateGroupWithBuilding_0094d480 {
+     unsigned char _pad[0xd0];                  // vtable, CAIStateGroupBase members, earlier state
+-    CIntelligentPointer PBuilding;              // +0xd0
++    CIntelligentPointer<CThingAICreature> PBuilding;              // +0xd0
+     void Cleanup();
+ };
+ 
+--- a/rebuild/src/compiled/00/94/CAIStateGroupRockTroll_IsRunnable_0094dac0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupRockTroll_IsRunnable_0094dac0.cpp
+@@ -216,11 +216,14 @@
+ class CThingPhysical : public CThing { public:
+     const C3DVector& PeekPos() const;      // 0x006A4D00 (the +0x60 physics sub-object's position)
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_TrollBase : CAIStateGroupBase {
+     CIntelligentPointerCreature PEnemy;         // +0x14
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_Update_00952e80.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_Update_00952e80.cpp
+@@ -61,11 +61,14 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+--- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_BriarRoseIntoInvulnerable : public CBase_0062f3b0 { public:
+     unsigned char _pad[0x110];
+-    CIntelligentPointer m_target;                       // +0x114
++    CIntelligentPointer<CThingCreatureBase> m_target;                       // +0x114
+     virtual void v00();
+     CCreatureAction_BriarRoseIntoInvulnerable(const CCreatureAction_BriarRoseIntoInvulnerable& other);
+ };
+--- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp
+@@ -12,14 +12,16 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++    
+     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_BriarRoseForcePush : public CBase_0062f3b0 { public:
+     unsigned char _pad[0x110];
+-    CIntelligentPointer m_target;                       // +0x114
++    CIntelligentPointer<CThingCreatureBase> m_target;                       // +0x114
+     virtual void v00();
+     CCreatureAction_BriarRoseForcePush(const CCreatureAction_BriarRoseForcePush& other);
+ };
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp
+@@ -147,11 +147,14 @@
+     unsigned char m_flags1c8;                   // +0x1c8 bit 6
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_HoverHornetQueenTakeDamage : CAIStateGroupBase {
+     CIntelligentPointerCreature PTarget;        // +0x14
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_IsRunnable_0095b5a0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_IsRunnable_0095b5a0.cpp
+@@ -163,11 +163,14 @@
+     void RegisterCombatant(CThingCreatureBase& creature, CThingCreatureBase& target, bool notify);
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
+     CIntelligentPointerCreature PTargetThing;   // +0x14
+--- a/rebuild/src/compiled/00/96/CThingFilterIsOpinionSourceWithFreshDeed_CThingFilterIsOpinionSourceWithFreshDeed_00960f80.cpp
++++ b/rebuild/src/compiled/00/96/CThingFilterIsOpinionSourceWithFreshDeed_CThingFilterIsOpinionSourceWithFreshDeed_00960f80.cpp
+@@ -10,19 +10,21 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();
+     CBaseObject* PItem;                                          // +0x04 (the pointer is 8 bytes)
+     CBaseIntelligentPointer();                                   // 0x00A01B10
+     void SetPItem(CBaseObject* item);                            // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {           // vtable 0x0123E7E0
+-    virtual void v00();
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:           // vtable 0x0123E7E0
++    
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
+ 
+ class CThingFilter_IsOpinionSourceWithFreshDeed { public:
+-    CIntelligentPointer PCreature;                               // +0x00 CIntelligentPointer<CThingAICreature>
++    CIntelligentPointer<CThingAICreature> PCreature;                               // +0x00 CIntelligentPointer<CThingAICreature>
+     long                LastVDeedID;                             // +0x08
+     unsigned __int64    LastSourceUID;                           // +0x10
+     CThingFilter_IsOpinionSourceWithFreshDeed(CBaseObject* creature, long lastVDeedID, unsigned __int64 lastSourceUID);
+--- a/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
+@@ -239,11 +239,14 @@
+     return true;
+ }
+ #pragma auto_inline(on)
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++};
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ inline CDefClassBase* GetThingDef(CThing* thing) { return *(CDefClassBase**)((unsigned char*)thing + 0x70); }
+ 
+ struct CAIStateGroup_VersusRockTroll : CAIStateGroupBase {
+--- a/rebuild/src/compiled/00/96/CAIStateGroupVersusScorpionKing_IsRunnable_00963640.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupVersusScorpionKing_IsRunnable_00963640.cpp
+@@ -118,16 +118,22 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
++    
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
++    
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ class CThingFilter_HasScriptName { public:
+     CCharString ScriptName;
+     CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
+@@ -39,11 +39,14 @@
+ // The (T*) constructor of CIntelligentPointer<CThingBuilding> (ctor 0x0050F380, expanded in place here) on the incomplete CThingBuilding:
+ // the header's body static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem).
+ template<> FABLE_FORCEINLINE CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
++    
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CThingObject> CIntelligentPointerObject;
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureSpeed* PCreature;             // +0x18
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
+@@ -120,11 +120,14 @@
+     unsigned char _pad[0x0c];
+     CThing* m_pHolder;                              // +0x0c
+ };
+-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
+-    virtual void v00();
+-    CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingObject;
++template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingObject> CIntelligentPointerObject;
+ 
+ struct CAIStateGroup_TavernServer : CAIStateGroupBase {
+     CIntelligentPointerObject PJug;                 // +0x14
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
+@@ -23,11 +23,14 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerCreature;
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
+@@ -33,7 +33,7 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    
+     CThing* m_pItem;
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+@@ -133,10 +133,13 @@
+     unsigned char _pad[0x18];
+     CBaseIntelligentPointer PUser;              // +0x18
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7E0
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerCreature;
+ class CTCCreatureModeManager { public:                 // interface 0x31
+     void RemoveMode(unsigned long mode);        // 0x0073ABA0
+ };
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+@@ -33,11 +33,14 @@
+     unsigned char _pad[0x170];
+     CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingAICreature;
++template <> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CThingAICreature> CIntelligentPointerCreature;
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+--- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage1_IsRunnable_00972280.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage1_IsRunnable_00972280.cpp
+@@ -143,11 +143,14 @@
+     long GetBossPhase() const;                        // 0x007AED10
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
+     unsigned char _pad14[0x10];
+--- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp
+@@ -143,11 +143,14 @@
+     long GetBossPhase() const;                        // 0x007AED10
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
+     unsigned char _pad14[0x10];
+--- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage3_IsRunnable_009725b0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage3_IsRunnable_009725b0.cpp
+@@ -143,11 +143,14 @@
+     long GetBossPhase() const;                        // 0x007AED10
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ 
+ struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
+     unsigned char _pad14[0x10];
+--- a/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
+@@ -53,16 +53,22 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template <class T> class CIntelligentPointer;
++class CThing;
++template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++typedef CIntelligentPointer<CThing> CIntelligentPointerThing;
++template <class T> class CIntelligentPointer;
++class CThingCreatureBase;
++template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
++    
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++typedef CIntelligentPointer<CThingCreatureBase> CIntelligentPointerCreature;
+ class CThingFilter_HasScriptName { public:
+     CCharString ScriptName;
+     CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }

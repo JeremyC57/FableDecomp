@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c09f30.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c104f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_NE3_MORPHABLE_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,61 @@
+rc=145 LNK2005/LNK1169 lines=60
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c10400.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+00c104f0.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+00c19660.obj : error LNK2005: "public: virtual __thiscall PKCTRRedblackTree::~PKCTRRedblackTree(void)" (??1PKCTRRedblackTree@@UAE@XZ) already defined in 00c19250.obj
+01210c80.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+01210d80.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+0121138a.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+0121138a.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+0121138a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+01211392.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+01211392.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+01211392.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+0121139a.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+0121139a.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+0121139a.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+012113a2.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113a2.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113a2.obj : error LNK2005: "public: void __thiscall CItemDispatcher::RunAllItems(void)" (?RunAllItems@CItemDispatcher@@QAEXXZ) already defined in 00c10400.obj
+012113b4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113b4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113b4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113b4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113bc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113bc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113bc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113bc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113c4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113c4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113c4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113c4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113cc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113cc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113cc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113cc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113d4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113d4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113d4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113d4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113dc.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113dc.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113dc.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113dc.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113e4.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113e4.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113e4.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113e4.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+012113ec.obj : error LNK2005: "public: __thiscall CItemList::CItemList(long)" (??0CItemList@@QAE@J@Z) already defined in 00c0a610.obj
+012113ec.obj : error LNK2005: "public: __thiscall CItemList::~CItemList(void)" (??1CItemList@@QAE@XZ) already defined in 00c09b70.obj
+012113ec.obj : error LNK2005: "public: __thiscall CVtable_012b1c40::~CVtable_012b1c40(void)" (??1CVtable_012b1c40@@QAE@XZ) already defined in 00c09f30.obj
+012113ec.obj : error LNK2005: "public: void __thiscall CMemberHandler_00c08940::Handle(struct CEvent_00c08940 *)" (?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c104f0.obj
+01211f10.obj : error LNK2005: "public: __thiscall CPixelShaderData::~CPixelShaderData(void)" (??1CPixelShaderData@@QAE@XZ) already defined in 00c17b10.obj
+01211ffb.obj : error LNK2005: "public: __thiscall CMorphableNode_00c185b0::CMorphableNode_00c185b0(long)" (??0CMorphableNode_00c185b0@@QAE@J@Z) already defined in 00c185b0.obj
+01212003.obj : error LNK2005: "public: __thiscall CMorphableNode_00c185b0::CMorphableNode_00c185b0(long)" (??0CMorphableNode_00c185b0@@QAE@J@Z) already defined in 00c185b0.obj
+0121200e.obj : error LNK2005: "public: __thiscall CMorphableNode_00c185b0::CMorphableNode_00c185b0(long)" (??0CMorphableNode_00c185b0@@QAE@J@Z) already defined in 00c185b0.obj
+01212019.obj : error LNK2005: "public: __thiscall CMorphableNode_00c185b0::CMorphableNode_00c185b0(long)" (??0CMorphableNode_00c185b0@@QAE@J@Z) already defined in 00c185b0.obj
+012120ac.obj : error LNK2005: "public: virtual __thiscall PKCTRRedblackTree::~PKCTRRedblackTree(void)" (??1PKCTRRedblackTree@@UAE@XZ) already defined in 00c19250.obj
+012120b4.obj : error LNK2005: "public: virtual __thiscall PKCTRRedblackTree::~PKCTRRedblackTree(void)" (??1PKCTRRedblackTree@@UAE@XZ) already defined in 00c19250.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_NE3_MORPHABLE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

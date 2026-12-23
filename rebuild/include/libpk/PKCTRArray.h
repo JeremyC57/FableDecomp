@@ -7,6 +7,9 @@
 #include "libpk/PKCTRList.h"
 class PKCTRArray : public PKCContainer_00c17b70 {
 public:
+#ifdef FABLE_RETAIL_PKCTRARRAY_CTOR
+    PKCTRArray(unsigned int capacity);                          // 0x00C32BA0
+#endif
     virtual int IsArray();                                      // slot 0
     virtual int IsTree();                                       // slot 1
     virtual void MorphToArray(void* comparator);                // slot 2

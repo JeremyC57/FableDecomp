@@ -21,6 +21,29 @@
 #ifndef FABLE_LIBPK_PKCTRLIST_H
 #define FABLE_LIBPK_PKCTRLIST_H
 
+#ifdef FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
+// Opt-in for the units that emit the interface's own table 0x012B2DB0 (its implementations' constructors and destructors): the 14 slots are pure and the empty destructor is inline.
+// The table shows both: _purecall in slots 0 to 13, the deleting destructor 0x00C17AF0 in 14. The other form below only declares the slots; a unit that emits the table from it
+// refers to 14 functions that do not exist.
+class PKCContainer_00c17b70 {                   // libpk container interface (morphable 0x012B2DEC, tree 0x012B2F0C, array 0x012B4E80)
+public:
+    virtual int IsArray() = 0;                                      // slot 0
+    virtual int IsTree() = 0;                                       // slot 1
+    virtual void MorphToArray(void* comparator) = 0;                // slot 2
+    virtual void MorphToTree(void* comparator) = 0;                 // slot 3
+    virtual void Reserve(long count) = 0;                           // slot 4 (+0x10)
+    virtual void Add(void* owner, void* item) = 0;                  // slot 5 (+0x14)
+    virtual void Remove(void* owner, void* item) = 0;               // slot 6 (+0x18)
+    virtual void* Find(void* comparator, const void* item) = 0;     // slot 7 (+0x1c)
+    virtual void* FindByKey(void* comparator, const void* key) = 0; // slot 8 (+0x20)
+    virtual void* GetItemByIndex(long index) = 0;                   // slot 9 (+0x24)
+    virtual long GetCount() = 0;                                    // slot 10 (+0x28)
+    virtual void* GetFirst() = 0;                                   // slot 11 (+0x2c)
+    virtual void* GetLast() = 0;                                    // slot 12 (+0x30)
+    virtual void ForEach(void* visitor) = 0;                        // slot 13 (+0x34)
+    virtual ~PKCContainer_00c17b70() { }                        // slot 14
+};
+#else
 class PKCContainer_00c17b70 {                   // libpk container interface (morphable 0x012B2DEC, tree 0x012B2F0C, array 0x012B4E80)
 public:
     virtual int IsArray();                                      // slot 0
@@ -45,7 +68,9 @@ public:
     virtual ~PKCContainer_00c17b70();                           // slot 14
 #endif
 };
+#endif // FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
 
+#ifndef FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY   // opt-out for the units that still have a list base of their own (0x00C09B70, 0x00C0A610, 0x00C10400, 0x00C104F0)
 class CTypedListBase {                          // vtable 0x012B1AB0: the item comparators every list supplies
 public:
     virtual int IsEqual(const void* a, const void* b) const = 0;        // slot 0
@@ -121,5 +146,6 @@ template <class T> struct PKCTRItemAdapter : CVtable_012b1c90 {
     PKCTRItemVisitor<T>* m_value;                // +0x04
 };
 #endif
+#endif // FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY
 
 #endif

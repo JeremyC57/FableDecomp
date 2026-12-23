@@ -1,0 +1,4 @@
+# leaf ??1CItemList@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c098c0	a	pickany	7	7	y	y	??1CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L331
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CItemList@@QAE@XZ

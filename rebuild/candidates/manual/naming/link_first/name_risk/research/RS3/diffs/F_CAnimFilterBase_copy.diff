@@ -1,0 +1,1035 @@
+--- a/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
+@@ -27,8 +27,14 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC-32 kernel
+ 
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();                                         // vtable 0x01267568
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                                        // +4
+     unsigned long GroupCRC;                                     // +8
+     CAnimFilterOfGroup(const CCharString& name);
+--- a/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_CAnimFilterOf2Groups_0073e9d0.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_CAnimFilterOf2Groups_0073e9d0.cpp
+@@ -11,12 +11,23 @@
+     CCharString();                          // 0x0099E4B0
+ };
+ 
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterBase { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const = 0;                                // slot 0
++    virtual CAnimFilterBase *Clone() const = 0;                                                // slot 1
++    virtual ~CAnimFilterBase() { }                                                                // slot 2  0x0041CCE4
++public:
++    
+     CAnimFilterBase() { }
+ };
+ 
+-struct CAnimFilterOf2Groups : CAnimFilterBase {    // vtable 0x01267578
++class CAnimFilterOf2Groups : public CAnimFilterBase { public:    // vtable 0x01267578
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073EA00
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073EA70
++    virtual ~CAnimFilterOf2Groups();                                                           // slot 2  0x0073EA40
++public:
+     CCharString m_groupA;                   // +0x4
+     CCharString m_groupB;                   // +0x8
+     CAnimFilterOf2Groups(const CCharString& groupA, const CCharString& groupB);
+--- a/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_Clone_0073ea70.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_Clone_0073ea70.cpp
+@@ -13,10 +13,15 @@
+ };
+ 
+ class CAnimFilterBase;                                   // the PDB base (Clone's covariant return is spelt with it)
+-struct CAnimFilterOf2Groups {
+-    virtual long Accepts(const void* anim);
+-    virtual CAnimFilterBase* Clone() const;
+-    CCharString Group1;                                  // +4
++class CAnimFilterBase;
++class CAnimationEntry;
++class CAnimFilterOf2Groups { public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073EA00
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073EA70
++    virtual ~CAnimFilterOf2Groups();                                                           // slot 2  0x0073EA40
++public:
++
++CCharString Group1;                                  // +4
+     CCharString Group2;                                  // +8
+     unsigned long Group1CRC;                             // +0xc
+     unsigned long Group2CRC;                             // +0x10
+--- a/rebuild/src/compiled/00/73/CModeBase_CModeBase_0073eac0.cpp
++++ b/rebuild/src/compiled/00/73/CModeBase_CModeBase_0073eac0.cpp
+@@ -31,8 +31,17 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString m_string;                  // +4
+     unsigned long m_hash;                  // +8
+     CAnimFilterOfGroup(const CCharString& name)
+@@ -43,14 +52,31 @@
+     }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     CThing* ParentThing;                   // +4
+     CAnimFilterOfGroup WeaponBasedFilter;  // +8
+     long FramesBeforeRemovingSelf;         // +0x14
+     bool Active;                           // +0x18
+     CModeBase(CThing* thing);
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ CModeBase::CModeBase(CThing* thing)
+     : ParentThing(thing)
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp
+@@ -20,18 +20,48 @@
+     ~CCharString();                        // 0x0099EAE0
+ };
+ 
+-struct CModeBase {
+-    virtual void v00();
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
++class CTCCreatureModeManager { public:
++class CModeBase { public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];             // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ class CAnimFilterBase { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const = 0;                                // slot 0
++    virtual CAnimFilterBase *Clone() const = 0;                                                // slot 1
++    virtual ~CAnimFilterBase() { }                                                                // slot 2  0x0041CCE4
++public:
++    
+     CAnimFilterBase() { }
+ };
+ 
+-struct CAnimFilterOf2Groups : CAnimFilterBase {    // vtable 0x01267578
++class CAnimFilterOf2Groups : public CAnimFilterBase { public:    // vtable 0x01267578
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073EA00
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073EA70
++    virtual ~CAnimFilterOf2Groups();                                                           // slot 2  0x0073EA40
++public:
+     CCharString m_groupA;                  // +0x4
+     CCharString m_groupB;                  // +0x8
+     CAnimFilterOf2Groups(const CCharString& groupA, const CCharString& groupB)
+@@ -45,10 +75,19 @@
+ 
+ namespace NCreatureMode {
+ 
+-struct CModeCrouch : CModeBase {
++class CModeCrouch : public CModeBase { public:
+     CCharString m_animName;                // +0x1c
+     CAnimFilterOf2Groups m_filter;         // +0x20
+-    virtual void v00();
++public:
++    virtual ~CModeCrouch();                                                                    // slot 0  0x0073FE70
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FE40
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D8B00
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073FE50
++    virtual void OnActivate();                                                                 // slot 5  0x008D89C0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D8AB0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x0073FE60
++public:
++    
+     CModeCrouch(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_CModeKnockedDown_00740820.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_CModeKnockedDown_00740820.cpp
+@@ -32,8 +32,17 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString m_string;                  // +4
+     unsigned long m_hash;                  // +8
+     CAnimFilterOfGroup(const CCharString& name)
+@@ -54,17 +63,43 @@
+     }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
++namespace NCreatureMode {
+ struct CModeKnockedDown : CModeBase {
+     CAnimFilterOfGroup m_name;                         // +0x1c
+-    virtual void v00();
++public:
++    virtual ~CModeKnockedDown();                                                               // slot 0  0x007408C0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007408A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007408B0
++    virtual void OnActivate();                                                                 // slot 5  0x008D9480
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6740
++public:
++    
+     CModeKnockedDown(CThing* thing);
+ };
++} using NCreatureMode::CModeKnockedDown;
+ 
+ CModeKnockedDown::CModeKnockedDown(CThing* thing)
+     : CModeBase(thing)
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp
+@@ -39,8 +39,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -99,11 +109,28 @@
+     CDefPointer() : Object(0) { }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];             // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ class CCreatureActionBase;
+ 
+@@ -142,7 +169,13 @@
+ struct CModeDragonBase : CModeBase {       // vtable 0x012684E0
+     CAnimFilterOfGroup       Filter;       // +0x1c
+     CIntelligentPointerThing PTarget;      // +0x28
+-    virtual void v00();
++public:
++    virtual ~CModeDragonBase();                                                                // slot 0  0x00741D60
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741D50
++    virtual void OnActivate();                                                                 // slot 5  0x008E7290
++    virtual void OnDeactivate();                                                               // slot 6  0x008E72B0
++public:
++    
+     CModeDragonBase(CThing* thing, const CCharString& group)
+         : CModeBase(thing)
+         , Filter(group)
+@@ -155,7 +188,14 @@
+     long                                  BossPhase;           // +0x34
+     bool                                  WasDamageable;       // +0x38
+     CCountedPointer<CCreatureActionBase>  PActionOnDeactivate; // +0x3c
+-    virtual void v00();
++public:
++    virtual ~CModeIntangible();                                                                // slot 0  0x00741EB0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741EA0
++    virtual void FrameUpdate();                                                                // slot 3  0x008E7600
++    virtual void OnActivate();                                                                 // slot 5  0x008E7390
++    virtual void OnDeactivate();                                                               // slot 6  0x008E74F0
++public:
++    
+     CModeIntangible(CThing& thing, CCreatureActionBase* actionOnDeactivate);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeStrafe_CModeStrafe_00741fe0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeStrafe_CModeStrafe_00741fe0.cpp
+@@ -35,8 +35,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -47,11 +57,28 @@
+     }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // retail 0x1c: vptr, ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ #include "engine/CCountedPointer.h"
+ 
+@@ -75,7 +102,17 @@
+     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileBuildUp;   // +0x58
+     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectilePullBack;  // +0x60
+     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimStrafeUpperBody;     // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeStrafe();                                                                    // slot 0  0x007420C0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007420A0
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008E9B70
++    virtual void FrameUpdate();                                                                // slot 3  0x008EA220
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007420B0
++    virtual void OnActivate();                                                                 // slot 5  0x008E9A30
++    virtual void OnDeactivate();                                                               // slot 6  0x008E9B60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x008E9110
++public:
++    
+     CModeStrafe(CThing& thing, bool forceAnimNoBlendIn);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonFlying_CModeDragonFlying_007437c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonFlying_CModeDragonFlying_007437c0.cpp
+@@ -37,8 +37,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -52,12 +62,28 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // CTCCreatureModeManager::CModeBase, sizeof 0x1c (vtable 0x012673CC)
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];             // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -81,6 +107,10 @@
+ namespace NCreatureMode {
+ 
+ struct __declspec(novtable) CModeDragonFlyingBase : CModeBase {   // vtable 0x01268658 (never stored here: novtable)
++public:
++    virtual ~CModeDragonFlyingBase();                                                          // slot 0  0x00743780
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D70A0
++public:
+     CCardinalSpline FlightSpline;          // +0x1c
+     float           SplinePercentageComplete;   // +0x30
+     float           LegAnimAlpha;          // +0x34
+@@ -103,7 +133,15 @@
+     long               NumAnimLoopsToDo;             // +0x8c
+     bool               FirstFrame;                   // +0x90
+     bool               UsePreviousPos;               // +0x91
+-    virtual void v00();
++public:
++    virtual ~CModeDragonFlying();                                                              // slot 0  0x00743880
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743860
++    virtual void FrameUpdate();                                                                // slot 3  0x008DBC80
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743870
++    virtual void OnActivate();                                                                 // slot 5  0x008DBB30
++    virtual void OnDeactivate();                                                               // slot 6  0x008DC590
++public:
++    
+     CModeDragonFlying(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_007438a0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_007438a0.cpp
+@@ -35,8 +35,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -50,12 +60,28 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // CTCCreatureModeManager::CModeBase, sizeof 0x1c (vtable 0x012673CC)
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];             // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -79,6 +105,10 @@
+ namespace NCreatureMode {
+ 
+ struct __declspec(novtable) CModeDragonFlyingBase : CModeBase {   // vtable 0x01268658 (never stored here: novtable)
++public:
++    virtual ~CModeDragonFlyingBase();                                                          // slot 0  0x00743780
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D70A0
++public:
+     CCardinalSpline FlightSpline;          // +0x1c
+     float           SplinePercentageComplete;   // +0x30
+     float           LegAnimAlpha;          // +0x34
+@@ -92,7 +122,15 @@
+     long               BurninateDuration;            // +0x4c
+     bool               Burninated;                   // +0x50
+     float              Speed;                        // +0x54
+-    virtual void v00();
++public:
++    virtual ~CModeDragonStrafe();                                                              // slot 0  0x00743960
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743940
++    virtual void FrameUpdate();                                                                // slot 3  0x008E07F0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743950
++    virtual void OnActivate();                                                                 // slot 5  0x008DC600
++    virtual void OnDeactivate();                                                               // slot 6  0x008DC660
++public:
++    
+     CModeDragonStrafe(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp
+@@ -117,8 +117,17 @@
+     void Decapitate();                                // 0x007EF710
+ };
+ #include "engine/CCountedPointer.h"
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString Group;                                // +4
+     unsigned long GroupCRC;                           // +8
+     FABLE_FORCEINLINE CAnimFilterOfGroup(const CCharString& group)
+@@ -142,8 +151,21 @@
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_MODE_MANAGER; }
+     class CModeBase {
+-    public:
+-        virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++        
+         unsigned char _body[0x18];
+         CModeBase(CThing& thing);                     // 0x0073EAC0
+     };
+@@ -153,7 +175,14 @@
+ class CModeKnockedDown : public CTCCreatureModeManager::CModeBase {
+ public:
+     CAnimFilterOfGroup Filter;                        // +0x1c
+-    virtual void v00();
++public:
++    virtual ~CModeKnockedDown();                                                               // slot 0  0x007408C0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007408A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007408B0
++    virtual void OnActivate();                                                                 // slot 5  0x008D9480
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6740
++public:
++    
+     FABLE_FORCEINLINE CModeKnockedDown(CThing& thing, const CCharString& group) : CTCCreatureModeManager::CModeBase(thing), Filter(group) {}
+ };
+ }
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeCarryingWeaponStand_CModeCarryingWeaponStand_008d7c20.cpp
+@@ -32,8 +32,14 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString m_string;                  // +4
+     unsigned long m_hash;                  // +8
+     CAnimFilterOfGroup(const CCharString& name)
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeSleepBed_CModeSleepBed_008d7cd0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeSleepBed_CModeSleepBed_008d7cd0.cpp
+@@ -34,8 +34,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -46,11 +56,28 @@
+     }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // CTCCreatureModeManager::CModeBase, sizeof 0x1c (vtable 0x012673CC)
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ class CCreatureActionBase;
+ struct SCountBlock;
+@@ -64,7 +91,14 @@
+     CAnimFilterOfGroup                    Filter;          // +0x1c
+     CCharString                           SleepAnimName;   // +0x28
+     CCountedPointer<CCreatureActionBase>  PRemoveAction;   // +0x2c
+-    virtual void v00();
++public:
++    virtual ~CModeSleepBed();                                                                  // slot 0  0x0084B820
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0084B800
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6CB0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D6D40
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0084B810
++public:
++    
+     CModeSleepBed(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp
+@@ -30,8 +30,17 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString m_string;                  // +4
+     unsigned long m_hash;                  // +8
+     CAnimFilterOfGroup(const CCharString& name)
+@@ -52,11 +61,28 @@
+     }
+ };
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing* thing);     // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -64,7 +90,16 @@
+     unsigned long RecoveryCount;             // +0x1c (not touched by the ctor)
+     CAnimFilterOfGroup m_animFilter;       // +0x20
+     CThing* m_pOwner;                      // +0x2c
+-    virtual void v00();
++public:
++    virtual ~CModeRockTrollVulnerable();                                                       // slot 0  0x008E36B0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008E3690
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6F20
++    virtual void FrameUpdate();                                                                // slot 3  0x008E0990
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E36A0
++    virtual void OnActivate();                                                                 // slot 5  0x008DE6A0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6840
++public:
++    
+     CModeRockTrollVulnerable(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_008ddfb0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_008ddfb0.cpp
+@@ -40,8 +40,18 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -89,11 +99,28 @@
+ 
+ #include "engine/C3DVector.h"
+ 
++class CTCCreatureModeManager { public:
+ struct CModeBase {                         // retail 0x1c: vptr, ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing* thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ template <class T> struct CArrayAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own constructor
+     T* p;
+@@ -118,6 +145,10 @@
+ namespace NCreatureMode {
+ 
+ struct __declspec(novtable) CModeDragonFlyingBase : CModeBase {   // vtable 0x01268658 (never stored)
++public:
++    virtual ~CModeDragonFlyingBase();                                                          // slot 0  0x00743780
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D70A0
++public:
+     CCardinalSpline FlightSpline;              // +0x1c
+     float           SplinePercentageComplete;  // +0x30
+     float           LegAnimAlpha;              // +0x34
+@@ -131,7 +162,15 @@
+     long               BurninateDuration;    // +0x4c
+     bool               Burninated;           // +0x50
+     float              Speed;                // +0x54
+-    virtual void v00();
++public:
++    virtual ~CModeDragonStrafe();                                                              // slot 0  0x00743960
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743940
++    virtual void FrameUpdate();                                                                // slot 3  0x008E07F0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743950
++    virtual void OnActivate();                                                                 // slot 5  0x008DC600
++    virtual void OnDeactivate();                                                               // slot 6  0x008DC660
++public:
++    
+     CModeDragonStrafe(CThing* thing, float duration, float speed, float burninateBeforeEnd, float burninateDuration);
+ };
+ 
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonFlying_CModeDragonFlying_008e1150.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonFlying_CModeDragonFlying_008e1150.cpp
+@@ -31,8 +31,18 @@
+ public:
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++class CAnimationEntry;
++enum EMovementType;
+ class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString   Group;                   // +4
+     unsigned long GroupCRC;                // +8
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -72,17 +82,38 @@
+     bool            EndPointsConnected;    // +0x10
+     CCardinalSpline() : Tension(0.5f), EndPointsConnected(false) { }
+ };
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     unsigned char _body[0x18];
+     CModeBase(CThing& thing);              // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ namespace NCreatureMode {
+ struct CModeDragonFlyingBase : CModeBase { // vtable 0x01268658
+     CCardinalSpline FlightSpline;          // +0x1c
+     float SplinePercentageComplete;        // +0x30
+     float LegAnimAlpha;                    // +0x34
+-    virtual void v00();
++public:
++    virtual ~CModeDragonFlyingBase();                                                          // slot 0  0x00743780
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D70A0
++public:
++    
+     CModeDragonFlyingBase(CThing& thing) : CModeBase(thing) { }
+ };
+ struct CModeDragonFlying : CModeDragonFlyingBase {   // vtable 0x0126868C
+@@ -101,7 +132,15 @@
+     long NumAnimLoopsToDo;                 // +0x8c
+     bool FirstFrame;                       // +0x90
+     bool UsePreviousPos;                   // +0x91
+-    virtual void v00();
++public:
++    virtual ~CModeDragonFlying();                                                              // slot 0  0x00743880
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743860
++    virtual void FrameUpdate();                                                                // slot 3  0x008DBC80
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743870
++    virtual void OnActivate();                                                                 // slot 5  0x008DBB30
++    virtual void OnDeactivate();                                                               // slot 6  0x008DC590
++public:
++    
+     CModeDragonFlying(CThing& thing, C3DVectorVector& points, const C3DVector& position, float speed,
+                       CCountedPointer<CCreatureActionBase> endAction);
+ };
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionListenToStory_SitDown_0090f830.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionListenToStory_SitDown_0090f830.cpp
+@@ -48,12 +48,18 @@
+     CDefString GroupName;                       // +0x08
+ };
+ namespace { extern CCharString SIT_ON_FLOOR_ANIM_NAME; }               // 0x013BB66C
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterBase { public:
+-    virtual void v00();                         // vtable 0x0122FFCC
+-    ~CAnimFilterBase() { }
++    virtual bool operator()(const CAnimationEntry &) const = 0;                                // slot 0
++    virtual CAnimFilterBase *Clone() const = 0;                                                // slot 1
++    virtual ~CAnimFilterBase() { }                                                                // slot 2  0x0041CCE4
+ };
+-struct CAnimFilterSit : CAnimFilterBase {       // vtable 0x0127261C (descriptive; vtable only)
+-    virtual void v00();
++struct CAnimFilterAnyGroup : CAnimFilterBase {       // vtable 0x0127261C (descriptive; vtable only)
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x00834CC0
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x008350D0
++    virtual ~CAnimFilterAnyGroup() { }                                                            // slot 2  0x00834CD0
+ };
+ class CThing { public:
+     CAnimationEntry* GetRandomAnimFromNameWithFilter(const CCharString& name, const CAnimFilterBase& filter);   // 0x00662EF0
+@@ -64,7 +70,12 @@
+     CModeSitBase(CThing* creature);             // 0x008D7CA0
+ };
+ class CAnimFilterOfGroup { public:                     // vtable 0x01267568
+-    virtual void v00();
++public:
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString Group;                          // +0x04
+     unsigned long GroupCRC;                     // +0x08
+     CAnimFilterOfGroup(const CCharString& group)
+@@ -142,10 +153,8 @@
+     CThing* GetCreature() const { return PBrain->PCreature; }
+ protected:
+     bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
+-public:
+ protected:
+     EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
+-public:
+ };
+ CModeSitListen::CModeSitListen(const CAIStateGroupBase* group, const CCharString& anim)
+     : CModeSitBase(group->GetCreature()), Filter(anim)
+@@ -158,7 +167,7 @@
+ 
+ bool CAIStateGroup_MinionListenToStory::SitDown()
+ {
+-    CAnimationEntry* anim = GetCreature()->GetRandomAnimFromNameWithFilter(SIT_ON_FLOOR_ANIM_NAME, CAnimFilterSit());
++    CAnimationEntry* anim = GetCreature()->GetRandomAnimFromNameWithFilter(SIT_ON_FLOOR_ANIM_NAME, CAnimFilterAnyGroup());
+     CCountedPointer<CModeSitBase> mode(new CModeSitListen(this, anim->GroupName));
+     if (IsStopping())
+         return false;
+--- a/rebuild/src/compiled/00/94/CModeSitTavernStool_CModeSitTavernStool_0094b530.cpp
++++ b/rebuild/src/compiled/00/94/CModeSitTavernStool_CModeSitTavernStool_0094b530.cpp
+@@ -36,8 +36,14 @@
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+ };   // 0x004014A0: CRC
+ 
++class CAnimFilterBase;
++class CAnimationEntry;
+ class CAnimFilterOfGroup { public:
+-    virtual void v00();
++    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
++    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
++    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970
++public:
++    
+     CCharString m_string;                  // +4
+     unsigned long m_hash;                  // +8
+     CAnimFilterOfGroup(const CCharString& name)

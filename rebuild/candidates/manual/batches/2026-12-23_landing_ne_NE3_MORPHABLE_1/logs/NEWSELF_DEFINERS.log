@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 1490 landed candidate objects
+orphan check: preprocessor cache 427 hits, 1451 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1490 hits (388 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0PKCTRMorphable@@QAE@J@Z: 27 landed objects define or reference it, 27 not cleared
+  ??1PKCContainer_00c17b70@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCTRMorphable@@UAE@XZ: 37 landed objects define or reference it, 37 not cleared
+  ??_GPKCContainer_00c17b70@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GPKCTRMorphable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

@@ -12,6 +12,11 @@
 // Vtables: the local lists 0x012B1B78 (CItemList) and 0x012B1C40 (CVtable_012b1c40), both over the dead base 0x012B1AB0;
 //   the visitors 0x012B2614 (CCollectFreeMatchesA, Visit 0x00C10150) and 0x012B261C (CCollectFreeMatchesB, Visit
 //   0x00C10190) over the visitor base 0x012B260C, each storing (list, event) at +4/+8.
+// The list members are built on libpk/PKCTRMorphable.h (constructor 0x00C185B0 and destructor 0x00C17B10) since kit NE3_MORPHABLE_1, 2026-12-23; a local model stood here under the name CListImpl.
+#define FABLE_RETAIL_LIBPK_CONTAINER_INTERFACE_ONLY
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#include "libpk/PKCTRMorphable.h"
+
 struct CListItem;
 struct CEvent_00c08940;
 struct CMemberHandler_00c08940;
@@ -23,43 +28,31 @@ struct CListItem {
     virtual void Notify(long value);                             // slot 8 (+0x20)
 };
 
-struct CListImpl {                              // the list's implementation object (+0x8 of the typed list)
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Add(void* owner, CListItem* item);        // slot 5 (+0x14)
-    virtual bool Remove(void* owner, CListItem* item);     // slot 6 (+0x18)
-    virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
-    virtual unsigned int GetCount();                       // slot 10 (+0x28)
-    virtual CListItem* GetFirst();                         // slot 11 (+0x2c)
-    void* m_data;
-    CListImpl(long mode);                       // 0x00C185B0
-    ~CListImpl();                               // 0x00C17B10
-};
-
 struct CTypedListBase {                         // vtable 0x012B1AB0
     virtual void Slot0();
-    CListImpl* m_pImpl;                         // +0x4
-    CTypedListBase(CListImpl* impl) : m_pImpl(impl) { }
+    PKCTRMorphable* m_pImpl;                         // +0x4
+    CTypedListBase(PKCTRMorphable* impl) : m_pImpl(impl) { }
     ~CTypedListBase() { }
 };
 
 struct CItemList : public CTypedListBase {      // vtable 0x012B1B78
-    CListImpl m_impl;                           // +0x8
+    PKCTRMorphable m_impl;                           // +0x8
     virtual void Slot0();
     CItemList(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
     ~CItemList() { }
     unsigned int GetCount() { return m_pImpl->GetCount(); }
-    bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }
-    CListItem* GetFirst() { return m_pImpl->GetFirst(); }
+    void Remove(CListItem* item) { m_pImpl->Remove(this, item); }
+    CListItem* GetFirst() { return static_cast<CListItem*>(m_pImpl->GetFirst()); }
 };
 
 struct CVtable_012b1c40 : public CTypedListBase {   // vtable 0x012B1C40 (the second item kind's list)
-    CListImpl m_impl;                           // +0x8
+    PKCTRMorphable m_impl;                           // +0x8
     virtual void Slot0();
     CVtable_012b1c40(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
     ~CVtable_012b1c40() { }
     unsigned int GetCount() { return m_pImpl->GetCount(); }
-    bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }
-    CListItem* GetFirst() { return m_pImpl->GetFirst(); }
+    void Remove(CListItem* item) { m_pImpl->Remove(this, item); }
+    CListItem* GetFirst() { return static_cast<CListItem*>(m_pImpl->GetFirst()); }
 };
 
 struct CItemVisitor {                           // vtable 0x012B260C

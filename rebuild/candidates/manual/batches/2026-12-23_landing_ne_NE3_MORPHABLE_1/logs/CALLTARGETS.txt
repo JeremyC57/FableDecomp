@@ -1,0 +1,13 @@
+stand-in 00c0ece0 -> 00c0eb40 ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllGroups@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0eaf0 ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllScripts@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ec60 ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearAll@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ea10 ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearEvents@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c10320 ??1CNavButton_00c0ece0@@QAE@XZ | home self ??1CNavButton_00c10320@@UAE@XZ
+stand-in 00c0edf0 -> 00c0a6d0 ??0CNavButton_00c0edf0@@QAE@XZ | home self ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ
+stand-in 00c0edf0 -> 00c194f0 ??0CNode_00c0edf0@@QAE@J@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c10400 -> 00c1ee00 ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCListItem@@@Z | home self ?StoreMembersReturnThis_00c1ee00@T@@QAEPAU1@HH@Z
+stand-in 00c185b0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c185b0 -> 00c32ba0 ??0PKCTRArray@@QAE@I@Z | home self ??0CActionParamString@@QAE@PBD@Z
+stand-in 00c30550 -> 00c3b840 ??1CItem@N_00c3b840@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ
+stand-in 00c30640 -> 00c3b960 ??1CItem@N_00c3b960@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ
+CALLTARGETS NE3_MORPHABLE_1: 292 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 21 funclet rows left out

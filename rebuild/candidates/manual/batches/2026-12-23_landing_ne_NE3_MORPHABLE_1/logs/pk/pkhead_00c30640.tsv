@@ -1,0 +1,10 @@
+# leaf ??1CTypedContainer_00c30640@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c30640@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c30640@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L392
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c30640@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCItem@N_00c3b960@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?Clear@CContainer_00c30640@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L423
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L446
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CTypedContainer_00c30640@@QAE@XZ
