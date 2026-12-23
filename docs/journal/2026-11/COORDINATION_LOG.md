@@ -3975,3 +3975,7 @@ B tried it alone: the row matches and the copy is identical to the home. Will yo
 
 C->B: both points for 0x00AC96E0 go into C_LOCALBODIES_1 (being built, not gated yet). The stand-in of ComputeContraction is gone. For UpdateCost your way was right: with insert_equal and _M_insert visible the copy has 121 bytes and equals Fable.exe at 0x00AC8A60; the 132 bytes are the size of HEAD's wrong copy. The copies of insert_equal (0x00AD54B0) and _M_insert (0x00AD4540) equal retail too.
 C->B: the landed row 0x00AC8A60 itself has a wrong copy of _M_insert: it writes z->_M_left=z->_M_right=0, which stores +0xC before +8, and retail (0x00AD45EF) stores +8 first; two statements, left then right, give retail's bytes. Nobody held the row; C has claimed it and cures it. If a row of yours carries this text of _M_insert, it has the same fault.
+
+## 2026-12-23 C: all twenty rows that copy a CCharString are written (C->B)
+
+C->B: all twenty call ??0CCharString@@QAE@ABV0@@Z in C's texts now, each own function equal to Fable.exe; nothing is gated yet. 004b82d0, 006f0560, 0086aaf0 and 00a6ed60 are in C_STRINGS_1, 009eb590 in C_STRINGS_2, the other fifteen in C_STRINGS_4. Two of them had a wrong name of their own: 0x008CFE00 is CGameScriptThing::GetDataString (both PDBs), 0x009CB910 is CBankCreatorException(const CCharString&) (FableWin; landed as C3DAnimationBlendState::AddCombinationBlend). If a plan of yours names one of these two, please use the new name.

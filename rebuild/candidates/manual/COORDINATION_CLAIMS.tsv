@@ -3798,3 +3798,4 @@ date	account	item	kind	status	note
 2026-12-23	B	009fc690	naming	claimed	plan K5: helper copy of ~CResourceList
 2026-12-23	C	00baa4d0,00bbddc0,00bbf1a0,00bc5400,00beda90,00bbf1c0,rebuild/include/engine/CEnginePrimitiveManagerMeshBase.h	naming	claimed	C_PMAN: class tables of the primitive managers, overrides and deleting destructors with their true names
 2026-12-23	C	00ac8a60	naming	claimed	C_LOCALBODIES: its copy of _M_insert (home 0x00AD4540) stores two fields in the other order than retail
+2026-12-23	C	rebuild/include/engine/CBankCreatorException.h	naming	claimed	C_STRINGS_4: declaration of CBankCreatorException(const CCharString&) as add-only opt-in, off by default
