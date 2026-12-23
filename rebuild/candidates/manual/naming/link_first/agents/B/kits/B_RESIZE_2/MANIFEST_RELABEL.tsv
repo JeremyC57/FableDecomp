@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00476123	std::vector<CQuickAccessItemButtonGuiDef>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>
+00477dea	std::vector<CEngineLocalDetailObjectDef>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>
+00478be4	std::vector<CAbilityTrackLevelDef>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>
+004ed07d	std::vector<CShopItemDef>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>
+004eda6c	std::vector<CPrizeScoreDef>	resize	resize	CArray<SElement48>
+004f9d32	std::vector<CCardPositionsDef>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>

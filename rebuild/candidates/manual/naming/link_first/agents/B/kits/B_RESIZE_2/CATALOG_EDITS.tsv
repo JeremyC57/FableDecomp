@@ -1,0 +1,8 @@
+address	field	old	new
+00476123	Module	CArray<std::pair<unsigned_long	std::vector<CQuickAccessItemButtonGuiDef>
+00477dea	Module	CArray<std::pair<unsigned_long	std::vector<CEngineLocalDetailObjectDef>
+00478be4	Module	CArray<std::pair<unsigned_long	std::vector<CAbilityTrackLevelDef>
+004ed07d	Module	CArray<std::pair<unsigned_long	std::vector<CShopItemDef>
+004eda6c	Module	CArray<SElement48>	std::vector<CPrizeScoreDef>
+004f9d32	Module	CArray<std::pair<unsigned_long	std::vector<CCardPositionsDef>
+00abd280	CompilerFlags	-	/O2 /Oy /W3 /GS

@@ -1,0 +1,37 @@
+action	symbol	target	witness	note
+rewitness	?DestroyRange@@YIXPAVCMapInfo@@0ABU__false_type@@@Z	00515250	0051b560	respell_batch B_RESIZE_2: the witness is respelt; 1 binders remain
+delete	?Erase@?$CArray@USElement48@@@@QAEXPAUSElement48@@0@Z	004edab7	004eda6c	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004eda6c)
+delete	?Insert@?$CArray@USElement48@@@@QAEXPAUSElement48@@KABU2@@Z	004edb3e	004eda6c	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004eda6c)
+delete	?_Insert_n_00476212@CArrayElem@@QAEXPAUElem@@IABU2@@Z	00476212	00476123	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00476123)
+delete	?_Insert_n_00477e8e@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00477e8e	00477dea	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00477dea)
+delete	?_Insert_n_00478c79@CArrayElem@@QAEXPAUElem@@IABU2@@Z	00478c79	00478be4	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00478be4)
+delete	?_Insert_n_004ed161@CArrayElem@@QAEXPAUElem@@IABU2@@Z	004ed161	004ed07d	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004ed07d)
+delete	?_Insert_n_004f9df8@CArrayElem@@QAEXPAUElem@@IABU2@@Z	004f9df8	004f9d32	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004f9d32)
+delete	?_M_fill_insert@?$vector@VC3DTriangle2@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	00a96f00	00a97a50	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00a97a50)
+delete	?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z	004763af	00476212	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00476212)
+delete	?erase_0047616e@CArrayElem@@QAEXPAUElem@@0@Z	0047616e	00476123	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00476123)
+delete	?erase_00477e36@CArrayPair@@QAEXPAUPair@@0@Z	00477e36	00477dea	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00477dea)
+delete	?erase_00478c2d@CArrayElem@@QAEXPAUElem@@0@Z	00478c2d	00478be4	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00478be4)
+delete	?erase_004ed0c6@CArrayElem@@QAEXPAUElem@@0@Z	004ed0c6	004ed07d	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004ed07d)
+delete	?erase_004f9d7b@CArrayElem@@QAEXPAUElem@@0@Z	004f9d7b	004f9d32	respell_batch B_RESIZE_2: every binder of this spelling is respelt (004f9d32)
+delete	?resize@?$CArray@VC3DTriangle2@@@@QAEXKABVC3DTriangle2@@@Z	00a97a50	00abd280	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00abd280)
+delete	?resize@?$CArray@VCMapInfo@@@@QAEXI@Z	0051be20	00506f30	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00506f30)
+delete	?resize@CMapInfoArray@@QAEXI@Z	0051be20	00502460	respell_batch B_RESIZE_2: every binder of this spelling is respelt (00502460)
+delete	?resize@CMapInfoVector@@QAEXI@Z	0051be20	005022f0	respell_batch B_RESIZE_2: every binder of this spelling is respelt (005022f0,0051be20)
+delete	?resize@CMapInfoVector@@QAEXIABVCMapInfo@@@Z	0051b770	0051be20	respell_batch B_RESIZE_2: every binder of this spelling is respelt (0051be20)
+add	?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z	0047616e	00476123	respell_batch B_RESIZE_2: the PDB spelling, bound by 00476123
+add	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	00476212	00476123	respell_batch B_RESIZE_2: the PDB spelling, bound by 00476123
+add	?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z	004763af	00476212	respell_batch B_RESIZE_2: the PDB spelling, bound by 00476212
+add	?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z	00477e36	00477dea	respell_batch B_RESIZE_2: the PDB spelling, bound by 00477dea
+add	?_M_fill_insert@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@IABV3@@Z	00477e8e	00477dea	respell_batch B_RESIZE_2: the PDB spelling, bound by 00477dea
+add	?erase@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@PAV3@0@Z	00478c2d	00478be4	respell_batch B_RESIZE_2: the PDB spelling, bound by 00478be4
+add	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z	00478c79	00478be4	respell_batch B_RESIZE_2: the PDB spelling, bound by 00478be4
+add	?erase@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@PAV3@0@Z	004ed0c6	004ed07d	respell_batch B_RESIZE_2: the PDB spelling, bound by 004ed07d
+add	?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z	004ed161	004ed07d	respell_batch B_RESIZE_2: the PDB spelling, bound by 004ed07d
+add	?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z	004edab7	004eda6c	respell_batch B_RESIZE_2: the PDB spelling, bound by 004eda6c
+add	?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z	004edb3e	004eda6c	respell_batch B_RESIZE_2: the PDB spelling, bound by 004eda6c
+add	?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z	004f9d7b	004f9d32	respell_batch B_RESIZE_2: the PDB spelling, bound by 004f9d32
+add	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z	004f9df8	004f9d32	respell_batch B_RESIZE_2: the PDB spelling, bound by 004f9d32
+add	??0CMapInfo@@QAE@XZ	004fde50	004fde50	respell_batch B_RESIZE_2: the PDB spelling, bound by 004fde50
+add	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	00507c30	00507c30	respell_batch B_RESIZE_2: the PDB spelling, bound by 00507c30
+add	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z	0051b770	0051be20	respell_batch B_RESIZE_2: the PDB spelling, bound by 0051be20

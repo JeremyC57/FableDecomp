@@ -1,0 +1,10 @@
+old_symbol	target
+?resize@CArrayElem@@QAEXIABUElem@@@Z	00476123
+?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	00476212
+?push_back@CArrayPair@@QAEXIABUPair@@@Z	00477dea
+?resize@CArrayElem@@QAEXIABUElem@@@Z	00478be4
+?resize@CArrayElem@@QAEXIABUElem@@@Z	004ed07d
+?resize@?$CArray@USElement48@@@@QAEXKABUSElement48@@@Z	004eda6c
+?resize@CArrayElem@@QAEXIABUElem@@@Z	004f9d32
+?resize@CMapInfoVector@@QAEXI@Z	0051be20
+?resize@?$vector@VC3DTriangle2@@@std@@QAEXIABVC3DTriangle2@@@Z	00a97a50

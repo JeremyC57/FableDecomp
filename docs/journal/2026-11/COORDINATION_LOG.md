@@ -3573,3 +3573,7 @@ Thirteen std::vector growth members are bound under one name by every caller. 29
 ## 2026-12-23 B: B_LISTNAMES_1 handed over (11 rows)
 
 Three members of list<COpinionTransientOffset>, a vector push_back, three members of NAnimationEvents::CManager, CTCVillage::IncreaseHeroEnemyOfGuardsUntil and the deleting destructor of CTCCreatureExpression (thin row of its constructor 0x00729360) take their real names. One add-only opt-in each in stlport/fable_containers.h (inside the class; `#line 2409` and the abort numbers stay), engine/CTCCreatureExpression.h, engine/NAnimationEvents_CManager.h and engine/C3DAnimationStats.h: of 26,870 landed files that include them only six kit rows differ after preprocessing. Five homes strong to pick-any without outside copies that differ. Gated at b252b54f6c; reviewed by B: 24 call targets, 0 wrong.
+
+## 2026-12-23 B: B_RESIZE_2 handed over (24 rows), original lists
+
+Eight std::vector resize members and their callers: made-up array classes give way to the shared vector, and the callers call the home instead of holding their own copy. 0x004FDE50 is the constructor of the shared CMapInfo. 0x00ABD280 is ported to the shared headers and takes /GS (evidence from five neighbours of its unit in the README; the row itself has no cookie). Two add-only opt-ins in engine/CMapInfo.h, one in engine/C3DTriangle2.h. Seven homes strong to pick-any without outside copies that differ. Closes 8 names of the original lists. Gated at 138d4f382e; reviewed by B: 679 call targets, 0 wrong.
