@@ -1,0 +1,70 @@
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vars.py
+@@ -39,7 +39,7 @@ import lkcommon as L
+ import uses as U
+ 
+ G = U.G
+-NOT = re.compile(r"\?\?_[7CR]|__real@|__xmm@|__mask@|\$|__sehtable|__TI|_?_CT|_TI|__unwindfunclet")
++NOT = re.compile(r"\?\?_[7CR]|__real@|__xmm@|__mask@|\$|__sehtable|_?_TI\d|_?_CT(?:A\d|\?\?)|__unwindfunclet")
+ NONE = "no use at all"
+ DARK = "no use at a known address"
+ WAIT = "a use that cannot be read, and no second fact"
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_vendor_objs.py
+@@ -5,7 +5,7 @@ address names the vendor file; lib_verify.py's own routines fetch it and prove i
+   <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir)
+   <tree>(<file>.asm)      ML 7.10 assembles the vendor file                  (FABLE_THIRDPARTY)
+   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
+---stubs: landed stubs of vendor source by address (first column). The objects of a vendor are written only if every stub of that vendor in the
++--stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
+ list is a MATCH, and are cut down to exactly these names, so that they define no landed row a second time; the rest becomes undefined.
+ Writes the objects and vendor.tsv (object, address, result of lib_verify). An object without a MATCH is not written."""
+ import argparse
+@@ -38,7 +38,12 @@ def only(b, keep):
+ 
+ def stubs(a, LV, pe, cfg):
+     log, objs, bad = [], {}, set()
+-    for l in open(a.stubs, encoding="utf-8").read().splitlines():
++    if a.rows:
++        lines = [x for x, (k, _) in sorted(L.read_rows(a.rows).items()) if k == "library" and (LV.parse_claim(Path(LV.catalog_source(int(x, 16))).read_text(encoding="utf-8", errors="replace"))
++                                                                                             or {}).get("lib") == a.stubs]
++    else:
++        lines = open(a.stubs, encoding="utf-8").read().splitlines()
++    for l in lines:
+         if not re.match(r"[0-9a-f]{8}(\t|$)", l):
+             continue
+         t = int(l[:8], 16)
+@@ -81,6 +86,7 @@ def main():
+     ap.add_argument("--root", required=True)
+     ap.add_argument("--names")
+     ap.add_argument("--stubs")
++    ap.add_argument("--rows")
+     ap.add_argument("--out", required=True)
+     a = ap.parse_args()
+     if bool(a.names) == bool(a.stubs):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/build_objs.py
+@@ -1,10 +1,12 @@
+ #!/usr/bin/env python3
+-"""build_objs.py <nworkers>: compile every landed catalog row of $FABLE_ROOT into $LP/obj/<addr>.obj with its catalog flags/toolset
++"""build_objs.py <nworkers> [addr file]: compile every landed catalog row of $FABLE_ROOT into $LP/obj/<addr>.obj with its catalog flags/toolset
+ (drv.py's flag rule, verify_and_land's env / vc71() / row_defines), batching sources per (toolset, flags) into multi-file cl runs.
+-Thin rows (source is only #include of another row .cpp) are skipped: their parent's object is the TU. Writes $LP/rows.tsv."""
++Thin rows (source is only #include of another row .cpp) are skipped: their parent's object is the TU. Writes $LP/rows.tsv.
++With an address file only those rows are compiled; rows.tsv still lists all."""
+ import sys, os, re, json, hashlib, subprocess, collections, time
+ from concurrent.futures import ThreadPoolExecutor
+ NW = int(sys.argv[1]) if len(sys.argv) > 1 else 3
++ONLY = set(open(sys.argv[2]).read().split()) if len(sys.argv) > 2 else None
+ ROOT = os.environ['FABLE_ROOT']; LP = os.environ['LP']
+ sys.path.insert(0, ROOT + '/tools/decomp_pipeline'); sys.dont_write_bytecode = True
+ os.environ['LANDVERIFY_WORK'] = LP + '/lvwork'
+@@ -44,7 +46,7 @@ with open(LP + '/rows.tsv', 'w') as f:
+ objd = LP + '/obj'; os.makedirs(objd, exist_ok=True)
+ jobs = []
+ for gi, ((want, flags), lst) in enumerate(sorted(groups.items())):
+-    todo = [(a, s) for a, s in lst if not os.path.exists(f'{objd}/{a}.obj')]
++    todo = [(a, s) for a, s in lst if (ONLY is None or a in ONLY) and not os.path.exists(f'{objd}/{a}.obj')]
+     for i in range(0, len(todo), 60): jobs.append((gi, want, list(flags), todo[i:i + 60]))
+ print(f'{sum(len(v) for v in groups.values())} objects in {len(groups)} flag groups; {sum(len(j[3]) for j in jobs)} to compile in {len(jobs)} batches', flush=True)
+ envs = {}
+diff --git b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/probe/carry.py
