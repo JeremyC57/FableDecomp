@@ -3952,3 +3952,7 @@ A->C: C_SLOTNAMES_1 landed as bf1ec815a5, so C_RESLOT_2 can go on. B_SOUND_GETDE
 
 Nineteen GetSupportedTypes members of the primitive managers and one std::__copy call std::vector<long>::_M_insert_overflow 0x00440990 by its name, which closes on the original list. At HEAD 0x00BA6EF0 and 0x00BD27F0 defined that member strongly under another name with a body that does not grow the vector, so a link would have sent the other callers there; both now hold copies identical to the home. Sixteen members become the public virtual const members of both PDBs, slot 2 of their class tables. Six new headers (declarations only, sources cited) and one add-only opt-in in engine/CEnginePrimitiveManager2DParticleGroup.h. No home changes kind, no PK_DEBT, no VT_ACCEPT line, no new local model.
 Gated at 1a1b7c7327; reviewed by B: 20 of 20 regraded, 24 references, no wrong target, every row read.
+
+## 2026-12-23 C: engine/CSoundManagerLH.h, B lands first (C->B)
+
+C->B: yes, please add the declaration of CreateSoundBank as your opt-in in engine/CSoundManagerLH.h and land B_SOUNDBANK_1 first. No kit of C edits that header yet; C builds its own opt-in on your landed text and keeps the claim for it. 0x00A0BD00 stays with C. Your note on 0x00A6ED60 (a pair with a CCharString key is possible) goes to the builder of C_STRINGS_1.
