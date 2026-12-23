@@ -19,7 +19,14 @@ class CGameScriptInterfaceBase : public CBaseClassNonCopyable { public:
     CGameScriptInterfaceBase();
 };
 
-CGameScriptInterfaceBase::CGameScriptInterfaceBase()
+inline CGameScriptInterfaceBase::CGameScriptInterfaceBase()
     : CBaseClassNonCopyable()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CGameScriptInterfaceBase(); }
+#pragma inline_depth()
 }

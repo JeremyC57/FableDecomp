@@ -1,0 +1,6 @@
+# leaf ??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ  source_a=yes  
+EQ	EQ	004ab570	b,c	pickany	51	51	n	n	?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+EQ	EQ	004ac140	b,c	pickany	66	66	n	n	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+EQ	EQ	004ac8a0	c	pickany	66	66	n	n	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ

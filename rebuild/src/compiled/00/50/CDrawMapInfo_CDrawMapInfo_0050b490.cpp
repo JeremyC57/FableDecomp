@@ -1,5 +1,5 @@
 // CDrawMapInfo::CDrawMapInfo(const CDrawMapInfo&) -- memberwise copy constructor: the three flags, the map pointer, the static-mesh name (CCharString copy), the position, UID and extents
-// Leaf: ??0CDrawMapInfo
+// Leaf: ??0CDrawMapInfo@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0050B490, length 79 bytes (`ret 4`, returns this).
 // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
 // Label: the catalog name "CTurncoatDef::operator=" is propagated (no reference reaches this body); the
@@ -30,7 +30,7 @@ class CDrawMapInfo { public:
     CDrawMapInfo(const CDrawMapInfo& other);
 };
 
-CDrawMapInfo::CDrawMapInfo(const CDrawMapInfo& other)
+inline CDrawMapInfo::CDrawMapInfo(const CDrawMapInfo& other)
     : Valid(other.Valid)
     , Loadable(other.Loadable)
     , GameLoadable(other.GameLoadable)
@@ -42,4 +42,11 @@ CDrawMapInfo::CDrawMapInfo(const CDrawMapInfo& other)
     , ExtentsX(other.ExtentsX)
     , ExtentsY(other.ExtentsY)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CDrawMapInfo const & a0) { return new CDrawMapInfo(a0); }
+#pragma inline_depth()
 }

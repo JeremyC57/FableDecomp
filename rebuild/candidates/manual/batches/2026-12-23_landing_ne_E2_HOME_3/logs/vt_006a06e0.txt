@@ -1,0 +1,3 @@
+006a06e0.obj ??_7CTCParamsPhysicsBase@@6B@ retail 0125c818 slots 1 BAD notes 0
+  0 BAD 006a0730 ?v00@CTCParamsPhysicsBase@@UAEXXZ want ??_ECTCParamsPhysicsBase@@UAEPAXI@Z;??_GCTCParamsPhysicsBase@@UAEPAXI@Z
+GATE2 BAD

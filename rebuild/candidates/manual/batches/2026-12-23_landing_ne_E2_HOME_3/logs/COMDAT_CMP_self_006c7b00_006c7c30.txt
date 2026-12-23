@@ -1,0 +1,11 @@
+selection	2	2	same
+size	71	71	same
+value	0	0	same
+bytes	aba68b874e75512ce6f422f35e301df72c1efb10	aba68b874e75512ce6f422f35e301df72c1efb10	same
+relocs	5	5	same
+  reloc	+e	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+19	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+2a	type 20	?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z
+  reloc	+34	type 20	??YCCharString@@QAEABV0@ABV0@@Z
+  reloc	+3d	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

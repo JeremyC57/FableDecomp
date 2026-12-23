@@ -55,7 +55,14 @@ public:
     CEnginePrimitivePrepareInfo(const CEnginePrimitivePrepareInfo& other);
 };
 
-CEnginePrimitivePrepareInfo::CEnginePrimitivePrepareInfo(const CEnginePrimitivePrepareInfo& other)
+inline CEnginePrimitivePrepareInfo::CEnginePrimitivePrepareInfo(const CEnginePrimitivePrepareInfo& other)
     : Interpolate(other.Interpolate), Engine(other.Engine), Edit2DEngine(other.Edit2DEngine), Camera(other.Camera)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CEnginePrimitivePrepareInfo const & a0) { return new CEnginePrimitivePrepareInfo(a0); }
+#pragma inline_depth()
 }

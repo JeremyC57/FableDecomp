@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@PBV?$CIntelligentPointer@VCThing@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfFunction@?A0x14dd0a6f@@YAP8?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@AEXPAVCDataOutputStream@@PBV?$CIntelligentPointer@VCThing@@@@@ZXZ

@@ -96,12 +96,12 @@ class CSoundPair { public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00692620 ?GetActionID@CCreatureActionBase@@QBEJXZ (was ?GetCurrentActionID@CCreatureActionQueue@@QAEJXZ)
 class CCreatureActionBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual ~CCreatureActionBase();                     // slot 0, 0x00693EF0
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10();
     virtual CCreatureActionBase* Clone() const; // slot 11 (+0x2c)
     unsigned char _body[0xa4];
-    virtual ~CCreatureActionBase();                     // 0x00693EF0
  public: long GetActionID() const; };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];

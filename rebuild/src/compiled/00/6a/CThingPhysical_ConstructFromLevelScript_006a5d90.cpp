@@ -38,12 +38,8 @@
 #include "engine/CWorldMap.h"
 #include "engine/CBaseClassNonCopyable.h"
 
+#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_CTOR_BODY   // the constructor 0x006A06E0 is a pick-any function, called here
 #include "engine/CTCParamsPhysicsBase.h"
-
-CTCParamsPhysicsBase::CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs)
-    : Position(position), Rhs(rhs)
-{
-}
 
 bool CThingPhysical::ConstructFromLevelScript(const char* script)
 {

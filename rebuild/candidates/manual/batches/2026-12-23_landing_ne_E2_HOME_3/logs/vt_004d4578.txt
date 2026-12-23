@@ -1,0 +1,5 @@
+004d4578.obj ??_7CHighlightItemDef@@6B@ retail 0123bd14 slots 1 BAD notes 0
+  0 BAD 004d8695 ?v00@CHighlightItemDef@@UAEXXZ want ??_GCHighlightItemDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

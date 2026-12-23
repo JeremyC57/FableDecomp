@@ -1,3 +1,4 @@
+// Leaf: ??0CShipDef@@QAE@XZ
 // CShipDef::CShipDef() -- base CSubDefClassBase() then this class's vtable
 // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CShipDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D488B, oracle length 18 bytes.
@@ -19,7 +20,14 @@ class CShipDef : public CSubDefClassBase { public:
     CShipDef();
 };
 
-CShipDef::CShipDef()
+inline CShipDef::CShipDef()
     : CSubDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CShipDef(); }
+#pragma inline_depth()
 }

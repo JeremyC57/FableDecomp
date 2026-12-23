@@ -1,6 +1,6 @@
 // CPersistTraits<CIntelligentPointer<CThing> >::TransferOut(CPersistContext& context, CCharString& out, CIntelligentPointer<CThing>& value) -- write the pointed-to thing's 64-bit unique ID (0 for none) as decimal text
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C7B00, length 71 bytes (80 with int3 padding).
-// Leaf: ?TransferOut@?$CPersistTraits
+// Leaf: ?TransferOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAV?$CIntelligentPointer@VCThing@@@@@Z
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice), GFUHUGEToCharString(unsigned __int64)
 // @ 0x0099F930, CCharString::operator+=(const CCharString&) @ 0x0099F0A0, CCharString::~CCharString @ 0x0099EAE0.
 // Label correction: the manifest calls this "CPersistContext_TransferableComponent<CIntelligentPointer<CThing>>::
@@ -53,10 +53,16 @@ template <class T> struct CPersistTraits {
 };
 
 template <>
-void CPersistTraits<CIntelligentPointer<CThing> >::TransferOut(CPersistContext& context, CCharString& out, CIntelligentPointer<CThing>& value)
+inline void CPersistTraits<CIntelligentPointer<CThing> >::TransferOut(CPersistContext& context, CCharString& out, CIntelligentPointer<CThing>& value)
 {
     unsigned __int64 uid = 0;
     if (value.GetPItem())
         uid = value.GetPItem()->UniqueID;
     out += GFUHUGEToCharString(uid);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistTraits<class CIntelligentPointer<class CThing> >::*FunctionPtr)(class CPersistContext &, class CCharString &, class CIntelligentPointer<class CThing> &);
+FunctionPtr AddressOfFunction() { return &CPersistTraits<class CIntelligentPointer<class CThing> >::TransferOut; }
 }

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00550020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 00550010.obj
+006a5d90.obj : error LNK2005: "public: __thiscall CTCParamsPhysicsBase::CTCParamsPhysicsBase(class C3DVector const &,class CRightHandedSet const &)" (??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z) already defined in 006a06e0.obj
+00835fd0.obj : error LNK2005: "public: __thiscall CTCParamsPhysicsBase::CTCParamsPhysicsBase(class C3DVector const &,class CRightHandedSet const &)" (??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z) already defined in 006a06e0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_E2_HOME_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

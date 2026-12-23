@@ -229,7 +229,7 @@ class CThingCreatureDef:public CThingCreatureDefFields{};
 class CTCParamsBase:public CBaseClassNonCopyable{};
 class CTCParamsPhysicsBase:public CTCParamsBase{public:C3DVector Position;CRightHandedSet Rhs;__declspec(noinline) CTCParamsPhysicsBase(const C3DVector&,const CRightHandedSet&);};
 
-CTCParamsPhysicsBase::CTCParamsPhysicsBase(const C3DVector&p,const CRightHandedSet&r):Position(p),Rhs(r){}
+inline CTCParamsPhysicsBase::CTCParamsPhysicsBase(const C3DVector&p,const CRightHandedSet&r):Position(p),Rhs(r){}
 class CTCTargeted:public CTCTargetedFields{public:void SetTargetingFlags(unsigned long);void SetTargetable(bool b){Targetable=b;}};
 class CTCDiscovery:public CTCBase{public:static ETCInterfaceType __fastcall StatGetInterfaceType(){return (ETCInterfaceType)64;}};
 class CBaseObjectPointer;class CBaseIntelligentPointer{private:CBaseObjectPointer*PData;public:CBaseIntelligentPointer();virtual~CBaseIntelligentPointer();CBaseObject*GetPItem()const;void SetPItem(CBaseObject*);};

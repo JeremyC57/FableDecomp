@@ -1,0 +1,7 @@
+stand-in 00550010 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00550020 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00675b10 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 006a5d90 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00835fd0 -> 00863750 ??0CThingBodyReorienter@@QAE@AAVCThing@@@Z | home self ??0CTrackedState_00863750@@QAE@PAX@Z
+stand-in 00917bb0 -> 008fd1b0 ?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z | home self ?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z
+CALLTARGETS E2_HOME_3: 321 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

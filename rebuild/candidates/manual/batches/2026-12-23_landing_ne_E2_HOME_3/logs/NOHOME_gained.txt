@@ -1,0 +1,2 @@
+00550010	?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ	listed: unbooked, unreached
+00550020	?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ	listed: unbooked, unreached

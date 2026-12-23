@@ -1,0 +1,16 @@
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??$__destroy@PAJJ@std@@YAXPAJ00@Z
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$allocator@J@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@std@@QAE@XZ
+??1?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@XZ
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@I@Z

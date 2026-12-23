@@ -1,0 +1,9 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	14e00a506c04360f6ae36b9235638e4b3d9924b8	14e00a506c04360f6ae36b9235638e4b3d9924b8	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CSubDefClassBase@@QAE@XZ
+  reloc	+d	type 6	??_7CChestDef@@6B@
+  reloc	+12	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

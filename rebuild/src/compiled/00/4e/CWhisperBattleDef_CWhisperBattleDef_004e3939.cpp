@@ -20,7 +20,14 @@ class CWhisperBattleDef : public CParentDefClassBase { public:
     CWhisperBattleDef();
 };
 
-CWhisperBattleDef::CWhisperBattleDef()
+inline CWhisperBattleDef::CWhisperBattleDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CWhisperBattleDef* object) { object->CWhisperBattleDef::CWhisperBattleDef(); }
+#pragma inline_depth()
 }

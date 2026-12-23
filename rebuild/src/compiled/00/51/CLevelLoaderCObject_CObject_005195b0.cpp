@@ -6,4 +6,11 @@
 #define FABLE_RETAIL_CLEVELLOADER
 #include "engine/CLevelLoader.h"
 
-CLevelLoader::CObject::~CObject() {}
+inline CLevelLoader::CObject::~CObject() {}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CLevelLoader::CObject& object) { object.CLevelLoader::CObject::~CObject(); }
+#pragma inline_depth()
+}

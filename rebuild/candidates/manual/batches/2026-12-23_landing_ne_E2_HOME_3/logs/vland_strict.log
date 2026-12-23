@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004e382c   RELOCATION_MATCH PASS   CMazeBattleDef
+0051a110   RELOCATION_MATCH PASS   ~CRegion
+006c52d0   RELOCATION_MATCH PASS   TransferBinaryOut
+
+WINS: 3
+  004e382c RELOCATION_MATCH CMazeBattleDef::??0CMazeBattleDef@@QAE@XZ
+  0051a110 RELOCATION_MATCH CRegion::??1CRegion@@QAE@XZ
+  006c52d0 RELOCATION_MATCH CPersistTraits<CIntelligentPointer<CThing> >::?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@PBV?$CIntelligentPointer@VCThing@@@@@Z
+addr       parity           behav  name
+004e9021   RELOCATION_MATCH PASS   TransferBinaryIn
+00675b10   RELOCATION_MATCH PASS   ~CRandomAppearanceMorph
+
+WINS: 2
+  004e9021 RELOCATION_MATCH CPersistTraits<CWeaponTrailGraphicSet>::?TransferBinaryIn@?$CPersistTraits@VCWeaponTrailGraphicSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCWeaponTrailGraphicSet@@@Z
+  00675b10 RELOCATION_MATCH CRandomAppearanceMorph::??1CRandomAppearanceMorph@@QAE@XZ
+addr       parity           behav  name
+005195b0   RELOCATION_MATCH PASS   ~CObject
+006a5d90   RELOCATION_MATCH PASS   ConstructFromLevelScript
+
+WINS: 2
+  005195b0 RELOCATION_MATCH CLevelLoader::CObject::??1CObject@CLevelLoader@@QAE@XZ
+  006a5d90 RELOCATION_MATCH CThingPhysical::?ConstructFromLevelScript@CThingPhysical@@UAE_NPBD@Z

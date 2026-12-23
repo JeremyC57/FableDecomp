@@ -1,0 +1,8 @@
+004e3aca.obj ??_7CScorpionKingBattleDef@@6B@ retail 01242ea4 slots 26 BAD notes 1
+  0 BAD 004e3b50 ??_ECScorpionKingBattleDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e3ae0 __purecall want ?Transfer@CScorpionKingBattleDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004e476f __purecall want ?Copy@CScorpionKingBattleDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004e3adc __purecall want ?GetSizeofClass@CScorpionKingBattleDef@@UAEKXZ
+  25 BAD retail slot 01338e04 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e3bf2 is a manifest function start
+GATE2 BAD

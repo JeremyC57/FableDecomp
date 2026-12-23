@@ -1,0 +1,2 @@
+00550010 no-home debt copy changed: ?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ
+00550020 no-home debt copy changed: ?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ

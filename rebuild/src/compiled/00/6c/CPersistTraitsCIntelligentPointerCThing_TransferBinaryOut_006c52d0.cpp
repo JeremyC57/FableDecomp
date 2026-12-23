@@ -20,10 +20,16 @@ template<> struct CPersistTraits<CIntelligentPointer<CThing> > {
     void TransferBinaryOut(CDataOutputStream* stream, const CIntelligentPointer<CThing>* value);
 };
 
-void CPersistTraits<CIntelligentPointer<CThing> >::TransferBinaryOut(CDataOutputStream* stream, const CIntelligentPointer<CThing>* value)
+inline void CPersistTraits<CIntelligentPointer<CThing> >::TransferBinaryOut(CDataOutputStream* stream, const CIntelligentPointer<CThing>* value)
 {
     unsigned __int64 uid = 0;
     if (value->Get() != 0)
         uid = value->Get()->GetUniqueID();
     ((CDataOutputStream*)stream)->WriteUHUGE(uid);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistTraits<class CIntelligentPointer<class CThing> >::*FunctionPtr)(class CDataOutputStream *, class CIntelligentPointer<class CThing> const *);
+FunctionPtr AddressOfFunction() { return &CPersistTraits<class CIntelligentPointer<class CThing> >::TransferBinaryOut; }
 }

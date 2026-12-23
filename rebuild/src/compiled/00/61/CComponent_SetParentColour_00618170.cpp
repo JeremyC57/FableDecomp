@@ -34,7 +34,13 @@ static void copy_range(int* first, int* last, int* dst, std::vector<CHeroLogBook
     self->_M_finish = (CHeroLogBook::CHeroLogBookEntry::ECategory*)dst;
 }
 
-template <> void std::vector<CHeroLogBook::CHeroLogBookEntry::ECategory>::clear()
+template <> inline void std::vector<CHeroLogBook::CHeroLogBookEntry::ECategory>::clear()
 {
     copy_range((int*)_M_finish, (int*)_M_finish, (int*)_M_start, this);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (std::vector<enum CHeroLogBook::CHeroLogBookEntry::ECategory, class std::allocator<enum CHeroLogBook::CHeroLogBookEntry::ECategory> >::*FunctionPtr)();
+FunctionPtr AddressOfFunction() { return &std::vector<enum CHeroLogBook::CHeroLogBookEntry::ECategory, class std::allocator<enum CHeroLogBook::CHeroLogBookEntry::ECategory> >::clear; }
 }
