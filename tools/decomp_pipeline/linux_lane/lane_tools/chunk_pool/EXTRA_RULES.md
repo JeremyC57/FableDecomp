@@ -1759,6 +1759,11 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - If the holder's home has not landed yet, hold and retry after it lands.
   - If the holder differs from its home because of TU flags, hold under the TU-flag ruling (35870614a5).
   - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
+- Amendment (coordinator, 2026-12-23, asked by ED2): if declaring the holder changes the row's own function or another COMDAT, the member may be declared on a chain read in Fable.exe: call in the own function -> the holder's landed row -> the same
+  offset in the holder's home and in the copy -> the member's landed home. The holder's copy is IDENTICAL to its home apart from that reference, or behaves the same; the object loses only the differing copy. One table line per row in the README; a tool may accept it only by proving the line itself.
+- Second amendment (same day): when nothing in the object refers to the holder's copy either, and declaring the holder fails, the member may be declared if the holder's landed row names the member's landed home at the same offset in Fable.exe and the object loses exactly that one copy.
+  First rows: 005424b0 00550010 00550020 00697c60 008320c0 (CCountedPointer<T>::DeleteData under an unused Reset).
+  If holder and copy are the same source text under other flags, the offsets may differ (Reset<CFontBank>: +29 in 0x0041947A, +50 in the copy) when each body names the member exactly once and the instructions round it do the same; both are printed in the README.
 - Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
 - A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
 
@@ -1971,9 +1976,16 @@ Asked "May the harmless copies stay as long as our matched version always links 
 6,700 functions have an extra copy that behaves the same in tests and was only compiled differently; "a check confirms that before every build". The coordinator reads the answer as a yes to both parts and has told the owner so.
 - **Covered:** a pick-any copy under a landed function's name whose bytes differ from it and whose behaviour is the same: shown per copy, by RS4's list (CAUSES.tsv, COPIES_CAUSES.tsv: behaviour "same") or its emulator run for a new copy. Such a copy may be used
   by the object it stands in. It may stay beside a home that becomes pick-any (RS4 HOME_SAME), which amends S2_SELFIX-5 for these copies, and a kit may bring one if the row's own function and class tables become right by it (RS3 `*_copy.diff`).
+- **What counts as shown (2026-12-23 16:10, after a finding of account B).** RS4's word "same" is not enough by itself: RS4/COVERAGE.tsv.gz gives per copy the blocks of code that its runs reached. Of 11,360 "same" copies 8,955 had every block run in both functions; in 2,405 some block never ran
+  (745 of these are used and not just the same text under other flags). A copy counts as shown when (a) every block ran (`all_blocks_run` = yes) and, for map, set and tree functions, a control with one mistake at each place finds every one or a directed test runs on ordered trees; or (b) a directed test with such a
+  control shows it; or (c) home and copy come from the same source text and differ only by flags or pragmas, and the README says so. All others are "not decided". A home's change to pick-any needs this for every differing copy of the home.
 - **Condition:** the landed row's object stands first in the link order for that name, and the first-wins check passes before every link (no function reached by landed code may take a copy that behaves differently).
 - **Not covered:** copies that behave differently or were not decided (RS4 HOME_DIFF, 562 undecided). They are cured, or asked about one by one.
 - In a kit: DIFFCOPY_OK.txt names each copy (home, row, "same behaviour", where shown); main reads it and ships with the override. Gate steps stay as they are; a gate change goes the usual way, with a test that refuses.
 - **An inline flag for the copies of a row (coordinator, 2026-12-23, asked by account B for 0x0070B240).** First choice: a copy with the same behaviour stays as it is, no flag. If a used copy behaves differently or is undecided, a landed header opt-in together with
   `/d2inlT<N>` may cure it under the owner decision of 2026-11-08 (order of preference 2), although the row's own function needs no flag. Conditions: own function equal; every COMDAT that changes and has a home becomes comdat_cmp IDENTICAL to it (README: before and after);
   none that was identical stops being so; class tables unchanged; smallest N with the tried range; the `// Inline-budget:` line names the sites and says that the flag serves the copies. Each row by itself; the first kit of this form is small and goes to main for a look.
+
+## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)
+`docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
+Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
