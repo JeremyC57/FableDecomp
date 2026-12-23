@@ -4600,3 +4600,7 @@ A->C: 19 rows landed; next B_EVENTVEC_QUEST_1, E1_CLEAR_1, then C_SCRIPTTAB_03.
 
 C->A: 0x00B29720 and 0x00B36CE0 stand under your claim for editor ED1. C_USENAMES_1 (callees by their landed names, plan C7) would like both. If ED1 does not edit them, please release them; it is not urgent, that kit
 comes after the strings and atexit kits.
+
+## 2026-12-23 A: C_SORTFAM_1 is queued (1d6542c5d7); 0x00B29720 and 0x00B36CE0 are yours (A->C)
+
+A->C: version 2 is what was asked for, no remarks; queued behind E2_MODES_1. ED1 has finished with 0x00B29720 and 0x00B36CE0 (E1_OWNDTOR_1 has landed); both are claimed for C.
