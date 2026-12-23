@@ -1,0 +1,2741 @@
+diff --git a/rebuild/src/compiled/00/45/global_AllocateAndCopySElement28_00454586.cpp b/rebuild/src/compiled/00/45/global_AllocateAndCopySElement28_00454586.cpp
+index 72a414ef854..cc373e18eaa 100644
+--- a/rebuild/src/compiled/00/45/global_AllocateAndCopySElement28_00454586.cpp
++++ b/rebuild/src/compiled/00/45/global_AllocateAndCopySElement28_00454586.cpp
+@@ -1,28 +1,14 @@
+-#pragma optimize("s", on)
+-// AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last) -- allocates a buffer for `count` 28-byte elements (none for zero) and placement-copies [first, last) into it; returns the buffer
++// std::vector<CDegradableInfo>::_M_allocate_and_copy(size_type n, const CDegradableInfo* first, const CDegradableInfo* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454586, length 68 bytes.
+-// Callees: malloc @ 0x00BFEA0E.
+-// Pragma: #pragma optimize("s", on) -- `pop ecx` after malloc and `push 7 ; pop ecx` for the block
+-// copy count are the size-optimised forms.
+-// Shape: a __stdcall free function (three stack arguments, `ret 0xc`, no register argument; the
+-// manifest's "CActiveFile::ReallocateAndCopy" label is propagated). The allocation is the
+-// `count ? malloc(count * 28) : 0` of a vector grow path; the copy loop is the Dinkumware
+-// uninitialised copy: each element goes through placement new (hence the null test on the
+-// destination) as a 7-dword block (a plain POD, so `rep movsd`); the destination is written as the
+-// byte offset `buffer + ((char*)p - (char*)first)`, which VC folds to the hoisted byte delta `buffer - first` in ebx added to
+-// the running source pointer (`lea edi,[ebx+edx]`) -- a two-pointer loop keeps two counters. The
+-// buffer is returned in eax.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-
+-struct SElement28 {                                          // 28-byte POD record (block-copied)
+-    unsigned char _body[0x1c];
+-};
+-
+-SElement28* __stdcall AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last)
+-{
+-    SElement28* buffer = count ? (SElement28*)malloc(count * sizeof(SElement28)) : 0;
+-    for (SElement28* p = first; p != last; ++p)
+-        new ((SElement28*)((char*)buffer + ((char*)p - (char*)first))) SElement28(*p);
+-    return buffer;
+-}
+\ No newline at end of file
++// Identity (proven): its one caller is the operator= of the same vector, 0x00454467, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CDegradableInfo.h; it had a vector of its own.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/CDegradableInfo.h"
++template CDegradableInfo* std::vector<CDegradableInfo>::_M_allocate_and_copy<const CDegradableInfo*>(unsigned int, const CDegradableInfo*, const CDegradableInfo*);
+diff --git a/rebuild/src/compiled/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5.cpp b/rebuild/src/compiled/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5.cpp
+index 1973c5703be..bebfe26ffba 100644
+--- a/rebuild/src/compiled/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5.cpp
++++ b/rebuild/src/compiled/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5.cpp
+@@ -1,54 +1,15 @@
+-// std::vector<CRGBColour>::_M_allocate_and_copy(unsigned int n, const CRGBColour* first, const CRGBColour* last) -- STLport: malloc n colours (none for zero), copy-construct [first, last) into them through _Construct, return the new block
+-// Leaf: _M_allocate_and_copy
++// std::vector<CRGBColour>::_M_allocate_and_copy(size_type n, const CRGBColour* first, const CRGBColour* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBVCRGBColour@@@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEPAVCRGBColour@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045BBC5, length 68 bytes, `ret 0Ch` (thiscall: n, first, last).
+-// Callees: malloc @ 0x00BFEA0E, std::_Construct<CRGBColour, CRGBColour> @ 0x0045BB8F (`__fastcall`, this chunk).
+-// Label: the catalog "Vector_AllocateAndCopyRGB" is behavioural; the single caller is vector<CRGBColour>::operator= @ 0x0045BAAA.
+-// Model: STLport 4.x _M_allocate_and_copy = allocate(n) + __uninitialized_copy(first, last, result, __false_type) (CRGBColour
+-// has a user copy ctor, so it is not a POD for the type traits), `_Construct(&*cur, *first)` per element, out of line.
+-// Shape: `pop ecx` after malloc, no frame pointer = size TU (#pragma optimize("s", on)); free templates `__fastcall` (/Gr).
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x0045BAAA, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0); std::_Construct<CRGBColour, CRGBColour> 0x0045BB8F, out of line.
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CRGBColour.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-
+-class CRGBColour { public:                                // D3DCOLOR byte order, 4 bytes
+-    unsigned char B, G, R, A;
+-    CRGBColour(const CRGBColour& other);
+-};
+-
+-namespace std {
+-struct __false_type { };
+-
+-template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& value);   // 0x0045BB8F
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {
+-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    struct : A { T* _M_data; } _M_end_of_storage;
+-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
+-};
+-
+-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
+-{
+-    T* result = _M_end_of_storage.allocate(n);
+-    __uninitialized_copy(first, last, result, __false_type());
+-    return result;
+-}
+-
+-template class vector<CRGBColour, allocator<CRGBColour> >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CRGBColour.h"
++template CRGBColour* std::vector<CRGBColour>::_M_allocate_and_copy<const CRGBColour*>(unsigned int, const CRGBColour*, const CRGBColour*);
+diff --git a/rebuild/src/compiled/00/46/global_UninitFillN00469149_00469149.cpp b/rebuild/src/compiled/00/46/global_UninitFillN00469149_00469149.cpp
+index 7d88d9b57cd..35bd0b6c6f6 100644
+--- a/rebuild/src/compiled/00/46/global_UninitFillN00469149_00469149.cpp
++++ b/rebuild/src/compiled/00/46/global_UninitFillN00469149_00469149.cpp
+@@ -1,21 +1,14 @@
+-// _Uninit_fill_n<T*> -- `count` copies of value constructed through the __fastcall Construct @ 0x0045BB8F (4-byte elements, size TU), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00469149, oracle length 34 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe R ; push edi ; mov edi,edx ; mov edx,[value] ; mov ecx,esi ; call Construct ; add esi,4 ; dec edi ; jne L ; pop edi ; R: mov eax,esi ; pop esi ; ret 4
+-// Dinkumware `_Uninit_fill_n` where the element's construction stays out of line: the __fastcall
+-// `_Construct` @ 0x0045BB8F takes the slot in ecx and the value in edx; the count runs down in
+-// edi; the size TU keeps the loop unaligned. The manifest label is propagated; the element is
+-// a 4-byte opaque class. One of 5 bodies of this shape.
++// std::uninitialized_fill_n(first, n, x) on CRGBColour -- STLport 4.6 _uninitialized.h: copy-construct n copies of x into raw storage at first, return the end
++// Leaf: ??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00469149, 34 bytes, __fastcall `ret 4`; size TU.
++// Identity (proven): its one caller is _M_fill_insert 0x00469012 of vector<CRGBColour>.
++// Callees: std::_Construct<CRGBColour, CRGBColour> 0x0045BB8F, out of line.
++// Form: explicit instantiation of the template of stlport/fable_containers.h on the element of engine/CRGBColour.h; it had an element class of its own.
+ #pragma optimize("s", on)
+-
+-struct CElement { long m_value; };
+-void __fastcall Construct(CElement* where, const CElement& value);   // 0x0045BB8F
+-
+-CElement* __fastcall UninitFillN_00469149(CElement* first, unsigned long count, const CElement& value)
+-{
+-    for (; 0 < count; --count, ++first)
+-        Construct(first, value);
+-    return first;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CRGBColour.h"
++template CRGBColour* __fastcall std::uninitialized_fill_n<CRGBColour*, unsigned int, CRGBColour>(CRGBColour*, unsigned int, const CRGBColour&);
+diff --git a/rebuild/src/compiled/00/46/stdvectorCRGBColour_Mfillinsert_00469012.cpp b/rebuild/src/compiled/00/46/stdvectorCRGBColour_Mfillinsert_00469012.cpp
+index c68456df42b..cd3cc21db44 100644
+--- a/rebuild/src/compiled/00/46/stdvectorCRGBColour_Mfillinsert_00469012.cpp
++++ b/rebuild/src/compiled/00/46/stdvectorCRGBColour_Mfillinsert_00469012.cpp
+@@ -1,100 +1,50 @@
+-// std::vector<CRGBColour>::_M_fill_insert(CRGBColour* position, unsigned int n, const CRGBColour& x) -- STLport insert of n copies of a colour: slide the tail inside the spare capacity, or grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@VCRGBColour@@
++// std::vector<CRGBColour>::_M_fill_insert(position, n, x) -- STLport 4.6 _vector.c: insert n copies of x at position: slide the tail inside the spare room, or grow through _M_insert_overflow
++// Leaf: ?_M_fill_insert@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXPAVCRGBColour@@IABV3@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00469012, 311 bytes, thiscall `ret 0Ch`; size TU with a frame pointer.
+-// Callees: _Construct<CRGBColour>(p, value) 0x0045BB8F (__fastcall placement copy, landed), uninitialized_fill_n(first, n,
+-//   x) 0x00469149 (__fastcall, landed), _M_insert_overflow(position, x, const __false_type&, n, atend) 0x0046916B (landed).
+-// Shape: STLport 4.x `_M_fill_insert` verbatim for a non-POD element (CRGBColour has a user copy constructor, so
+-//   `_IsPODType` and `_TrivialAss` are __false_type): `x_copy` lives in the x slot (copied byte by byte, R G B then A), the
+-//   inlined __uninitialized_copy loops keep their cursors in the dead n / position slots and one frame word, the
+-//   __copy_backward and both `fill` loops are inlined with the colour's implicit (dword) assignment, the front-end
+-//   uninitialized_fill_n result is dropped (`_M_finish += n - elems_after` follows), and only the _M_insert_overflow call
+-//   materialises its tag: `__false_type()` with NO user constructor is value-initialised (`xor eax,eax ; stosb` into the
+-//   high byte of the n slot, eax shared with the `atend = false` push).
+-// Model: the three STLport vector words; CRGBColour is the PDB's 4-byte B, G, R, A record with a user copy constructor
+-//   (`__forceinline`: the size TU otherwise calls it out of line for x_copy).
+-#include "fable_compiler.h"
++// Identity (proven): the landed 0x00468FA5 calls it under this name.
++// Callees: std::_Construct<CRGBColour, CRGBColour> 0x0045BB8F, uninitialized_fill_n 0x00469149, _M_insert_overflow 0x0046916B.
++// Form: the member of vector<CRGBColour> of stlport/fable_containers.h, element engine/CRGBColour.h, with the shared body written out in the row; it had a vector of its own.
++//   Retail expands the backward copy of the tail in this size TU (the loop at the end of the first arm, no call), and the shared body calls
++//   std::__copy_backward_ptrs there, which cl keeps out of line under /Os. So the body below has STLport's counted loop in that place.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-
+-class CRGBColour { public:                                      // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { R = other.R; G = other.G; B = other.B; A = other.A; }
+-};
+-
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_CRGBCOLOUR_FORCEINLINE_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CRGBColour.h"
+ namespace std {
+-
+-struct __false_type { };
+-struct random_access_iterator_tag { };
+-
+-void __fastcall _Construct(CRGBColour* p, const CRGBColour& value);                                  // 0x0045BB8F
+-CRGBColour* __fastcall uninitialized_fill_n(CRGBColour* first, unsigned int n, const CRGBColour& x); // 0x00469149
+-
+-template <class _Tp> FABLE_FORCEINLINE _Tp* __uninitialized_copy(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
++template <class _Tp, class _Alloc> void vector<_Tp, _Alloc>::_M_fill_insert(iterator position, size_type n, const _Tp& x)
+ {
+-    _Tp* __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _Tp> FABLE_FORCEINLINE _Tp* __copy_backward(_Tp* __first, _Tp* __last, _Tp* __result,
+-                                                        const random_access_iterator_tag&, int*)
+-{
+-    for (int __n = int(__last - __first); __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-
+-template <class _Tp> FABLE_FORCEINLINE _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _Tp> FABLE_FORCEINLINE void fill(_Tp* __first, _Tp* __last, const _Tp& __val)
+-{
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-
+-template <class _Tp> class vector {
+-public:
+-    typedef _Tp* pointer;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+-                            bool __atend = false);                                                    // 0x0046916B
+-    void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const unsigned int __elems_after = _M_finish - __position;
+-            pointer __old_finish = _M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(_M_finish - __n, _M_finish, _M_finish, __false_type());
+-                _M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                fill(__position, __position + __n, __x_copy);
+-            }
+-            else {
+-                uninitialized_fill_n(_M_finish, __n - __elems_after, __x_copy);
+-                _M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, _M_finish, __false_type());
+-                _M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
++    if (n != 0) {
++        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= n) {
++            _Tp x_copy = x;
++            const size_type elems_after = this->_M_finish - position;
++            _Tp* old_finish = this->_M_finish;
++            if (elems_after > n) {
++                __uninitialized_copy(this->_M_finish - n, this->_M_finish, this->_M_finish, _IsPODType());
++                this->_M_finish += n;
++                _Tp* result = old_finish;
++                _Tp* last = old_finish - n;
++                for (int count = last - position; count > 0; --count) *--result = *--last;
++                fill(position, position + n, x_copy);
++            } else {
++                uninitialized_fill_n(this->_M_finish, n - elems_after, x_copy);
++                this->_M_finish += n - elems_after;
++                __uninitialized_copy(position, old_finish, this->_M_finish, _IsPODType());
++                this->_M_finish += elems_after;
++                fill(position, old_finish, x_copy);
+             }
++        } else {
++            _M_insert_overflow(position, x, _IsPODType(), n, false);
+         }
+-        else
+-            _M_insert_overflow(__position, __x, __false_type(), __n);
+     }
+ }
+-
+-template void vector<CRGBColour>::_M_fill_insert(CRGBColour*, unsigned int, const CRGBColour&);
+-
+-}
+\ No newline at end of file
++}
++template void std::vector<CRGBColour>::_M_fill_insert(CRGBColour*, unsigned int, const CRGBColour&);
+diff --git a/rebuild/src/compiled/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b.cpp b/rebuild/src/compiled/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b.cpp
+index a45f250c840..08322c2009e 100644
+--- a/rebuild/src/compiled/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b.cpp
++++ b/rebuild/src/compiled/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b.cpp
+@@ -1,73 +1,16 @@
+-// std::vector<CRGBColour>::_M_insert_overflow(CRGBColour* position, const CRGBColour& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport non-POD growth path: allocate old+max(old,n) colours, copy-construct the head, construct n copies of x, copy-construct the tail unless inserting at the end, free the old block
+-// Leaf: _M_insert_overflow
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0046916B, 210 bytes, `ret 14h` (__fastcall: position, &x, the __false_type tag, n, atEnd).
+-// Callees: malloc @ 0x00BFEA0E, free @ 0x00BFEA14, the out-of-line `__fastcall _Construct<CRGBColour>(p, value)` @ 0x0045BB8F
+-//   (placement copy, slot in ecx, value in edx). Caller: vector<CRGBColour>::_M_fill_insert @ 0x00469012.
+-// Shape: STLport 4.x `_M_insert_overflow(..., const __false_type&, ...)`: `len = old + max(old, n)` (const-reference `max`,
+-//   `lea ecx,[ebp+14h] ; jb ; lea ecx,[ebp-4]`), `allocate(len)` = `len ? malloc(len * 4) : 0`, `__uninitialized_copy`
+-//   (`for (; first != last; ++first, ++cur) _Construct(cur, *first)`) for the head, the `n == 1` special case then
+-//   `__uninitialized_fill_n` for the insert, the tail copy unless atEnd, `_M_clear()` (CRGBColour's destructor is trivial, so
+-//   only `if (_M_start) free(_M_start)`) and `_M_set`. The tail copy's cursor lives in the dead atEnd slot ([ebp+18h]).
+-//   Size TU with a frame pointer: `optimize("y", off)` + `("s", on)`, every helper `__forceinline`; exceptions are off
+-//   (the `_STLP_TRY/_STLP_UNWIND` guards compile to nothing).
+-// Model: the three STLport vector words; CRGBColour is the 4-byte D3DCOLOR record (B, G, R, A) with a user copy constructor
+-//   (engine/CRGBColour.h is a data-only header; the copy itself lives in 0x0045BB8F, so only the size matters here).
+-#include "fable_compiler.h"
++// std::vector<CRGBColour>::_M_insert_overflow(position, x, tag, n, atEnd) -- STLport 4.6 _vector.c: grow the block to size + max(size, n) and put the head, n copies of x and (unless atEnd) the tail into it
++// Leaf: ?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046916B, 210 bytes, thiscall `ret 14h`; size TU with a frame pointer.
++// Identity (proven): its one caller is _M_fill_insert 0x00469012 of the same vector.
++// Callees: malloc 0x00BFEA0E, free 0x00BFEA14, std::_Construct<CRGBColour, CRGBColour> 0x0045BB8F, out of line.
++// Form: explicit instantiation of the member of stlport/fable_containers.h on the element of engine/CRGBColour.h; it had a vector of its own.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int bytes);                                   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                            // 0x00BFEA14
+-
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour(const CRGBColour& o) { R = o.R; G = o.G; B = o.B; A = o.A; }
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-template <class T> FABLE_FORCEINLINE const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-void __fastcall _Construct(CRGBColour* p, const CRGBColour& value);                    // 0x0045BB8F
+-template <class T> FABLE_FORCEINLINE T* __uninitialized_copy(T* first, T* last, T* result, const __false_type&)
+-{
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(cur, *first);
+-    return cur;
+-}
+-template <class T> FABLE_FORCEINLINE T* __uninitialized_fill_n(T* first, unsigned int n, const T& x, const __false_type&)
+-{
+-    T* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        _Construct(cur, x);
+-    return cur;
+-}
+-template <class T> class vector {
+-public:
+-    T* _M_start;                    // +0x00
+-    T* _M_finish;                   // +0x04
+-    T* _M_end_of_storage;           // +0x08
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    FABLE_FORCEINLINE void _M_clear() { if (_M_start != 0) free(_M_start); }
+-    FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
+-};
+-template <class T> void vector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
+-{
+-    const unsigned int oldSize = size();
+-    const unsigned int length = oldSize + (max)(oldSize, fillLength);
+-    T* newStart = allocate(length);
+-    T* newFinish = __uninitialized_copy(_M_start, position, newStart, __false_type());
+-    if (fillLength == 1) {
+-        _Construct(newFinish, x);
+-        ++newFinish;
+-    }
+-    else
+-        newFinish = __uninitialized_fill_n(newFinish, fillLength, x, __false_type());
+-    if (!atEnd)
+-        newFinish = __uninitialized_copy(position, _M_finish, newFinish, __false_type());
+-    _M_clear();
+-    _M_set(newStart, newFinish, newStart + length);
+-}
+-template void vector<CRGBColour>::_M_insert_overflow(CRGBColour*, const CRGBColour&, const __false_type&, unsigned int, bool);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CRGBColour.h"
++template void std::vector<CRGBColour>::_M_insert_overflow(CRGBColour*, const CRGBColour&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136.cpp b/rebuild/src/compiled/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136.cpp
+index da16984bbde..0a0aaf83156 100644
+--- a/rebuild/src/compiled/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136.cpp
++++ b/rebuild/src/compiled/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136.cpp
+@@ -1,59 +1,20 @@
+-// std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(unsigned int n, const CReverbEnvironmentEntry* first, const CReverbEnvironmentEntry* last) -- STLport: malloc n 84-byte reverb entries (none for zero), placement-copy [first, last) into them, return the new block
+-// Leaf: _M_allocate_and_copy
++// std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(size_type n, const CReverbEnvironmentEntry* first, const CReverbEnvironmentEntry* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBVCReverbEnvironmentEntry@@@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461136, length 68 bytes, `ret 0Ch` (thiscall: n, first, last).
+-// Callees: malloc @ 0x00BFEA0E.
+-// Label: the catalog "Vector_AllocateAndCopy_84" is behavioural. The single caller is vector<CReverbEnvironmentEntry>::operator=
+-// (landed 0x00461017, which names this callee); PDB CReverbEnvironmentEntry is 84 bytes (float Params[21]).
+-// Model: STLport 4.x _M_allocate_and_copy = allocate(n) + __uninitialized_copy(first, last, result, __false_type) with
+-// _Construct inlined (`new (p) T(value)`: the null test, then the implicit copy as a 21-dword `rep movsd` block).
+-// Shape: `imul eax,eax,54h`, `push 15h ; pop ecx` and `pop ecx` after malloc = size TU (#pragma optimize("s", on)).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)), no frame pointer.
++// Identity (proven): its one caller is the operator= of the same vector, 0x00461017, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSoundDef.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CReverbEnvironmentEntry { public:                   // PDB 84 bytes
+-    float Params[21];
+-};
+-
+-namespace std {
+-struct __false_type { };
+-
+-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value)
+-{
+-    new (p) T1(value);
+-}
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {
+-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    struct : A { T* _M_data; } _M_end_of_storage;
+-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
+-};
+-
+-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
+-{
+-    T* result = _M_end_of_storage.allocate(n);
+-    __uninitialized_copy(first, last, result, __false_type());
+-    return result;
+-}
+-
+-template class vector<CReverbEnvironmentEntry, allocator<CReverbEnvironmentEntry> >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSoundDef.h"
++template CReverbEnvironmentEntry* std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy<const CReverbEnvironmentEntry*>(unsigned int, const CReverbEnvironmentEntry*, const CReverbEnvironmentEntry*);
+diff --git a/rebuild/src/compiled/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec.cpp b/rebuild/src/compiled/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec.cpp
+index c772b98edcb..674edc9277b 100644
+--- a/rebuild/src/compiled/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec.cpp
++++ b/rebuild/src/compiled/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec.cpp
+@@ -1,65 +1,20 @@
+-// std::vector<CSoundBankEntry>::_M_allocate_and_copy(unsigned int n, const CSoundBankEntry* first, const CSoundBankEntry* last) -- STLport: malloc n 20-byte sound bank entries (none for zero), placement-copy [first, last) into them, return the new block
+-// Leaf: _M_allocate_and_copy
++// std::vector<CSoundBankEntry>::_M_allocate_and_copy(size_type n, const CSoundBankEntry* first, const CSoundBankEntry* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBVCSoundBankEntry@@@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEPAVCSoundBankEntry@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00460BEC, length 71 bytes, `ret 0Ch` (thiscall: n, first, last).
+-// Callees: malloc @ 0x00BFEA0E.
+-// Label: the catalog "CActiveFile_AssignVector20" is behavioural. The single caller is vector<CSoundBankEntry>::operator=
+-// @ 0x00460ACA, the first vector CSoundDef::operator= (landed 0x00460A61) assigns; PDB CSoundBankEntry is 20 bytes (ID,
+-// Filename, SymbolFilename, LipSyncBankHandle -- CDefString string-table indices -- and DVD).
+-// Model: STLport 4.x _M_allocate_and_copy = allocate(n) + __uninitialized_copy(first, last, result, __false_type) with
+-// _Construct inlined (`new (p) T(value)`: the null test, then the implicit copy as a 5-dword `rep movsd` block, so
+-// CDefString is trivially copyable here and modelled as its index).
+-// Shape: `push 5 ; pop ecx` and `pop ecx` after malloc = size TU (#pragma optimize("s", on)), no frame pointer.
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)), no frame pointer.
++// Identity (proven): its one caller is the operator= of the same vector, 0x00460ACA, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSoundDef.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CSoundBankEntry { public:                           // PDB 20 bytes
+-    unsigned long ID;                              // +0x00
+-    long          Filename;                        // +0x04 CDefString (string-table index)
+-    long          SymbolFilename;                  // +0x08 CDefString
+-    long          LipSyncBankHandle;               // +0x0C CDefString
+-    bool          DVD;                             // +0x10
+-};
+-
+-namespace std {
+-struct __false_type { };
+-
+-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value)
+-{
+-    new (p) T1(value);
+-}
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {
+-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    struct : A { T* _M_data; } _M_end_of_storage;
+-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
+-};
+-
+-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
+-{
+-    T* result = _M_end_of_storage.allocate(n);
+-    __uninitialized_copy(first, last, result, __false_type());
+-    return result;
+-}
+-
+-template class vector<CSoundBankEntry, allocator<CSoundBankEntry> >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSoundDef.h"
++template CSoundBankEntry* std::vector<CSoundBankEntry>::_M_allocate_and_copy<const CSoundBankEntry*>(unsigned int, const CSoundBankEntry*, const CSoundBankEntry*);
+diff --git a/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460e66.cpp b/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460e66.cpp
+index 738fc0e3e1e..7c6c3d20452 100644
+--- a/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460e66.cpp
++++ b/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460e66.cpp
+@@ -1,54 +1,20 @@
+-// std::vector::_M_allocate_and_copy(unsigned int __n, const CMusicEntry* __first, const CMusicEntry* __last) -- (vector<CMusicEntry>) a new block holding copies of [first, last)
++// std::vector<CMusicEntry>::_M_allocate_and_copy(size_type n, const CMusicEntry* first, const CMusicEntry* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+ // Leaf: ??$_M_allocate_and_copy@PBVCMusicEntry@@@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@IAEPAVCMusicEntry@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00460E66, 65 bytes, thiscall (this unused), `ret 0Ch` (size-optimised module).
+-// Identity (proven): its only caller is the landed vector<CMusicEntry>::operator= 0x00460D75 (CSoundDef::operator= 0x00460A61, MusicEntries).
+-// Callees: malloc 0x00BFEA0E (STLport __malloc_alloc, skipped for n == 0).
+-// Shape (family M045, representative 0x00460E66): STLport `__result = allocate(__n); __uninitialized_copy(__first, __last,
+-//   __result, __false_type()); return __result;` with allocate/_Construct/__uninitialized_copy `__forceinline`; the 16-byte POD record is copied with four movsd.
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x00460D75, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSoundDef.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int);
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CDefString { public: long TablePos; };   // Ego_r.pdb { long TablePos; }
+-class CMusicEntry { public: unsigned long ID; CDefString Filename; float Gain; bool CacheToHD; };   // Ego_r.pdb, 16 bytes
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> struct pair {
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> class allocator { public: allocator() { } FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; } };
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Tp _M_data; };
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-protected:
+-    template <class _ForwardIterator>
+-    _Tp* _M_allocate_and_copy(unsigned int __n, _ForwardIterator __first, _ForwardIterator __last)
+-    {
+-        _Tp* __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-public:
+-    void Instantiate(unsigned int n, const _Tp* f, const _Tp* l) { _M_allocate_and_copy(n, f, l); }
+-};
+-template class vector<CMusicEntry >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSoundDef.h"
++template CMusicEntry* std::vector<CMusicEntry>::_M_allocate_and_copy<const CMusicEntry*>(unsigned int, const CMusicEntry*, const CMusicEntry*);
+diff --git a/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460fc6.cpp b/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460fc6.cpp
+index 60c78268879..dc090ce86a3 100644
+--- a/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460fc6.cpp
++++ b/rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00460fc6.cpp
+@@ -1,53 +1,19 @@
+-// std::vector::_M_allocate_and_copy(unsigned int __n, const CMusicSetEntry* __first, const CMusicSetEntry* __last) -- (vector<CMusicSetEntry>) a new block holding copies of [first, last)
++// std::vector<CMusicSetEntry>::_M_allocate_and_copy(size_type n, const CMusicSetEntry* first, const CMusicSetEntry* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+ // Leaf: ??$_M_allocate_and_copy@PBVCMusicSetEntry@@@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEPAVCMusicSetEntry@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00460FC6, 67 bytes, thiscall (this unused), `ret 0Ch` (size-optimised module).
+-// Identity (proven): its only caller is the landed vector<CMusicSetEntry>::operator= 0x00460EB5 (CSoundDef::operator=, MusicSetEntries).
+-// Callees: malloc 0x00BFEA0E (STLport __malloc_alloc, skipped for n == 0).
+-// Shape (family M046, representative 0x00460FC6): STLport `__result = allocate(__n); __uninitialized_copy(__first, __last,
+-//   __result, __false_type()); return __result;` with allocate/_Construct/__uninitialized_copy `__forceinline`; the 12-byte POD record is copied with three movsd.
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x00460EB5, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSoundDef.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int);
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CMusicSetEntry { public: long NormalMusicID; long DangerMusicID; long LoopCount; };   // Ego_r.pdb, 12 bytes
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> struct pair {
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> class allocator { public: allocator() { } FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; } };
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Tp _M_data; };
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-protected:
+-    template <class _ForwardIterator>
+-    _Tp* _M_allocate_and_copy(unsigned int __n, _ForwardIterator __first, _ForwardIterator __last)
+-    {
+-        _Tp* __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-public:
+-    void Instantiate(unsigned int n, const _Tp* f, const _Tp* l) { _M_allocate_and_copy(n, f, l); }
+-};
+-template class vector<CMusicSetEntry >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSoundDef.h"
++template CMusicSetEntry* std::vector<CMusicSetEntry>::_M_allocate_and_copy<const CMusicSetEntry*>(unsigned int, const CMusicSetEntry*, const CMusicSetEntry*);
+diff --git a/rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_0047204b.cpp b/rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_0047204b.cpp
+index 398a52a2eef..2134e0ede96 100644
+--- a/rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_0047204b.cpp
++++ b/rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_0047204b.cpp
+@@ -1,92 +1,20 @@
+-// std::vector::_M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last) -- (vector<COpinionDeedReactionDef >) allocate __n elements of 0x50 bytes and copy-construct [__first, __last) into them; return the block
++// std::vector<COpinionDeedReactionDef>::_M_allocate_and_copy(size_type n, const COpinionDeedReactionDef* first, const COpinionDeedReactionDef* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+ // Leaf: ??$_M_allocate_and_copy@PBVCOpinionDeedReactionDef@@@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0047204B, 74 bytes (size-optimised TU, odd entry), thiscall (this unused), `ret 0Ch`.
+-// Identity (proven): std::vector<COpinionDeedReactionDef >::_M_allocate_and_copy<const COpinionDeedReactionDef*>; evidence: its only caller is std::vector<COpinionDeedReactionDef >::operator= 0x00471CC5 (its reallocation branch), whose callers are COpinionDeedEffectsDef::Reaction at this+0x54 (vector operator= call 0x00471AB6 in COpinionDeedEffectsDef::operator= 0x00471A77, whose Copy thunk 0x00471A72 is slot 19 of vtable 0x01233E54, RTTI .?AVCOpinionDeedEffectsDef@@); the element copy constructor 0x00471F60 stores vtable 0x012361DC (RTTI .?AVCOpinionDeedReactionDef@@, base CParentDefClassBase), and the stride / malloc scale 0x50 equal that vtable's slot-20 size
+-//   STLport spelling (the Dinkumware PDB name sets have no _M_ helpers). Family J066 (five def-element instances, each its own type).
+-// Label: the manifest's "OpinionDeedVector_AllocCopy" is propagated (family J066: five byte-similar instances); this row's element is COpinionDeedReactionDef.
+-// Callees: malloc 0x00BFEA0E (allocator::allocate); COpinionDeedReactionDef::COpinionDeedReactionDef(const COpinionDeedReactionDef&) 0x00471F60 (out of line, thiscall: its body stores
+-//   vtable 0x012361DC, RTTI .?AVCOpinionDeedReactionDef@@, after the CParentDefClassBase copy constructor 0x0046EE98).
+-// Shape: agent951's STLport 4.6 model (0x0045C71C) with a class element: placement new null-tests the slot before the out-of-line
+-//   copy constructor; the __uninitialized_copy loop keeps one (result - first) offset register.
+-// Element: COpinionDeedReactionDef, 0x50 bytes in retail (vtable 0x012361DC slot 20 returns 0x50; Ego_r.pdb 0x58 with the 0x39-byte packed
+-//   CParentDefClassBase and STLport containers at 12 bytes), Ego_r.pdb members rebased to retail.
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x00471CC5, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0); the copy constructor of the element, 0x00471F60, out of line.
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/COpinionDeedReactionDef.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _Tp> class allocator {
+-public:
+-    FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {          // STLport, 12 bytes
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    typedef __false_type _IsPODType;                       // __type_traits of a class element
+-    pointer _M_start;
+-    pointer _M_finish;
+-    _STLP_alloc_proxy<pointer, _Alloc> _M_end_of_storage;
+-protected:
+-    template <class _ForwardIterator>
+-    pointer _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last)
+-    {
+-        pointer __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, _IsPODType());
+-        return __result;
+-    }
+-};
+-}   // namespace std
+-template <class T> class CArray : public std::vector<T> { };   // 12 bytes in retail (16 in Ego_r.pdb)
+-class CDefString {                                       // Ego_r.pdb, 4 bytes
+-public:
+-    long TablePos;
+-};
+-template <class K, class V> class CKeyPairCompareLess { };
+-template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes (natural packing)
+-public:
+-    CArray<std::pair<K, V> > Data;                       // +0x00
+-    TCompare                 Compare;                    // +0x0C
+-    bool                     Dirty;                      // +0x0D
+-};
+-class CResourceList;
+-class CDefinitionManager;
+-#pragma pack(push, 1)
+-// Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
+-//   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
+-//   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_PDCB_TYPED_MEMBERS
+-#include "engine/CParentDefClassBase.h"
+-#pragma pack(pop)
+-enum EOpinionAttitudeType { };                         // Ego_r.pdb (enumerators not needed)
+-class COpinionDeedReactionDef : public CParentDefClassBase {   // vtable 0x012361DC, retail 0x50 bytes
+-public:
+-    virtual void Transfer(CPersistContext& context);              // ?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase* other);                // ?Copy@COpinionDeedReactionDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ
+-    COpinionDeedReactionDef(const COpinionDeedReactionDef& other);   // 0x00471F60
+-    std::vector<EOpinionAttitudeType > Attitudes;      // +0x3C (Ego_r +0x40)
+-    CDefString Animation;                              // +0x48 (Ego_r +0x50)
+-    unsigned long DialogueTag;                         // +0x4C (Ego_r +0x54)
+-};
+-namespace std {
+-typedef COpinionDeedReactionDef _Elem;
+-template _Elem* vector<_Elem>::_M_allocate_and_copy<const _Elem*>(unsigned int, const _Elem*, const _Elem*);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/COpinionDeedReactionDef.h"
++template COpinionDeedReactionDef* std::vector<COpinionDeedReactionDef>::_M_allocate_and_copy<const COpinionDeedReactionDef*>(unsigned int, const COpinionDeedReactionDef*, const COpinionDeedReactionDef*);
+diff --git a/rebuild/src/compiled/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088.cpp b/rebuild/src/compiled/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088.cpp
+index 17d11c7c8b3..412a5373e24 100644
+--- a/rebuild/src/compiled/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088.cpp
+@@ -1,71 +1,15 @@
+-// std::vector<CEngineGraphic>::_M_allocate_and_copy(size_t n, const CEngineGraphic* first, const CEngineGraphic* last) -- STLport vector regrowth helper for CReplaceableMeshes' CArray<CEngineGraphic> (14-byte packed records): malloc n elements (none for zero) and copy-construct [first, last) into them
+-// Leaf: _M_allocate_and_copy
++// std::vector<CEngineGraphic>::_M_allocate_and_copy(size_type n, const CEngineGraphic* first, const CEngineGraphic* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBVCEngineGraphic@@@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@IAEPAVCEngineGraphic@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E6088, 66 bytes, `ret 0Ch` (size-optimised TU: unaligned entry,
+ //   `pop ecx` after malloc). `this` (the vector) is never read: the allocator is empty.
+-// Caller: the vector's operator= at 0x004E5F70 (catalogued as the propagated `CActiveFile::operator_assign`), next to
+-//   CReplaceableMeshDef::Copy 0x004E5F51.
+-// Callee: CRT malloc 0x00BFEA0E.
+-// Label correction: the catalog's `AllocateAndCopyActiveFileStride14` is descriptive; the element is CEngineGraphic
+-//   (Ego_r.pdb, 14 bytes: BankIndex +0, AnimStep +4, RenderSizeX +8, AdditiveAlpha +0xc, Type +0xd), the element of
+-//   CReplaceableMeshes::Vector (CArray<CEngineGraphic>).
+-// Shape: STLport `pointer _M_allocate_and_copy(size_type n, const_iterator first, const_iterator last)
+-//   { pointer result = _M_end_of_storage.allocate(n); __uninitialized_copy(first, last, result, _IsPODType());
+-//   return result; }` with `allocate(n)` = `n != 0 ? malloc(n * 14) : 0` and the `__false_type` copy loop inlined
+-//   (allocate, _Construct and the copy loop `__forceinline` under `optimize("s")`): the placement-new null test per element, the implicit 14-byte copy as
+-//   `movsd x3 ; movsw` (the record is 2-byte packed: `#pragma pack(2)`, the PDB size).
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x004E5F70, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CEngineGraphic.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(size_t, void* where) { return where; }
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-#pragma pack(push, 2)
+-struct CEngineGraphic {                         // Ego_r.pdb, 14 bytes
+-    unsigned long BankIndex;                    // +0x00
+-    float         AnimStep;                     // +0x04
+-    float         RenderSizeX;                  // +0x08
+-    bool          AdditiveAlpha;                // +0x0c
+-    unsigned char Type;                         // +0x0d
+-};
+-#pragma pack(pop)
+-
+-template <class T> FABLE_FORCEINLINE void _Construct(T* p, const T& value) { new (p) T(value); }
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {           // STLport allocator<T>: empty
+-    allocator() { }
+-    FABLE_FORCEINLINE T* allocate(size_t n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-};
+-
+-template <class T> struct vector {              // STLport vector (12 bytes in retail)
+-    T*                   _M_start;              // +0
+-    T*                   _M_finish;             // +4
+-    _STLP_alloc_proxy<T> _M_end_of_storage;     // +8
+-    T* _M_allocate_and_copy(size_t n, const T* first, const T* last)
+-    {
+-        T* result = this->_M_end_of_storage.allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-};
+-
+-template CEngineGraphic* vector<CEngineGraphic>::_M_allocate_and_copy(size_t, const CEngineGraphic*, const CEngineGraphic*);
+-
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/CEngineGraphic.h"
++template CEngineGraphic* std::vector<CEngineGraphic>::_M_allocate_and_copy<const CEngineGraphic*>(unsigned int, const CEngineGraphic*, const CEngineGraphic*);
+diff --git a/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279.cpp b/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279.cpp
+index 633c9bb79fe..1fc5924b655 100644
+--- a/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279.cpp
+@@ -1,84 +1,24 @@
+-// std::vector<pair<EHeroMorphType,CParticleMorphs::CEntry>>::_M_allocate_and_copy(size_t n, const pair* first, const pair* last) -- STLport vector regrowth helper for CParticleMorphs' CVectorMap<EHeroMorphType, CParticleMorphs::CEntry> (40-byte pairs): malloc n elements (none for zero) and copy-construct [first, last) into them
+-// Leaf: _M_allocate_and_copy
++// std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_allocate_and_copy(size_type n, const std::pair<EHeroMorphType, CParticleMorphs::CEntry>* first, const std::pair<EHeroMorphType, CParticleMorphs::CEntry>* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@1@IPBU21@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E7279, 79 bytes, `ret 0Ch` (size-optimised TU: unaligned entry,
+ //   `pop ecx` after malloc, `push 9 ; pop ecx`). `this` (the vector) is never read: the allocator is empty.
+-// Caller: the vector's operator= at 0x004E7166 (catalogued as the propagated `CActiveFile::operator_assign`).
+-// Callee: CRT malloc 0x00BFEA0E.
+-// Label correction: the catalog's `AllocateAndCopyActiveFileStride40` is descriptive; the element is Ego_r.pdb's
+-//   pair<EHeroMorphType, CParticleMorphs::CEntry> (40 bytes; CEntry = MorphType, Blending, Location, LocationName,
+-//   LocationIndex, ParticleIndex, SecondParticleIndex, StartAtMorphStrength, EndAtMorphStrength).
+-// Shape: the 0x004E6088 model (STLport `_M_allocate_and_copy`, `allocate(n)` = `n != 0 ? malloc(n * 40) : 0`, the
+-//   `__false_type` copy loop, `__forceinline` helpers under `optimize("s")`); the element copy is STLport pair's
+-//   memberwise copy constructor: the key dword, then the 36-byte CEntry by its implicit copy (`rep movsd` x9).
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x004E711E, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CTCHeroMorph.h; it had a vector of its own.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(size_t, void* where) { return where; }
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
+-enum EMeshLocationPoint { MESH_LOCATION_NONE };
+-
+-struct CDefString {                             // 4 bytes, trivially copied
+-    unsigned long m_index;
+-};
+-
+-struct CParticleMorphEntry {                    // CParticleMorphs::CEntry (Ego_r.pdb, 36 bytes)
+-    EHeroMorphType     MorphType;               // +0x00
+-    bool               Blending;                // +0x04
+-    EMeshLocationPoint Location;                // +0x08
+-    CDefString         LocationName;            // +0x0c
+-    long               LocationIndex;           // +0x10
+-    long               ParticleIndex;           // +0x14
+-    long               SecondParticleIndex;     // +0x18
+-    float              StartAtMorphStrength;    // +0x1c
+-    float              EndAtMorphStrength;      // +0x20
+-};
+-
+-template <class T1, class T2> struct pair {     // STLport pair: memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    FABLE_FORCEINLINE pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-typedef pair<EHeroMorphType, CParticleMorphEntry> SParticleMorphPair;   // 40 bytes
+-
+-template <class T> FABLE_FORCEINLINE void _Construct(T* p, const T& value) { new (p) T(value); }
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {           // STLport allocator<T>: empty
+-    allocator() { }
+-    FABLE_FORCEINLINE T* allocate(size_t n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-};
+-
+-template <class T> struct vector {              // STLport vector (12 bytes in retail)
+-    T*                   _M_start;              // +0
+-    T*                   _M_finish;             // +4
+-    _STLP_alloc_proxy<T> _M_end_of_storage;     // +8
+-    T* _M_allocate_and_copy(size_t n, const T* first, const T* last)
+-    {
+-        T* result = this->_M_end_of_storage.allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-};
+-
+-template SParticleMorphPair* vector<SParticleMorphPair>::_M_allocate_and_copy(size_t, const SParticleMorphPair*, const SParticleMorphPair*);
+-
+-}
+\ No newline at end of file
++template std::pair<EHeroMorphType, CParticleMorphs::CEntry>* std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_allocate_and_copy<const std::pair<EHeroMorphType, CParticleMorphs::CEntry>*>(unsigned int, const std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, const std::pair<EHeroMorphType, CParticleMorphs::CEntry>*);
+diff --git a/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf.cpp b/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf.cpp
+index 740d98b4c9e..32f65e3ccef 100644
+--- a/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf.cpp
+@@ -1,78 +1,24 @@
+-// std::vector<pair<EHeroMorphType,CTextureMorphEntry>>::_M_allocate_and_copy(size_t n, const pair* first, const pair* last) -- STLport vector regrowth helper for CTextureMorphs' CVectorMap<EHeroMorphType, CTextureMorphEntry> (24-byte pairs): malloc n elements (none for zero) and copy-construct [first, last) into them
+-// Leaf: _M_allocate_and_copy
++// std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::_M_allocate_and_copy(size_type n, const std::pair<EHeroMorphType, CTextureMorphEntry>* first, const std::pair<EHeroMorphType, CTextureMorphEntry>* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@1@IPBU21@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E70CF, 79 bytes, `ret 0Ch` (size-optimised TU: unaligned entry,
+ //   `pop ecx` after malloc, `push 5 ; pop ecx`). `this` (the vector) is never read: the allocator is empty.
+-// Caller: the vector's operator= at 0x004E6FBC (catalogued as the propagated `CActiveFile::operator_assign`), next to
+-//   CHeroMorphDef::Copy 0x004E6F06 (CHeroMorphDef holds CTextureMorphs at +0x28).
+-// Callee: CRT malloc 0x00BFEA0E.
+-// Label correction: the catalog's `AllocateAndCopyActiveFileStride24` is descriptive; the element is Ego_r.pdb's
+-//   pair<EHeroMorphType, CTextureMorphEntry> (24 bytes; CTextureMorphEntry = MorphType, TextureLayer,
+-//   ReplacingTextureIndex, BankIndex, Blend).
+-// Shape: the 0x004E6088 model (STLport `_M_allocate_and_copy` with `allocate(n)` = `n != 0 ? malloc(n * 24) : 0` and
+-//   the `__false_type` copy loop, allocate / _Construct / the loop `__forceinline` under `optimize("s")`); the element
+-//   copy is STLport pair's memberwise copy constructor: the key dword, then the 20-byte CTextureMorphEntry by its
+-//   implicit copy (`lea esi,[edx+4] ; push 5 ; pop ecx ; rep movsd`).
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x004E6F74, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CTCHeroMorph.h; it had a vector of its own.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(size_t, void* where) { return where; }
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
+-
+-struct CTextureMorphEntry {                     // Ego_r.pdb, 20 bytes
+-    EHeroMorphType      MorphType;              // +0x00
+-    long                TextureLayer;           // +0x04
+-    long                ReplacingTextureIndex;  // +0x08
+-    long                BankIndex;              // +0x0c
+-    ECompositeBlendType Blend;                  // +0x10
+-};
+-
+-template <class T1, class T2> struct pair {     // STLport pair: memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    FABLE_FORCEINLINE pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-typedef pair<EHeroMorphType, CTextureMorphEntry> STextureMorphPair;   // 24 bytes
+-
+-template <class T> FABLE_FORCEINLINE void _Construct(T* p, const T& value) { new (p) T(value); }
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {           // STLport allocator<T>: empty
+-    allocator() { }
+-    FABLE_FORCEINLINE T* allocate(size_t n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-};
+-
+-template <class T> struct vector {              // STLport vector (12 bytes in retail)
+-    T*                   _M_start;              // +0
+-    T*                   _M_finish;             // +4
+-    _STLP_alloc_proxy<T> _M_end_of_storage;     // +8
+-    T* _M_allocate_and_copy(size_t n, const T* first, const T* last)
+-    {
+-        T* result = this->_M_end_of_storage.allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-};
+-
+-template STextureMorphPair* vector<STextureMorphPair>::_M_allocate_and_copy(size_t, const STextureMorphPair*, const STextureMorphPair*);
+-
+-}
+\ No newline at end of file
++template std::pair<EHeroMorphType, CTextureMorphEntry>* std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::_M_allocate_and_copy<const std::pair<EHeroMorphType, CTextureMorphEntry>*>(unsigned int, const std::pair<EHeroMorphType, CTextureMorphEntry>*, const std::pair<EHeroMorphType, CTextureMorphEntry>*);
+diff --git a/rebuild/src/compiled/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d.cpp b/rebuild/src/compiled/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d.cpp
+index ee58f4f763d..45dab21cebd 100644
+--- a/rebuild/src/compiled/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d.cpp
+@@ -1,75 +1,19 @@
+-// std::vector<pair<unsigned long,CSkeletalMorphs::CEntry>>::_M_allocate_and_copy(size_t n, const pair* first, const pair* last) -- STLport vector regrowth helper for CSkeletalMorphs' CVectorMap<unsigned long, CSkeletalMorphs::CEntry> (12-byte pairs): malloc n elements (none for zero) and copy-construct [first, last) into them
+-// Leaf: _M_allocate_and_copy
++// std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_allocate_and_copy(size_type n, const std::pair<unsigned long, CSkeletalMorphs::CEntry>* first, const std::pair<unsigned long, CSkeletalMorphs::CEntry>* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
++// Leaf: ??$_M_allocate_and_copy@PBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@1@IPBU21@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E741D, 80 bytes, `ret 0Ch` (size-optimised TU: unaligned entry,
+ //   `pop ecx` after malloc). `this` (the vector) is never read: the allocator is empty.
+-// Caller: the vector's operator= at 0x004E7310 (catalogued as the propagated `CActiveFile::operator_assign`).
+-// Callee: CRT malloc 0x00BFEA0E.
+-// Label correction: the catalog's `AllocateAndCopyActiveFileStride12` is descriptive; the element is Ego_r.pdb's
+-//   pair<unsigned long, CSkeletalMorphs::CEntry> (12 bytes; CEntry = CDefString MorphName, short Priority,
+-//   bool SupressesLowerMorphs).
+-// Shape: the 0x004E6088 model (STLport `_M_allocate_and_copy`, `allocate(n)` = `n != 0 ? malloc(n * 12) : 0`, the
+-//   `__false_type` copy loop, `__forceinline` helpers under `optimize("s")`); the element copy is STLport pair's
+-//   memberwise copy constructor: the key dword, then the 8-byte CEntry by its implicit copy (two dwords through esi).
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x004E72C8, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSkeletalMorphs.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(size_t, void* where) { return where; }
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-struct CDefString {                             // 4 bytes, trivially copied
+-    unsigned long m_index;
+-};
+-
+-struct CSkeletalMorphEntry {                    // CSkeletalMorphs::CEntry (Ego_r.pdb, 8 bytes)
+-    CDefString MorphName;                       // +0x00
+-    short      Priority;                        // +0x04
+-    bool       SupressesLowerMorphs;            // +0x06
+-};
+-
+-template <class T1, class T2> struct pair {     // STLport pair: memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    FABLE_FORCEINLINE pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-typedef pair<unsigned long, CSkeletalMorphEntry> SSkeletalMorphPair;   // 12 bytes
+-
+-template <class T> FABLE_FORCEINLINE void _Construct(T* p, const T& value) { new (p) T(value); }
+-
+-template <class InputIter, class ForwardIter>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-template <class T> struct allocator {           // STLport allocator<T>: empty
+-    allocator() { }
+-    FABLE_FORCEINLINE T* allocate(size_t n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-};
+-
+-template <class T> struct vector {              // STLport vector (12 bytes in retail)
+-    T*                   _M_start;              // +0
+-    T*                   _M_finish;             // +4
+-    _STLP_alloc_proxy<T> _M_end_of_storage;     // +8
+-    T* _M_allocate_and_copy(size_t n, const T* first, const T* last)
+-    {
+-        T* result = this->_M_end_of_storage.allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-};
+-
+-template SSkeletalMorphPair* vector<SSkeletalMorphPair>::_M_allocate_and_copy(size_t, const SSkeletalMorphPair*, const SSkeletalMorphPair*);
+-
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/CSkeletalMorphs.h"
++template std::pair<unsigned long, CSkeletalMorphs::CEntry>* std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_allocate_and_copy<const std::pair<unsigned long, CSkeletalMorphs::CEntry>*>(unsigned int, const std::pair<unsigned long, CSkeletalMorphs::CEntry>*, const std::pair<unsigned long, CSkeletalMorphs::CEntry>*);
+diff --git a/rebuild/src/compiled/00/4e/stdvector_Mallocateandcopy_004e3047.cpp b/rebuild/src/compiled/00/4e/stdvector_Mallocateandcopy_004e3047.cpp
+index f0593bd667e..bf212e88613 100644
+--- a/rebuild/src/compiled/00/4e/stdvector_Mallocateandcopy_004e3047.cpp
++++ b/rebuild/src/compiled/00/4e/stdvector_Mallocateandcopy_004e3047.cpp
+@@ -1,53 +1,15 @@
+-// std::vector::_M_allocate_and_copy(unsigned int __n, const CExplosionRing* __first, const CExplosionRing* __last) -- (vector<CExplosionRing>) a new block holding copies of [first, last)
++// std::vector<CExplosionRing>::_M_allocate_and_copy(size_type n, const CExplosionRing* first, const CExplosionRing* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+ // Leaf: ??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E3047, 65 bytes, thiscall (this unused), `ret 0Ch` (size-optimised module).
+-// Identity (proven): its only caller is the landed vector<CExplosionRing>::operator= 0x004E2F56 (CExplosionDef::operator= 0x004E2ECF).
+-// Callees: malloc 0x00BFEA0E (STLport __malloc_alloc, skipped for n == 0).
+-// Shape (family M045, representative 0x00460E66): STLport `__result = allocate(__n); __uninitialized_copy(__first, __last,
+-//   __result, __false_type()); return __result;` with allocate/_Construct/__uninitialized_copy `__forceinline`; the 16-byte POD record is copied with four movsd.
+-#include "fable_compiler.h"
++// Identity (proven): its one caller is the operator= of the same vector, 0x004E2F56, which binds this name.
++// Callees: malloc 0x00BFEA0E (not called for n == 0).
++// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CExplosionRing.h; it had a vector of its own.
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int);
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CExplosionRing { public: float RingRadius; long NumExplosions; float AngleOffset; float SecondsBeforeSpawnNewRing; };   // Ego_r.pdb, 16 bytes
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> struct pair {
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> class allocator { public: allocator() { } FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; } };
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Tp _M_data; };
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-protected:
+-    template <class _ForwardIterator>
+-    _Tp* _M_allocate_and_copy(unsigned int __n, _ForwardIterator __first, _ForwardIterator __last)
+-    {
+-        _Tp* __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-public:
+-    void Instantiate(unsigned int n, const _Tp* f, const _Tp* l) { _M_allocate_and_copy(n, f, l); }
+-};
+-template class vector<CExplosionRing >;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/CExplosionRing.h"
++template CExplosionRing* std::vector<CExplosionRing>::_M_allocate_and_copy<const CExplosionRing*>(unsigned int, const CExplosionRing*, const CExplosionRing*);
+diff --git a/rebuild/tests/00/45/global_AllocateAndCopySElement28_00454586_test.cpp b/rebuild/tests/00/45/global_AllocateAndCopySElement28_00454586_test.cpp
+index a060bfac8fe..0d1a6f32bf2 100644
+--- a/rebuild/tests/00/45/global_AllocateAndCopySElement28_00454586_test.cpp
++++ b/rebuild/tests/00/45/global_AllocateAndCopySElement28_00454586_test.cpp
+@@ -1,24 +1,56 @@
+-#include <cstdio>
++// Behaviour test for 0x00454586 std::vector<CDegradableInfo>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
+ 
+-#include <new>
+-#include <cstdlib>
+-#include <cstring>
+-struct SElement28 { unsigned char _body[0x1c]; };
+-static unsigned int g_mallocSize = 0;
+-static void* FakeMalloc(unsigned int size) { g_mallocSize = size; return std::malloc(size); }
+-SElement28* __stdcall AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last)
++class CDegradableInfo { public: unsigned long W[7]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CDegradableInfo Element;
++
++enum { WORDS = 7 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    SElement28* buffer = count ? (SElement28*)FakeMalloc(count * sizeof(SElement28)) : 0;
+-    for (SElement28* p = first; p != last; ++p)
+-        new ((SElement28*)((char*)buffer + ((char*)p - (char*)first))) SElement28(*p);
+-    return buffer;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    SElement28 src[3]; for (int i = 0; i < 3; ++i) std::memset(src[i]._body, 0x10 + i, 0x1c);
+-    SElement28* b = AllocateAndCopy_SElement28(5, src, src + 3);
+-    if (!b || g_mallocSize != 5 * 0x1c || std::memcmp(b, src, 3 * 0x1c) != 0) { std::printf("00454586_TEST FAIL\n"); return 1; }
+-    std::free(b);
+-    if (AllocateAndCopy_SElement28(0, src, src) != 0) { std::printf("00454586_TEST FAIL\n"); return 1; }
+-    std::printf("00454586_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("00454586_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5_test.cpp b/rebuild/tests/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5_test.cpp
+index 8bde30e5a74..cf82cb83140 100644
+--- a/rebuild/tests/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5_test.cpp
++++ b/rebuild/tests/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5_test.cpp
+@@ -1,30 +1,64 @@
+-// Behaviour test for 0x0045BBC5 std::vector<CRGBColour>::_M_allocate_and_copy(n, first, last)
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour() { }
+-    CRGBColour(const CRGBColour& o) : B(o.B), G(o.G), R(o.R), A(o.A) { }
++// Behaviour test for 0x0045BBC5 std::vector<CRGBColour>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CRGBColour { public: unsigned long W[1]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+ };
+-static void Construct(CRGBColour* p, const CRGBColour& v) { new (p) CRGBColour(v); }
+-static CRGBColour* AllocateAndCopy(unsigned int n, const CRGBColour* first, const CRGBColour* last)
++}
++typedef CRGBColour Element;
++
++// The landed std::_Construct 0x0045BB8F; it counts here.
++static int g_copies = 0;
++namespace std {
++template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
++template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
++}
++
++enum { WORDS = 1 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    CRGBColour* result = n != 0 ? static_cast<CRGBColour*>(std::malloc(n * sizeof(CRGBColour))) : 0;
+-    CRGBColour* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        Construct(cur, *first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    CRGBColour src[4];
+-    for (int i = 0; i < 4; ++i) { src[i].B = (unsigned char)i; src[i].G = (unsigned char)(i + 10); src[i].R = (unsigned char)(i + 20); src[i].A = 255; }
+-    CRGBColour* p = AllocateAndCopy(6, src, src + 4);
+-    for (int i = 0; i < 4; ++i)
+-        if (p[i].B != i || p[i].G != i + 10 || p[i].R != i + 20 || p[i].A != 255) { std::printf("0045bbc5_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("0045bbc5_TEST FAIL\n"); return 1; }
+-    std::printf("0045bbc5_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    if (g_copies != 4) { printf("FAIL copies %d\n", g_copies); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("0045bbc5_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/global_UninitFillN00469149_00469149_test.cpp b/rebuild/tests/00/46/global_UninitFillN00469149_00469149_test.cpp
+index e7f86937088..414216212b0 100644
+--- a/rebuild/tests/00/46/global_UninitFillN00469149_00469149_test.cpp
++++ b/rebuild/tests/00/46/global_UninitFillN00469149_00469149_test.cpp
+@@ -1,10 +1,49 @@
+-#include <cstdio>
+-struct E { long v; }; static void __fastcall C(E* w, const E& v) { w->v = v.v; }
+-static E* __fastcall F(E* f, unsigned long n, const E& v) { for (; 0 < n; --n, ++f) C(f, v); return f; }
+-int main()
++// Behaviour test for 0x00469149 std::uninitialized_fill_n(first, n, x): n copies of x in raw storage, returns the end; the element is CRGBColour.
++// Links with the row's object: the function under test is declared only.
++#include <stdio.h>
++#include <string.h>
++
++class CRGBColour { public: unsigned long W[1]; };
++namespace std {
++template <class _I, class _S, class _T> _I __fastcall uninitialized_fill_n(_I first, _S n, const _T& x);
++}
++typedef CRGBColour Element;
++
++// The landed std::_Construct 0x0045BB8F; it counts here.
++static int g_copies = 0;
++namespace std {
++template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
++template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
++}
++
++enum { WORDS = 1 };
++static unsigned long g_block[12 * WORDS];
++static Element* At(int i) { return (Element*)g_block + i; }
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+ {
+-    E v; v.v = 3; E buf[2]; if (F(buf, 2, v) != buf + 2 || buf[1].v != 3) { std::printf("00469149_TEST FAIL\n"); return 1; }
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
++}
++static bool Is(const Element* p, unsigned int v)
++{
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
++    return true;
++}
++// elements 1 .. 12
++static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
++static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
+ 
+-    std::printf("00469149_TEST PASS\n");
++int main()
++{
++    int i;
++    static unsigned long one[WORDS];
++    const Element& x = *(const Element*)one;
++    Fill((Element*)one, 99);
++    Reset();
++    if (std::uninitialized_fill_n(At(3), 4u, x) != At(7)) { printf("FAIL end\n"); return 1; }
++    for (i = 3; i < 7; ++i) if (!Is(At(i), 99)) { printf("FAIL element %d\n", i); return 1; }
++    if (!Untouched(0, 3) || !Untouched(7, 12)) { printf("FAIL outside\n"); return 1; }
++    if (g_copies != 4) { printf("FAIL copies %d\n", g_copies); return 1; }
++    if (std::uninitialized_fill_n(At(8), 0u, x) != At(8) || !Untouched(7, 12)) { printf("FAIL none\n"); return 1; }
++    printf("00469149_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvectorCRGBColour_Mfillinsert_00469012_test.cpp b/rebuild/tests/00/46/stdvectorCRGBColour_Mfillinsert_00469012_test.cpp
+index 40169538629..2a152649829 100644
+--- a/rebuild/tests/00/46/stdvectorCRGBColour_Mfillinsert_00469012_test.cpp
++++ b/rebuild/tests/00/46/stdvectorCRGBColour_Mfillinsert_00469012_test.cpp
+@@ -1,106 +1,103 @@
+-// Behaviour test for 0x00469012 vector<CRGBColour>::_M_fill_insert: both in-place paths (tail longer / shorter than n)
+-// and the overflow hand-off, checked against a reference insert.
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
++// Behaviour test for 0x00469012 std::vector<CRGBColour>::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0, x inside the vector, and the hand-over to _M_insert_overflow when there is no room.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour() : B(0), G(0), R(0), A(0) {}
+-    CRGBColour(const CRGBColour& other) { R = other.R; G = other.G; B = other.B; A = other.A; }
++class CRGBColour { public: unsigned long W[1]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
++protected:
++    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
+ };
++}
++typedef CRGBColour Element;
+ 
+-static int g_overflow_calls = 0;
++// The landed std::_Construct 0x0045BB8F; it counts here.
++static int g_copies = 0;
++namespace std {
++template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
++template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
++}
+ 
+-static void _Construct(CRGBColour* p, const CRGBColour& value) { new (p) CRGBColour(value); }
+-static CRGBColour* uninitialized_fill_n(CRGBColour* first, unsigned int n, const CRGBColour& x)
+-{
+-    for (; n > 0; --n, ++first) _Construct(first, x);
+-    return first;
++// The landed std::uninitialized_fill_n 0x00469149.
++namespace std {
++template <class _I, class _S, class _T> _I __fastcall uninitialized_fill_n(_I first, _S n, const _T& x);
++template <> CRGBColour* __fastcall uninitialized_fill_n(CRGBColour* first, unsigned int n, const CRGBColour& x) { for (; n > 0; --n) *first++ = x; return first; }
+ }
+-struct __false_type { };
+ 
+-template <class _Tp> _Tp* __uninitialized_copy(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
++enum { WORDS = 1 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+ {
+-    _Tp* __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur) _Construct(__cur, *__first);
+-    return __cur;
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+ }
+-template <class _Tp> _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
++static bool Is(const Element* p, unsigned int v)
+ {
+-    for (int __n = int(__last - __first); __n > 0; --__n) *--__result = *--__last;
+-    return __result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
+-template <class _Tp> void fill(_Tp* __first, _Tp* __last, const _Tp& __val) { for (; __first != __last; ++__first) *__first = __val; }
+-
+-template <class _Tp> struct vector {
+-    _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage;
+-    void _M_insert_overflow(_Tp* pos, const _Tp& x, const __false_type&, unsigned int n, bool atend = false)
+-    {
+-        ++g_overflow_calls;
+-        unsigned int old = _M_finish - _M_start, len = old + (old > n ? old : n);
+-        _Tp* ns = (_Tp*)std::malloc(len * sizeof(_Tp));
+-        _Tp* nf = __uninitialized_copy(_M_start, pos, ns, __false_type());
+-        nf = uninitialized_fill_n(nf, n, x);
+-        if (!atend) nf = __uninitialized_copy(pos, _M_finish, nf, __false_type());
+-        std::free(_M_start); _M_start = ns; _M_finish = nf; _M_end_of_storage = ns + len;
+-    }
+-    void _M_fill_insert(_Tp* __position, unsigned int __n, const _Tp& __x)
+-    {
+-        if (__n != 0) {
+-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {
+-                _Tp __x_copy = __x;
+-                const unsigned int __elems_after = _M_finish - __position;
+-                _Tp* __old_finish = _M_finish;
+-                if (__elems_after > __n) {
+-                    __uninitialized_copy(_M_finish - __n, _M_finish, _M_finish, __false_type());
+-                    _M_finish += __n;
+-                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                    fill(__position, __position + __n, __x_copy);
+-                } else {
+-                    uninitialized_fill_n(_M_finish, __n - __elems_after, __x_copy);
+-                    _M_finish += __n - __elems_after;
+-                    __uninitialized_copy(__position, __old_finish, _M_finish, __false_type());
+-                    _M_finish += __elems_after;
+-                    fill(__position, __old_finish, __x_copy);
+-                }
+-            } else
+-                _M_insert_overflow(__position, __x, __false_type(), __n);
+-        }
+-    }
+-};
+ 
+-static CRGBColour C(int v) { CRGBColour c; c.R = (unsigned char)v; c.G = (unsigned char)(v + 1); c.B = (unsigned char)(v + 2); c.A = 0xff; return c; }
++// The landed growth path it calls; it only records the call here.
++static int g_overflows = 0;
++static Element* g_position;
++static unsigned int g_n;
++static bool g_atEnd;
++namespace std {
++template <> void vector<Element, allocator<Element> >::_M_insert_overflow(Element* position, const Element& x, const __false_type&, unsigned int n, bool atEnd)
++{
++    if (Is(&x, 99)) ++g_overflows;
++    g_position = position; g_n = n; g_atEnd = atEnd;
++}
++}
+ 
+-static int Run(int size, int cap, int pos, int n)
++// size elements 1, 2, 3 .. in a block for twelve, then n copies of 99 (or of element inside) before element pos
++static bool Run(int size, int pos, unsigned int n, int inside)
+ {
+-    vector<CRGBColour> v;
+-    v._M_start = (CRGBColour*)std::malloc(cap * sizeof(CRGBColour));
+-    for (int i = 0; i < size; ++i) new (v._M_start + i) CRGBColour(C(i * 10));
+-    v._M_finish = v._M_start + size; v._M_end_of_storage = v._M_start + cap;
+-    CRGBColour x = C(200);
+-    v._M_fill_insert(v._M_start + pos, n, x);
+-    int ok = (v._M_finish - v._M_start) == size + n;
+-    for (int i = 0; ok && i < size + n; ++i) {
+-        int expect = i < pos ? i * 10 : (i < pos + n ? 200 : (i - n) * 10);
+-        CRGBColour e = C(expect);
+-        if (v._M_start[i].R != e.R || v._M_start[i].G != e.G || v._M_start[i].B != e.B || v._M_start[i].A != e.A) ok = 0;
+-    }
+-    std::free(v._M_start);
+-    return ok;
++    static unsigned long block[12 * WORDS];
++    unsigned long one[WORDS];
++    std::vector<Element> v;
++    int i;
++    memset(block, 0xEE, sizeof(block));
++    v._M_start = (Element*)block;
++    v._M_finish = v._M_start + size;
++    v._M_end_of_storage = v._M_start + 12;
++    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
++    Fill((Element*)one, 99);
++    v._M_fill_insert(v._M_start + pos, n, inside >= 0 ? v._M_start[inside] : *(Element*)one);
++    const int total = size + (int)n;
++    const int value = inside >= 0 ? inside + 1 : 99;
++    if (v._M_start != (Element*)block || v._M_finish - v._M_start != total || v._M_end_of_storage - v._M_start != 12) return false;
++    for (i = 0; i < total; ++i)
++        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? value : i - (int)n + 1)) return false;
++    for (i = total * WORDS; i < 12 * WORDS; ++i) if (block[i] != 0xEEEEEEEE) return false;
++    return g_overflows == 0;
+ }
+ 
+ int main()
+ {
+-    int ok = 1;
+-    ok &= Run(5, 10, 1, 2);    // elems_after 4 > n 2
+-    ok &= Run(5, 10, 3, 4);    // elems_after 2 <= n 4
+-    ok &= Run(5, 10, 5, 3);    // append
+-    ok &= Run(5, 10, 2, 0);    // n == 0: no change
+-    int before = g_overflow_calls;
+-    ok &= Run(5, 6, 1, 3);     // no room: overflow
+-    if (g_overflow_calls != before + 1) ok = 0;
+-    if (!ok) { std::printf("00469012_TEST FAIL\n"); return 1; }
+-    std::printf("00469012_TEST PASS\n");
++    if (!Run(5, 2, 0, -1)) { printf("FAIL none\n"); return 1; }
++    if (!Run(6, 1, 2, -1)) { printf("FAIL long tail\n"); return 1; }
++    if (!Run(5, 3, 2, -1)) { printf("FAIL equal tail\n"); return 1; }
++    if (!Run(5, 4, 4, -1)) { printf("FAIL short tail\n"); return 1; }
++    if (!Run(5, 5, 3, -1)) { printf("FAIL at the end\n"); return 1; }
++    if (!Run(6, 1, 2, 3)) { printf("FAIL x inside\n"); return 1; }
++    if (!Run(9, 0, 3, -1)) { printf("FAIL exact room\n"); return 1; }
++
++    static unsigned long full[3 * WORDS], one[WORDS];
++    std::vector<Element> v;
++    v._M_start = (Element*)full;
++    v._M_finish = v._M_start + 2;
++    v._M_end_of_storage = v._M_start + 3;
++    Fill((Element*)one, 99);
++    v._M_fill_insert(v._M_start + 1, 2, *(Element*)one);
++    if (g_overflows != 1 || g_position != v._M_start + 1 || g_n != 2 || g_atEnd || v._M_finish != v._M_start + 2) { printf("FAIL no room\n"); return 1; }
++    printf("00469012_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b_test.cpp b/rebuild/tests/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b_test.cpp
+index 84c8c5dcd60..f33e38b8e1b 100644
+--- a/rebuild/tests/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b_test.cpp
++++ b/rebuild/tests/00/46/stdvectorCRGBColour_Minsertoverflow_0046916b_test.cpp
+@@ -1,50 +1,84 @@
+-// Behaviour test for 0x0046916B std::vector<CRGBColour>::_M_insert_overflow (non-POD growth path)
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour() : B(0), G(0), R(0), A(0) {}
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) : B(b), G(g), R(r), A(a) {}
+-    CRGBColour(const CRGBColour& o) { R = o.R; G = o.G; B = o.B; A = o.A; }
++// Behaviour test for 0x0046916B std::vector<CRGBColour>::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block goes.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++class CRGBColour { public: unsigned long W[1]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
+ };
+-static int g_constructs = 0;
+-static void Construct(CRGBColour* p, const CRGBColour& value) { ++g_constructs; if (p) new (p) CRGBColour(value); }
+-struct ColourVector { CRGBColour* _M_start; CRGBColour* _M_finish; CRGBColour* _M_end_of_storage; };
+-static CRGBColour* UninitCopy(CRGBColour* first, CRGBColour* last, CRGBColour* cur)
++}
++typedef CRGBColour Element;
++
++// The landed std::_Construct 0x0045BB8F; it counts here.
++static int g_copies = 0;
++namespace std {
++template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
++template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
++}
++
++enum { WORDS = 1 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    for (; first != last; ++first, ++cur) Construct(cur, *first);
+-    return cur;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
+-static void InsertOverflow(ColourVector* v, CRGBColour* position, const CRGBColour& x, unsigned int n, bool atEnd)
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
++};
++
++// size elements 1, 2, 3 .., then n copies of 99 before element pos
++static bool Run(int size, int pos, unsigned int n, bool atEnd)
+ {
+-    const unsigned int oldSize = (unsigned int)(v->_M_finish - v->_M_start);
+-    const unsigned int length = oldSize + (oldSize < n ? n : oldSize);
+-    CRGBColour* newStart = length != 0 ? (CRGBColour*)std::malloc(length * sizeof(CRGBColour)) : 0;
+-    CRGBColour* newFinish = UninitCopy(v->_M_start, position, newStart);
+-    if (n == 1) { Construct(newFinish, x); ++newFinish; }
+-    else for (; n > 0; --n, ++newFinish) Construct(newFinish, x);
+-    if (!atEnd) newFinish = UninitCopy(position, v->_M_finish, newFinish);
+-    if (v->_M_start != 0) std::free(v->_M_start);
+-    v->_M_start = newStart; v->_M_finish = newFinish; v->_M_end_of_storage = newStart + length;
++    static unsigned long old[8 * WORDS];
++    unsigned long one[WORDS];
++    CTestVector v;
++    int i;
++    v._M_start = size ? (Element*)old : 0;
++    v._M_finish = v._M_start + size;
++    v._M_end_of_storage = v._M_finish;
++    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
++    Fill((Element*)one, 99);
++    g_frees = 0;
++    g_hook = 1;
++    v.Overflow(pos, *(Element*)one, n, atEnd);
++    g_hook = 0;
++    const int total = atEnd ? pos + (int)n : size + (int)n;
++    if (v._M_finish - v._M_start != total) return false;
++    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
++    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
++    for (i = 0; i < total; ++i)
++        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
++    return true;
+ }
++
+ int main()
+ {
+-    ColourVector v;
+-    v._M_start = (CRGBColour*)std::malloc(3 * sizeof(CRGBColour));
+-    for (int i = 0; i < 3; ++i) new (v._M_start + i) CRGBColour((unsigned char)i, 0, 0, 255);
+-    v._M_finish = v._M_end_of_storage = v._M_start + 3;
+-    CRGBColour red(200, 1, 2, 3);
+-    InsertOverflow(&v, v._M_start + 1, red, 1, false);     // 0 red 1 2, capacity 6
+-    if (v._M_finish - v._M_start != 4 || v._M_end_of_storage - v._M_start != 6 || g_constructs != 4
+-        || v._M_start[0].R != 0 || v._M_start[1].R != 200 || v._M_start[1].A != 3 || v._M_start[2].R != 1 || v._M_start[3].R != 2) {
+-        std::printf("0046916b_TEST FAIL\n"); return 1;
+-    }
+-    InsertOverflow(&v, v._M_finish, red, 5, true);          // append five: capacity 4 + 5 = 9
+-    if (v._M_finish - v._M_start != 9 || v._M_end_of_storage - v._M_start != 9 || v._M_start[8].R != 200 || v._M_start[3].R != 2) {
+-        std::printf("0046916b_TEST FAIL\n"); return 1;
+-    }
+-    std::free(v._M_start);
+-    std::printf("0046916b_TEST PASS\n");
++    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
++    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
++    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
++    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
++    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
++    printf("0046916b_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136_test.cpp b/rebuild/tests/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136_test.cpp
+index 5cfc3c78ba6..31fb377cb6f 100644
+--- a/rebuild/tests/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136_test.cpp
++++ b/rebuild/tests/00/46/stdvectorCReverbEnvironmentEntry_Mallocateandcopy_00461136_test.cpp
+@@ -1,30 +1,56 @@
+-// Behaviour test for 0x00461136 vector<CReverbEnvironmentEntry>::_M_allocate_and_copy: allocate n elements and copy-construct [first, last) into them
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-struct T { float Params[21]; };
+-static void Fill(T& t, int k) { for (int i = 0; i < 21; ++i) t.Params[i] = (float)(k * 100 + i); }
+-static bool Same(const T& a, const T& b) { for (int i = 0; i < 21; ++i) if (a.Params[i] != b.Params[i]) return false; return true; }
+-static int g_copies = 0;
+-static void Construct(T* p, const T& v) { if (p) { new (p) T(v); ++g_copies; } }
+-static T* AllocateAndCopy(unsigned int n, const T* first, const T* last)
++// Behaviour test for 0x00461136 std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CReverbEnvironmentEntry { public: unsigned long W[21]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CReverbEnvironmentEntry Element;
++
++enum { WORDS = 21 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        Construct(cur, *first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    if (sizeof(T) != 84) { std::printf("00461136_TEST FAIL\n"); return 1; }
+-    T src[3];
+-    for (int i = 0; i < 3; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(5, src, src + 3);
+-    if (p == 0 || g_copies != 3) { std::printf("00461136_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 3; ++i) if (!Same(p[i], src[i])) { std::printf("00461136_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("00461136_TEST FAIL\n"); return 1; }
+-    std::printf("00461136_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("00461136_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec_test.cpp b/rebuild/tests/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec_test.cpp
+index e4fd0e7707b..f612d3fed76 100644
+--- a/rebuild/tests/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec_test.cpp
++++ b/rebuild/tests/00/46/stdvectorCSoundBankEntry_Mallocateandcopy_00460bec_test.cpp
+@@ -1,30 +1,56 @@
+-// Behaviour test for 0x00460bec vector<CSoundBankEntry>::_M_allocate_and_copy: allocate n elements and copy-construct [first, last) into them
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-struct T { unsigned int ID; int Filename, SymbolFilename, LipSyncBankHandle; bool DVD; };
+-static void Fill(T& t, int k) { t.ID = k; t.Filename = k + 10; t.SymbolFilename = k + 20; t.LipSyncBankHandle = k + 30; t.DVD = (k & 1) != 0; }
+-static bool Same(const T& a, const T& b) { return a.ID == b.ID && a.Filename == b.Filename && a.SymbolFilename == b.SymbolFilename && a.LipSyncBankHandle == b.LipSyncBankHandle && a.DVD == b.DVD; }
+-static int g_copies = 0;
+-static void Construct(T* p, const T& v) { if (p) { new (p) T(v); ++g_copies; } }
+-static T* AllocateAndCopy(unsigned int n, const T* first, const T* last)
++// Behaviour test for 0x00460BEC std::vector<CSoundBankEntry>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CSoundBankEntry { public: unsigned long W[5]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CSoundBankEntry Element;
++
++enum { WORDS = 5 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        Construct(cur, *first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    if (sizeof(T) != 20) { std::printf("00460bec_TEST FAIL\n"); return 1; }
+-    T src[3];
+-    for (int i = 0; i < 3; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(5, src, src + 3);
+-    if (p == 0 || g_copies != 3) { std::printf("00460bec_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 3; ++i) if (!Same(p[i], src[i])) { std::printf("00460bec_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("00460bec_TEST FAIL\n"); return 1; }
+-    std::printf("00460bec_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("00460bec_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460e66_test.cpp b/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460e66_test.cpp
+index 742b9759a5e..32335432269 100644
+--- a/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460e66_test.cpp
++++ b/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460e66_test.cpp
+@@ -1,19 +1,56 @@
+-// behaviour test for 0x00460E66: the new block holds a copy of every element
+-#include <cstdio>
+-#include <cstdlib>
+-struct E { unsigned int a[4]; };
+-static E* AllocateAndCopy(unsigned int n, const E* first, const E* last)
++// Behaviour test for 0x00460E66 std::vector<CMusicEntry>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CMusicEntry { public: unsigned long W[4]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CMusicEntry Element;
++
++enum { WORDS = 4 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    E* r = n ? (E*)std::malloc(n * sizeof(E)) : 0; E* c = r;
+-    for (; first != last; ++first, ++c) if (c) *c = *first;
+-    return r;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    E v[3]; for (unsigned int i = 0; i < 3; ++i) for (int j = 0; j < 4; ++j) v[i].a[j] = 10 * i + j;
+-    E* p = AllocateAndCopy(4, v, v + 3); E* z = AllocateAndCopy(0, v, v);
+-    if (!p || p[0].a[0] != 0 || p[2].a[4 - 1] != 20 + 4 - 1 || z) { std::printf("00460e66_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    std::printf("00460e66_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("00460e66_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460fc6_test.cpp b/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460fc6_test.cpp
+index 1e5749dc692..71ffc7866fb 100644
+--- a/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460fc6_test.cpp
++++ b/rebuild/tests/00/46/stdvector_Mallocateandcopy_00460fc6_test.cpp
+@@ -1,19 +1,56 @@
+-// behaviour test for 0x00460FC6: the new block holds a copy of every element
+-#include <cstdio>
+-#include <cstdlib>
+-struct E { unsigned int a[3]; };
+-static E* AllocateAndCopy(unsigned int n, const E* first, const E* last)
++// Behaviour test for 0x00460FC6 std::vector<CMusicSetEntry>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CMusicSetEntry { public: unsigned long W[3]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CMusicSetEntry Element;
++
++enum { WORDS = 3 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    E* r = n ? (E*)std::malloc(n * sizeof(E)) : 0; E* c = r;
+-    for (; first != last; ++first, ++c) if (c) *c = *first;
+-    return r;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    E v[3]; for (unsigned int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) v[i].a[j] = 10 * i + j;
+-    E* p = AllocateAndCopy(4, v, v + 3); E* z = AllocateAndCopy(0, v, v);
+-    if (!p || p[0].a[0] != 0 || p[2].a[3 - 1] != 20 + 3 - 1 || z) { std::printf("00460fc6_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    std::printf("00460fc6_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("00460fc6_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/47/stdvector_Mallocateandcopy_0047204b_test.cpp b/rebuild/tests/00/47/stdvector_Mallocateandcopy_0047204b_test.cpp
+index 3717e486054..0e6739989a9 100644
+--- a/rebuild/tests/00/47/stdvector_Mallocateandcopy_0047204b_test.cpp
++++ b/rebuild/tests/00/47/stdvector_Mallocateandcopy_0047204b_test.cpp
+@@ -1,37 +1,64 @@
+-// behaviour test for 0x0047204b std::vector<COpinionDeedReactionDef >::_M_allocate_and_copy: n elements of 0x50 bytes are allocated (none for
+-// n == 0), [first, last) is copy-constructed into the front of the block through the element's copy constructor, and the block is returned
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-static int gAllocs = 0;
+-static int gCopies = 0;
+-class Elem50 {                                         // test-only element of the retail size 0x50
++// Behaviour test for 0x0047204B std::vector<COpinionDeedReactionDef>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++// The landed copy constructor 0x00471F60 of the element; it counts here.
++static int g_copies = 0;
++class COpinionDeedReactionDef {
+ public:
+-    int Words[20];
+-    Elem50() { for (int i = 0; i < 20; ++i) Words[i] = 0; }
+-    Elem50(const Elem50& other) { ++gCopies; for (int i = 0; i < 20; ++i) Words[i] = other.Words[i]; }
++    COpinionDeedReactionDef(const COpinionDeedReactionDef& other);
++    unsigned long W[20];
+ };
+-static Elem50* AllocateAndCopy(unsigned int n, const Elem50* first, const Elem50* last)
++COpinionDeedReactionDef::COpinionDeedReactionDef(const COpinionDeedReactionDef& other) { ++g_copies; memcpy(this, &other, sizeof(*this)); }
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef COpinionDeedReactionDef Element;
++
++enum { WORDS = 20 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    Elem50* result = n != 0 ? (++gAllocs, (Elem50*)std::malloc(n * sizeof(Elem50))) : 0;
+-    Elem50* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        if (cur) new (cur) Elem50(*first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    int fails = 0;
+-    if ((unsigned int)sizeof(Elem50) != 0x50u) fails |= 1;
+-    Elem50 src[3];
+-    for (int k = 0; k < 3; ++k) for (int i = 0; i < 20; ++i) src[k].Words[i] = k * 100 + i;
+-    Elem50* p = AllocateAndCopy(5, src, src + 3);
+-    if (!p || gAllocs != 1 || gCopies != 3) fails |= 2;
+-    else if (p[0].Words[0] != 0 || p[2].Words[20 - 1] != 200 + 20 - 1 || p[1].Words[3] != 103) fails |= 4;
+-    std::free(p);
+-    Elem50* q = AllocateAndCopy(0, src, src);
+-    if (q || gAllocs != 1 || gCopies != 3) fails |= 8;
+-    if (fails) { std::printf("0047204b_TEST FAIL %d\n", fails); return 1; }
+-    std::printf("0047204b_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    if (g_copies != 4) { printf("FAIL copies %d\n", g_copies); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("0047204b_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088_test.cpp b/rebuild/tests/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088_test.cpp
+index 780c32d9dc9..30e473a7b88 100644
+--- a/rebuild/tests/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088_test.cpp
++++ b/rebuild/tests/00/4e/STLvectorCEngineGraphic_Mallocateandcopy_004e6088_test.cpp
+@@ -1,33 +1,56 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-#pragma pack(push, 2)
+-struct T { unsigned long BankIndex; float AnimStep; float RenderSizeX; bool AdditiveAlpha; unsigned char Type; };
+-#pragma pack(pop)
+-static void Fill(T& t, int i) { t.BankIndex = 100 + i; t.AnimStep = 0.5f * i; t.RenderSizeX = 2.0f * i; t.AdditiveAlpha = (i & 1) != 0; t.Type = (unsigned char)(7 * i); }
+-static bool Same(const T& a, const T& b) { return a.BankIndex == b.BankIndex && a.AnimStep == b.AnimStep && a.RenderSizeX == b.RenderSizeX && a.AdditiveAlpha == b.AdditiveAlpha && a.Type == b.Type; }
+-static int g_mallocs = 0;
+-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
++// Behaviour test for 0x004E6088 std::vector<CEngineGraphic>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CEngineGraphic { public: unsigned short H[7]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CEngineGraphic Element;
++
++enum { WORDS = 7 };
++static void Fill(Element* p, unsigned int v)      // every half word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned short*)p)[i] = (unsigned short)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    if (result) ++g_mallocs;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) T(*first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned short*)p)[i] != (unsigned short)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    bool ok = true;
+-    T src[4];
+-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
+-    if (!p || g_mallocs != 1) ok = false;
+-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
+-    std::free(p);
+-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
+-    if (q != 0 || g_mallocs != 1) ok = false;
+-    if (!ok) { std::printf("004e6088_TEST FAIL\n"); return 1; }
+-    std::printf("004e6088_TEST PASS\n");
++    static unsigned short src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("004e6088_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279_test.cpp b/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279_test.cpp
+index 891b54dd943..9d1d7a535cc 100644
+--- a/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279_test.cpp
++++ b/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279_test.cpp
+@@ -1,32 +1,58 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-struct CEntry { long MorphType; bool Blending; long Location; unsigned long LocationName; long LocationIndex, ParticleIndex, SecondParticleIndex; float StartAtMorphStrength, EndAtMorphStrength; };
+-struct T { long first; CEntry second; T() { } T(const T& p) : first(p.first), second(p.second) { } };
+-static void Fill(T& t, int i) { t.first = i; t.second.MorphType = i; t.second.Blending = (i & 1) != 0; t.second.Location = 2 * i; t.second.LocationName = 0x1000u + i; t.second.LocationIndex = i + 5; t.second.ParticleIndex = 9 * i; t.second.SecondParticleIndex = -i; t.second.StartAtMorphStrength = 0.25f * i; t.second.EndAtMorphStrength = 1.0f + i; }
+-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.Blending == b.second.Blending && a.second.LocationName == b.second.LocationName && a.second.SecondParticleIndex == b.second.SecondParticleIndex && a.second.EndAtMorphStrength == b.second.EndAtMorphStrength && a.second.ParticleIndex == b.second.ParticleIndex; }
+-static int g_mallocs = 0;
+-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
++// Behaviour test for 0x004E7279 std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++enum EHeroMorphType { HERO_MORPH_0 };
++class CParticleMorphs { public: class CEntry { public: unsigned long W[9]; }; };
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> Element;
++
++enum { WORDS = 10 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    if (result) ++g_mallocs;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) T(*first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    bool ok = true;
+-    T src[4];
+-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
+-    if (!p || g_mallocs != 1) ok = false;
+-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
+-    std::free(p);
+-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
+-    if (q != 0 || g_mallocs != 1) ok = false;
+-    if (!ok) { std::printf("004e7279_TEST FAIL\n"); return 1; }
+-    std::printf("004e7279_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("004e7279_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf_test.cpp b/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf_test.cpp
+index b27e03557d0..4ec6d2fd4d5 100644
+--- a/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf_test.cpp
++++ b/rebuild/tests/00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf_test.cpp
+@@ -1,32 +1,58 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-class CTextureMorphEntry { public: long MorphType, TextureLayer, ReplacingTextureIndex, BankIndex, Blend; };
+-struct T { long first; CTextureMorphEntry second; T() { } T(const T& p) : first(p.first), second(p.second) { } };
+-static void Fill(T& t, int i) { t.first = i; t.second.MorphType = 10 * i; t.second.TextureLayer = i + 1; t.second.ReplacingTextureIndex = -i; t.second.BankIndex = 3 * i; t.second.Blend = i * i; }
+-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.MorphType == b.second.MorphType && a.second.TextureLayer == b.second.TextureLayer && a.second.ReplacingTextureIndex == b.second.ReplacingTextureIndex && a.second.BankIndex == b.second.BankIndex && a.second.Blend == b.second.Blend; }
+-static int g_mallocs = 0;
+-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
++// Behaviour test for 0x004E70CF std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++enum EHeroMorphType { HERO_MORPH_0 };
++class CTextureMorphEntry { public: unsigned long W[5]; };
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> Element;
++
++enum { WORDS = 6 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    if (result) ++g_mallocs;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) T(*first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    bool ok = true;
+-    T src[4];
+-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
+-    if (!p || g_mallocs != 1) ok = false;
+-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
+-    std::free(p);
+-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
+-    if (q != 0 || g_mallocs != 1) ok = false;
+-    if (!ok) { std::printf("004e70cf_TEST FAIL\n"); return 1; }
+-    std::printf("004e70cf_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("004e70cf_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d_test.cpp b/rebuild/tests/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d_test.cpp
+index d760f4e8aee..95b12cfe22d 100644
+--- a/rebuild/tests/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d_test.cpp
++++ b/rebuild/tests/00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d_test.cpp
+@@ -1,32 +1,57 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-struct CEntry { unsigned long MorphName; short Priority; bool SupressesLowerMorphs; };
+-struct T { unsigned long first; CEntry second; T() { } T(const T& p) : first(p.first), second(p.second) { } };
+-static void Fill(T& t, int i) { t.first = 0xABC0u + i; t.second.MorphName = 77u * i; t.second.Priority = (short)(-3 * i); t.second.SupressesLowerMorphs = (i % 3) == 0; }
+-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.MorphName == b.second.MorphName && a.second.Priority == b.second.Priority && a.second.SupressesLowerMorphs == b.second.SupressesLowerMorphs; }
+-static int g_mallocs = 0;
+-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
++// Behaviour test for 0x004E741D std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CSkeletalMorphs { public: class CEntry { public: unsigned long W[2]; }; };
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef std::pair<unsigned long, CSkeletalMorphs::CEntry> Element;
++
++enum { WORDS = 3 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
+-    if (result) ++g_mallocs;
+-    T* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) T(*first);
+-    return result;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    bool ok = true;
+-    T src[4];
+-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
+-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
+-    if (!p || g_mallocs != 1) ok = false;
+-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
+-    std::free(p);
+-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
+-    if (q != 0 || g_mallocs != 1) ok = false;
+-    if (!ok) { std::printf("004e741d_TEST FAIL\n"); return 1; }
+-    std::printf("004e741d_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("004e741d_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/stdvector_Mallocateandcopy_004e3047_test.cpp b/rebuild/tests/00/4e/stdvector_Mallocateandcopy_004e3047_test.cpp
+index 9684baac01f..e2b55ce6db9 100644
+--- a/rebuild/tests/00/4e/stdvector_Mallocateandcopy_004e3047_test.cpp
++++ b/rebuild/tests/00/4e/stdvector_Mallocateandcopy_004e3047_test.cpp
+@@ -1,19 +1,56 @@
+-// behaviour test for 0x004E3047: the new block holds a copy of every element
+-#include <cstdio>
+-#include <cstdlib>
+-struct E { unsigned int a[4]; };
+-static E* AllocateAndCopy(unsigned int n, const E* first, const E* last)
++// Behaviour test for 0x004E3047 std::vector<CExplosionRing>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
++// Links with the row's object: the member under test is declared only.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <malloc.h>
++
++class CExplosionRing { public: unsigned long W[4]; };
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
++};
++}
++typedef CExplosionRing Element;
++
++enum { WORDS = 4 };
++static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
++{
++    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
++}
++static bool Is(const Element* p, unsigned int v)
+ {
+-    E* r = n ? (E*)std::malloc(n * sizeof(E)) : 0; E* c = r;
+-    for (; first != last; ++first, ++c) if (c) *c = *first;
+-    return r;
++    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
++    return true;
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
++};
++
+ int main()
+ {
+-    E v[3]; for (unsigned int i = 0; i < 3; ++i) for (int j = 0; j < 4; ++j) v[i].a[j] = 10 * i + j;
+-    E* p = AllocateAndCopy(4, v, v + 3); E* z = AllocateAndCopy(0, v, v);
+-    if (!p || p[0].a[0] != 0 || p[2].a[4 - 1] != 20 + 4 - 1 || z) { std::printf("004e3047_TEST FAIL\n"); return 1; }
+-    std::free(p);
+-    std::printf("004e3047_TEST PASS\n");
++    static unsigned long src[4 * WORDS];
++    const Element* first = (const Element*)src;
++    CTestVector v;
++    int i;
++    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
++    Element* p = v.Copy(6, first, first + 4);
++    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
++    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
++    free(p);
++    p = v.Copy(1, first + 2, first + 3);
++    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
++    free(p);
++    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
++    printf("004e3047_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
