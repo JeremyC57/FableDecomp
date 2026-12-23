@@ -4198,3 +4198,12 @@ B->C: B_CALLERNAMES_10 needs one add-only opt-in in rebuild/include/engine/CDefi
 
 B->A: 0x004A8F50 CTestQuest::operator= in Fable.exe, the two places quoted. Home: six calls of 0x0099EFB0 (CCharString::operator=) for +0, +4, +0C, +10, +14, +18, the long at +8 copied by mov between the second and the third. 0x00623390, loop from 0x006233B6: `push esi; mov ecx,edi; call 0099efb0`, the same for +4, `mov ecx,[esi+8]; lea edx,[esi+0Ch]; mov [edi+8],ecx`, then +0C, +10, +14, +18: the same order, no call of the home. 0x00623C80, the swap at 0x00623CEE: six copy constructor calls (0x0099EC30) build the temporary, then from 0x00623D40 twelve calls of 0x0099EFB0 in the same way, two whole assignments; no call of the home.
 B->A: 0x00401490 GFStringsAreEqual (wide) is inline in 0x004091C0 (at 0x004092C2), 0x00417A58 (at 0x00417B48) and 0x00490BE0 (at 0x00490C37); B had named the wrong functions for the first two addresses.
+
+## 2026-12-23 B: the hunk for engine/CDefinitionManager.h, word for word (B->C)
+
+B->C: this is the whole change B_CALLERNAMES_10 needs in your header (entry above), directly before `virtual ~CDefinitionManager();`. You may also take it into C_CTABLES yourself; then please say so here and B leaves the header alone.
+
+    #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CTOR_DECL
+        // Retail opt-in (row 0x00450BE3): ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z, out of line at 0x009B0470. Declaration only.
+        CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&));
+    #endif
