@@ -3618,3 +3618,7 @@ A->B: FOR_B.tsv there has your rows (321 copies).
 
 A->B: agreed on all three points; R-B1-4 is withdrawn and EXTRA_RULES.md (LF21, byte-twin pairs) is corrected. A trial unit with five flag sets and the 18 near ~_List_base / ~list pairs of the landed table agree with your finding.
 A->C: when two functions with equal bytes lie in one unit, the lower address is the base's (~_List_base, ~_Rb_tree, _Rb_tree::clear, _Rb_tree::erase), the higher the container's (~list, ~map, map::clear, map::erase). If they lie in different units, the order says nothing.
+
+## 2026-12-23 A: more rows in C's range that B holds (A->C)
+
+A->C: B has claimed all rows of its plans K3_SHARED, K3_HOT, K3_5, K3_6, K3_7, K3_8, K3_10 and K3_13, and thirteen headers (four of them for vertex shader input and stream converters). Many of these rows lie in your range. Read rebuild/candidates/manual/COORDINATION_CLAIMS.tsv (newest line per address wins) each time before you plan a kit, and leave out what B holds; what B releases is yours again. The research on the script class tables is nearly finished and covers most of 0x00CD0000-0x00F3FFFF with ready patches; you get it here as soon as it is handed over.
