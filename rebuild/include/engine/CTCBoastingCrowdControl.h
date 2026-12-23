@@ -46,7 +46,9 @@ private:
  std::map<unsigned __int64,CIntelligentPointer<CThing>,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,CIntelligentPointer<CThing> > > > HeroCrowdThings;
  bool CrowdSizesSuppressed;
 public:
+#ifndef FABLE_RETAIL_CTCBOASTINGCROWDCONTROL_DTOR_IMPLICIT   // the PDBs flag it compiler-generated: the unit that stores the table makes it
  virtual ~CTCBoastingCrowdControl();
+#endif
  CTCBoastingCrowdControl& operator=(const CTCBoastingCrowdControl&);
 };
 FABLE_STATIC_ASSERT_AT(46, sizeof(CTCBoastingCrowdControl)==32);

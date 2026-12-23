@@ -1,0 +1,13 @@
+??$_Destroy@PAPAVCMenuEntry@NUISystem@@@std@@YAXPAPAVCMenuEntry@NUISystem@@0@Z
+??$_Destroy@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@std@@YAXPAU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@0@@Z
+??$__destroy@PAPAVCMenuEntry@NUISystem@@PAV12@@std@@YAXPAPAVCMenuEntry@NUISystem@@00@Z
+??$__destroy_aux@PAPAVCMenuEntry@NUISystem@@@std@@YAXPAPAVCMenuEntry@NUISystem@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCMenuEntry@NUISystem@@PAV12@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCMenuEntry@NUISystem@@@std@@QAE@XZ
+??1?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@XZ
+??_G?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@PAVCMenuEntry@NUISystem@@@std@@QAEXPAPAVCMenuEntry@NUISystem@@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@I@Z

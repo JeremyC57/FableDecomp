@@ -1,0 +1,4 @@
+# leaf ??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskTorch@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCVillageTaskBase@@@@AAEXPBVCVillageTaskBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+NEQ	NEQ	0065e3a3	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z

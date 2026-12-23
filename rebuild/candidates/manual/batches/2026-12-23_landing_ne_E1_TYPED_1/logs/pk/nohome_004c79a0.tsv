@@ -1,0 +1,5 @@
+??D?$CDefPointer@$$CBVCGlobalDef@@@@QBEABVCGlobalDef@@XZ
+?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+?PeekDefinitionManager@CThingManager@@QBEABVCGameDefinitionManager@@XZ
+?PeekGlobalDef@CGameDefinitionManager@@QBEABVCGlobalDef@@XZ

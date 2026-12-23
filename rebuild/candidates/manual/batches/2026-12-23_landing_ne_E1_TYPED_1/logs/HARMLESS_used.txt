@@ -1,0 +1,9 @@
+006daec0 harmless copy (EXTRA_RULES 2026-12-23): ?clear@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEXXZ @ 004db88a
+00801570 harmless copy (EXTRA_RULES 2026-12-23): ?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAEXXZ @ 004dbc3a
+008015b0 harmless copy (EXTRA_RULES 2026-12-23): ?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAEXXZ @ 004dbbed
+0093e870 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3
+0093edb0 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3
+0093fa90 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3
+009405a0 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3
+009407e0 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3
+00943aa0 harmless copy (EXTRA_RULES 2026-12-23): ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z @ 0065e3a3

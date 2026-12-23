@@ -1,19 +1,13 @@
-#include "rebuild_abi.h"
-// Leaf: TransferToGui
+// CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Sort()
+// Leaf: ?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C380
+// Name: the same Update sorts the member at +0x14 (UpdateParams) with it; the sort it calls works on elements of that size; FableWin instance (one PDB set).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/NParticleEngine_CParticleUpdateParameters.h"
+#include "engine/CVectorMap.h"
 
-class CGuiVarTransferBool { public:
-    void*        field_0;   // +0x00 -> ecx for callee
-    int          field_4;   // +0x04 -> edx for callee
-    char         pad_8[4];  // +0x08
-    unsigned char value;    // +0x0c -> pushed byte arg
-    unsigned char flag;     // +0x0d -> cleared to 0
-};
-
-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
-extern void __fastcall CGuiVarTransferBool_Sink_0076c1a0(void* ecx, int edx, unsigned char val);
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
-{
-    CGuiVarTransferBool_Sink_0076c1a0(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
-    thisptr->flag = 0;
-}
+template void CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Sort();

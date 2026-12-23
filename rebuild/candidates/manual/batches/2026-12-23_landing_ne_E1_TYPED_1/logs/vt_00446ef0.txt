@@ -1,0 +1,19 @@
+00446ef0.obj ??_7CInputTypeBase@@6B@ retail 01231784 slots 8 OK notes 0
+  0 OK 004455d0 ??_ECInputTypeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeKeyboardKeyEvent@@6B@ retail 012318a4 slots 8 OK notes 0
+  0 OK 00447a20 ??_ECInputTypeKeyboardKeyEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeMouseMovementEvent@@6B@ retail 01231814 slots 8 OK notes 0
+  0 OK 00447b30 ??_ECInputTypeMouseMovementEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeMouseWheelMovementDownEvent@@6B@ retail 01231880 slots 8 OK notes 0
+  0 OK 00447b90 ??_ECInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeMouseWheelMovementEvent@@6B@ retail 01231838 slots 8 OK notes 0
+  0 OK 00447b50 ??_ECInputTypeMouseWheelMovementEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeMouseWheelMovementUpEvent@@6B@ retail 0123185c slots 8 OK notes 0
+  0 OK 00447b70 ??_ECInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeXboxPadButtonEvent@@6B@ retail 012317a8 slots 8 OK notes 0
+  0 OK 00447ad0 ??_ECInputTypeXboxPadButtonEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeXboxPadLeftStickEvent@@6B@ retail 012317cc slots 8 OK notes 0
+  0 OK 00447af0 ??_ECInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+00446ef0.obj ??_7CInputTypeXboxPadRightStickEvent@@6B@ retail 012317f0 slots 8 OK notes 0
+  0 OK 00447b10 ??_ECInputTypeXboxPadRightStickEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	67	67	same
+value	0	0	same
+bytes	9429359e889b0a0017a5a74ac11f48d5e1d9e5d2	9429359e889b0a0017a5a74ac11f48d5e1d9e5d2	same
+relocs	3	3	same
+  reloc	+17	type 20	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@Z
+  reloc	+27	type 20	_free
+  reloc	+30	type 20	_free
+IDENTICAL
