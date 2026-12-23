@@ -1,0 +1,412 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupMinionReactToTrespassing_IsStillRunnable_009580e0.cpp b/rebuild/src/compiled/00/95/CAIStateGroupMinionReactToTrespassing_IsStillRunnable_009580e0.cpp
+index 8a42e436d0..f9c751f3c0 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupMinionReactToTrespassing_IsStillRunnable_009580e0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupMinionReactToTrespassing_IsStillRunnable_009580e0.cpp
+@@ -1,7 +1,8 @@
+ // CAIStateGroup_MinionReactToTrespassing::IsStillRunnable(bool ignore_frame_check) -- every FRAMES_BETWEEN_CHECKING_IS_STILL_VALID frames
++// Leaf: ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z
+ //   (unless told to skip the wait) check that the creature's home building is alive and that the creature's opinion of the hero still
+ //   holds a trespass deed (first, second or third) that is happening and targets that building
+-// Leaf: ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x009582D0, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009580E0, 295 bytes, thiscall.
+ // Identity (NF93 q11342 / q11348): Ego_r.pdb 0x0097CCD0 ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z (private); the
+ //   same body the landed Update 0x009582D0 expands in place (this row is that TU's out-of-line copy: its prologue, defines and the
+@@ -10,82 +11,4 @@
+ //   times and reads the TU's anonymous-namespace FRAMES_BETWEEN_CHECKING_IS_STILL_VALID (0x0138D2D4, initialised 30; Ego_d static name).
+ //   Was the CAIStateGroup_MinionReactToTrespassing_Adapter stand-in over local CThing / CVectorMap / CFilter_Bind2 models, binding a
+ //   CTCCreatureOpinionOfHeroMethods stand-in and the made-up global g_TrespassCheckInterval.
+-#define FABLE_RETAIL_MINION_TRESPASS_UPDATE_PASS24
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+-#define FABLE_RETAIL_CTHINGBUILDING
+-#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+-#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+-#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGAICREATURE
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_INLINE
+-#define FABLE_RETAIL_IS_THING_ALIVE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+-#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+-#define FABLE_RETAIL_PLAYER
+-#define FABLE_RETAIL_PLAYER_MANAGER
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT
+-#include "fable_string.h"
+-#include "engine/fable_ai_action_enums.h"
+-#include "engine/CThing.h"
+-#include "engine/CTCBase.h"
+-#include "engine/CThingAICreature.h"
+-#include "engine/CThingPlayerCreature.h"
+-#include "engine/CPlayer.h"
+-#include "engine/CPlayerManager.h"
+-#include "engine/ThingAlive.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CMainGameComponent.h"
+-#include "engine/CWorld.h"
+-#include "engine/CAIStateGroupBase.h"
+-#include "engine/CAIBrain.h"
+-
+-#include "engine/CThingBuilding.h"
+-#include "engine/COpinionDeed.h"
+-#include "engine/COpinionDeedFilters_Trespassing.h"
+-#include "engine/CFilter_Bind2.h"
+-#include "engine/CTCCreatureOpinionOfHero.h"
+-#include "engine/CAIStateGroup_MinionReactToTrespassing.h"
+-
+-namespace { long FRAMES_BETWEEN_CHECKING_IS_STILL_VALID = 30; }
+-class CTCTrespassable;
+-
+-inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBuilding.Get(); }
+-
+-bool CAIStateGroup_MinionReactToTrespassing::IsStillRunnable(bool ignore_frame_check)
+-{
+-    if (!ignore_frame_check && CWorld::GetFrame()-LastFrameCheckedIsStillValid < FRAMES_BETWEEN_CHECKING_IS_STILL_VALID)
+-        return true;
+-    LastFrameCheckedIsStillValid = CWorld::GetFrame();
+-    CThingBuilding* home_building = GetCreature().GetHomeBuilding();
+-    if (IS_THING_ALIVE(home_building)) {
+-        const CTCCreatureOpinionOfHero* ptc_opinion;
+-        if (GetCreature().PeekTC(TCI_CREATURE_OPINION_OF_HERO, &ptc_opinion)) {
+-            if (ptc_opinion->FindMostRecentDeed(OPINION_DEED_TYPE_CRIME_TRESPASS_FIRST, GFFilter_Bind2(COpinionDeedFilter_IsStillHappening(), COpinionDeedFilter_TargetIs(*home_building)), 0, true)
+-                || ptc_opinion->FindMostRecentDeed(OPINION_DEED_TYPE_CRIME_TRESPASS_SECOND, GFFilter_Bind2(COpinionDeedFilter_IsStillHappening(), COpinionDeedFilter_TargetIs(*home_building)), 0, true)
+-                || ptc_opinion->FindMostRecentDeed(OPINION_DEED_TYPE_CRIME_TRESPASS_THIRD, GFFilter_Bind2(COpinionDeedFilter_IsStillHappening(), COpinionDeedFilter_TargetIs(*home_building)), 0, true))
+-                return true;
+-        }
+-    }
+-    return false;
+-}
++#include "../src/compiled/00/95/CAIStateGroupMinionReactToTrespassing_Update_009582d0.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_E1_0121f590.cpp b/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
+index 0ef3d489f6..195bf88b29 100644
+--- a/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
++++ b/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
+@@ -1,18 +1,12 @@
+ // _global::$E1() -- dynamic initializer of the anonymous-namespace CEnginePrimitiveHandle hit_pos @ 0x013BAF44: default-constructs it and registers its exit cleanup
+ // Leaf: _$E1
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00839940, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F590, 42 bytes, plain `ret`, reached from the .CRT$XCU table; catalog "sub_0121f590" was a
+ //   gap-scan placeholder.
+ // Identity: Ego_r.pdb 0x01011E80 / FableWin.pdb 0x03FF7240 `anonymous namespace'::`dynamic initializer for 'hit_pos'' (both PDB name sets list it next to
+ //   `dynamic atexit destructor for 'hit_pos''); the object 0x013BAF44 is bound as ?hit_pos@?A0x04e16aae@@3VCEnginePrimitiveHandle@@A
+ //   (reloc_bindings.tsv) and the atexit function pushed here, 0x01229FC0, is the landed `dynamic atexit destructor for 'hit_pos'' (_$E2 of
+ //   the same one-object TU). The vptr stored is CEnginePrimitiveHandle's vtable 0x0122F598 (rtti-vtables.tsv).
+-// Shape: the inline default ctor calls CBaseClass::CBaseClass 0x0099A2D0 out of line, stores the CEnginePrimitiveHandle vptr and zeroes
+ //   the CIVCountedPointer Data (+4); VC7.1 schedules the atexit push between the base call and the member stores. This is the same TU
+ //   as the landed _$E2 (source text identical, leaf _$E1).
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEnginePrimitiveHandle.h"
+-namespace { CEnginePrimitiveHandle hit_pos; }
+\ No newline at end of file
++#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp b/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
+index 5969977a5e..ff9c80cbe5 100644
+--- a/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
++++ b/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
+@@ -1,18 +1,12 @@
+ // _global::$E1() -- dynamic initializer of the anonymous-namespace CEnginePrimitiveHandle hit_dir @ 0x013BAF4C: default-constructs it and registers its exit cleanup
+-// Leaf: _$E1
++// Leaf: _$E4
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00839940, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F5C0, 42 bytes, plain `ret`, reached from the .CRT$XCU table; catalog "sub_0121f5c0" was a
+ //   gap-scan placeholder.
+ // Identity: Ego_r.pdb 0x01011EB0 / FableWin.pdb 0x03FF7270 `anonymous namespace'::`dynamic initializer for 'hit_dir'' (both PDB name sets list it next to
+ //   `dynamic atexit destructor for 'hit_dir''); the object 0x013BAF4C is bound as ?hit_dir@?A0xcbcdafed@@3VCEnginePrimitiveHandle@@A
+ //   (reloc_bindings.tsv) and the atexit function pushed here, 0x0122A010, is the landed `dynamic atexit destructor for 'hit_dir'' (_$E2 of
+ //   the same one-object TU). The vptr stored is CEnginePrimitiveHandle's vtable 0x0122F598 (rtti-vtables.tsv).
+-// Shape: the inline default ctor calls CBaseClass::CBaseClass 0x0099A2D0 out of line, stores the CEnginePrimitiveHandle vptr and zeroes
+ //   the CIVCountedPointer Data (+4); VC7.1 schedules the atexit push between the base call and the member stores. This is the same TU
+ //   as the landed _$E2 (source text identical, leaf _$E1).
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEnginePrimitiveHandle.h"
+-namespace { CEnginePrimitiveHandle hit_dir; }
+\ No newline at end of file
++#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"
+diff --git a/rebuild/src/compiled/01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp b/rebuild/src/compiled/01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp
+index c417c876f8..29ec1f2325 100644
+--- a/rebuild/src/compiled/01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp
++++ b/rebuild/src/compiled/01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp
+@@ -1,6 +1,6 @@
+ // CEnvironment::RenderUpdate'::`5'::`dynamic atexit destructor for 'interpolated_theme''() -- destroy the function-local static CBlendedEnvironmentTheme interpolated_theme at exit
+ // Leaf: _$E2
+-// Flags: none
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x006B42F0, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01229390, 10 bytes: `mov ecx, offset 0x013BA900 ; jmp 0x006B5D80`
+ //   (~NEnvironmentInternal::CBlendedEnvironmentTheme on the static).
+ // Identity (two sources): (1) the only reference to 0x01229390 is the `push offset 0x01229390 ; call atexit 0x004012BC` at 0x006B43C5
+@@ -11,30 +11,8 @@
+ //   (`if (!PassedFirstUpdate) Update(0)`, the clamp, then the tick-state temporary at [esp+0D4h] built and destroyed before the static).
+ //   Static: ?interpolated_theme@?4??RenderUpdate@CEnvironment@@QAEXM@Z@4VCBlendedEnvironmentTheme@NEnvironmentInternal@@A.
+ //   The catalog's "OnPostRelocation_Callback" was a guess. VC7.1 emits the stub as the TU-local `_$E2` in .text$yd (precedent 0x01229170).
+-// TU: ABRIDGED owner. Only the thunk is graded; the owner body below models the static's declaration context and nothing else. The
+ //   real 0x610-byte owner 0x006B42F0 is its own unworked row and must replace this body when it is authored.
+ // Callees: ??1CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ 0x006B5D80.
+ // Header: engine/CEnvironment.h (FABLE_RETAIL_CENVIRONMENT, FABLE_RETAIL_CENVIRONMENT_RENDERUPDATE). No CBlendedEnvironmentTheme header
+ //   exists; the local view declares only the two special members the static needs (retail object 0x1F4 bytes: 0x013BA900..0x013BAAF4).
+-#define FABLE_RETAIL_CENVIRONMENT
+-#define FABLE_RETAIL_CENVIRONMENT_RENDERUPDATE
+-#include "engine/CEnvironment.h"
+-namespace NEnvironmentInternal {
+-class CBlendedEnvironmentTheme {
+-public:
+-    CBlendedEnvironmentTheme();                                  // 0x008864A0
+-    ~CBlendedEnvironmentTheme();                                 // 0x006B5D80
+-    unsigned char Data[0x1f4];
+-};
+-}
+-void CEnvironment::RenderUpdate(float frame_fraction)
+-{
+-    if (!PassedFirstUpdate)
+-        Update(0.0f);
+-    {
+-        NEnvironmentInternal::CBlendedEnvironmentTheme blend;
+-        UpdateInterpolation();
+-    }
+-    static NEnvironmentInternal::CBlendedEnvironmentTheme interpolated_theme;
+-    Update(frame_fraction);
+-}
+\ No newline at end of file
++#include "../src/compiled/00/6b/CEnvironment_RenderUpdate_006b42f0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_01229630.cpp b/rebuild/src/compiled/01/22/global_E2_01229630.cpp
+index 66a2c4a444..42210119a2 100644
+--- a/rebuild/src/compiled/01/22/global_E2_01229630.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_01229630.cpp
+@@ -1,5 +1,6 @@
+ // _$E2() -- `dynamic atexit destructor for 'CAnimateThing::CalcInterpolatedMeshAnim::sorted_combination_anims'': the function-local static's inlined STLport ~vector (trivially destroyed elements: just free the storage)
+ // Leaf: _$E2
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070D940, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01229630, 17 bytes, in `.text$yd`: `mov eax,[0x013BAC20] ; test ; je ; push eax ; call free ; pop ecx ; ret`.
+ // Identity (proven): the static vector at 0x013BAC20 is initialised and registers this thunk (0x0070DEB4) inside CAnimateThing::CalcInterpolatedMeshAnim 0x0070D940, which fills it through vector<list<CAnimSet>::const_iterator>::_M_insert_overflow 0x00711080 (landed, agent953 J004); Ego_r.pdb: `CAnimateThing::CalcInterpolatedMeshAnim'::`23'::`dynamic atexit destructor for 'sorted_combination_anims''; the static sits in a nested block in retail (debug scope 23), declared at the top level here (?1).
+ // Static: `static std::vector<std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > > sorted_combination_anims;` in CAnimateThing::CalcInterpolatedMeshAnim (0x0070D940).
+@@ -7,63 +8,4 @@
+ // Shape (family M004, representative 0x01229370): VC7.1 emits a function-local static's atexit destructor as the TU's `_$E2`
+ //   in .text$yd; ~vector's _Destroy loop over elements with trivial destructors vanishes, leaving ~_Vector_base's
+ //   `if (_M_start) free(_M_start)`.
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;                                       // +0x00
+-    _Tp* _M_finish;                                      // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    unsigned int size() const { return this->_M_finish - this->_M_start; }
+-};
+-template <class _Tp> struct _Const_traits { };
+-template <class _Tp, class _Traits> struct _List_iterator {
+-    _List_iterator() { }
+-    void* _M_node;
+-};
+-}
+-class CAnimSet;
+-class C3DAnimationBlendState {
+-public:
+-    C3DAnimationBlendState();
+-    C3DAnimationBlendState(const C3DAnimationBlendState& other);
+-    ~C3DAnimationBlendState();
+-    long Count;
+-};
+-class CAnimateThing {
+-public:
+-    class CCompleteAnimation;
+-    class CDelayedAnimation;
+-private:
+-    C3DAnimationBlendState CalcInterpolatedMeshAnim(const CCompleteAnimation& anim, const CDelayedAnimation& delayed, float alpha) const;   // 0x0070D940
+-};
+-// Only the local static's atexit destructor is graded; this body just owns the static (the retail one does more).
+-C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAnimation&, const CDelayedAnimation&, float) const
+-{
+-    static std::vector<std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > > sorted_combination_anims;   // 0x013BAC20
+-    C3DAnimationBlendState result;
+-    result.Count = sorted_combination_anims.size();
+-    return result;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp b/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
+index 9de865bb4a..e59f9e32fe 100644
+--- a/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
+@@ -1,9 +1,4 @@
+ // _$E2() -- compiler-generated exit cleanup for anonymous-namespace hit_pos.
+ // Leaf: _$E2
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEnginePrimitiveHandle.h"
+-namespace { CEnginePrimitiveHandle hit_pos; }
+\ No newline at end of file
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00839940, whose file defines the variable and holds this function; it has no code of its own.
++#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_0122a010.cpp b/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
+index df8a7d334d..230f59f62e 100644
+--- a/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
+@@ -1,9 +1,4 @@
+ // _$E2() -- compiler-generated exit cleanup for anonymous-namespace hit_dir.
+-// Leaf: _$E2
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEnginePrimitiveHandle.h"
+-namespace { CEnginePrimitiveHandle hit_dir; }
+\ No newline at end of file
++// Leaf: _$E5
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00839940, whose file defines the variable and holds this function; it has no code of its own.
++#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_0122ad60.cpp b/rebuild/src/compiled/01/22/global_E2_0122ad60.cpp
+index 633b6f8497..f19742858a 100644
+--- a/rebuild/src/compiled/01/22/global_E2_0122ad60.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122ad60.cpp
+@@ -1,6 +1,7 @@
+ // _$E2() -- `dynamic atexit destructor for 'CEnginePrimitiveRenderer2D::CEnginePrimitiveRenderer2D::empty_scene'': the function-local static's inlined STLport ~vector (trivially destroyed elements: just free the storage)
+ // Leaf: _$E2
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00B4AC10, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0122AD60, 17 bytes, in `.text$yd`: `mov eax,[0x014377F0] ; test ; je ; push eax ; call free ; pop ecx ; ret`.
+ // Identity (proven): the static at 0x014377F0 is initialised and registers this thunk (0x00B4AC6C) inside the CEnginePrimitiveRenderer2D constructor 0x00B4AC10, which passes it to CEnginePrimitiveManager2DStaticMeshes::CEnginePrimitiveManager2DStaticMeshes 0x00BA1AC0 (Ego_r.pdb ??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z, so CArray<CEngineScene*>; the ctor stores vtable 0x012A5160 = RTTI .?AVCEnginePrimitiveManager2DStaticMeshes@@; NF41 2026-11-16: was misnamed AnimatedMeshes, whose ctor is 0x00BD1F30, vtable 0x012A7964) and to CEnginePrimitiveManager2DAnimatedMeshes 0x00BD1F30; Ego_r.pdb: `CEnginePrimitiveRenderer2D::CEnginePrimitiveRenderer2D'::`2'::`dynamic atexit destructor for 'empty_scene'' (scope 2 = the function's top level, ?1 in the mangling).
+ // Static: `static CArray<CEngineScene*> empty_scene;` in CEnginePrimitiveRenderer2D::CEnginePrimitiveRenderer2D (0x00B4AC10).
+@@ -8,17 +9,4 @@
+ // Shape (family M004, representative 0x01229370): VC7.1 emits a function-local static's atexit destructor as the TU's `_$E2`
+ //   in .text$yd; ~vector's _Destroy loop over elements with trivial destructors vanishes, leaving ~_Vector_base's
+ //   `if (_M_start) free(_M_start)`.
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-#include "engine/CArray.h"
+-class CEngineScene;
+-class CEnginePrimitiveRenderer2D {
+-public:
+-    CEnginePrimitiveRenderer2D();                        // 0x00B4AC10
+-    long SceneCount;
+-};
+-// Only the local static's atexit destructor is graded; this body just owns the static (the retail one does more).
+-CEnginePrimitiveRenderer2D::CEnginePrimitiveRenderer2D()
+-{
+-    static CArray<CEngineScene*> empty_scene;            // 0x014377F0
+-    SceneCount = empty_scene.size();
+-}
+\ No newline at end of file
++#include "../src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4ac10.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_E2_0122adb0.cpp b/rebuild/src/compiled/01/22/global_E2_0122adb0.cpp
+index f9c03ec7c3..784a468257 100644
+--- a/rebuild/src/compiled/01/22/global_E2_0122adb0.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122adb0.cpp
+@@ -1,6 +1,7 @@
+ // _$E2() -- `dynamic atexit destructor for 'CLocalDetailCacheMap::CQuadTreeElement::CalcBoundingSphereAndFadeDistanceFromChildren::sphere_list'': the function-local static's inlined STLport ~vector (trivially destroyed elements: just free the storage)
+ // Leaf: _$E2
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00BDF100, whose file defines the variable and holds this function; it has no code of its own.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0122ADB0, 17 bytes, in `.text$yd`: `mov eax,[0x0143B978] ; test ; je ; push eax ; call free ; pop ecx ; ret`.
+ // Identity (proven): the static vector at 0x0143B978 is initialised and registers this thunk (0x00BDF120) inside CLocalDetailCacheMap::CQuadTreeElement::CalcBoundingSphereAndFadeDistanceFromChildren 0x00BDF100 (resize 0x00BE0140 and _M_insert_overflow 0x00BDFE70 are the landed vector<C3DBoundingSphere> members); Ego_r.pdb/FableWin.pdb: `...::CalcBoundingSphereAndFadeDistanceFromChildren'::`2'::`dynamic atexit destructor for 'sphere_list'' (top-level scope, ?1).
+ // Static: `static std::vector<C3DBoundingSphere> sphere_list;` in CLocalDetailCacheMap::CQuadTreeElement::CalcBoundingSphereAndFadeDistanceFromChildren (0x00BDF100).
+@@ -8,57 +9,4 @@
+ // Shape (family M004, representative 0x01229370): VC7.1 emits a function-local static's atexit destructor as the TU's `_$E2`
+ //   in .text$yd; ~vector's _Destroy loop over elements with trivial destructors vanishes, leaving ~_Vector_base's
+ //   `if (_M_start) free(_M_start)`.
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;                                       // +0x00
+-    _Tp* _M_finish;                                      // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    unsigned int size() const { return this->_M_finish - this->_M_start; }
+-};
+-}
+-#include "engine/C3DVector.h"
+-class C3DBoundingSphere {                                // Ego_r.pdb, 16 bytes
+-public:
+-    C3DBoundingSphere() { }
+-    C3DBoundingSphere(const C3DBoundingSphere& o) : Center(o.Center), Radius(o.Radius) { }
+-    C3DVector Center;
+-    float Radius;
+-};
+-class CLocalDetailCacheMap {
+-public:
+-    class CQuadTreeElement {
+-    public:
+-        void CalcBoundingSphereAndFadeDistanceFromChildren();   // 0x00BDF100
+-        long ChildCount;
+-    };
+-};
+-// Only the local static's atexit destructor is graded; this body just owns the static (the retail one does more).
+-void CLocalDetailCacheMap::CQuadTreeElement::CalcBoundingSphereAndFadeDistanceFromChildren()
+-{
+-    static std::vector<C3DBoundingSphere> sphere_list;   // 0x0143B978
+-    ChildCount = sphere_list.size();
+-}
+\ No newline at end of file
++#include "../src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CalcBoundingSphereAndFadeDistanceFromChildren_00bdf100.cpp"

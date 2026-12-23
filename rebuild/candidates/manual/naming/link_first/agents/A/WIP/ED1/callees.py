@@ -12,10 +12,11 @@ def leaf(o,a,names):
         if x['sec']>0 and x['name'] in names:
             return {ra:(y[j]['name'],t) for ra,j,t in s[x['sec']-1]['rel'] if 'except_list' not in y[j]['name']}
 SS={l.split('\t')[0]:l.split('\t')[1] for l in open('rebuild/oracles/self_symbols.tsv',errors='replace') if '\t' in l}
-import glob
+import glob,subprocess
 for a in rows:
     new=re.search(r'// Leaf: ([?_@]\S+)',open(glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0],errors='replace').read())[1]
-    A=leaf(O+a+'.head.obj',a,{SS.get(a),new}); B=leaf(O+a+'.new.obj',a,{new})
+    f_=glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]; old=re.search(r'// Leaf: ([?_@]\S+)',subprocess.run(['git','show','HEAD:'+f_],capture_output=True).stdout.decode(errors='replace'))
+    A=leaf(O+a+'.head.obj',a,{SS.get(a),old[1]} if old else {SS.get(a),new}); B=leaf(O+a+'.new.obj',a,{new})
     if A is None or B is None or set(A)!=set(B): print('LOOK',a,A,B); continue
     for ra in sorted(A):
         if A[ra][0]!=B[ra][0] and not A[ra][0].startswith("$L"):

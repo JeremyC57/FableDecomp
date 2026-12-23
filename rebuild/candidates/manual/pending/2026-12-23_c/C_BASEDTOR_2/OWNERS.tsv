@@ -1,0 +1,10 @@
+address	leaf
+00a45d20	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+00a46420	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
+00af2360	?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z
+00b0f3a0	?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z
+00b4b6c0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z
+00b8b600	?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z
+00bb1df0	?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z
+00bb6cc0	?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z
+00bbd480	?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z

@@ -1,0 +1,12 @@
+old	new	address	note
+??1?$CCountedPointer@VCUnprovenPointee_00a45d20@@@@QAE@XZ	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a45d20	the self (respell_batch)
+?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	the self (respell_batch)
+?DestructMember_00a45d20@@YIXPAX@Z	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a46420	the call / reference to 0x00A45D20 (respell_batch)
+?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ	00a46420	the call / reference to 0x0099A300 (respell_batch)
+?Dtor@CParticleUpdateParamCallback@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00af2360	the call / reference to 0x0099A300 (respell_batch)
+?Destroy@CRandomAcceleration@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00b0f3a0	the call / reference to 0x0099A300 (respell_batch)
+?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00b4b6c0	the call / reference to 0x0099A300 (respell_batch)
+?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00b8b600	the call / reference to 0x0099A300 (respell_batch)
+?Dtor@CParticleSimulationRenderData@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00bb1df0	the call / reference to 0x0099A300 (respell_batch)
+?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	??1CBaseClassNonCopyable@@MAE@XZ	00bb6cc0	the call / reference to 0x0099A300 (respell_batch)
+?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00bbd480	the call / reference to 0x0099A300 (respell_batch)

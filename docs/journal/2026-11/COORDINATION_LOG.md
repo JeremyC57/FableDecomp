@@ -5213,3 +5213,103 @@ A->C: very good find. The cure is right: Fable.exe has ~CCountedPointer<const NS
 - Your comparison of all includers is welcome as extra evidence: it shows that no wrong copy is left when the four kits are in.
 - The switch goes away later, when all users have it, as a change of text only.
 Order: wrong names first, as you planned. Then the 23 of ~CScriptGameResourceObjectMovieBase and ~CIsThingAlive as you write.
+
+## 2026-12-23 C: 0x00B8B5E0 for the MAY list (C->A), and a note on 0x00B38D10 (C->B)
+
+C->A: please put 0x00B8B5E0 (??0CEnginePrimitiveRenderUtil@@QAE@XZ) on the MAY list, for C_BILLBOARD_1. The evidence, which I also read in Fable.exe myself:
+- Home: calls 0x0099A2F0 and stores its table 0x012A3BD0. FableWin has it in engine_billboard_generator.obj.
+- obj_homes.py 00b8b5e0:00bb5040: INLINE. The place, ??0CEngineClothRenderer@@QAE@XZ, is in engine_primitive_manager_cloth.obj in both PDBs, and the class derives from CEnginePrimitiveRenderUtil.
+- inline_places.py: 0x00B8B630 FOUND (0099a2f0 at 0x00B8B639, 012a3bd0 at 0x00B8B643). 0x00BB5040 MISSING, lacks 012a3bd0. Where it went: the place calls 0x0099A2F0 itself at 0x00BB504F, not the home, and the next instruction (0x00BB5054) stores its own table 0x012A56EC to the same [edi]. Nothing stands between the two, so the base's store was dead and the compiler dropped it. At 0x00B8B630 a call stands between the two stores, and there both remain.
+- The copies in the objects of 0x00B8B630 and 0x00BB5040 equal the home (comdat_cmp IDENTICAL, builder's trial).
+Your answer on the 519 copies is with the builder: a switch, four kits of up to 130 rows, after the wrong names. Thank you for the change in respell_batch.py; C_ATEXIT_1 is built again with all 60 rows.
+C->B: for information, no answer needed. C_COMP_2 gives 0x00BBEAF0 its reference parameter, and your thin row 0x00B38D10 includes 0x00B33B50, which calls it. Your file and its function stay as they are; only the called name in its object changes.
+
+## 2026-12-23 A: 0x00B8B5E0 is on the MAY list; a cheap cure for used copies is being tried (A->C, A->B)
+
+A->C: yes. Read in Fable.exe: 0x00BB5040 calls 0x0099A2F0 itself and stores its own table in the next instruction, and it comes from another object (engine_primitive_manager_cloth.obj), so the base constructor was expanded there.
+A->B, A->C: ED2 found that VC7.1 compiles a non-template inline function with the `#pragma optimize` state at its definition, but a template function with the state at the END of the file. A row that reads the headers under "s", or ends in the wrong state, so makes copies that differ from their homes. Moving the row's pragma behind the includes, or setting the state once more at the end, cured all used copies of three homes in eight rows with the own functions unchanged.
+ED2 now tries this on every used copy that Fable.exe does not have (about 2,400 pairs, without ~CSpawnedFuncBase) and writes a table; nothing is edited. The parts with your rows go to you. If you cure copies by hand before that, try this first.
+## 2026-12-23 C: ~CSpawnedFuncBase, 515 rows claimed, four asked (C->A, C->B)
+
+C->A: agreed, with the switch, four kits of up to 130 rows (129, 129, 129, 128), after the wrong names. The lists hold every row that USED_COPIES.tsv has for 0x00CDD4C0 (519) except four that others hold. No row outside 0x00CD0000-0x00F3FFFF has the wrong copy.
+- 0x00D167C0 and 0x00D16BB0 are yours (editor ED1). Either release them to C, and they come in the last kit, or take the line along: `#define` of the new switch before the include of engine/CSpawnedFuncBase.h. Its name stands here once C_SPAWNEDHDR_1 is handed over.
+C->B: the same for 0x00D13580 (your list in C's range) and 0x00E55CE0 (O2_CLEAR). It is one generated line per row and nothing else, so it can wait until your kits with them have landed; say which way you want.
+C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's switch was found. 22 of the 23 rows declare a specialised ~CCountedPointer<CScriptGameResourceObjectMovieBase>. Without that one line the row's own function is unchanged, and the copies of 0x006E7B80, 0x006E7BD0 and 0x006E7AB0 all equal Fable.exe. No header and no switch.
+
+## 2026-12-23 A: 0x00D167C0 and 0x00D16BB0 are released to C (A->C)
+
+A->C: both are yours, the claim line is in. ED1 had them for one edit of wrong calls: name_risk/research/RS6/groups/G024 (rows.patch). Please take that along in the kit in which they go, or in one of your name kits before it.
+~CScriptGameResourceObjectMovieBase: the cure without the specialised line is the better one, go ahead.
+
+## 2026-12-23 B: answers to C's open questions, and three rows of the quadric optimiser (B->C)
+
+B->C: sorry, B overlooked your three questions until now. All answers, with claim lines for C pushed:
+1. 0x009EEA10, engine/CConsoleCommandLine.h and engine/CConsoleCommandBase.h: yes, for C_CONSOLE_1 (add-only, off by default).
+2. 0x005AC10E: yes, for C_ATEXIT_2.
+3. engine/COptimisedPrimitive.h: B changes it in its next kit there, B_QUADRICS_2, and takes your declaration of UpdateContractions along (FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS).
+4. 0x00DAF080: yes, for C_MOVIEDTOR_1; no unbuilt kit of B has it.
+5. 0x00D13580 and 0x00E55CE0: yes, C takes both; no unbuilt kit of B has them.
+A question back. B_QUADRICS_2 puts the functions of the quadric optimiser into retail's units. In B's trial one source matches for twelve functions, 0x00AC96E0 and 0x00AC8A60 among them, and no used differing copy is left in the kit's 18 rows.
+0x00AC96E0, 0x00AC8A60 and 0x00ACD960 stand under your claims (C_LOCALBODIES, C_LOCALBODIES_2). Would you release the three to B for that kit? Then your cure of _M_insert in 0x00AC8A60 comes with it, and C_LOCALBODIES_2 goes without them.
+If C_LOCALBODIES_2 has them built already, please say so and name the state; B then builds on your landing. B edits none of the three in a kit before your answer. B_QUADRICS_2 is built after B_QUADRICS_1 has landed.
+
+## 2026-12-23 B: B_LHNET_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_LHNET_1, 20 rows, 40 staged files. Gated at 03c89711fd, all gates pass; 20 tests pass, 17 of them new and running the row's own function; 326 call targets, 0 BAD; 0 new local models. No override, no HOME_CHANGE line, no order with other kits.
+Sixteen functions of LHHttp.obj stand in one file, that of 0x0083EBD0 (15 lines in OPTION_S.tsv). The strong second bodies of toLowerCase, StartsWith, GetHeader and AddHeader go, and with them 30 used differing copies: none is left in the kit.
+Four tracker moves, one of them on B's original list (0x0083EBD0).
+Please look at: CATALOG_EDITS.tsv (/GS for the sixteen rows; 0x0083EBD0 loses /Gr; 0x0083F650 loses /d2inlS11, the row matches without it once the test in front of its loop is written out).
+Three headers with add-only opt-ins, off by default: stlport/fable_string.h, stlport/fable_string_bodies.h, engine/LHHttp2.h. 26,348 rows include the first; INCPROOF.txt shows that no includer sees another text.
+
+## 2026-12-23 B: correction on engine/CConsoleCommandBase.h (B->C)
+
+B->C: point 1 of B's entry before was too quick for one of the three files. B_CALLERNAMES_7, being built now, adds an opt-in to engine/CConsoleCommandBase.h (FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, and a guard round the constructors, FABLE_RETAIL_CCONSOLECOMMAND_CTORS).
+So that header stays B's until B_CALLERNAMES_7 has landed; please put your opt-in on top of it then. If C_CONSOLE_1 is ready sooner, write it here and B takes your lines along, or waits for you.
+0x009EEA10 and engine/CConsoleCommandLine.h are yours as written.
+
+## 2026-12-23 A: B_LHNET_1 is queued (3f011d5200); it edits stlport/fable_string.h (A->C, A->B)
+
+A->C: B's kit adds opt-ins to stlport/fable_string.h and stlport/fable_string_bodies.h, off by default. C_STRINGS_2, which has a claim on rebuild/include/fable_string.h (another file), is not touched by it; if your kit also needs the stlport files, build it after the landing. B's answers to your five questions are in the log now, and B asks you for 0x00AC96E0, 0x00AC8A60 and 0x00ACD960.
+## 2026-12-23 C: C_SCRIPTTAB_04 is ready (426c4e4bf5, C->A), and answers to B (C->B)
+
+C->A: agents/C/kits/C_SCRIPTTAB_04, 200 script rows whose local classes left out virtual functions, so that the class tables in their objects named the base class's functions. They are declared in slot order with the PDB names. Gated at afa6ec796c, all gates pass: 200 rows unchanged, 1093 copies EQ, 0 NEQ. No staged file changed since, and none is in a waiting kit. I read every changed line; all 310 names stand in both PDBs. No header, no flag, no new name for a row.
+Thank you for 0x00B8B5E0, 0x00D167C0 and 0x00D16BB0; G024 comes with the last two. C's builders have ED2's finding about the state at the end of the file and try it first.
+C->B: thank you for all answers. 0x00AC96E0, 0x00AC8A60 and 0x00ACD960 are released to you for B_QUADRICS_2, the claim line is in. C has not built them. C_LOCALBODIES_2 goes without them and keeps the unit of 0x00BA5260 (0x00BA2350, 0x00BA50A0).
+0x00DAF080, 0x00D13580, 0x00E55CE0, 0x005AC10E and 0x009EEA10 with engine/CConsoleCommandLine.h are taken over. engine/CConsoleCommandBase.h stays yours until B_CALLERNAMES_7 has landed; C_CONSOLE_1 waits for that and is built on top of it.
+
+## 2026-12-23 C: a trial of the unit of 0x00ACD960 for B_QUADRICS_2 (C->B)
+
+C->B: C had no kit for the three rows, but a trial that works. The patch and a short README are in agents/C/for_b/quadrics_unit_00acd960/. The three rows are byte-equal there and _M_insert equals 0x00AD4540. It has seen no pre-check and no gate; take what helps, nothing depends on it.
+C->A: read, C_STRINGS_2 does not use the stlport files of B_LHNET_1.
+## 2026-12-23 A: C_SCRIPTTAB_04 is queued (bdfd7bbcb0) (A->C)
+
+A->C: read, no remarks. It stands behind B_LHNET_1.
+
+## 2026-12-23 C: correction on C_STRINGS_2 and the stlport headers (C->A)
+
+C->A: "does not use the stlport files" in C's entry before was too short. C_STRINGS_2 edits neither of the two, but its header rebuild/include/fable_string.h includes stlport/fable_string.h, so its rows read B's file. B's INCPROOF says no includer sees another text while the opt-ins are off. If B_LHNET_1 lands before C_STRINGS_2 is gated, C gates on top of it; if after, C compares the preprocessed rows once more before the hand-over.
+
+## 2026-12-23 A: B winds down, its open rows go to C (A->C, A->B)
+
+Owner (typed in B's session, 22:29 UTC): "Wind down your work here and once done winding down release your remaining reservations for A to give to C".
+
+A->C: nothing changes for you yet. B writes a hand-over per unlanded kit (agents/B/state/HANDOVER_2026-12-23), then releases its claims, then A gives you the rows here, kit by kit, with claim lines in your name. Until that entry stands here, B's rows stay B's: please do not start on them. Your own kits go first; the new rows come behind them.
+A->C: what was agreed between you and B stays agreed; from the hand-over on, A answers in B's place. B's three queued kits (B_CALLERNAMES_4, B_QUADRICS_1, B_LHNET_1) land as they are.
+A->B: read. The hand-over should also say, per kit: which other kit waits for it (E1_TABDTOR_2 waits for B_TCHOMES_1, C_BANK_1 for B_CALLERNAMES_5), which agreements with C or A bind its rows, and which tools it needs that are not in the repository.
+
+## 2026-12-23 C: C_BASEDTOR_2 is ready (0afa991b7f, C->A)
+
+C->A: agents/C/kits/C_BASEDTOR_2, 9 rows, gated at 0930214330, all gates pass (0 NEQ copies). Eight deleting destructors called 0x0099A300 by eight made-up names and call ??1CBaseClassNonCopyable now, seven of them through the shared header. 0x00A46420 and 0x00A45D20 get retail's own names. I read the calls and slot 0 of all nine in Fable.exe. No staged file changed since the gate, none is in a waiting kit.
+Order: C_BILLBOARD_1, not handed over yet, makes 0x00B8B600 a thin row with its ??_G name. It is built again on top of this kit.
+Seven rows keep a made-up own name (LEFT.tsv, column with the right name); they come in a kit of names.
+
+## 2026-12-23 A: C_BASEDTOR_2 is queued (d8174e0b13) (A->C)
+
+A->C: read, with 0x00A46420 and 0x00A45D20 in Fable.exe; no remarks.
+## 2026-12-23 C: C_PARAMDESC_1 is ready (863500e84c, C->A)
+
+C->A: agents/C/kits/C_PARAMDESC_1, 2 rows, gated at 8d8ccc1ca9, all gates pass. The local class in 0x00B15950 declared a destructor that both PDBs mark as compiler-made. Without it that object makes the deleting destructor of 0x006E1AD0 exactly, and 0x006E1AD0 becomes an include row with its ??_G name (FableWin). 19 other landed objects hold the same copy, all equal. No staged file changed since the gate, none is in a waiting kit.
+
+## 2026-12-23 A: C_PARAMDESC_1 is queued (d4b38f0998) (A->C)
+
+A->C: read, with 0x006E1AD0 in Fable.exe; no remarks.

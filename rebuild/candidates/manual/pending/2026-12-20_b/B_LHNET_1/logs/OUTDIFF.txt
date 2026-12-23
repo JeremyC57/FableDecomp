@@ -1,0 +1,2 @@
+3 pick-any selves; 19 copies in 19 landed objects
+strong at HEAD: {'kit': 1}

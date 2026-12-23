@@ -1,0 +1,16 @@
+address	field	old	new	evidence
+0083ebd0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README); __fastcall is written out, no /Gr needed
+0083ecf0	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083ee10	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083f420	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083f650	CompilerFlags	/O2 /Oy /W3 /d2inlS11	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README); with GetHeader written as retail has it the row needs no /d2inlS11
+0083fc00	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083fce0	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+00840b60	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083fbc0	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083ea10	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083f8b0	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083f980	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+008405f0	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+0083ff80	CompilerFlags	-	/O2 /Oy /W3 /GS	one source file with 0x008400B0 and 0x00840740, whose security cookie needs /GS (README)
+00841790	Module	basic_string<char>	std::basic_string<char>	the STLport class, as 0x00777DB0 (README)

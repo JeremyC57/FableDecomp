@@ -1,0 +1,4 @@
+address	name	evidence
+00477964	CEngineLocalDetailObjectDef::operator=	PDB name
+005e3e70	CTCQuestCompletionUI::IsOverridingScreenFade	PDB name
+005e9c30	CTCTavernGame::IsBetting	PDB name

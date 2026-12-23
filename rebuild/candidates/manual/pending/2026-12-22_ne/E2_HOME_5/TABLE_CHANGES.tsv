@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CBase_00993b20@@QAE@XZ	00993b20	00485400	respell_batch E2_HOME_5: every binder of this spelling is respelt (00485400)
+delete	??0CLongList@@QAE@ABU0@@Z	00579a1c	00579c35	respell_batch E2_HOME_5: every binder of this spelling is respelt (00579c35)
+add	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579a1c	00579c35	respell_batch E2_HOME_5: the PDB spelling, bound by 00579c35

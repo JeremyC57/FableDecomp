@@ -16,9 +16,9 @@ Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits
 Nobody else in the landed sources used the four old names. The CTCHeroCentre opt-in declares the class's own enum EGUIMode (GUI_MODE_NONE 0, GUI_MODE_TRAINING 1), as in the PDBs.
 
 **Class tables.** All 58 objects give GATE2 OK. Ten more rows of the same list (0x004D63FB, 0x004E5C2F, 0x0073AF00, 0x007B7BC0, 0x007EEBE0, 0x008B8190, 0x008EC850, 0x008F5740, 0x00925D90, 0x00925E40) are not in this kit: one to three slots of their tables hold landed functions whose own names are doubtful, and the gate takes no table that is only less wrong. They follow when those names are right.
-The tables name 112 virtual functions by their PDB name that no landed row defines under that spelling yet. At HEAD those slots named the base class's function, which is another function.
+The tables name 110 virtual functions by their PDB name that no landed row defines under that spelling yet. At HEAD those slots named the base class's function, which is another function.
 
-**Deleting destructors in the "landed copy form".** The pointer templates' deleting destructor is compiled for speed in these units and for size in its retail home; it does the same and is the same as at HEAD.
+**No used copy differs from its home** (owner decision 2026-12-23 21:41). Four rows also hold the deleting destructor of a pointer class, and at HEAD it had another form than its home: 0x008E8C50, 0x00957210, 0x009572A0 (home 0x004D6915, compiled for size; cured with the switch FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 that engine/CIntelligentPointer.h already has) and 0x004DE700 (home 0x0048A4F0, compiled for speed; two one-line specializations before the size pragma). All four copies are equal to their homes now.
 
 ## Per row
 | row | class table | deleting destructor (slot 0) | it called at HEAD | it calls now | retail calls | bytes of the deleting destructor |
@@ -36,7 +36,7 @@ The tables name 112 virtual functions by their PDB name that no landed row defin
 | 0x004DB3DB | CTCDiceGame 0x0124093C | 0x004DB417 | `CTCBase::~CTCBase` | `CTCDiceGame::~CTCDiceGame` | 0x004D607C | equal |
 | 0x004DB543 | CTCHasName 0x01240AA4 | 0x004DCF32 | `CTCBase::~CTCBase` | `CTCHasName::~CTCHasName` | 0x004DCF4E | equal |
 | 0x004DE700 | CTCCreatureItemLevitationNymph 0x012415F4 | 0x004E09A1 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
-| 0x004DE700 | ?$CIntelligentPointer@$$CBVCThing@@@ 0x01237F1C | 0x0048A4F0 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | landed copy form, see below |
+| 0x004DE700 | ?$CIntelligentPointer@$$CBVCThing@@@ 0x01237F1C | 0x0048A4F0 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x004DE7FD | CTCParticleAttacher 0x0124176C | 0x004E0BDA | `CTCBase::~CTCBase` | `CTCParticleAttacher::~CTCParticleAttacher` | 0x004E0BF6 | equal |
 | 0x004E0AAB | CTCGatherPointBase 0x012421E4 | 0x004E28D5 | `CTCBase::~CTCBase` | `CTCGatherPointBase::~CTCGatherPointBase` | 0x004E0AE8 | equal |
 | 0x004E7513 | CTCBoastingPodium 0x0124346C | 0x004E755C | `CTCBase::~CTCBase` | `CTCBoastingPodium::~CTCBoastingPodium` | 0x004E7578 | equal |
@@ -72,7 +72,7 @@ The tables name 112 virtual functions by their PDB name that no landed row defin
 | 0x008CC6A0 | CCreatureAction_SummonerSheatheWeapon 0x0128360C | 0x008CC4E0 | `CBaseClass::~CBaseClass` | `CCombatActionBase::~CCombatActionBase` | 0x0062E900 | equal |
 | 0x008CFB70 | CCreatureAction_TentacleStrikeLoop 0x01284EF4 | 0x008CFAE0 | `CCreatureActionBase::~CCreatureActionBase` | `CCombatActionBase::~CCombatActionBase` | 0x0062E900 | equal |
 | 0x008E8C50 | CCreatureAction_BriarRoseInvulnerableTeleport 0x01287A4C | 0x008E8D00 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
-| 0x008E8C50 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | landed copy form, see below |
+| 0x008E8C50 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x00910C30 | CCreatureAction_DeclarePlayerACriminal 0x0128F624 | 0x00910C90 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x00910C30 | ?$CIntelligentPointer@VCThingPlayerCreature@@@ 0x01231C4C | 0x0044AA60 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x00922F50 | CCreatureAction_AddFoodToTable 0x012901B4 | 0x00923B90 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
@@ -82,9 +82,9 @@ The tables name 112 virtual functions by their PDB name that no landed row defin
 | 0x0094B6D0 | CCreatureAction_PutDownThingAtTable 0x01273C4C | 0x0084ABE0 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
 | 0x0094B6D0 | CCreatureAction_PutDownTankard 0x01292E9C | 0x0094B380 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
 | 0x00957210 | CCreatureAction_BriarRoseIntoInvulnerable 0x01294B8C | 0x00957340 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
-| 0x00957210 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | landed copy form, see below |
+| 0x00957210 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x009572A0 | CCreatureAction_BriarRoseForcePush 0x01294CD4 | 0x00957370 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
-| 0x009572A0 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | landed copy form, see below |
+| 0x009572A0 | ?$CIntelligentPointer@VCThingCreatureBase@@@ 0x0123E7D8 | 0x004D6915 | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | `CBaseIntelligentPointer::~CBaseIntelligentPointer` | 0x00A01C10 | equal |
 | 0x00968100 | CCreatureAction_PutDownThingAtTable 0x01273C4C | 0x0084ABE0 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
 | 0x00968100 | CCreatureAction_PutDownJug 0x012964DC | 0x00968070 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
 | 0x0096C820 | CCreatureAction_StopEatingAtTable 0x01296DCC | 0x0096D4B0 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
@@ -92,7 +92,7 @@ The tables name 112 virtual functions by their PDB name that no landed row defin
 | 0x0096D500 | CCreatureAction_StopEatingAtTable 0x01296DCC | 0x0096D4B0 | `CBaseClass::~CBaseClass` | `CCreatureActionBase::~CCreatureActionBase` | 0x00693EF0 | equal |
 | 0x00977690 | CCreatureAction_JackFloatUp 0x01297F54 | 0x009774C0 | `CCreatureActionBase::~CCreatureActionBase` | `CCombatActionBase::~CCombatActionBase` | 0x0062E900 | equal |
 
-**Checks.** CHECKS
+**Checks.** built and checked at 70cc95cc39 (E1_TYPED_1 and E1_MODESTAND_1 are in it). Strict leaf and headers 58 of 58; pre-check passed, 5 naming moves of 5 expected; kit tests 58 of 58 (the tests are unchanged; those of the four renamed rows test a model of the function, not the row's object); class tables 58 of 58 GATE2 OK; call targets 226 references, 0 bad, 2 through stand-in names; pick-any copies: 0 differ from their home, 0 unbooked that stop, 49 class-made deleting destructors booked at slot 0 of their table (NOHOME_BOOK.tsv); clashes 0; new names: no other landed object defines one; orphans 0; ship.sh dry run rc 0. Home change: the four rows of part C go from strong to pick-any (compiler-made functions). The full gate and the link were not run.
 
 ## Landing
 - Queue subject: `land: class models with their own destructor and virtual functions, ~CTCHeroCentre and ~CTCFlammable (E1_TABDTOR_1)`

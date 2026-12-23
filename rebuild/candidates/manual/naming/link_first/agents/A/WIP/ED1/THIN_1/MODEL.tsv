@@ -14,8 +14,6 @@ row	why
 00c969b0	thin row of 0x00C969D0: one definition of the shared variable
 00c9bc50	thin row of 0x00C969D0: one definition of the shared variable
 01223f00	thin row of 0x01223F60: one definition of the shared variable
-009580e0	thin row of 0x009582D0: one definition of the shared variable
-0121f590	thin row of 0x00839940: one definition of the shared variable
 0121f780	thin row of 0x0121F7A0: one definition of the shared variable
 012219e0	thin row of 0x00932B50: one definition of the shared variable
 01221a00	thin row of 0x00932B50: one definition of the shared variable
@@ -33,12 +31,9 @@ row	why
 01229160	thin row of 0x005E9E70: one definition of the shared variable
 01229170	thin row of 0x005EB3A0: one definition of the shared variable
 01229370	thin row of 0x006B3E60: one definition of the shared variable
-01229390	thin row of 0x006B42F0: one definition of the shared variable
-01229630	thin row of 0x0070D940: one definition of the shared variable
 01229dd0	thin row of 0x007E4D70: one definition of the shared variable
 01229de0	thin row of 0x007E5FF0: one definition of the shared variable
 01229e10	thin row of 0x007E7580: one definition of the shared variable
-01229fc0	thin row of 0x00839940: one definition of the shared variable
 0122a310	thin row of 0x00932B50: one definition of the shared variable
 0122a320	thin row of 0x00932B50: one definition of the shared variable
 0122a330	thin row of 0x00932B50: one definition of the shared variable
@@ -47,6 +42,4 @@ row	why
 0122a360	thin row of 0x00932B50: one definition of the shared variable
 0122a3c0	thin row of 0x009397E0: one definition of the shared variable
 0122a940	thin row of 0x009F0240: one definition of the shared variable
-0122ad60	thin row of 0x00B4AC10: one definition of the shared variable
-0122adb0	thin row of 0x00BDF100: one definition of the shared variable
 005eb3a0	full leaf line (home of a thin row)

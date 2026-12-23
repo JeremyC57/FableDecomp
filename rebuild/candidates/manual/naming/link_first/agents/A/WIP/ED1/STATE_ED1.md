@@ -126,3 +126,13 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - THIN_1: gen.py writes kit inputs (53 rows incl. 005eb3a0 leaf line); still: trial compile, README, build. GROUP_1/edit.py: six rows over shared headers, not compiled yet. E1_TABDTOR_1: late run log late_TAB.log, then README CHECKS and hand over.
 - 21:3x TABDTOR_1 split: gate refuses less-wrong tables; 58 rows stay (rebuild started), 10 in TABDTOR_2 (edits.patch, NOHOME_BOOK.tsv): need right names of 004d959d 0073b110 0073b120 007b7a70 004db03c 007710f0 008b8900 (B), 008f55f0 00923fd0 00924040 00924260 009242d0 (free, claim), group rows (GROUP_1).
 - main 21:4x: 12 rows claimed for me (005eb3a0 008f55f0 00812e20 00812eb0 00812f70 00813100 00813860 008138a0 00923fd0 00924040 00924260 009242d0). B is asked for the 7 slot rows. Order: TABDTOR_1, THIN_1, then TABDTOR_2 (names.py) + GROUP_1.
+- 21:5x RS6/rs6.py (pick/edit/kit): RS6 groups G001.. with their ready patches, only rows in no other list. CALLS_1 picked (73 rows of G001+G002; kit and HAND written), needs edit+trial+README.
+- CALLS_2 (G003,G004: 85 rows), CALLS_3 (G005-7: 90, 6 left) picked. G008-G012 wait for owner question 2, G013-16 for question 3 of RS6.
+- owner rule 21:41: USED differing copies must be fixed unless Fable.exe has that form. TABDTOR_1: used ??_G pointer-template copies in 004de700 (home 0048a4f0 30b, copy 28b), 008e8c50 00957210 009572a0 (home 004d6915 28b, copy 30b): try to cure, then rebuild.
+- 21:5x all four used copies cured (fixes.py, edits.patch); rebuild run_TAB3.log (ends with BUILDDONE), then remove the labels_kits file, post.sh, README CHECKS, hand over. The safety check refuses rm inside a bash -c script: keep removals out of it.
+- next after CALLS: DTOR_2 = RS5 'own destructors' of 24 Def/other rows (00454d9e .. 006e7630).
+- DTOR_2/edit.py ready (23 rows, RS3 F_CIVCountedPointeeBase texts + RS5 line), not compiled.
+- 22:05 E1_TABDTOR_1 handed over (58 rows, base 70cc95cc39). Next: THIN_1 trial + build.
+- 22:15 THIN_1: 53 EQUAL, HAND 12 lines, build started (run_THIN.log)
+- 22:25 THIN_1 = 44 rows (build run_THIN2.log), nine rows in THIN_2 (units need cures: NEQ copies; 009582d0 LowerBound const)
+- THIN_2 units: all five NEQ copies really differ (other flags/shape); postponed to the end of the list

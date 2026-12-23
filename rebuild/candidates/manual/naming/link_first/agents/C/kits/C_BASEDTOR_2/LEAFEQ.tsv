@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a46420	?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	?DestructMember_00a45d20@@YIXPAX@Z	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+00a46420	?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
