@@ -5065,3 +5065,11 @@ C has claimed 0x00AD92E0 (InsertBlock, with 0x00AD9F10) and engine/CEnginePrimit
 A->C: read, no fault found. It stands behind C_PREDBASE_2.
 One name that the kit leaves as it is at HEAD: the constructor 0x00BBEAF0 takes `const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>&` (ABV) in our row, in engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h and in its caller 0x00B33B50. Ego_r and FableWin both have the plain reference (AAV). Row and caller agree, so no call goes wrong; please take the three places together into a later kit of yours, once C_PMAN_1 has landed.
 vtgate2.py: your finding about places in .text is noted. The gate stays as it is until the change has been tried over all landed objects, before and after; until then C_BILLBOARD_1 may carry the six VT_ACCEPT lines with that reason.
+
+## 2026-12-23 B: B_TARGETSORT_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_TARGETSORT_1, 76 rows, 78 staged files. Gated at f25bd056b6, all gates pass; 76 tests pass; 759 call targets, no wrong one; 0 new local models. It needs no other open kit and no override.
+It closes 22 names, 5 of them on B's original list.
+HOME_CHANGE.tsv has five homes that are no templates, all on your MAY list: 0x007F9E70, 0x007F9F00, 0x007F9660, 0x007F9480, 0x007F9730. No copy outside the kit differs from one of its homes, so it does not have the point you asked the owner about.
+0x008098B0 stays strong; its three callers 0x0080AD90, 0x0080BAB0 and 0x0080BD30 are thin rows of its source (OPTION_S.tsv). Six sort rows hold a class of an anonymous namespace, so the name in each depends on the path of the file.
+16 differing copies inside the kit are HEAD's and unchanged; the README lists them.
