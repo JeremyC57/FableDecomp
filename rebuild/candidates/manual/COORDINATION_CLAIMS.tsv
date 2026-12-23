@@ -2938,3 +2938,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CAppearanceModifierGraphics.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of TransferBinaryIn
 2026-12-23	B	rebuild/include/engine/C3DGroup2.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of Resize
 2026-12-23	B	rebuild/include/engine/CEngineInternalPrimitiveSprite.h	naming	claimed	B_PRIMHANDLE_4: add-only opt-in FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
+2026-12-23	B	00bfaae0	naming	claimed	B_PRIMHOMES_1: ~CLocalDetailPrimitiveRepeatedMesh
