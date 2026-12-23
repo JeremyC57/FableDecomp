@@ -1,14 +1,17 @@
-// CBase_0099a2e0_Derived_00ba7f40::~CBase_0099a2e0_Derived_00ba7f40() -- releases the CCountedPointer member at +0x4 (count block destroy + delete at zero, fields nulled), then CBase_0099a2e0::~CBase_0099a2e0 by tail call
+// Leaf: ??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ
+// CBase_0099a2e0_Derived_00ba7f40::~CBase_0099a2e0_Derived_00ba7f40() -- releases the CCountedPointer member at +0x4 (count block destroy + delete at zero, fields nulled), then CBaseClass::~CBaseClass by tail call
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7F40, oracle length 60 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0x8] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0x8] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0x8] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi+0x4],0 ; mov dword ptr [esi+0x8],0 ; mov ecx,esi ; pop esi ; jmp CBase_0099a2e0::~CBase_0099a2e0
+// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0x8] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0x8] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0x8] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi+0x4],0 ; mov dword ptr [esi+0x8],0 ; mov ecx,esi ; pop esi ; jmp CBaseClass::~CBaseClass
 // Implicit/empty destructor: the CCountedPointer member at +0x4 is released inline (decrement
 // the block's count, at zero call its destroy function with the object in ecx and delete the
 // block through the flag-tested operator delete @ 0x00BFE9BC, then null both fields), and
 // the base class destructor @ 0x0099A2E0 runs by tail call. The manifest label is propagated.
 // One of 12 bodies of this shape.
+#include "engine/CBaseClass.h"
+
 struct SCountBlock {
     long m_references;                     // +0
     void (__fastcall* m_pfnDestroy)(void*);// +4
@@ -32,12 +35,7 @@ struct CCountedPointer {
     }
 };
 
-struct CBase_0099a2e0 {
-    unsigned char _body[0x4];
-    ~CBase_0099a2e0();                             // 0x0099A2E0
-};
-
-struct CBase_0099a2e0_Derived_00ba7f40 : CBase_0099a2e0 {
+struct __declspec(novtable) CBase_0099a2e0_Derived_00ba7f40 : CBaseClass {              // ~CBaseClass 0x0099A2E0
     CCountedPointer m_pointer;             // +0x4
     ~CBase_0099a2e0_Derived_00ba7f40();
 };

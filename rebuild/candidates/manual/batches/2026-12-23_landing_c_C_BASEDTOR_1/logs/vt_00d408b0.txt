@@ -1,0 +1,99 @@
+00d408b0.obj ??_7CBaseClassNative@@6B@ retail 01231710 slots 1 BAD notes 0
+  BOUND 01231710 from the landed bindings; stored by the instruction at 004371e2, 0099a2d2, 0099a2e0
+  BAD the type descriptor in front of 01231710 names CBaseClass@@
+  0 BAD 004371f0 ??_ECBaseClassNative@@UAEPAXI@Z want ??_ECBaseClass@@UAEPAXI@Z;??_GCBaseClass@@UAEPAXI@Z
+00d408b0.obj ??_7CIsThingConscious@NScript@@6B@ retail 012c2fe8 slots 3 OK notes 0
+  BOUND 012c2fe8 from the landed bindings; stored by the instruction at 00cddafb, 00cddb16, 00d408bf
+  2 OK 00cddb10 ??_ECIsThingConscious@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c2ff4 starts here, stored by the instruction at 00cddb26
+00d408b0.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 OK notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c3000 starts here, stored by the instruction at 00cddbd6
+00d408b0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d408b0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00d408b0.obj ??_7ScriptMethods@@6B@ retail 01238c8c slots 79 BAD notes 0
+  BOUND 01238c8c from the landed bindings; stored by the instruction at 004aa843, 004ab173, 004abe96
+  BAD the type descriptor in front of 01238c8c names CScriptThing@@
+  0 BAD 004ab170 ??_EScriptMethods@@UAEPAXI@Z want ??_ECScriptThing@@UAEPAXI@Z;??_GCScriptThing@@UAEPAXI@Z
+  1 BAD 004aa8b0 ?GetName@ScriptMethods@@UBEABVCCharString@@XZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?GetDefName@ScriptMethods@@UBE?AVCCharString@@XZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?GetDataString@ScriptMethods@@UBE?AVCCharString@@XZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?SetDataString@ScriptMethods@@UAEXABVCCharString@@@Z want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?GetFocalPos@ScriptMethods@@UBE?AVC3DVector@@XZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  6 BAD 004aa980 ?GetPos@ScriptMethods@@UBEABVC3DVector@@XZ want ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+  7 BAD 004aa9a0 ?GetHomePos@ScriptMethods@@UBE?AVC3DVector@@XZ want ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+  8 BAD 004aa9e0 ?GetCurrentMapName@ScriptMethods@@UBE?AVCCharString@@XZ want ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  9 BAD 004aaa10 ?GetHomeMapName@ScriptMethods@@UBE?AVCCharString@@XZ want ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  10 BAD 004aaa40 ?GetAngleXY@ScriptMethods@@UBEMXZ want ?GetAngleXY@CScriptThing@@UBEMXZ
+  11 BAD 004aaa60 ?GetPThing@ScriptMethods@@UBEPAUCThingNative@@XZ want ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  12 BAD 004aaa70 ?GetPThingUniqueID@ScriptMethods@@UBE_KXZ want ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+  13 BAD 004aaa90 ?GetCurrentStateGroupType@ScriptMethods@@UBEJXZ want ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  14 BAD 004aaaa0 ?GetCurrentScriptPriority@ScriptMethods@@UBEJXZ want ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+  15 BAD 004aaab0 ?IsSneaking@ScriptMethods@@UBE_NXZ want ?IsSneaking@CScriptThing@@UBE_NXZ
+  16 BAD 004aaac0 ?IsAwareOfHero@ScriptMethods@@UBE_NXZ want ?IsAwareOfHero@CScriptThing@@UBE_NXZ
+  17 BAD 004aaad0 ?MsgIsTriggeredBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  18 BAD 004aaaf0 ?MsgIsKilledBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  19 BAD 004abe60 ?MsgWhoKilledMe@ScriptMethods@@UBE?AU1@XZ want ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+  20 BAD 004aab10 ?MsgIsUsedBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  21 BAD 004aab30 ?MsgIsHitBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  22 BAD 004aab50 ?MsgIsHitByWithFlourish@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+  23 BAD 004aab70 ?MsgIsHitByWithDecapitate@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z
+  24 BAD 004aab90 ?MsgIsHitByWithWeapon@ScriptMethods@@UBE_NABVCCharString@@0@Z want ?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z
+  25 BAD 004aabb0 ?MsgIsHitByWithProjectileWeapon@ScriptMethods@@UBE_NABVCCharString@@AAM@Z want ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z
+  26 BAD 004abec0 ?MsgWhoHitMe@ScriptMethods@@UBE?AU1@XZ want ?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ
+  27 BAD 004aabd0 ?MsgIsTalkedToBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  28 BAD 004abf00 ?MsgWhoTalkedToMe@ScriptMethods@@UBE?AU1@XZ want ?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ
+  29 BAD 004aabf0 ?MsgExpressionPerformedTo@ScriptMethods@@UBE_NAAVCCharString@@@Z want ?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z
+  30 BAD 004abf40 ?MsgWhoExpressedToMe@ScriptMethods@@UBE?AU1@XZ want ?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ
+  31 BAD 004aac10 ?MsgHowLongWasExpressionPerformed@ScriptMethods@@UBEJXZ want ?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ
+  32 BAD 004aac20 ?MsgIsKnockedOutBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  33 BAD 004abf80 ?MsgWhoKnockedMeOut@ScriptMethods@@UBE?AU1@XZ want ?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ
+  34 BAD 004aac40 ?MsgReceivedMoney@ScriptMethods@@UBE_NAAJ@Z want ?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z
+  35 BAD 004aac60 ?MsgIsPresentedWithItem@ScriptMethods@@UBE_NAAVCCharString@@@Z want ?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z
+  36 BAD 004aac80 ?MsgReceivedInventoryItem@ScriptMethods@@UBE_NXZ want ?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ
+  37 BAD 004aaca0 ?MsgPerformedSpecialAbility@ScriptMethods@@UBE_NJ@Z want ?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z
+  38 BAD 004aacc0 ?MsgPerformedAnySpecialAbility@ScriptMethods@@UBE_NXZ want ?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ
+  39 BAD 004aace0 ?MsgPerformedAnyAggressiveSpecialAbility@ScriptMethods@@UBE_NXZ want ?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+  40 BAD 004aad00 ?MsgPerformedAnyNonAggressiveSpecialAbility@ScriptMethods@@UBE_NXZ want ?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+  41 BAD 004aad20 ?MsgIsHitBySpecialAbilityFrom@ScriptMethods@@UBE_NJABVCCharString@@@Z want ?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+  42 BAD 004aad40 ?MsgIsHitByAnySpecialAbilityFrom@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  43 BAD 004aad60 ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  44 BAD 004aad80 ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@ScriptMethods@@UBE_NABVCCharString@@@Z want ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  45 BAD 004aada0 ?MsgOpenedChest@ScriptMethods@@UBE_NXZ want ?MsgOpenedChest@CScriptThing@@UBE_NXZ
+  46 BAD 004aadc0 ?MsgHitEnemyWithMeleeWeapon@ScriptMethods@@UBE_NXZ want ?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ
+  47 BAD 004aade0 ?MsgHitFriendWithMeleeWeapon@ScriptMethods@@UBE_NXZ want ?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ
+  48 BAD 004aae00 ?MsgHitEnemyWithRangedWeapon@ScriptMethods@@UBE_NXZ want ?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ
+  49 BAD 004aae20 ?MsgHitFriendWithRangedWeapon@ScriptMethods@@UBE_NXZ want ?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ
+  50 BAD 004aae40 ?MsgHitEnemyWithBareHands@ScriptMethods@@UBE_NXZ want ?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ
+  51 BAD 004aae60 ?MsgHitFriendWithBareHands@ScriptMethods@@UBE_NXZ want ?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ
+  52 BAD 004aae80 ?MsgAttackedWithMeleeWeaponWithoutHittingAnything@ScriptMethods@@UBE_NXZ want ?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ
+  53 BAD 004aaea0 ?MsgAttackedWithBareHandsWithoutHittingAnything@ScriptMethods@@UBE_NXZ want ?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ
+  54 BAD 004aaec0 ?MsgTalkedToAnyone@ScriptMethods@@UBE_NXZ want ?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ
+  55 BAD 004aaee0 ?MsgGetThingsKilled@ScriptMethods@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z want ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+  56 BAD 004aaf00 ?MsgPerformedFlourish@ScriptMethods@@UBE_NXZ want ?MsgPerformedFlourish@CScriptThing@@UBE_NXZ
+  57 BAD 004aaf20 ?MsgPerformedSuccessfulFlourish@ScriptMethods@@UBE_NXZ want ?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ
+  58 BAD 004aaf40 ?MsgOnMoralityChanged@ScriptMethods@@UBE_NAAJ@Z want ?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z
+  59 BAD 004aaf60 ?MsgOnCutSceneAnimEvent@ScriptMethods@@UBE_NAAVCCharString@@@Z want ?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z
+  60 BAD 004aaf80 ?MsgIsKicked@ScriptMethods@@UBE_NXZ want ?MsgIsKicked@CScriptThing@@UBE_NXZ
+  61 BAD 004aafa0 ?IsUnconscious@ScriptMethods@@UBE_NXZ want ?IsUnconscious@CScriptThing@@UBE_NXZ
+  62 BAD 004aafc0 ?IsUsable@ScriptMethods@@UBE_NXZ want ?IsUsable@CScriptThing@@UBE_NXZ
+  63 BAD 004aafe0 ?IsBeingCarriedBy@ScriptMethods@@UBE_NABVCCharString@@@Z want ?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  64 BAD 004ab000 ?IsOpenDoor@ScriptMethods@@UBE_NXZ want ?IsOpenDoor@CScriptThing@@UBE_NXZ
+  65 BAD 004ab020 ?IsSummonedCreature@ScriptMethods@@UBE_NXZ want ?IsSummonedCreature@CScriptThing@@UBE_NXZ
+  66 BAD 004ab040 ?SetAsUsable@ScriptMethods@@UAEX_N@Z want ?SetAsUsable@CScriptThing@@UAEX_N@Z
+  67 BAD 004ab060 ?SetFriendsWithEverythingFlag@ScriptMethods@@UAEX_N@Z want ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z
+  68 BAD 004ab080 ?GetActivationTriggerStatus@ScriptMethods@@UBE_NXZ want ?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ
+  69 BAD 004ab0a0 ?SetActivationTriggerStatus@ScriptMethods@@UAEX_N@Z want ?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z
+  70 BAD 004ab0c0 ?SetToKillOnLevelUnload@ScriptMethods@@UAEX_N@Z want ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+  71 BAD 004ab0e0 ?UpdateThingAttachment@ScriptMethods@@UAEXXZ want ?UpdateThingAttachment@CScriptThing@@UAEXXZ
+  72 BAD 004ab0f0 ?IncrementScriptCounter@ScriptMethods@@UAEXXZ want ?IncrementScriptCounter@CScriptThing@@UAEXXZ
+  73 BAD 004ab100 ?DecrementScriptCounter@ScriptMethods@@UAEXXZ want ?DecrementScriptCounter@CScriptThing@@UAEXXZ
+  74 BAD 004ab110 ?GetScriptCounter@ScriptMethods@@UAEJXZ want ?GetScriptCounter@CScriptThing@@UAEJXZ
+  75 BAD 004ab130 ?IsAlive@ScriptMethods@@UBE_NXZ want ?IsAlive@CScriptThing@@UBE_NXZ
+  76 BAD 004aa890 ?IsDead@ScriptMethods@@UBE_NXZ want ?IsDead@CScriptThing@@UBE_NXZ
+  77 BAD 004ab150 ?IsNull@ScriptMethods@@UBE_NXZ want ?IsNull@CScriptThing@@UBE_NXZ
+  78 BAD 004aa8a0 ?IsEqualTo@ScriptMethods@@UBE_NABU1@@Z want ?IsEqualTo@CScriptThing@@MBE_NABV1@@Z
+GATE2 BAD

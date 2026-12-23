@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+?NewScriptFrame@GameCalls@@QBEXXZ
+?RemoveThing@GameCalls@@QBEXABVCScriptThing@@_N1@Z
+?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z

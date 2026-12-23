@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00aab9a0   WARN SHARED_HEADER_AVAILABLE CASoundEmitter (engine/CASoundEmitter.h)
+00aab9a0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z (catalog CASoundEmitter::`scalar_deleting_destructor'; names another function)
+00aab9a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00e11bb0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00e11bb0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e11bb0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e11bb0   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00aab9a0 RELOCATION_MATCH CASoundEmitter::?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z
+  00e11bb0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CQueenHornet::?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ba7f40   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00ba7f40   WARN STANDIN_LEAF ??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ (catalog _unattributed::~CBase_0099a2e0_Derived_00ba7f40; address-only name)
+00ba7f40   RELOCATION_MATCH PASS   ~CBase_0099a2e0_Derived_00ba7f40
+00e4a060   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00e4a060   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e4a060   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e4a060   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e4a060   WARN RELOC_NAME: ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00e4a060   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00ba7f40 RELOCATION_MATCH _unattributed::??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ
+  00e4a060 RELOCATION_MATCH NScript::CV_BanditTollScript::CReluctantTrader::?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d408b0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d408b0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00d408b0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00d408b0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d408b0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d408b0   WARN RELOC_NAME: ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00d408b0   WARN RELOC_NAME: ??1ScriptThingCopy@@QAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00d408b0   RELOCATION_MATCH PASS   Main
+00ec46b0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00ec46b0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ec46b0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ec46b0   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec46b0   WARN RELOC_NAME: ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00ec46b0   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00d408b0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSpeedFriend::?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00ec46b0 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::CRTFE_Sparrow::?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ

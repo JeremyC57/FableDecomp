@@ -1,8 +1,10 @@
+// Leaf: ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z
 // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CActionEventCameraShake { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+#include "engine/CBaseClass.h"
+struct CActionEventCameraShake : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
 void __cdecl operator delete(void* p);
 void* CActionEventCameraShake::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
+    CBaseClass::~CBaseClass();             // 0x0099A2E0
     if (flags & 1) ::operator delete(this);
     return this;
 }
