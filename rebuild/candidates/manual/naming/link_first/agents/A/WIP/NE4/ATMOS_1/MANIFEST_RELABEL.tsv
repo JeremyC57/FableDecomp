@@ -1,0 +1,58 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c147b0	LHA::CMixerConfiguration	`scalar deleting destructor'	ScalarDeletingDestructor	CVtable_012b2828
+00c14ad0	PKCDeferredBank	DeleteBankChannels	ReleaseTarget	CEntryOwner_00c14ad0
+00c15160	PKCTRList<CSoundAtmos>	~PKCTRList	SetMemberConst_00c15160	_global
+00c151e0	PKCTRList<CSoundAtmosChannel>	Remove	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c15220	PKCTRList<CSoundAtmosChannel>	GetFirst	GetFirst	PKCTRList<CEvent>
+00c15230	PKCTRList<CSoundAtmosChannel>	GetLast	GetLast	PKCTRList<CEvent>
+00c15240	PKCTRList<CSoundAtmosChannel>	GetItemByIndex	GetItemByIndex	PKCTRList<CEvent>
+00c15250	PKCTRList<CSoundAtmosChannel>	Reserve	Reserve	PKCTRList<CEvent>
+00c15260	PKCTRList<CSoundAtmosChannel>	GetCount	GetCount	PKCTRList<CEvent>
+00c15290	PKCTRList<CSoundAtmos>	PKCTRList	PKCTRList<CEventScript>::PKCTRList	PKCTRList<CEventScript>
+00c152b0	PKCTRList<CSoundAtmos>	MorphToArray	sub_00c152b0	_global
+00c152c0	PKCTRList<CSoundAtmos>	MorphToTree	sub_00c152c0	_global
+00c152d0	PKCTRList<CSoundAtmos>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c152f0	PKCTRList<CSoundAtmos>	Remove	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c15310	PKCTRList<CSoundAtmos>	Add	vfunc_9	CVtable_012b2888
+00c15330	PKCTRList<CSoundAtmos>	GetFirst	GetFirst	PKCTRList<CEventScript>
+00c15340	PKCTRList<CSoundAtmos>	GetLast	GetLast	PKCTRList<CEventScript>
+00c15350	PKCTRList<CSoundAtmos>	GetItemByIndex	GetItemByIndex	PKCTRList<CEventScript>
+00c15360	PKCTRList<CSoundAtmos>	Reserve	Reserve	PKCTRList<CEventScript>
+00c15370	PKCTRList<CSoundAtmos>	GetCount	GetCount	PKCTRList<CEventScript>
+00c15380	PKCTRList<CSoundAtmos>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2888
+00c153a0	PKCTRList<CSoundAtmosChannel>	ForEach	Call_00c153a0	_unattributed
+00c153f0	PKCTRItemAdapter<CSoundAtmosChannel>	~PKCTRItemAdapter	SetMemberConst_00c153f0	_global
+00c15400	PKCTRItemAdapter<CSoundAtmosChannel>	Visit	sub_00c15400	_global
+00c15420	PKCTRItemAdapter<CSoundAtmosChannel>	`scalar deleting destructor'	Slot17_ScalarDeletingDestructor	CVtable_012b2888
+00c15450	PKCTRList<CSoundAtmos>	ForEach	Call_00c15450	_unattributed
+00c154a0	PKCTRItemAdapter<CSoundAtmos>	~PKCTRItemAdapter	SetMemberConst_00c154a0	_global
+00c154b0	PKCTRItemAdapter<CSoundAtmos>	Visit	sub_00c154b0	_global
+00c154d0	PKCTRItemAdapter<CSoundAtmos>	`scalar deleting destructor'	Slot19_ScalarDeletingDestructor	CVtable_012b2888
+00c15540	CSoundAtmosBankChannelList	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c15540	_unattributed
+00c2c590	CFlagOverride	SetGainFaderSend	GetLeafDataFromWindow_00c2c590	_unattributed
+00c2c600	CFlagOverride	SetPitchFaderSend	GetLeafDataFromWindow_00c2c600	_unattributed
+00c2c6e0	CFlagOverride	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b4630
+00c2c700	LHA::CAtmos	~CAtmos	~CScriptRoot	CScriptRoot
+00c2c710	LHA::CAtmos	`scalar deleting destructor'	ScalarDeletingDestructor	CVtable_012b463c
+00c2c730	CSoundAtmos	GetMixerConfiguration	sub_00c2c730	_global
+00c2c750	CSoundAtmos	DeleteMe	Register_00c2c750	_unattributed
+00c2c7e0	CSoundAtmos	NewChannel	CreateParryBlockEvent	_global
+00c2c8f0	CSoundAtmos	DeleteChannel	Combat_HandleBlockParryEvent	_global
+00c2c970	CSoundAtmos	GetChannelCount	Query_00c2c970	_unattributed
+00c2c9d0	CSoundAtmos	GetChannel	Query_00c2c9d0	_unattributed
+00c2ca40	CSoundAtmos	AddToMapSystem	CreateParryBlockEventWithParams	_global
+00c2cad0	CSoundAtmos	Play	GetMeshesUsed	CTCGraphicAppearanceAnimatedMesh
+00c2cbd0	CSoundAtmos	CSoundAtmos	CQ_GuildTrainingPreMeleeScript_Initialize	_global
+00c2cc60	CSoundAtmos	~CSoundAtmos	~CEventScript	CEventScript
+00c2cd90	PKCTRList<CSoundAtmosChannel>	~PKCTRList	~PKCTRList	PKCTRList<CEvent>
+00c2cdc0	CSoundAtmosChannelList	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c2cdc0	_unattributed
+00c2cfe0	CSoundAtmosChannelList	CSoundAtmosChannelList	CVtable_012b46b8	CVtable_012b46b8
+00c2d030	CSoundAtmosChannelList	~CSoundAtmosChannelList	~CEventContainer	CEventContainer
+00c2d080	CSoundAtmosChannelList	`scalar deleting destructor'	`scalar deleting destructor'	CEventContainer
+00c2d0a0	CSoundAtmos	`scalar deleting destructor'	`scalar deleting destructor'	CEventScript
+00c38400	CSoundAtmosChannel	GetMixerConfiguration	sub_00c38400	_global
+00c38410	CSoundAtmosChannel	DeleteMe	Register_00c38410	_unattributed
+00c38470	CSoundAtmosChannel	~CSoundAtmosChannel	~CConstraintRepeat_00c38470	_unattributed
+00c38570	CSoundAtmosChannel	CSoundAtmosChannel	CConstraintRepeat_00c38470	CConstraintRepeat_00c38470
+00c38600	CSoundAtmosChannel	SetGain	SelectNextEntryByName	CGuiControlTree
+00c38680	CSoundAtmosChannel	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b53b0

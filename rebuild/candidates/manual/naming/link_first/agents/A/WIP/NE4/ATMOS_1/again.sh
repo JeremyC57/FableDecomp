@@ -1,0 +1,2 @@
+# again.sh : tree $L/atT back to its first state ($L/atO holds the kit's files as they were), then edit.py
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; cp -r $L/atO/. $L/atT/; cp $KEEP/ATMOS_1/new/LHA_CAtmos.h $L/atT/rebuild/include/engine/; cp $KEEP/ATMOS_1/new/CSoundAtmos.h $L/atT/rebuild/include/libpk/; cd $L/atT; python3 $KEEP/ATMOS_1/edit.py

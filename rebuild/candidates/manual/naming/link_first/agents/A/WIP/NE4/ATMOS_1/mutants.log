@@ -1,0 +1,111 @@
+ok  00c2c590 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c600 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c750 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c7e0 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c8f0 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c970 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c9d0 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2ca40 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2cad0 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c38410 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c38600 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c2c590 '&m_gainValue, &m_gainMask' -> '&m_gainMask, &m_gainValue' | fails
+ok  00c2c590 'fader, on' -> 'fader, !on' | fails
+ok  00c2c590 '&m_gainValue, &m_gainMask' -> '&m_pitchValue, &m_pitchMask' | fails
+ok  00c2c600 '&m_pitchValue, &m_pitchMask' -> '&m_pitchMask, &m_pitchValue' | fails
+ok  00c2c600 'fader, on' -> 'fader, true' | fails
+ok  00c2c6b0 'm_gainValue(0)' -> 'm_gainValue(1)' | fails
+ok  00c2c6b0 'm_pitchMask(0), ' -> '' | fails
+ok  00c2c6b0 '{\n}' -> '{\n    (&m_gainValue)[1] = 0;\n}' | fails
+ok  00c147d0 '    virtual ~CMixerConfiguration() {}' -> '    virtual ~CMixerConfiguration() { ((long*)this)' | fails
+ok  00c147b0 '    virtual ~CMixerConfiguration() {}' -> '    virtual ~CMixerConfiguration() { operator dele' | fails
+ok  00c2c6e0 '    virtual ~CMixerConfiguration() {}' -> '    virtual ~CMixerConfiguration() { operator dele' | fails
+ok  00c2c700 '    virtual ~CAtmos() { }' -> '    virtual ~CAtmos() { ((long*)this)[2] = 0; }' | fails
+ok  00c2c710 '    virtual ~CAtmos() { }' -> '    virtual ~CAtmos() { operator delete(this); }' | fails
+ok  00c2c730 '&m_mixer' -> '(CFlagOverride*)&m_channels' | fails
+ok  00c38400 '&m_mixer' -> '(CFlagOverride*)&m_gain' | fails
+ok  00c2c750 'DeleteAtmos(this)' -> 'DeleteAtmos(0)' | fails
+ok  00c2c750 '    m_pSystem->DeleteAtmos(this);\n' -> '' | fails
+ok  00c2c7e0 '    if (!host)\n        return 0;\n' -> '' | fails
+ok  00c2c7e0 '    if (!group)\n        return 0;\n' -> '' | fails
+ok  00c2c7e0 '(this, group, gain)' -> '(this, group, 0.0f)' | fails
+ok  00c2c7e0 '(this, group, gain)' -> '(0, group, gain)' | fails
+ok  00c2c7e0 'FindGroup(number)' -> 'FindGroup(0)' | fails
+ok  00c2c7e0 'm_pResources)->Register' -> 'm_pInstances)->Register' | fails
+ok  00c2c7e0 '    return channel;' -> '    return 0;' | fails
+ok  00c2c8f0 '    delete channel;\n' -> '' | fails
+ok  00c2c8f0 'm_pResources)->Handle' -> 'm_pInstances)->Handle' | fails
+ok  00c2c8f0 'm_pInstances)->Handle(reinterpret_cast<CEvent_00c2' -> 'm_pInstances)->Handle(0)' | fails
+ok  00c2c970 'm_channels.GetCount()' -> 'm_pSystem->m_channels.GetCount()' | fails
+ok  00c2c970 'return m_channels.GetCount()' -> 'return m_channels.GetCount() + 1' | fails
+ok  00c2c9d0 '(index)' -> '(index + 1)' | fails
+ok  00c2c9d0 'GetItemByIndex(index)' -> 'GetFirst()' | fails
+ok  00c2ca40 'id, e, a, b, c, d' -> 'id, a, b, c, d, e' | fails
+ok  00c2ca40 'Create(this' -> 'Create(0' | fails
+BAD 00c2ca40 '    return static_cast' -> '    static_cast' | DOES NOT COMPILE z:\tmp\claude-0\-home-user-fabledecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\lanes\ne4\mut\tmphjve5t10\t.cpp(21) : error C4716: 'CSoundAtmos::AddToMapSystem' : must return a value 
+ok  00c2cad0 'm_nextId++' -> 'm_nextId' | fails
+ok  00c2cad0 'm_nextId++' -> 'm_nextId + 0; ++m_pSystem->m_pSoundSystem->EventMa' | fails
+ok  00c2cad0 '&local, a, b' -> '&local, b, a' | fails
+ok  00c2cad0 '&local, a, b' -> '&position, a, b' | fails
+ok  00c2cbd0 '    m_pSystem->m_atmospheres.Add(this);\n' -> '' | fails
+ok  00c2cbd0 'm_channels(0)' -> 'm_channels((PKCTRAllocator*)system)' | fails
+ok  00c2cbd0 'm_pSystem(system)' -> 'm_pSystem(0)' | fails
+ok  00c2cbd0 'm_atmospheres.Add(this)' -> 'm_atmospheres.Add(0)' | fails
+ok  00c2cc60 '    m_pSystem->m_atmospheres.Remove(this);\n' -> '' | fails
+ok  00c2cc60 'while (' -> 'if (' | fails
+ok  00c2cc60 '        DeleteChannel(channel);' -> '        m_channels.Remove(channel);' | fails
+ok  00c2cdc0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails
+ok  00c2cdc0 '        Add(item);\n' -> '' | fails
+ok  00c2cdc0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n ' | fails
+ok  00c15540 'source->GetCount() + m_pImpl->GetCount()' -> 'm_pImpl->GetCount()' | fails
+ok  00c15540 '        Add(item);\n' -> '' | fails
+ok  00c2cfe0 '(&m_tree), m_tree(allocator) { }' -> '(&m_tree), m_tree(0) { }' | fails
+ok  00c2cfe0 '(&m_tree), m_tree(allocator) { }' -> '(0), m_tree(allocator) { }' | fails
+ok  00c2d030 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { m_tree.~PK' | fails
+ok  00c2d030 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { operator d' | fails
+ok  00c2d080 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { operator d' | fails
+ok  00c2cd90 '    virtual ~CTypedListBase() { }' -> '    virtual ~CTypedListBase() { ((long*)this)[2] =' | fails
+ok  00c14ad0 'channel = m_channels.FindBankChannel(bank))' -> 'channel = 0)' | fails
+ok  00c14ad0 'channel->m_pAtmos->DeleteChannel(channel)' -> 'm_atmospheres.GetFirst()->DeleteChannel(channel)' | fails (runs on)
+ok  00c14ad0 'FindBankChannel(bank); channel;' -> 'GetFirst(); channel;' | fails
+ok  00c38410 'DeleteChannel(this)' -> 'DeleteChannel(0)' | fails
+ok  00c38600 'gain, 0.0f, time' -> 'gain, time, 0.0f' | fails
+ok  00c38600 'gain, 0.0f, time' -> 'time, 0.0f, gain' | fails
+ok  00c38470 '    m_pAtmos->m_pSystem->m_channels.Remove(this);\n' -> '' | fails
+ok  00c38470 '    m_pAtmos->m_channels.Remove(this);\n' -> '' | fails
+ok  00c38570 '    m_gain.SetImmediate(gain);\n' -> '' | fails
+ok  00c38570 '    m_pAtmos->m_channels.Add(this);\n' -> '' | fails
+ok  00c38570 '    m_pAtmos->m_pSystem->m_channels.Add(this);\n' -> '' | fails
+ok  00c38570 'm_pGroup(group)' -> 'm_pGroup(0)' | fails
+ok  00c2d0a0 'CSoundAtmos::~CSoundAtmos() { Log("~atmos"); }' -> 'CSoundAtmos::~CSoundAtmos() { Log("~atmos"); opera' | fails
+ok  00c38680 'CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~' -> 'CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~' | fails
+ok  00c152b0 'MorphToArray(this)' -> 'MorphToTree(this)' | fails
+ok  00c152c0 'MorphToTree(this)' -> 'MorphToArray(this)' | fails
+ok  00c152d0 'Find(this, item)' -> 'FindByKey(this, item)' | fails
+ok  00c152f0 'Remove(this, item)' -> 'Remove(item, this)' | fails
+ok  00c15310 'Add(this, item)' -> 'Remove(this, item)' | fails
+ok  00c15330 'GetFirst())' -> 'GetLast())' | fails
+ok  00c15340 'GetLast())' -> 'GetFirst())' | fails
+ok  00c15350 '(index)' -> '(-index)' | fails
+ok  00c15360 'Reserve(count)' -> 'Reserve(0)' | fails
+ok  00c15370 'return m_pImpl->GetCount()' -> 'return 0' | fails
+ok  00c151e0 'Remove(this, item)' -> 'Remove(item, this)' | fails
+ok  00c15220 'GetFirst())' -> 'GetLast())' | fails
+ok  00c15230 'GetLast())' -> 'GetFirst())' | fails
+ok  00c15240 '(index)' -> '(-index)' | fails
+ok  00c15250 'Reserve(count)' -> 'Reserve(0)' | fails
+ok  00c15260 'return m_pImpl->GetCount()' -> 'return 0' | fails
+ok  00c154b0 '*static_cast<T**>(item)' -> 'static_cast<T*>(item)' | fails
+ok  00c15400 '*static_cast<T**>(item)' -> 'static_cast<T*>(item)' | fails
+ok  00c15450 'm_pImpl->ForEach(&parameter)' -> 'm_pImpl->ForEach(visitor)' | fails
+ok  00c15450 '    m_pImpl->ForEach(&parameter);\n' -> '' | fails
+ok  00c153a0 'm_pImpl->ForEach(&parameter)' -> 'm_pImpl->ForEach(visitor)' | fails
+ok  00c153a0 '    m_pImpl->ForEach(&parameter);\n' -> '' | fails
+ok  00c154a0 '    virtual ~PKCTRItemAdapter() { }' -> '    virtual ~PKCTRItemAdapter() { operator delete(' | fails
+ok  00c153f0 '    virtual ~PKCTRItemAdapter() { }' -> '    virtual ~PKCTRItemAdapter() { operator delete(' | fails
+ok  00c154d0 '    virtual ~PKCTRItemAdapter() { }' -> '    virtual ~PKCTRItemAdapter() { operator delete(' | fails
+ok  00c15420 '    virtual ~PKCTRItemAdapter() { }' -> '    virtual ~PKCTRItemAdapter() { operator delete(' | fails
+ok  00c15290 'explicit PKCTRList(PKCContainer_00c17b70* impl) : ' -> 'explicit PKCTRList(PKCContainer_00c17b70* impl) : ' | fails
+ok  00c15160 'PKCTRList<T>::~PKCTRList()\n{\n' -> 'PKCTRList<T>::~PKCTRList()\n{\n    m_pImpl = 0;\n' | fails
+ok  00c15380 '{ ++g_nBase; }' -> '{ ++g_nBase; operator delete(this); }' | fails
+110 wrong bodies; 1 not caught; rows without one: []

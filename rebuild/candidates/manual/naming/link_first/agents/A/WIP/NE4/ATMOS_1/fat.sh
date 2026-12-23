@@ -1,0 +1,3 @@
+# fb.sh ADDR... : like fa.sh for the tree $L/atT; objects $L/fat/ADDR.n.obj, log $L/fat.log
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; export WINEPREFIX=$S/wine/prefix2; A=$L/atT; T=$W/tools/decomp_pipeline/linux_lane/lane_tools; mkdir -p $L/fat; cd $A; : > $L/fat.log
+for a in "$@"; do f=$(ls rebuild/src/compiled/*/*/*_$a.cpp); s=$(grep -m1 "^// Leaf:" $f | awk '{print $3}'); g=$(cat $L/fat/$a.flags 2>/dev/null || (cd $W; python3 $L/fl.py $a)); echo "## $a $s [$g]"; FABLE_ROOT=$A timeout 90 python3 -I $T/c32x/fx/cc.py $f $L/fat/$a.n.obj $g 2>&1 | grep -v "^rc=0" | head -8; python3 $KEEP/dcmp.py $L/fat/$a.n.obj "$s" $a; done >> $L/fat.log 2>&1; echo "## END" >> $L/fat.log
