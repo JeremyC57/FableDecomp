@@ -1,0 +1,7 @@
+CCombatAbilityBlockingData.h
+CFadeInFadeOutBase.h
+CFloatPair.h
+CParentDefClassBase.h
+CPlayerGui.h
+CThingBaseDef.h
+PKCThread.h

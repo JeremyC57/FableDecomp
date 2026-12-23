@@ -1,0 +1,4 @@
+CScriptedMapBrush.h
+CTCDParticleEmitter.h
+CTCWillLightning.h
+CThingPlayerCreature.h

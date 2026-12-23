@@ -1,0 +1,1211 @@
+--- a/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd160.cpp
++++ b/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd160.cpp
+@@ -13,6 +13,7 @@
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44;
+ //   its ctor is inline (wave 7): this row is the explicit instantiation of it, the five retail copies 0x00CDD160..0x00CDD220).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript { class CQ_SunnyvaleMasterData; }
+ template CLevelScriptBase<NScript::CQ_SunnyvaleMasterData >::CLevelScriptBase(CScriptDataBase*, CGameScriptInterfaceBase&);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterScript_CQSunnyvaleMasterScript_00cdd330.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterScript_CQSunnyvaleMasterScript_00cdd330.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_CGlobalTeleportToHeroGuildScript_00cdd5b0.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_CGlobalTeleportToHeroGuildScript_00cdd5b0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CGlobal_TeleportToHeroGuildScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptMainScript_CPersonalScriptMainScript_00cddbc0.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptMainScript_CPersonalScriptMainScript_00cddbc0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CPersonalScriptMainScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScript_CPersonalScriptGlobalThingsScript_00cde350.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScript_CPersonalScriptGlobalThingsScript_00cde350.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CPersonalScript_GlobalThingsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
+@@ -8,6 +8,7 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+ namespace NScript {
+--- a/rebuild/src/compiled/00/ce/NScriptCGameflowAssistanceScript_CGameflowAssistanceScript_00cef9d0.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCGameflowAssistanceScript_CGameflowAssistanceScript_00cef9d0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CGameflowAssistanceScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_CQArenaHoldingScriptScript_00cf06a0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_CQArenaHoldingScriptScript_00cf06a0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_ArenaHoldingScriptScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cf9350.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cf9350.cpp
+@@ -15,6 +15,7 @@
+ //   size 0x1D0 (Alloc).
+ // Shape: STLport 4.6 _Rb_tree_base/_Rb_tree/_M_empty_initialize and _Vector_base text; engine/CLevelScriptBase.h inline ctor.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ #include "engine/CTimer.h"
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_CQBanditCampScript_00d006a0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_CQBanditCampScript_00d006a0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_BanditCampScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_BanditCampScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BanditCampScript();    // ??1CQ_BanditCampScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x50 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x50)
+ };
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_BanditCampBossBattleScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BanditCampBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BanditCampBossBattleScript();    // ??1CQ_BanditCampBossBattleScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x70 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x70)
+ };
+--- a/rebuild/src/compiled/00/d1/NScriptCQBanditCampHoldingScriptScript_CQBanditCampHoldingScriptScript_00d12980.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBanditCampHoldingScriptScript_CQBanditCampHoldingScriptScript_00d12980.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_BanditCampHoldingScriptScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d1/NScriptCQBanditCampHoldingScriptScript_OnPersist_00d12c20.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBanditCampHoldingScriptScript_OnPersist_00d12c20.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_BanditCampHoldingScriptScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00d12c20::PersistTransfer_PathReached_00d12c20(CPersistContext* context) -- persists the "PathReached" flag at +0x48 Retail: Fable.exe (TLC, VC7.1) function @ 0x00D12C20, oracle length 33 bytes. (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00D12980 (rebuild/src/compiled/00/d1/NScriptCQBanditCampHoldingScriptScript_CQBanditCampHoldingScriptScript_00d12980.cpp); the PDB OnPersist declaration added; its bool PathReached; members PathReached +0x48 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase {
+ public:
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScript_CQBreakSiegeScript_00d1cc10.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScript_CQBreakSiegeScript_00d1cc10.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_BreakSiegeScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_BreakSiegeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BreakSiegeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BreakSiegeScript();    // ??1CQ_BreakSiegeScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x5c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x5C)
+ };
+--- a/rebuild/src/compiled/00/d2/NScriptCQBowerstoneTownLifeIntroScript_CQBowerstoneTownLifeIntroScript_00d23ce0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBowerstoneTownLifeIntroScript_CQBowerstoneTownLifeIntroScript_00d23ce0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_BowerstoneTownLifeIntroScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_CQEndGameScript_00d27370.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameScript_CQEndGameScript_00d27370.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_EndGameScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScript_CQGuildTrainingScript_00d3b390.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScript_CQGuildTrainingScript_00d3b390.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
+@@ -16,6 +16,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_CQGuildTrainingDepartureScript_00d50680.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingDepartureScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_CQGuildTrainingPreMeleeScript_00d51420.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingPreMeleeScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingMeleeScript_CQGuildTrainingMeleeScript_00d55d70.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingMeleeScript_CQGuildTrainingMeleeScript_00d55d70.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingMeleeScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScript_CQGuildTrainingSkillScript_00d5aa50.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScript_CQGuildTrainingSkillScript_00d5aa50.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingSkillScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_CQGuildTrainingWillScript_00d5dc50.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_CQGuildTrainingWillScript_00d5dc50.cpp
+@@ -10,6 +10,7 @@
+ class CGameScriptInterfaceBase;
+ class CPersistContext;
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ #include "engine/CLevelScriptBase.h"
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_OnPersist_00d5e070.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_OnPersist_00d5e070.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_GuildTrainingWillScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00d5e070::PersistTransfer2_00d5e070(CPersistContext* context) -- persists the "TestFinished" and "BanditsDefeated" byte flags at +0x5c/+0x5d Retail: Fable.exe (TLC, VC7.1) function @ 0x00D5E070, oracle le... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00D5DC50 (rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_CQGuildTrainingWillScript_00d5dc50.cpp); its bool TestFinished, bool BanditsDefeated. CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWillScript_Alloc_00d61bb0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWillScript_Alloc_00d61bb0.cpp
+@@ -10,6 +10,7 @@
+ class CGameScriptInterfaceBase;
+ class CPersistContext;
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ #include "engine/CLevelScriptBase.h"
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_CQGuildTrainingWoodsDepartureScript_00d61c30.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_CQGuildTrainingWoodsDepartureScript_00d61c30.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingWoodsDepartureScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_CQGuildTrainingWoodsMeleeScript_00d66530.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_CQGuildTrainingWoodsMeleeScript_00d66530.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingWoodsMeleeScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScript_CQGuildTrainingWoodsWillScript_00d677a0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScript_CQGuildTrainingWoodsWillScript_00d677a0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_GuildTrainingWoodsWillScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScript_CQHeroSoulsScript_00d784d0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScript_CQHeroSoulsScript_00d784d0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_HeroSoulsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsArenaScript_Alloc_00d80ba0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsArenaScript_Alloc_00d80ba0.cpp
+@@ -16,6 +16,7 @@
+ #define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "rebuild_abi.h"
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Alloc_00d89cf0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Alloc_00d89cf0.cpp
+@@ -16,6 +16,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_CQHerosOldHouseScript_00d89d70.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScript_CQHerosOldHouseScript_00d89d70.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_HerosOldHouseScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScript_CQHobbeCaveScript_00d8d600.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScript_CQHobbeCaveScript_00d8d600.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
+@@ -16,6 +16,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dcc040.cpp
+@@ -21,6 +21,7 @@
+ // CGameScriptInterfaceBase / CGameScriptInterface are the retail script interface from the shared headers
+ //   (FABLE_RETAIL_NSCRIPT opt-in: CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_CQOrchardFarmRaidEvilScript_00dd1fe0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_OrchardFarmRaidEvilScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidGoodScript_CQOrchardFarmRaidGoodScript_00dd2360.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidGoodScript_CQOrchardFarmRaidGoodScript_00dd2360.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_OrchardFarmRaidGoodScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_CQPrisonEscapeRescueMotherScript_00dd26e0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_CQPrisonEscapeRescueMotherScript_00dd26e0.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
+@@ -13,6 +13,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_CQPrisonRaceScript_00ddad30.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_CQPrisonRaceScript_00ddad30.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_PrisonRaceScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp
+@@ -15,6 +15,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_PrisonRaceScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_OnPersist_00dddcd0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_OnPersist_00dddcd0.cpp
+@@ -8,6 +8,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimChiefsHouseScript_CQRansomVictimChiefsHouseScript_00debe10.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimChiefsHouseScript_CQRansomVictimChiefsHouseScript_00debe10.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_RansomVictimChiefsHouseScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_CQSummoningTheShipScript_00df11f0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_CQSummoningTheShipScript_00df11f0.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
+@@ -16,6 +16,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_TentacleKrakenBossFightScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00df4210::PersistTransfer_KrakenAutoSaveCheckPoint_00df4210(CPersistContext* context) -- persists the "KrakenAutoSaveCheckPoint" flag at +0x4a Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF4210, oracle ... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00DF40F0 (rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp); the PDB OnPersist declaration added; its bool KrakenAutoSaveCheckPoint; members KrakenAutoSaveCheckPoint +0x4a added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
+@@ -13,6 +13,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictGoodScript_CQTraderConflictGoodScript_00dfa0b0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictGoodScript_CQTraderConflictGoodScript_00dfa0b0.cpp
+@@ -11,6 +11,7 @@
+ #else
+ typedef unsigned __int64 RetailUID;
+ #endif
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+ class CCPPointerInfo;
+@@ -37,7 +38,7 @@
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+ //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+ #include "engine/CTimer.h"
+-namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game);virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
++namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game);virtual void RegisterMain();virtual void Main();virtual void Init();static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+ CQ_TraderConflictGoodScript::CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}
+ }
+ #ifdef _MSC_VER
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderConflictGoodScript_Alloc_00e00610.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderConflictGoodScript_Alloc_00e00610.cpp
+@@ -11,6 +11,7 @@
+ #else
+ typedef unsigned __int64 RetailUID;
+ #endif
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+ class CCPPointerInfo;
+@@ -37,7 +38,7 @@
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+ //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+ #include "engine/CTimer.h"
+-namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
++namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+ CScriptBase* __fastcall CQ_TraderConflictGoodScript::Alloc(CScriptDataBase* data,CGameScriptInterfaceBase& game){return new CQ_TraderConflictGoodScript(data,game);}
+ }
+ #ifdef _MSC_VER
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_Alloc_00e0af60.cpp
+@@ -13,6 +13,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_Alloc_00e0e760.cpp
+@@ -11,6 +11,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterface* g_pGameScriptInterface;    // 0x0143E8F8
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_CQWaspBossScript_00e0e7e0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_CQWaspBossScript_00e0e7e0.cpp
+@@ -18,6 +18,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
+@@ -16,6 +16,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00e13ee0::PersistTransfer_QuestStartScreenShown_00e13ee0(CPersistContext* context) -- persists the "QuestStartScreenShown" flag at +0x60 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E13EE0, oracle length... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00E13C20 (rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp); the PDB OnPersist declaration added; its bool QuestStartScreenShown; members QuestStartScreenShown +0x60 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_Alloc_00e183b0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_Alloc_00e183b0.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_CQWhiteBalverineWWScript_00e18440.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_CQWhiteBalverineWWScript_00e18440.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/e2/NScriptCQREscortTraderManagerScript_CQREscortTraderManagerScript_00e24dd0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQREscortTraderManagerScript_CQREscortTraderManagerScript_00e24dd0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQR_EscortTrader_ManagerScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_CQSGuardianSisterInfoScript_00e259d0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_CQSGuardianSisterInfoScript_00e259d0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQS_GuardianSisterInfoScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_OnPersist_00e25f40.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_OnPersist_00e25f40.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQS_GuardianSisterInfoScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00e25f40::PersistTransfer_GuardianSpokeToHero_00e25f40(CPersistContext* context) -- persists the "GuardianSpokeToHero" flag at +0x48 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E25F40, oracle length 33 ... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00E259D0 (rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_CQSGuardianSisterInfoScript_00e259d0.cpp); the PDB OnPersist declaration added; its bool GuardianSpokeToHero; members GuardianSpokeToHero +0x48 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase {
+ public:
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfo2SisterInBanditCampScript_CQSGuardianSisterInfo2SisterInBanditCampScript_00e267e0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfo2SisterInBanditCampScript_CQSGuardianSisterInfo2SisterInBanditCampScript_00e267e0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQS_GuardianSisterInfo2_SisterInBanditCampScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQS_GuardianTrophyDealerInfoScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQS_GuardianTrophyDealerInfoScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00e27e60::PersistTransfer_PieceOver_00e27e60(CPersistContext* context) -- persists the "PieceOver" flag at +0x48 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E27E60, oracle length 33 bytes. (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00E27840 (rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp); the PDB OnPersist declaration added; its bool PieceOver; members PieceOver +0x48 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase {
+ public:
+--- a/rebuild/src/compiled/00/e2/NScriptCQSMeetSisterScript_CQSMeetSisterScript_00e28d00.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSMeetSisterScript_CQSMeetSisterScript_00e28d00.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQS_MeetSisterScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScript_CVAssassinAttacksScript_00e376d0.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScript_CVAssassinAttacksScript_00e376d0.cpp
+@@ -49,6 +49,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ enum AA_LocationIdentifier { AA_LOCATION_NONE };
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScript_CVBanditTollScript_00e478a0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScript_CVBanditTollScript_00e478a0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_BanditTollScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
+@@ -8,6 +8,7 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+ namespace NScript {
+--- a/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_CVDemonDoorsScript_00e6e2b0.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_CVDemonDoorsScript_00e6e2b0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_DemonDoorsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishermanScript_CVFishermanScript_00e7b3f0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishermanScript_CVFishermanScript_00e7b3f0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_FishermanScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_CVFishingCompetitionScript_00e7e110.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScript_CVFishingCompetitionScript_00e7e110.cpp
+@@ -47,6 +47,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_FishingCompetitionScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp
+@@ -11,6 +11,7 @@
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterface* g_pGameScriptInterface;    // 0x0143E8F8
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+--- a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScript_CVGhostGrannyNecklaceScript_00e8b850.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScript_CVGhostGrannyNecklaceScript_00e8b850.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_GhostGrannyNecklaceScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
+@@ -8,6 +8,7 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+ namespace NScript {
+--- a/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHiddenBootyScript_CVHiddenBootyScript_00e92970.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_HiddenBootyScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_CVHauntedHouseScript_00e93d50.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_CVHauntedHouseScript_00e93d50.cpp
+@@ -25,6 +25,7 @@
+ #define FABLE_RETAIL_CM_QUESTCONTROL_MAIN_PASS26
+ #define FABLE_RETAIL_CHHUNDEAD_MEMBERS
+ #define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CV_HauntedHouseScript.h"
+--- a/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_OnPersist_00e93e60.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_OnPersist_00e93e60.cpp
+@@ -19,6 +19,7 @@
+ #define FABLE_RETAIL_CM_QUESTCONTROL_MAIN_PASS26
+ #define FABLE_RETAIL_CHHUNDEAD_MEMBERS
+ #define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CV_HauntedHouseScript.h"
+--- a/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_Alloc_00e96dd0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHauntedHouseScript_Alloc_00e96dd0.cpp
+@@ -21,6 +21,7 @@
+ #define FABLE_RETAIL_CM_QUESTCONTROL_MAIN_PASS26
+ #define FABLE_RETAIL_CHHUNDEAD_MEMBERS
+ #define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CV_HauntedHouseScript.h"
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_HeroDollsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CV_HeroDollsScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00e98610::PersistTransfer_KidIntroDone_00e98610(CPersistContext* context) -- persists the "KidIntroDone" flag at +0x49 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E98610, oracle length 33 bytes. (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00E96E30 (rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp); the PDB OnPersist declaration added; its bool KidIntroDone; members KidIntroDone +0x49 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase {
+ public:
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_CVHeroDuelScript_00e986a0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_CVHeroDuelScript_00e986a0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_HeroDuelScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_Alloc_00e9c300.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_Alloc_00e9c300.cpp
+@@ -9,6 +9,7 @@
+ //   every script class has). The catalog's "Alloc_CVtable_012ed0d4" was a placeholder.
+ // Shape: the constructor is inline in this TU (the out-of-line copy 0x00E986A0 is the same body).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "fable_string.h"
+ #include "engine/CScriptBase.h"
+ #include "engine/NScript_CV_HeroDuelScript.h"
+--- a/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_CVLostTraderScript_00ea2cf0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_LostTraderScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CV_LostTraderScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_LostTraderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_LostTraderScript();    // ??1CV_LostTraderScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x58 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x58)
+ };
+--- a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScript_CVMurderTwistScript_00ea86f0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScript_CVMurderTwistScript_00ea86f0.cpp
+@@ -11,6 +11,7 @@
+ #else
+ typedef unsigned __int64 RetailUID;
+ #endif
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+ class CCPPointerInfo;
+--- a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScript_Alloc_00eae890.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScript_Alloc_00eae890.cpp
+@@ -11,6 +11,7 @@
+ #else
+ typedef unsigned __int64 RetailUID;
+ #endif
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+ class CCPPointerInfo;
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_CVMayorsInvitationScript_00eb6b90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_CVMayorsInvitationScript_00eb6b90.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_Alloc_00ebcc10.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_Alloc_00ebcc10.cpp
+@@ -11,6 +11,7 @@
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+--- a/rebuild/src/compiled/00/eb/NScriptCVOracleScript_CVOracleScript_00ebcca0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVOracleScript_CVOracleScript_00ebcca0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_OracleScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScript_CVParanoidWhispersScript_00ebee90.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_ParanoidWhispersScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScript_CVPicnicAreaAfterWaspBossScript_00ec1210.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScript_CVPicnicAreaAfterWaspBossScript_00ec1210.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_PicnicAreaAfterWaspBossScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_RandomPopulationSimScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_OnPersist_00ec1840.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_OnPersist_00ec1840.cpp
+@@ -15,6 +15,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_RandomPopulationSimScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CV_RandomPopulationSimScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_RandomPopulationSimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_RandomPopulationSimScript();    // ??1CV_RandomPopulationSimScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x84 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x84)
+ };
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_RockTrollFirstEncounterScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_CVStatueMasterScript_00ed3a50.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_StatueMasterScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_CVTempleOfLightScript_00edadf0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CV_TempleOfLightScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
+@@ -8,13 +8,13 @@
+ // Model: engine/CLevelScriptBase.h (CLevelScriptBase<CQ_SunnyvaleMasterData>: the quest-script default, as the 34 shared script headers); layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CPersonalScript_AardvarkScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CPersonalScript_AardvarkScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CPersonalScript_AardvarkScript();    // ??1CPersonalScript_AardvarkScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x4c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x4C)
+ };
+--- a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScript_CMarkTestScriptsScript_00efc930.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScript_CMarkTestScriptsScript_00efc930.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CMarkTestScriptsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCBenTestScriptsScript_CBenTestScriptsScript_00efe3e0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCBenTestScriptsScript_CBenTestScriptsScript_00efe3e0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CBenTestScriptsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCTonyTestScriptsScript_CTonyTestScriptsScript_00eff060.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCTonyTestScriptsScript_CTonyTestScriptsScript_00eff060.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CTonyTestScriptsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCShowTargetedThingHealthScript_CShowTargetedThingHealthScript_00eff7d0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCShowTargetedThingHealthScript_CShowTargetedThingHealthScript_00eff7d0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CShowTargetedThingHealthScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class COracleMinigameTestScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/f0/NScriptCCSPlayCutsceneScript_CCSPlayCutsceneScript_00f01390.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCCSPlayCutsceneScript_CCSPlayCutsceneScript_00f01390.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CCS_PlayCutsceneScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+--- a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_CQCinemaTestScript_00f017c0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_CQCinemaTestScript_00f017c0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CQ_CinemaTestScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {

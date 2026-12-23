@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetAnimationSpeedValue_005da850.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetAnimationSpeedValue_005da850.cpp
+@@ -4,6 +4,7 @@
+ // Layout: engine/CTCWeapon.h (WeaponDef +0x0c); CWeaponDef AnimationSpeedVal +0x40 (Ego_r.pdb, same offset in retail).
+ // Shape: the def pointer copied into a local (`test ecx,ecx ; je ; inc [ecx+4]`), the float moved through eax into
+ // the `push ecx` frame slot, the release with no null test, `fld` of the slot last.
++#define FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL
+ #include "engine/CTCWeapon.h"
+ 
+ class CDefPointeeBase { public:                                    // completes the header's forward declaration
+@@ -43,8 +44,13 @@
+     float GetAnimationSpeedValue() const;
+ };
+ 
+-float CTCWeapon_Getters::GetAnimationSpeedValue() const
++__forceinline float CTCWeapon_Getters::GetAnimationSpeedValue() const
+ {
+     CWeaponDefPointer def(WeaponDef_Object);
+     return def->AnimationSpeedVal;
+-}
+\ No newline at end of file
++}
++
++float CTCWeapon::GetAnimationSpeedValue() const
++{
++    return ((CTCWeapon_Getters*)this)->GetAnimationSpeedValue();
++}

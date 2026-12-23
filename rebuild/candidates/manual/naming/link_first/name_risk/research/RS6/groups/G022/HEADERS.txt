@@ -1,0 +1,6 @@
+CAIStateGroup_Guildmaster.h
+CAIStateGroup_HoverHornetQueen.h
+CAudioParamBlock.h
+CItemList.h
+CSoundSystemOwner.h
+PKCDefaultFileManager.h

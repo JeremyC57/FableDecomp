@@ -1,0 +1,480 @@
+--- a/rebuild/src/compiled/00/43/CPlayerGui_GetButtonAlpha_00439ab0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_GetButtonAlpha_00439ab0.cpp
+@@ -44,7 +44,7 @@
+     FABLE_FORCEINLINE CTCBase* GetTC(long type) const { return Components.Find(type); }
+ };
+ class CTCInventory { public:                                  // TC type 0x11
+-    float GetContextSensitiveFadeAlpha(long button);   // 0x00581D2A
++    float GetContextSensitiveFadeAlpha(long) const;   // 0x00581D2A
+ };
+ class CPlayer { public:
+     CThing* GetPPlayerCharacterThing() const;        // 0x00487B70
+@@ -64,7 +64,7 @@
+ extern "C" double __cdecl fabs(double);
+ #pragma intrinsic(fabs)
+ 
+-class CPlayerGui { public:
++class CPlayerGui { public: float GetButtonAlpha(long, bool, bool, bool) const; public:
+     unsigned char   _pad000[8];
+     CPlayerManager* PlayerManager;                     // +0x08
+     unsigned char   _pad00c[0x254];
+@@ -76,7 +76,7 @@
+     float GetButtonAlpha(long button, bool applyButtonAlpha, bool special, bool contextSensitive);
+ };
+ 
+-float CPlayerGui::GetButtonAlpha(long button, bool applyButtonAlpha, bool special, bool contextSensitive)
++__forceinline float CPlayerGui::GetButtonAlpha(long button, bool applyButtonAlpha, bool special, bool contextSensitive)
+ {
+     float alpha = 1.0f;
+     if (NormalToSpecial || SpecialToNormal) {
+@@ -96,4 +96,9 @@
+     }
+ done:
+     return alpha;
+-}
+\ No newline at end of file
++}
++
++float CPlayerGui::GetButtonAlpha(long a1, bool a2, bool a3, bool a4) const
++{
++    return ((CPlayerGui*)this)->GetButtonAlpha(a1, a2, a3, a4);
++}
+--- a/rebuild/src/compiled/00/47/unattributed_operator_00471832.cpp
++++ b/rebuild/src/compiled/00/47/unattributed_operator_00471832.cpp
+@@ -10,12 +10,12 @@
+ // declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+ // (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+ // the class is named by its base. One of 11 bodies of this shape.
+-struct CBase_00471865 {
++struct CAnimationVector {
+     unsigned char _body[0xd];
+-    CBase_00471865& operator=(const CBase_00471865& other);   // 0x00471865
++    CAnimationVector& operator=(const CAnimationVector& other);   // 0x00471865
+ };
+ 
+-struct CBase_00471865_Derived_00471832 : CBase_00471865 {
++struct CBase_00471865_Derived_00471832 : CAnimationVector {
+     unsigned char m_0d;                 // +0xd
+     unsigned char _gap1[0x2];
+     long m_10;                          // +0x10
+@@ -27,7 +27,7 @@
+ 
+ CBase_00471865_Derived_00471832& CBase_00471865_Derived_00471832::operator=(const CBase_00471865_Derived_00471832& other)
+ {
+-    CBase_00471865::operator=(other);
++    CAnimationVector::operator=(other);
+     m_0d = other.m_0d;
+     m_10 = other.m_10;
+     m_14 = other.m_14;
+--- a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Transfer_004e8987.cpp
++++ b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Transfer_004e8987.cpp
+@@ -1,5 +1,8 @@
+ // Leaf: ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+-class CPersistContext { public: void Xfer_004e8997(void* sub); };
++namespace std { template <class T1> class allocator; }
++namespace std { template <class T1, class T2> class vector; }
++class CDefIndex;
++class CPersistContext { public: template <class T1> void TransferVector(std::vector< T1 ,std::allocator< T1 > >&); };
+ struct CContainerRewardHeroDef { char pad[0x28 - 4]; virtual void Transfer(CPersistContext& ctx); };   // the vptr takes +0x00
+-void CContainerRewardHeroDef::Transfer(CPersistContext& ctx){ ctx.Xfer_004e8997(reinterpret_cast<char*>(this) + 0x28); }
++void CContainerRewardHeroDef::Transfer(CPersistContext& ctx){ ((CPersistContext*)&ctx)->TransferVector< CDefIndex >(*(std::vector<CDefIndex,std::allocator<CDefIndex> >*)(reinterpret_cast<char*>(this) + 0x28)); }
+ // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.
+--- a/rebuild/src/compiled/00/4e/CAnimatingObjectDef_Copy_004ebbf2.cpp
++++ b/rebuild/src/compiled/00/4e/CAnimatingObjectDef_Copy_004ebbf2.cpp
+@@ -1,23 +1,23 @@
+ // CAnimatingObjectDef::Copy 0x004ebbf2 reconstruction
++#define FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
++#include "engine/CAnimationSet.h"
+ class CDefClassBase;
+ 
+ struct SubMember {
+     char pad[4];
+-    void Copy(const SubMember* src);
+ };
+ 
+-class CDefClassBase { public:
++class CDefClassBase { public: CDefClassBase& operator=(CDefClassBase const&); public:
+     char pad[0x28];
+     SubMember member;
+ };
+ 
+ class CAnimatingObjectDef : public CDefClassBase { public:
+-    void CopyBase(const CDefClassBase* src);
+     void Copy(const CDefClassBase* src);
+ };
+ 
+ void CAnimatingObjectDef::Copy(const CDefClassBase* src)
+ {
+-    CopyBase(src);
+-    this->member.Copy(&src->member);
++    ((CDefClassBase*)this)->operator=(*(CDefClassBase const*)src);
++    ((CAnimationSet*)&this->member)->operator=(*(CAnimationSet const*)(&src->member));
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5d/CVectorMap_SortAndTrim_005dedc0.cpp
++++ b/rebuild/src/compiled/00/5d/CVectorMap_SortAndTrim_005dedc0.cpp
+@@ -26,16 +26,17 @@
+ template <class K, class V> class CKeyPairCompareLess { public:
+ };
+ 
+-template <class T> class CArray { public:                  // retail 12 bytes
++struct SAnimationPair;
++template <class T> class CArray { public: void DeallocateUnusedMemory(); public:                  // retail 12 bytes
+     T* _First;
+     T* _Last;
+     T* _End;
+     T* begin() { return _First; }
+     T* end() { return _Last; }
+-    void DeallocateUnusedMemory();                  // 0x005E3920
+-};
++};namespace std { template <class T1, class T2> struct pair; }
+ 
+-template <class T, class C> void __fastcall sort(T* first, T* last, C comp);   // 0x005E3CD0
++
++namespace std { template <class T1, class T2> void __fastcall sort(T1, T1, T2); }   // 0x005E3CD0
+ 
+ template <class K, class V, class C> class CVectorMap { public:
+     CArray< SPair<K, V> > Data;                     // +0x00
+@@ -47,10 +48,10 @@
+ template <class K, class V, class C> void CVectorMap<K, V, C>::SortAndTrim()
+ {
+     if (Dirty) {
+-        sort(Data.begin(), Data.end(), Compare);
++        std::sort< std::pair<unsigned long,CAnimationEntry>*,CKeyPairCompareLess<unsigned long,CAnimationEntry> >((std::pair<unsigned long,CAnimationEntry>*)(Data.begin()), (std::pair<unsigned long,CAnimationEntry>*)(Data.end()), Compare);
+         Dirty = false;
+     }
+-    Data.DeallocateUnusedMemory();
++    ((CArray<SAnimationPair>*)&Data)->DeallocateUnusedMemory();
+ }
+ 
+ template void CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry> >::SortAndTrim();
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_InitialiseActionPause_00692380.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_InitialiseActionPause_00692380.cpp
+@@ -1,13 +1,18 @@
+ // Leaf: ?CCreatureActionBase_InitialiseActionPause@@YIXPAVCCreatureActionBase@@@Z
++class CCharString;
++#define FABLE_RETAIL_CCREATUREACTIONBASE_INITIALISEACTIONPAUSE_DECL
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_DECL
+ #include "engine/CCreatureActionBase.h"
++#include "engine/NAnimationEvents_CManager.h"
+ // Data symbol (NF415, 2026-11-25): the registered description was the bare VA 0x13bac90; it is the const CCharString
+ //   ACTION_PAUSE_ON_THIS_FRAME @ 0x013BAC90 (Ego_r.pdb + FableWin.pdb `dynamic initializer for 'ACTION_PAUSE_ON_THIS_FRAME'';
+ //   reloc_bindings ?ACTION_PAUSE_ON_THIS_FRAME@@3VCCharString@@B, defined by the landed initializer row 0x0121E900).
+ class CCharString;
+ extern const CCharString ACTION_PAUSE_ON_THIS_FRAME;   // 0x013BAC90
+ 
+-struct ActionRegistrar { void RegisterAction(int actionId, void* description); };
+-extern "C" ActionRegistrar* __cdecl GetActionRegistrar();
++struct ActionRegistrar {  };namespace NAnimationEvents { class CManager; }
++
++namespace NAnimationEvents { NAnimationEvents::CManager& __fastcall GetGameEventManager(); }
+ 
+ struct CCreatureActionBaseVirtuals {
+     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+@@ -15,12 +20,18 @@
+     virtual int GetActionId();
+ };
+ 
+-void __fastcall CCreatureActionBase_InitialiseActionPause(CCreatureActionBase* action) {
++__forceinline void __fastcall CCreatureActionBase_InitialiseActionPause(CCreatureActionBase* action) {
+     CCreatureActionBaseVirtuals* virtuals =
+         reinterpret_cast<CCreatureActionBaseVirtuals*>(action);
+     int actionId = virtuals->GetActionId();
+     if (actionId > 0) {
+-        ActionRegistrar* registrar = GetActionRegistrar();
+-        registrar->RegisterAction(actionId, (void*)&ACTION_PAUSE_ON_THIS_FRAME);
++        ActionRegistrar* registrar = ((ActionRegistrar*)&NAnimationEvents::GetGameEventManager());
++        ((NAnimationEvents::CManager*)registrar)->AnimHasEvent((unsigned long)actionId, *(CCharString const*)((void*)&ACTION_PAUSE_ON_THIS_FRAME));
+     }
+ }
++
++void CCreatureActionBase::InitialiseActionPause()
++{
++    CCreatureActionBase_InitialiseActionPause((CCreatureActionBase*)this);
++}
++
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_GetActionStartRunningTimeSeconds_006923a0.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_GetActionStartRunningTimeSeconds_006923a0.cpp
+@@ -22,26 +22,29 @@
+ //   CCreatureActionBaseVirtuals view. The manager callees keep their HEAD stand-in spellings. Bytes unchanged.
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_DECL
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_GETEVENTTIMEINSECONDS_DECL
+ #include "engine/CCreatureActionBase.h"
++#include "engine/NAnimationEvents_CManager.h"
+ 
+ class CCharString;
+ extern const CCharString ACTION_LATEST_START_TIME;   // 0x013BAC8C
+ 
+ struct CAnimManager_Calls {                    // CManager (anim manager)
+-    bool  AnimHasEvent(unsigned long animID, const CCharString& eventName);              // 0x006F9720
+-    float GetEventTimeInSeconds(unsigned long animID, const CCharString& eventName);     // 0x006F9790
+-};
++         // 0x006F9790
++};namespace NAnimationEvents { class CManager; }
+ 
+-CAnimManager_Calls* __fastcall GetAnimManager_006f90b0();   // 0x006F90B0
++
++namespace NAnimationEvents { NAnimationEvents::CManager& __fastcall GetGameEventManager(); }   // 0x006F90B0
+ 
+ float CCreatureActionBase::GetActionStartRunningTimeSeconds() const
+ {
+     long animID = GetAnimationIndex();
+     if (animID > 0) {
+-        CAnimManager_Calls* manager = GetAnimManager_006f90b0();
+-        if (manager->AnimHasEvent(animID, ACTION_LATEST_START_TIME)) {
++        CAnimManager_Calls* manager = ((CAnimManager_Calls*)&NAnimationEvents::GetGameEventManager());
++        if (((NAnimationEvents::CManager*)manager)->AnimHasEvent(animID, ACTION_LATEST_START_TIME)) {
+             float runningTime = GetActionSpeedParameter();
+-            return manager->GetEventTimeInSeconds(animID, ACTION_LATEST_START_TIME) * runningTime;
++            return ((NAnimationEvents::CManager*)manager)->GetEventTimeInSeconds(animID, ACTION_LATEST_START_TIME) * runningTime;
+         }
+     }
+     return -1.0f;
+--- a/rebuild/src/compiled/00/6e/std_list_T_006e4d10_dtor_006e4d10.cpp
++++ b/rebuild/src/compiled/00/6e/std_list_T_006e4d10_dtor_006e4d10.cpp
+@@ -3,17 +3,20 @@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/6e/CActiveFile_OnReadFinished_006e4d10.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x006E4B90) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E4D10, 25 bytes.
+ 
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace NSpeechGainManager { class CActiveDialogueInfo; }
+ extern "C" void __cdecl free(void*);
+ namespace std {
+ struct list_T_006e4d10 {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x006E4B90 (_List_base::clear, out of line)
+     ~list_T_006e4d10();
+ };
+ }
+ std::list_T_006e4d10::~list_T_006e4d10()
+ {
+-    clear();
++    ((std::_List_base<NSpeechGainManager::CActiveDialogueInfo,std::allocator<NSpeechGainManager::CActiveDialogueInfo> >*)this)->clear();
+     if (_M_node)
+         free(_M_node);
+ }
+--- a/rebuild/src/compiled/00/6e/std_list_T_006e4e60_dtor_006e4e60.cpp
++++ b/rebuild/src/compiled/00/6e/std_list_T_006e4e60_dtor_006e4e60.cpp
+@@ -3,17 +3,20 @@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/6e/CActiveFile_OnReadFinished_006e4e60.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x006E4B90) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006E4E60, 25 bytes.
+ 
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace NSpeechGainManager { class CActiveDialogueInfo; }
+ extern "C" void __cdecl free(void*);
+ namespace std {
+ struct list_T_006e4e60 {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x006E4B90 (_List_base::clear, out of line)
+     ~list_T_006e4e60();
+ };
+ }
+ std::list_T_006e4e60::~list_T_006e4e60()
+ {
+-    clear();
++    ((std::_List_base<NSpeechGainManager::CActiveDialogueInfo,std::allocator<NSpeechGainManager::CActiveDialogueInfo> >*)this)->clear();
+     if (_M_node)
+         free(_M_node);
+ }
+--- a/rebuild/src/compiled/00/74/STL_partialsort_00743470.cpp
++++ b/rebuild/src/compiled/00/74/STL_partialsort_00743470.cpp
+@@ -37,20 +37,20 @@
+ typedef CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModeLess;
+ 
+ namespace std {
+-void __fastcall __make_heap(TModePair* first, TModePair* last, TModeLess comp, TModePair*, int*);              // 0x0073DF30
+-void __fastcall __adjust_heap(TModePair* first, int holeIndex, int len, TModePair val, TModeLess comp);       // 0x0073D7C0
++template <class T1, class T2, class T3, class T4> void __fastcall __make_heap(T1, T1, T2, T1, T4 *);              // 0x0073DF30
++template <class T1, class T2, class T3, class T4> void __fastcall __adjust_heap(T1, T2, T2, T3, T4);       // 0x0073D7C0
+ void __fastcall sort_heap(TModePair* first, TModePair* last, TModeLess comp);                                 // 0x007423D0
+ 
+ inline void make_heap(TModePair* first, TModePair* last, TModeLess comp)
+ {
+-    __make_heap(first, last, comp, (TModePair*)0, (int*)0);
++    std::__make_heap< std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*,CKeyPairCompareLess<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>,std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>,int >(first, last, comp, (TModePair*)0, (int*)0);
+ }
+ 
+ template <class RandomAccessIter, class T, class Compare, class Distance>
+ inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
+ {
+     *result = *first;
+-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
++    std::__adjust_heap< std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*,int,std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>,CKeyPairCompareLess<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo> >(first, Distance(0), Distance(last - first), val, comp);
+ }
+ 
+ void __fastcall __partial_sort(TModePair* first, TModePair* middle, TModePair* last, TModePair*, TModeLess comp)
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_InitialiseActionTimes_00856a20.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_InitialiseActionTimes_00856a20.cpp
+@@ -19,6 +19,10 @@
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013BACD0 PERFORM_ACTION (global, const; initializer 0x0121EB00), was g_performActionEventName.
+ class CCharString;
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_DECL
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_GETEVENTTIMEINSECONDS_DECL
++#include "engine/NAnimationEvents_CManager.h"
++class CCharString;
+ extern const CCharString PERFORM_ACTION;    // 0x013BACD0 ("PERFORM_ACTION")
+ class CMainGameComponent {
+ protected:
+@@ -28,10 +32,10 @@
+ };
+ 
+ struct CAnimManager_Calls {                     // CManager (anim manager)
+-    bool  AnimHasEvent(unsigned long animID, const CCharString& eventName);            // 0x006F9720
+-    float GetEventTimeInSeconds(unsigned long animID, const CCharString& eventName);   // 0x006F9790
+-};
+-CAnimManager_Calls* __fastcall GetAnimManager();  // 0x006F90B0
++       // 0x006F9790
++};namespace NAnimationEvents { class CManager; }
++
++namespace NAnimationEvents { NAnimationEvents::CManager& __fastcall GetGameEventManager(); }  // 0x006F90B0
+ 
+ class CThingCreatureBase_Calls { public:
+ };
+@@ -83,9 +87,9 @@
+     long framesPerSecond = CMainGameComponent::GetConstantFPS();
+     TotalTime = 0;
+     long animID = PAnimEntry->AnimID;
+-    CAnimManager_Calls* manager = GetAnimManager();
+-    if (manager->AnimHasEvent(animID, PERFORM_ACTION)) {
+-        ActionTime = (long)(manager->GetEventTimeInSeconds(animID, PERFORM_ACTION) * framesPerSecond) + TotalTime;
++    CAnimManager_Calls* manager = ((CAnimManager_Calls*)&NAnimationEvents::GetGameEventManager());
++    if (((NAnimationEvents::CManager*)manager)->AnimHasEvent(animID, PERFORM_ACTION)) {
++        ActionTime = (long)(((NAnimationEvents::CManager*)manager)->GetEventTimeInSeconds(animID, PERFORM_ACTION) * framesPerSecond) + TotalTime;
+         HasPerformAction = true;
+     }
+     TotalTime = (long)(reinterpret_cast<const CThingCreatureBase*>(PCreature.GetPItem())->GetAnimDuration(animID) * framesPerSecond + TotalTime);
+--- a/rebuild/src/compiled/00/88/CAIBrain_IsReadyToRunStateGroupWithHigherScriptPriorityTh_0088bac0.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_IsReadyToRunStateGroupWithHigherScriptPriorityTh_0088bac0.cpp
+@@ -17,6 +17,7 @@
+     unsigned char _body[0x48];
+     CBrainOutput& operator=(const CBrainOutput& other);  // 0x0088C840
+ };
++class C008fcf50 { public: void M(); };
+ class CAIStateGroupBase { public:
+     virtual void v00(); virtual void v01();
+     virtual void OnStart();                              // slot 2 (+0x08)
+@@ -29,7 +30,6 @@
+     void Terminate();                                    // 0x008FCF40 (Terminated = true)
+     void CleanupMain();                                  // 0x008FD050
+     bool IsRunnableMain();                               // 0x008FCF10 (Ego_r + FableWin; NF292, was IsEnabledAndRunnable)
+-    void Activate();                                     // 0x008FCF50
+ };
+ struct CStateGroupEntry {
+     long               Key;                              // +0x00
+@@ -47,7 +47,7 @@
+     unsigned __int64 m_updateOffset;                     // +0x18 per-creature frame offset (64-bit)
+ };
+ 
+-class CAIBrain { public:
++class CAIBrain { private: CBrainUpdateZone const* GetUpdateZone(long) const; public:
+     virtual void v00();
+     virtual void UpdateStateGroup();                     // slot 1 (+0x04)
+     unsigned char           _pad04[0x10];
+@@ -69,7 +69,6 @@
+     unsigned char           UpdateZones[0x0c];           // +0x94 retail vector
+     CBrainUpdateZone*       PCurrentUpdateZone;          // +0xa0
+     bool                    OnKillCalled;                // +0xa4
+-    CBrainUpdateZone* GetUpdateZone(long zone);          // 0x0088B910
+     void OnKill();
+     bool ForceReset(CBrainOutput* output);
+     bool IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone);
+@@ -77,7 +76,7 @@
+ 
+ bool CAIBrain::IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone)
+ {
+-    CBrainUpdateZone* updateZone = GetUpdateZone(zone);
++    CBrainUpdateZone* updateZone = ((CBrainUpdateZone*)this->GetUpdateZone(zone));
+     PCurrentUpdateZone = updateZone;
+     unsigned long period = 1;
+     if (updateZone)
+@@ -90,7 +89,7 @@
+         if (group->ScriptAIPriority > priority && group->IsRunnableMain()) {
+             if (PActiveStateGroup == 0) {
+                 PActiveStateGroup = group;
+-                group->Activate();
++                ((C008fcf50*)group)->M();
+                 PActiveStateGroup->OnStart();
+             }
+             return true;
+--- a/rebuild/src/compiled/00/88/CAIBrain_Update_0088bcb0.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_Update_0088bcb0.cpp
+@@ -40,6 +40,7 @@
+     unsigned long UpdatePeriod;                         // +4
+     unsigned long PriorityCheckPeriod;                  // +8
+ };
++class C008fcf50 { public: void M(); };
+ class CAIStateGroupBase { public:
+     virtual void v00();
+     virtual void v01();
+@@ -55,7 +56,6 @@
+     bool Terminated;                                    // +0x10
+     unsigned char Priority;                             // +0x11
+     void Terminate();                                   // 0x008FCF40
+-    void Reset();                                       // 0x008FCF50
+ public:
+     void CleanupMain();   // 0x008FD050
+ };
+@@ -79,9 +79,9 @@
+     bool InitialisedCreaturePosition;                   // +0x8f
+     unsigned char _pad90[0xa0 - 0x90];
+     const CBrainUpdateZone* PCurrentUpdateZone;         // +0xa0
+-    const CBrainUpdateZone* GetUpdateZone(long distance) const;   // 0x0088B910
++    private: CBrainUpdateZone const* GetUpdateZone(long) const; public:   // 0x0088B910
+     void InitCreaturePosition();                        // 0x0088BBB0
+-    CAIStateGroupBase* FindNextStateGroupToUse(long priority);    // 0x0088B870
++    private: CAIStateGroupBase* FindNextStateGroupToUse(long); public:    // 0x0088B870
+     bool Update(long distance, CBrainOutput& output);
+     FABLE_FORCEINLINE bool IsFrameDue(unsigned long period) const
+     {
+@@ -138,7 +138,7 @@
+                 }
+                 OutputValid = false;
+             }
+-            PPendingStateGroup->Reset();
++            ((C008fcf50*)PPendingStateGroup)->M();
+             PLastStateGroup = PActiveStateGroup;
+             PActiveStateGroup = PPendingStateGroup;
+             PPendingStateGroup = 0;
+--- a/rebuild/src/compiled/00/8d/CModeBerserk_FrameUpdate_008d9530.cpp
++++ b/rebuild/src/compiled/00/8d/CModeBerserk_FrameUpdate_008d9530.cpp
+@@ -1,6 +1,8 @@
+ // CModeBerserk::FrameUpdate -- select berserk animation group, restart changed mode, then update base frame.
+ // Leaf: ?FrameUpdate@CModeBerserk@@QAEXXZ
+ // Native008D9530 length278. Genuine mode slots5/6 from VT1267F00=8621A0/8D6830; typed PMF table retains native4/full-host width.
++enum EWeaponClass { EWeaponClass_Force32 = 0x7fffffff };
++#define FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CCHARSTRING
+ // Naming (NF209, 2026-11-20, q11692): the local stand-in AnimationGroupFilter (SetAndHash) is the shared engine/CAnimFilterOfGroup.h
+@@ -41,8 +43,8 @@
+  template<class T>FABLE_FORCEINLINE bool GetInterface(T*&out,int type) {if(UsingComponents[type/32]&(1u<<(type%32))){out=(T*)GetInterface(type);return true;}return false;}
+ };
+ 
+-struct WeaponMethods:CTCWeapon{long GetWeaponClass()const;}; //5DA7F0, def+2C (PDB Class), not propagated CCategory label
+-struct CarryingMethods{ThingNative*GetThingInPrimarySlot();}; //6A1440: walks carry list and chooses primary entity
++struct WeaponMethods:CTCWeapon{}; //5DA7F0, def+2C (PDB Class), not propagated CCategory label
++struct CarryingMethods{}; //6A1440: walks carry list and chooses primary entity
+ // Name fix (WN2D, 2026-12-01, wfn2 pool 4): 0x006A15A0 is Ego_r.pdb / FableWin.pdb ?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+ //   (public static __fastcall, the thing by reference in ecx), declared by engine/CTCCarrying.h under
+ //   FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON; the free IsThingCarryingMeleeWeapon(const ThingNative*) stand-in is gone. The
+@@ -75,10 +77,10 @@
+  if(CTCCarrying::IsThingCarryingMeleeWeapon(*reinterpret_cast<const CThing*>(ParentThing))){
+   CarryingMethods*carrying;
+   if(ParentThing->GetInterface(carrying,70)){
+-   ThingNative*weapon=carrying->GetThingInPrimarySlot();
++   ThingNative*weapon=((ThingNative*)((CTCCarrying*)carrying)->GetThingInPrimarySlot());
+    if(weapon && !(weapon->LifeFlags&1)){
+     WeaponMethods*component;
+-    if(weapon->GetInterface(component,72)&&component->GetWeaponClass()==2)group.CCharString::operator=("BERSERK_WITH_HEAVY_SWORD");
++    if(weapon->GetInterface(component,72)&&((long)((CTCWeapon*)component)->GetWeaponClass())==2)group.CCharString::operator=("BERSERK_WITH_HEAVY_SWORD");
+     else group.CCharString::operator=("BERSERK_WITH_SWORD");
+    }
+   }else group.CCharString::operator=("BERSERK_WITH_SWORD");

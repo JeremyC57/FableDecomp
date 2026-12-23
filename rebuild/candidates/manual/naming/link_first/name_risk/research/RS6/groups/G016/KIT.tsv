@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c0b900	RS6_G016	binder	binder	hand_port	?OperatorDelete_thunk_00c0b900@@YIXPAX@Z	00c0b910,00c0b9f0,00c0ba40	
+00c0dab0	RS6_G016	binder	binder	hand_port	??0CString@@QAE@ABV0@@Z	00c3b670	
+00c2d0f0	RS6_G016	binder	binder	hand_port	?GetIntMember_00c2d0f0@T@@QAEHXZ	00c44bd0,00c46f90	
+00c31810	RS6_G016	binder	binder	hand_port	?Resize@CAutoDeleteArray_00c31810@@QAEXK@Z	00c3b710	
+00c466c0	RS6_G016	binder	binder	hand_port	??M@YI_NABUSRegionLookupKey@@0@Z	00c46c60	
+00c4c6c0	RS6_G016	binder	binder	hand_port	?OnFinalized@CDependency_00c4c6c0@@QAEXXZ	00c4c8b0,00c4cab0	
+00c4c7a0	RS6_G016	binder	binder	hand_port	?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z	00c62c30,00c62e40	
+00cb1f20	RS6_G016	binder	binder	hand_port	?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	00ca7e90,00ca93f0,00ca9510	

@@ -1,0 +1,3 @@
+CTCTavernGameCardBase.h
+CTCTurncoat.h
+NThingShot_CTCShotDefinitionBase.h

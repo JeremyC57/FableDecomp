@@ -1,0 +1,3029 @@
+--- a/rebuild/include/engine/C2DVector.h
++++ b/rebuild/include/engine/C2DVector.h
+@@ -228,6 +228,10 @@
+     // __fastcall, 0x00A13EB0: seed in edx, result slot in ecx). Declaration only.
+     static C2DVector FABLE_FASTCALL GetRandomUnitVector(unsigned long* seed);
+ #endif
++#ifdef FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL
++public:
++    float GetLength() const;
++#endif
+ };
+ #pragma pack(pop)
+ #ifdef FABLE_RETAIL_C2DVECTOR_FROM3D
+@@ -278,6 +282,10 @@
+     C2DVector(const C2DVector& p) : X(p.X),Y(p.Y) { }
+     C2DVector operator+(const C2DVector& vector) const { return C2DVector(X+vector.X,Y+vector.Y); }
+     C2DVector operator-(const C2DVector& vector) const { return C2DVector(X-vector.X,Y-vector.Y); }
++#ifdef FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL
++public:
++    float GetLength() const;
++#endif
+ };
+ #endif
+ #if defined(FABLE_RETAIL_C2DVECTOR) && defined(FABLE_RETAIL_C2DVECTOR_TOC2DCOORDI)
+--- a/rebuild/include/engine/C3DVector.h
++++ b/rebuild/include/engine/C3DVector.h
+@@ -996,6 +996,10 @@
+     // it twice). Declaration only.
+     void Rotate(float angleXY,float angleYZ);                            // 0x00A14260
+ #endif
++#ifdef FABLE_RETAIL_C3DVECTOR_NORMALISERETURNLENGTH_00C258D0_DECL
++public:
++    float NormaliseReturnLength_00c258d0();
++#endif
+ };
+ #if defined(FABLE_RETAIL_C3DVECTOR_SCRIPT_MARKER_CTOR_SIZE) && !defined(FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR)
+ // dene_scripting_tools.obj contains GetBestThingFromMarkerList and RunCutsceneMacro.
+--- a/rebuild/include/engine/CAIStateGroupBase.h
++++ b/rebuild/include/engine/CAIStateGroupBase.h
+@@ -415,6 +415,10 @@
+     unsigned char    Priority;                               // +0x11
+     bool             Enabled;                                // +0x12
+     unsigned char    _pad_0x13[0x1];                         // +0x13
++#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_DESTROYITEM_DECL
++protected:
++    void DestroyItem(CCharString const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h
++++ b/rebuild/include/engine/CAIStateGroup_ApprenticeHero.h
+@@ -81,6 +81,10 @@
+ public:
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_GETDUMMY_DECL
++protected:
++    bool GetDummy();
++#endif
+ };
+ 
+ FABLE_STATIC_ASSERT_AT(61, sizeof(CAIStateGroup_ApprenticeHero) == 0x30);
+@@ -118,6 +122,10 @@
+     bool              Submissive;                            // +0x2c
+     bool              Critical;                              // +0x2d
+     unsigned char     _pad_0x2e[0x2];                        // +0x2e
++#ifdef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_GETDUMMY_DECL
++protected:
++    bool GetDummy();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_BalverineCornered.h
++++ b/rebuild/include/engine/CAIStateGroup_BalverineCornered.h
+@@ -48,6 +48,10 @@
+     CAIStateGroup_BalverineCornered();                                    // 0x009004E0
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_BALVERINECORNERED_GETLANDPOS_DECL
++private:
++    C3DVector GetLandPos(CThing const&) const;
++#endif
+ };
+ #else
+ #pragma pack(push, 1)
+@@ -69,6 +73,10 @@
+     float         LandPos_X;                                 // +0x28 C3DVector::X
+     float         LandPos_Y;                                 // +0x2c C3DVector::Y
+     float         LandPos_Z;                                 // +0x30 C3DVector::Z
++#ifdef FABLE_RETAIL_CAISTATEGROUP_BALVERINECORNERED_GETLANDPOS_DECL
++private:
++    C3DVector GetLandPos(CThing const&) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_CreatureUseCoverBase.h
++++ b/rebuild/include/engine/CAIStateGroup_CreatureUseCoverBase.h
+@@ -80,6 +80,10 @@
+ protected:
+     virtual EAIStateGroupType GetStateGroupType() const;              // 0x00902F96
+ protected:
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_ISLOWCOVER_DECL
++protected:
++    bool IsLowCover(CThing const&) const;
+ #endif
+ };
+ #else
+@@ -138,6 +142,10 @@
+     float         FailedToFindCoverAt_Y;                     // +0x40 C3DVector::Y
+     float         FailedToFindCoverAt_Z;                     // +0x44 C3DVector::Z
+     long          ValidPositionsFound;                       // +0x48
++#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_ISLOWCOVER_DECL
++protected:
++    bool IsLowCover(CThing const&) const;
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(134, sizeof(CAIStateGroup_CreatureUseCoverBase) == 0x4c);
+@@ -177,6 +185,10 @@
+     float         FailedToFindCoverAt_Y;                     // +0x40 C3DVector::Y
+     float         FailedToFindCoverAt_Z;                     // +0x44 C3DVector::Z
+     long          ValidPositionsFound;                       // +0x48
++#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_ISLOWCOVER_DECL
++protected:
++    bool IsLowCover(CThing const&) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_Guildmaster.h
++++ b/rebuild/include/engine/CAIStateGroup_Guildmaster.h
+@@ -43,6 +43,10 @@
+ public:
+     virtual EAIStateGroupType GetStateGroupType() const;              // 0x0090310A
+ protected:
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_GETBETTERTELEPORTPOS_DECL
++protected:
++    bool GetBetterTeleportPos(C3DVector&);
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_Guildmaster) == 0x3c);
+@@ -93,6 +97,10 @@
+ public:
+     CAIStateGroup_Guildmaster();                                          // 0x009030CB
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_GETBETTERTELEPORTPOS_DECL
++protected:
++    bool GetBetterTeleportPos(C3DVector&);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(87, sizeof(CAIStateGroup_Guildmaster) == 0x3c);
+@@ -122,6 +130,10 @@
+     unsigned char TeleportMarkers[0xc];                      // +0x28 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
+     long          LastWillFrame;                             // +0x34
+     long          LastTeleportFrame;                         // +0x38
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_GETBETTERTELEPORTPOS_DECL
++protected:
++    bool GetBetterTeleportPos(C3DVector&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
++++ b/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
+@@ -70,6 +70,14 @@
+     EAIActionReturn GotoPreviousCirclePoint(EMovementType movement_type);   // 0x0095A9D0
+     EAIActionReturn GotoCirclePoint(long n, EMovementType movement_type);   // 0x0095A6C0
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_KILLBOSSHELPERS_DECL
++public:
++    void KillBossHelpers();
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_GETNEXTCIRCLEPOINT_A_DECL
++public:
++    long GetNextCirclePoint_a();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(41, sizeof(CAIStateGroup_HoverHornetQueen) == 0x68);
+ #elif defined(FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN)
+@@ -107,6 +115,14 @@
+     CAIStateGroup_HoverHornetQueen();                                     // 0x0090310E
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+     public: virtual void Update();
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_KILLBOSSHELPERS_DECL
++public:
++    void KillBossHelpers();
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_GETNEXTCIRCLEPOINT_A_DECL
++public:
++    long GetNextCirclePoint_a();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(37, sizeof(CAIStateGroup_HoverHornetQueen) == 0x68);
+@@ -146,6 +162,14 @@
+     bool          TimingCritical;                            // +0x60
+     unsigned char _pad_0x61[0x3];                            // +0x61
+     unsigned char RouteDirection[0x4];                       // +0x64 eWaspDirection
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_KILLBOSSHELPERS_DECL
++public:
++    void KillBossHelpers();
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_GETNEXTCIRCLEPOINT_A_DECL
++public:
++    long GetNextCirclePoint_a();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_MeleeCombatNearby2.h
++++ b/rebuild/include/engine/CAIStateGroup_MeleeCombatNearby2.h
+@@ -19,6 +19,10 @@
+     bool AlertAlliesInVicinity();                                       // 0x0093DFC0
+     CCombatManager& GetCombatManager() const { return GetWorld().GetCombatManager(); }
+     bool Archer;                                                        // +0x1C
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_ISENEMYCREATUREINCOMBATPOSITION_DECL
++private:
++    bool IsEnemyCreatureInCombatPosition() const;
++#endif
+ };
+ #elif defined(FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_R1_DECLS) && defined(FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBYBASE_R1_DECLS)
+ // Opt-in (agent BEH61, 2026-12-07, rows 0x008FF9A0 GetStateGroupType and 0x0090236E Alloc): the polymorphic retail class on the base's R1_DECLS branch
+@@ -35,8 +39,12 @@
+     virtual bool IsStillRunnable(bool) const;                           // slot 14 0x0093DB10 ?IsStillRunnable@CAIStateGroup_MeleeCombatNearby2@@MBE_N_N@Z
+ private:
+     bool Archer;                                                        // +0x1C
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_ISENEMYCREATUREINCOMBATPOSITION_DECL
++private:
++    bool IsEnemyCreatureInCombatPosition() const;
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MeleeCombatNearby2) == 0x20);  // Ego_r.pdb sizeof; Alloc 0x0090236E pushes 0x20
++FABLE_STATIC_ASSERT_AT(39, sizeof(CAIStateGroup_MeleeCombatNearby2) == 0x20);  // Ego_r.pdb sizeof; Alloc 0x0090236E pushes 0x20
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAIStateGroup_MeleeCombatNearby2 = 0x20.
+@@ -63,6 +71,10 @@
+     unsigned char _pad_0x18[0x4];                            // +0x18
+     bool          Archer;                                    // +0x1c
+     unsigned char _pad_0x1d[0x3];                            // +0x1d
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_ISENEMYCREATUREINCOMBATPOSITION_DECL
++private:
++    bool IsEnemyCreatureInCombatPosition() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAIStateGroup_TavernServer.h
++++ b/rebuild/include/engine/CAIStateGroup_TavernServer.h
+@@ -60,6 +60,10 @@
+     CAIStateGroup_TavernServer();                                         // 0x009016D9
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_ISSERVINGPOINTVALID_DECL
++public:
++    bool IsServingPointValid();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(49, sizeof(CAIStateGroup_TavernServer)==156);
+ #else
+@@ -114,6 +118,10 @@
+     long          ActionPointIndex;                          // +0x90
+     long          SeatIndex;                                 // +0x94
+     float         AverageWalkSpeed;                          // +0x98
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_ISSERVINGPOINTVALID_DECL
++public:
++    bool IsServingPointValid();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CAbilityTrackLevelDef.h
++++ b/rebuild/include/engine/CAbilityTrackLevelDef.h
+@@ -22,6 +22,10 @@
+     CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
+ #endif
+     long ExperienceCost; EHeroAbility AbilityUnlocked; long Description;
++#ifdef FABLE_RETAIL_CABILITYTRACKLEVELDEF_CABILITYTRACKLEVELDEF_DECL
++public:
++    CAbilityTrackLevelDef(CAbilityTrackLevelDef const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(22, sizeof(CAbilityTrackLevelDef)==0x48);
+ #endif
+--- a/rebuild/include/engine/CAnimFilterOf2Groups.h
++++ b/rebuild/include/engine/CAnimFilterOf2Groups.h
+@@ -22,8 +22,12 @@
+     CCharString   Group2;                                                                // +0x08
+     unsigned long Group1CRC;                                                             // +0x0c
+     unsigned long Group2CRC;                                                             // +0x10
++#ifdef FABLE_RETAIL_CANIMFILTEROF2GROUPS_CANIMFILTEROF2GROUPS_DECL
++public:
++    virtual ~CAnimFilterOf2Groups();
++#endif
+ };
+-FABLE_STATIC_ASSERT(offsetof(CAnimFilterOf2Groups, Group1) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CAnimFilterOf2Groups, Group2) == 0x8);
+-FABLE_STATIC_ASSERT(sizeof(CAnimFilterOf2Groups) == 0x14);
++FABLE_STATIC_ASSERT_AT(26, offsetof(CAnimFilterOf2Groups, Group1) == 0x4);
++FABLE_STATIC_ASSERT_AT(27, offsetof(CAnimFilterOf2Groups, Group2) == 0x8);
++FABLE_STATIC_ASSERT_AT(28, sizeof(CAnimFilterOf2Groups) == 0x14);
+ #endif // FABLE_ENGINE_CANIMFILTEROF2GROUPS_H
+--- a/rebuild/include/engine/CAnimationSet.h
++++ b/rebuild/include/engine/CAnimationSet.h
+@@ -71,6 +71,18 @@
+ #else
+     unsigned char DefaultGroup[0x4];                         // +0x1c CDefString
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_CANIMATIONSET_DECL
++public:
++    ~CAnimationSet();
++#endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
++public:
++    CAnimationSet& operator=(CAnimationSet const&);
++#endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_CTOR_DECL
++public:
++    CAnimationSet();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(56, sizeof(CAnimationSet) == 0x20);
+ #endif // FABLE_ENGINE_CANIMATIONSET_H
+--- a/rebuild/include/engine/CBankFile.h
++++ b/rebuild/include/engine/CBankFile.h
+@@ -506,6 +506,10 @@
+ private:
+     void WriteData(unsigned long position, class CDataInputStream& source, unsigned long size, unsigned long padding);   // 0x009CD330
+ public:
++#endif
++#ifdef FABLE_RETAIL_CBANKFILE_SETBANKUPDATESTATUS_DECL
++public:
++    void SetBankUpdateStatus(CCharString*);
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CBlendedEnvironmentTheme.h
++++ b/rebuild/include/engine/CBlendedEnvironmentTheme.h
+@@ -33,6 +33,10 @@
+     CRGBFloatColour Colours[19];
+     float Scalers[30];
+     CIDrawEnvironmentTextureSet TextureSets[3];
++#ifdef FABLE_RETAIL_NENVIRONMENTINTERNAL_CBLENDEDENVIRONMENTTHEME_ASSIGN_DECL
++public:
++    NEnvironmentInternal::CBlendedEnvironmentTheme& operator=(NEnvironmentInternal::CBlendedEnvironmentTheme const&);
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(31, sizeof(NEnvironmentInternal::CBlendedEnvironmentTheme)==500);
+--- a/rebuild/include/engine/CBossDef.h
++++ b/rebuild/include/engine/CBossDef.h
+@@ -21,6 +21,10 @@
+ public:
+     CBossDef();
+ #endif
++#ifdef FABLE_RETAIL_CBOSSDEF_CBOSSDEF_DECL
++public:
++    virtual ~CBossDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(17, sizeof(CBossDef)==84);
+ #endif
+--- a/rebuild/include/engine/CCodaContext.h
++++ b/rebuild/include/engine/CCodaContext.h
+@@ -86,6 +86,18 @@
+     CCodaObject* m_pFree;                                // +0x08
+     int m_nFree;                                         // +0x0c
+     unsigned int m_nObjects;                             // +0x10
++#ifdef FABLE_RETAIL_CCODAOBJECTLIST_ADD_DECL
++public:
++    void Add(CCodaObject*);
++#endif
++#ifdef FABLE_RETAIL_CCODAOBJECTLIST_GETFREE_DECL
++public:
++    CCodaObject* GetFree() const;
++#endif
++#ifdef FABLE_RETAIL_CCODAOBJECTLIST_REMOVEFREE_DECL
++public:
++    void RemoveFree();
++#endif
+ };
+ #if !defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODAOBJECTLIST_API)
+ class CCodaObject : public CCodaObjectBase { };
+--- a/rebuild/include/engine/CCodaSource.h
++++ b/rebuild/include/engine/CCodaSource.h
+@@ -181,5 +181,9 @@
+  unsigned int m_cbPlayCursor;
+  EAXSOURCE_tag *m_pEAXSource;
+  CEAXBuffer *m_pEAXBuffer;
++#ifdef FABLE_RETAIL_CCODASOURCE_SETBUFFER_DECL
++public:
++    bool SetBuffer(CSalBuffer*);
++#endif
+ };
+ #endif
+--- a/rebuild/include/engine/CCombatAbilityBlockingData.h
++++ b/rebuild/include/engine/CCombatAbilityBlockingData.h
+@@ -25,6 +25,10 @@
+  std::set<EWeaponClass> ValidBlockWeaponTypes;
+ private:EWeaponClass WeaponClass;
+ public:virtual ECombatAbilityDataType GetCombatAbilityDataType()const{return COMBAT_ABILITY_DATA_BLOCK;}
++#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_CTOR_DECL
++public:
++    CCombatAbilityBlockingData(ECombatAbilityInterfaceType, EWeaponClass);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(18,sizeof(CCombatAbilityBlockingData)==0x30);
+ #else
+@@ -52,6 +56,10 @@
+     unsigned char _pad_0x1e[0x2];                            // +0x1e
+     unsigned char ValidBlockWeaponTypes[0xc];                // +0x20 set<EWeaponClass,std::less<EWeaponClass>,std::allocator<EWeaponClass>_>
+     unsigned char WeaponClass[0x4];                          // +0x2c EWeaponClass
++#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_CTOR_DECL
++public:
++    CCombatAbilityBlockingData(ECombatAbilityInterfaceType, EWeaponClass);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CCombatAbilityData.h
++++ b/rebuild/include/engine/CCombatAbilityData.h
+@@ -29,6 +29,10 @@
+         return false;
+     }
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATABILITYDATA_ASSIGN_DECL
++public:
++    CCombatAbilityData& operator=(CCombatAbilityData const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(22,sizeof(CCombatAbilityData)==0x18);
+ #else
+@@ -49,6 +53,10 @@
+     float         SecondsToWaitBeforeRepeat;                 // +0x0c
+     long          Anim_TablePos;                             // +0x10 CDefString::TablePos
+     unsigned char InterfaceType[0x4];                        // +0x14 ECombatAbilityInterfaceType
++#ifdef FABLE_RETAIL_CCOMBATABILITYDATA_ASSIGN_DECL
++public:
++    CCombatAbilityData& operator=(CCombatAbilityData const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CCreatureActionBase.h
++++ b/rebuild/include/engine/CCreatureActionBase.h
+@@ -440,6 +440,14 @@
+     static std::map<EActionRegisteredType,CCountedPointer<CCreatureActionBase> > RegisteredActions;
+ public:
+     static void __fastcall StatRegisterClass();                         // 0x006F5C10
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_INITIALISEACTIONPAUSE_DECL
++private:
++    void InitialiseActionPause();
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETPERCENTAGECOMPLETE_DECL
++public:
++    float GetPercentageComplete() const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(338, sizeof(CCreatureActionBase)==0xa8);
+@@ -509,6 +517,14 @@
+     unsigned char    ActionEvents[0xc];                      // +0x84 vector<CCountedPointer<NCreatureAction::CActionEventBase>,std::allocator<CCountedPointer<NCreatureAction::CActionEventBase>_>_>
+     unsigned char    CutSceneEvents[0xc];                    // +0x90 map<long,CCharString,std::less<long>,std::allocator<std::pair<long_const_,CCharString>_>_>
+     unsigned char    DependentThings[0xc];                   // +0x9c vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_INITIALISEACTIONPAUSE_DECL
++private:
++    void InitialiseActionPause();
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETPERCENTAGECOMPLETE_DECL
++public:
++    float GetPercentageComplete() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CCreatureAction_DropWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_DropWeapon.h
+@@ -20,8 +20,12 @@
+ public:
+     virtual void PerformAction();
+     virtual CCreatureActionBase * Clone() const;
++#ifdef FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
++public:
++    static void __fastcall DropWeapon(CThing&, CTCCarrying&, CThing&);
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DropWeapon) == 0xa8);
++FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_DropWeapon) == 0xa8);
+ #else
+ 
+ #pragma pack(push, 1)
+@@ -30,6 +34,10 @@
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+     unsigned char _pad_0x84[0x24];                           // +0x84
++#ifdef FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
++public:
++    static void __fastcall DropWeapon(CThing&, CTCCarrying&, CThing&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CDefClassBase.h
++++ b/rebuild/include/engine/CDefClassBase.h
+@@ -130,6 +130,10 @@
+     unsigned char       Setup : 1;                                       // +0x24
+     unsigned char       Template : 1;
+     unsigned char       DefaultValsApplied : 1;
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL
++public:
++    CDefClassBase& operator=(CDefClassBase const&);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(120, sizeof(CDefClassBase) == 0x25);
+@@ -148,6 +152,10 @@
+     CDefinitionManager* PDefManager;                         // +0x1c
+     unsigned long       GlobalIndex;                         // +0x20
+     unsigned char       DefaultValsApplied[0x1];             // +0x24 bitfield group: uchar:1
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL
++public:
++    CDefClassBase& operator=(CDefClassBase const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -272,6 +272,14 @@
+     bool UseSafeBinaryFormat;
+     unsigned char _pad_0xc1[3];
+     unsigned char RecompiledDefs[12];
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_0044BA90_DECL
++public:
++    bool GetDef_0044ba90(long, CDefPointer<CDefClassBase const>&);
++#endif
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_008AEE60_DECL
++public:
++    bool GetDef_008aee60(CCharString const&, CDefPointer<CDefClassBase const>&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(146, sizeof(CDefinitionManager)==0xd0);
+ #if defined(FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATESUBDEF) && !defined(FABLE_RETAIL_DEFINITION_INDEX_OWNER)
+@@ -1075,6 +1083,14 @@
+     unsigned char                       _pad_0xc1[0x1];      // +0xc1
+     unsigned char                       _pad_0xc2[0x2];      // +0xc2
+     unsigned char                       RecompiledDefs[0xc]; // +0xc4 map<unsigned_long,CDefPointer<CDefClassBase>,std::less<unsigned_long>,std::allocator<std::pair<unsigned_long_const_,CDefPointer<CDefClassBase>_>_>_> (retail 12-byte STLport map)
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_0044BA90_DECL
++public:
++    bool GetDef_0044ba90(long, CDefPointer<CDefClassBase const>&);
++#endif
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_008AEE60_DECL
++public:
++    bool GetDef_008aee60(CCharString const&, CDefPointer<CDefClassBase const>&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CDisplayViewManager.h
++++ b/rebuild/include/engine/CDisplayViewManager.h
+@@ -27,6 +27,10 @@
+     CViewBase*      PCurrentView_Data;                       // +0x00 CCountedPointer<NDisplayView::CViewBase>::Data
+ #endif
+     CCPPointerInfo* PCurrentView_Info;                       // +0x04 CCountedPointer<NDisplayView::CViewBase>::Info
++#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_CDISPLAYVIEWMANAGER_DECL
++public:
++    CDisplayViewManager();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CEngine.h
++++ b/rebuild/include/engine/CEngine.h
+@@ -319,6 +319,10 @@
+ #else
+     class CSimpleMemoryPool* GetFrameMemoryPool() { return (class CSimpleMemoryPool*)FrameMemoryPool; }
+ #endif
++#endif
++#ifdef FABLE_RETAIL_CENGINE_CHANGECAMERAANGLE_DECL
++public:
++    void ChangeCameraAngle();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(102, sizeof(CEngine) == 0x178);
+@@ -433,6 +437,10 @@
+     unsigned char    RenderLayers[0xc];                      // +0x15c CArray<CEngineLayerRenderer_*>
+     unsigned char    EngineComponents[0xc];                  // +0x168 CArray<CEngineComponent_*>
+     unsigned char    _pad_0x174[0x4];                        // +0x174
++#ifdef FABLE_RETAIL_CENGINE_CHANGECAMERAANGLE_DECL
++public:
++    void ChangeCameraAngle();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CEnvironment.h
++++ b/rebuild/include/engine/CEnvironment.h
+@@ -283,6 +283,10 @@
+     CIntelligentPointer<CThing>          PRainSplashParticle; // +0x1968
+ #else
+     unsigned char                        PRainSplashParticle[0x8]; // +0x1968 CIntelligentPointer<CThing>
++#endif
++#ifdef FABLE_RETAIL_CENVIRONMENT_BUILDTHEMES_DECL
++private:
++    void BuildThemes();
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
++++ b/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
+@@ -90,6 +90,10 @@
+     long ThemeTransitionTargetIndex;                                     // +0x8c
+     NScreenEffect::CScreenEffectPriorityStack ScreenEffectPriorityStack; // +0x90
+     friend struct CEnvironmentSpellEffectInterpolatorLayout;
++#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_RADIALBLURSETCENTERWORLDPOS_DECL
++public:
++    void RadialBlurSetCenterWorldPos(void*, C3DVector const&);
++#endif
+ };
+ struct CEnvironmentSpellEffectInterpolatorLayout {
+     enum { StackOffset = offsetof(CEnvironmentSpellEffectInterpolator, ScreenEffectPriorityStack) };
+--- a/rebuild/include/engine/CFadeInFadeOutBase.h
++++ b/rebuild/include/engine/CFadeInFadeOutBase.h
+@@ -170,6 +170,10 @@
+         ToColour = CRGBColour(0, 0, 0, 255);
+     }
+ #endif
++#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_CTOR_DECL
++public:
++    CFadeInFadeOutBase();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CFileFormatBrush.h
++++ b/rebuild/include/engine/CFileFormatBrush.h
+@@ -63,6 +63,10 @@
+ class CFileFormatBrush:public CReplaceSerialise<CFileFormatBrush,COldFileFormatBrush>{public:
+  C2DBoxI GameArea;char ScriptName[32];float CreationTimeSeconds;long CreationPattern;
+  long NumberOfThingsToMove,NumberOfThingsToDelete,NumberOfThingsToAdd;
++#ifdef FABLE_RETAIL_CFILEFORMATBRUSH_CONVERTFROMOLD_DECL
++public:
++    void ConvertFromOld(COldFileFormatBrush const*);
++#endif
+ };
+ class CFileFormatBrushCell:public CBaseSerialise<CFileFormatBrushCell,1>{public:float Height;unsigned char Theme[3],ThemeBlend[2];};
+ class CFileFormatBrushThingToMove:public CBaseSerialise<CFileFormatBrushThingToMove,1>{public:unsigned __int64 UniqueID;C3DVector Position;C3DAngles FacingAngles;};
+--- a/rebuild/include/engine/CFrameRateSmoother.h
++++ b/rebuild/include/engine/CFrameRateSmoother.h
+@@ -24,6 +24,10 @@
+     long          FirstTime;                                 // +0x20
+     long          LastTime;                                  // +0x24
+     double        SmoothedTime;                              // +0x28
++#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_GETSMOOTHEDTIME_DECL
++public:
++    double GetSmoothedTime() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(25, sizeof(CFrameRateSmoother) == 0x30);
+ #endif // FABLE_ENGINE_CFRAMERATESMOOTHER_H
+--- a/rebuild/include/engine/CGameCameraManager.h
++++ b/rebuild/include/engine/CGameCameraManager.h
+@@ -264,6 +264,10 @@
+     bool IsSwitchingIntoGeneralCase() const;
+     void SwitchIntoGeneralCase();                                                             // 0x0069E2E0
+ #endif
++#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_GETNOCONTROLMOVEMENTTIME_DECL
++public:
++    float GetNoControlMovementTime() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(127, sizeof(CGameCameraManager) == 0x160);
+ #elif defined(FABLE_RETAIL_CGAMECAMERAMANAGER_LOOKAROUND)
+@@ -366,6 +370,10 @@
+  // (the row reads Camera.WorldPosition at manager +0x04 and calls CCamera::GetFOV with ecx = manager+4).
+  CCamera& GetCamera(){return Camera;}
+  const CCamera& GetCamera() const{return Camera;}
++#endif
++#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_GETNOCONTROLMOVEMENTTIME_DECL
++public:
++    float GetNoControlMovementTime() const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(213, sizeof(CGameCameraManager)==0x160);
+@@ -632,6 +640,10 @@
+     // ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (public), out of line at 0x006988B0 (landed; reloc_bindings.tsv binds it). Declaration only.
+ public:
+     void PushCurrentManualMode();                                         // 0x006988B0
++#endif
++#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_GETNOCONTROLMOVEMENTTIME_DECL
++public:
++    float GetNoControlMovementTime() const;
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CGameJoystickManager.h
++++ b/rebuild/include/engine/CGameJoystickManager.h
+@@ -43,6 +43,10 @@
+     long          MainPlayerJoystickDeviceNumber;            // +0x04
+     bool          MainPlayerJoystickDeviceNumberSet;         // +0x08
+     unsigned char _pad_0x09[0x3];                            // +0x09
++#ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_SETMAINPLAYERJOYSTICKDEVICENUMBER_DECL
++public:
++    void SetMainPlayerJoystickDeviceNumber(long);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CGamePlayerInterface.h
++++ b/rebuild/include/engine/CGamePlayerInterface.h
+@@ -88,8 +88,28 @@
+  bool HasCalledInputUpdateThisFrame;
+ public:
+  CGamePlayerInterface & operator=(const CGamePlayerInterface & p0);
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESPELLS_DECL
++public:
++    bool IsToggleSpells() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESNEAK_DECL
++public:
++    bool IsToggleSneak() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLEEXPRESSIONSHIFT_DECL
++public:
++    bool IsToggleExpressionShift() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISREQUIREATTACKBUTTONHELDFORFLOURISH_DECL
++public:
++    bool IsRequireAttackButtonHeldForFlourish() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
++public:
++    static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CGamePlayerInterface)==2200);
++FABLE_STATIC_ASSERT_AT(92, sizeof(CGamePlayerInterface)==2200);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CGAMEPLAYERINTERFACE_H
+@@ -711,6 +731,26 @@
+     long                CurrentEventInProcessedInput;        // +0x890
+     bool                HasCalledInputUpdateThisFrame;       // +0x894
+     unsigned char       _pad_0x895[0x3];                     // +0x895
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESPELLS_DECL
++public:
++    bool IsToggleSpells() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESNEAK_DECL
++public:
++    bool IsToggleSneak() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLEEXPRESSIONSHIFT_DECL
++public:
++    bool IsToggleExpressionShift() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISREQUIREATTACKBUTTONHELDFORFLOURISH_DECL
++public:
++    bool IsRequireAttackButtonHeldForFlourish() const;
++#endif
++#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
++public:
++    static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CGameScriptThing.h
++++ b/rebuild/include/engine/CGameScriptThing.h
+@@ -162,6 +162,14 @@
+     C3DVector                   HomePos;                                 // +0x34
+     float                       AngleXY;                                 // +0x40
+     CWorld*                     World;                                   // +0x44
++#ifdef FABLE_RETAIL_CGAMESCRIPTTHING_DECREMENTSCRIPTCOUNTER_DECL
++public:
++    void DecrementScriptCounter();
++#endif
++#ifdef FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING_DECL
++private:
++    void InitFromThing(CThing const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(56, sizeof(CGameScriptThing) == 0x48);
+ FABLE_STATIC_ASSERT_AT(57, offsetof(CGameScriptThing, PThing) == 0xc);
+@@ -193,6 +201,14 @@
+     float            HomePos_Z;                              // +0x3c C3DVector::Z
+     float            AngleXY;                                // +0x40
+     CWorld*          World;                                  // +0x44
++#ifdef FABLE_RETAIL_CGAMESCRIPTTHING_DECREMENTSCRIPTCOUNTER_DECL
++public:
++    void DecrementScriptCounter();
++#endif
++#ifdef FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING_DECL
++private:
++    void InitFromThing(CThing const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CHeroAbilityStatPackage.h
++++ b/rebuild/include/engine/CHeroAbilityStatPackage.h
+@@ -14,6 +14,10 @@
+     bool IsValid(const CTCHeroExperience& experience) const;
+     void AddStatThreshold(EHeroTrainableStatType stat, long threshold);
+     std::map<EHeroTrainableStatType, long> StatThresholds;              // +0x00
++#ifdef FABLE_RETAIL_CHEROABILITYSTATPACKAGE_CHEROABILITYSTATPACKAGE_DECL
++public:
++    CHeroAbilityStatPackage();
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CHeroAbilityStatPackage) == 0xc);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CHeroAbilityStatPackage) == 0xc);
+ #endif // FABLE_ENGINE_CHEROABILITYSTATPACKAGE_H
+--- a/rebuild/include/engine/CHeroAbilityStatWeight.h
++++ b/rebuild/include/engine/CHeroAbilityStatWeight.h
+@@ -21,6 +21,10 @@
+ #else
+     unsigned char StatWeights[0xc];                             // +0x00 map<EHeroTrainableStatType,float> (STLport, 12 bytes)
+ #endif
++#ifdef FABLE_RETAIL_CHEROABILITYSTATWEIGHT_CHEROABILITYSTATWEIGHT_DECL
++public:
++    CHeroAbilityStatWeight();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CHeroAbilityStatWeight) == 0xc);
+ #endif // FABLE_ENGINE_CHEROABILITYSTATWEIGHT_H
+--- a/rebuild/include/engine/CInputProcessGameBase.h
++++ b/rebuild/include/engine/CInputProcessGameBase.h
+@@ -131,6 +131,10 @@
+     virtual bool IsInputEventToBeSentToThisInputProcess(const CInputEvent& event) const;             // slot 8, 0x00687DB0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISGAMEACTIONEVENTINQUEUE_DECL
++protected:
++    bool IsGameActionEventInQueue(EGameAction, EInputButtonEventType) const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(67, sizeof(CInputProcessGameBase) == 0x28);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+@@ -212,6 +216,10 @@
+     CGameDefinitionManager* DefinitionManager;               // +0x1c
+     CMainGameComponent*     Component;                       // +0x20
+     CGamePlayerInterface*   PGamePlayerInterface;            // +0x24
++#ifdef FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISGAMEACTIONEVENTINQUEUE_DECL
++protected:
++    bool IsGameActionEventInQueue(EGameAction, EInputButtonEventType) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CMainGameComponent.h
++++ b/rebuild/include/engine/CMainGameComponent.h
+@@ -505,6 +505,10 @@
+ public:
+     virtual bool IsEditorActive() const;                // slot 9 0x004197B0
+ #endif
++#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTSECONDSTOWF_DECL
++public:
++    static long __fastcall ConvertSecondsToWF(float);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(343, sizeof(CMainGameComponent)==0x161E8);
+ #endif
+--- a/rebuild/include/engine/CNetworkClient.h
++++ b/rebuild/include/engine/CNetworkClient.h
+@@ -61,6 +61,10 @@
+     long LocalFrame;
+     unsigned long Checksum1,Checksum2;
+     CMainGameComponent* GameComponent;
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_UPDATE_DECL
++public:
++    void Update(long, unsigned long, unsigned long);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(41, sizeof(CNetworkClient)==0x2680);
+ #else
+@@ -83,6 +87,10 @@
+     unsigned long       Checksum2;                           // +0x2674
+     CMainGameComponent* GameComponent;                       // +0x2678
+     unsigned char       _pad_0x267c[0x4];                    // +0x267c
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_UPDATE_DECL
++public:
++    void Update(long, unsigned long, unsigned long);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/COpinionReactionManager.h
++++ b/rebuild/include/engine/COpinionReactionManager.h
+@@ -203,6 +203,10 @@
+     CIntelligentPointer<CThing> PThingOpinionSource;                     // +0x714
+     std::list<CIntelligentPointer<const CThing> > OpinionSourcesList;    // +0x71c
+     CIntelligentPointer<const CThingAICreature> DebugCreature;           // +0x720
++#ifdef FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE_DECL
++public:
++    bool AttachOpinionSource(CThing&, long, CTCOpinionSource**) const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(71, sizeof(COpinionReactionManager) == 0x728);
+ #endif
+--- a/rebuild/include/engine/CParentDefClassBase.h
++++ b/rebuild/include/engine/CParentDefClassBase.h
+@@ -95,6 +95,10 @@
+     long          InstantiationName_TablePos;                            // +0x25 CDefString InstantiationName (TablePos)
+     unsigned char SubDefInfoMap[0x10];                                   // +0x29 CVectorMap<unsigned long,CSubDefInfo,CKeyPairCompareLess<..> >
+ #endif
++#ifdef FABLE_RETAIL_CPARENTDEFCLASSBASE_ASSIGN_DECL
++public:
++    CParentDefClassBase& operator=(CParentDefClassBase const&);
++#endif
+ };
+ #if !defined(FABLE_RETAIL_UISTATE_ALIGNED_HOST_PASS31) || !defined(FABLE_RETAIL_PASS23_HOST_TEST_ABI)
+ #pragma pack(pop)
+@@ -111,6 +115,10 @@
+     unsigned char _base_0x04[0x21];                          // +0x04 flattened base-class subobject(s)
+     long          InstantiationName_TablePos;                // +0x25 CDefString::TablePos
+     unsigned char SubDefInfoMap[0x10];                       // +0x29 CVectorMap<unsigned_long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned_long,CDefClassBase::CSubDefInfo>_>
++#ifdef FABLE_RETAIL_CPARENTDEFCLASSBASE_ASSIGN_DECL
++public:
++    CParentDefClassBase& operator=(CParentDefClassBase const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CPlayer.h
++++ b/rebuild/include/engine/CPlayer.h
+@@ -662,6 +662,34 @@
+     // row 0x0048A1A0: ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+ private:
+     void InitPlayerHeroLogBook();
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_UNINITCHARACTER_DECL
++public:
++    void UninitCharacter();
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_GETFREECAMERA_DECL
++public:
++    CCamera GetFreeCamera(float) const;
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_SETPLAYERCHARACTER_DECL
++public:
++    void SetPlayerCharacter(CThingPlayerCreature*);
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE_DECL
++public:
++    void SetControlledCreature(CThingPlayerCreature*);
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_INITPLAYERGUI_DECL
++private:
++    void InitPlayerGui();
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_INITCHARACTERAS_DECL
++public:
++    void InitCharacterAs(CCharString const&);
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_HASMODE_DECL
++public:
++    bool HasMode(EPlayerMode) const;
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -539,6 +539,30 @@
+     // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ).
+ public:
+     CMiniMapDisplay& GetMiniMap();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_HIDESCREENSHOTMESSAGE_DECL
++public:
++    void HideScreenshotMessage();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
++public:
++    static CPlayerGuiDef const& __fastcall PeekGuiDef();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_DRAW2DTEXT_DECL
++public:
++    void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_ADDGUILDSEALMESSAGE_DECL
++public:
++    void AddGuildSealMessage(CCharString const&, long, bool);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_FORCECLOSE_DECL
++public:
++    void ForceClose();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_FORCEOPEN_DECL
++public:
++    void ForceOpen();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(291, sizeof(CPlayerGui)==0x338);
+@@ -753,6 +777,30 @@
+     // includer brings std::vector.
+     void GetPerceivedThings(std::vector<const class CThing*>& things);  // 0x00437910
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_HIDESCREENSHOTMESSAGE_DECL
++public:
++    void HideScreenshotMessage();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
++public:
++    static CPlayerGuiDef const& __fastcall PeekGuiDef();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_DRAW2DTEXT_DECL
++public:
++    void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_ADDGUILDSEALMESSAGE_DECL
++public:
++    void AddGuildSealMessage(CCharString const&, long, bool);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_FORCECLOSE_DECL
++public:
++    void ForceClose();
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_FORCEOPEN_DECL
++public:
++    void ForceOpen();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CPlayerManager.h
++++ b/rebuild/include/engine/CPlayerManager.h
+@@ -66,6 +66,18 @@
+     long                    PlayerNeutral;                   // +0x18
+     long                    MainPlayer;                      // +0x1c
+     unsigned char           HeroSwapPlayerScriptNames[0xc];  // +0x20 vector<CCharString>
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL
++public:
++    void RemovePlayerCharacter(long);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL
++public:
++    CRGBColour GetMultiplayerColour(long) const;
++#endif
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_DRAWGETENVIRONMENTINFO_DECL
++public:
++    bool DrawGetEnvironmentInfo(long, CWideString&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(57, sizeof(CPlayerManager) == 0x2c);
+ #else
+@@ -125,6 +137,18 @@
+     // ?CreatePlayers@CPlayerManager@@QAEXXZ (out of line at 0x0044A530, the landed self row). Declaration only: no layout change.
+     void CreatePlayers();                                            // 0x0044A530
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL
++public:
++    void RemovePlayerCharacter(long);
++#endif
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL
++public:
++    CRGBColour GetMultiplayerColour(long) const;
++#endif
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_DRAWGETENVIRONMENTINFO_DECL
++public:
++    bool DrawGetEnvironmentInfo(long, CWideString&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CQuestManager.h
++++ b/rebuild/include/engine/CQuestManager.h
+@@ -801,6 +801,22 @@
+ public:
+     bool IsQuestFailed(const CCharString& quest_name) const;             // 0x004AF280
+ #endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_GETACTIVEEXCLUSIVEQUESTNAME_DECL
++public:
++    CCharString const& GetActiveExclusiveQuestName() const;
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_DECL
++public:
++    void AddFeatCard(long, CCharString const&, CCharString const&);
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE_DECL
++public:
++    bool IsQuestActive(CCharString const&) const;
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE_DECL
++public:
++    bool SetQuestCardObjective(CCharString const&, CCharString const&, CCharString const&, CCharString const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(527, sizeof(CQuestManager) == 0xb4);
+ #ifdef FABLE_RETAIL_CARD_ACTIVATION_PASS33
+@@ -865,6 +881,22 @@
+     unsigned char            QuestsWithResourcesLoadedThatAreNotActivated[0xc];  // +0x9c set<CCharString,std::less<CCharString>,std::allocator<CCharString>_>
+     unsigned char            PMostRecentValidUsedTarget[0x8]; // +0xa8 CIntelligentPointer<CThing>
+     CCharStringData*         PMostRecentValidUsedTargetName_PStringData; // +0xb0 CCharString::PStringData
++#ifdef FABLE_RETAIL_CQUESTMANAGER_GETACTIVEEXCLUSIVEQUESTNAME_DECL
++public:
++    CCharString const& GetActiveExclusiveQuestName() const;
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_DECL
++public:
++    void AddFeatCard(long, CCharString const&, CCharString const&);
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE_DECL
++public:
++    bool IsQuestActive(CCharString const&) const;
++#endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE_DECL
++public:
++    bool SetQuestCardObjective(CCharString const&, CCharString const&, CCharString const&, CCharString const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CRandomAppearanceMorph.h
++++ b/rebuild/include/engine/CRandomAppearanceMorph.h
+@@ -99,6 +99,10 @@
+  void AddSkeletalMorphToMorphSet(unsigned long& seed,const CSkeletalMorph& morph,CMorphSet& morph_set) const;
+ #endif
+  void GetRandomTextureMorphs(unsigned long&,unsigned long,const TTextureMorphMap&,CArray<CMorphSet::CMorphSetTextureMorph>&) const;
++#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CTOR_DECL
++public:
++    CRandomAppearanceMorph();
++#endif
+ };
+ #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_GETRANDOMTEXTUREMORPHS_BODY
+ // NF98 opt-in (round 8, q11251, one definition): Ego_r.pdb / FableWin.pdb
+--- a/rebuild/include/engine/CRegionMinimap.h
++++ b/rebuild/include/engine/CRegionMinimap.h
+@@ -231,6 +231,14 @@
+     unsigned long MaxRegionMinimapThemeColours;              // +0x54
+     unsigned char RegionMinimapThemeColour[0xc];             // +0x58 vector<CRGBColour,std::allocator<CRGBColour>_>
+ #endif
++#ifdef FABLE_RETAIL_CREGIONMINIMAP_INITIALISETEXTURE_DECL
++public:
++    void InitialiseTexture();
++#endif
++#ifdef FABLE_RETAIL_CREGIONMINIMAP_INITIALISEREGIONMINIMAPSIZE_DECL
++public:
++    void InitialiseRegionMinimapSize(CWorldMap const&, CRegion const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CSalOpenAL.h
++++ b/rebuild/include/engine/CSalOpenAL.h
+@@ -735,9 +735,13 @@
+ #endif
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CSALOPENAL_LOADDLL_DECL
++public:
++    bool LoadDLL(bool);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
+-FABLE_STATIC_ASSERT(sizeof(CSalOpenAL)==0x1B8);
++FABLE_STATIC_ASSERT_AT(740, sizeof(CSalOpenAL)==0x1B8);
+ #endif
+ #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
+ inline void CSalOpenAL::SourceQueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers) {
+--- a/rebuild/include/engine/CSalPlatform.h
++++ b/rebuild/include/engine/CSalPlatform.h
+@@ -97,6 +97,22 @@
+  CCodaObjectList m_Sw2DVoices;
+  CCodaObjectList m_Sw3DVoices;
+  unsigned int m_ffUpdate;
++#ifdef FABLE_RETAIL_CSALCONTEXT_RELEASEVOICE_DECL
++public:
++    void ReleaseVoice(CSalVoice*);
++#endif
++#ifdef FABLE_RETAIL_CSALCONTEXT_ALLOCATESW2DVOICE_DECL
++public:
++    int AllocateSw2DVoice(CCodaSource const*, CSalVoice**);
++#endif
++#ifdef FABLE_RETAIL_CSALCONTEXT_ALLOCATEHW2DVOICE_DECL
++public:
++    int AllocateHw2DVoice(CCodaSource const*, CSalVoice**);
++#endif
++#ifdef FABLE_RETAIL_CSALCONTEXT_ALLOCATEHW3DVOICE_DECL
++public:
++    int AllocateHw3DVoice(CCodaSource const*, CSalVoice**);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
+ class CSalReverb;
+--- a/rebuild/include/engine/CSalSw3DVoice.h
++++ b/rebuild/include/engine/CSalSw3DVoice.h
+@@ -58,5 +58,9 @@
+  unsigned short m_gainEnvironmentNew;
+  bool m_bUpdateEnvironmentGain;
+ #endif
++#ifdef FABLE_RETAIL_CSALSW3DVOICE_CSALSW3DVOICE_DECL
++public:
++    virtual ~CSalSw3DVoice();
++#endif
+ };
+ #endif
+--- a/rebuild/include/engine/CScriptConversation.h
++++ b/rebuild/include/engine/CScriptConversation.h
+@@ -54,6 +54,14 @@
+     bool                        StartedCurrentLineSpeech;    // +0x29
+     bool                        PlayDuringCutScenes;         // +0x2a
+     unsigned char               _pad_0x2b[0x1];              // +0x2b
++#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_CSCRIPTCONVERSATION_DECL
++public:
++    ~CScriptConversation();
++#endif
++#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_ONCLEANUP_DECL
++public:
++    void OnCleanup(bool);
++#endif
+ };
+ #pragma pack(pop)
+ #ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+--- a/rebuild/include/engine/CScriptConversationManager.h
++++ b/rebuild/include/engine/CScriptConversationManager.h
+@@ -35,6 +35,10 @@
+     std::map<long, CScriptConversation> Conversations;                         // +0x00
+     long NextConversationIndex;                                                // +0x0C
+     bool AlwaysShowText;                                                       // +0x10
++#ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION_DECL
++public:
++    void AddPersonToConversation(long, CThing&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(19, sizeof(CScriptConversationManager) == 0x14);
+ #endif
+--- a/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
+@@ -103,6 +103,10 @@
+ private: // Both original full class records: PImp is private.
+ #endif
+     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;                                        // +0x08
++#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_ASSIGN_DECL
++public:
++    CScriptGameResourceObjectScriptedThingBase& operator=(CScriptGameResourceObjectScriptedThingBase const&);
++#endif
+ };
+ #ifdef FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32
+ // VC7.1 expands this assignment into the base and counted-pointer calls in the hostage script.
+@@ -139,6 +143,10 @@
+     unsigned char                               _pad_0x04[0x4]; // +0x04
+     CScriptGameResourceObjectScriptedThingBase* PImp_Data;   // +0x08 CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::Data
+     CCPPointerInfo*                             PImp_Info;   // +0x0c CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::Info
++#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_ASSIGN_DECL
++public:
++    CScriptGameResourceObjectScriptedThingBase& operator=(CScriptGameResourceObjectScriptedThingBase const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CScriptedMapBrush.h
++++ b/rebuild/include/engine/CScriptedMapBrush.h
+@@ -75,6 +75,14 @@
+     // NF175 opt-in (q4390): Ego_r.pdb 0x00735340 + FableWin.pdb 0x027CABD0 ?GetThingsMovement@CScriptedMapBrush@@QBEABVCThingPosAndOrientation@1@_K@Z.
+     const CThingPosAndOrientation& GetThingsMovement(unsigned __int64) const;
+ #endif
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME_DECL
++public:
++    CCharString const& GetName() const;
++#endif
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETGAMEAREA_DECL
++public:
++    C2DBoxI const& GetGameArea() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(32, sizeof(CScriptedMapBrush)==0x54);
+ #else // FABLE_RETAIL_CSCRIPTEDMAPBRUSH
+@@ -105,6 +113,14 @@
+     CCharStringData* BrushName_PStringData;                  // +0x48 CCharString::PStringData
+     float            CreationTimeSeconds;                    // +0x4c
+     long             CreationPattern;                        // +0x50
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME_DECL
++public:
++    CCharString const& GetName() const;
++#endif
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETGAMEAREA_DECL
++public:
++    C2DBoxI const& GetGameArea() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CSimVoice.h
++++ b/rebuild/include/engine/CSimVoice.h
+@@ -10,7 +10,11 @@
+     CVectorMap<EReactionSpeechType, long> Voices;
+ 
+     bool EntryExists(EReactionSpeechType type) const;
++#ifdef FABLE_RETAIL_CSIMVOICE_CSIMVOICE_DECL
++public:
++    virtual ~CSimVoice();
++#endif
+ };
+ 
+-FABLE_STATIC_ASSERT(sizeof(CSimVoice) == 24);
++FABLE_STATIC_ASSERT_AT(15, sizeof(CSimVoice) == 24);
+ #endif
+--- a/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h
+@@ -65,6 +65,10 @@
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL
++public:
++    CSpecialAbilitiesPhysicalShieldDef& operator=(CSpecialAbilitiesPhysicalShieldDef const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(900,sizeof(CSpecialAbilitiesPhysicalShieldDef)==0x148);
+ #else
+@@ -118,6 +122,10 @@
+ // ?Alloc@CSpecialAbilitiesPhysicalShieldDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL
++public:
++    CSpecialAbilitiesPhysicalShieldDef& operator=(CSpecialAbilitiesPhysicalShieldDef const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CString.h
++++ b/rebuild/include/engine/CString.h
+@@ -120,6 +120,10 @@
+     CString SpanIncluding(const char* lpszCharSet) const;    // 0x00C0E2C0
+     CString SpanExcluding(const char* lpszCharSet) const;    // 0x00C0E310
+ #endif
++#ifdef FABLE_RETAIL_CSTRING_CSTRING_DECL
++public:
++    CString(CString const&);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CSTRING_ALLOCCOPY
+ extern char* _afxPchNil;                                     // 0x0139C900
+--- a/rebuild/include/engine/CTCAnimationComplex.h
++++ b/rebuild/include/engine/CTCAnimationComplex.h
+@@ -42,6 +42,10 @@
+     virtual void OnFrameUpdate();  // slot 31, 0x0070B480
+ public:
+ #endif // FABLE_RETAIL_CTCANIMATIONCOMPLEX_VSLOTS3
++#ifdef FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
++public:
++    CAnimateThing const& PeekAnimation() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(43, sizeof(CTCAnimationComplex)==16);
+ #else
+@@ -69,6 +73,10 @@
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x0070B600
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
++public:
++    CAnimateThing const& PeekAnimation() const;
++#endif
+ };
+ #endif // FABLE_RETAIL_CTCANIMATIONCOMPLEX_FULL
+ #endif // FABLE_ENGINE_CTCANIMATIONCOMPLEX_H
+--- a/rebuild/include/engine/CTCBerserk.h
++++ b/rebuild/include/engine/CTCBerserk.h
+@@ -67,6 +67,18 @@
+ public:
+     void CancelForCutscene();                                           // 0x0078D210
+ #endif
++#ifdef FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL
++public:
++    void SetAnimationTime(float);
++#endif
++#ifdef FABLE_RETAIL_CTCBERSERK_GETSUPERRUMBLE_DECL
++public:
++    void GetSuperRumble(float&, float&, float&, float&) const;
++#endif
++#ifdef FABLE_RETAIL_CTCBERSERK_INCREASEBERSERKDAMAGETOMEMULTIPLIER_DECL
++public:
++    void IncreaseBerserkDamageToMeMultiplier();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(48, sizeof(CTCBerserk)==0x74);
+ #else
+@@ -123,6 +135,18 @@
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x0078DAF0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL
++public:
++    void SetAnimationTime(float);
++#endif
++#ifdef FABLE_RETAIL_CTCBERSERK_GETSUPERRUMBLE_DECL
++public:
++    void GetSuperRumble(float&, float&, float&, float&) const;
++#endif
++#ifdef FABLE_RETAIL_CTCBERSERK_INCREASEBERSERKDAMAGETOMEMULTIPLIER_DECL
++public:
++    void IncreaseBerserkDamageToMeMultiplier();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCBulletTime.h
++++ b/rebuild/include/engine/CTCBulletTime.h
+@@ -130,6 +130,10 @@
+     virtual void OnRemove();                                         // slot 2, 0x0079D7D0
+ public:
+ #endif // FABLE_RETAIL_CTCBULLETTIME_ONREMOVE
++#ifdef FABLE_RETAIL_CTCBULLETTIME_CANCELFORCUTSCENE_DECL
++public:
++    void CancelForCutscene();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(92, sizeof(CTCBulletTime)==0x58);
+ #ifdef FABLE_RETAIL_CTCBULLETTIME_MEMBERS
+@@ -191,6 +195,10 @@
+     bool                      Paused;                        // +0x55
+     bool                      CutSceneCancel;                // +0x56
+     unsigned char             _pad_0x57[0x1];                // +0x57
++#ifdef FABLE_RETAIL_CTCBULLETTIME_CANCELFORCUTSCENE_DECL
++public:
++    void CancelForCutscene();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCBuyableHouse.h
++++ b/rebuild/include/engine/CTCBuyableHouse.h
+@@ -165,6 +165,14 @@
+ public:
+     virtual bool IsComponentSerialisable() const;  // slot 23, 0x006BF7C0
+ public:
++#endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_HASMULTIPLEDRESSLEVELS_DECL
++public:
++    bool HasMultipleDressLevels() const;
++#endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_ISHOUSEBEINGUSED_DECL
++public:
++    bool IsHouseBeingUsed(bool) const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CTCBuyableHouse) == 0x4c);
+@@ -216,6 +224,14 @@
+     // ?GetPrice@CTCBuyableHouse@@QBEJXZ (retail 0x006C0120), as the retail branch declares it. Declaration only: no layout change.
+     long GetPrice() const;                                               // 0x006C0120
+ #endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_HASMULTIPLEDRESSLEVELS_DECL
++public:
++    bool HasMultipleDressLevels() const;
++#endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_ISHOUSEBEINGUSED_DECL
++public:
++    bool IsHouseBeingUsed(bool) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCCarryable.h
++++ b/rebuild/include/engine/CTCCarryable.h
+@@ -65,6 +65,10 @@
+     virtual void OnKill();                                           // slot 14 0x00705150
+     virtual void OnInitialActivate();                                // slot 6  0x00705C30
+ #endif // FABLE_RETAIL_CTCCARRYABLE_VSLOTS3
++#ifdef FABLE_RETAIL_CTCCARRYABLE_GETPCARRIEDBYTHING_DECL
++public:
++    CThing* GetPCarriedByThing();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(46, sizeof(CTCCarryable) == 0x24);
+ #endif // FABLE_ENGINE_CTCCARRYABLE_H
+--- a/rebuild/include/engine/CTCCarrying.h
++++ b/rebuild/include/engine/CTCCarrying.h
+@@ -140,5 +140,13 @@
+     virtual void FrameUpdate();  // slot 9, 0x006A0FE0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGRANGEDWEAPON_DECL
++public:
++    static bool __fastcall IsThingCarryingRangedWeapon(CThing const&);
++#endif
++#ifdef FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON_DECL
++public:
++    static bool __fastcall IsThingCarryingMeleeWeapon(CThing const&);
++#endif
+ };
+ #endif
+--- a/rebuild/include/engine/CTCCombat.h
++++ b/rebuild/include/engine/CTCCombat.h
+@@ -258,6 +258,26 @@
+     static void __fastcall StatRegisterClass();   // 0x007330F0 Ego_r.pdb / FableWin.pdb
+ public:
+     void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
++public:
++    void SetNextComboChainPos(CCombatActionBase const&);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
++public:
++    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
++public:
++    bool IsBlocking() const;
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL
++public:
++    void AddThingToAlwaysBlock(CThing const*);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL
++public:
++    void RemoveThingToAlwaysBlock(CThing const*);
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(116, sizeof(CTCCombat)==0x98);
+@@ -352,6 +372,26 @@
+     static void __fastcall StatRegisterClass();   // 0x007330F0 Ego_r.pdb / FableWin.pdb
+ public:
+     void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
++public:
++    void SetNextComboChainPos(CCombatActionBase const&);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
++public:
++    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
++public:
++    bool IsBlocking() const;
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL
++public:
++    void AddThingToAlwaysBlock(CThing const*);
++#endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL
++public:
++    void RemoveThingToAlwaysBlock(CThing const*);
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CTCCoopSpirit.h
++++ b/rebuild/include/engine/CTCCoopSpirit.h
+@@ -59,6 +59,18 @@
+     void UpdateAppliedMovement();
+     void UpdateAttractionToMaster();
+     void UpdateScreenRestrictingForces();
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_APPLYMOVEMENTVECTOR_DECL
++public:
++    void ApplyMovementVector(C3DVector const&);
++#endif
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_ADDEXPERIENCE_DECL
++public:
++    void AddExperience(long);
++#endif
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_GETSCORE_DECL
++public:
++    long GetScore() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(58, sizeof(CTCCoopSpirit)==0x34);
+ #endif
+@@ -92,6 +104,18 @@
+     CPlayer*         Master;                                 // +0x24
+     CDefPointeeBase* PCoopSpiritDef_Object;                  // +0x28 CDefPointer<CCoopSpiritDef_const_>::Object
+     unsigned char    PParticleEmitter[0x8];                  // +0x2c CIntelligentPointer<CThing>
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_APPLYMOVEMENTVECTOR_DECL
++public:
++    void ApplyMovementVector(C3DVector const&);
++#endif
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_ADDEXPERIENCE_DECL
++public:
++    void AddExperience(long);
++#endif
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_GETSCORE_DECL
++public:
++    long GetScore() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCDParticleEmitter.h
++++ b/rebuild/include/engine/CTCDParticleEmitter.h
+@@ -137,6 +137,10 @@
+ public:
+  virtual ~CTCDParticleEmitter();
+  CTCDParticleEmitter & operator=(const CTCDParticleEmitter & p0);
++#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_DECL
++public:
++    static CThing* __fastcall Create(CCharString const&, C3DVector const&, bool);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(113, sizeof(CTCDParticleEmitter)==72);
+ #elif defined(FABLE_RETAIL_CTCDPARTICLEEMITTER_METHODS_ONLY)
+@@ -157,6 +161,10 @@
+     void SetEmitterOrientation(const CRightHandedSet& orientation);                                   // 0x006E0480
+     void SetAlwaysUpdate(bool always_update);                                                          // 0x006E0590
+     void AttachToThing(CThing& thing, long attach_type, const CCharString& helper_name, long helper_index, float offset);   // 0x006E0BE0
++#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_DECL
++public:
++    static CThing* __fastcall Create(CCharString const&, C3DVector const&, bool);
++#endif
+ };
+ #else
+ // New shared header (chunk 1024, row 0x007CD390 CTCMultiStrike::CTCMultiStrike): the particle-emitter component, interface
+@@ -206,6 +214,10 @@
+     static CThing* FABLE_FASTCALL Create(long, long, float, const C3DVector&, bool);
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_DECL
++public:
++    static CThing* __fastcall Create(CCharString const&, C3DVector const&, bool);
++#endif
+ };
+ #endif
+ #endif
+--- a/rebuild/include/engine/CTCDPhysicalObstruction.h
++++ b/rebuild/include/engine/CTCDPhysicalObstruction.h
+@@ -69,6 +69,10 @@
+ public:
+     virtual bool IsDriverType(long type) const;
+ #endif // FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_DRIVERSLOTS
++#ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE_DECL
++public:
++    static CThing* __fastcall Create(C3DVector const&, C3DVector const&, float);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(65, sizeof(CTCDPhysicalObstruction) == 0x50);
+ #endif // FABLE_ENGINE_CTCDPHYSICALOBSTRUCTION_H
+--- a/rebuild/include/engine/CTCDoor.h
++++ b/rebuild/include/engine/CTCDoor.h
+@@ -83,6 +83,22 @@
+     virtual void BulletTimeFrameUpdate();  // slot 10, 0x007312F0
+ public:
+ #endif // FABLE_RETAIL_CTCDOOR_VSLOTS3
++#ifdef FABLE_RETAIL_CTCDOOR_POSTVANDALISMCRIMEIFDESTROYED_DECL
++public:
++    bool PostVandalismCrimeIfDestroyed() const;
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_OPEN_DECL
++protected:
++    void Open(bool);
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_CLOSE_DECL
++protected:
++    void Close();
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_ISCLOSED_DECL
++public:
++    bool IsClosed() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(77, sizeof(CTCDoor) == 0x24);
+ FABLE_STATIC_ASSERT_AT(78, offsetof(CTCDoor, Jammed) == 0xc);
+@@ -123,6 +139,22 @@
+     // declares it in the retail branch. Declaration only: no layout change.
+     bool IsLockPickable() const;                                         // 0x00730AE0
+ #endif
++#ifdef FABLE_RETAIL_CTCDOOR_POSTVANDALISMCRIMEIFDESTROYED_DECL
++public:
++    bool PostVandalismCrimeIfDestroyed() const;
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_OPEN_DECL
++protected:
++    void Open(bool);
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_CLOSE_DECL
++protected:
++    void Close();
++#endif
++#ifdef FABLE_RETAIL_CTCDOOR_ISCLOSED_DECL
++public:
++    bool IsClosed() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCHero.h
++++ b/rebuild/include/engine/CTCHero.h
+@@ -130,6 +130,10 @@
+     // mov ecx,hero_tc ; call`, 0x004A3C83). Declaration only.
+     void SetTeleportParticle(CThing&);                                   // 0x004AB270
+ #endif // FABLE_RETAIL_CTCHERO_TELEPORTPARTICLE
++#ifdef FABLE_RETAIL_CTCHERO_SETTELEPORTPARTICLE_DECL
++public:
++    void SetTeleportParticle(CThing&);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTCHERO_TITLE
+ FABLE_STATIC_ASSERT_AT(70, sizeof(CTCHero) == 0x38);
+--- a/rebuild/include/engine/CTCHeroExperience.h
++++ b/rebuild/include/engine/CTCHeroExperience.h
+@@ -294,6 +294,10 @@
+     // right after GetRunningNumHits 0x006D63A0; one caller, CDrawCombatMultiplier::Draw 0x006482B0). Declaration only.
+     float GetExperiencePickupMultiplierCurrentLevelFractionComplete() const;   // 0x006D63F0
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETEXPERIENCEPICKUPMULTIPLIER_DECL
++public:
++    long GetExperiencePickUpMultiplier() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(170, sizeof(CTCHeroExperience)==96);
+ #else
+@@ -329,6 +333,10 @@
+     CDefPointeeBase* PDef_Object;                            // +0x54 CDefPointer<CHeroExperienceDef_const_>::Object
+     CDefPointeeBase* PHeroCombatDef_Object;                  // +0x58 CDefPointer<CHeroCombatDef_const_>::Object
+     unsigned char    PHeroStatsDef[0x4];                     // +0x5c CDefPointer<CHeroStatsDef_const_>
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETEXPERIENCEPICKUPMULTIPLIER_DECL
++public:
++    long GetExperiencePickUpMultiplier() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCHeroOpinionDeedLog.h
++++ b/rebuild/include/engine/CTCHeroOpinionDeedLog.h
+@@ -145,6 +145,14 @@
+ public:
+     void RemoveCrimeFromVillage(long);
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_PLAYERPUTWEAPONAWAY_DECL
++public:
++    void PlayerPutWeaponAway();
++#endif
++#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_REMOVEDEEDSTILLSEARCHINGFORWITNESSES_DECL
++public:
++    void RemoveDeedStillSearchingForWitnesses(long);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_COMPLETE
+ FABLE_STATIC_ASSERT_AT(64, sizeof(CTCHeroOpinionDeedLog)==0x34a8);
+--- a/rebuild/include/engine/CTCHeroStats.h
++++ b/rebuild/include/engine/CTCHeroStats.h
+@@ -676,6 +676,18 @@
+     // Ego_r.pdb / FableWin.pdb ?GetRenownTotal@CTCHeroStats@@QBEJXZ / ?GetTotalMoneyEarned@CTCHeroStats@@QBEJXZ (inline in retail).
+     long GetRenownTotal() const { return RenownTotal; }
+     long GetTotalMoneyEarned() const { return TotalMoneyEarned; }
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_DECL
++public:
++    void RemoveHousePosition(CRegion const&, C3DVector const&);
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_GETNUMBEROFAVAILABLEABILITIES_DECL
++public:
++    long GetNumberOfAvailableAbilities() const;
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_ADDHOUSEPOSITION_DECL
++public:
++    void AddHousePosition(CRegion const&, C3DVector const&);
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(405, sizeof(CTCHeroStats) == 0x1dc);
+@@ -824,6 +836,18 @@
+     // model (no FABLE_RETAIL_CTCHEROSTATS). Ego_r.pdb / FableWin.pdb ?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z. No layout change.
+     void SetMoneyAsConfiscated(bool confiscated);                        // 0x0057C999
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_DECL
++public:
++    void RemoveHousePosition(CRegion const&, C3DVector const&);
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_GETNUMBEROFAVAILABLEABILITIES_DECL
++public:
++    long GetNumberOfAvailableAbilities() const;
++#endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_ADDHOUSEPOSITION_DECL
++public:
++    void AddHousePosition(CRegion const&, C3DVector const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCInventory.h
++++ b/rebuild/include/engine/CTCInventory.h
+@@ -229,6 +229,14 @@
+ #ifndef FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+  CTCInventory & operator=(const CTCInventory & p0);
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORY_ADDCONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool AddContextSensitivePreferredItem(CCharString const&, long, long);
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORY_REMOVECONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool RemoveContextSensitivePreferredItem(CCharString const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(208, sizeof(CTCInventory)==552);
+ #ifdef FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+@@ -544,6 +552,14 @@
+     virtual EPlayerMode GetPlayerMode() const;
+     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+ #endif // FABLE_RETAIL_CTCINVENTORY_HISCREEN
++#ifdef FABLE_RETAIL_CTCINVENTORY_ADDCONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool AddContextSensitivePreferredItem(CCharString const&, long, long);
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORY_REMOVECONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool RemoveContextSensitivePreferredItem(CCharString const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(411, sizeof(CTCInventory) == 0x228);
+ FABLE_STATIC_ASSERT_AT(412, offsetof(CTCInventory, PTop_Level_List) == 0x218);
+@@ -680,6 +696,14 @@
+     unsigned char CurrentOpenMenu[0x4];                      // +0x21c CURRENT_OPEN_MENU
+     float         AccumFadeTime;                             // +0x220
+     unsigned char _pad_0x224[0x4];                           // +0x224
++#ifdef FABLE_RETAIL_CTCINVENTORY_ADDCONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool AddContextSensitivePreferredItem(CCharString const&, long, long);
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORY_REMOVECONTEXTSENSITIVEPREFERREDITEM_DECL
++public:
++    bool RemoveContextSensitivePreferredItem(CCharString const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -290,6 +290,10 @@
+ // (public virtual, out of line at 0x0056F090). Declaration only (no layout change; the vtable exists).
+ public:
+     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x0056F090
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
++public:
++    void ProcessExperienceAction();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(183, sizeof(CTCInventoryExperience) == 0x270);
+@@ -431,6 +435,10 @@
+     long          PointsStrength;                            // +0x264
+     long          PointsSkill;                               // +0x268
+     long          PointsWill;                                // +0x26c
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
++public:
++    void ProcessExperienceAction();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCInventoryItem.h
++++ b/rebuild/include/engine/CTCInventoryItem.h
+@@ -318,6 +318,14 @@
+     virtual bool IsComponentSerialisable() const;  // slot 23, 0x004DAEE6
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_GETUSEBUTTONACTIONTYPE_DECL
++public:
++    static EInventoryActionType __fastcall GetUseButtonActionType(long);
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISSTOCKITEM_DECL
++public:
++    static bool __fastcall IsStockItem(long);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(188, sizeof(CTCInventoryItem) == 0x28);
+@@ -355,6 +363,14 @@
+     // defines enum EContextSensitiveType before it includes this header. Declaration only: no layout change.
+     static EContextSensitiveType __fastcall GetContextSensitiveType(long defIndex);       // 0x005D9B90
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_GETUSEBUTTONACTIONTYPE_DECL
++public:
++    static EInventoryActionType __fastcall GetUseButtonActionType(long);
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISSTOCKITEM_DECL
++public:
++    static bool __fastcall IsStockItem(long);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCMultiStrike.h
++++ b/rebuild/include/engine/CTCMultiStrike.h
+@@ -71,6 +71,10 @@
+     CIntelligentPointer<CThing> PTarget;                                     // +0x44
+     std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing> > > ParticleEffects;   // +0x4C
+ 
++#ifdef FABLE_RETAIL_CTCMULTISTRIKE_GETPERHITDAMAGEMULTIPLIER_DECL
++public:
++    float GetPerHitDamageMultiplier() const;
++#endif
+ };
+ #else
+ class CTCMultiStrike : public CTCBase {
+@@ -125,6 +129,10 @@
+     void FinalCleanup();                                                 // 0x007CCD70 ?FinalCleanup@CTCMultiStrike@@AAEXXZ
+ public:
+ #endif // FABLE_RETAIL_CTCMULTISTRIKE_VSLOTS2
++#ifdef FABLE_RETAIL_CTCMULTISTRIKE_GETPERHITDAMAGEMULTIPLIER_DECL
++public:
++    float GetPerHitDamageMultiplier() const;
++#endif
+ };
+ #endif
+ 
+--- a/rebuild/include/engine/CTCPerceiveThing.h
++++ b/rebuild/include/engine/CTCPerceiveThing.h
+@@ -168,6 +168,18 @@
+ public:
+  virtual ~CTCPerceiveThing();
+  CTCPerceiveThing & operator=(const CTCPerceiveThing & p0);
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
++public:
++    bool IsThingPerceived() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
++public:
++    void SetAsIndirectlyAwareOfPerceivedThing();
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
++public:
++    float GetSoundRadius() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(123, sizeof(CTCPerceiveThing)==0x58);
+ #ifdef FABLE_RETAIL_CTCPERCEIVETHING_TIMEVISIBILITY_INLINE
+@@ -359,6 +371,18 @@
+     float SoundRadius,SightRadius,ExtendedSightRadius,SmellRadius,GiveUpChaseRadius;
+     bool PerceptionCombat;
+     long FrameHitByPerceivedThing;
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
++public:
++    bool IsThingPerceived() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
++public:
++    void SetAsIndirectlyAwareOfPerceivedThing();
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
++public:
++    float GetSoundRadius() const;
+ #endif
+ };
+ #ifdef FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+@@ -442,6 +466,18 @@
+     bool             PerceptionCombat;                       // +0x50
+     unsigned char    _pad_0x51[0x3];                         // +0x51
+     long             FrameHitByPerceivedThing;               // +0x54
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
++public:
++    bool IsThingPerceived() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL
++public:
++    void SetAsIndirectlyAwareOfPerceivedThing();
++#endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL
++public:
++    float GetSoundRadius() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCPhysicsBase.h
++++ b/rebuild/include/engine/CTCPhysicsBase.h
+@@ -396,6 +396,22 @@
+     // CreatePPhysicsMeshInfo 0x006B05A0. Declaration only: no layout change.
+ public:
+     void SetPhysicsMeshInfoFromGraphic(const class CEngineGraphic& graphic);   // 0x006B08E0
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON_DECL
++public:
++    void SetThingStandingOn(CTCPhysicsBase const*) const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPEMESH_DECL
++public:
++    bool IsPhysicsMeshTypeMesh() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPECYLINDER_DECL
++public:
++    bool IsPhysicsMeshTypeCylinder() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_HASSPHERESPHERECOLLIDEDAT_DECL
++public:
++    bool HasSphereSphereCollidedAt(CTCPhysicsBase const*, C3DVector const&, CPhysicsCollideResponse*) const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(348, sizeof(CTCPhysicsBase)==0x40);
+@@ -656,6 +672,22 @@
+     void CreatePPhysicsMeshInfo(const class CEngineGraphic& graphic);   // 0x006B05A0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON_DECL
++public:
++    void SetThingStandingOn(CTCPhysicsBase const*) const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPEMESH_DECL
++public:
++    bool IsPhysicsMeshTypeMesh() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPECYLINDER_DECL
++public:
++    bool IsPhysicsMeshTypeCylinder() const;
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_HASSPHERESPHERECOLLIDEDAT_DECL
++public:
++    bool HasSphereSphereCollidedAt(CTCPhysicsBase const*, C3DVector const&, CPhysicsCollideResponse*) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCQuestCard.h
++++ b/rebuild/include/engine/CTCQuestCard.h
+@@ -136,6 +136,14 @@
+     CCharString                      ScriptQuestName;                    // +0x28
+     long                             GoldReward;                         // +0x2c
+     long                             RenownReward;                       // +0x30
++#ifdef FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE_DECL
++public:
++    bool IsExclusive() const;
++#endif
++#ifdef FABLE_RETAIL_CTCQUESTCARD_SETREGIONNAME_DECL
++public:
++    void SetRegionName(CCharString const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(103, sizeof(CTCQuestCard) == 0x34);
+ FABLE_STATIC_ASSERT_AT(104, offsetof(CTCQuestCard, PDef) == 0xc);
+@@ -173,6 +181,14 @@
+     // FableWin.pdb ?IsVignette@CTCQuestCard@@QBE_NXZ (retail 0x007022E0, called at 0x00896AC4). Declaration only: no layout change.
+     bool IsVignette() const;                                             // 0x007022E0
+ #endif
++#ifdef FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE_DECL
++public:
++    bool IsExclusive() const;
++#endif
++#ifdef FABLE_RETAIL_CTCQUESTCARD_SETREGIONNAME_DECL
++public:
++    void SetRegionName(CCharString const&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCSpotLight.h
++++ b/rebuild/include/engine/CTCSpotLight.h
+@@ -98,6 +98,10 @@
+     virtual void EditorDrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &);  // slot 28, 0x00731AB0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCSPOTLIGHT_SETANGLE_DECL
++public:
++    void SetAngle(float);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCStockItem.h
++++ b/rebuild/include/engine/CTCStockItem.h
+@@ -15,8 +15,12 @@
+  bool ForSale,Stealable,Initialised;
+  long Price;
+  CEnginePrimitiveHandle PrimHandle;
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_SETPRICE_DECL
++public:
++    void SetPrice(long);
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCStockItem)==28);
++FABLE_STATIC_ASSERT_AT(19, sizeof(CTCStockItem)==28);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CTCSTOCKITEM_H
+@@ -98,6 +102,10 @@
+ #else
+     unsigned char PrimHandle[0x8];                           // +0x14 CEnginePrimitiveHandle
+ #endif
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_SETPRICE_DECL
++public:
++    void SetPrice(long);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CTCStockItem) == 0x1c);
+ #else
+@@ -125,6 +133,10 @@
+     virtual bool IsComponentSerialisable() const;  // slot 23, 0x004DC789
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_SETPRICE_DECL
++public:
++    void SetPrice(long);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCTargeted.h
++++ b/rebuild/include/engine/CTCTargeted.h
+@@ -86,6 +86,10 @@
+     virtual void OnSerialise(CPersistContext&, bool);  // slot 1, 0x007EA550
+ public:
+ #endif // FABLE_RETAIL_CTCTARGETED_VSLOTS3
++#ifdef FABLE_RETAIL_CTCTARGETED_RETURNTODEFAULTTARGETINGFLAGS_DECL
++public:
++    void ReturnToDefaultTargetingFlags();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(67, sizeof(CTCTargeted) == 0x18);
+ #else
+@@ -111,6 +115,10 @@
+     bool             ValidTargetWithoutLOS;                  // +0x12
+     unsigned char    _pad_0x13[0x1];                         // +0x13
+     CDefPointeeBase* PTargetingDef_Object;                   // +0x14 CDefPointer<CTargetingDef_const_>::Object
++#ifdef FABLE_RETAIL_CTCTARGETED_RETURNTODEFAULTTARGETINGFLAGS_DECL
++public:
++    void ReturnToDefaultTargetingFlags();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCTargetingPlayer.h
++++ b/rebuild/include/engine/CTCTargetingPlayer.h
+@@ -170,6 +170,10 @@
+     static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCTargetingPlayer"); }
+     void ForceToHaveNoTarget(bool force) { ForcedToHaveNoTarget = force; }
+ #endif // FABLE_RETAIL_CTCTARGETINGPLAYER_FORCENOTARGET
++#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_STATREGISTERCLASS_DECL
++public:
++    static void __fastcall StatRegisterClass();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(123, sizeof(CTCTargetingPlayer) == 0xf8);
+ #else
+@@ -261,6 +265,10 @@
+ public:
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x004E231A
+ public:
++#endif
++#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_STATREGISTERCLASS_DECL
++public:
++    static void __fastcall StatRegisterClass();
+ #endif
+ };
+ #pragma pack(pop)
+--- a/rebuild/include/engine/CTCTavernGameCardBase.h
++++ b/rebuild/include/engine/CTCTavernGameCardBase.h
+@@ -107,6 +107,10 @@
+     CCard*              SelectedCard;                                    // +0x308
+     CCard*              HighlightedCard;                                 // +0x30c
+     long                CurrentMovingCard;                               // +0x310
++#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBASE_CTCTAVERNGAMECARDBASE_DECL
++public:
++    virtual ~CTCTavernGameCardBase();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(71, offsetof(CTCTavernGameCardBase, GamePositionRHSet) == 0xf0);
+ FABLE_STATIC_ASSERT_AT(72, offsetof(CTCTavernGameCardBase, GamePositionPos) == 0x108);
+--- a/rebuild/include/engine/CTCTurncoat.h
++++ b/rebuild/include/engine/CTCTurncoat.h
+@@ -54,8 +54,16 @@
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x007C80F0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATORIGINATOR_DECL
++public:
++    void SetTurncoatOriginator(CThing*);
++#endif
++#ifdef FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATTIMELAST_DECL
++public:
++    void SetTurncoatTimeLast(float);
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCTurncoat)==76);
++FABLE_STATIC_ASSERT_AT(58, sizeof(CTCTurncoat)==76);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CTCTurncoat = 0x50.
+@@ -96,25 +104,33 @@
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x007C80F0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATORIGINATOR_DECL
++public:
++    void SetTurncoatOriginator(CThing*);
++#endif
++#ifdef FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATTIMELAST_DECL
++public:
++    void SetTurncoatTimeLast(float);
++#endif
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CTCTurncoat) == 0x4c);
++FABLE_STATIC_ASSERT_AT(102, sizeof(CTCTurncoat) == 0x4c);
+ #ifndef FABLE_RETAIL_CTCTURNCOAT_VSLOTS
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(104, offsetof(CTCTurncoat, __vftable) == 0x0);
+ #endif
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, WillTurncoatTimer) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, CurrentTurncoatedness) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, PDef_Object) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TurncoatedEffect) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TurncoatTimeLast) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TurncoatOriginator) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TurncoatOverride) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TimeDelayBeforeResistanceRecoveryFrames) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, CurrentRecoveryTimer) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, ResistanceRecoveryPerFrame) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, TurncoatStageEffects) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CTCTurncoat, CreatureTurncoatResistance) == 0x48);
++FABLE_STATIC_ASSERT_AT(106, offsetof(CTCTurncoat, WillTurncoatTimer) == 0xc);
++FABLE_STATIC_ASSERT_AT(107, offsetof(CTCTurncoat, CurrentTurncoatedness) == 0x10);
++FABLE_STATIC_ASSERT_AT(108, offsetof(CTCTurncoat, PDef_Object) == 0x14);
++FABLE_STATIC_ASSERT_AT(109, offsetof(CTCTurncoat, TurncoatedEffect) == 0x18);
++FABLE_STATIC_ASSERT_AT(110, offsetof(CTCTurncoat, TurncoatTimeLast) == 0x20);
++FABLE_STATIC_ASSERT_AT(111, offsetof(CTCTurncoat, TurncoatOriginator) == 0x24);
++FABLE_STATIC_ASSERT_AT(112, offsetof(CTCTurncoat, TurncoatOverride) == 0x2c);
++FABLE_STATIC_ASSERT_AT(113, offsetof(CTCTurncoat, TimeDelayBeforeResistanceRecoveryFrames) == 0x30);
++FABLE_STATIC_ASSERT_AT(114, offsetof(CTCTurncoat, CurrentRecoveryTimer) == 0x34);
++FABLE_STATIC_ASSERT_AT(115, offsetof(CTCTurncoat, ResistanceRecoveryPerFrame) == 0x38);
++FABLE_STATIC_ASSERT_AT(116, offsetof(CTCTurncoat, TurncoatStageEffects) == 0x3c);
++FABLE_STATIC_ASSERT_AT(117, offsetof(CTCTurncoat, CreatureTurncoatResistance) == 0x48);
+ 
+ 
+ #endif
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -449,6 +449,18 @@
+     void RemoveVillageMember(const CThing& thing);  // 0x0065B6DD
+ public:
+ #endif // FABLE_RETAIL_CTCVILLAGE_VSLOTS3
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETCROPTASKASACCEPTEDBYTHING_DECL
++public:
++    bool SetCropTaskAsAcceptedByThing(CVillageTaskPickCrops&, CThing const&);
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_ISTHEREACRATEPUTDOWNTASK_DECL
++public:
++    bool IsThereACratePutDownTask() const;
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_DECL
++public:
++    void SetGuardWarningHero(CThingAICreature*);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(286, sizeof(CTCVillage) == 0xe8);
+@@ -595,6 +607,18 @@
+     unsigned char    GuardWarningHero[0x8];                  // +0xdc CIntelligentPointer<CThingAICreature>
+     bool             CurrentIsHeroCriminal;                  // +0xe4
+     unsigned char    _pad_0xe5[0x3];                         // +0xe5
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETCROPTASKASACCEPTEDBYTHING_DECL
++public:
++    bool SetCropTaskAsAcceptedByThing(CVillageTaskPickCrops&, CThing const&);
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_ISTHEREACRATEPUTDOWNTASK_DECL
++public:
++    bool IsThereACratePutDownTask() const;
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_DECL
++public:
++    void SetGuardWarningHero(CThingAICreature*);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCWeapon.h
++++ b/rebuild/include/engine/CTCWeapon.h
+@@ -164,6 +164,26 @@
+     virtual void OnSerialise(CPersistContext&, bool);  // slot 1, 0x005DA9B0
+ public:
+ #endif // FABLE_RETAIL_CTCWEAPON_VSLOTS3
++#ifdef FABLE_RETAIL_CTCWEAPON_GETUNSHEATHEANIM_DECL
++public:
++    CCharString const& GetUnsheatheAnim() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETSHEATHEANIM_DECL
++public:
++    CCharString const& GetSheatheAnim() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
++public:
++    EWeaponClass GetWeaponClass() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL
++public:
++    float GetAnimationSpeedValue() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL
++public:
++    bool IsCapableOfStealthAttackBy(CThing const&) const;
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTCWEAPON_MEMBERS
+ FABLE_STATIC_ASSERT_AT(125, sizeof(CTCWeapon) == 0x28);
+@@ -226,6 +246,26 @@
+ public:
+     bool IsMeleeWeapon() const;
+ #endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETUNSHEATHEANIM_DECL
++public:
++    CCharString const& GetUnsheatheAnim() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETSHEATHEANIM_DECL
++public:
++    CCharString const& GetSheatheAnim() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
++public:
++    EWeaponClass GetWeaponClass() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL
++public:
++    float GetAnimationSpeedValue() const;
++#endif
++#ifdef FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL
++public:
++    bool IsCapableOfStealthAttackBy(CThing const&) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCWillLightning.h
++++ b/rebuild/include/engine/CTCWillLightning.h
+@@ -179,6 +179,10 @@
+         FABLE_STATIC_ASSERT_AT(110, offsetof(CLightningBeam, m_lChildren) == 0x4c);
+         FABLE_STATIC_ASSERT_AT(111, offsetof(CLightningBeam, PDef) == 0x74);
+     }
++#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_SETTARGETOVERRIDE_DECL
++public:
++    void SetTargetOverride(CThing&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CTCWillLightning) == 0xe4);
+ FABLE_STATIC_ASSERT_AT(115, sizeof(CTCWillLightning::CLightningBeam) == 0x7c);
+@@ -282,6 +286,10 @@
+     virtual void OnRemove();                                         // slot 2, 0x007A0D80
+ public:
+ #endif // FABLE_RETAIL_CTCWILLLIGHTNING_ONREMOVE
++#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_SETTARGETOVERRIDE_DECL
++public:
++    void SetTargetOverride(CThing&);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTCWillResponse.h
++++ b/rebuild/include/engine/CTCWillResponse.h
+@@ -23,6 +23,10 @@
+ private:
+  CDefPointer<const CWillResponseDef> PDef;
+  bool IsForcePushable:1;bool IsLifeDrainable:1;bool IsLightningable:1;bool IsNotBloodyWillable:1;bool IsAbleToBeLifted:1;bool IsEpicPowerExplodable:1;bool IsEpicSpellable:1;
++#ifdef FABLE_RETAIL_CTCWILLRESPONSE_SETTHINGISEPICSPELLABLE_DECL
++public:
++    static void __fastcall SetThingIsEpicSpellable(CThing*, bool);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(15, sizeof(CTCWillResponse)==20);
+ #endif
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -454,6 +454,26 @@
+     void ForceAIReset();                                                 // 0x006D5AB0
+     bool IsRegionFollowingOverriddenFromScript() const { return RegionFollowingOverriddenFromScript; }
+ #endif // FABLE_RETAIL_CTHINGAICREATURE_REGIONLOAD
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETHASINFORMATION_DECL
++public:
++    bool GetHasInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL
++public:
++    void ForceAIReset();
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWANDERWITHINFORMATION_DECL
++public:
++    bool GetWanderWithInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL
++public:
++    bool GetWaveWithInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
++public:
++    EAIStateGroupType GetCurrentStateGroupType() const;
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_WIFE_QUERIES
+ inline bool CThingAICreature::IsCourtable() const { return CanBeCourted; }
+@@ -588,6 +608,26 @@
+     // FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, retail 0x0082FEC0). Declaration only.
+     const class CThingGameObject* PeekPLoudestDetectableSound() const;   // 0x0082FEC0
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETHASINFORMATION_DECL
++public:
++    bool GetHasInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL
++public:
++    void ForceAIReset();
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWANDERWITHINFORMATION_DECL
++public:
++    bool GetWanderWithInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL
++public:
++    bool GetWaveWithInformation() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
++public:
++    EAIStateGroupType GetCurrentStateGroupType() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CThingBaseDef.h
++++ b/rebuild/include/engine/CThingBaseDef.h
+@@ -82,6 +82,10 @@
+ public:
+     virtual void Copy(const CDefClassBase*);
+ #endif
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_ASSIGN_DECL
++public:
++    CThingBaseDef& operator=(CThingBaseDef const&);
++#endif
+ };
+ #else
+ class CThingBaseDef : public CParentDefClassBase {
+@@ -90,6 +94,10 @@
+ // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
+ // ?Alloc@CThingBaseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_ASSIGN_DECL
++public:
++    CThingBaseDef& operator=(CThingBaseDef const&);
+ #endif
+ };
+ #endif
+--- a/rebuild/include/engine/CThingBuilding.h
++++ b/rebuild/include/engine/CThingBuilding.h
+@@ -106,6 +106,10 @@
+     virtual unsigned long GetProperties() const;  // slot 48, 0x0082D0B0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGBUILDING_SETISAVAILABLEFORRESIDENCY_DECL
++public:
++    void SetIsAvailableForResidency(bool);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(95, sizeof(CThingBuilding)==0xd8);
+ #endif
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -779,6 +779,34 @@
+     void UpdateAnimation(float time);                                    // 0x00665860
+     void UpdateAnimationBulletTime();                                    // 0x00665DE0
+ public:
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL
++public:
++    ESex GetSex() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL
++public:
++    bool IsThingInFOV(CThing const&, bool) const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
++public:
++    bool SetCurrentAction(CCreatureActionBase const&);
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL
++public:
++    CCombatTypeDef const& GetCombatTypeDef() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMANIMFROMNAMEWITHFILTER_DECL
++public:
++    CAnimationEntry const& GetRandomAnimFromNameWithFilter(CCharString const&, CAnimFilterBase const&) const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR_DECL
++public:
++    bool AutoPlaceNear(C3DVector const&, float);
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
++public:
++    CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(434, sizeof(CThingCreatureBase)==0x160);
+@@ -924,6 +952,34 @@
+     unsigned char           HeadPosCached[0x1];              // +0x15c bitfield group: bool:1
+     unsigned char           HiddenOnMiniMap[0x1];            // +0x15d bitfield group: bool:1
+     unsigned char           IsShowingDebugInfo[0x2];         // +0x15e bitfield group: bool:1
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL
++public:
++    ESex GetSex() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL
++public:
++    bool IsThingInFOV(CThing const&, bool) const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
++public:
++    bool SetCurrentAction(CCreatureActionBase const&);
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL
++public:
++    CCombatTypeDef const& GetCombatTypeDef() const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMANIMFROMNAMEWITHFILTER_DECL
++public:
++    CAnimationEntry const& GetRandomAnimFromNameWithFilter(CCharString const&, CAnimFilterBase const&) const;
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR_DECL
++public:
++    bool AutoPlaceNear(C3DVector const&, float);
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
++public:
++    CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CThingDeadCreature.h
++++ b/rebuild/include/engine/CThingDeadCreature.h
+@@ -108,6 +108,10 @@
+     virtual bool IsEntitySerialisable() const;  // slot 22, 0x00836670
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_SETKILLER_DECL
++public:
++    void SetKiller(CThingCreatureBase const*);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(54, sizeof(CThingDeadCreature)==0xf0);
+ #endif
+--- a/rebuild/include/engine/CThingPlayerCreature.h
++++ b/rebuild/include/engine/CThingPlayerCreature.h
+@@ -254,6 +254,10 @@
+     // ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ (public, non-virtual). Declaration only: no layout change.
+     C3DVector GetTargetPosition() const;                                 // 0x006A9520
+ #endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_GETTARGETPOSITION
++#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_GETCURRENTRELATIVEMOVEMENTANGLEXY_DECL
++public:
++    float GetCurrentRelativeMovementAngleXY() const;
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(178, sizeof(CThingPlayerCreature)==0x208);
+@@ -282,6 +286,10 @@
+     // Header wave 2026-11-03 (row 0x00522A20): Ego_r.pdb ?Alloc@CThingPlayerCreature@@SIPAVCClass@@XZ.
+     static CClass* __fastcall Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_GETCURRENTRELATIVEMOVEMENTANGLEXY_DECL
++public:
++    float GetCurrentRelativeMovementAngleXY() const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(198, sizeof(CThingPlayerCreature)==0x208);
+ #endif
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -462,6 +462,34 @@
+     unsigned char _pad_vg_0xf8[0x128 - 0xf8];                            // TextureDetailNewProfile .. EffectsDetailNewProfile
+     unsigned long ScreenAspectRatioNewProfile;                           // +0x128
+ #endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETDISPLAYMODES_DECL
++public:
++    std::vector<CDisplayModeDesc,std::allocator<CDisplayModeDesc> > const& GetDisplayModes() const;
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETSAVESLOTFILENAME_DECL
++public:
++    CWideString const& GetSaveSlotFileName(long) const;
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETDEFAULTVALUESGAMEPLAY_DECL
++public:
++    void SetDefaultValuesGameplay();
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETRESOLUTION_DECL
++public:
++    unsigned long GetResolution() const;
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETREFRESHRATE_DECL
++public:
++    unsigned long GetRefreshRate() const;
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETEFFECTSDETAIL_DECL
++public:
++    float GetEffectsDetail() const;
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_CAPTUREBACKBUFFERFORUIBACKGROUNDIFNONEXISTANT_DECL
++public:
++    void CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int);
++#endif
+ };
+ #if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING) && defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50)
+ // (same park50 opt-in) Fidelity: scaffolding, not retail. Callers still see the body, and VC7.1 emits the inline as a pick-any COMDAT
+--- a/rebuild/include/engine/CVirtualKeyboard.h
++++ b/rebuild/include/engine/CVirtualKeyboard.h
+@@ -43,6 +43,10 @@
+     bool                   Done;                                         // +0x05
+     NUISystem::CComponent* PEntryScreen;                                 // +0x08
+     NUISystem::CEditBox*   PEntryBox;                                    // +0x0c
++#ifdef FABLE_RETAIL_CVIRTUALKEYBOARD_CONFIRM_DECL
++public:
++    void Confirm();
++#endif
+ };
+ 
+ FABLE_STATIC_ASSERT_AT(41, sizeof(CVirtualKeyboard) == 0x10);
+@@ -75,6 +79,10 @@
+ public:
+     CWideString GetProfileName() const;                      // 0x00851890
+ #endif
++#ifdef FABLE_RETAIL_CVIRTUALKEYBOARD_CONFIRM_DECL
++public:
++    void Confirm();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CWorld.h
++++ b/rebuild/include/engine/CWorld.h
+@@ -892,6 +892,18 @@
+ public:
+     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+ #endif
++#ifdef FABLE_RETAIL_CWORLD_ISDISKSPACEFORSAVEGAME_DECL
++public:
++    bool IsDiskSpaceForSaveGame() const;
++#endif
++#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
++public:
++    unsigned long GetChecksum() const;
++#endif
++#ifdef FABLE_RETAIL_CWORLD_CLEARREGISTEREDQUESTS_DECL
++public:
++    void ClearRegisteredQuests();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+@@ -1072,6 +1084,18 @@
+ public:
+     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+ #endif
++#ifdef FABLE_RETAIL_CWORLD_ISDISKSPACEFORSAVEGAME_DECL
++public:
++    bool IsDiskSpaceForSaveGame() const;
++#endif
++#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
++public:
++    unsigned long GetChecksum() const;
++#endif
++#ifdef FABLE_RETAIL_CWORLD_CLEARREGISTEREDQUESTS_DECL
++public:
++    void ClearRegisteredQuests();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/NAnimationEvents_CManager.h
++++ b/rebuild/include/engine/NAnimationEvents_CManager.h
+@@ -67,6 +67,14 @@
+     void LoadBinary(const CWideString&);
+     void SaveBinary(const CWideString&);
+ #endif
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_DECL
++public:
++    bool AnimHasEvent(unsigned long, CCharString const&) const;
++#endif
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_GETEVENTTIMEINSECONDS_DECL
++public:
++    float GetEventTimeInSeconds(unsigned long, CCharString const&) const;
++#endif
+ };
+ #ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
+ // LF1 opt-in (link-first, rule 3 pilot homes 16 / 17 of 20, homes 0x006F90B0 / 0x006F90C0): Ego_r.pdb 0x0071E730 / 0x0071E740 + FableWin.pdb
+--- a/rebuild/include/engine/NCameraModes_CTools.h
++++ b/rebuild/include/engine/NCameraModes_CTools.h
+@@ -141,6 +141,10 @@
+     float CameraCreatureOffsetDistance;                               // +0x14
+     float CameraLandscapeOffsetDistance;                              // +0x18
+     float CameraThemeOffsetDistance;                                  // +0x1C
++#ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_ISLINEOFSIGHT_DECL
++public:
++    bool IsLineOfSight(C3DVector const&, C3DVector const&, C3DVector&, C3DVector&, float&, CThing const**, NCameraModes::CTools::ELOSTest, bool) const;
++#endif
+ };
+ } // namespace NCameraModes
+ FABLE_STATIC_ASSERT_AT(114, sizeof(NCameraModes::CTools) == 0x20);
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h
+@@ -470,6 +470,18 @@
+     static CMeshDataBank* PMeshBank;
+ #endif
+ #endif // FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS
++#ifdef FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETNODUMMYOBJECTS_DECL
++public:
++    long GetNoDummyObjects(CCharString const&, float) const;
++#endif
++#ifdef FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETNOHELPERPOINTS_DECL
++public:
++    long GetNoHelperPoints(CCharString const&, float) const;
++#endif
++#ifdef FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETDUMMYOBJECT_DECL
++public:
++    bool GetDummyObject(CCharString const&, long, unsigned long, C3DVector&, CRightHandedSet&, float) const;
++#endif
+ };
+ }
+ #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h
+@@ -19,6 +19,10 @@
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT; }
+ #endif
+     CPrimitive* PrimHandle;                                 // +0x10
++#ifdef FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEANIMATEDMESH_ALLOC_DECL
++public:
++    static CTCBase* __fastcall Alloc(CThing&);
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(21, sizeof(NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh) == 0x14);
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h
+@@ -12,7 +12,11 @@
+  virtual void GetMeshesUsed(std::vector<CMeshInfo>&)const;
+ private:
+  CPrimitive* PrimHandle;
++#ifdef FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCESTATICMESH_ALLOC_DECL
++public:
++    static CTCBase* __fastcall Alloc(CThing&);
++#endif
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NGraphicAppearance::CTCGraphicAppearanceStaticMesh)==20);
++FABLE_STATIC_ASSERT_AT(17, sizeof(NGraphicAppearance::CTCGraphicAppearanceStaticMesh)==20);
+ #endif
+--- a/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
++++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
+@@ -224,6 +224,10 @@
+ protected:
+     void SetDieInSeconds(float seconds);
+ #endif
++#ifdef FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_CTCSHOTDEFINITIONBASE_DECL2
++public:
++    virtual ~CTCShotDefinitionBase();
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+ FABLE_STATIC_ASSERT_AT(158, sizeof(CTCShotDefinitionBase)==0x9c);
+--- a/rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h
++++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h
+@@ -15,6 +15,10 @@
+ protected:
+     virtual void InitMovement();
+     virtual void OnSubShotTrigger();
++#ifdef FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROW_ALLOC_DECL
++public:
++    static CTCBase* __fastcall Alloc(CThing&);
++#endif
+ };
+ class CTCShotDefinitionThrowPredictive : public CTCShotDefinitionThrow {
+ #ifdef FABLE_RETAIL_THROW_CTOR_PASS33
+@@ -24,6 +28,10 @@
+ #endif
+ protected:
+     virtual void InitMovement();
++#ifdef FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROWPREDICTIVE_ALLOC_DECL
++public:
++    static CTCBase* __fastcall Alloc(CThing&);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+ FABLE_STATIC_ASSERT_AT(19, sizeof(CTCShotDefinitionThrow)==0x9c);
+--- a/rebuild/include/libpk/CAmbientSource.h
++++ b/rebuild/include/libpk/CAmbientSource.h
+@@ -18,5 +18,13 @@
+     void*              m_pDefinition;                   // +0x04
+     CDueListView       m_triggers;                      // +0x08 waiting triggers (CAmbientTrigger)
+     float GetVolume();                                  // 0x00C46F40
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_CREATECHANNELS_DECL
++public:
++    void CreateChannels();
++#endif
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_CREATETRIGGERS_DECL
++public:
++    void CreateTriggers();
++#endif
+ };
+ #endif // FABLE_LIBPK_CAMBIENTSOURCE_H
+--- a/rebuild/include/libpk/CAudioFormat.h
++++ b/rebuild/include/libpk/CAudioFormat.h
+@@ -11,5 +11,17 @@
+     unsigned long GetPCMBufferSize();
+     float GetApproxDurationInSecs();
+ #endif
++#ifdef FABLE_RETAIL_CAUDIOFORMAT_BYTESTOSAMPLES_DECL
++public:
++    unsigned long BytesToSamples(unsigned long);
++#endif
++#ifdef FABLE_RETAIL_CAUDIOFORMAT_GETBYTESPERSECOND_DECL
++public:
++    float GetBytesPerSecond();
++#endif
++#ifdef FABLE_RETAIL_CAUDIOFORMAT_GETLOOPEND_DECL
++public:
++    unsigned long GetLoopEnd();
++#endif
+ };
+ #endif
+--- a/rebuild/include/libpk/CAudioParamBlock.h
++++ b/rebuild/include/libpk/CAudioParamBlock.h
+@@ -33,6 +33,10 @@
+     CString m_gainNames[16];
+     CString m_pitchNames[8];
+     CSoundSystem* m_soundSystem;
++#ifdef FABLE_RETAIL_CAUDIOPARAMBLOCK_CAUDIOPARAMBLOCK_DECL
++public:
++    ~CAudioParamBlock();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(28, offsetof(CAudioParamBlock, m_gains) == 0x04);
+ FABLE_STATIC_ASSERT_AT(29, offsetof(CAudioParamBlock, m_pitchFactors) == 0x344);
+--- a/rebuild/include/libpk/CFader.h
++++ b/rebuild/include/libpk/CFader.h
+@@ -61,6 +61,14 @@
+     void  Update(float timeStep);               // 0x00C0B7B0
+     void  ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate);   // 0x00C3A7D0
+ #endif
++#ifdef FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME_DECL
++public:
++    void ApplyGainToFrame(CCodaFrame&, unsigned long);
++#endif
++#ifdef FABLE_RETAIL_CRAMPEDPARAM_SETIMMEDIATE_DECL
++public:
++    void SetImmediate(float);
++#endif
+ };
+ 
+ struct CFader {
+--- a/rebuild/include/libpk/CFloatPair.h
++++ b/rebuild/include/libpk/CFloatPair.h
+@@ -16,5 +16,9 @@
+     CFloatPair(float first, float second) : X(first), Y(second) {}
+     float Interpolate(float fraction) const { return ((Y - X) * fraction) + X; }
+ #endif
++#ifdef FABLE_RETAIL_CFLOATPAIR_CTOR_DECL
++public:
++    CFloatPair(float, float);
++#endif
+ };
+ #endif
+--- a/rebuild/include/libpk/CGridCursorOwners.h
++++ b/rebuild/include/libpk/CGridCursorOwners.h
+@@ -7,6 +7,10 @@
+     unsigned long Record[15];
+     CRegionMap(float radius, float cellSize);
+     ~CRegionMap();
++#ifdef FABLE_RETAIL_CREGIONMAP_GETCOUNT_DECL
++public:
++    long GetCount() const;
++#endif
+ };
+ 
+ struct CGridCellKey {
+--- a/rebuild/include/libpk/CItem.h
++++ b/rebuild/include/libpk/CItem.h
+@@ -327,6 +327,10 @@
+     CString m_name;                                 // +0x10
+ #endif
+     virtual void Validate();                        // slot 3: 0x00C202C0
++#ifdef FABLE_RETAIL_CNAMEDITEM_CNAMEDITEM_DECL
++public:
++    virtual ~CNamedItem();
++#endif
+ };
+ 
+ struct CIntelligentPointer_00c1fcc0 : public CPointerBase_00c1fcc0 {  // vtable 0x012B3594
+--- a/rebuild/include/libpk/CItemList.h
++++ b/rebuild/include/libpk/CItemList.h
+@@ -34,6 +34,16 @@
+     long ContainsValue(long value);                         // 0x00C1ECF0
+ };
+ 
+-struct CItemList : public PKCTRList<CListItem> { };         // table 0x012B1B78
+-struct CVtable_012b1c40 : public PKCTRList<CListItem> { };  // table 0x012B1C40
++struct CItemList : public PKCTRList<CListItem> { 
++#ifdef FABLE_RETAIL_CITEMLIST_CITEMLIST_DECL2
++public:
++    virtual ~CItemList();
+ #endif
++};         // table 0x012B1B78
++struct CVtable_012b1c40 : public PKCTRList<CListItem> { 
++#ifdef FABLE_RETAIL_CVTABLE_012B1C40_CVTABLE_012B1C40_DECL2
++public:
++    virtual ~CVtable_012b1c40();
++#endif
++};  // table 0x012B1C40
++#endif
+--- a/rebuild/include/libpk/CPooledResource.h
++++ b/rebuild/include/libpk/CPooledResource.h
+@@ -39,6 +39,10 @@
+  // name of the landed ?Deactivate@CPooledResource@@ spelling (0x00C265B0's binding), with the manager type both callers pass.
+  void Deactivate(CSoundEventManager*);                               // 0x00C26580
+ #endif
++#ifdef FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE_DECL
++public:
++    void Deactivate(CSoundEventManager*);
++#endif
+ };
+ #ifdef FABLE_RETAIL_STREAMED_REQUEST_CALLEES_PASS23
+ #include "libpk/CSoundEventManager.h"
+--- a/rebuild/include/libpk/CSoundEventManager.h
++++ b/rebuild/include/libpk/CSoundEventManager.h
+@@ -100,6 +100,10 @@
+  bool HemisphereMirroringEnabled;                        // +0x885
+  unsigned int CodaMonitorAllowedPostStopTailDurationMS;  // +0x888
+  long m_nextId;                                          // +0x88C
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGNPENDINGITEMS_DECL
++public:
++    void AssignPendingItems();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(66, offsetof(CSoundEventManager,EventSetStorage)==0x2c);
+ FABLE_STATIC_ASSERT_AT(67, offsetof(CSoundEventManager,Resources)==0x7bc);
+@@ -159,6 +163,10 @@
+  bool HemisphereMirroringEnabled;                        // +0x885
+  long Member888;                                         // +0x888 (500)
+  long m_nextId;                                          // +0x88C
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGNPENDINGITEMS_DECL
++public:
++    void AssignPendingItems();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(62, offsetof(CSoundEventManager,m_events)==0x2c);
+ FABLE_STATIC_ASSERT_AT(63, offsetof(CSoundEventManager,HelperA)==0x7b4);
+@@ -370,6 +378,10 @@
+ #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+  void UpdatePlaybackReverbLevels();                                   // 0x00C12000 (EVENT_UPDATE_1; descriptive, declaration only)
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGNPENDINGITEMS_DECL
++public:
++    void AssignPendingItems();
++#endif
+ };
+ #else
+ struct CSoundEventManager {
+@@ -396,6 +408,10 @@
+     CFader m_fader;                             // +0x7D8
+     float GetFaderOutput() const;               // 0x00C11700
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGNPENDINGITEMS_DECL
++public:
++    void AssignPendingItems();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, offsetof(CSoundEventManager,m_pool)==0x360);
+ #ifdef FABLE_RETAIL_LIBPK_CSOUNDEVENTMANAGER_FADER
+--- a/rebuild/include/libpk/CSoundPosition.h
++++ b/rebuild/include/libpk/CSoundPosition.h
+@@ -7,6 +7,10 @@
+     C3DVector Position;
+     bool Relative;
+     CSoundPosition();
++#ifdef FABLE_RETAIL_CSOUNDPOSITION_GETDISTANCE_DECL
++public:
++    float GetDistance(C3DVector const&) const;
++#endif
+ };
+ #ifdef FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
+ #include "libpk/CFloatPair.h"
+--- a/rebuild/include/libpk/CSoundSystemOwner.h
++++ b/rebuild/include/libpk/CSoundSystemOwner.h
+@@ -60,6 +60,10 @@
+     CVtable_012b1b40(void*);
+     virtual void Invoke();
+     LHA::CBinaryDataWriter* Writer;
++#ifdef FABLE_RETAIL_CVTABLE_012B1B40_CVTABLE_012B1B40_DECL
++public:
++    virtual ~CVtable_012b1b40();
++#endif
+ };
+ 
+ class CLockPair_00c10100 {
+--- a/rebuild/include/libpk/PKCDefaultFileManager.h
++++ b/rebuild/include/libpk/PKCDefaultFileManager.h
+@@ -7,5 +7,13 @@
+ public:
+     bool ReleaseFile(unsigned long key); // native00C1A870; existing landed method name.
+     void ReleaseFileObject(CAudioFile* file); // native00C19FA0; descriptive member name.
++#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_OPENFILE_DECL
++public:
++    bool OpenFile(unsigned short const*, unsigned long*);
++#endif
++#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_PKCDEFAULTFILEMANAGER_DECL2
++public:
++    virtual ~PKCDefaultFileManager();
++#endif
+ };
+ #endif
+--- a/rebuild/include/libpk/PKCThread.h
++++ b/rebuild/include/libpk/PKCThread.h
+@@ -11,14 +11,26 @@
+     virtual ~PKCThread();                          // slot 0; 0x00C2A2D0
+     virtual long ProcessNextRequest();             // slot 1; 0x00C2A260 (returns 0; the two worker threads override it)
+     CClass_00c36140 m_member;                      // +0x04
++#ifdef FABLE_RETAIL_PKCTHREAD_JOIN_DECL
++public:
++    void Join();
++#endif
+ };
+ // The two worker threads (descriptive: their ProcessNextRequest rows are landed under these names). Their destructors are compiler-generated.
+ class PKCWorkerThread : public PKCThread {         // class table 0x012B4010
+ public:
+     virtual long ProcessNextRequest();             // slot 1; 0x00C26B20
++#ifdef FABLE_RETAIL_PKCWORKERTHREAD_PKCWORKERTHREAD_DECL
++public:
++    virtual ~PKCWorkerThread();
++#endif
+ };
+ class PKCStreamWorkerThread : public PKCThread {   // class table 0x012B4024
+ public:
+     virtual long ProcessNextRequest();             // slot 1; 0x00C26F80
++#ifdef FABLE_RETAIL_PKCSTREAMWORKERTHREAD_PKCSTREAMWORKERTHREAD_DECL
++public:
++    virtual ~PKCStreamWorkerThread();
++#endif
+ };
+ #endif

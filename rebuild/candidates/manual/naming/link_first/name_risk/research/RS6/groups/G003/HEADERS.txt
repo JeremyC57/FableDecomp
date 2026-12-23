@@ -1,0 +1,4 @@
+CBlendedEnvironmentTheme.h
+CGameScriptThing.h
+CPlayerGui.h
+CRandomAppearanceMorph.h

@@ -1,0 +1,4 @@
+CAnimationSet.h
+CCreatureActionBase.h
+CTCWeapon.h
+NAnimationEvents_CManager.h

@@ -1,0 +1,7 @@
+CAmbientSource.h
+CDefinitionManager.h
+CPlayer.h
+CQuestManager.h
+CTCCombat.h
+CTCHeroExperience.h
+CTCInventory.h

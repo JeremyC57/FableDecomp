@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00431f10	RS6_G007	binder	binder	hand_port	??4CDefClassBase@@QAEAAV0@ABV0@@Z	004eafc9	
+00449910	RS6_G007	binder	binder	hand_port	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	0044a2a0	
+00485aa7	RS6_G007	binder	binder	hand_port	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z	0047dbb8	
+0049c770	RS6_G007	binder	binder	hand_port	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	006437d0,0074d940,00783020,00783850,007e6ec0,008e8ac0,00910740	
+0049c780	RS6_G007	binder	binder	hand_port	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	005163b0,00516530,005166b0,00617a00,00617a90	
+005150e0	RS6_G007	binder	binder	hand_port	??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	0051b770	
+00516e10	RS6_G007	binder	binder	hand_port	??$ReadVar@E@CAFile@@QAEXAAEPAVCASuspendableProcess@@@Z	0051a240,0051cbb0,008269a0,00826a00,008275b0	
+00569140	RS6_G007	binder	binder	hand_port	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z	00841fc0	
+0057fed6	RS6_G007	binder	binder	hand_port	?_M_upper_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z	00580b2f	
+005d9710	RS6_G007	binder	binder	hand_port	?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z	005bc505	
+00662a00	RS6_G007	binder	binder	hand_port	?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z	00663510	
+00663510	RS6_G007	binder	binder	hand_port	?InitialiseMovementSpeed@CThingCreatureBase@@QAEXAAMABVCCharString@@@Z	006a9b70,006a9bc0	
+00686800	RS6_G007	binder	binder	hand_port	??0CTCBase@@QAE@AAVCThing@@@Z	004dcedd,004e33bb,004e769f,005bff07,007026a0,0071a810,00747820,0077ace0,0077b6b0,0077bd20,0077c2a0,0077c7e0,007dfb20,007e5f00	
+00686830	RS6_G007	binder	binder	hand_port	??1CTCBase@@UAE@XZ	007e7ed0	
+0070b470	RS6_G007	binder	binder	hand_port	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ	007534b0	
+0070e8b0	RS6_G007	binder	binder	hand_port	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z	007308f0,00749b40,00788555,007f8e20	
+0073d250	RS6_G007	binder	binder	hand_port	?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073da50	
+008621a0	RS6_G007	binder	binder	hand_port	?OnActivate@CModeStandBase@@UAEXXZ	008d87c0	
+008648a0	RS6_G007	binder	binder	hand_port	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	0093b740	
+00c466b0	RS6_G007	binder	binder	hand_port	??8@YI_NABUSRegionLookupKey@@0@Z	00c46c40	
+00caa3c0	RS6_G007	binder	binder	hand_port	?ReallyFree@CMemAllocator@@QAEXXZ	00cac640	

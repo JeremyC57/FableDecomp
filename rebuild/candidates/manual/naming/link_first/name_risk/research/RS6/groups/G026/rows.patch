@@ -1,0 +1,1244 @@
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDrain_CCombatActionGenericResponseToDrain_0066a690.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDrain_CCombatActionGenericResponseToDrain_0066a690.cpp
+@@ -21,7 +21,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCombatAction_GenericResponseToDrain : public CCombatActionBase { public:
+@@ -30,6 +30,6 @@
+ };
+ 
+ CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 250, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
++++ b/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
+@@ -30,7 +30,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ class CCreatureAction_RiseUp : public CCombatActionBase { public:   // vtable 0x01268C9C
+@@ -40,7 +40,7 @@
+ };
+ 
+ CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 240, GetSoundPair(owner, 0))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 240, GetSoundPair(owner, 0))
+ {
+     {
+         CCharString name("RISE_UP", -1);
+--- a/rebuild/src/compiled/00/85/CCreatureActionBlockBase_CCreatureActionBlockBase_00855af0.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionBlockBase_CCreatureActionBlockBase_00855af0.cpp
+@@ -23,18 +23,18 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114 (the PDB build is 0x12c: three containers are 4 bytes wider there)
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_BlockBase : public CCombatActionBase { public:   // vtable 0x01275F3C
+     long      BlowStrength;                 // +0x114
+     C3DVector MovementDirection;            // +0x118
+     virtual void v00();
+-    CCreatureAction_BlockBase(CThingCreatureBase* owner, CThing* target, long actionCode, long blowStrength);
++    CCreatureAction_BlockBase(CThingCreatureBase&, CThingCreatureBase&, long, long);
+ };
+ 
+-CCreatureAction_BlockBase::CCreatureAction_BlockBase(CThingCreatureBase* owner, CThing* target, long actionCode, long blowStrength)
+-    : CCombatActionBase(owner, target, actionCode, CSoundPair())
++CCreatureAction_BlockBase::CCreatureAction_BlockBase(CThingCreatureBase& owner, CThingCreatureBase& target, long actionCode, long blowStrength)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&target)), actionCode, CSoundPair())
+     , BlowStrength(blowStrength)
+     , MovementDirection()
+ {
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857e40.cpp
+@@ -74,7 +74,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(long priority, CThingCreatureBase* owner);   // 0x00693DC0
++    CCreatureActionBase(long, long);   // 0x00693DC0
+ };
+ 
+ class CCombatActionBase : public CCreatureActionBase { public:   // vtable 0x01259E44
+@@ -90,17 +90,17 @@
+     long ActiveStrikeEventIndex;                    // +0xfc
+     CIntelligentPointer LastWeaponUsedInStrike;     // +0x100
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner);
+-    void InitialiseStrikeState();                   // 0x008561C0
++    protected: CCombatActionBase(long); public:
++    void ResetStrikeState();                   // 0x008561C0
+ };
+ 
+-CCombatActionBase::CCombatActionBase(CThingCreatureBase* owner)
+-    : CCreatureActionBase(100, owner)
++CCombatActionBase::CCombatActionBase(long owner)
++    : CCreatureActionBase(100, (long)(((CThingCreatureBase*)owner)))
+     , SentMissedEvent(false)
+     , HasResetMeleeCombatAbilityEffects(false)
+     , ActiveStrikeEventIndex(-1)
+     , LastWeaponUsedInStrike(0)
+ {
+     PTarget = CIntelligentPointer(0);
+-    InitialiseStrikeState();
++    ResetStrikeState();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00857f30.cpp
+@@ -96,7 +96,7 @@
+     virtual void v00();
+     CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);
+     CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);
+-    void InitialiseStrikeState();                   // 0x008561C0
++    void ResetStrikeState();                   // 0x008561C0
+ };
+ CCombatActionBase::CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound)
+     : CCreatureActionBase(*owner, sound, 100, actionCode)
+@@ -106,5 +106,5 @@
+     , LastWeaponUsedInStrike(0)
+ {
+     PTarget = CIntelligentPointer(target);
+-    InitialiseStrikeState();
++    ResetStrikeState();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
+@@ -100,7 +100,7 @@
+     virtual void v00();
+     CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);
+     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);
+-    void InitialiseStrikeState();                   // 0x008561C0
++    void ResetStrikeState();                   // 0x008561C0
+ };
+ CCombatActionBase::CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound)
+     : CCreatureActionBase(owner, sound, 100, actionCode)
+@@ -109,5 +109,5 @@
+     , LastWeaponUsedInStrike(0)
+ {
+     PTarget = CIntelligentPointer(0);
+-    InitialiseStrikeState();
++    ResetStrikeState();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
+@@ -62,7 +62,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     unsigned char _body[0x120 - 4];
+ };
+ 
+@@ -74,7 +74,7 @@
+ };
+ 
+ CCombatAction_KickThingOnGround::CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& target)
+-    : CCombatActionBase(&creature, &target, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&creature), *(CThing*)(&target), 150, CSoundPair())
+ {
+     KickVector = (target.m_pPhysics->m_current - target.m_pPhysics->m_previous)
+                + (creature.m_pPhysics->m_current - creature.m_pPhysics->m_previous);
+--- a/rebuild/src/compiled/00/87/CCombatActionStabThing_CCombatActionStabThing_0087fdf0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionStabThing_CCombatActionStabThing_0087fdf0.cpp
+@@ -22,7 +22,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -33,7 +33,7 @@
+ };
+ 
+ CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 150, CSoundPair())
+ {
+     {
+         CCharString name("STRIKE_STEALTH_STAB_BODY", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCharge_CCreatureActionCharge_008b84a0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCharge_CCreatureActionCharge_008b84a0.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_Charge : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_Charge::CCreatureAction_Charge(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionChargeStrike_CCreatureActionChargeStrike_008b8500.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionChargeStrike_CCreatureActionChargeStrike_008b8500.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_ChargeStrike : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_ChargeStrike::CCreatureAction_ChargeStrike(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_CCreatureActionCastWillForceSpell_008bb0b0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_CCreatureActionCastWillForceSpell_008bb0b0.cpp
+@@ -27,7 +27,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -41,7 +41,7 @@
+ };
+ 
+ CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 150, CSoundPair())
+     , ImmediateCast(false)
+     , OneAnimCast(false)
+     , LevelToCast(-1)
+--- a/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBL_CCreatureActionDiagonalStrafeBL_008bfc40.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBL_CCreatureActionDiagonalStrafeBL_008bfc40.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DiagonalStrafeBL : public CCombatActionBase { public:
+@@ -33,6 +33,6 @@
+ };
+ 
+ CCreatureAction_DiagonalStrafeBL::CCreatureAction_DiagonalStrafeBL(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, (CThing*)&target, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)((CThing*)&target), 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfca0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfca0.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DiagonalStrafeBR : public CCombatActionBase { public:
+@@ -33,6 +33,6 @@
+ };
+ 
+ CCreatureAction_DiagonalStrafeBR::CCreatureAction_DiagonalStrafeBR(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, (CThing*)&target, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)((CThing*)&target), 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionStrafeForward_CCreatureActionStrafeForward_008bfd00.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionStrafeForward_CCreatureActionStrafeForward_008bfd00.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_StrafeForward : public CCombatActionBase { public:
+@@ -33,6 +33,6 @@
+ };
+ 
+ CCreatureAction_StrafeForward::CCreatureAction_StrafeForward(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, (CThing*)&target, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)((CThing*)&target), 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionStrafeBackward_CCreatureActionStrafeBackward_008bfd60.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionStrafeBackward_CCreatureActionStrafeBackward_008bfd60.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_StrafeBackward : public CCombatActionBase { public:
+@@ -33,6 +33,6 @@
+ };
+ 
+ CCreatureAction_StrafeBackward::CCreatureAction_StrafeBackward(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, (CThing*)&target, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)((CThing*)&target), 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8b/CCreatureActionAmbush_CCreatureActionAmbush_008bfda0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionAmbush_CCreatureActionAmbush_008bfda0.cpp
+@@ -21,7 +21,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114 (the PDB build is 0x12c: three containers are 4 bytes wider there)
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_Ambush : public CCombatActionBase { public:   // vtable 0x0127FF14
+@@ -32,7 +32,7 @@
+ };
+ 
+ CCreatureAction_Ambush::CCreatureAction_Ambush(CThingCreatureBase& owner, CThing& target, const C3DVector& jumpDest)
+-    : CCombatActionBase(&owner, &target, 250, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 250, CSoundPair())
+     , JumpDest(jumpDest)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionJackOfBladesUnblockableMidAttackNoBlend_CCreatureActionJackOfBladesUnblockableMidAttackN_008c27b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionJackOfBladesUnblockableMidAttackNoBlend_CCreatureActionJackOfBladesUnblockableMidAttackN_008c27b0.cpp
+@@ -34,7 +34,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend : public CCombatActionBase { public:
+@@ -43,6 +43,6 @@
+ };
+ 
+ CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend::CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBriarRoseShotFarOutof_CCreatureActionBriarRoseShotFarOutof_008c39a0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBriarRoseShotFarOutof_CCreatureActionBriarRoseShotFarOutof_008c39a0.cpp
+@@ -40,18 +40,18 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ 
+ class CCreatureAction_BriarRoseShotFarOutof : public CCombatActionBase { public:   // vtable 0x012807A4
+     CIntelligentPointer<CThing> PShot;              // +0x114 (PDB +0x12c)
+     virtual void v00();
+-    CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase* owner, CThing* target);
++    CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_BriarRoseShotFarOutof::CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 250, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_BriarRoseShotFarOutof::CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase& owner, CThingCreatureBase& target)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&target)), 250, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+     , PShot()
+ {
+     SetCombatAnimation("STRIKE_SHOT_FAR_OUTOF");
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionCharge_CCreatureActionScorpionCharge_008c4ea0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionCharge_CCreatureActionScorpionCharge_008c4ea0.cpp
+@@ -34,7 +34,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ 
+@@ -46,7 +46,7 @@
+ };
+ 
+ CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase& owner, CThing& target, float chargeDistance)
+-    : CCombatActionBase(&owner, &target, 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     {
+         CCharString name("CHARGE_LOOP", -1);
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionChargeStrike_CCreatureActionScorpionChargeStrike_008c4f50.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionChargeStrike_CCreatureActionScorpionChargeStrike_008c4f50.cpp
+@@ -35,7 +35,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+@@ -45,7 +45,7 @@
+ };
+ 
+ CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     {
+         CCharString name("CHARGE_STRIKE", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp
+@@ -34,7 +34,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // vtable 0x01281C54
+@@ -46,7 +46,7 @@
+ };
+ 
+ CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction, CThing* stuckEffect)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 150, CSoundPair())
+     , TimesToLoop(timesToLoop)
+     , PStuckEffect(stuckEffect)
+     , PObstruction(obstruction)
+--- a/rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_CCreatureActionHobbeLungeAttack_008c9cc0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_CCreatureActionHobbeLungeAttack_008c9cc0.cpp
+@@ -34,7 +34,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_HobbeLungeAttack : public CCombatActionBase { public:
+@@ -43,6 +43,6 @@
+ };
+ 
+ CCreatureAction_HobbeLungeAttack::CCreatureAction_HobbeLungeAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "ATTACK"))
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, GetSoundPair(*owner, "ATTACK"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca7c0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca7c0.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_NymphTeleportLimboBase : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_008cbca0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_008cbca0.cpp
+@@ -19,7 +19,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_SummonerFlameSlice : public CCombatActionBase { public:   // vtable 0x01264214
+@@ -29,7 +29,7 @@
+ };
+ 
+ CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 150, CSoundPair())
+     , PSummonedThing()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp
+@@ -24,7 +24,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -35,7 +35,7 @@
+ };
+ 
+ CCreatureAction_SummonerLightningOrbInto::CCreatureAction_SummonerLightningOrbInto(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 150, CSoundPair())
+ {
+     {
+         CCharString name("LIGHTNING_ORB_INTO", -1);   // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_CCreatureActionBalverineDropInFromSky_008ccc10.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_BalverineDropInFromSky : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_BalverineDropInFromSky::CCreatureAction_BalverineDropInFromSky(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 254, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 254, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_CCreatureActionBalverineBreakOffFromCombat_008cccd0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_CCreatureActionBalverineBreakOffFromCombat_008cccd0.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_BalverineBreakOffFromCombat : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_BalverineBreakOffFromCombat::CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 50, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 50, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionScorpionTailWithdraw_CCreatureActionScorpionTailWithdraw_008e45b0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionScorpionTailWithdraw_CCreatureActionScorpionTailWithdraw_008e45b0.cpp
+@@ -32,7 +32,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ 
+@@ -42,7 +42,7 @@
+ };
+ 
+ CCreatureAction_ScorpionTailWithdraw::CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 150, GetSoundPair(*owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 150, GetSoundPair(*owner, "SWORD_SWING"))
+ {
+     SetCombatAnimation("TAIL_PLUNGE_WITHDRAW");
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionScorpionTailPlunge_CCreatureActionScorpionTailPlunge_008e4640.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionScorpionTailPlunge_CCreatureActionScorpionTailPlunge_008e4640.cpp
+@@ -37,7 +37,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ 
+@@ -47,7 +47,7 @@
+ };
+ 
+ CCreatureAction_ScorpionTailPlunge::CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, reinterpret_cast<CThing*>(&target), 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(reinterpret_cast<CThing*>(&target)), 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     SetCombatAnimation("TAIL_PLUNGE");
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_CCreatureActionScorpionSummon_008e46d0.cpp
+@@ -34,17 +34,17 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+ class CCreatureAction_ScorpionSummon : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_ScorpionSummon(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_ScorpionSummon(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_ScorpionSummon::CCreatureAction_ScorpionSummon(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&thing)), 150, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+ {
+     {
+         CCharString name("SUMMON", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/8e/CCreatureActionSnapDragonOutOf_CCreatureActionSnapDragonOutOf_008e49c0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionSnapDragonOutOf_CCreatureActionSnapDragonOutOf_008e49c0.cpp
+@@ -34,7 +34,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_SnapDragonOutOf : public CCombatActionBase { public:
+@@ -43,6 +43,6 @@
+ };
+ 
+ CCreatureAction_SnapDragonOutOf::CCreatureAction_SnapDragonOutOf(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_CCreatureActionCastStrengthMultiStrike_008e6a70.cpp
+@@ -33,7 +33,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_CastStrengthMultiStrike : public CCombatActionBase { public:   // vtable 0x0128764C
+@@ -43,7 +43,7 @@
+ };
+ 
+ CCreatureAction_CastStrengthMultiStrike::CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase& owner, CThing& target, long numberOfStrikes)
+-    : CCombatActionBase(&owner, &target, 150, GetSoundPair(owner, "VITAL_STRIKE"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 150, GetSoundPair(owner, "VITAL_STRIKE"))
+     , NumberOfStrikes(numberOfStrikes)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90.cpp
++++ b/rebuild/src/compiled/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90.cpp
+@@ -55,7 +55,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -68,7 +68,7 @@
+ };
+ 
+ CCombatAction_FallStunned::CCombatAction_FallStunned(CThingCreatureBase& owner, CThingCreatureBase* thing, const CCharString& animName)
+-    : CCombatActionBase(&owner, thing ? thing : &owner, 250, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(thing ? thing : &owner), 250, CSoundPair())
+ {
+     if (animName == "") {
+         CCharString name("RESPONSE_GENERIC_HIT_BACK_KNOCKDOWN", -1);
+--- a/rebuild/src/compiled/00/90/CCreatureActionTrollGetProjectile_CCreatureActionTrollGetProjectile_009082d0.cpp
++++ b/rebuild/src/compiled/00/90/CCreatureActionTrollGetProjectile_CCreatureActionTrollGetProjectile_009082d0.cpp
+@@ -21,18 +21,18 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+ 
+ class CCreatureAction_TrollGetProjectile : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_TrollGetProjectile(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_TrollGetProjectile(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_TrollGetProjectile::CCreatureAction_TrollGetProjectile(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++CCreatureAction_TrollGetProjectile::CCreatureAction_TrollGetProjectile(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&thing)), 150, CSoundPair())
+ {
+     {
+         CCharString name("PROJECTILE_ATTACK_GET_ROCK", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/90/CCombatSequenceWhisperAttackBigCombo_OnCreate_00909e30.cpp
++++ b/rebuild/src/compiled/00/90/CCombatSequenceWhisperAttackBigCombo_OnCreate_00909e30.cpp
+@@ -34,7 +34,7 @@
+ class CCombatActionBase { public:
+     virtual void v00();
+     CCombatActionBase() { }
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ template <class T> struct CCountedPointer {
+@@ -71,7 +71,7 @@
+     unsigned char _body[0x114];             // sizeof = 0x118
+     virtual void v00();
+     CCreatureAction_InterruptableMidAttack(CThingCreatureBase* owner, CThing* thing)
+-        : CCombatActionBase(owner, thing, 150, CSoundPair()) { }
++        : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair()) { }
+ };
+ 
+ struct CCombatSequenceWhisperAttackBigCombo : CCombatSequenceBase {
+--- a/rebuild/src/compiled/00/90/CCombatSequenceJacksCombo_OnCreate_0090a1f0.cpp
++++ b/rebuild/src/compiled/00/90/CCombatSequenceJacksCombo_OnCreate_0090a1f0.cpp
+@@ -33,7 +33,7 @@
+ class CCombatActionBase { public:
+     virtual void v00();
+     CCombatActionBase() { }
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ template <class T> struct CCountedPointer {
+@@ -70,7 +70,7 @@
+     unsigned char _body[0x114];             // sizeof = 0x118
+     virtual void v00();
+     CCreatureAction_InterruptableMidAttack(CThingCreatureBase* owner, CThing* thing)
+-        : CCombatActionBase(owner, thing, 150, CSoundPair()) { }
++        : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair()) { }
+ };
+ 
+ struct CCombatSequenceJacksCombo : CCombatSequenceBase {
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_CCreatureActionKrakenRiseUp_00925330.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_CCreatureActionKrakenRiseUp_00925330.cpp
+@@ -24,7 +24,7 @@
+ class CCombatActionBase { public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -35,7 +35,7 @@
+ };
+ 
+ CCreatureAction_KrakenRiseUp::CCreatureAction_KrakenRiseUp(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 0, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 0, CSoundPair())
+ {
+     CCharString name("RISE_FROM_SURFACE", -1);
+     SetCombatAnimation(name);
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp
+@@ -21,7 +21,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -32,7 +32,7 @@
+ };
+ 
+ CCreatureAction_KrakenLowPoseInto::CCreatureAction_KrakenLowPoseInto(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+     {
+         CCharString name("INTO_LOW_POSE", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_CCreatureActionKrakenLowAttackInto_00925560.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_CCreatureActionKrakenLowAttackInto_00925560.cpp
+@@ -21,7 +21,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -32,7 +32,7 @@
+ };
+ 
+ CCreatureAction_KrakenLowAttackInto::CCreatureAction_KrakenLowAttackInto(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+     {
+         CCharString name("INTO_ATTACK_LOW", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_CCreatureActionKrakenHighAttackInto_00925700.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_CCreatureActionKrakenHighAttackInto_00925700.cpp
+@@ -21,7 +21,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -32,7 +32,7 @@
+ };
+ 
+ CCreatureAction_KrakenHighAttackInto::CCreatureAction_KrakenHighAttackInto(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+     {
+         CCharString name("INTO_ATTACK_HIGH", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonRearUpFull_CCreatureActionDragonRearUpFull_00953120.cpp
+@@ -40,7 +40,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonRearUpFull : public CCombatActionBase { public:   // vtable 0x01293404
+@@ -50,6 +50,6 @@
+ };
+ 
+ CCreatureAction_DragonRearUpFull::CCreatureAction_DragonRearUpFull(CThingCreatureBase& owner, CThing& target)
+-    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionSnapDragon_CCreatureActionSnapDragon_009531c0.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionSnapDragon_CCreatureActionSnapDragon_009531c0.cpp
+@@ -35,7 +35,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_SnapDragon : public CCombatActionBase { public:
+@@ -44,6 +44,6 @@
+ };
+ 
+ CCreatureAction_SnapDragon::CCreatureAction_SnapDragon(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionSnapDragonFast_CCreatureActionSnapDragonFast_00953260.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionSnapDragonFast_CCreatureActionSnapDragonFast_00953260.cpp
+@@ -35,7 +35,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_SnapDragonFast : public CCombatActionBase { public:
+@@ -44,6 +44,6 @@
+ };
+ 
+ CCreatureAction_SnapDragonFast::CCreatureAction_SnapDragonFast(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp
+@@ -31,7 +31,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonRoar : public CCombatActionBase { public:   // vtable 0x012937EC
+@@ -40,6 +40,6 @@
+ };
+ 
+ CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase& owner, CThing& target)
+-    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonLand_CCreatureActionDragonLand_00953370.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonLand_CCreatureActionDragonLand_00953370.cpp
+@@ -35,7 +35,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonLand : public CCombatActionBase { public:
+@@ -44,6 +44,6 @@
+ };
+ 
+ CCreatureAction_DragonLand::CCreatureAction_DragonLand(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&thing), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastBase_CCreatureActionDragonFireBlastBase_00953630.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastBase_CCreatureActionDragonFireBlastBase_00953630.cpp
+@@ -52,7 +52,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonFireBlastBase : public CCombatActionBase { public:   // vtable 0x01293F9C
+@@ -63,6 +63,6 @@
+ };
+ 
+ CCreatureAction_DragonFireBlastBase::CCreatureAction_DragonFireBlastBase(CThingCreatureBase& owner, CThing& target)
+-    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)(&target), 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_CCreatureActionQueenHornetShootBabies_0095cb80.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_CCreatureActionQueenHornetShootBabies_0095cb80.cpp
+@@ -36,7 +36,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+@@ -46,7 +46,7 @@
+ };
+ 
+ CCreatureAction_QueenHornetShootBabies::CCreatureAction_QueenHornetShootBabies(CThingCreatureBase& owner, CThingCreatureBase& thing)
+-    : CCombatActionBase(&owner, (CThing*)&thing, 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(*(CThingCreatureBase*)(&owner), *(CThing*)((CThing*)&thing), 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     {
+         CCharString name("SPAWN", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp
+@@ -93,13 +93,13 @@
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:
+     unsigned char _combat[0x6c];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     virtual ~CCombatActionBase();                       // 0x0062E900
+ };
+ class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:   // vtable 0x012960C4
+     virtual void v00();
+     CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* target)
+-        : CCombatActionBase(owner, target, 0x96, CSoundPair()) { }
++        : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)target, 0x96, CSoundPair()) { }
+ };
+ class CCreatureAction_RiseUp : public CCombatActionBase { public:
+     long m_riseState;
+--- a/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionIceTrollIcicleAttack_CCreatureActionIceTrollIcicleAttack_00962920.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase { public:
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/96/CAIStateGroupWhisperPotionCombat_DisappearJump_0096af60.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupWhisperPotionCombat_DisappearJump_0096af60.cpp
+@@ -125,14 +125,14 @@
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:
+     unsigned char _combat[0x114 - 0xa8];
+-    CCombatActionBase(CThingCreatureBase* creature, CThing* target, long action, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     virtual ~CCombatActionBase();                           // 0x0062E900
+     void SetCombatAnimation(const CCharString& name);          // 0x008574D0
+ };
+ class CCreatureAction_WhisperJumpIntoSky : public CCombatActionBase { public:   // vtable 0x012969E4
+     virtual void v00();
+     FABLE_FORCEINLINE CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase* creature, CThing* target)
+-        : CCombatActionBase(creature, target, 0x96, CSoundPair()) { SetCombatAnimation("JUMP_INTO_SKY"); }
++        : CCombatActionBase(*(CThingCreatureBase*)creature, *(CThing*)target, 0x96, CSoundPair()) { SetCombatAnimation("JUMP_INTO_SKY"); }
+ };
+ struct CCreatureAction_WhisperLand : CCombatActionBase {   // ctor 0x008CCBD0
+     CCreatureAction_WhisperLand(CThingCreatureBase* creature);
+--- a/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionWhisperJumpIntoSky_CCreatureActionWhisperJumpIntoSky_0096c010.cpp
+@@ -21,7 +21,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -32,7 +32,7 @@
+ };
+ 
+ CCreatureAction_WhisperJumpIntoSky::CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+     {
+         CCharString name("JUMP_INTO_SKY", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSummonerCharge_Update_0096ff10.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSummonerCharge_Update_0096ff10.cpp
+@@ -40,7 +40,6 @@
+ struct CCurrentAction {
+     unsigned char _pad[0x61];
+     unsigned char Finished;                     // +0x61
+-    long GetActionCode();                       // 0x00692620 (manifest "DrawGetEnvironment" label is propagated)
+ };
+ class CThingCreatureBase : public CThing { public:
+     unsigned char _pad98[0x100 - sizeof(CThing)];
+@@ -75,19 +74,19 @@
+     long m_second;
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+-class CCreatureActionBase { public:
++class CCreatureActionBase { public: long GetActionID() const; public:
+     virtual void v00();
+     unsigned char _body[0xa4];
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:
+     unsigned char _combat[0x6c];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     virtual ~CCombatActionBase();                       // 0x0062E900
+ };
+ struct CCreatureAction_SummonerChargeInto : CCombatActionBase {   // vtable 0x012971EC
+     virtual void v00();
+     CCreatureAction_SummonerChargeInto(CThingCreatureBase* owner, CThing* thing)
+-        : CCombatActionBase(owner, thing, 150, CSoundPair()) { }
++        : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair()) { }
+ };
+ struct CCreatureAction_SummonerChargeOutOf : CCombatActionBase {
+     CCreatureAction_SummonerChargeOutOf(CThingCreatureBase* owner, CThing* thing);   // 0x00970420
+@@ -112,7 +111,7 @@
+     CThingCreatureBase* PCreature;              // +0x18
+ };
+ enum EAIActionReturn { };
+-class CAIStateGroupBase { public:
++class CAIStateGroupBase { protected: EAIActionReturn AIAction_CombatPerformActionAndWait(CCombatActionBase const&, bool); public:
+     virtual ~CAIStateGroupBase();
+     CAIBrain* PBrain;                           // +0x04
+     long ScriptAIPriority;                      // +0x08
+@@ -126,7 +125,6 @@
+ public:
+     void Terminate();                           protected: // 0x008FCF40
+     EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
+-    long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
+ };
+ struct CAIStateGroup_SummonerCharge : CAIStateGroupBase {
+     CIntelligentPointer<CThing> PTarget;           // +0x14
+@@ -156,7 +154,7 @@
+     NextFrameToCharge = (long)((float)world->GetFrame() + (float)fps * def->ChargeDelay);
+     bool reached = false;
+     bool done = false;
+-    long actionCode = PBrain->PCreature->PCurrentAction->GetActionCode();
++    long actionCode = ((CCreatureActionBase*)PBrain->PCreature->PCurrentAction)->GetActionID();
+     do {
+         float reach = PBrain->PCreature->GetPhysicsTC()->Radius + PDef->ChargeReach;
+         CCurrentAction* action = PBrain->PCreature->PCurrentAction;
+@@ -164,7 +162,7 @@
+             if (action == 0 || action->Finished) {
+                 reached = true;
+                 done = true;
+-            } else if (action->GetActionCode() != actionCode) {
++            } else if (((CCreatureActionBase*)action)->GetActionID() != actionCode) {
+                 done = true;
+             } else {
+                 CThingCreatureBase* creature = GetCreature();
+@@ -190,9 +188,9 @@
+             PBrain->PCreature->FinishCurrentAction();
+         if (IS_THING_ALIVE(PTarget)) {
+             CThingCreatureBase* creature = GetCreature();
+-            AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerChargeOutOf(creature, ((CThing*)PTarget.GetPItem())), true);
++            this->AIAction_CombatPerformActionAndWait(*(CCombatActionBase const*)(&CCreatureAction_SummonerChargeOutOf(creature, ((CThing*)PTarget.GetPItem()))), true);
+         } else {
+-            AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerChargeOutOf(GetCreature()), true);
++            this->AIAction_CombatPerformActionAndWait(*(CCombatActionBase const*)(&CCreatureAction_SummonerChargeOutOf(GetCreature())), true);
+         }
+     }
+     Terminate();
+--- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
+@@ -20,7 +20,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+ };
+ 
+ struct CCreatureAction_SummonerCharge : CCombatActionBase {
+@@ -29,6 +29,6 @@
+ };
+ 
+ CCreatureAction_SummonerCharge::CCreatureAction_SummonerCharge(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, CSoundPair())
++    : CCombatActionBase(*(CThingCreatureBase*)owner, *(CThing*)thing, 150, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionJackShotFloat_CCreatureActionJackShotFloat_00976f30.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionJackShotFloat_CCreatureActionJackShotFloat_00976f30.cpp
+@@ -34,11 +34,11 @@
+ };
+ class CCreatureAction_JackShotFloat : public CCombatActionBase { public:   // vtable 0x012978A4
+     virtual void v00();
+-    CCreatureAction_JackShotFloat(CThingCreatureBase* owner, CThing* thing, const CCharString& animationName);
++    CCreatureAction_JackShotFloat(CThingCreatureBase&, CThingCreatureBase&, CCharString const&);
+ };
+ 
+-CCreatureAction_JackShotFloat::CCreatureAction_JackShotFloat(CThingCreatureBase* owner, CThing* thing, const CCharString& animationName)
+-    : CCombatActionBase(owner, thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_JackShotFloat::CCreatureAction_JackShotFloat(CThingCreatureBase& owner, CThingCreatureBase& thing, CCharString const& animationName)
++    : CCombatActionBase(((CThingCreatureBase*)&owner), ((CThing*)&thing), 250, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+ {
+     SetCombatAnimation(animationName);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_CCreatureActionScorpionUnblockableLeftTurnAttack_0097c760.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_CCreatureActionScorpionUnblockableLeftTurnAttack_0097c760.cpp
+@@ -34,17 +34,17 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+ class CCreatureAction_ScorpionUnblockableLeftTurnAttack : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_ScorpionUnblockableLeftTurnAttack(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_ScorpionUnblockableLeftTurnAttack(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_ScorpionUnblockableLeftTurnAttack::CCreatureAction_ScorpionUnblockableLeftTurnAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_ScorpionUnblockableLeftTurnAttack::CCreatureAction_ScorpionUnblockableLeftTurnAttack(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&thing)), 150, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+ {
+     {
+         CCharString name("SCORPION_STRIKE_LEFT_TURN", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_CCreatureActionScorpionUnblockableRightTurnAttac_0097c830.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_CCreatureActionScorpionUnblockableRightTurnAttac_0097c830.cpp
+@@ -34,17 +34,17 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+ class CCreatureAction_ScorpionUnblockableRightTurnAttack : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_ScorpionUnblockableRightTurnAttack::CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_ScorpionUnblockableRightTurnAttack::CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&thing)), 150, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+ {
+     {
+         CCharString name("SCORPION_STRIKE_RIGHT_TURN", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/97/CCreatureActionScorpionPrepareTailPlunge_CCreatureActionScorpionPrepareTailPlunge_0097c920.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionScorpionPrepareTailPlunge_CCreatureActionScorpionPrepareTailPlunge_0097c920.cpp
+@@ -34,17 +34,17 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase&, CThing&, long, CSoundPair const&);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+ class CCreatureAction_ScorpionPrepareTailPlunge : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase&, CThingCreatureBase&);
+ };
+ 
+-CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
++CCreatureAction_ScorpionPrepareTailPlunge::CCreatureAction_ScorpionPrepareTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(*(CThingCreatureBase*)(((CThingCreatureBase*)&owner)), *(CThing*)(((CThing*)&thing)), 250, GetSoundPair(*((CThingCreatureBase*)&owner), "SWORD_SWING"))
+ {
+     {
+         CCharString name("RISE_PREPARE", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
