@@ -3675,3 +3675,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00a841f0,00a82820,00a82870	naming	claimed	C_SORTFAM_1: three callers of kit homes 00a7f060, 00a81c50, 00a81cc0 by their old names
 2026-12-23	B	0070d510,0073cf70,0073dec0,0078df30,007936c0	naming	claimed	plan K_PAIRDTOR: true names of rows that share Pair::Destroy
 2026-12-23	C	00b2faf0,00b61a20	naming	claimed	C_COMP_1: rows that only include a row of the kit (00b2f760, 00b5f090); their object changes, their text does not
+2026-12-23	C	004bb600,00704a80,00896120,0089a6e0,008a37b0,008a5ff0,008adf90,008d4740,00903810,00905330	naming	claimed	C_SCRIPTTABLES: ten engine rows of RS1 (G02, G03) outside C's range, class tables of the script things
