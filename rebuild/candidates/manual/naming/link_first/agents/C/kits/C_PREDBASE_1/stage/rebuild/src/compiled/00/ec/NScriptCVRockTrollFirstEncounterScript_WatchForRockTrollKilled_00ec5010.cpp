@@ -30,7 +30,6 @@ void operator delete(void* p);                              // 0x00BFE9BC (MSVCR
 inline CScriptThing::~CScriptThing() {}
 inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
 inline bool CScriptThing::MsgIsKilledBy(const CCharString& killer) const { if (!PImp.Data) return false; return PImp->MsgIsKilledBy(killer); }
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:            // vtable 0x012C32F0, 16 bytes

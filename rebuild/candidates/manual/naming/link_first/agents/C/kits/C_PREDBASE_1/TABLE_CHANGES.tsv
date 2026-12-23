@@ -1,1 +1,3 @@
 action	symbol	target	witness	note
+rewitness	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	004abe90	00e82950	respell_batch C_PREDBASE_1: the witness is respelt; 1 binders remain
+delete	??1CScriptThingCopy@@UAE@XZ	004aa840	00d874f0	respell_batch C_PREDBASE_1: every binder of this spelling is respelt (00d874f0)

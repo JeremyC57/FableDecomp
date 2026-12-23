@@ -1,35 +1,37 @@
-[step 0] 17:12:28 +1s
-[step 0b] 17:12:44 +17s
-[step 0e] 17:12:44 +17s
+[step 0] 18:44:20 +2s
+[step 0b] 18:44:43 +25s
+[step 0e] 18:44:43 +25s
 header snapshot: 39 staged sources / tests (0 new); HDR_AS_HEAD 39 rows
-[step 1] 17:12:45 +18s
+[step 1] 18:44:45 +27s
 include_gate: 39 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 78 file(s)
 placeholder_gate: 39 staged files, 0 new placeholder identifiers
-[step 1e] 17:13:06 +39s
+[step 1e] 18:45:19 +61s
 header policy: 39 staged sources / tests, 0 gained warnings, 38 notes (HDR_GATE.txt)
-[step 1b] 17:13:07 +40s
+[step 1b] 18:45:21 +63s
 oracle edits 0
 rows: 0; owners: 39
-[step 2] 17:13:07 +40s
+[step 2] 18:45:21 +63s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 17:13:09 +42s
+[step 2b] 18:45:25 +67s
 strict headers: 39 rows, 39 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
 strict leaf: 39 owners, 0 the regrade refuses
-[step 3] 17:13:10 +43s
-table lines 0 to apply; 0 adds already in the table
+[step 3] 18:45:27 +69s
+table lines 2 to apply; 0 adds already in the table
+{'rewitness': 1, 'delete': 1} misses 0
+multi-target before 26 after 26 new []
 self_symbols lines added 0 replaced (in-place rows) 0
 descriptive lines added/replaced 0 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 783, now 783; widened or new 0
+self_symbols symbols at 2+ addresses: HEAD 765, now 765; widened or new 0
 respelt selves 0; descriptive lines left on an old spelling 0
-names with several addresses: 27 (HEAD 27)
-[step 3b] 17:13:11 +44s
+names with several addresses: 26 (HEAD 26)
+[step 3b] 18:45:30 +72s
 # residual binders: 0
-[step 8] 17:13:11 +44s
+[step 8] 18:45:32 +74s
 moves 0 expected 0
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 17:13:21 +54s
+[step end] 18:46:00 +102s
 KIT_C_PREDBASE_1_PRECHECK_PASS

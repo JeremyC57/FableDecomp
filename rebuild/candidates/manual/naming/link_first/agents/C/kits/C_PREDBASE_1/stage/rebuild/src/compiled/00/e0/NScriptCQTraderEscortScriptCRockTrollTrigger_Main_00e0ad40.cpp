@@ -22,7 +22,6 @@ namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing

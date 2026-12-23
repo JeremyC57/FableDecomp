@@ -55,7 +55,6 @@ struct CScriptThingCopy : CBase {                       // CScriptThing as the f
     CScriptThingCopy(const CScriptThing& other);        // 0x004ABE90
     ~CScriptThingCopy();                                // 0x004AA840
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
