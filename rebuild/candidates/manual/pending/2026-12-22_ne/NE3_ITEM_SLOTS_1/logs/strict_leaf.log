@@ -1,0 +1,73 @@
+00c1f830   MATCH            PASS   sub_00c1f830
+00c1f860   MATCH            PASS   sub_00c1f860
+00c1f890   WARN STANDIN_LEAF ?Detach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b34bc::Detach; names another function)
+00c1f890   MATCH            PASS   Detach
+00c1f910   MATCH            PASS   sub_00c1f910
+00c1f940   WARN STANDIN_LEAF ?Attach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b34e0::Attach; names another function)
+00c1f940   MATCH            PASS   Attach
+00c1f9c0   MATCH            PASS   sub_00c1f9c0
+00c1f9f0   WARN STANDIN_LEAF ?Validate@CKeyedTableItem@@UAEXXZ (catalog CVtable_012b3504::Validate; names another function)
+00c1f9f0   MATCH            PASS   Validate
+00c1fa70   MATCH            PASS   sub_00c1fa70
+00c1faa0   MATCH            PASS   sub_00c1faa0
+00c1fae0   WARN STANDIN_LEAF ?Detach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fcc0::Detach; names another function)
+00c1fae0   MATCH            PASS   Detach
+00c1fb70   MATCH            PASS   sub_00c1fb70
+00c1fba0   WARN STANDIN_LEAF ?Attach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fd60::Attach; names another function)
+00c1fba0   MATCH            PASS   Attach
+00c1fc40   MATCH            PASS   sub_00c1fc40
+00c1fc70   WARN STANDIN_LEAF ?Validate@CHashedTableItem@@UAEXXZ (catalog CPointerBase_00c1fe00::Validate; names another function)
+00c1fc70   MATCH            PASS   Validate
+00c1fd30   MATCH            PASS   sub_00c1fd30
+00c1fdd0   MATCH            PASS   sub_00c1fdd0
+00c1fe70   MATCH            PASS   sub_00c1fe70
+00c1f840   MATCH            PASS   sub_00c1f840
+00c1f870   WARN STANDIN_LEAF ?Validate@CKeyedRowItem@@UAEXXZ (catalog CVtable_012b34bc::Validate; names another function)
+00c1f870   MATCH            PASS   Validate
+00c1f8f0   MATCH            PASS   sub_00c1f8f0
+00c1f920   MATCH            PASS   sub_00c1f920
+00c1f950   WARN STANDIN_LEAF ?Detach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b34e0::Detach; names another function)
+00c1f950   MATCH            PASS   Detach
+00c1f9d0   MATCH            PASS   sub_00c1f9d0
+00c1fa00   WARN STANDIN_LEAF ?Attach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b3504::Attach; names another function)
+00c1fa00   MATCH            PASS   Attach
+00c1fa80   MATCH            PASS   sub_00c1fa80
+00c1fab0   WARN STANDIN_LEAF ?Validate@CHashedRowItem@@UAEXXZ (catalog CPointerBase_00c1fcc0::Validate; names another function)
+00c1fab0   MATCH            PASS   Validate
+00c1fb50   MATCH            PASS   sub_00c1fb50
+00c1fb80   MATCH            PASS   sub_00c1fb80
+00c1fbc0   WARN STANDIN_LEAF ?Detach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fd60::Detach; names another function)
+00c1fbc0   MATCH            PASS   Detach
+00c1fc50   MATCH            PASS   sub_00c1fc50
+00c1fc80   WARN STANDIN_LEAF ?Attach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fe00::Attach; names another function)
+00c1fc80   MATCH            PASS   Attach
+00c1fd40   MATCH            PASS   sub_00c1fd40
+00c1fde0   MATCH            PASS   sub_00c1fde0
+00c1fe80   MATCH            PASS   sub_00c1fe80
+00c1f850   MATCH            PASS   sub_00c1f850
+00c1f880   WARN STANDIN_LEAF ?Attach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b34bc::Attach; names another function)
+00c1f880   MATCH            PASS   Attach
+00c1f900   MATCH            PASS   sub_00c1f900
+00c1f930   WARN STANDIN_LEAF ?Validate@CKeyedListItem@@UAEXXZ (catalog CVtable_012b34e0::Validate; names another function)
+00c1f930   MATCH            PASS   Validate
+00c1f9b0   MATCH            PASS   sub_00c1f9b0
+00c1f9e0   MATCH            PASS   sub_00c1f9e0
+00c1fa10   WARN STANDIN_LEAF ?Detach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z (catalog CVtable_012b3504::Detach; names another function)
+00c1fa10   MATCH            PASS   Detach
+00c1fa90   MATCH            PASS   sub_00c1fa90
+00c1fac0   WARN STANDIN_LEAF ?Attach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fcc0::Attach; names another function)
+00c1fac0   MATCH            PASS   Attach
+00c1fb60   MATCH            PASS   sub_00c1fb60
+00c1fb90   WARN STANDIN_LEAF ?Validate@CHashedListItem@@UAEXXZ (catalog CPointerBase_00c1fd60::Validate; names another function)
+00c1fb90   MATCH            PASS   Validate
+00c1fc30   MATCH            PASS   sub_00c1fc30
+00c1fc60   MATCH            PASS   sub_00c1fc60
+00c1fca0   WARN STANDIN_LEAF ?Detach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z (catalog CPointerBase_00c1fe00::Detach; names another function)
+00c1fca0   MATCH            PASS   Detach
+00c1fd50   WARN STANDIN_LEAF ?Validate@CNamedRowItem@@UAEXXZ (catalog CIntelligentPointer_00c1fcc0::Validate; names another function)
+00c1fd50   MATCH            PASS   Validate
+00c1fdf0   WARN STANDIN_LEAF ?Validate@CNamedListItem@@UAEXXZ (catalog CIntelligentPointer_00c1fd60::Validate; names another function)
+00c1fdf0   MATCH            PASS   Validate
+00c1fe90   WARN STANDIN_LEAF ?Validate@CNamedTableItem@@UAEXXZ (catalog CIntelligentPointer_00c1fe00::Validate; names another function)
+00c1fe90   MATCH            PASS   Validate
+strict leaf + headers: 51 / 51 MATCH or RELOCATION_MATCH with PASS

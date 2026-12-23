@@ -1,0 +1,82 @@
+action	symbol	target	witness	note
+delete	?GetIntMember_00c1f860@T@@QAEHXZ	00c1f860	00c1f860	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f860)
+delete	?GetIntMember_00c1f920@T@@QAEHXZ	00c1f920	00c1f920	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f920)
+delete	?GetIntMember_00c1f9e0@T@@QAEHXZ	00c1f9e0	00c1f9e0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f9e0)
+delete	?GetIntMember_00c1faa0@T@@QAEHXZ	00c1faa0	00c1faa0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1faa0)
+delete	?GetIntMember_00c1fb80@T@@QAEHXZ	00c1fb80	00c1fb80	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fb80)
+delete	?GetIntMember_00c1fc60@T@@QAEHXZ	00c1fc60	00c1fc60	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fc60)
+delete	?GetIntMember_00c1fd30@T@@QAEHXZ	00c1fd30	00c1fd30	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fd30)
+delete	?GetIntMember_00c1fdd0@T@@QAEHXZ	00c1fdd0	00c1fdd0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fdd0)
+delete	?GetIntMember_00c1fe70@T@@QAEHXZ	00c1fe70	00c1fe70	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fe70)
+delete	?GetMemberAddress_00c1f830@T@@QAEPAUSub@@XZ	00c1f830	00c1f830	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f830)
+delete	?GetMemberAddress_00c1f840@T@@QAEPAUSub@@XZ	00c1f840	00c1f840	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f840)
+delete	?GetMemberAddress_00c1f850@T@@QAEPAUSub@@XZ	00c1f850	00c1f850	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f850)
+delete	?GetMemberAddress_00c1f8f0@T@@QAEPAUSub@@XZ	00c1f8f0	00c1f8f0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f8f0)
+delete	?GetMemberAddress_00c1f900@T@@QAEPAUSub@@XZ	00c1f900	00c1f900	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f900)
+delete	?GetMemberAddress_00c1f910@T@@QAEPAUSub@@XZ	00c1f910	00c1f910	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f910)
+delete	?GetMemberAddress_00c1f9b0@T@@QAEPAUSub@@XZ	00c1f9b0	00c1f9b0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f9b0)
+delete	?GetMemberAddress_00c1f9c0@T@@QAEPAUSub@@XZ	00c1f9c0	00c1f9c0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f9c0)
+delete	?GetMemberAddress_00c1f9d0@T@@QAEPAUSub@@XZ	00c1f9d0	00c1f9d0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1f9d0)
+delete	?GetMemberAddress_00c1fa70@T@@QAEPAUSub@@XZ	00c1fa70	00c1fa70	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fa70)
+delete	?GetMemberAddress_00c1fa80@T@@QAEPAUSub@@XZ	00c1fa80	00c1fa80	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fa80)
+delete	?GetMemberAddress_00c1fa90@T@@QAEPAUSub@@XZ	00c1fa90	00c1fa90	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fa90)
+delete	?GetMemberAddress_00c1fb50@T@@QAEPAUSub@@XZ	00c1fb50	00c1fb50	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fb50)
+delete	?GetMemberAddress_00c1fb60@T@@QAEPAUSub@@XZ	00c1fb60	00c1fb60	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fb60)
+delete	?GetMemberAddress_00c1fb70@T@@QAEPAUSub@@XZ	00c1fb70	00c1fb70	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fb70)
+delete	?GetMemberAddress_00c1fc30@T@@QAEPAUSub@@XZ	00c1fc30	00c1fc30	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fc30)
+delete	?GetMemberAddress_00c1fc40@T@@QAEPAUSub@@XZ	00c1fc40	00c1fc40	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fc40)
+delete	?GetMemberAddress_00c1fc50@T@@QAEPAUSub@@XZ	00c1fc50	00c1fc50	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fc50)
+delete	?GetMemberAddress_00c1fd40@T@@QAEPAUSub@@XZ	00c1fd40	00c1fd40	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fd40)
+delete	?GetMemberAddress_00c1fde0@T@@QAEPAUSub@@XZ	00c1fde0	00c1fde0	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fde0)
+delete	?GetMemberAddress_00c1fe80@T@@QAEPAUSub@@XZ	00c1fe80	00c1fe80	respell_batch NE3_ITEM_SLOTS_1: every binder of this spelling is respelt (00c1fe80)
+add	?GetKey@CKeyedRowItem@@UBEPBXXZ	00c1f830	00c1f830	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f830
+add	?GetKey@CKeyedRowItem@@UAEPAXXZ	00c1f840	00c1f840	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f840
+add	?GetTable@CKeyedRowItem@@UAEPAVCItemTable@@XZ	00c1f850	00c1f850	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f850
+add	?GetKeyType@CKeyedRowItem@@UAEKXZ	00c1f860	00c1f860	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f860
+add	?Validate@CKeyedRowItem@@UAEXXZ	00c1f870	00c1f870	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f870
+add	?Attach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z	00c1f880	00c1f880	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f880
+add	?Detach@CKeyedRowItem@@UAEXPAUCItemDispatcher@@@Z	00c1f890	00c1f890	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f890
+add	?GetKey@CKeyedListItem@@UBEPBXXZ	00c1f8f0	00c1f8f0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f8f0
+add	?GetKey@CKeyedListItem@@UAEPAXXZ	00c1f900	00c1f900	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f900
+add	?GetTable@CKeyedListItem@@UAEPAVCItemTable@@XZ	00c1f910	00c1f910	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f910
+add	?GetKeyType@CKeyedListItem@@UAEKXZ	00c1f920	00c1f920	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f920
+add	?Validate@CKeyedListItem@@UAEXXZ	00c1f930	00c1f930	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f930
+add	?Attach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z	00c1f940	00c1f940	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f940
+add	?Detach@CKeyedListItem@@UAEXPAUCItemDispatcher@@@Z	00c1f950	00c1f950	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f950
+add	?GetKey@CKeyedTableItem@@UBEPBXXZ	00c1f9b0	00c1f9b0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f9b0
+add	?GetKey@CKeyedTableItem@@UAEPAXXZ	00c1f9c0	00c1f9c0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f9c0
+add	?GetTable@CKeyedTableItem@@UAEPAVCItemTable@@XZ	00c1f9d0	00c1f9d0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f9d0
+add	?GetKeyType@CKeyedTableItem@@UAEKXZ	00c1f9e0	00c1f9e0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f9e0
+add	?Validate@CKeyedTableItem@@UAEXXZ	00c1f9f0	00c1f9f0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1f9f0
+add	?Attach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z	00c1fa00	00c1fa00	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fa00
+add	?Detach@CKeyedTableItem@@UAEXPAUCItemDispatcher@@@Z	00c1fa10	00c1fa10	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fa10
+add	?GetKey@CHashedRowItem@@UBEPBXXZ	00c1fa70	00c1fa70	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fa70
+add	?GetKey@CHashedRowItem@@UAEPAXXZ	00c1fa80	00c1fa80	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fa80
+add	?GetTable@CHashedRowItem@@UAEPAVCItemTable@@XZ	00c1fa90	00c1fa90	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fa90
+add	?GetKeyType@CHashedRowItem@@UAEKXZ	00c1faa0	00c1faa0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1faa0
+add	?Validate@CHashedRowItem@@UAEXXZ	00c1fab0	00c1fab0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fab0
+add	?Attach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z	00c1fac0	00c1fac0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fac0
+add	?Detach@CHashedRowItem@@UAEXPAUCItemDispatcher@@@Z	00c1fae0	00c1fae0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fae0
+add	?GetKey@CHashedListItem@@UBEPBXXZ	00c1fb50	00c1fb50	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fb50
+add	?GetKey@CHashedListItem@@UAEPAXXZ	00c1fb60	00c1fb60	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fb60
+add	?GetTable@CHashedListItem@@UAEPAVCItemTable@@XZ	00c1fb70	00c1fb70	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fb70
+add	?GetKeyType@CHashedListItem@@UAEKXZ	00c1fb80	00c1fb80	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fb80
+add	?Validate@CHashedListItem@@UAEXXZ	00c1fb90	00c1fb90	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fb90
+add	?Attach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z	00c1fba0	00c1fba0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fba0
+add	?Detach@CHashedListItem@@UAEXPAUCItemDispatcher@@@Z	00c1fbc0	00c1fbc0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fbc0
+add	?GetKey@CHashedTableItem@@UBEPBXXZ	00c1fc30	00c1fc30	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc30
+add	?GetKey@CHashedTableItem@@UAEPAXXZ	00c1fc40	00c1fc40	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc40
+add	?GetTable@CHashedTableItem@@UAEPAVCItemTable@@XZ	00c1fc50	00c1fc50	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc50
+add	?GetKeyType@CHashedTableItem@@UAEKXZ	00c1fc60	00c1fc60	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc60
+add	?Validate@CHashedTableItem@@UAEXXZ	00c1fc70	00c1fc70	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc70
+add	?Attach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z	00c1fc80	00c1fc80	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fc80
+add	?Detach@CHashedTableItem@@UAEXPAUCItemDispatcher@@@Z	00c1fca0	00c1fca0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fca0
+add	?GetKeyType@CNamedRowItem@@UAEKXZ	00c1fd30	00c1fd30	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fd30
+add	?GetName@CNamedRowItem@@UAEABVCString@@XZ	00c1fd40	00c1fd40	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fd40
+add	?Validate@CNamedRowItem@@UAEXXZ	00c1fd50	00c1fd50	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fd50
+add	?GetKeyType@CNamedListItem@@UAEKXZ	00c1fdd0	00c1fdd0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fdd0
+add	?GetName@CNamedListItem@@UAEABVCString@@XZ	00c1fde0	00c1fde0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fde0
+add	?Validate@CNamedListItem@@UAEXXZ	00c1fdf0	00c1fdf0	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fdf0
+add	?GetKeyType@CNamedTableItem@@UAEKXZ	00c1fe70	00c1fe70	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fe70
+add	?GetName@CNamedTableItem@@UAEABVCString@@XZ	00c1fe80	00c1fe80	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fe80
+add	?Validate@CNamedTableItem@@UAEXXZ	00c1fe90	00c1fe90	respell_batch NE3_ITEM_SLOTS_1: the PDB spelling, bound by 00c1fe90
