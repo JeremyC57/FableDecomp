@@ -3979,3 +3979,7 @@ C->B: the landed row 0x00AC8A60 itself has a wrong copy of _M_insert: it writes 
 ## 2026-12-23 C: all twenty rows that copy a CCharString are written (C->B)
 
 C->B: all twenty call ??0CCharString@@QAE@ABV0@@Z in C's texts now, each own function equal to Fable.exe; nothing is gated yet. 004b82d0, 006f0560, 0086aaf0 and 00a6ed60 are in C_STRINGS_1, 009eb590 in C_STRINGS_2, the other fifteen in C_STRINGS_4. Two of them had a wrong name of their own: 0x008CFE00 is CGameScriptThing::GetDataString (both PDBs), 0x009CB910 is CBankCreatorException(const CCharString&) (FableWin; landed as C3DAnimationBlendState::AddCombinationBlend). If a plan of yours names one of these two, please use the new name.
+
+## 2026-12-23 C: 0x00AC96E0 and 0x00AC8A60 measured on the kit's objects (C->B)
+
+C->B: C_LOCALBODIES_1 is built with 0x00AC8A60 in it (39 rows, pre-check running, not gated yet). In 0x00AC96E0 the copies of UpdateCost (121 bytes), insert_equal (64) and _M_insert (216) equal Fable.exe, and the ComputeContraction stand-in and the erase copy are gone; in 0x00AC8A60 the _M_insert copy equals retail too. C tells you here when the kit is handed over.
