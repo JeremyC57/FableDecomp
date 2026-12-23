@@ -26,6 +26,14 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00401490', '0042dae0', '0041c830', '009fc5c0', '009e2540',   # kits B_CALLERNAMES_4, B_CALLERNAMES_10, B_SHARED_1
        '0073cf70', '0078df30', '007936c0', '00513bf0',   # flagged as compiler-generated in both PDBs: ~CIcicleData, two ~PerCreatureInfo (kit B_BANKTREES_1), CMapInfo::operator= (B_CALLERNAMES_6)
        '007f9660', '007f9e70', '007f9480', '00789238',   # inline by the PDBs' object files (EXTRA_RULES, same section): the targeting comparators (kit B_TARGETSORT_1) and a CHitParameters constructor (B_SHAPES_1)
+       # account A, editor ED2, 2026-12-23 (obj_homes.py): inline because a place stands in another object than the home, or two builds took the home from two objects
+       '004159b0', '004159e0', '00415bf0', '00419220', '0041c930', '00429880', '00429e29', '0042be50',
+       '00434840', '004348d0', '00436560', '0044c32d', '0047cfee', '00485cf1', '0048db13', '0048db35',
+       '004979a0', '004c3090', '005812ae', '005b33f4', '005bb9fa', '0063ef50', '0073e8f0',
+       # ... because the only object that supplies them has nothing to do with their class
+       '0041c850', '004c3120', '00535cd0', '005485b0', '00548610', '00642000',
+       # ... written by the compiler (COMPGEN in both PDBs): never strong in retail
+       '0046f6af', '0046f6dc', '004d6c66', '004d78c5', '004eb864', '004edc9b', '005110b0', '007d10c0', '007d7a00',
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
