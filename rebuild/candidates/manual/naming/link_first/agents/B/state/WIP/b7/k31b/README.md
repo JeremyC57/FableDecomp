@@ -32,7 +32,9 @@ New local models in 0x00C196A0: CItemDispatcher, CNamedSet, CObjectMapOwner and 
 - The comment names 0x00513A80 as the owner of the bytes and 0x005BF77D as the user.
 - No other landed row changes: the header equivalence step lists only kit rows, and no other row defines the macro.
 
-Why it is needed: retail keeps the /O2 body of that instance, 0x00513A80, 40 bytes. The size unit of 0x005BF77D makes 35 bytes of the same text, and `_M_insert_overflow` in the same object calls that copy. Tried before:
+A second opt-in of the same header comes along for the next kit of the weapon trail lists, so that the header is checked once: `FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY`, add-only, off by default, no user in this kit. It declares `~_List_base` only and leaves the constructor inline; its users will be 0x00770990 and 0x00770D60, which match with it. The two `#if` lines that name every form of that destructor name it too. It adds five lines above `__stl_throw_out_of_range`, whose `abort()` keeps its line through `#line 2409`; no static assert stands below.
+
+Why the first one is needed: retail keeps the /O2 body of that instance, 0x00513A80, 40 bytes. The size unit of 0x005BF77D makes 35 bytes of the same text, and `_M_insert_overflow` in the same object calls that copy. Tried before:
 - the existing opt-in that declares both `__uninitialized_copy` and `__uninitialized_fill_n` only: `_M_insert_overflow` has 182 bytes, retail 181;
 - `__uninitialized_fill_n` alone declared only: 181 bytes, but the tag stands at another stack byte (`lea eax,[ebp+17h]`, retail 1Bh);
 - `#pragma optimize("y", off)` at the end of the file: 38 bytes, and other copies change;
@@ -88,4 +90,4 @@ The eight OBJECTMAP callers keep their own address-named classes; only the calle
 ## Landing
 
 - Queue subject: land: B_STRONG_31B, GetResurrectionItemInInventory calls the real GetAllItems 0x005BF482, two libpk callees become thin rows of the caller's file, and the sound event manager's PlayEvent and PlaySoundList use the class the lookup returns, 23 rows
-- Body: 23 rows edited and 7 reached by a header with equal objects, five thin homes, six names corrected, one add-only opt-in at the end of stlport/fable_containers.h, two catalog flags. New header libpk/CObjectMap.h; libpk/CSoundEventManager.h uses it. Gated alone, because of the headers. After B_LINKREPAIR_2, which edits stlport/fable_containers.h too.
+- Body: 23 rows edited and 7 reached by a header with equal objects, five thin homes, six names corrected, two add-only opt-ins in stlport/fable_containers.h (one without a user yet), two catalog flags. New header libpk/CObjectMap.h; libpk/CSoundEventManager.h uses it. Gated alone, because of the headers. After B_LINKREPAIR_2, which edits stlport/fable_containers.h too.

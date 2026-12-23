@@ -1,0 +1,190 @@
+--- /dev/null
++++ b/rebuild/include/engine/CPSCRenderMesh.h
+@@ -0,0 +1,83 @@
++#ifndef FABLE_ENGINE_CPSCRENDERMESH_H
++#define FABLE_ENGINE_CPSCRENDERMESH_H
++#include "engine/CPSCBase.h"
++#include "engine/CRGBColour.h"
++#include "engine/CEnginePrimitiveHandle.h"
++// NParticleEngine::CPSCRenderMesh, the mesh renderer component. Base, member names, types and offsets: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv, 100 bytes);
++// retail offsets as read in the landed rows of the class (constructor 0x00B012E0, GetComponentCost 0x00B00DB0, WriteBinary 0x00AFEE00).
++// Virtuals: every override of the retail vftable 0x0129F96C (32 slots; the slots not listed hold CPSCBase bodies). Names and access: Ego_r.pdb and FableWin.pdb;
++// GetComponentType / GetComponentSubType: FableWin.pdb. All are declared, none is defined here.
++// The constructor needs FABLE_RETAIL_CPSCBASE_CTOR in the unit that defines it.
++namespace NParticleEngine {
++class CPSCRenderMesh : public CPSCBase {
++protected:
++    long          BankIndex;                    // +0x0c
++    long          TrailBankIndex;               // +0x10
++    CRGBColour    TrailStartColour;             // +0x14
++    CRGBColour    TrailMidColour;               // +0x18
++    CRGBColour    TrailEndColour;               // +0x1c
++    CRGBColour    StartColour;                  // +0x20
++    CRGBColour    MidColour;                    // +0x24
++    CRGBColour    EndColour;                    // +0x28
++    unsigned long BlendMode : 3;                // +0x2c
++    unsigned long TrailBlendMode : 3;
++    unsigned long BlendOp : 3;
++    unsigned long TrailBlendOp : 3;
++    unsigned long FadeInEndInteger : 10;
++    unsigned long FadeOutBeginInteger : 10;
++    unsigned long TrailLengthInteger : 12;      // +0x30
++    unsigned long FlickerMinAlphaInteger : 10;
++    unsigned long FlickerMinSizeInteger : 10;
++    unsigned long StartRenderSizeX : 11;        // +0x34
++    unsigned long StartRenderSizeY : 11;
++    unsigned long StartRenderSizeZ : 11;        // +0x38
++    unsigned long CentredOnPos : 1;
++    unsigned long AlphaFadeEnable : 1;
++    unsigned long EndRenderSizeX : 11;          // bit 13
++    unsigned long EndRenderSizeY : 11;          // +0x3c
++    unsigned long EndRenderSizeZ : 11;
++    unsigned long SizeFadeEnable : 1;
++    unsigned long FlickerEnable : 1;
++    unsigned long TrailUseStartColour : 1;
++    unsigned long TrailUseMidColour : 1;
++    unsigned long TrailUseEndColour : 1;
++    unsigned long UseRenderSizeParam : 1;
++    unsigned long FlickerBias : 8;              // +0x40
++    unsigned long FlickerSpeed : 12;
++    unsigned long AlphaFadeMinimum : 7;
++    unsigned long UseStartColour : 1;
++    unsigned long SizeFadeMinimum : 7;          // +0x44
++    unsigned long UseMidColour : 1;
++    unsigned long TrailWidth : 10;              // bit 8
++    unsigned long UseEndColour : 1;
++    unsigned long RenderSizeParam;              // +0x48
++    CEnginePrimitiveHandle PrimHandle;          // +0x4c
++    long          ChildPrimIndex;               // +0x54
++    CEnginePrimitiveHandle TrailPrimHandle;     // +0x58
++    long          ChildTrailPrimIndex;          // +0x60
++public:
++    CPSCRenderMesh();                                                                                   // 0x00B012E0
++    virtual ~CPSCRenderMesh();                                                                          // slot 0 0x00B05AD0 (deleting); 0x00B017F0
++    static CPSCBase* FABLE_FASTCALL Alloc();                                                            // 0x00AF7D80
++    virtual CPSCBase* DatabaseClone() const;                                                            //  2 0x00B05AB0
++    virtual CCharString GetClassTypeName() const;                                                       //  3 0x00B05A50
++    virtual EPSCType GetComponentType() const;                                                          //  4 0x00B05A70
++    virtual EPSCSubType GetComponentSubType() const;                                                    //  5 0x00B05A80
++    virtual CCharString GetGUIName() const;                                                             //  6 0x00B05A90
++    virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
++                                   const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& handle);   // 13 0x00B03CA0
++    virtual void InterpolateTo(const CPSCBase& other, const float t);                                   // 14 0x00AFF1B0
++    virtual void ReadBinary(CDataInputStream& in);                                                      // 15 0x00AFFFE0
++    virtual void WriteBinary(CDataOutputStream& out) const;                                             // 16 0x00AFEE00
++    virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 17 0x00B027D0
++    virtual void DatabaseCopy(const CPSCBase& other);                                                   // 18 0x00AFEB90
++    virtual bool AddToBoundingSphere(C3DBoundingSphere& bsphere_list, const float interpolate, CParticleSystem& system,
++                                     const CParticleUpdateParameters<unsigned long, unsigned long>& params);   // 19 0x00B01900
++    virtual void GetComponentCost(CParticleSystemCost& cost, const CParticleSystem& system, const float, const float);   // 20 0x00B00DB0
++    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                            CEnginePrimitiveHandle& handle);                                            // 28 0x00AFF0A0
++    virtual void ClearAllPrimitives(CIEngine* engine, CEnginePrimitiveHandle& handle);                  // 29 0x00B01250
++};
++}
++FABLE_STATIC_ASSERT_AT(66, sizeof(NParticleEngine::CPSCRenderMesh)==0x64);
++#endif
+--- a/rebuild/include/engine/CPSCDecalRenderer.h
++++ b/rebuild/include/engine/CPSCDecalRenderer.h
+@@ -77,6 +77,16 @@
+     virtual CCharString GetGUIName() const;
+     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
+ #endif
++#ifdef FABLE_RETAIL_CPSCDECALRENDERER_OVERRIDES
++    // Opt-in (row 0x00B1DFD0, which emits the vftable 0x012A09BC): the destructor and the overrides of the slots 9, 23 and 28 that no other opt-in declares.
++    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
++    // With FABLE_RETAIL_CPSCDECALRENDERER_ALLOC and _ADDTOBOUNDINGSPHERE every override of the table is declared.
++    virtual ~CPSCDecalRenderer();                                        //  0 0x00B1FFA0 (deleting); 0x00B1FFC0
++    virtual void Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, bool& alive);   //  9 0x00B1DB00
++    virtual bool GetDecalLifeSecs(float& life_secs);                     // 23 0x00B1FF70
++    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                            CEnginePrimitiveHandle& handle);             // 28 0x00B1B710
++#endif
+     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
+     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
+                                    const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& handle);
+--- a/rebuild/include/engine/CPSCRenderSprite.h
++++ b/rebuild/include/engine/CPSCRenderSprite.h
+@@ -66,6 +66,15 @@
+     virtual void DatabaseCopy(const CPSCBase&);
+     virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
+ #endif
++#ifdef FABLE_RETAIL_CPSCRENDERSPRITE_OVERRIDES
++    // Opt-in (row 0x00AFB7C0, which emits the vftable 0x0129F67C): the destructor and the overrides of the slots 17 and 28 that no other opt-in declares.
++    // Ego_r.pdb + FableWin.pdb names, signatures and access. Declarations only: they override CPSCBase slots, no new slot, no layout change.
++    // With FABLE_RETAIL_CPSCRENDERSPRITE_ALLOC and _BOUNDING_PASS24 every override of the table is declared.
++    virtual ~CPSCRenderSprite();                                         //  0 0x00AFE5A0 (deleting); 0x00AFBBD0
++    virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 17 0x00AFBCE0
++    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params,
++                            CEnginePrimitiveHandle& handle);             // 28 0x00AF9310
++#endif
+     virtual void ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&);
+     virtual void PreparePrimitives(const float time, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
+                                    const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& handle);
+--- a/rebuild/include/engine/CTCStockItem.h
++++ b/rebuild/include/engine/CTCStockItem.h
+@@ -36,6 +36,9 @@
+ // `mov cl,[eax+0Ch] ; test cl,cl`, 0x006ACAA6). Ego_r.pdb member names; Price / PrimHandle kept opaque.
+ #include "engine/CTCBase.h"
+ #include "engine/ETCInterfaceType.h"
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++#include "engine/CEnginePrimitiveHandle.h"
++#endif
+ #ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
+ class CTCShop;
+ #endif
+@@ -67,6 +70,18 @@
+     virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_OVERRIDES
++    // Add-only opt-in (row 0x004DC737, which emits the vftable 0x01240C1C): the constructor, the destructor and the overrides of the slots 8, 9, 21, 22 and 23 that no
++    // other opt-in of this branch declares. Ego_r.pdb / FableWin.pdb names, signatures and access. Declarations only: no layout change, no new slot.
++    // With FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS and _DRAWPREPARE every override of the table is declared.
++    CTCStockItem(CThing&);                                               // 0x004DC737
++    virtual ~CTCStockItem();                                             //  0 0x004DE431 (deleting); 0x004DE44D
++    virtual bool HasFrameUpdate() const;                                 //  8 0x004DC78C
++    virtual void FrameUpdate();                                          //  9 0x007F5070
++    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x004DC775
++    virtual CCharString GetClassTypeName() const;                        // 22 0x004DC779
++    virtual bool IsComponentSerialisable() const;                        // 23 0x004DC789
++#endif
+ #ifdef FABLE_RETAIL_CTCSTOCKITEM_DRAWPREPARE
+     // Add-only opt-in (missing-code kit MC1_SMALLVIRT_1, row 0x007F4E70): Ego_r.pdb / FableWin.pdb
+     // ?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot 11 override (retail
+@@ -78,7 +93,11 @@
+     bool          Stealable;                                 // +0x0d
+     bool          Initialised;                               // +0x0e
+     long          Price;                                     // +0x10
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
++    CEnginePrimitiveHandle PrimHandle;                       // +0x14 opt-in: the member with its class (Ego_r.pdb), for the constructor 0x004DC737 and FrameUpdate 0x007F5070
++#else
+     unsigned char PrimHandle[0x8];                           // +0x14 CEnginePrimitiveHandle
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CTCStockItem) == 0x1c);
+ #else
+--- a/rebuild/include/engine/CDecal.h
++++ b/rebuild/include/engine/CDecal.h
+@@ -183,6 +183,21 @@
+         ParentHandleList[list] = parent;
+     }
+ #endif
++#ifdef FABLE_RETAIL_CDECAL_AGE
++    // Opt-in (row 0x00B1DB00 CPSCDecalRenderer::Update): FableWin.pdb inline members, all expanded in retail: ?GetLifetimer@CDecal@NParticleEngine@@QBEJXZ,
++    // ?IncrementLifetimer@..@QAEXXZ (FableWin 0x02F579C0) and ?Update@..@QAEXXZ (0x02F57A00: on the update tick the old factors follow and the two
++    // collision bits clear). Bodies only: no layout change.
++    long GetLifetimer() const { return Lifetimer; }
++    void IncrementLifetimer() { ++Lifetimer; }
++    void Update() {
++        if (UpdateTimer == Lifetimer) {
++            AlphaFactor[1] = AlphaFactor[0];
++            SizeFactor[1] = SizeFactor[0];
++            SizeCollisionThisFrame = false;
++            AlphaCollisionThisFrame = false;
++        }
++    }
++#endif
+ #ifdef FABLE_RETAIL_CDECAL_UPDATE
+  // Both PDB accessors; native B0E66x onward uses these exact field locations.
+     void SetPosition(const C3DVector& position) { Position = position; }

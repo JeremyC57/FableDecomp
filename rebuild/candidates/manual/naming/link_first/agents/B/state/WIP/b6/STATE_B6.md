@@ -197,3 +197,9 @@
 - 00:09 k44 chain restarted (008839e0 on the header's light branch); trkcheck.py's orphan_check now under orphan2.lock.
 - 00:20 k52 gate PASS (1294 s, 103f6e0d3c, stale 0), handed over.
 - 00:30 k52 reviewed, with A (dc2422be74), folder frozen, gate folder deleted. k44 may gate when prechecks clean; B7's B_DSHOW_2 goes first if ready at same time.
+- 00:16 k44: 00cd39b1 PK_DEBT by hand agreed by main+A; README positions in; after CHAIN_OK queue gate (B_DSHOW_2 first if ready). k47 next on FullDecomp >= 99eedfeed7 (A's machine replaced, landing paused; main saves k44,k47,kd46,tools,STATE).
+- 00:20 k53 = B_SH_LISTBASE_2 proposed (7 homes in k53/thin match; 6+10 callers; weapon-trail 004db5bb out -> move thin to try/lb2). Asked main for claims.
+- 00:26 k44 6b STOP: 0064dd9a holds a different called copy of ??8CBasicString<char> (00787f29's strong->pickany); cure = one define (k44/new/0064dd9a.cpp, matches, copy gone). Asked main: add as 28th row, or take 00787f29 out. DIFFCOPY_OK for the 19 outside copies still to write (k44/pre6b/OUTSIDE_COPIES.txt; copies saved try/k44_outside.txt). k47 chain started in wt2.
+- 00:31 k44 now 28 rows: +0064dd9a (thin, SAMENAME, tests/0064dd9a_test.cpp), DIFFCOPY_OK.txt, README ready; rerun FULL chain (k44/chain.sh) when k47 is through wt2. HDR_FOR_31B.md written (k53).
+- 00:45 k47 = 19 rows (00d408b0, 00689df0 in k47/later), chain rebuilding. k44 = 28 rows waits for wt2. k53 sources in try/lb2 + k53/thin (12 homes, 13 callers; 00729a00 004792cf 00456dc0 out).
+- LATER list (main): (1) subject 00cddb10: header switch for 00d408b0 00d3e2e0 00db5330 00dc4d70 + others with FABLE_RETAIL_CPREDICATEBASE_NOVTABLE emitting 30/39-byte ??_GCIsThingConscious (say which are reached by code/table). (2) pair 00456dc0 (~COpinionDeedEffectsDef) + 00456da4 (??_G) with header opt-in (implicit dtor). (3) lmap_label/: lmap.py goto labels patch + tests + README -> main.

@@ -290,3 +290,10 @@ unit_v2.patch = current unit (WithWeapon operator() with separate true/false exi
 - 3A README groups done; k3b/NEW_00c69840.md. main asks A about six ??_G rows as Option S; krv must NOT enter the gate before main's answer (00c75a00 is in krv, but as an own row, not thin).
 - 00:1x B_PRIMHANDLE_2 LANDED 99eedfeed7. hw synced to 99eedfeed7. krv = 37 rows (00c75a00 00c77410 00c77430 00c77470 added), building
 - 00:25 main: A down since 00:09, landing paused at 99eedfeed7. Go on: krv gate; then kmv, kvt, kc1, kss, kst (check: none edits fable_containers.h CMemoryAllocator.h CRangeCompressor.h reverb headers). krw waits for krv landed; k31b for B_LINKREPAIR_2. Tell main folder names of new kits.
+- main CLAIMED 009e5120 009e6fa0 for kc1: name the call to 009e6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (example 00cbb4d0).
+- 00:35 main: 009e51c0 claimed for kc1 (26 rows now: +009e5120 009e51c0 009e6fa0, tests done). Order: krv gate -> kc1 -> kmv -> kvt.
+- FINDING: 33 landed rows bind 009e6530 as ??MCCharString (the sorts); CLAIM sent for new kit kfc = B_FASTCOMPARE_1 (after kc1, before kmv). Drafts prepared, no build before CLAIMED.
+- CLAIMED 33 rows kfc (B_FASTCOMPARE_1). Both READMEs (kc1,kfc): maps sorted by text and searched by FastCompare in a link until both are in. 31B: take opt-in of /opt/fable_lane/p9_b6/k53/HDR_FOR_31B.md along.
+- 01:0x krv: strongdef CLASH from funclet self lines (01216520 01216580); only 012167d0 keeps one. redo running. kc1 back to 23 rows; kfc 36 rows (009e5120 009e51c0 009e6fa0 moved in); kfc built first.
+- 01:2x krv PRE56_PASS, gate queued. kfc build started. 31B: add B6's opt-in (HDR_FOR_31B.md exists).
+- k31b: B6's opt-in added to headers.patch + README (hw header has it). Rebase headers.patch after B_LINKREPAIR_2 lands.

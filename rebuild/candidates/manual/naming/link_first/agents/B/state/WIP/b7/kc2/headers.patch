@@ -1,0 +1,63 @@
+--- a/rebuild/include/engine/CTCActivationReceptorBase.h
++++ b/rebuild/include/engine/CTCActivationReceptorBase.h
+@@ -69,6 +69,12 @@
+ public:
+     void RemoveTrigger(class CTCActivationTrigger& trigger);              // 0x007F7750
+ #endif // FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_REMOVETRIGGER
++#ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
++// Opt-in (rows 0x007F7810, 0x0077B1C0): Ego_r.pdb / FableWin.pdb ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z, out of
++// line at 0x007F7810 (CTCActivationTrigger::OnInitialActivate 0x0077B1C0 calls it with the trigger). Declaration only: no layout change.
++public:
++    void AddTrigger(class CTCActivationTrigger& trigger);                 // 0x007F7810
++#endif // FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
+ #ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
+     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
+     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
+--- a/rebuild/include/libpk/IAudioStream.h
++++ b/rebuild/include/libpk/IAudioStream.h
+@@ -24,6 +24,10 @@
+ class CNullAudioStream:public IAudioStream {
+ public:
+  CNullAudioStream(void*,const PKCBufferedReaderParams&);
++#ifdef FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++ // Opt-in (row 0x00C88890): the destructor declared, so that the row defines it. Declaration only.
++ virtual ~CNullAudioStream();
++#endif
+  virtual long GetLength();
+  virtual long Seek(unsigned long,bool);
+  virtual long Read(SAudioBuffer*,unsigned long);
+@@ -46,6 +50,10 @@
+ class CTestToneAudioStream:public IAudioStream {
+ public:
+  CTestToneAudioStream(float frequency);
++#ifdef FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
++ // Opt-in (row 0x00C73EA0): the destructor declared, so that the row defines it. Declaration only.
++ virtual ~CTestToneAudioStream();
++#endif
+  virtual long GetLength();
+  virtual long Seek(unsigned long,bool);
+  virtual long Read(SAudioBuffer*,unsigned long);
+@@ -59,14 +67,14 @@
+ long __fastcall ClassifyAudioExtension(const CString& name);
+ void __fastcall WideToMultiByte(const unsigned short*,char*,int);
+ IAudioStream* __fastcall CreateDecoderStream(void*,const unsigned short*,const PKCBufferedReaderParams&);
+-FABLE_STATIC_ASSERT(sizeof(IAudioStream)==4);
+-FABLE_STATIC_ASSERT(sizeof(CNullAudioStream)==4);
+-FABLE_STATIC_ASSERT(sizeof(PKCBufferedReader)==0x70);
+-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_reader)==4);
+-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_valid)==0x74);
+-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_opened)==0x78);
+-FABLE_STATIC_ASSERT(offsetof(COggVorbisStream,m_vf)==0x80);
+-FABLE_STATIC_ASSERT(sizeof(COggVorbisStream)==0x340);
+-FABLE_STATIC_ASSERT(sizeof(CTestToneAudioStream)==0x10);
++FABLE_STATIC_ASSERT_AT(62, sizeof(IAudioStream)==4);
++FABLE_STATIC_ASSERT_AT(63, sizeof(CNullAudioStream)==4);
++FABLE_STATIC_ASSERT_AT(64, sizeof(PKCBufferedReader)==0x70);
++FABLE_STATIC_ASSERT_AT(65, offsetof(COggVorbisStream,m_reader)==4);
++FABLE_STATIC_ASSERT_AT(66, offsetof(COggVorbisStream,m_valid)==0x74);
++FABLE_STATIC_ASSERT_AT(67, offsetof(COggVorbisStream,m_opened)==0x78);
++FABLE_STATIC_ASSERT_AT(68, offsetof(COggVorbisStream,m_vf)==0x80);
++FABLE_STATIC_ASSERT_AT(69, sizeof(COggVorbisStream)==0x340);
++FABLE_STATIC_ASSERT_AT(70, sizeof(CTestToneAudioStream)==0x10);
+ #endif
+ #endif

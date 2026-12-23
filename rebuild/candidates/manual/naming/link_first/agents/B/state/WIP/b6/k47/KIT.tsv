@@ -1,5 +1,2 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00bdf720	B6	self	self	hand_port	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z	00bdf720	
-01231710	B6	binder	binder	hand_port	??_7CBaseClass@@6B@	00d408b0	
-01238c8c	B6	binder	binder	hand_port	??_7CScriptThing@@6B@	00d408b0	
-0127094c	B6	binder	binder	hand_port	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	00d408b0	

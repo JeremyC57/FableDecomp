@@ -21,6 +21,6 @@ open(OUT+'/DESCRIPTIVE.tsv','w').write('action\taddress\tsymbol\tbasis\tnote\n'+
 s=open(OUT+'/CATALOG_EDITS.tsv').read()+''.join('%s\tCompilerFlags\t-\t%s\n'%tuple(l.split('\t')) for l in open(K+'flags.tsv').read().split('\n') if l); open(OUT+'/CATALOG_EDITS.tsv','w').write(s)
 shutil.copy(K+'VT_GONE.tsv',OUT+'/VT_GONE.tsv')
 # funclet rows: the self line is the parent's name
-_P={'012164e0':'??0CReverbFilterTap@@QAE@XZ','01216500':'??1CReverbFilterTap@@UAE@XZ','01216520':'??1CReverbDiffuserStage@@UAE@XZ','01216540':'??0CReverbTapBank@@QAE@XZ','01216560':'??1CReverbTapBank@@UAE@XZ','01216580':'??1CReverbDiffuser@@UAE@XZ','012167d0':'?CreateProcessor@CReverbDspProcessor@@AAE_NXZ','012167f0':'??0CReverbDiffuserStage@@QAE@XZ','01216810':'??0CReverbDiffuser@@QAE@XZ'}
+_P={'012167d0':'?CreateProcessor@CReverbDspProcessor@@AAE_NXZ'}   # the other eight keep HEAD's line: a new self 0x01216520 / 0x01216580 would clash with the copies in 0x00C75A00, which B_REVERB_3A cures
 _Q={'012164e0': '00c698d0', '01216500': '00c69930', '01216520': '00c69990', '01216540': '00c6a280', '01216560': '00c6a2e0', '01216580': '00c6a340', '012167d0': '00c74360', '012167f0': '00c75530', '01216810': '00c75980'}
 import sys; sys.path.insert(0,'/opt/fable_lane/p9_b7/tools2'); import funcself; funcself.main(K,OUT,{f:(_Q[f],n) for f,n in _P.items()})

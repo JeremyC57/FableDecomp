@@ -16,19 +16,25 @@ The SDK's order in the object is retail's order. So 0x00C74360 now holds the who
 - Four rows of the unit, on engine/CReverbDspProcessor.h and engine/CReverbFnsSSE.h with existing opt-ins.
 - Twenty-four rows of the parts and of the engine drop their local model of the base class and include engine/CReverbDspProcessor.h. Their own names stay; GameCODA's names for the parts and for the engine come in B_REVERB_3.
 - One of the twenty-four is the deleting destructor 0x00C75A00. It stays a row of its own, pick-any as at HEAD, with the bytes and the callees of HEAD: in the exe it calls 0x00C6A340, the destructor the source binds, and slot 0 of the class table 0x012BF080 is its address. Without it the kit would leave a binder of the old names of the constructor and the destructor.
-- Nine unwind funclets of these rows. Their source is one include of the parent; only the first comment line changes, which named a wrong parent. Their self lines become the parent's name (five named another function of the parent's file or its old name); SELF_MULTI_OK.tsv allows the shared symbol, as in B_LOGICERROR_1.
+- Nine unwind funclets of these rows. Their source is one include of the parent; only the first comment line changes, which named a wrong parent. The self line of 0x012167D0 becomes the parent's new name; SELF_MULTI_OK.tsv allows the shared symbol, as in B_LOGICERROR_1.
 
 **Names.** One source, the SDK (`one-source:gamecoda-sdk` in DESCRIPTIVE.tsv).
 
 **Class tables.** `??_7CReverbDspProcessor@@6B@` = 0x012BF050, one slot, the scalar deleting destructor 0x00C74480. The address was bound as a class table at HEAD under the old class name. The old tables are gone (VT_GONE.tsv).
 
-**Copies.** `logs/ALLCOPIES.txt`. __OUTSIDE__
+**Copies.** `logs/ALLCOPIES.txt`. Step 6b compares 0 landed copies outside the kit: 0 are IDENTICAL to their homes.
 
 **Homes.** No home changes between strong and pick-any.
 
 **Seen, not changed.** 0x00C6A8B0 binds the two variables under the private names Backend_0143ccdc and CacheEnabled_0143cce0.
 
-**EXPECTED_MOVES (__NM__).** __MOVES__
+**EXPECTED_MOVES (7).**
+- agree_unverified to agree_descriptive: 0x00C74360.
+- standin to agree_descriptive: 0x00C74420, 0x00C74450, 0x00C74480.
+- agree_unverified to agree_std: 0x012167D0.
+- - to agree_unverified: 0x012167DB.
+- split_unknown to agree_descriptive: 0x012BF050.
+Nothing gets worse.
 
 **Tests.** Unchanged (`logs/kit_tests.log`). None includes its row.
 

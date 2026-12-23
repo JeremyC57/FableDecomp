@@ -1,6 +1,6 @@
 # B_DSHOW_2: the DirectShow base classes get one model, and their class tables, slot functions and destructors their SDK names
 
-Account B link-first kit (B4; sheets DSHOW_SLOTS and DSHOW_MODEL). Built with `respell_batch.py prep / build` (hand row edits; `logs/B_DSHOW_2.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
+Account B link-first kit (B4; sheets DSHOW_SLOTS and DSHOW_MODEL). Built with `respell_batch.py prep / build` (hand row edits; `logs/B_DSHOW_2.tsv`, `logs/HAND.tsv`, `logs/edits_1.patch`, `logs/edits_2.patch`).
 Built at __BASE__, with the new header files as one local commit in the builder's own clone. Gated at __GATED__. B_DSHOW_1 and 0x00CA7200 (~CRendererInputPin, a vendor-library row) have landed before it.
 
 55 rows: 41 change, 13 get comment lines only, 1 gets a self line only.
@@ -55,7 +55,13 @@ Three new headers: engine/CEnumPins.h, engine/CMemAllocator.h (with CBaseAllocat
 
 **One old name for two functions.** At HEAD ??1CMember_00ca7a20 stood for two retail functions: the destructor 0x00CA7A20 calls 0x00CB1890, ~CBaseList; its funclet 0x01216C00 jumps to 0x00CA7A10, ~CGenericList<CBasePin>. The row now names each. LEAFEQ.tsv can give one new name per old one, so the line of 0x01216C00 has ~CBaseList, which the parent's body needs. The funclet's own call has its line in LEAFEQ_SITE.tsv: 0x01216C00, section 1 (.text$x), offset 7, ??1CMember_00ca7a20@@QAE@XZ to ??1?$CGenericList@VCBasePin@@@@QAE@XZ. The funclet rows 0x01216AD0 and 0x01216AD8 have a line for the funclet's own callee, ??1CSectionLock_00ca6a30 to ??1CAutoLock (0x00CA48C0).
 
-**Self lines of five funclet rows.** 0x01216AD0, 0x01216AD8, 0x01216C00, 0x01216E60 and 0x01217020 had the old names of their parents in self_symbols.tsv; the lines get the parents' new names (SELF_SYMBOLS.tsv).
+**Self lines of five funclet rows.** 0x01216AD0, 0x01216AD8, 0x01216C00, 0x01216E60 and 0x01217020 had the old names of their parents in self_symbols.tsv; the lines get the parents' new names (SELF_SYMBOLS.tsv). SELF_MULTI_OK.tsv names these pairs of a function and its funclets, and 0x00CA7210 with its two. SELF_MULTI_OK.tsv has one entry for each of five names that stand at more than one address:
+- ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z: 0x00CA6A30 is the function, 0x01216AD0 and 0x01216AD8 its unwind funclets.
+- ??1CEnumPins@@UAE@XZ: 0x00CA7A20 is the function, 0x01216C00 its funclet.
+- ??1CBaseFilter@@UAE@XZ: 0x00CAAAC0 is the function, 0x01216E60 its funclet.
+- ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z: 0x00CABE00 is the function, 0x01217020 its funclet.
+- ?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z: 0x00CA7210 is the function, which had no self line; 0x01216B80 and 0x01216B88 are its funclets and carry the name at HEAD.
+The reason is the same for all: a funclet row only includes the source of its function and is graded in that object, so its self is the function's name. At HEAD both rows of each pair share the old name, except 0x00CA7210. A funclet row makes no binding at its own address.
 
 **Compiler flags** (nineteen changes in CATALOG_EDITS.tsv, all to /EHsc, the flag of the vendor's own build).
 
@@ -81,7 +87,11 @@ Seven deleting destructors include the unit that stores their class's table: 0x0
 
 **Bookings (NOHOME_BOOK.tsv, 19 lines).** The other thunks and forwarders are vendor-library rows, which have no compiled object. Each line has the address, the class table and slot that hold it, and the jump target read in the exe: every thunk goes to the function its name says.
 
-**Copies.** `logs/copies.txt` (kit rows) and `logs/definers.txt` (landed rows that emit one of the new names).
+**Copies.** `logs/copies.txt` (kit rows) and `logs/strongdef.log` (landed rows that emit one of the new names, step 6b). `DIFFCOPY_OK.txt` names the one outside copy that differs, ??_GCTextureRenderer in 0x00A3B510. Its body would run only the base destructor. No code calls it; the class table of that object reaches it. The home 0x00A3BDC0 is at catalog position 7689 and the copy at 33115, so a link in catalog order keeps the home's body. The row is not in this kit (see Left).
+
+**Left.** 0x00A3B510, the constructor of CTextureRenderer: its own model of the class declares no destructor, so its copy of ??_GCTextureRenderer destroys only the base part. If a link took that copy instead of the home's, the texture renderer would be destroyed without ~CTextureRenderer. One declaration in the row's model makes the copy equal to the home and leaves the constructor's bytes as they are (tried, not in this kit).
+
+**Old names in the text of other rows (RESIDUAL_OK.tsv).** The old names of 0x00CA8590 and 0x00CA8EC0 were T::Get, a text that 23 landed rows outside the kit have too. The objects of all 23 were compiled: none contains either symbol (`logs/residual_get.txt`), and reloc_bindings.tsv has no line for them.
 
 **Homes that change from strong to pick-any.** Deleting destructors are the compiler's own, and the four others are inline in the vendor's headers: pick-any COMDATs in retail.
 Homes: 0x00CA48A0, 0x00CA53C0, 0x00CA53F0, 0x00CA5510, 0x00A3BDC0, 0x00CA71E0, 0x00CA7340, 0x00CA73D0, 0x00CAAF90, 0x00CAB750, 0x00CABC60.

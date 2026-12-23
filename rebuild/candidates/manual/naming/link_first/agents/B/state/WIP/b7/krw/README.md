@@ -9,7 +9,7 @@ Built at __BASE__. Gated at __GATED__.
 | 0x00C6A650 | FloatReverbDspEngine.obj | CFloatReverbDspEngine: 0x00C6A3D0 Destroy, 0x00C6A650 constructor, 0x00C6A780 destructor, 0x00C6A8B0 Create, 0x00C6A9F0 deleting destructor; the parts 0x00C69660 to 0x00C69A10, 0x00C6A280, 0x00C6A2E0, 0x00C6A340 and 0x00C6A3B0 (27) |
 | 0x00C75980 | FloatLongReverb.obj | CFloatLongReverb: 0x00C75980 constructor, 0x00C75A00 deleting destructor; CFloatLongReverbModule: 0x00C75530 constructor, 0x00C75590 deleting destructor (4) |
 
-One more row, 0x00C6AFC0, only calls these functions. That makes 42 rows with code, and 22 unwind funclets apart from them: their source is one include of the parent, and only the first comment line changes, which named a wrong class (0x01216710 stands as it was).
+One more row, 0x00C6AFC0, only calls these functions. That makes 42 rows with code, and 30 unwind funclets apart from them: their source is one include of the parent, and only the first comment line changes, which named a wrong class (0x01216710 stands as it was).
 
 **Problem.** The engines and their parts stood as local models under thirteen descriptive or wrong class names (CReverbProcessor, CVtable_012bf0c8, CDspGain, CReverbDelay and others; 0x00C6A8B0 as BufferState::Configure, 0x00C775E0 as CMixerStream::AllocatePlanes). GameCODA's own rows bind the real names, so the two sides could not be linked.
 
@@ -80,5 +80,5 @@ Six more deleting destructors were pick-any `??_G` homes at HEAD already, under 
 
 ## Landing
 
-- Queue subject: land: B_REVERB_3A, GameCODA's reverb engines and their parts come from three sources with the library's own classes, 64 rows
-- Body: 42 rows with code (three sources, 38 thin rows, one caller) and 22 comment-only funclets. Thirteen local models under descriptive or wrong names are gone. Five rows are compiler-generated as the owner allowed by name. Add-only opt-ins in eleven engine headers. After B_REVERB_2.
+- Queue subject: land: B_REVERB_3A, GameCODA's reverb engines and their parts come from three sources with the library's own classes, 72 rows
+- Body: 42 rows with code (three sources, 38 thin rows, one caller) and 30 comment-only funclets. Thirteen local models under descriptive or wrong names are gone. Five rows are compiler-generated as the owner allowed by name. Add-only opt-ins in eleven engine headers. After B_REVERB_2.

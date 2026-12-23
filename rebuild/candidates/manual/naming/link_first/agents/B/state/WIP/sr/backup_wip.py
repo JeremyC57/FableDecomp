@@ -1,7 +1,7 @@
 # backup_wip.py [go]: copy hand-written files of the unfinished kits and of the lane tools into agents/B/state/WIP (text only, no retail / compiler / PDB data, no private data)
 import os,re,sys,filecmp,shutil
 S='/opt/fable_lane/'; D='/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/B/state/WIP/'
-KITS={'b4':['k_d4','k_rp','k_sa'],'b6':['k44','k47'],'b7':['krw','krv','kmv','k31b','k3b']}
+KITS={'b4':['k_d4','k_sa','k_v3'],'b6':['k44','k47','k53'],'b7':['krw','krv','kmv','k31b','k3b','kvt','kfc','kc1','kss','kst','kc2','kow','k35s']}
 EXT={'.tsv','.md','.txt','.patch','.py','.sh','.cpp','.h','.json','.tmpl'}; dump=re.compile(rb'\b([0-9a-fA-F]{2} ){12}'); priv=re.compile(rb'dr[i]ve\.google|@gm[a]il',re.I)
 pairs=[]
 for b,ks in KITS.items():

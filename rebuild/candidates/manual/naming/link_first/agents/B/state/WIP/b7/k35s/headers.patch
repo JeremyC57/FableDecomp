@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CMessageEventFilters.h
++++ b/rebuild/include/engine/CMessageEventFilters.h
+@@ -67,6 +67,11 @@
+ #endif
+  CMessageEventFilter_IsTargettedAtThing(const CThing& thing):UID(thing.GetUniqueID()){}
+ #endif
++#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_UID_CTOR
++ // Opt-in (row 0x008D04E0 CGameScriptThing::MsgIsKilledBy, which has the UID and no CThing): FableWin.pdb 0x02B00F90
++ // ??0CMessageEventFilter_IsTargettedAtThing@@QAE@_K@Z (one PDB), expanded in place in retail.
++ CMessageEventFilter_IsTargettedAtThing(unsigned __int64 uid):UID(uid){}
++#endif
+ #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
+  bool operator()(const CMessageEvent& event)const;
+ #else

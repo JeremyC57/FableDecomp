@@ -1,6 +1,36 @@
 --- a/rebuild/include/stlport/fable_containers.h
 +++ b/rebuild/include/stlport/fable_containers.h
-@@ -4202,3 +4202,32 @@
+@@ -2112,6 +2112,11 @@
+     __declspec(noinline)
+ #endif
+     ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
++#elif defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY)
++    // Per-TU opt-in (rows 0x00770990 / 0x00770D60, vector<list<CWeaponTrailEntry> >): ~_List_base declared only, so the TU calls its home
++    // (0x004DB5BB for list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>) and emits no copy of it. Unlike FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++    // it leaves the constructor inline, in the form that the constructor opt-ins above select. Define it before the first include of this header.
++    ~_List_base();
+ #elif defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29)
+     // Inline-budget: both 004046b0 destructor spellings expand clear/free in full.
+     FABLE_FORCEINLINE ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+@@ -2712,7 +2717,7 @@
+ // _Tp = NUISystem::CComponent*, token for token (STLport 4.6 _list.h). Define the macro before the first include of this header, with no
+ // optimize pragma above that include (nf189). It sits below the header's last abort() (__stl_throw_out_of_range), beside bitset's
+ // per-type specializations, so no `__LINE__` an includer routes through abort() moves (tests `#define abort() fixtureAbort(__LINE__)`).
+-#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
++#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
+ #error FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY specializes the default inline ~_List_base only
+ #endif
+ }
+@@ -2729,7 +2734,7 @@
+ // the default ~list and ~_List_base above with _Tp = CIntelligentPointer<CThing>, token for token (STLport 4.6 _list.h); ~list is forceinline so that a
+ // size-mode caller still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (clear 0x004B8050 stays a call in both homes). Define the macros before
+ // the first include of this header. Ends with optimize("", on), the command-line mode: a size-mode row sets its optimize pragma after this include.
+-#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
++#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
+ #error FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY specializes the default inline ~list and ~_List_base, with clear declared only
+ #endif
+ }
+@@ -4202,3 +4207,32 @@
  #include "stlport/member_binders.h"
  #endif
  #endif
@@ -32,27 +62,6 @@
 +}
 +}
 +#pragma optimize("", on)
-+#endif
---- /dev/null
-+++ b/rebuild/include/libpk/CObjectMap.h
-@@ -0,0 +1,18 @@
-+#ifndef FABLE_LIBPK_COBJECTMAP_H
-+#define FABLE_LIBPK_COBJECTMAP_H
-+// The libpk map that finds a named entry by an object key. No PDB holds libpk names: class and method names are descriptive
-+// (rebuild/oracles/descriptive_names.tsv). The key is LHA::CET (both PDBs): 0x00C196A0 reads NumType +4, NumId +8, TextId +0xc
-+// and Bank +0x10, and LHA::CEngine::FindEvent 0x00C11AC0 passes its CET on. Owner at +4 from 0x00C19680.
-+namespace LHA { class CBank; class CET; }
-+class CNamedEntry;
-+class CNamedSet;
-+struct CObjectMapOwner;
-+
-+class CObjectMap {
-+public:
-+    long m_0;
-+    CObjectMapOwner* m_pOwner;                     // +0x04
-+    CNamedSet* GetScope(LHA::CBank* bank);         // 0x00C19680
-+    CNamedEntry* Find(const LHA::CET& key);        // 0x00C196A0
-+};
 +#endif
 --- a/rebuild/include/libpk/CSoundEventManager.h	2026-12-22 23:19:39.425093637 +0000
 +++ b/rebuild/include/libpk/CSoundEventManager.h	2026-12-22 23:19:39.426936733 +0000

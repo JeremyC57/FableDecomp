@@ -3,7 +3,7 @@
 source /opt/fable_lane/p9_b6/env2; cd $S/p9_b6 || exit 1; K=$S/p9_b6/k47; KN=B_DELDTOR_4; KIT=$FABLE_KITS_OUT/$KN; N=$(ls k47/thin/*.cpp | wc -l)
 bash tools/throw.sh || exit 1
 for f in k47/thin/*.cpp; do a=$(basename $f .cpp); git -C $W diff --name-only 411006d263 HEAD -- rebuild/src rebuild/tests | grep -- "$a" && { echo "STOP a landing changed $a since the trial"; exit 1; }; done
-export FABLE_RB_SAMENAME="00bdfb50 00bfaa80 00bfac70 00bfbc50 00bfb590 00d408b0 00d9f6c0 0047d21c 0047d78b 0062cf90 0064b668 0064d6a8 0064d92a 00659164 0065ac0e 0065b0b4 0065c781 00689df0 00690480 00896a30"
+export FABLE_RB_SAMENAME="00bdfb50 00bfaa80 00bfac70 00bfbc50 00bfb590 00d9f6c0 0047d21c 0047d78b 0062cf90 0064b668 0064d6a8 0064d92a 00659164 0065ac0e 0065b0b4 0065c781 00690480 00896a30"
 echo "base $(git -C $W log -1 --format=%h) $(date) rows $N"
 (cd $W; m=$(python3 $S/p9_b6/tools/censmiss.py $K); echo "census first: $m"; [ -z "$m" ] || echo $m >> $K/cens_rows.txt; [ -z "$m" ] || bash $S/p9_b6/tools/cens.sh $m > $K/cens.log 2>&1)
 python3 k47/hdr.py $W || { echo STOP header; exit 1; }
