@@ -1,0 +1,1722 @@
+diff --git a/rebuild/include/engine/C3DAnimationStats.h b/rebuild/include/engine/C3DAnimationStats.h
+index 47af407b27..a302b8b868 100644
+--- a/rebuild/include/engine/C3DAnimationStats.h
++++ b/rebuild/include/engine/C3DAnimationStats.h
+@@ -16,6 +16,9 @@ class C3DAnimationStats:public CBaseObject{public:
+ #ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+  void GetAllEvents(std::vector<std::pair<CCharString,float> >& events) const;
+ #endif
++#ifdef FABLE_RETAIL_C3DANIMATIONSTATS_GETALLEVENTNAMES
++ void GetAllEventNames(std::vector<CCharString>& names) const;   // 0x00A4EF90, Ego_r.pdb and FableWin.pdb (opt-in, B6: declaration only)
++#endif
+ #ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
+  bool HasEvent(const class CCharString& name) const;
+ #endif
+diff --git a/rebuild/include/engine/CTCCreatureExpression.h b/rebuild/include/engine/CTCCreatureExpression.h
+index 067ec0be6d..5399c0ec47 100644
+--- a/rebuild/include/engine/CTCCreatureExpression.h
++++ b/rebuild/include/engine/CTCCreatureExpression.h
+@@ -28,6 +28,14 @@ protected:
+     void UpdateBlinking(CAnimateThing&, const CAnimateThingUpdate&);
+ #endif
+ public:
++#ifdef FABLE_RETAIL_CTCCREATUREEXPRESSION_CTOR_DECL
++    // Opt-in (B6): the constructor and the class's own virtuals, declared only, so that an object with the class table 0x012665CC has every slot.
++    CTCCreatureExpression(CThing& owner);                                       // 0x00729360
++    virtual bool HasFrameUpdate() const;                                        // slot 8, 0x007299F0
++    virtual void FrameUpdate();                                                 // slot 9, 0x007294A0
++    virtual ETCInterfaceType GetInterfaceType() const;                          // slot 21, 0x007299C0
++    virtual CCharString GetClassTypeName() const;                               // slot 22, 0x007299D0
++#endif
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_EXPRESSION; }
+     void Update(CAnimateThing& animation, const CAnimateThingUpdate& update);   // 0x00729200
+ };
+diff --git a/rebuild/include/engine/NAnimationEvents_CManager.h b/rebuild/include/engine/NAnimationEvents_CManager.h
+index 1682e6585c..340ce4f534 100644
+--- a/rebuild/include/engine/NAnimationEvents_CManager.h
++++ b/rebuild/include/engine/NAnimationEvents_CManager.h
+@@ -42,6 +42,11 @@ private:
+     typedef std::vector<std::pair<CCharString,float> > Events;
+     void GetEmbeddedEvents(unsigned long, Events&) const;
+     void GetExtraEvents(unsigned long, Events&) const;
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
++    // Nested opt-in (B6, rows 0x006F9B20, 0x006F9240 and 0x006F9AC0): Ego_r.pdb and FableWin.pdb, both private. Declarations only.
++    void GetEmbeddedEventNames(unsigned long, std::vector<CCharString>&) const;   // 0x006F9240
++    void GetExtraEventNames(unsigned long, std::vector<CCharString>&) const;      // 0x006F9AC0
++#endif
+     const CSmallVector<CEvent,32>* GetPExtraAnimEvents(unsigned long anim) const
+     {
+         CVectorMap<unsigned long,CSmallVector<CEvent,32> >::const_iterator it = AnimToExtraEventsMap.Find(anim);
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index e1396f77c6..118f0d4581 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2375,6 +2375,8 @@ public:
+     // (list<CMaintainedEvent>::erase 0x009E47E0: unlink, the element's virtual destructor, free; iterator by value, result by
+     // hidden pointer).
+     FABLE_STLP_NOINLINE
++#elif defined(FABLE_RETAIL_STLP_LIST_ERASE_FORCEINLINE)
++    FABLE_FORCEINLINE   // per-TU opt-in (row 0x00471BE9, list<COpinionTransientOffset>::erase(first, last)): retail expands this body there
+ #endif
+ #ifdef FABLE_RETAIL_STLP_LIST_ERASE_DECL
+     // Per-TU opt-in (rows 0x0065DDDB / 0x0065DE48 / 0x0065DE8A / 0x0065DF0F / 0x0065DF94 / 0x0065E09E list<CIntelligentPointer<T> >::remove):
+diff --git a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
+index 6b489b5b47..2001f1220c 100644
+--- a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
++++ b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
+@@ -11,6 +11,8 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD                  // with the next line: the copy of the range insert is that of its home 0x00471C19
++#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+ #define FABLE_RETAIL_BUY_FROM_SELLER_LIST_INSERT_PASS30
+diff --git a/rebuild/src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp b/rebuild/src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp
+index 9c38b27058..a0601868d4 100644
+--- a/rebuild/src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp
++++ b/rebuild/src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp
+@@ -1,68 +1,19 @@
+-// CRetailList_00471b73::operator=(const CRetailList_00471b73& other) -- STLport list<24-byte record>::operator=: element-wise copy over the common length, then erase the surplus tail or insert the rest of the source
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00471B73, length 118 bytes.
+-// Label correction: the catalog's "CEngineSceneGrid::AssignCellBoundingBoxes" is an invented label; the body is the
+-// STLport `list::operator=` for a 24-byte POD element (32-byte nodes), called from the memberwise assignment at
+-// 0x00471AA4 for the list member at +0x4c of its owner. Named by shape.
+-// Callees: 0x00471BE9 list::erase(iterator first, iterator last) (returns the iterator through a hidden pointer,
+-// `ret 0Ch`), 0x00471C19 list::insert(iterator pos, const_iterator first, const_iterator last) (`ret 0Ch`; builds
+-// the `__false_type` tag and dispatches).
+-// Shape: STLport `operator=` verbatim: `if (this != &x) { first1/last1/first2/last2; while (first1 != last1 &&
+-// first2 != last2) *first1++ = *first2++; if (first2 == last2) erase(first1, last1); else insert(last1, first2,
+-// last2); } return *this;`. The frame-pointer size TU (`push 6 ; pop ecx` for the 24-byte `rep movsd` record copy,
+-// `this` spilled to [ebp-4], `last2` kept in the dead argument slot, the erase result homed in it too);
+-// iterators are 4-byte classes with user copy constructors (built in their argument slots), const iterators are
+-// plain records pushed by value.
+-// Leaf: ??4CRetailList_00471b73
+-#pragma optimize("y", off)
++// std::list<COpinionTransientOffset>::operator=(const std::list<COpinionTransientOffset>&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ??4?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00471B73, 118 bytes, `ret 4`; a size-optimised TU.
++// Identity: called by COpinionDeedEffectsDef::operator= 0x00471A77 only, for the member Effects (+0x4C); that row binds this instance.
++// Callees: erase(first, last) 0x00471BE9, insert(position, first, last) 0x00471C19. Same function as before, no longer on a row-local list.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_ASSIGN_BODY
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-
+-struct SRecord24 { unsigned long m_data[6]; };           // 24-byte POD element (C3DBoundingBox-sized)
+-struct SListNode {
+-    SListNode* m_pNext;
+-    SListNode* m_pPrev;
+-    SRecord24  m_data;
+-};
+-struct SListIterator {
+-    SListNode* m_pNode;
+-    SListIterator(SListNode* node) : m_pNode(node) { }
+-    SListIterator(const SListIterator& other) : m_pNode(other.m_pNode) { }
+-    SRecord24& operator*() const { return m_pNode->m_data; }
+-    SListIterator operator++(int) { SListIterator old(*this); m_pNode = m_pNode->m_pNext; return old; }
+-    bool operator!=(const SListIterator& other) const { return m_pNode != other.m_pNode; }
+-};
+-struct SListConstIterator {
+-    SListNode* m_pNode;
+-    const SRecord24& operator*() const { return m_pNode->m_data; }
+-    SListConstIterator operator++(int) { SListConstIterator old = *this; m_pNode = m_pNode->m_pNext; return old; }
+-    bool operator==(const SListConstIterator& other) const { return m_pNode == other.m_pNode; }
+-    bool operator!=(const SListConstIterator& other) const { return m_pNode != other.m_pNode; }
+-};
+-
+-class CRetailList_00471b73 {
+-public:
+-    SListNode* m_pNode;                                  // STLport list: the sentinel node pointer
+-    SListIterator begin() { return SListIterator(m_pNode->m_pNext); }
+-    SListIterator end() { return SListIterator(m_pNode); }
+-    SListConstIterator begin() const { SListConstIterator it; it.m_pNode = m_pNode->m_pNext; return it; }
+-    SListConstIterator end() const { SListConstIterator it; it.m_pNode = m_pNode; return it; }
+-    SListIterator erase(SListIterator first, SListIterator last);                       // 0x00471BE9
+-    void insert(SListIterator pos, SListConstIterator first, SListConstIterator last);   // 0x00471C19
+-    CRetailList_00471b73& operator=(const CRetailList_00471b73& other);
+-};
+-
+-CRetailList_00471b73& CRetailList_00471b73::operator=(const CRetailList_00471b73& other)
+-{
+-    if (this != &other) {
+-        SListIterator first1 = begin();
+-        SListIterator last1 = end();
+-        SListConstIterator first2 = other.begin();
+-        SListConstIterator last2 = other.end();
+-        while (first1 != last1 && first2 != last2)
+-            *first1++ = *first2++;
+-        if (first2 == last2)
+-            erase(first1, last1);
+-        else
+-            insert(last1, first2, last2);
+-    }
+-    return *this;
+-}
+\ No newline at end of file
++typedef std::list<COpinionTransientOffset> TTransientOffsets;
++template TTransientOffsets& TTransientOffsets::operator=(const TTransientOffsets&);
+diff --git a/rebuild/src/compiled/00/47/CRetailList00471c19_Insert_00471c19.cpp b/rebuild/src/compiled/00/47/CRetailList00471c19_Insert_00471c19.cpp
+index 47bbff3c70..cf9c4f2cd8 100644
+--- a/rebuild/src/compiled/00/47/CRetailList00471c19_Insert_00471c19.cpp
++++ b/rebuild/src/compiled/00/47/CRetailList00471c19_Insert_00471c19.cpp
+@@ -1,24 +1,19 @@
+-#pragma optimize("y", off)
++// std::list<COpinionTransientOffset>::insert(iterator, const_iterator, const_iterator) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00471C19, 39 bytes, `ret 0Ch`; a size-optimised TU.
++// Identity: called by the list's operator= 0x00471B73 only, when the source is the longer one. It passes a zeroed __false_type to
++//   _M_insert_dispatch 0x00471C40.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-// CRetailList_00471c19::Insert(SIterator where, SIterator first, SIterator last) -- the range insert forwarder: the three 4-byte iterator classes by value and a zero-initialised one-byte tag local (`stosb`)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00471C19, length 39 bytes.
+-// Callees: the range insert @ 0x00471C40 (on the list: the position iterator by value -- its copy constructed in place in the reserved slot (`push ecx ; mov eax,esp ;
+-// mov [eax],edx`) -- the two range words and the tag's address). Shape: a frame pointer (the game module), the tag local in the one-word frame (`push ecx`), edi saved for the `stosb`, `ret 0Ch`. The chunk label
+-// "CEngineSceneGrid::GetCellBoundingBox" is propagated across the family; named by effect.
+-struct STag_00471c19 { unsigned char m_tag; };   // POD: `STag()` value-initialises it (the `xor eax,eax ; stosb` into the frame byte)
+-
+-struct SIterator_00471c19 {                           // a 4-byte iterator class with a user copy constructor (passed by value through a reserved slot)
+-    void* m_pNode;
+-    SIterator_00471c19(const SIterator_00471c19& other) : m_pNode(other.m_pNode) { }
+-};
+-
+-struct CRetailList_00471c19 {
+-    void* m_pHead;
+-    void InsertRange(SIterator_00471c19 where, void* first, void* last, const STag_00471c19& tag);   // 0x00471C40
+-    void Insert(SIterator_00471c19 where, void* first, void* last);
+-};
+-
+-void CRetailList_00471c19::Insert(SIterator_00471c19 where, void* first, void* last)
+-{
+-    InsertRange(where, first, last, STag_00471c19());
+-}
+\ No newline at end of file
++typedef std::list<COpinionTransientOffset> TTransientOffsets;
++template void TTransientOffsets::insert<TTransientOffsets::const_iterator>(TTransientOffsets::iterator, TTransientOffsets::const_iterator, TTransientOffsets::const_iterator);
+diff --git a/rebuild/src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp b/rebuild/src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp
+index c9a2150a76..0b8184af22 100644
+--- a/rebuild/src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp
++++ b/rebuild/src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp
+@@ -1,60 +1,19 @@
+-// CRetailList_SListValue18::erase(iterator first, iterator last) -- STLport list<T>::erase(first, last) for a 24-byte POD element: unlink and free every node of the range, return `last`
+-// Leaf: ?erase@CRetailList_SListValue18@@QAE?AU_List_iterator@@U2@0@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00471BE9, length 48 bytes, `ret 0Ch`; size-optimised TU (`pop ecx` after free).
+-// Callees: free @ 0x00BFEA14 (the node allocator's deallocate).
+-// Caller: the list's operator= @ 0x00471B7x.. (copies the overlap with `rep movsd` x6, then erase(first1, last1) when the
+-// source runs out: `mov ecx,[ebp-4]` = this, the hidden result pointer and the two iterators -- each built in its slot by
+-// its user copy constructor -- on the stack; else insert(last1, first2, last2) @ 0x00471C19).
+-// Shape: STLport 4.x `while (first != last) erase(first++); return last;` with the one-node erase inlined: the old node
+-// kept in edx, `first` advanced (`mov esi,[esi]`), prev->_M_next = next and next->_M_prev = prev, the trivial element
+-// destructor, `free(node)`; STLport's list keeps no size, so `this` (ecx) is never read. The iterator result goes through
+-// the hidden pointer (`mov eax,[esp+0Ch] ; mov [eax],edi`). Under "s" the one-node erase is __forceinline.
+-// Label correction: the catalog's `_Copy_impl<_List_unchecked_iterator<..CHeroMarriageInfo..>, back_insert_iterator<..>>`
+-// is propagated from 0x005810AE; the 24-byte element fits CHeroMarriageInfo (0x18) but is unverified -- descriptive names.
++// std::list<COpinionTransientOffset>::erase(iterator, iterator) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00471BE9, 48 bytes, `ret 0Ch`; a size-optimised TU.
++// Identity: called by the list's operator= 0x00471B73 only, when the source is the shorter one. Callee: free 0x00BFEA14.
++// The one-node erase is expanded in the loop (FABLE_RETAIL_STLP_LIST_ERASE_FORCEINLINE): the size TU would call it otherwise.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_ERASE_RANGE
++#define FABLE_RETAIL_STLP_LIST_ERASE_FORCEINLINE
+ #include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-
+-extern "C" void __cdecl free(void* p);           // 0x00BFEA14
+-
+-struct SListValue18 {                            // 24 bytes, POD (assigned with rep movsd by the caller)
+-    long m_words[6];
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-struct _List_node : _List_node_base {
+-    SListValue18 _M_data;                        // +0x08
+-};
+-
+-struct _List_iterator {
+-    _List_node_base* _M_node;
+-    FABLE_FORCEINLINE _List_iterator(_List_node_base* n) : _M_node(n) { }
+-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& o) : _M_node(o._M_node) { }
+-    FABLE_FORCEINLINE bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
+-    FABLE_FORCEINLINE _List_iterator operator++(int) { _List_iterator tmp = *this; _M_node = _M_node->_M_next; return tmp; }
+-};
+-
+-struct CRetailList_SListValue18 {                // STLport list<SListValue18>: the head node pointer only
+-    _List_node_base* _M_node;
+-    typedef _List_iterator iterator;
+-    FABLE_FORCEINLINE iterator erase(iterator position)
+-    {
+-        _List_node_base* next = position._M_node->_M_next;
+-        _List_node_base* prev = position._M_node->_M_prev;
+-        _List_node* n = (_List_node*)position._M_node;
+-        prev->_M_next = next;
+-        next->_M_prev = prev;
+-        free(n);
+-        return iterator(next);
+-    }
+-    iterator erase(iterator first, iterator last);
+-};
+-
+-CRetailList_SListValue18::iterator CRetailList_SListValue18::erase(iterator first, iterator last)
+-{
+-    while (first != last)
+-        erase(first++);
+-    return last;
+-}
+\ No newline at end of file
++typedef std::list<COpinionTransientOffset> TTransientOffsets;
++template TTransientOffsets::iterator TTransientOffsets::erase(TTransientOffsets::iterator, TTransientOffsets::iterator);
+diff --git a/rebuild/src/compiled/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc.cpp b/rebuild/src/compiled/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc.cpp
+index d37f8ca3fa..040d6faeaf 100644
+--- a/rebuild/src/compiled/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc.cpp
++++ b/rebuild/src/compiled/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc.cpp
+@@ -1,53 +1,35 @@
+-#pragma optimize("s",on)
+-// CTCVillage::IncreaseHeroEnemyOfGuardsUntil(long)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006588DC, oracle length 47 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push esi ; mov esi,ecx ; call <world> ; call <current frame> ; lea ecx,[esi+0D4h] ; cmp eax,[ecx] ; mov [ebp-4],eax ; pop esi ; mov eax,ecx ; jl M ; lea eax,[ebp-4] ; M: mov eax,[eax] ; add eax,[ebp+8] ; mov [ecx],eax ; leave ; ret 4
+-// Extends the frame until which the guards treat the hero as an enemy (PDB +0x160, retail +0xD4):
+-// the deadline becomes max(now, deadline) + frames. The max is a reference-returning helper (the
+-// retail code selects a pointer to either the member or the stack copy of `now`), which is why
+-// the frame pointer and the stack local appear. The frame count is read through the world
+-// object (0x00686A70 fetches it, 0x0049D870 is the static frame accessor).
+-// Layout note: in the shipped binary a std::vector / CArray / map / set / CVectorMap is 4 bytes
+-// smaller than in Ego_r.pdb (the editor build carries an extra word per container) and a
+-// std::list is 8 bytes smaller (retail keeps only the head pointer; the PDB list is 0xC bytes).
+-// A retail std::vector is {first, last, end} with `first` at +0. Members after such containers
+-// therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
+-// and 8 bytes per list that precede them.
+-
+-// Retail CTCVillage: the 15 task/thing lists from +0x28 are 4 bytes each (PDB 0xC), the PlayersCrimes
+-// set is 0xC (PDB 0x10) and the two lists after it are 4 bytes each, so everything from
+-// Initialised (PDB +0x104) on is 0x8C bytes earlier than engine/CTCVillage.h says.
+-struct CVillageTaskListNode;
+-class CWorld;
+-class CTCBase
+-{
+-protected:
+-    CWorld& GetWorld() const;   // 0x00686A70
+-};
+-
+-struct CTCVillage_Retail : public CTCBase {
+-    unsigned char          _pad_0x00[0x60];
+-    CVillageTaskListNode*  CrateTasks_Head;              // +0x60 list<CCountedPointer<CVillageTaskCarryCrate>> (PDB +0xD0)
+-    unsigned char          _pad_0x64[0x3C];
+-    long                   AmountOfFineAlreadyPaid;      // +0xA0 (PDB +0x12C)
+-    unsigned char          _pad_0xA4[0x30];
+-    long                   HeroEnemyOfGuardsUntil;       // +0xD4 (PDB +0x160)
+-    unsigned char          _pad_0xD8[0x0C];
+-    bool                   CurrentIsHeroCriminal;        // +0xE4 (PDB +0x170)
+-    void IncreaseHeroEnemyOfGuardsUntil(long frames);
+-};
+-
+-class CWorld { public:
+-    static long __fastcall GetFrame();            // 0x0049D870
+-};
++// CTCVillage::IncreaseHeroEnemyOfGuardsUntil(long frames) -- the hero stays an enemy of the guards until max(now, the present end) + frames
++// Leaf: ?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006588DC, 47 bytes, `ret 4`; a size-optimised TU. Callees: CTCBase::GetWorld 0x00686A70, CWorld::GetFrame 0x0049D870.
++// Name: Ego_r.pdb and FableWin.pdb. HeroEnemyOfGuardsUntil is at +0xD4. The maximum is a function that returns a reference: retail selects a pointer to the member or to
++//   the stack copy of the present frame.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CTCVILLAGE_INCREASEHEROENEMYOFGUARDS
++#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_VILLAGE_ADD_TORCH_PASS33
++#define FABLE_RETAIL_CWORLD
++#include "engine/CWorld.h"
++#include "engine/CTCVillage.h"
++#include "engine/CThing.h"
++#include "engine/CTCVillageMember.h"
+ 
+ template<class T> inline const T& MaxOf(const T& a, const T& b) { return (a < b) ? b : a; }
+ 
+-void CTCVillage_Retail::IncreaseHeroEnemyOfGuardsUntil(long frames)
++void CTCVillage::IncreaseHeroEnemyOfGuardsUntil(long frames)
+ {
+     long now = GetWorld().GetFrame();
+-    this->HeroEnemyOfGuardsUntil = MaxOf(now, this->HeroEnemyOfGuardsUntil) + frames;
+-}
+\ No newline at end of file
++    HeroEnemyOfGuardsUntil = MaxOf(now, HeroEnemyOfGuardsUntil) + frames;
++}
+diff --git a/rebuild/src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp b/rebuild/src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp
+index 2de541a270..05471029ee 100644
+--- a/rebuild/src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp
++++ b/rebuild/src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp
+@@ -1,40 +1,13 @@
+-#pragma optimize("s",on)
+-// CRetailVector_CElement16_00654dd4::push_back(const CElement16_00654dd4*) -- placement-copy at `last` when there is room (16-byte elements, copy ctor @ 0x00654DD4), else InsertGrow @ 0x00656D5E
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00656EF2, oracle length 56 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement16_00654dd4::CElement16_00654dd4(const CElement16_00654dd4&) ; S: add dword ptr [esi+4],0x10 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 16-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x00654DD4 and `last` advances; when full, the reallocating
+-// insert @ 0x00656D5E is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
+-#include <new>
+-
+-struct CElement16_00654dd4 {
+-    unsigned char _body[0x10];
+-    CElement16_00654dd4(const CElement16_00654dd4& other);           // 0x00654DD4
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement16_00654dd4 {
+-    CElement16_00654dd4* first;
+-    CElement16_00654dd4* last;
+-    CElement16_00654dd4* end;
+-    void InsertGrow(CElement16_00654dd4* where, const CElement16_00654dd4& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00656D5E
+-    void PushBack_CElement16_00654dd4_00656ef2(const CElement16_00654dd4& value);
+-};
+-
+-void CRetailVector_CElement16_00654dd4::PushBack_CElement16_00654dd4_00656ef2(const CElement16_00654dd4& value)
+-{
+-    if (last != end) {
+-        new (last) CElement16_00654dd4(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<std::pair<C3DVector, CCharString> >::push_back(const std::pair<C3DVector, CCharString>&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00656EF2, 56 bytes, `ret 4`; a size-optimised TU.
++// Identity: called by CDrawMiniMap::UpdateRegionExitNames 0x0064DD9A, which binds this instance. A 16-byte element (position, name) is copied into the
++//   spare place at the end; a full vector goes through _M_insert_overflow 0x00656D5E. Was a member of a made-up vector class.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x00656D5E is called out of line
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++typedef std::pair<C3DVector, CCharString> TPositionAndName;
++template void std::vector<TPositionAndName>::push_back(const TPositionAndName&);
+diff --git a/rebuild/src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp b/rebuild/src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp
+index 03a0271c0e..67f62dcc41 100644
+--- a/rebuild/src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp
++++ b/rebuild/src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp
+@@ -1,52 +1,39 @@
+-// CAnimationEventQuery_006f9240::GetEmbeddedEventNames(long animation, void* names) -- fetch the animation's counted stats (bank at +4: 0x00A242C0 then C3DAnimationInfo::GetAnimationStats @ 0x00A269C0) and have them fill the embedded event names (the second variant) (0x00A4EF90), releasing the stats (count block decremented, object destroyed and block freed at zero)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F9240, length 84 bytes.
+-// Callees: 0x00A242C0 (the bank's animation lookup, `ret 4`), 0x00A269C0 (the stats counted pointer by hidden pointer), 0x00A4EF90 (on the stats with the out pointer; the manifest labels "GetAbilityLevel" / "CGraphicDataBank::ChangeScene" are propagated), operator delete @ 0x00BFE9BC. Shape: the hidden result pointer pushed before the inner call's argument, the inlined release, `ret 8`.
++// NAnimationEvents::CManager::GetEmbeddedEventNames(unsigned long anim, vector<CCharString>& names) const -- the names of all timing events of the animation's stats
++// Leaf: ?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F9240, 84 bytes, `ret 8`.
++// Callees: CMeshDataBank::PeekAnimation 0x00A242C0, C3DAnimationInfo::GetAnimationStats 0x00A269C0, C3DAnimationStats::GetAllEventNames 0x00A4EF90.
++// Name: Ego_r.pdb and FableWin.pdb (private). The twin GetEmbeddedEvents 0x006F91E0 has the same form.
++#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
++#define FABLE_RETAIL_C3DANIMATIONSTATS_GETALLEVENTNAMES
++#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class C3DAnimationStats;
+-struct SCountBlock {                               // the shared count block of a CCountedPointer
+-    long m_references;                             // +0x00
+-    void (__fastcall* m_pfnDestroy)(const C3DAnimationStats*);   // +0x04
+-    const C3DAnimationStats* m_pObject;            // +0x08
+-};
+-struct CCountedPointer_C3DAnimationStats {         // {object, count block}
+-    const C3DAnimationStats* m_pObject;            // +0x00
+-    SCountBlock*             m_pCount;             // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_C3DAnimationStats()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-    const C3DAnimationStats* operator->() const { return m_pObject; }
+-};
+-class C3DAnimationInfo { public:
+-    CCountedPointer_C3DAnimationStats GetAnimationStats();   // 0x00A269C0 (returned through the hidden result pointer)
+-};
+-class CMeshDataBank { public:
+-    C3DAnimationInfo const* PeekAnimation(unsigned long a0) const;   // 0x00A242C0 (Ego_r.pdb ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z)
+-};
+-struct CAnimationBank {
+-    unsigned char      _pad[0x380];
+-    C3DAnimationInfo** m_pAnimations;              // +0x380
+-};
+-class C3DAnimationStats { public:
+-    void GetEmbeddedEventNames(void* names) const; // 0x00A4EF90
+-};
+-struct CAnimationEventQuery_006f9240 {
+-    void*           __vftable;                     // +0x00
+-    CAnimationBank* m_pBank;                       // +0x04
+-    void GetEmbeddedEventNames(long animation, void* names);
+-};
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/NAnimationEvents_CManager.h"
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_BASE_OBJECT
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/C3DAnimationInfo.h"
++#include "engine/C3DAnimationStats.h"
++#include "engine/CMeshDataBank.h"
+ 
+-void CAnimationEventQuery_006f9240::GetEmbeddedEventNames(long animation, void* names)
++void NAnimationEvents::CManager::GetEmbeddedEventNames(unsigned long anim, std::vector<CCharString>& names) const
+ {
+-    CCountedPointer_C3DAnimationStats stats = ((C3DAnimationInfo*)((CMeshDataBank*)m_pBank)->PeekAnimation(animation))->GetAnimationStats();
+-    stats->GetEmbeddedEventNames(names);
+-}
+\ No newline at end of file
++    CCountedPointer<const C3DAnimationStats> stats = MeshDataBank->PeekAnimation(anim)->GetAnimationStats();
++    stats->GetAllEventNames(names);
++}
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20.cpp
+index ace83ae2dd..5bb6a5f4b6 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20.cpp
+@@ -1,20 +1,25 @@
+-// CRenderHelper_006f9b20::Render(void* a, void* b) -- when the flag at +0x3d is set, the first pass (@ 0x006F9240, on `this` with ecx passed straight through); then the second pass (@ 0x006F9AC0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F9B20, length 40 bytes.
+-// Callees: the two passes @ 0x006F9240 and @ 0x006F9AC0, both members on `this` taking (a, b); the manifest labels ("CManager::GetEmbeddedEventNames" and a Game_ helper)
+-// are propagated. Shape: the arguments are kept in ebx/edi, the flag byte is tested through al, the first call relies on ecx still holding `this`, the second
+-// reloads it from esi. The chunk label "CEnginePrimitiveManager2DAnimatedMeshes::RenderSubPrimitive" is propagated (the 0x006Fxxxx module is game code); the
+-// class is named by address.
+-struct CRenderHelper_006f9b20 {
+-    unsigned char _pad[0x3d];
+-    bool          m_firstPassEnabled;              // +0x3d
+-    void FirstPass(void* a, void* b);              // 0x006F9240
+-    void SecondPass(void* a, void* b);             // 0x006F9AC0
+-    void Render(void* a, void* b);
+-};
++// NAnimationEvents::CManager::GetEventNames(unsigned long anim, vector<CCharString>& names) const -- the embedded event names, if they are in use, then the extra ones
++// Leaf: ?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F9B20, 40 bytes, `ret 8`.
++// Callees: GetEmbeddedEventNames 0x006F9240, GetExtraEventNames 0x006F9AC0. The twin GetEvents 0x006F9BB0 has the same form.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29              // GetEventNames
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
++#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/NAnimationEvents_CManager.h"
+ 
+-void CRenderHelper_006f9b20::Render(void* a, void* b)
++void NAnimationEvents::CManager::GetEventNames(unsigned long anim, std::vector<CCharString>& names) const
+ {
+-    if (m_firstPassEnabled)
+-        FirstPass(a, b);
+-    SecondPass(a, b);
+-}
+\ No newline at end of file
++    if (UseEmbeddedEvents)
++        GetEmbeddedEventNames(anim, names);
++    GetExtraEventNames(anim, names);
++}
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0.cpp
+index c03e5701a8..20eb39de8e 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0.cpp
+@@ -1,81 +1,20 @@
+ // NAnimationEvents::CManager::GetExtraEventNames(unsigned long anim, vector<CCharString>& names) const -- append the name of every extra event of `anim`
+-// Leaf: ?GetExtraEventNames@CManager@NAnimationEvents@@
++// Leaf: ?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006F9AC0, 90 bytes, `ret 8`.
+-// Label correction: catalog "Game_ApplyAdditionalImpulseIfInCombat" is propagated; Ego_r.pdb
+-//   `?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@...` names this body.
+-// Callees: CVectorMap<unsigned long, CSmallVector<CEvent,32> >::LowerBound 0x006FAF80, std::for_each<const CEvent*,
+-//   CFillEventNames> 0x006FC8E0.
+-// Layout: NAnimationEvents::CManager (Ego_r.pdb; retail): vtable +0x00, Bank +0x04, EventSymbols (CSymbolMap, 0x24)
+-//   +0x08, AnimToExtraEventsMap (CVectorMap: vector +0x2c, comparator +0x38, Dirty +0x39) +0x2c, flags +0x3c/+0x3d.
+-// Shape: the inlined GetPExtraAnimEvents 0x006F9560 (`result = 0; it = Find(anim); if (it != End()) result =
+-//   &it->second;`), Find copying the key into a local passed by reference (homed in the dead argument slot).
+-class CCharString;                                        // 4-byte string handle (only passed by reference here)
+-class CSymbolMap {                                        // retail 0x24 bytes
+-public:
+-    unsigned char _body[0x24];
+-    unsigned long Lookup(const CCharString& name) const;              // 0x009E5120
+-    bool Lookup(const CCharString& name, long* value) const;          // 0x009E5170
+-};
+-
+-namespace std {
+-template<class T> class allocator { public: allocator() {} };
+-template<class T, class Alloc = allocator<T> > class vector {
+-public:
+-    T* _M_start;                                          // +0x00
+-    T* _M_finish;                                         // +0x04
+-    T* _M_end_of_storage;                                 // +0x08
+-};
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-}
+-
+-namespace NAnimationEvents {
+-class CEvent {                                            // Ego_r.pdb: 8 bytes
+-public:
+-    unsigned long Index : 30;                             // +0x00
+-    unsigned long ExternallyImported : 1;
+-    unsigned long StopEvent : 1;
+-    float Time;                                           // +0x04
+-};
+-}
+-
+-template<class T, int N> class CSmallVector {             // Ego_r.pdb: 8 bytes
+-public:
+-    T* Start;                                             // +0x00
+-    int Size;                                             // +0x04
+-    const T* begin() const { return Start; }
+-    const T* end() const { return Start + Size; }
+-};
+-
+-template<class K, class V> class CKeyPairCompareLess { public: CKeyPairCompareLess() {} };
+-
+-template<class K, class V, class Compare = CKeyPairCompareLess<K, V> > class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    typedef const value_type* const_iterator;
+-    std::vector<value_type> Map;                          // +0x00
+-    Compare Comp;                                         // +0x0c
+-    bool Dirty;                                           // +0x0d
+-    const_iterator End() const { return Map._M_finish; }
+-    const_iterator LowerBound(const K& key) const;        // 0x006FAF80
+-    const_iterator Find(K key) const
+-    {
+-        K lookupKey = key;
+-        const_iterator it = LowerBound(lookupKey);
+-        if (it == End() || key < it->first)
+-            it = End();
+-        return it;
+-    }
+-};
+-
+-class CMeshDataBank;
+-
++// Callees: CVectorMap<unsigned long, CSmallVector<CEvent,32> >::LowerBound 0x006FAF80, std::for_each<const CEvent*, CFillEventNames> 0x006FC8E0.
++// Name: Ego_r.pdb and FableWin.pdb (private; the row had it public). The twin GetExtraEvents 0x006F9B50 has the same form.
++#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
++#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/NAnimationEvents_CManager.h"
+ namespace NAnimationEvents {
+ class CFillEventNames {                                   // Ego_r.pdb: 8 bytes
+ public:
+@@ -84,51 +23,14 @@ public:
+     CFillEventNames(std::vector<CCharString>& names, const CSymbolMap& symbols) : EventNames(&names), EventSymbolMap(&symbols) {}
+     void operator()(const CEvent& event);                 // inlined into for_each 0x006FC8E0
+ };
+-class CFillEvents {                                       // Ego_r.pdb: 8 bytes
+-public:
+-    std::vector<std::pair<CCharString, float> >* Events;  // +0x00
+-    const CSymbolMap* EventSymbolMap;                     // +0x04
+-    CFillEvents(std::vector<std::pair<CCharString, float> >& events, const CSymbolMap& symbols) : Events(&events), EventSymbolMap(&symbols) {}
+-    void operator()(const CEvent& event);                 // 0x006FCC80
+-};
+-class CIsEventIndexEqualTo {                              // Ego_r.pdb: 4 bytes
+-public:
+-    unsigned long Index;                                  // +0x00
+-    CIsEventIndexEqualTo(unsigned long index) : Index(index) {}
+-    bool operator()(const CEvent& event) const { return event.Index == Index; }
+-};
+-class CManager {
+-public:
+-    virtual void GetEvents(unsigned long anim, std::vector<std::pair<CCharString, float> >& events) const;
+-    const CMeshDataBank* Bank;                                                   // +0x04
+-    CSymbolMap EventSymbols;                                                     // +0x08
+-    CVectorMap<unsigned long, CSmallVector<CEvent, 32> > AnimToExtraEventsMap;   // +0x2c
+-    bool DifferentToSavedCopy;                                                   // +0x3c
+-    bool UseEmbeddedEvents;                                                      // +0x3d
+-    const CSmallVector<CEvent, 32>* GetPExtraAnimEvents(unsigned long anim) const    // 0x006F9560 (inlined)
+-    {
+-        const CSmallVector<CEvent, 32>* result = 0;
+-        CVectorMap<unsigned long, CSmallVector<CEvent, 32> >::const_iterator it = AnimToExtraEventsMap.Find(anim);
+-        if (it != AnimToExtraEventsMap.End())
+-            result = &it->second;
+-        return result;
+-    }
+-    bool AnimHasExtraEvent(unsigned long anim, const CCharString& name) const;
+-    float GetExtraEventTime(unsigned long anim, const CCharString& name) const;
+-    void GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const;
+-    void GetExtraEvents(unsigned long anim, std::vector<std::pair<CCharString, float> >& events) const;
+-};
+ }
+-
+ namespace std {
+-template<class InputIter, class Function> Function __fastcall for_each(InputIter first, InputIter last, Function f);   // 0x006FC8E0 (CFillEventNames) / 0x006FCE00 (CFillEvents)
++template<class Iterator, class Function> Function FABLE_FASTCALL for_each(Iterator, Iterator, Function);
+ }
+ 
+-namespace NAnimationEvents {
+-void CManager::GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const
++void NAnimationEvents::CManager::GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const
+ {
+     const CSmallVector<CEvent, 32>* events = GetPExtraAnimEvents(anim);
+     if (events)
+-        std::for_each(events->begin(), events->end(), CFillEventNames(names, EventSymbols));
++        std::for_each(events->begin(), events->end(), CFillEventNames(names, EventSymbolMap));
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp b/rebuild/src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp
+index 9cb8f4b270..c0ab0069d0 100644
+--- a/rebuild/src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp
++++ b/rebuild/src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp
+@@ -1,49 +1,16 @@
+-// CTCCreatureExpression::CTCCreatureExpression(CThing&) -- CTCBase(owner), own vtable, an empty expression-state list, not blinking
++// CTCCreatureExpression::CTCCreatureExpression(CThing&) -- CTCBase(owner), the class table 0x012665CC, an empty expression-state list, not blinking
+ // Leaf: ??0CTCCreatureExpression@@QAE@AAVCThing@@@Z
+-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase_Calls (which bound ??0CTCBase_Calls@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+-//   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCCreatureExpression@@QAE@AAVCThing@@@Z).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00729360, length 52 bytes (+ int3 padding).
+-// Callees: CTCBase::CTCBase(CThing&) @ 0x00686800 (manifest "CEngineSubPrimitive2DClockSprite" is a
+-// propagated name), malloc @ 0x00BFEA0E (the list's sentinel node).
+-// Identity: the manifest label "CTCActionUseBase::CTCActionUseBase" is propagated; the vtable stored is
+-// 0x012665CC = CTCCreatureExpression (rtti-vtables.tsv).
+-//
+-// Layout: Ego_r.pdb CTCCreatureExpression = CTCBase 0xc, list<CExpressionState> ExpressionStates +0x0c,
+-// Blinking +0x18 (PDB 12-byte list). The retail list is a single sentinel-node pointer (as the landed
+-// list constructors, e.g. 0x0084F1F0), so Blinking sits at +0x10; the node is 0x1c bytes
+-// (next, prev, a 0x14-byte CExpressionState).
+-// Shape: base constructor, vtable, the list's inline constructor (head nulled before the malloc, the
+-// node linked to itself BEFORE it is stored in the head), and the `add esp,4` of the malloc delayed
+-// to just before the Blinking store.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00729360, 52 bytes.
++// Callees: CTCBase::CTCBase(CThing&) 0x00686800, malloc 0x00BFEA0E (the list's sentinel node).
++// Name: Ego_r.pdb and FableWin.pdb. Same function as before, now on the shared class with std::list.
++// Row 0x00729A00 compiles this unit too: the compiler emits the class's deleting destructor beside the class table.
+ #define FABLE_RETAIL_CTCBASE
+-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+-class CThing;
+-
+-struct CExpressionState { unsigned char _body[0x14]; };
+-
+-template<class T>
+-struct CRetailList {                                        // retail std::list: one sentinel pointer
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    CRetailList() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-};
+-
+-class CTCCreatureExpression : public CTCBase { public:              // vtable 0x012665CC
+-    CRetailList<CExpressionState> ExpressionStates;         // +0x0c
+-    bool                          Blinking;                 // +0x10
+-    CTCCreatureExpression(CThing& owner);
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
++#define FABLE_RETAIL_CTCCREATUREEXPRESSION_CTOR_DECL
++#include "engine/CTCCreatureExpression.h"
+ 
+ CTCCreatureExpression::CTCCreatureExpression(CThing& owner)
+-    : CTCBase(owner)
+-    , Blinking(false)
++    : CTCBase(owner), Blinking(false)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00.cpp b/rebuild/src/compiled/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00.cpp
+index 96d732698f..a631aa63ef 100644
+--- a/rebuild/src/compiled/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00.cpp
++++ b/rebuild/src/compiled/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00.cpp
+@@ -1,14 +1,4 @@
+-#pragma optimize("t", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-extern void __fastcall DestructMember_00729900(void* member);
+-void* __fastcall CTCCreatureExpression_CompositeScalarDeletingDestructor(void* expression, int, unsigned int flags)
+-{
+-    DestructMember_00729900(static_cast<unsigned char*>(expression) + 12);
+-    ((CTCBase*)(expression))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(expression);
+-    return expression;
+-}
+\ No newline at end of file
++// CTCCreatureExpression::`scalar deleting destructor'(unsigned int) -- compiler-generated: ExpressionStates 0x00729900, ~CTCBase 0x00686830, operator delete
++// Leaf: ??_GCTCCreatureExpression@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00729A00, 40 bytes; slot 0 of the class table 0x012665CC and nowhere else.
++#include "../src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp"
+diff --git a/rebuild/tests/00/47/CRetailList00471b73_operator_00471b73_test.cpp b/rebuild/tests/00/47/CRetailList00471b73_operator_00471b73_test.cpp
+index d79d5b0e80..083bbc0a80 100644
+--- a/rebuild/tests/00/47/CRetailList00471b73_operator_00471b73_test.cpp
++++ b/rebuild/tests/00/47/CRetailList00471b73_operator_00471b73_test.cpp
+@@ -1,52 +1,30 @@
+-// Behaviour test for 0x00471B73 (see src/00471b73.cpp): the STLport list assignment (shrink via erase, grow via insert, self-assignment).
+-#include <cstdio>
+-#include <cstdlib>
+-#include <cstring>
+-#include <cmath>
+-#define CHECK(c) do { if (!(c)) { std::printf("00471b73_TEST FAIL\n"); return 1; } } while (0)
+-
+-struct SRecord24 { unsigned int m_data[6]; };
+-struct SListNode { SListNode* m_pNext; SListNode* m_pPrev; SRecord24 m_data; };
+-struct CList {
+-    SListNode* m_pNode;
+-    CList() { m_pNode = new SListNode; m_pNode->m_pNext = m_pNode->m_pPrev = m_pNode; }
+-    ~CList() { erase(m_pNode->m_pNext, m_pNode); delete m_pNode; }
+-    unsigned int size() const { unsigned int n = 0; for (SListNode* p = m_pNode->m_pNext; p != m_pNode; p = p->m_pNext) ++n; return n; }
+-    void push_back(unsigned int v) { SListNode* n = new SListNode; for (int i = 0; i < 6; ++i) n->m_data.m_data[i] = v + i; n->m_pNext = m_pNode; n->m_pPrev = m_pNode->m_pPrev; m_pNode->m_pPrev->m_pNext = n; m_pNode->m_pPrev = n; }
+-    SListNode* erase(SListNode* first, SListNode* last)
+-    {
+-        while (first != last) { SListNode* n = first; first = first->m_pNext; n->m_pPrev->m_pNext = n->m_pNext; n->m_pNext->m_pPrev = n->m_pPrev; delete n; }
+-        return last;
+-    }
+-    void insert(SListNode* pos, const SListNode* first, const SListNode* last)
+-    {
+-        for (; first != last; first = first->m_pNext) { SListNode* n = new SListNode; n->m_data = first->m_data; n->m_pNext = pos; n->m_pPrev = pos->m_pPrev; pos->m_pPrev->m_pNext = n; pos->m_pPrev = n; }
+-    }
+-    CList& operator=(const CList& other)
+-    {
+-        if (this != &other) {
+-            SListNode* first1 = m_pNode->m_pNext; SListNode* last1 = m_pNode;
+-            const SListNode* first2 = other.m_pNode->m_pNext; const SListNode* last2 = other.m_pNode;
+-            while (first1 != last1 && first2 != last2) { first1->m_data = first2->m_data; first1 = first1->m_pNext; first2 = first2->m_pNext; }
+-            if (first2 == last2) erase(first1, last1); else insert(last1, first2, last2);
+-        }
+-        return *this;
+-    }
+-};
++// 0x00471B73 std::list<COpinionTransientOffset>::operator=: the row's function on real nodes. The element copies are its own; the range erase and the range insert are recorded.
++#include "../src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp"
++#include <stdio.h>
++#include <string.h>
++struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
++static int g_erase, g_insert; static void *g_first, *g_last, *g_pos;
++template<> TTransientOffsets::iterator TTransientOffsets::erase(TTransientOffsets::iterator first, TTransientOffsets::iterator last)
++{ ++g_erase; g_first = first._M_node; g_last = last._M_node; return last; }
++template<> template<> void TTransientOffsets::insert<TTransientOffsets::const_iterator>(TTransientOffsets::iterator pos, TTransientOffsets::const_iterator first, TTransientOffsets::const_iterator last)
++{ ++g_insert; g_pos = pos._M_node; g_first = (void*)first._M_node; g_last = (void*)last._M_node; }
++static void Link(Node* head, Node* n, int count, int seed)
++{
++    head->next = head->prev = head;
++    for (int i = 0; i < count; ++i) { memset(n[i].value, seed + i, 0x18); n[i].prev = head->prev; n[i].next = head; head->prev->next = &n[i]; head->prev = &n[i]; }
++}
+ int main()
+ {
+-    CList a, b, c;
+-    a.push_back(10); a.push_back(20); a.push_back(30);
+-    b.push_back(1);
+-    b = a;
+-    CHECK(b.size() == 3 && b.m_pNode->m_pNext->m_data.m_data[0] == 10 && b.m_pNode->m_pPrev->m_data.m_data[5] == 35);
+-    c.push_back(5); c.push_back(6); c.push_back(7); c.push_back(8);
+-    c = b;
+-    CHECK(c.size() == 3 && c.m_pNode->m_pNext->m_pNext->m_data.m_data[0] == 20);
+-    a = a;
+-    CHECK(a.size() == 3);
+-    CList empty; a = empty;
+-    CHECK(a.size() == 0);
+-    std::printf("00471b73_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static Node ha, hb, a[4], b[4]; Node* sa = &ha; Node* sb = &hb;
++    TTransientOffsets& x = *(TTransientOffsets*)(void*)&sa; const TTransientOffsets& y = *(const TTransientOffsets*)(const void*)&sb;
++    Link(&ha, a, 3, 1); Link(&hb, b, 2, 0x40);                        // the target is longer: two copies, the third node is erased
++    bool ok = &(x = y) == &x && memcmp(a[0].value, b[0].value, 0x18) == 0 && memcmp(a[1].value, b[1].value, 0x18) == 0 && a[2].value[0] == 3
++        && g_erase == 1 && g_insert == 0 && g_first == &a[2] && g_last == &ha;
++    Link(&ha, a, 1, 1); Link(&hb, b, 3, 0x50); g_erase = 0;           // the target is shorter: one copy, the rest is inserted before the end
++    x = y;
++    ok = ok && memcmp(a[0].value, b[0].value, 0x18) == 0 && g_erase == 0 && g_insert == 1 && g_pos == &ha && g_first == &b[1] && g_last == &hb;
++    g_insert = 0; x = x;                                              // itself: nothing
++    ok = ok && g_erase == 0 && g_insert == 0;
++    printf(ok ? "00471b73_TEST PASS\n" : "00471b73_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/47/CRetailList00471c19_Insert_00471c19_test.cpp b/rebuild/tests/00/47/CRetailList00471c19_Insert_00471c19_test.cpp
+index 848d8038ec..acfc89d76a 100644
+--- a/rebuild/tests/00/47/CRetailList00471c19_Insert_00471c19_test.cpp
++++ b/rebuild/tests/00/47/CRetailList00471c19_Insert_00471c19_test.cpp
+@@ -1,12 +1,18 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <cstring>
+-static void* g_where = 0; static void* g_first = 0; static void* g_last = 0; static int g_calls = 0;
+-struct STag_00471c19 { unsigned char m_tag; };
+-struct SIterator_00471c19 { void* m_pNode; SIterator_00471c19(void* n) : m_pNode(n) { } SIterator_00471c19(const SIterator_00471c19& o) : m_pNode(o.m_pNode) { } };
+-struct CRetailList_00471c19 { void* m_pHead; void InsertRange(SIterator_00471c19 w, void* f, void* l, const STag_00471c19&) { g_where = w.m_pNode; g_first = f; g_last = l; ++g_calls; }
+-    void Insert(SIterator_00471c19 w, void* f, void* l) { InsertRange(w, f, l, STag_00471c19()); } };
+-int main() {
+-    CRetailList_00471c19 l; int node = 0, f = 0, e = 0; SIterator_00471c19 where(&node); l.Insert(where, &f, &e); if (g_where != &node || g_first != &f || g_last != &e || g_calls != 1) { std::printf("00471c19_TEST FAIL\n"); return 1; }
+-    std::printf("00471c19_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++// 0x00471C19 std::list<COpinionTransientOffset>::insert(pos, first, last): the row's function hands its three iterators and the false-type tag to the dispatcher 0x00471C40
++#include "../src/compiled/00/47/CRetailList00471c19_Insert_00471c19.cpp"
++#include <stdio.h>
++static int g_calls; static void *g_this, *g_pos, *g_first, *g_last;
++template<> template<> void TTransientOffsets::_M_insert_dispatch<TTransientOffsets::const_iterator>(TTransientOffsets::iterator pos, TTransientOffsets::const_iterator first,
++    TTransientOffsets::const_iterator last, const std::__false_type&)
++{ ++g_calls; g_this = this; g_pos = pos._M_node; g_first = (void*)first._M_node; g_last = (void*)last._M_node; }
++int main()
++{
++    void* nodes[3][8]; void* storage = nodes[0];
++    TTransientOffsets& x = *(TTransientOffsets*)(void*)&storage;
++    TTransientOffsets::iterator pos; TTransientOffsets::const_iterator first, last;
++    *(void**)&pos = nodes[0]; *(void**)&first = nodes[1]; *(void**)&last = nodes[2];
++    x.insert(pos, first, last);
++    bool ok = g_calls == 1 && g_this == (void*)&x && g_pos == (void*)nodes[0] && g_first == (void*)nodes[1] && g_last == (void*)nodes[2];
++    printf(ok ? "00471c19_TEST PASS\n" : "00471c19_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/47/CRetailListSListValue18_erase_00471be9_test.cpp b/rebuild/tests/00/47/CRetailListSListValue18_erase_00471be9_test.cpp
+index 9948f97a87..13b16d0f6b 100644
+--- a/rebuild/tests/00/47/CRetailListSListValue18_erase_00471be9_test.cpp
++++ b/rebuild/tests/00/47/CRetailListSListValue18_erase_00471be9_test.cpp
+@@ -1,65 +1,20 @@
+-#include <cstdio>
+-#include <cstdlib>
+-
+-static int g_frees = 0;
+-static void FreeNode(void* p) { ++g_frees; std::free(p); }
+-
+-struct SListValue18 { long m_words[6]; };
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-struct _List_node : _List_node_base { SListValue18 _M_data; };
+-struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* n) : _M_node(n) { }
+-    _List_iterator(const _List_iterator& o) : _M_node(o._M_node) { }
+-    bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
+-    _List_iterator operator++(int) { _List_iterator tmp = *this; _M_node = _M_node->_M_next; return tmp; }
+-};
+-struct CRetailList_SListValue18 {
+-    _List_node_base* _M_node;
+-    typedef _List_iterator iterator;
+-    iterator erase(iterator position)
+-    {
+-        _List_node_base* next = position._M_node->_M_next;
+-        _List_node_base* prev = position._M_node->_M_prev;
+-        _List_node* n = (_List_node*)position._M_node;
+-        prev->_M_next = next;
+-        next->_M_prev = prev;
+-        FreeNode(n);
+-        return iterator(next);
+-    }
+-    iterator erase(iterator first, iterator last)
+-    {
+-        while (first != last)
+-            erase(first++);
+-        return last;
+-    }
+-};
+-
++// 0x00471BE9 std::list<COpinionTransientOffset>::erase(first, last): the row's function on malloc'd nodes: the range leaves the list, the end is returned
++#include "../src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp"
++#include <stdio.h>
++#include <stdlib.h>
++struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
+ int main()
+ {
+-    _List_node_base head;
+-    head._M_next = head._M_prev = &head;
+-    _List_node* nodes[5];
+-    for (int i = 0; i < 5; ++i) {                       // push_back five nodes
+-        _List_node* n = (_List_node*)std::malloc(sizeof(_List_node));
+-        n->_M_data.m_words[0] = i;
+-        n->_M_prev = head._M_prev; n->_M_next = &head;
+-        head._M_prev->_M_next = n; head._M_prev = n;
+-        nodes[i] = n;
+-    }
+-    CRetailList_SListValue18 list;
+-    list._M_node = &head;
+-    _List_iterator r = list.erase(_List_iterator(nodes[1]), _List_iterator(nodes[4]));   // erase [1, 4)
+-    bool ok = r._M_node == nodes[4] && g_frees == 3 && head._M_next == nodes[0] && nodes[0]->_M_next == nodes[4]
+-              && nodes[4]->_M_prev == nodes[0] && nodes[4]->_M_next == &head && head._M_prev == nodes[4];
+-    r = list.erase(_List_iterator(nodes[4]), _List_iterator(nodes[4]));                    // empty range
+-    if (r._M_node != nodes[4] || g_frees != 3) ok = false;
+-    r = list.erase(_List_iterator(head._M_next), _List_iterator(&head));                  // erase the rest
+-    if (r._M_node != &head || g_frees != 5 || head._M_next != &head || head._M_prev != &head) ok = false;
+-    if (!ok) { std::printf("00471be9_TEST FAIL\n"); return 1; }
+-    std::printf("00471be9_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Node head; Node* n[4]; Node* storage = &head; int i; head.next = head.prev = &head;
++    for (i = 0; i < 4; ++i) { n[i] = (Node*)malloc(sizeof(Node)); n[i]->prev = head.prev; n[i]->next = &head; head.prev->next = n[i]; head.prev = n[i]; }
++    TTransientOffsets& x = *(TTransientOffsets*)(void*)&storage;
++    TTransientOffsets::iterator first = x.begin(); ++first; TTransientOffsets::iterator last = first; ++last; ++last;
++    TTransientOffsets::iterator r = x.erase(first, last);             // the two middle nodes
++    bool ok = (void*)r._M_node == n[3] && head.next == n[0] && n[0]->next == n[3] && n[3]->prev == n[0] && head.prev == n[3];
++    r = x.erase(x.end(), x.end());                                    // an empty range
++    ok = ok && (void*)r._M_node == &head && head.next == n[0] && head.prev == n[3];
++    x.erase(x.begin(), x.end());
++    ok = ok && head.next == &head && head.prev == &head;
++    printf(ok ? "00471be9_TEST PASS\n" : "00471be9_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc_test.cpp b/rebuild/tests/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc_test.cpp
+index e5326f7cc9..c661350f60 100644
+--- a/rebuild/tests/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc_test.cpp
++++ b/rebuild/tests/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc_test.cpp
+@@ -1,15 +1,21 @@
+-#include <cstdio>
++// Behaviour test for 0x006588DC: the row's IncreaseHeroEnemyOfGuardsUntil adds the frames to the later one of the present frame and the present end.
++#define private public
++#define protected public
++#include "../src/compiled/00/65/CTCVillage_IncreaseHeroEnemyOfGuardsUntil_006588dc.cpp"
++#include <stdio.h>
++#include <string.h>
++
++static long g_now; static int g_world[4];
++CWorld& CTCBase::GetWorld() const { return *(CWorld*)g_world; }
++long __fastcall CWorld::GetFrame() { return g_now; }
+ 
+-static long g_now = 0;
+-struct W { static long GetCurrentFrame() { return g_now; } };
+-static W g_w;
+-template<class T> inline const T& MaxOf(const T& a, const T& b) { return (a < b) ? b : a; }
+-struct V { unsigned char pad[0xd4]; long Until; W* GetWorld() { return &g_w; }
+-    void Inc(long f) { long now = GetWorld()->GetCurrentFrame(); Until = MaxOf(now, Until) + f; } };
+ int main()
+ {
+-    V v; v.Until = 100; g_now = 50; v.Inc(10); if (v.Until != 110) { std::printf("006588dc_TEST FAIL\n"); return 1; }
+-    g_now = 200; v.Inc(5); if (v.Until != 205) { std::printf("006588dc_TEST FAIL\n"); return 1; }
+-    std::printf("006588dc_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static double room[128]; CTCVillage& v = *(CTCVillage*)room;
++    v.HeroEnemyOfGuardsUntil = 100; g_now = 50; v.IncreaseHeroEnemyOfGuardsUntil(10);
++    bool ok = sizeof(v) <= sizeof(room) && v.HeroEnemyOfGuardsUntil == 110 && *(long*)((char*)room + 0xD4) == 110;
++    g_now = 200; v.IncreaseHeroEnemyOfGuardsUntil(5);
++    ok = ok && v.HeroEnemyOfGuardsUntil == 205;
++    printf(ok ? "006588dc_TEST PASS\n" : "006588dc_TEST FAIL %ld\n", v.HeroEnemyOfGuardsUntil);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2_test.cpp b/rebuild/tests/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2_test.cpp
+index 7fd575ea57..3c9a51ea27 100644
+--- a/rebuild/tests/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2_test.cpp
++++ b/rebuild/tests/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2_test.cpp
+@@ -1,11 +1,25 @@
+-#include <cstdio>
+-#include <new>
+-static int g_c = 0, g_g = 0; struct E { unsigned char b[4]; E() {} E(const E& o) { ++g_c; b[0] = o.b[0]; } };
+-struct Tg { Tg() {} }; struct V { E* f; E* l; E* e; void G(E*, const E&, const Tg&, unsigned long, bool) { ++g_g; } void P(const E& v) { if (l != e) { new (l) E(v); ++l; } else G(l, v, Tg(), 1, true); } };
+-int main()
++// Behaviour test for 0x00656EF2: the row's push_back copies the element into the spare place; a full vector calls the overflow function once, for one element at the end.
++#include "../src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp"
++#include <stdio.h>
++#include <string.h>
++
++static int g_copies, g_grow; static TPositionAndName* g_pos; static unsigned int g_count; static bool g_atend;
++CCharString::CCharString(const CCharString& o) { ++g_copies; *(void**)this = *(void* const*)&o; }
++void std::vector<TPositionAndName>::_M_insert_overflow(TPositionAndName* pos, const TPositionAndName&, const std::__false_type&, unsigned int n, bool atend)
+ {
+-    unsigned char buf[8]; V v; v.f = (E*)buf; v.l = v.f; v.e = v.f + 2; E x; x.b[0] = 9; v.P(x); v.P(x); v.P(x); if (g_c != 2 || g_g != 1 || v.l != v.f + 2 || v.f[1].b[0] != 9) { std::printf("00656ef2_TEST FAIL\n"); return 1; }
++    ++g_grow; g_pos = pos; g_count = n; g_atend = atend;
++}
+ 
+-    std::printf("00656ef2_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main()
++{
++    struct { float x, y, z; void* text; } room[2], item = { 1.0f, 2.0f, 3.0f, &item };
++    memset(room, 0, sizeof(room));
++    void* v[3] = { room, room, room + 1 };
++    std::vector<TPositionAndName>& names = *(std::vector<TPositionAndName>*)v; const TPositionAndName& one = *(const TPositionAndName*)&item;
++    names.push_back(one);
++    bool ok = sizeof(TPositionAndName) == 16 && g_copies == 1 && g_grow == 0 && v[0] == room && v[1] == room + 1 && memcmp(room, &item, 16) == 0;
++    names.push_back(one);
++    ok = ok && g_copies == 1 && g_grow == 1 && g_pos == (TPositionAndName*)(room + 1) && g_count == 1 && g_atend && v[1] == room + 1;
++    printf(ok ? "00656ef2_TEST PASS\n" : "00656ef2_TEST FAIL %d %d\n", g_copies, g_grow);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240_test.cpp b/rebuild/tests/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240_test.cpp
+index c5bee8c044..db67d6fbee 100644
+--- a/rebuild/tests/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240_test.cpp
++++ b/rebuild/tests/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240_test.cpp
+@@ -1,28 +1,29 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <cstring>
+-class C3DAnimationStats;
+-static long g_destroyed = 0; static void* g_names = 0; static long g_event = -1; static bool g_has = false;
+-struct SCountBlock { long m_references; void (*m_pfnDestroy)(const C3DAnimationStats*); const C3DAnimationStats* m_pObject; };
+-static void Destroy(const C3DAnimationStats*) { ++g_destroyed; }
+-struct CCountedPointer {
+-    const C3DAnimationStats* m_pObject; SCountBlock* m_pCount;
+-    CCountedPointer(const C3DAnimationStats* o, SCountBlock* c) : m_pObject(o), m_pCount(c) { if (c) ++c->m_references; }
+-    CCountedPointer(const CCountedPointer& p) : m_pObject(p.m_pObject), m_pCount(p.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
+-    ~CCountedPointer() { if (m_pCount) { --m_pCount->m_references; if (m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); delete m_pCount; } } m_pObject = 0; m_pCount = 0; }
+-    const C3DAnimationStats* operator->() const { return m_pObject; }
+-};
+-class C3DAnimationStats { public: long m_id; void GetEmbeddedEventNames(void* names) const { g_names = names; } bool HasEmbeddedEvent(long event) const { g_event = event; return g_has; } };
+-class C3DAnimationInfo { public: const C3DAnimationStats* m_pStats; SCountBlock* m_pCount; CCountedPointer GetAnimationStats() { return CCountedPointer(m_pStats, m_pCount); } };
+-struct CAnimationBank { C3DAnimationInfo* m_pAnimations[4]; C3DAnimationInfo* GetAnimation(long i) { return m_pAnimations[i]; } };
+-struct CQuery { void* __vftable; CAnimationBank* m_pBank; void GetEmbeddedEventNames(long animation, void* names) { CCountedPointer stats = m_pBank->GetAnimation(animation)->GetAnimationStats(); stats->GetEmbeddedEventNames(names); } };
++// Behaviour test for 0x006F9240: the row's GetEmbeddedEventNames looks the animation up, passes the caller's list to its stats and gives its share of them back.
++#define private public
++#include "../src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp"
++#include <stdio.h>
++#include <string.h>
++
++static unsigned long g_index; static const void* g_bank; static const void* g_stats; static const void* g_names; static int g_deleted; static CCPPointerInfo* g_info; static int g_room[4], g_anim[4];
++static void __fastcall Gone(void*) { ++g_deleted; }
++const C3DAnimationInfo* CMeshDataBank::PeekAnimation(unsigned long index) const { g_bank = this; g_index = index; return (const C3DAnimationInfo*)g_anim; }
++CCountedPointer<const C3DAnimationStats> C3DAnimationInfo::GetAnimationStats() const
++{
++    CCountedPointer<const C3DAnimationStats> p; void** w = (void**)&p;
++    w[0] = this == (const C3DAnimationInfo*)g_anim ? g_room : 0; w[1] = g_info; ++g_info->RefCount;
++    return p;
++}
++void C3DAnimationStats::GetAllEventNames(std::vector<CCharString>& names) const { g_stats = this; g_names = &names; }
+ 
+ int main()
+ {
+-    C3DAnimationStats stats; stats.m_id = 7; SCountBlock* block = new SCountBlock; block->m_references = 1; block->m_pfnDestroy = Destroy; block->m_pObject = &stats;
+-    C3DAnimationInfo info; info.m_pStats = &stats; info.m_pCount = block; CAnimationBank bank; bank.m_pAnimations[2] = &info; CQuery q; q.m_pBank = &bank; int out;
+-    q.GetEmbeddedEventNames(2, &out); if (g_names != &out || block->m_references != 1 || g_destroyed != 0) { std::printf("006f9240_TEST FAIL\n"); return 1; }
+-    block->m_references = 0; q.GetEmbeddedEventNames(2, 0); if (g_names != 0 || g_destroyed != 1) { std::printf("006f9240_TEST FAIL\n"); return 1; }
+-    std::printf("006f9240_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static double room[64]; static int list[3]; static int bank[4];
++    NAnimationEvents::CManager& m = *(NAnimationEvents::CManager*)room; std::vector<CCharString>& names = *(std::vector<CCharString>*)list;
++    m.MeshDataBank = (const CMeshDataBank*)bank; g_info = new CCPPointerInfo(1, Gone, g_room);
++    m.GetEmbeddedEventNames(5, names);
++    bool ok = g_index == 5 && g_bank == bank && g_stats == g_room && g_names == &names && g_info->RefCount == 1 && g_deleted == 0;
++    g_info->RefCount = 0; g_names = 0; m.GetEmbeddedEventNames(6, names);      // the row holds the last share now
++    ok = ok && g_index == 6 && g_names == &names && g_deleted == 1;
++    printf(ok ? "006f9240_TEST PASS\n" : "006f9240_TEST FAIL %d\n", g_deleted);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20_test.cpp b/rebuild/tests/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20_test.cpp
+index aa55f13eab..ffb9c491dc 100644
+--- a/rebuild/tests/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20_test.cpp
++++ b/rebuild/tests/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20_test.cpp
+@@ -1,9 +1,21 @@
+-#include <cstdio>
+-static int g_first = 0, g_second = 0; static void* g_a = 0; static void* g_b = 0;
+-struct CRenderHelper_006f9b20 { unsigned char _pad[0x3d]; bool m_firstPassEnabled; void FirstPass(void* a, void*) { ++g_first; g_a = a; } void SecondPass(void*, void* b) { ++g_second; g_b = b; }
+-    void Render(void* a, void* b) { if (m_firstPassEnabled) FirstPass(a, b); SecondPass(a, b); } };
+-int main() {
+-    CRenderHelper_006f9b20 h; int x = 0, y = 0; h.m_firstPassEnabled = false; h.Render(&x, &y); if (g_first != 0 || g_second != 1 || g_b != &y) { std::printf("006f9b20_TEST FAIL\n"); return 1; }
+-    h.m_firstPassEnabled = true; h.Render(&x, &y); if (g_first != 1 || g_second != 2 || g_a != &x) { std::printf("006f9b20_TEST FAIL\n"); return 1; }
+-    std::printf("006f9b20_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++// Behaviour test for 0x006F9B20: the row's GetEventNames asks for the embedded names only when they are in use, then always for the extra ones.
++#define private public
++#include "../src/compiled/00/6f/NAnimationEventsCManager_GetEventNames_006f9b20.cpp"
++#include <stdio.h>
++#include <string.h>
++
++static int g_log[8], g_n; static unsigned long g_anim; static const void* g_names;
++void NAnimationEvents::CManager::GetEmbeddedEventNames(unsigned long anim, std::vector<CCharString>& names) const { g_log[g_n++] = 1; g_anim = anim; g_names = &names; }
++void NAnimationEvents::CManager::GetExtraEventNames(unsigned long anim, std::vector<CCharString>& names) const { g_log[g_n++] = 2; g_anim = anim; g_names = &names; }
++
++int main()
++{
++    static double room[64]; static int list[3];
++    NAnimationEvents::CManager& m = *(NAnimationEvents::CManager*)room; std::vector<CCharString>& names = *(std::vector<CCharString>*)list;
++    m.UseEmbeddedEvents = false; m.GetEventNames(7, names);
++    bool ok = sizeof(m) <= sizeof(room) && g_n == 1 && g_log[0] == 2 && g_anim == 7 && g_names == &names;
++    m.UseEmbeddedEvents = true; m.GetEventNames(9, names);
++    ok = ok && g_n == 3 && g_log[1] == 1 && g_log[2] == 2 && g_anim == 9 && g_names == &names;
++    printf(ok ? "006f9b20_TEST PASS\n" : "006f9b20_TEST FAIL %d\n", g_n);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0_test.cpp b/rebuild/tests/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0_test.cpp
+index 7f67267330..03f666cf8e 100644
+--- a/rebuild/tests/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0_test.cpp
++++ b/rebuild/tests/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0_test.cpp
+@@ -1,248 +1,29 @@
+-// Behaviour test for 006f9ac0 (NAnimationEvents::CManager::GetExtraEventNames: the names of the extra events of a known anim, nothing for an unknown one).
+-#include <cstdio>
+-#include <cstdlib>
+-#include <cstring>
+-#include <new>
+-
+-static int gLiveStrings = 0;
+-
+-class CCharString {                             // stand-in: a counted handle over a literal
+-public:
+-    const char* Text;
+-    CCharString(const char* text) : Text(text) { ++gLiveStrings; }
+-    CCharString(const CCharString& other) : Text(other.Text) { ++gLiveStrings; }   // 0x0099EC30
+-    ~CCharString() { --gLiveStrings; }                                            // 0x0099EAE0
+-};
+-
+-class CSymbolInfo {
+-public:
+-    CCharString GroupName;
+-    CCharString EntryName;
+-    long Val;
+-    CSymbolInfo(const char* group, const char* entry, long val) : GroupName(group), EntryName(entry), Val(val) {}
+-};
+-
+-class CSymbolMap {                              // FindFirstSymbolWithVal 0x009E5090 stand-in over a fixed table
+-public:
+-    const CSymbolInfo* Symbols;
+-    int Count;
+-    const CSymbolInfo* FindFirstSymbolWithVal(long value) const
+-    {
+-        for (int i = 0; i < Count; ++i)
+-            if (Symbols[i].Val == value)
+-                return Symbols + i;
+-        return 0;
+-    }
+-};
+-
+-struct __false_type { __false_type() {} };
+-template<class T1, class T2> inline void _Construct(T1* pointer, const T2& value) { new (pointer) T1(value); }
+-
+-template<class T> class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector()
+-    {
+-        for (T* p = _M_start; p != _M_finish; ++p)
+-            p->~T();
+-        std::free(_M_start);
+-    }
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+-    {   // the real grow reduced to the push_back case
+-        if (!atend || fill_len != 1 || position != _M_finish)
+-            return;
+-        long size = (long)(_M_finish - _M_start);
+-        long len = size ? 2 * size : 1;
+-        T* fresh = (T*)std::malloc(len * sizeof(T));
+-        for (long i = 0; i < size; ++i) {
+-            _Construct(fresh + i, _M_start[i]);
+-            _M_start[i].~T();
+-        }
+-        _Construct(fresh + size, x);
+-        std::free(_M_start);
+-        _M_start = fresh;
+-        _M_finish = fresh + size + 1;
+-        _M_end_of_storage = fresh + len;
+-    }
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            _Construct(_M_finish, x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-    long size() const { return (long)(_M_finish - _M_start); }
+-};
+-
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) {}
+-};
+-
+-namespace NAnimationEvents {
+-class CEvent {
+-public:
+-    unsigned long Index : 30;
+-    unsigned long ExternallyImported : 1;
+-    unsigned long StopEvent : 1;
+-    float Time;
+-};
+-}
+-
+-static void SetEvent(NAnimationEvents::CEvent& e, unsigned long index, float time)
+-{
+-    e.Index = index;
+-    e.ExternallyImported = 1;
+-    e.StopEvent = 1;
+-    e.Time = time;
+-}
+-
+-template<class T, int N> class CSmallVector {
+-public:
+-    T* Start;
+-    int Size;
+-    const T* begin() const { return Start; }
+-    const T* end() const { return Start + Size; }
+-};
+-template<class K, class V> class CVectorMap {
+-public:
+-    typedef pair<K, V> value_type;
+-    typedef const value_type* const_iterator;
+-    vector<value_type> Map;
+-    char Comp;
+-    bool Dirty;
+-    const_iterator End() const { return Map._M_finish; }
+-    const_iterator LowerBound(const K& key) const       // stand-in for 0x006FAF80: binary search on the sorted keys
+-    {
+-        const_iterator it = Map._M_start;
+-        long count = (long)(Map._M_finish - Map._M_start);
+-        while (count > 0) {
+-            long half = count / 2;
+-            if (it[half].first < key) {
+-                it += half + 1;
+-                count -= half + 1;
+-            }
+-            else
+-                count = half;
+-        }
+-        return it;
+-    }
+-    const_iterator Find(K key) const
+-    {
+-        K lookupKey = key;
+-        const_iterator it = LowerBound(lookupKey);
+-        if (it == End() || key < it->first)
+-            it = End();
+-        return it;
+-    }
+-};
+-template<class InputIter, class Function> Function for_each(InputIter first, InputIter last, Function f)
++// Behaviour test for 0x006F9AC0: the row's GetExtraEventNames hands the events of a known animation, the caller's list and the manager's symbols to for_each; nothing for an unknown one.
++#define private public
++#include "../src/compiled/00/6f/NAnimationEventsCManager_GetExtraEventNames_006f9ac0.cpp"
++#include <stdio.h>
++#include <string.h>
++
++static int g_calls; static const void *g_first, *g_last, *g_names, *g_symbols;
++namespace std {
++template<class Iterator, class Function> Function FABLE_FASTCALL for_each(Iterator first, Iterator last, Function f)
+ {
+-    for (; first != last; ++first)
+-        f(*first);
+-    return f;
++    ++g_calls; g_first = first; g_last = last; g_names = f.EventNames; g_symbols = f.EventSymbolMap; return f;
+ }
+-namespace NAnimationEvents {
+-class CFillEventNames {
+-public:
+-    vector<CCharString>* EventNames;
+-    const CSymbolMap* EventSymbolMap;
+-    CFillEventNames(vector<CCharString>& names, const CSymbolMap& symbols) : EventNames(&names), EventSymbolMap(&symbols) {}
+-    void operator()(const CEvent& event) { EventNames->push_back(EventSymbolMap->FindFirstSymbolWithVal(event.Index)->EntryName); }
+-};
+-class CFillEvents {
+-public:
+-    vector<pair<CCharString, float> >* Events;
+-    const CSymbolMap* EventSymbolMap;
+-    CFillEvents(vector<pair<CCharString, float> >& events, const CSymbolMap& symbols) : Events(&events), EventSymbolMap(&symbols) {}
+-    void operator()(const CEvent& event)
+-    {
+-        pair<CCharString, float> entry(EventSymbolMap->FindFirstSymbolWithVal(event.Index)->EntryName, event.Time);
+-        Events->push_back(entry);
+-    }
+-};
+-class CManager {
+-public:
+-    const void* Bank;
+-    CSymbolMap EventSymbols;
+-    CVectorMap<unsigned long, CSmallVector<CEvent, 32> > AnimToExtraEventsMap;
+-    bool DifferentToSavedCopy;
+-    bool UseEmbeddedEvents;
+-    const CSmallVector<CEvent, 32>* GetPExtraAnimEvents(unsigned long anim) const
+-    {
+-        const CSmallVector<CEvent, 32>* result = 0;
+-        CVectorMap<unsigned long, CSmallVector<CEvent, 32> >::const_iterator it = AnimToExtraEventsMap.Find(anim);
+-        if (it != AnimToExtraEventsMap.End())
+-            result = &it->second;
+-        return result;
+-    }
+-    void GetExtraEventNames(unsigned long anim, vector<CCharString>& names) const
+-    {
+-        const CSmallVector<CEvent, 32>* events = GetPExtraAnimEvents(anim);
+-        if (events)
+-            for_each(events->begin(), events->end(), CFillEventNames(names, EventSymbols));
+-    }
+-    void GetExtraEvents(unsigned long anim, vector<pair<CCharString, float> >& out) const
+-    {
+-        const CSmallVector<CEvent, 32>* events = GetPExtraAnimEvents(anim);
+-        if (events)
+-            for_each(events->begin(), events->end(), CFillEvents(out, EventSymbols));
+-    }
+-};
+-}
+-typedef pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > SKeyed;
+-
+-static void SetupManager(NAnimationEvents::CManager& manager, const CSymbolMap& symbols, NAnimationEvents::CEvent* events)
+-{
+-    manager.EventSymbols = symbols;
+-    SKeyed* block = (SKeyed*)std::malloc(2 * sizeof(SKeyed));
+-    block[0].first = 10;               // anim 10: events[0..2)
+-    block[0].second.Start = events;
+-    block[0].second.Size = 2;
+-    block[1].first = 20;               // anim 20: events[2]
+-    block[1].second.Start = events + 2;
+-    block[1].second.Size = 1;
+-    manager.AnimToExtraEventsMap.Map._M_start = block;
+-    manager.AnimToExtraEventsMap.Map._M_finish = block + 2;
+-    manager.AnimToExtraEventsMap.Map._M_end_of_storage = block + 2;
+ }
+ 
+ int main()
+ {
+-    CSymbolInfo* table = (CSymbolInfo*)std::malloc(3 * sizeof(CSymbolInfo));
+-    new (table + 0) CSymbolInfo("events", "footstep", 3);
+-    new (table + 1) CSymbolInfo("events", "swoosh", 0x3fffffff);
+-    new (table + 2) CSymbolInfo("events", "impact", 7);
+-    CSymbolMap symbols;
+-    symbols.Symbols = table;
+-    symbols.Count = 3;
+-    NAnimationEvents::CEvent events[3];
+-    SetEvent(events[0], 7, 0.25f);
+-    SetEvent(events[1], 0x3fffffff, 0.5f);
+-    SetEvent(events[2], 3, 0.75f);
+-    NAnimationEvents::CManager manager;
+-    SetupManager(manager, symbols, events);
+-    vector<CCharString> names;
+-    manager.GetExtraEventNames(10, names);
+-    int ok = names.size() == 2 && !std::strcmp(names._M_start[0].Text, "impact") && !std::strcmp(names._M_start[1].Text, "swoosh");
+-    manager.GetExtraEventNames(15, names);
+-    manager.GetExtraEventNames(99, names);
+-    manager.GetExtraEventNames(5, names);
+-    if (names.size() != 2)
+-        ok = 0;
+-    manager.GetExtraEventNames(20, names);
+-    if (names.size() != 3 || std::strcmp(names._M_start[2].Text, "footstep"))
+-        ok = 0;
+-    if (!ok) {
+-        std::printf("006f9ac0_TEST FAIL\n");
+-        return 1;
+-    }
+-    std::printf("006f9ac0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static double room[64]; static int list[3]; static double events[8];
++    NAnimationEvents::CManager& m = *(NAnimationEvents::CManager*)room; std::vector<CCharString>& names = *(std::vector<CCharString>*)list;
++    struct { unsigned long anim; void* start; long size; } map[2] = { { 3, 0, 0 }, { 8, events, 2 } };
++    void** v = (void**)&m.AnimToExtraEventsMap; v[0] = map; v[1] = map + 2; v[2] = map + 2;
++    m.GetExtraEventNames(8, names);
++    bool ok = g_calls == 1 && g_first == events && g_last == (const NAnimationEvents::CEvent*)events + 2 && g_names == &names && g_symbols == &m.EventSymbolMap;
++    m.GetExtraEventNames(5, names); m.GetExtraEventNames(9, names);
++    ok = ok && g_calls == 1;
++    m.GetExtraEventNames(3, names);                                            // known, but without events: an empty range
++    ok = ok && g_calls == 2 && g_first == 0 && g_last == 0;
++    printf(ok ? "006f9ac0_TEST PASS\n" : "006f9ac0_TEST FAIL %d\n", g_calls);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360_test.cpp b/rebuild/tests/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360_test.cpp
+index e98c6b5b41..648fdab481 100644
+--- a/rebuild/tests/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360_test.cpp
++++ b/rebuild/tests/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360_test.cpp
+@@ -1,51 +1,57 @@
+-// Behaviour test for CTCCreatureExpression::CTCCreatureExpression @ 0x00729360: the expression-state list
+-// starts empty (one sentinel node linked to itself) and the creature is not blinking.
+-#include <cstdio>
+-#include <cstdlib>
++// 0x00729360 CTCCreatureExpression's constructor: the row's function: CTCBase gets the owner, the state list is one sentinel linked to itself, Blinking is off
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "../src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp"
++#include <stdio.h>
++#include <string.h>
+ #include <new>
+-
+-class CThing { public: int unused; };
+-
+-struct CTCBase_Calls {
+-    virtual ~CTCBase_Calls() {}
+-    CThing* ParentThing;
+-    bool    ToBeRemoved;
+-    bool    IsInGlobalUpdateTCs;
+-    CTCBase_Calls(CThing* thing) : ParentThing(thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) {}
+-};
+-
+-struct CExpressionState { unsigned char _body[0x14]; };
+-
+-template<class T>
+-struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    CRetailList() : head(0)
+-    {
+-        node* sentinel = (node*)std::malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-    ~CRetailList() { std::free(head); }
+-};
+-
+-class CTCCreatureExpression : public CTCBase_Calls { public:
+-    CRetailList<CExpressionState> ExpressionStates;
+-    bool                          Blinking;
+-    CTCCreatureExpression(CThing* owner) : CTCBase_Calls(owner), Blinking(false) {}
+-};
+-
++static int g_base, g_base_gone; static CThing* g_parent;
++// Stand for the CTCBase functions of the class table and the class's own virtuals
++CTCBase::CTCBase(CThing& parent) : ParentThing(&parent), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { ++g_base; g_parent = &parent; }
++CTCBase::~CTCBase() { ++g_base_gone; }
++CCharString::CCharString() : PStringData(0) {}
++CCharString::CCharString(const CCharString&) : PStringData(0) {}
++CCharString::~CCharString() {}
++bool CTCCreatureExpression::HasFrameUpdate() const { return true; }
++void CTCCreatureExpression::FrameUpdate() {}
++ETCInterfaceType CTCCreatureExpression::GetInterfaceType() const { return TCI_CREATURE_EXPRESSION; }
++CCharString CTCCreatureExpression::GetClassTypeName() const { return CCharString(); }
++CBaseClass::CBaseClass() {}
++CBaseClass::~CBaseClass() {}
++CBaseClassNonCopyable::CBaseClassNonCopyable() {}
++CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
++void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) {}
++void CTCBase::GlobalUpdate(bool) {}
++bool CTCBase::IsCopyable() const { return false; }
++bool CTCBase::IsDriver() const { return false; }
++bool CTCBase::IsComponentSerialisable() const { return false; }
++bool CTCBase::IsSerialisableForHeroState() const { return false; }
++bool CTCBase::IsSerialiseCreatable() const { return false; }
++bool CTCBase::IsFreeForDeletion() const { return false; }
++bool CTCBase::Validate(CCharString &) const { return false; }
++void CTCBase::OnSetInLimbo(bool) {}
++void CTCBase::OnLevelUnload() {}
++void CTCBase::OnKill() {}
++void CTCBase::OnDie() {}
++void CTCBase::Copy(CTCBase const &) {}
++void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) {}
++void CTCBase::BulletTimeFrameUpdate() {}
++void CTCBase::FrameUpdate() {}
++bool CTCBase::HasFrameUpdate() const { return false; }
++void CTCBase::RenderUpdate(float) {}
++void CTCBase::OnInitialActivate() {}
++void CTCBase::InitialActivate() {}
++void CTCBase::OnCreate() {}
++void CTCBase::ConstructFromParams(CTCParamsBase const &) {}
++void CTCBase::OnRemove() {}
++void CTCBase::OnSerialise(CPersistContext &,bool) {}
+ int main()
+ {
+-    CThing owner;
+-    unsigned char storage[sizeof(CTCCreatureExpression)];
+-    for (unsigned i = 0; i < sizeof(storage); ++i) storage[i] = 0xCD;
+-    CTCCreatureExpression* p = new (storage) CTCCreatureExpression(&owner);
+-    CRetailList<CExpressionState>::node* h = p->ExpressionStates.head;
+-    bool ok = p->ParentThing == &owner && h != 0 && h->next == h && h->prev == h && !p->Blinking;
+-    p->~CTCCreatureExpression();
+-    if (!ok) { std::printf("00729360_TEST FAIL\n"); return 1; }
+-    std::printf("00729360_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned char thing[0x200]; union { double align; unsigned char bytes[0x40]; } body; memset(&body, 0xCD, sizeof body);
++    CTCCreatureExpression* p = new (body.bytes) CTCCreatureExpression(*(CThing*)thing);
++    void** node = *(void***)(body.bytes + 0x0C);
++    bool ok = sizeof(CTCCreatureExpression) == 0x14 && g_base == 1 && g_parent == (CThing*)thing && *(void**)(body.bytes + 4) == thing
++        && node[0] == node && node[1] == node && body.bytes[0x10] == 0 && body.bytes[0x14] == 0xCD && p->GetInterfaceType() == TCI_CREATURE_EXPRESSION;
++    printf(ok ? "00729360_TEST PASS\n" : "00729360_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00_test.cpp b/rebuild/tests/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00_test.cpp
+index d23ce5137b..d069d27b4c 100644
+--- a/rebuild/tests/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00_test.cpp
++++ b/rebuild/tests/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00_test.cpp
+@@ -1,43 +1,65 @@
+-#include <cstdio>
+-static int g_AutoTinyMemberDestructorCalls = 0;
+-static int g_AutoTinyCompositeDestructorCalls = 0;
+-static int g_AutoTinyCompositeDeleteCalls = 0;
+-static void* g_AutoTinyObservedMember = 0;
+-void __fastcall DestructMember_00729900(void* member)
+-{
+-    ++g_AutoTinyMemberDestructorCalls;
+-    g_AutoTinyObservedMember = member;
+-}
+-void __fastcall CTCCreatureExpression_Destruct(void*)
+-{
+-    ++g_AutoTinyCompositeDestructorCalls;
+-}
+-void __cdecl OperatorDelete(void*)
+-{
+-    ++g_AutoTinyCompositeDeleteCalls;
+-}
+-void* __fastcall CTCCreatureExpression_CompositeScalarDeletingDestructor(void* expression, int, unsigned int flags)
+-{
+-    DestructMember_00729900(static_cast<unsigned char*>(expression) + 12);
+-    CTCCreatureExpression_Destruct(expression);
+-    if (flags & 1)
+-        OperatorDelete(expression);
+-    return expression;
+-}
++// 0x00729A00 CTCCreatureExpression's deleting destructor, through slot 0 of the class table that the row's object holds: the list's nodes go, then the base, then the memory if asked
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "../src/compiled/00/72/CTCCreatureExpression_scalardeletingdestructor_00729a00.cpp"
++#include <stdlib.h>
++static int g_freed; static void* g_freed_at;
++void operator delete(void* p) { ++g_freed; g_freed_at = p; }
++#include <stdio.h>
++#include <string.h>
++#include <new>
++static int g_base, g_base_gone; static CThing* g_parent;
++// Stand for the CTCBase functions of the class table and the class's own virtuals
++CTCBase::CTCBase(CThing& parent) : ParentThing(&parent), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { ++g_base; g_parent = &parent; }
++CTCBase::~CTCBase() { ++g_base_gone; }
++CCharString::CCharString() : PStringData(0) {}
++CCharString::CCharString(const CCharString&) : PStringData(0) {}
++CCharString::~CCharString() {}
++bool CTCCreatureExpression::HasFrameUpdate() const { return true; }
++void CTCCreatureExpression::FrameUpdate() {}
++ETCInterfaceType CTCCreatureExpression::GetInterfaceType() const { return TCI_CREATURE_EXPRESSION; }
++CCharString CTCCreatureExpression::GetClassTypeName() const { return CCharString(); }
++CBaseClass::CBaseClass() {}
++CBaseClass::~CBaseClass() {}
++CBaseClassNonCopyable::CBaseClassNonCopyable() {}
++CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
++void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) {}
++void CTCBase::GlobalUpdate(bool) {}
++bool CTCBase::IsCopyable() const { return false; }
++bool CTCBase::IsDriver() const { return false; }
++bool CTCBase::IsComponentSerialisable() const { return false; }
++bool CTCBase::IsSerialisableForHeroState() const { return false; }
++bool CTCBase::IsSerialiseCreatable() const { return false; }
++bool CTCBase::IsFreeForDeletion() const { return false; }
++bool CTCBase::Validate(CCharString &) const { return false; }
++void CTCBase::OnSetInLimbo(bool) {}
++void CTCBase::OnLevelUnload() {}
++void CTCBase::OnKill() {}
++void CTCBase::OnDie() {}
++void CTCBase::Copy(CTCBase const &) {}
++void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) {}
++void CTCBase::BulletTimeFrameUpdate() {}
++void CTCBase::FrameUpdate() {}
++bool CTCBase::HasFrameUpdate() const { return false; }
++void CTCBase::RenderUpdate(float) {}
++void CTCBase::OnInitialActivate() {}
++void CTCBase::InitialActivate() {}
++void CTCBase::OnCreate() {}
++void CTCBase::ConstructFromParams(CTCParamsBase const &) {}
++void CTCBase::OnRemove() {}
++void CTCBase::OnSerialise(CPersistContext &,bool) {}
+ int main()
+ {
+-    unsigned char object[256] = {0};
+-    if (CTCCreatureExpression_CompositeScalarDeletingDestructor(object, 0, 0) != object ||
+-        g_AutoTinyObservedMember != object + 12 ||
+-        g_AutoTinyMemberDestructorCalls != 1 ||
+-        g_AutoTinyCompositeDestructorCalls != 1 ||
+-        g_AutoTinyCompositeDeleteCalls != 0)
+-        return 1;
+-    CTCCreatureExpression_CompositeScalarDeletingDestructor(object, 0, 1);
+-    if (g_AutoTinyMemberDestructorCalls != 2 ||
+-        g_AutoTinyCompositeDestructorCalls != 2 ||
+-        g_AutoTinyCompositeDeleteCalls != 1)
+-        return 1;
+-    std::printf("AUTO_TINY_00729a00_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned char thing[0x200]; bool ok = true;
++    for (unsigned flags = 0; flags < 2; ++flags) {
++        void* memory = malloc(sizeof(CTCCreatureExpression)); g_base_gone = g_freed = 0; g_freed_at = 0;
++        CTCBase* p = new (memory) CTCCreatureExpression(*(CThing*)thing);
++        void** head = *(void***)((char*)memory + 0x0C); void** node = (void**)malloc(8 + 0x14);     // one state behind the sentinel
++        node[0] = node[1] = head; head[0] = head[1] = node;
++        if (flags) delete p; else p->~CTCBase();
++        ok = ok && g_base_gone == 1 && g_freed == (int)flags && g_freed_at == (flags ? memory : 0);
++        free(memory);
++    }
++    printf(ok ? "AUTO_TINY_00729a00_TEST PASS\n" : "AUTO_TINY_00729a00_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

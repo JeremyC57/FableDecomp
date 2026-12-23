@@ -1,0 +1,10 @@
+old_symbol	target
+??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z	00471b73
+?erase@CRetailList_SListValue18@@QAE?AU_List_iterator@@U2@0@Z	00471be9
+?Insert@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1@Z	00471c19
+?PushBack_CElement16_00654dd4_00656ef2@CRetailVector_CElement16_00654dd4@@QAEXABUCElement16_00654dd4@@@Z	00656ef2
+?IncreaseHeroEnemyOfGuardsUntil@CTCVillage_Retail@@QAEXJ@Z	006588dc
+?GetEmbeddedEventNames@CAnimationEventQuery_006f9240@@QAEXJPAX@Z	006f9240
+?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9ac0
+?Render@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9b20
+?CTCCreatureExpression_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00729a00
