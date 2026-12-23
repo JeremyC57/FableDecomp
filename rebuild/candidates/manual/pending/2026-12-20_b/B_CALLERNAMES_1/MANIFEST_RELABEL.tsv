@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+004ad650	CMessageEventManager	`scalar deleting destructor'	`scalar deleting destructor'	COwner_004ad650
+0057f97d	std	__copy_backward_ptrs<CHeroMarriageInfo*, CHeroMarriageInfo*>	Forward_CForwarder_0057f97d	_unattributed
+0057f992	std	uninitialized_fill_n<CHeroMarriageInfo*, unsigned int, CHeroMarriageInfo>	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00592e2b	std	__copy_backward_ptrs<CFadeInFadeOutBase*, CFadeInFadeOutBase*>	Forward_CForwarder_00592e2b	_unattributed
+0059387c	std	uninitialized_fill_n<CFadeInFadeOutBase*, unsigned int, CFadeInFadeOutBase>	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+005939c7	_unattributed	ForwardCopyBackward_005939c7	Forward_CForwarder_005939c7	_unattributed
+00593ebb	_unattributed	ForwardCopyBackward_00593ebb	Forward_CForwarder_00593ebb	_unattributed
+00ad3940	QuadricOptimiserInternals::CIndexList	AddIndex	IsTurningBody	CTCLook
+00ad7400	QuadricOptimiserInternals::COptimisedVertex	~COptimisedVertex	Kill	CWound
