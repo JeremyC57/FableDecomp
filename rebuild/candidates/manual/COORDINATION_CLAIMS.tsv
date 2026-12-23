@@ -3058,3 +3058,4 @@ date	account	item	kind	status	note
 2026-12-23	B	006a7a40,006d75c0,006d7640,006d7f20,006d80e0,007f59c0,007f98e0,008026a0,00802d10,008039a0,00805fe0,00806910,00806990,00807320,00807520,008081b0,00808230,00808950,00809650,00809700,00809f30,0080a240,0080af70,0080b4f0,008168b0,008169b0,00817540,00817950,008182e0,008183e0,00818c20	naming	claimed	B_TARGETING_1 (plan O2_1): targeting shuffle, hit locations, ally filter, combo sounds
 2026-12-23	B	rebuild/include/engine/NPlayerTargeting.h	naming	claimed	B_TARGETING_1: one declaration of an existing opt-in moves into the unnamed namespace
 2026-12-23	B	01212100	naming	claimed	B_SUBEVENT_1: unwinding row that includes 0x00C196A0
+2026-12-23	B	00661ec0,006aee40,0056cb60,00799fb0,008e60d0,008e57d0,006689e0,006fe5b0,00877eb0,00877f40	naming	claimed	B_CALLTARGETS_2: callers with their own names
