@@ -1,0 +1,336 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index 925cb08..68ea863 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -41,6 +41,8 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
+ | `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
+ | `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
++| `exe_size.py` | what the exe consists of: landed rows, private copies, other copies, data, each split into reached and not reached |
++| `gap_words.py` | the words between the variables of data.obj that are zero in the build and look like an address in retail: what they belong to, and whether reached code uses it |
+ | `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
+ | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
+ | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+index 26372a5..1e31543 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -10,6 +10,7 @@
+ #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
+ #   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+ #   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
++#   SITES     list of places (WRONG_BODY.tsv) for which check_copies.py states the verdict
+ # `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
+ # `tests` runs the test programs on an existing $OUT, one after the other.
+ set -u -o pipefail
+@@ -55,6 +56,7 @@ if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
+   LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
+   TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
+   py check_exe "${CE[@]}" --out "$E/check"
++  py exe_size --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}" --out "$E/size.tsv"
+   echo "CHAIN ${BAD:-OK}"; exit
+ fi
+ if [ "${1:-}" = tests ]; then
+@@ -110,5 +112,6 @@ if [ -n "${BEFORE:-}" ]; then
+     --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
+ fi
+ py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
+-LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" --out "$O/copies"
++py gap_words --data "$O/data" "${FADDR[@]}" --out "$O/gap_words.tsv"
++LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" ${SITES:+--sites "$SITES"} --out "$O/copies"
+ echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+index 0b8f688..887d9a2 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """check_copies.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt of gen_reach.py> --alias <alias.rsp of
+                    gen_data.py> --cut <folder of gen_cut.py> --link <folder of check_link.py on the finished objects> --libnames names.tsv [--loose <vendor .obj> ...]
+-                   --dropped dropped.tsv --out <folder> [--jobs N]
++                   --dropped dropped.tsv --out <folder> [--sites <list with the columns caller, call_site, name_bound, retail_address>] [--jobs N]
+ Does a copy of a function that differs from retail run in the build? Rows bring copies of other functions along (inline copies, stand-in bodies). This reads
+ the finished objects and follows every use, for the whole link. Four lists, names, addresses and sizes only:
+   private.tsv   reached code that uses a function private to its object (gen_cut.py: the copies of a name without a home differ). `differs`: the copy lacks retail's
+@@ -15,11 +15,13 @@ the finished objects and follows every use, for the whole link. Four lists, name
+                 compared: a use that is settled here and wrong there is an error too
+   tables.tsv    class tables that something reaches and that are not retail's: the first slot that differs, copy against retail
+   startup.tsv   start-up functions of the objects that are none of retail's table: is the pointer cut, and does the function still lead to a private copy
++  sites.tsv     (--sites) the verdict of list 2 for each place of the given list, settled ones too; `not read`: the place is in no proven code of the link
+ Exit 1 on an error."""
+ import argparse
+ import collections
+ import multiprocessing as mp
+ import os
++import re
+ import sys
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import gen_reach
+@@ -120,8 +122,9 @@ def taken(o, x, t):
+ 
+ 
+ def callers(o):
+-    """(counts, [(object, place, kind, use, name, retail address, verdict, why)]) of one original object"""
++    """(counts, [(object, place, kind, use, name, retail address, verdict, why)], [verdicts of the given sites]) of one original object"""
+     ob, n, out = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read()), collections.Counter(), []
++    G["seen_sites"] = []
+     got, rel = U.places(o, ob)
+     done = set()
+     fin = {s[0] for s in L.Obj(open(G["path"][o], "rb").read()).syms.values() if s[1] > 0 and s[4]} if o in G["path"] else set()
+@@ -159,6 +162,8 @@ def callers(o):
+                 else:
+                     v = "fault", "the definition in " + (o if x in G["private"] else G["defined"].get(x) or G["defined"].get(G["alias"].get(x), "?"))
+                 n[v if v[0] != "fault" else ("fault", "")] += 1
++                if va + ra - off in G["sites"]:
++                    G["seen_sites"].append((va + ra - off, o, kind, x, r) + v)
+                 if v[0] != "settled" or "leaves out" in v[1]:
+                     out.append((o, nm, kind, "%08x" % (va + ra - off), x, r) + v)
+     at = {x[1] for ps in got.values() for x in ps if x[4] is None}
+@@ -167,7 +172,7 @@ def callers(o):
+             n[("funclet row", "placed by its object" if int(r, 16) in at else "not placed")] += 1
+             if int(r, 16) not in at:
+                 out.append((o, "", "funclet", r, "", "", "not placed", "no table of the object leads to this funclet row, so its uses are not in this list"))
+-    return n, out
++    return n, out, G["seen_sites"]
+ 
+ 
+ def start(p):
+@@ -184,6 +189,7 @@ def main(argv=None):
+     for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "cut", "link", "libnames", "dropped", "out"):
+         ap.add_argument("--" + x, required=True)
+     ap.add_argument("--loose", action="append", default=[])
++    ap.add_argument("--sites")
+     ap.add_argument("--jobs", type=int, default=2)
+     a = ap.parse_args(argv)
+     os.makedirs(a.out, exist_ok=True)
+@@ -236,12 +242,18 @@ def main(argv=None):
+     print(f"   names {len({k[1] for k in P})} of {len(G['private'])} private names; uses from " + "; ".join(f"{k} {sum(c.values())} (" + ", ".join(f"{x} {y}" for x, y in c.most_common()) + ")" for k, c in sorted(kinds.items())))
+     # 2. callers
+     n, out = collections.Counter(), []
++    asked = [l.split("\t") for l in open(a.sites, encoding="utf-8").read().splitlines()] if a.sites else [[]]
++    col, sites = {x: i for i, x in enumerate(asked[0])}, collections.defaultdict(list)
++    site = lambda q: int(q[col["call_site"]][:8], 16) if re.match(r"[0-9a-f]{8}", q[col["call_site"]]) else 0
++    G["sites"] = {site(q) for q in asked[1:]} - {0}
+     drop = {q[0] for q in tsv(a.dropped) if q[4] == "left out"}
+     objs = [o for o in L.link_set(L.read_rows(a.rows), a.objdir, G["self"])[0] if o not in drop]
+     with ctx.Pool(a.jobs) as p:
+-        for c, r in p.imap(callers, objs, chunksize=200):
++        for c, r, w in p.imap(callers, objs, chunksize=200):
+             n += c
+             out += r
++            for x in w:
++                sites[x[0]].append(x[1:])
+     wrong = {(q[0], q[2]): q for q in tsv(f"{a.link}/wrong.tsv") if q[3] in ("row", "other code", "private") and q[4] in ("other", "no_row")}
+     mine, out = {(x[0], x[3]) for x in out}, [x for x in out if x[6] != "settled"]
+     against = [q for k, q in sorted(wrong.items()) if k not in mine]
+@@ -257,6 +269,19 @@ def main(argv=None):
+     print("2. rows without a name of their own (funclets): " + (", ".join(f"{x} {y}" for x, y in thin.items()) or "none"))
+     print(f"   uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
+           f"; faults {len(faults)}, of them wrong in the finished link {sum((x[0], x[3]) in wrong for x in faults)}; settled here and wrong there {len(against)}")
++    if a.sites:
++        k, home = collections.Counter(), {r: o for o, rs in G["covers"].items() for r in rs}
++        with open(f"{a.out}/sites.tsv", "w", encoding="utf-8") as f:
++            f.write("caller\tcall_site\tname_bound\tretail_address\tclass\tresult\twhy\tobject\tfinal_link\n")
++            for q in asked[1:]:
++                xs = [x for x in sites.get(site(q), ()) if x[3] == q[col["retail_address"]]]
++                xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
++                x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
++                c = q[col["class"]] if "class" in col else ""
++                w = wrong.get((x[0], q[col["call_site"]][:8]), [""] * 7)[6] if x else ""
++                k[(c, "not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link")] += 1
++                f.write("\t".join((q[col["caller"]], q[col["call_site"]], q[col["name_bound"]], q[col["retail_address"]], c, *((x[4], x[5], x[0]) if x else ("not read", "", "")), w)) + "\n")
++        print(f"   given places {len(asked) - 1}: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
+     # 3. class tables
+     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
+     where = {os.path.basename(p)[:-4]: p for p in paths}
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/exe_size.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/exe_size.py
+new file mode 100644
+index 0000000..4a2d1ab
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/exe_size.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""exe_size.py --built build.exe --map build.map --cut <folder of gen_cut.py> <the arguments of find_addresses.py; --objs is objs_sorted.txt of gen_exe.py>
++What the linked exe consists of, by the sections that the linker placed (its map names a symbol of each):
++  landed rows       the function of a row, in its home object, with its funclets
++  private copies    functions that gen_cut.py made private to their object, because the copies of a name without a home differ
++  other copies      functions without a row that several objects bring along or that a stand-in class needs
++  data              everything that is no code
++each split by reach.py: can the start-up code, a landed row or a table lead there? What nothing leads to could go. Retail's exe is given beside it.
++Writes --out: kind, reached, sections, bytes, names; and the largest private copies on the screen. Names and sizes only."""
++import collections
++import os
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import check_exe as C
++import find_addresses as F
++import lkcommon as L
++import uses as U
++
++G = U.G
++
++
++def pieces(p):
++    """[(kind, reached, bytes, name)] of the placed sections of an object"""
++    o = os.path.basename(p)[:-4]
++    ob = L.Obj(open(p, "rb").read())
++    here, out = {}, []
++    for s in ob.syms.values():
++        if s[1] > 0 and s[3] in (2, 3) and (s[0], o.lower()) in G["at"]:
++            here.setdefault(s[1], []).append(s)
++    rows = {k[0] for k, ps in U.places(o, ob)[0].items() for x in ps if "%08x" % x[1] in G["covers"].get(o, ()) and x[2] in ("row", "via")}
++    for k, ss in here.items():
++        sec = ob.secs[k - 1]
++        lead = min(ss, key=lambda s: (s[2], s[3], s[0]))[0]
++        kind = "data" if not sec[9] & 0x20 else "landed rows" if k in rows else "private copies" if any(s[3] == 3 and s[0] in G["private"] for s in ss) else "other copies"
++        out.append((kind, (o, k) in G["reached"], sec[3], lead))
++    return out
++
++
++def main():
++    argv, opt = sys.argv[1:], {}
++    for x in ("--built", "--map", "--cut"):
++        i = argv.index(x)
++        opt[x] = argv[i + 1]
++        del argv[i:i + 2]
++    a = F.arguments(argv)
++    paths, _, seen, ctx = F.prepare(a)
++    G["at"], G["reached"] = C.read_map(opt["--map"])[0], seen
++    G["private"] = {l.split("\t")[0] for l in open(opt["--cut"] + "/private.tsv", encoding="utf-8").read().splitlines()[1:]}
++    n, size, big = collections.Counter(), collections.Counter(), collections.Counter()
++    names = collections.defaultdict(set)
++    with ctx.Pool(a.jobs) as p:
++        for r in p.imap(pieces, paths, chunksize=200):
++            for kind, live, b, lead in r:
++                n[(kind, live)] += 1
++                size[(kind, live)] += b
++                names[(kind, live)].add(lead)
++                if kind == "private copies":
++                    big[lead] += b
++    with open(a.out, "w", encoding="utf-8") as f:
++        f.write("kind\treached\tsections\tbytes\tnames\n")
++        f.writelines(f"{k}\t{'yes' if v else 'no'}\t{c}\t{size[(k, v)]}\t{len(names[(k, v)])}\n" for (k, v), c in sorted(n.items()))
++    new, old = L.PE(opt["--built"]), G["pe"]
++    print(f"exe {os.path.getsize(opt['--built'])} bytes, retail {os.path.getsize(a.exe)}; " + ", ".join(f"{s[0]} {s[2]}" for s in new.secs) + "; retail " + ", ".join(f"{s[0]} {s[2]}" for s in old.secs))
++    code = sum(b for (k, _), b in size.items() if k != "data")
++    for (k, v), b in sorted(size.items()):
++        print(f"  {k}, {'reached' if v else 'not reached'}: {b} bytes in {n[(k, v)]} sections, {len(names[(k, v)])} names" + (f", {100 * b / code:.1f} % of the code" if k != "data" and code else ""))
++    print("  largest private copies: " + (", ".join(f"{x[:60]} {b}" for x, b in big.most_common(5)) or "none"))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gap_words.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gap_words.py
+new file mode 100644
+index 0000000..c691454
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gap_words.py
+@@ -0,0 +1,94 @@
++#!/usr/bin/env python3
++"""gap_words.py --data <folder of gen_data.py> <the arguments of find_addresses.py>
++gen_data.py sets words between its variables to zero when retail's word looks like an address (gaps.tsv): the build has nothing to point them at. Does anything read them?
++Each word is given to the last known start before it: an address that a relocation of the link has in retail, a class table, a type descriptor, or a variable of data.obj.
++  other copy   the thing at that start is not data.obj's: the build uses another object's copy (class table, text, constant), and data.obj's bytes there have no reader
++  behind       the thing is a variable of data.obj, and the word lies behind its known size. Code that counts past the end would read it: with `reached` yes, look at the size
++  type info    a type descriptor or the word before a class table: only the run-time type information of retail reads it
++  no start     nothing known before it in the section
++Writes --out: address, words, class, start, name, reached (does reached code use the start), offset_behind_the_end. Addresses and names only. Exit 1 never: this is a list."""
++import bisect
++import collections
++import os
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import find_addresses as F
++import lkcommon as L
++import rtti
++import uses as U
++
++G = U.G
++
++
++def starts(p):
++    """{(retail address of a symbol, name, reached)} of the data uses in proven places of a finished object"""
++    o = os.path.basename(p)[:-4]
++    ob = L.Obj(open(p, "rb").read())
++    out = set()
++    got, rel = U.places(o, ob)
++    for (sec, off), ps in got.items():
++        d = ob.data(sec)
++        for end, va, _, _, bad in ps:
++            for ra, si, rt in rel[sec] if bad is None else ():
++                if off <= ra < end and rt == 6:
++                    t = U.target(G["pe"], d, ra, rt, va + ra - off)
++                    if t is not None and G["pe"].region(t) in (".rdata", ".data"):
++                        out.add((t, ob.weak.get(si, ob.syms[si][0]), sec in G["seen"].get(o, ())))
++    return out
++
++
++def main():
++    argv = sys.argv[1:]
++    i = argv.index("--data")
++    data = argv[i + 1]
++    a = F.arguments(argv[:i] + argv[i + 2:])
++    paths, _, seen, ctx = F.prepare(a)
++    G["seen"] = collections.defaultdict(set)
++    for o, k in seen:
++        G["seen"][o].add(k)
++    tsv = lambda p: [l.split("\t") for l in open(p, encoding="utf-8").read().splitlines()[1:]]
++    pe = G["pe"]
++    mine = {}
++    for q in tsv(data + "/names.tsv"):
++        if q[1] == "made":
++            t = int(q[2], 16)
++            mine[t] = max(mine.get(t, (0, "")), (int(q[4]), q[0]))
++    known, live = collections.defaultdict(set), collections.Counter()
++    with ctx.Pool(a.jobs) as p:
++        for r in p.imap(starts, paths, chunksize=200):
++            for t, n, reached in r:
++                known[t].add(n)
++                live[t] += reached
++    info = rtti.descriptors(pe) | {t - 4 for t in rtti.tables(pe)[1]}
++    at = sorted(set(known) | set(mine) | info | rtti.stored(pe))
++    n, rows = collections.Counter(), []
++    for q in tsv(data + "/gaps.tsv"):
++        for w in range(int(q[0], 16), int(q[0], 16) + 4 * int(q[1]), 4):
++            j = bisect.bisect_right(at, w) - 1
++            s = at[j] if j >= 0 and pe.region(at[j]) == pe.region(w) else None
++            kind = "no start" if s is None else "behind" if s in mine else "type info" if s in info else "other copy"
++            reached = "yes" if s is not None and live[s] else "no"
++            name = "" if s is None else mine[s][1] if s in mine else min(known[s], default="class table" if s not in info else "type information")
++            far = "%x" % (w - s - mine[s][0]) if kind == "behind" else ""
++            n[(kind, reached)] += 1
++            last = rows[-1] if rows else None
++            if last and last[2:6] == [kind, s, name, reached] and last[0] + 4 * last[1] == w:
++                last[1] += 1
++            else:
++                rows.append([w, 1, kind, s, name, reached, far])
++    with open(a.out, "w", encoding="utf-8") as f:
++        f.write("address\twords\tclass\tstart\tname\treached\toffset_behind_the_end\n")
++        f.writelines(f"{w:08x}\t{c}\t{k}\t{'' if s is None else '%08x' % s}\t{m}\t{r}\t{far}\n" for w, c, k, s, m, r, far in rows)
++    print(f"words set to zero {sum(n.values())}: " + ", ".join(f"{k} ({'start is reached' if r == 'yes' else 'start is not reached'}) {c}" for (k, r), c in n.most_common()))
++    behind = collections.Counter()
++    for w, c, k, s, m, r, far in rows:
++        if k == "behind" and r == "yes":
++            behind[(s, m)] += c
++    print(f"variables of data.obj with such words behind them, used by reached code: {len(behind)}")
++    for (s, m), c in behind.most_common(12):
++        print(f"  {s:08x} {m[:90]}: size {mine[s][0]}, words {c}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py
+index 061c278..9927583 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py
+@@ -78,7 +78,7 @@ for p in paths:
+     if o not in G["covers"] or taken and use:
+         continue
+     K.TAKEN.clear()
+-    n, out = K.callers(o)
++    n, out, _ = K.callers(o)
+     good = [k for k, v in K.TAKEN.items() if v and k[0] == o and k[1] not in G["private"] and k[1] in G["defined"] and k[1] != (x or (0, 0))[1] and
+             not any(l[4] == k[1] for l in table(work + "/first", "callers"))]
+     if good and not taken:

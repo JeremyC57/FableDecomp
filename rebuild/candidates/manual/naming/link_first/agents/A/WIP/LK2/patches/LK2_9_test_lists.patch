@@ -1,0 +1,131 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index 68ea863..dba6203 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -44,6 +44,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `exe_size.py` | what the exe consists of: landed rows, private copies, other copies, data, each split into reached and not reached |
+ | `gap_words.py` | the words between the variables of data.obj that are zero in the build and look like an address in retail: what they belong to, and whether reached code uses it |
+ | `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
++| `test_lists.py` | `gap_words.py` and `exe_size.py` on cases whose answer is known |
+ | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
+ | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
+ | `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+index 1e31543..03a00e9 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -51,7 +51,8 @@ loose
+ if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
+   E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
+   CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
+-  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"; echo "TESTS ${BAD:-OK}"; exit; fi
++  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"
++    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; exit; fi
+   py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
+   LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
+   TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
+@@ -77,6 +78,7 @@ if [ "${1:-}" = tests ]; then
+   py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
+   py test_open_report
+   py test_addresses "${FADDR[@]}"
++  py test_lists --work "$W/tli" --data "$O/data" "${FADDR[@]}"
+   py test_copies --work "$W/tcopies" "${COPIES[@]}"
+   echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
+ fi
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_lists.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_lists.py
+new file mode 100644
+index 0000000..1ca334b
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_lists.py
+@@ -0,0 +1,91 @@
++#!/usr/bin/env python3
++"""test_lists.py --work <folder> --data <folder of gen_data.py> [--built build.exe --map build.map --cut <folder of gen_cut.py>] <the arguments of find_addresses.py>
++gap_words.py on four words whose answer is known: in a class table that an object brings, in a type descriptor, eight bytes behind a variable of data.obj that reached code
++uses, and the first word of that variable's section. exe_size.py (with --built): when one more name counts as private, exactly its bytes change their kind."""
++import os
++import re
++import shutil
++import subprocess
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import find_addresses as F
++import gap_words as W
++import lkcommon as L
++import rtti
++import uses as U
++
++HERE, G, fails = os.path.dirname(os.path.abspath(__file__)), U.G, 0
++argv, opt = sys.argv[1:], {}
++for x in ("--work", "--data", "--built", "--map", "--cut"):
++    if x in argv:
++        i = argv.index(x)
++        opt[x] = argv[i + 1]
++        del argv[i:i + 2]
++work = opt["--work"] + "/lists"
++shutil.rmtree(work, ignore_errors=True)
++os.makedirs(work)
++
++
++def say(good, what):
++    global fails
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what)
++
++
++def run(script, *args):
++    r = subprocess.run([sys.executable, f"{HERE}/{script}.py", *args, *argv, "--out", work + "/out.tsv"], capture_output=True, text=True)
++    if r.returncode:
++        sys.exit(f"FAIL  {script}: {r.stderr[-600:]}")
++    return [l.split("\t") for l in open(work + "/out.tsv", encoding="utf-8").read().splitlines()[1:]]
++
++
++a = F.arguments(argv + ["--out", os.devnull])
++paths, known, seen, ctx = F.prepare(a)
++pe = G["pe"]
++G["seen"] = {}
++for o, k in seen:
++    G["seen"].setdefault(o, set()).add(k)
++with ctx.Pool(a.jobs) as p:
++    used = set().union(*p.imap(W.starts, paths, chunksize=200))
++names = [l.split("\t") for l in open(opt["--data"] + "/names.tsv", encoding="utf-8").read().splitlines()[1:]]
++made = {int(q[2], 16): (int(q[4]), q[0]) for q in names if q[1] == "made"}
++start = {t for t, _, _ in used} | set(made) | rtti.descriptors(pe) | rtti.stored(pe) | {t - 4 for t in rtti.tables(pe)[1]}
++free = lambda t, n: not any(t < x <= t + n for x in start)
++table = next(t for t, n, live in sorted(used) if live and n.startswith("??_7") and t not in made and free(t, 4))
++kind = next(t for t in sorted(rtti.descriptors(pe)) if free(t, 4))
++var = next(t for t, n, live in sorted(used) if live and t in made and not t & 3 and not made[t][0] & 3 and free(t, made[t][0] + 8))
++want = {table + 4: ("other copy", "yes"), kind + 4: ("type info", "no"), var + made[var][0] + 8: ("behind", "yes")}
++shutil.copyfile(opt["--data"] + "/names.tsv", work + "/names.tsv")
++open(work + "/gaps.tsv", "w").write("address\twords\tname_before\tname_after\n" + "".join(f"{w:08x}\t1\t\t\n" for w in sorted(want)))
++got = {int(q[0], 16): q for q in run("gap_words", "--data", work)}
++for w, (k, live) in want.items():
++    say(w in got and (got[w][2], got[w][5]) == (k, live), f"{w:08x}: {k}, start reached {live}" + ("" if w in got and (got[w][2], got[w][5]) == (k, live) else f", but the list says {got.get(w)}"))
++say(got[var + made[var][0] + 8][6] == "8", f"offset behind the end of {made[var][1][:50]}")
++if "--built" in opt:
++    more = ("--built", opt["--built"], "--map", opt["--map"])
++    first = {(q[0], q[1]): int(q[3]) for q in run("exe_size", *more, "--cut", opt["--cut"])}
++    import check_exe as C
++    at = C.read_map(opt["--map"])[0]
++    have = {l.split("\t")[0] for l in open(opt["--cut"] + "/private.tsv", encoding="utf-8").read().splitlines()[1:]}
++    size = lone = None
++    for p in paths:                                      # a static function without a row that nobody else has, alone in its section
++        o = os.path.basename(p)[:-4]
++        ob = L.Obj(open(p, "rb").read())
++        for s in ob.syms.values():
++            if s[1] > 0 and s[3] == 3 and s[4] and s[2] == 0 and s[0] not in have and at.get((s[0], o.lower())) and sum(k[0] == s[0] for k in at) == 1 and \
++                    ob.secs[s[1] - 1][9] & 0x20 and not any(k[0] == s[1] for k in U.places(o, ob)[0]):
++                lone, size, live = s[0], ob.secs[s[1] - 1][3], "yes" if s[1] in G["seen"].get(o, ()) else "no"
++                break
++        if lone:
++            break
++    if lone:
++        shutil.copyfile(opt["--cut"] + "/private.tsv", work + "/private.tsv")
++        open(work + "/private.tsv", "a", encoding="utf-8").write(f"{lone}\t2\ttest\t\n")
++        then = {(q[0], q[1]): int(q[3]) for q in run("exe_size", *more, "--cut", work)}
++        moved = {k: then.get(k, 0) - first.get(k, 0) for k in set(first) | set(then) if then.get(k, 0) != first.get(k, 0)}
++        say(moved == {("private copies", live): size, ("other copies", live): -size}, f"{lone[:50]} counted as private: {size} bytes change their kind")
++    else:
++        say(False, "no static function for the test of exe_size.py")
++shutil.rmtree(work)
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))

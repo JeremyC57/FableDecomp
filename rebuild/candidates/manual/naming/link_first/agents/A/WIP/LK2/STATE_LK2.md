@@ -48,3 +48,20 @@
   (_WEAPON_DESCRIPTION_STRING, 0121ab5a) goes through gen_vars (__lkvar_). Real test with NE4's 14 new objects: lanes/LK2/lp2, out2; then add a small test and tell main before the kit lands.
   (b) owner's question on the 3,470 differing copies: report for the snapshot exactly: private names reached in the finished objects, from where (code, table, exception data), whether each reached body equals the exe;
   any reached and different one FIRST in the report. check_copies.py list 1 gets a `from` column and follows copies through equal copies.
+- Patch LK2_6_private_names cut (test, check_copies with used_from, chain, README): 4, 5, 6 apply in order to origin/FullDecomp. NE4 question answered: covered for all 14 (13 external, 1 file-private as __lkvar_013b8bac).
+- Patches 4, 5, 6 are on FullDecomp. Census full near 02:08 (second workers wrev-*); still: "DONE" in all five wfill logs is the sign.
+- main: state the number of "not read" uses separately and what stands behind them. FUNCLETS (finding of B): for a funclet row the census takes the first funclet with equal bytes, its names can belong to another
+  funclet (12 of 67 lines wrong). callers.tsv and private.tsv must place a funclet from the object itself (the row's own label) or list such uses separately as "funclet, name from the census".
+- Job G so far: gen_exe.py (settings, order, resources, exe.rsp) works on the small set, header equals retail; /OPT:NOREF because retail has it (SDK_NEEDS.md, debug directory). check_exe.py being written.
+- Patch LK2_7_exe cut (gen_exe, check_exe, test_exe, run_link, chain.sh exe / exetests, check_copies: reason of each not-read use, funclet rows that no table places). Small set: 8 of 8 deliberate mistakes noticed.
+- Snapshot: lanes/LK2/snap.sh -> lp1 (3 workers, nice 10), then chain.sh on out1, chain.sh tests, chain.sh exe. Start when the five wfill logs say DONE.
+- The 45 rows not found in the small exe are explained: 31 with shortened Leaf names, 14 without a census entry.
+- Patch 7 is on FullDecomp. Rulings of main: /OPT:NOREF confirmed. Report the size of the exe and how much of it is private copies (owner decides later whether unused copies go). The exe stays in the lane
+  folder, never in a git tree, and nobody runs it here. On the full snapshot explain EACH row that is not found; no class becomes "expected" without an example of each kind.
+  Snapshot: a worktree of its own at the pinned commit (lanes/LK2/root), 2 workers, nice 15 while the landing runner works.
+- SNAPSHOT started 02:09 UTC: pin bfafb86bb498fd65fd6f33f5687cabd851e6b62e in lanes/LK2/root, objects in lanes/LK2/lp1, log lanes/LK2/snap.log. Tools from wt_lk.
+- 02:11 restarted in WINEPREFIX=$S/wine/prefix2 (main: runner uses the first); log lanes/LK2/snap2.log; chainenv.sh sets prefix2 for all my jobs. The two SRC_FAIL census entries (006755a0, 0122aeb0) already carry the right names.
+- Patch LK2_8_lists (gap_words, exe_size, check_copies --sites, chain REPORT/SITES) cut, not yet reported to main. B sheet at lanes/LK2/wb.
+- 02:18: snapshot build about 5 objects/s (2 workers, nice 15, beside the landing): done about 05:15 UTC. The older tests stop on the small set because the cases they need are missing there.
+- Patch LK2_9_test_lists cut (after 8).
+- When landq.log has no running kit for 5 min: stop snap.sh + build_objs by PID, remove lp1/src, run lanes/LK2/snapn.sh 4 >> snap2.log; back to 2 when the queue runs again (main 02:20). Then lanes/LK2/full.sh runs the chain on out1. Patches 9 (tests) and 10 (uuid.lib for _IID_IPersist) cut.

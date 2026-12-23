@@ -1,0 +1,13 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+index 03a00e9..b4208eb 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -45,7 +45,7 @@ PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}
+ CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
+        --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
+ LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv" --vendor "$O/vendor" --vendor "$O/strmbase" --source libogg-1.1.1 --source libvorbis-1.0.1
+-     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
++     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib" --lib "$UUID")
+ export FABLE_VENDOR_OBJ=$O/vendor/cache
+ loose
+ if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then

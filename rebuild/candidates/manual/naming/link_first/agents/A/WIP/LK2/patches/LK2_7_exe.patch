@@ -1,0 +1,698 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index b62fe31..925cb08 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -38,6 +38,10 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `open_report.py` | what became of each open name and table, and the list of what is still open: what to do, the rows, the kit that is under way for it and who has claimed a row |
+ | `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
+ | `test_open_report.py` | the kit and claim columns on a made-up tree |
++| `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
++| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
++| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
++| `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
+ | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
+ | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
+ | `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+index 59b1f65..26372a5 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -9,6 +9,8 @@
+ #   All paths absolute. Stops at the first step that fails.
+ #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
+ #   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
++#   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
++# `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
+ # `tests` runs the test programs on an existing $OUT, one after the other.
+ set -u -o pipefail
+ mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
+@@ -45,6 +47,16 @@ LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv"
+      --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
+ export FABLE_VENDOR_OBJ=$O/vendor/cache
+ loose
++if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
++  E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
++  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
++  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"; echo "TESTS ${BAD:-OK}"; exit; fi
++  py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
++  LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
++  TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
++  py check_exe "${CE[@]}" --out "$E/check"
++  echo "CHAIN ${BAD:-OK}"; exit
++fi
+ if [ "${1:-}" = tests ]; then
+   TESTS=1; TAIL=${TAIL:-90}
+   W=${WORK:?}; mkdir -p "$W"
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+index 884c98e..0b8f688 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+@@ -5,12 +5,13 @@
+ Does a copy of a function that differs from retail run in the build? Rows bring copies of other functions along (inline copies, stand-in bodies). This reads
+ the finished objects and follows every use, for the whole link. Four lists, names, addresses and sizes only:
+   private.tsv   reached code that uses a function private to its object (gen_cut.py: the copies of a name without a home differ). `differs`: the copy lacks retail's
+-                bytes at the address the use holds, an error. `not read`: no use of it can be read, so nothing is proven either way.
++                bytes at the address the use holds, an error. `not read`: no use of it can be read, so nothing is proven either way (each one with its reason in not_read.tsv).
+                 used_from: code, exception code (funclets), exception data, table, data; a copy reached through another copy counts, too
+   callers.tsv   every use of a function in proven code (of the original objects) that is not settled. It is settled if one of these holds: its name is the row at the use's own
+                 address, moved.tsv sends it to that row, or the name is an alias of it, and the home object of the row supplies the name; the copy that the linker
+                 takes (the object's own, or for a name without a home row the one of the object that defines it) has retail's bytes there; the use is itself in a copy that the linker leaves out; a library has that function under this name. `open`: nobody
+-                defines the name, the linker reports it. None of them: `fault`, an error. The final binding of the same uses by check_link.py (wrong.tsv) is
++                defines the name, the linker reports it. None of them: `fault`, an error.
++                A funclet is placed by its object's own tables, never by a name; `not placed`: no table leads to it. The final binding of the same uses by check_link.py (wrong.tsv) is
+                 compared: a use that is settled here and wrong there is an error too
+   tables.tsv    class tables that something reaches and that are not retail's: the first slot that differs, copy against retail
+   startup.tsv   start-up functions of the objects that are none of retail's table: is the pointer cut, and does the function still lead to a private copy
+@@ -64,7 +65,7 @@ def origin(ob, k):
+ 
+ 
+ def private_uses(p):
+-    """[(object, private name, section of the copy, size of the copy, user, use address or 0, retail address or 0, equal, origin)] of a finished object, for reached sections.
++    """[(object, private name, section of the copy, size of the copy, user, use address or 0, retail address or 0, equal, origin, why it cannot be read)] of a finished object, for reached sections.
+     A copy that equals retail at the address of a use is a proven place itself: what it uses is read there"""
+     o = os.path.basename(p)[:-4]
+     ob = L.Obj(open(p, "rb").read())
+@@ -72,9 +73,11 @@ def private_uses(p):
+     live = G["seen"].get(o, ())
+     if not mine or not live:
+         return []
+-    ps = collections.defaultdict(set)                    # section -> {(offset, end, retail address)}
++    ps, off_ = collections.defaultdict(set), set()       # section -> {(offset, end, retail address)}; sections whose place is known and whose bytes differ there
+     for (sec, off), v in U.places(o, ob)[0].items():
+         ps[sec] |= {(off, x[0], x[1]) for x in v if x[4] is None}
++        off_ |= {sec for x in v if x[4] is not None}
++    copies = {s[1] for s in mine.values()}
+     lead, out, todo = leads(ob), {}, {k for k in live if 0 < k <= len(ob.secs) and not ob.secs[k - 1][0].startswith(b".debug")}
+     while todo:
+         k = todo.pop()
+@@ -84,7 +87,9 @@ def private_uses(p):
+             s, ts = mine[si], {(va + ra - off, U.target(G["pe"], ob.data(k), ra, rt, va + ra - off)) for off, end, va in ps[k] if off <= ra < end}
+             for use, t in ts or {(0, None)}:
+                 good = bool(t) and equal(ob, s, t)
+-                out[(k, ra, use)] = (o, s[0], s[1], ob.secs[s[1] - 1][3] - s[2], lead.get(k, "section %d" % k), use, t or 0, good, origin(ob, k))
++                out[(k, ra, use)] = (o, s[0], s[1], ob.secs[s[1] - 1][3] - s[2], lead.get(k, "section %d" % k), use, t or 0, good, origin(ob, k),
++                                       "" if t else "the user has other bytes than retail at its address" if k in off_ else "the user is a private copy without a proven address" if k in copies else
++                                       "the user is a copy of a function that has no row" if ob.secs[k - 1][9] & 0x20 else "nothing gives the address of the user (a table or exception data)")
+                 x = (s[2], len(ob.data(s[1])), t)
+                 if good and x not in ps[s[1]]:
+                     ps[s[1]].add(x)
+@@ -156,6 +161,12 @@ def callers(o):
+                 n[v if v[0] != "fault" else ("fault", "")] += 1
+                 if v[0] != "settled" or "leaves out" in v[1]:
+                     out.append((o, nm, kind, "%08x" % (va + ra - off), x, r) + v)
++    at = {x[1] for ps in got.values() for x in ps if x[4] is None}
++    for r in sorted(G["covers"].get(o, ())):             # funclet rows have no name of their own: the tables of their object must place them
++        if r not in G["self"]:
++            n[("funclet row", "placed by its object" if int(r, 16) in at else "not placed")] += 1
++            if int(r, 16) not in at:
++                out.append((o, "", "funclet", r, "", "", "not placed", "no table of the object leads to this funclet row, so its uses are not in this list"))
+     return n, out
+ 
+ 
+@@ -217,6 +228,11 @@ def main(argv=None):
+     for us in P.values():
+         for u in us:
+             kinds[u[8]]["equal to retail" if u[7] else "differs" if u[6] else "not read"] += 1
++    dark = [(u, k) for k, us in sorted(P.items()) for u in us if not u[6]]
++    with open(f"{a.out}/not_read.tsv", "w", encoding="utf-8") as f:
++        f.write("name\tobject\tused_by\tused_from\twhy\n")
++        f.writelines("\t".join((k[1], k[0], u[4], u[8], u[9])) + "\n" for u, k in dark)
++    print(f"   uses that cannot be read {len(dark)}: " + (", ".join(f"{x} {y}" for x, y in collections.Counter(u[9] for u, _ in dark).most_common()) or "none"))
+     print(f"   names {len({k[1] for k in P})} of {len(G['private'])} private names; uses from " + "; ".join(f"{k} {sum(c.values())} (" + ", ".join(f"{x} {y}" for x, y in c.most_common()) + ")" for k, c in sorted(kinds.items())))
+     # 2. callers
+     n, out = collections.Counter(), []
+@@ -237,7 +253,9 @@ def main(argv=None):
+             f.write("\t".join((q[0], q[1], q[3], q[2], q[5], q[7], "against", "settled here, wrong in the finished link", q[6])) + "\n")
+     faults = [x for x in out if x[6] == "fault"]
+     errors += len(faults) + len(against)
+-    print(f"2. uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
++    thin = {k[1]: n.pop(k) for k in list(n) if k[0] == "funclet row"}
++    print("2. rows without a name of their own (funclets): " + (", ".join(f"{x} {y}" for x, y in thin.items()) or "none"))
++    print(f"   uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
+           f"; faults {len(faults)}, of them wrong in the finished link {sum((x[0], x[3]) in wrong for x in faults)}; settled here and wrong there {len(against)}")
+     # 3. class tables
+     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py
+new file mode 100644
+index 0000000..f81de49
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_exe.py
+@@ -0,0 +1,238 @@
++#!/usr/bin/env python3
++"""check_exe.py --built build.exe --map build.map --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs_sorted.txt of
++             gen_exe.py> --out <folder> [--partial] [--jobs N]
++The linked exe against retail, read from the two files. Nothing of the link's play (check_link.py) is used, only the linker's map and the retail address of each proven place:
++  header      machine, base, alignments, versions, subsystem, stack, heap, no relocations; the entry point is the row at retail's entry
++  resources   type, name, language and bytes of each
++  imports     nothing that retail does not import (an error); what retail imports and the build does not (listed)
++  start-up    the table holds retail's functions in retail's order: exactly one pointer each, no other
++  rows        every landed row with an object stands in the exe, with retail's bytes outside its relocations
++  uses        each relocation of every proven place, where it leads in the exe and in retail: a function must be the row at retail's address, or a copy that is proven to be that function (bytes here, its uses in this list); any other address of retail must
++              always be the same address of the build (texts and constants of the compiler may be several times there, with the same content)
++  values      the word at each data address that code uses: equal to retail's, or an address in both, or zero in both
++Lists in --out: rows.tsv, uses.tsv, values.tsv (names and addresses only). --partial: an exe of some objects, for tests: missing rows, imports and pointers are counted, no error.
++Exit 1 on an error."""
++import argparse
++import collections
++import multiprocessing as mp
++import os
++import re
++import struct
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import gen_exe as X
++import gen_vars as V
++import lkcommon as L
++import uses as U
++
++G = U.G
++
++
++def read_map(path):
++    """({(name, object): address or None if it stands there twice}, the entry point)"""
++    at, entry, base = {}, None, {}
++    for l in open(path, encoding="latin-1"):
++        q = l.split()
++        if len(q) >= 4 and re.fullmatch(r"[0-9a-f]{4}:[0-9a-f]{8}", q[0]) and re.fullmatch(r"[0-9a-f]{8}", q[2]):
++            k, v = (q[1], re.sub(r"\.obj$", "", q[-1].split(":")[-1].lower())), int(q[2], 16)
++            at[k] = v if at.get(k, v) == v else None
++            base[q[0][:4]] = v - int(q[0][5:], 16)
++        elif l.startswith(" entry point at"):
++            entry = q[-1]
++    return at, base[entry[:4]] + int(entry[5:], 16) if entry and entry[:4] in base else None
++
++
++def raw(pe, va, rt):
++    """the address a relocated field of an image leads to"""
++    w = pe.u32(va)
++    return None if w is None else (va + 4 + w) & 0xFFFFFFFF if rt == 0x14 else w
++
++
++def literal(n):
++    """0, or for a constant that the compiler makes its length in bytes; -1 for a text, which ends with a zero"""
++    m = re.match(r"__(?:real|xmm|mask)@@?([0-9a-f]+)$", n)
++    return len(m.group(1)) // 2 if m else -1 if n.startswith("??_C@") else 0
++
++
++def width(pe, t, us):
++    """how many bytes the uses of an address prove to belong together: at most a word for a variable"""
++    k = {u[3] for u in us}
++    if k == {-1}:
++        text, step = pe.read(t, 4096), 2 if "@_1" in us[0][4] else 1
++        return next((i + step for i in range(0, len(text) - step + 1, step) if not any(text[i:i + step])), step)
++    return max(k) if min(k) > 0 else 1 if t & 1 else 2 if t & 2 else 4
++
++
++def follow(p):
++    """(object, [(row, address in the build, bytes equal)], [(retail address, build address, retail's place, function there, length of a compiler's literal, name)],
++    {(retail address, build address)} of all code with retail's bytes)"""
++    o = os.path.basename(p)[:-4]
++    ob, new, old = L.Obj(open(p, "rb").read()), G["new"], G["pe"]
++    base = {}
++    for s in ob.syms.values():                           # where its sections stand in the build
++        if s[1] > 0 and s[3] in (2, 3) and G["at"].get((s[0], o.lower())) is not None:
++            base.setdefault(s[1], G["at"][(s[0], o.lower())] - s[2])
++    got, rel = U.places(o, ob)
++    rows, uses, done, code = {}, [], set(), set()
++    for (sec, off), ps in got.items():
++        if sec not in base:
++            continue
++        for end, va, kind, nm, bad in ps:
++            if bad is not None:
++                continue
++            here, busy = base[sec] + off, set()
++            for ra, si, rt in rel[sec]:
++                if off <= ra < end and rt in (6, 0x14):
++                    busy |= set(range(ra - off, ra - off + 4))
++                    if (sec, ra, va) not in done:
++                        done.add((sec, ra, va))
++                        n = ob.weak.get(si, ob.syms[si][0])
++                        uses.append((raw(old, va + ra - off, rt), raw(new, here + ra - off, rt), va + ra - off, nm, literal(n), n))
++            a, b = new.read(here, end - off), old.read(va, end - off)
++            r = "%08x" % va
++            if ob.secs[sec - 1][9] & 0x20 and len(a) == len(b) and all(x == y or i in busy for i, (x, y) in enumerate(zip(a, b))):
++                code.add((va, here))
++            if r in G["covers"].get(o, ()):
++                while a and len(a) > 1 and a[-1] in (0xCC, 0x90) and a[-1] != b[-1]:           # padding behind the function
++                    a, b = a[:-1], b[:-1]
++                ok = len(a) == len(b) and all(x == y or i in busy for i, (x, y) in enumerate(zip(a, b)))
++                rows[r] = here, ok and rows.get(r, (0, True))[1]
++    return o, [(r, *x) for r, x in rows.items()], uses, code
++
++
++def word(pe, va):
++    """the word at an address: what the file has, zero behind it"""
++    b = pe.read(va, 4)
++    return struct.unpack("<I", b + b"\0" * (4 - len(b)))[0]
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    for x in ("built", "map", "exe", "root", "rows", "self", "objdir", "objs", "out"):
++        ap.add_argument("--" + x, required=True)
++    ap.add_argument("--partial", action="store_true")
++    ap.add_argument("--jobs", type=int, default=2)
++    a = ap.parse_args(argv)
++    os.makedirs(a.out, exist_ok=True)
++    U.setup(a.objdir, a.rows, a.self, a.exe, None)
++    old, new, errors = G["pe"], L.PE(a.built), []
++    G["new"] = new
++    G["at"], entry = read_map(a.map)
++    name = collections.defaultdict(set)
++    for k, v in G["at"].items():
++        if v is not None:
++            name[v].add(k)
++    paths = [p for p in open(a.objs).read().split()]
++    # header
++    h, k = X.header(a.exe), X.header(a.built)
++    errors += [f"header: {f} is {k[f]}, retail has {h[f]}" for f in h if f != "entry" and h[f] != k[f]]
++    # rows and uses
++    place, uses, bad, proven = {}, [], set(), set()
++    with mp.get_context("fork").Pool(a.jobs) as p:
++        for o, rs, us, code in p.imap(follow, [p for p in paths if os.path.basename(p) not in ("vft.obj", "data.obj")], chunksize=100):
++            for r, va, ok in rs:
++                place[int(r, 16)] = va
++                if not ok:
++                    bad.add(r)
++                    errors.append(f"row {r} in {o}: other bytes than retail")
++            uses += [(o,) + u for u in us]
++            proven |= code
++    want = {int(r, 16) for rs in G["covers"].values() for r in rs}
++    lost = sorted(want - set(place))
++    if lost and not a.partial:
++        errors += [f"row {t:08x} is not in the exe, or not found" for t in lost]
++    with open(f"{a.out}/rows.tsv", "w", encoding="utf-8") as f:
++        f.write("row\tbuild_address\tresult\n")
++        f.writelines(f"{t:08x}\t{place.get(t, 0):08x}\t{'missing' if t not in place else 'other bytes' if '%08x' % t in bad else 'equal'}\n" for t in sorted(want))
++    e, start = old.base + h["entry"], new.base + k["entry"]
++    if entry != start:
++        errors.append(f"entry point {start:08x}: the linker's map says {entry or 0:08x}")
++    if place.get(e) != start:
++        errors.append(f"entry point {start:08x}: not the row {e:08x}")
++    print(f"header {len(h) - 1} fields, different {sum(h[f] != k[f] for f in h if f != 'entry')}; the entry point is row {e:08x}: {'yes' if place.get(e) == start else 'no'}")
++    # resources, imports
++    r, s = X.resources(old), X.resources(new)
++    if r != s:
++        errors.insert(0, f"resources: {len(set(r) - set(s))} of retail missing or changed, {len(set(s) - set(r))} others")
++    slots = lambda pe: {(d.lower(), n) for d, n in pe.iat.values()}
++    more, less = slots(new) - slots(old), slots(old) - slots(new)
++    errors += [f"import that retail does not have: {d} {n}" for d, n in sorted(more, key=str)]
++    print(f"resources {len(s)} of {len(r)}; imports {len(slots(new))} from {len(new.imports)} DLLs, retail {len(slots(old))} from {len(old.imports)}; not in retail {len(more)}, not in the build {len(less)}")
++    # start-up
++    table, back = V.startup(old), {v: t for t, v in place.items()}
++    mine = V.startup(new)
++    cookie = {v for v, ks in name.items() if any("security_init_cookie" in n for n, _ in ks)}
++    said = [back.get(v, table[0] if v in cookie else None) for v in mine]
++    errors += [f"start-up pointer to {v:08x} ({' '.join(sorted(n + ' in ' + o for n, o in name[v]))[:80]}): none of retail's" for v, t in zip(mine, said) if t not in set(table)]
++    seq = [table.index(t) for t in said if t in set(table)]
++    x = next((x for x in zip(seq, seq[1:]) if x[1] <= x[0]), None)
++    if x:
++        errors.append(f"start-up order: {table[x[1]]:08x} comes after {table[x[0]]:08x}")
++    if len(set(seq)) < len(table) and not a.partial:
++        errors.append(f"start-up functions missing: {len(table) - len(set(seq))}, first {next(t for i, t in enumerate(table) if i not in set(seq)):08x}")
++    print(f"start-up pointers {len(mine)}, retail {len(table)}; in retail's order: {'no' if x else 'yes'}")
++    # uses
++    n, to, lines = collections.Counter(), collections.defaultdict(dict), []
++    hole = {new.base, 0}                                 # what /FORCE leaves of a name that nobody defines
++    for o, t, x, use, fn, lit, nm in uses:
++        if t is None or old.region(t) is None:
++            n["not an address in retail"] += 1
++        elif x in hole or new.region(x) is None:
++            n["open"] += 1
++        elif t in want:
++            good = place.get(t) == x
++            copy = not good and (t, x) in proven          # e.g. a destructor that the compiler writes beside a constructor; its own uses are followed, too
++            good |= copy
++            n["row, a copy with retail's bytes" if copy else "row, right" if good else "row, wrong"] += 1
++            if not good:
++                lines.append((o, fn, use, "row", t, x))
++        else:
++            to[t].setdefault(x, []).append((o, fn, use, lit, nm))
++    if n["open"] and not a.partial:
++        errors.append(f"uses of names that nobody defines: {n['open']}")
++    for t, xs in to.items():
++        if len(xs) == 1:
++            n["other address, always the same"] += sum(map(len, xs.values()))
++            continue
++        for x, us in xs.items():
++            size = width(old, t, us)
++            same = all(u[3] for u in us) and new.read(x, size) == old.read(t, size)
++            n["literal, same content" if same else "other address, differs"] += len(us)
++            if not same:
++                lines += [(o, fn, use, "several addresses", t, x) for o, fn, use, _, _ in us]
++    say = lambda x: " ".join(sorted(m for m, _ in name[x]))[:100]
++    errors += [f"{o} {fn[:60]} at {use:08x}: retail leads to {t:08x}, the build to {x:08x} {say(x)}" for o, fn, use, _, t, x in lines]
++    with open(f"{a.out}/uses.tsv", "w", encoding="utf-8") as f:
++        f.write("object\tfunction\tuse\tkind\tretail_address\tbuild_address\tbuild_names\n")
++        f.writelines(f"{o}\t{fn}\t{use:08x}\t{kind}\t{t:08x}\t{x:08x}\t{say(x)}\n" for o, fn, use, kind, t, x in sorted(lines))
++    print(f"uses {sum(n.values())}: " + ", ".join(f"{k} {v}" for k, v in n.most_common()))
++    # values
++    c, lines = collections.Counter(), []
++    for t, xs in sorted(to.items()):
++        for x in xs:
++            if old.region(t) == ".text" or new.region(x) == ".text":
++                c["code"] += 1
++                continue
++            w = width(old, t, xs[x])                     # not the neighbour's bytes
++            p, q = (word(old, t), word(new, x)) if w == 4 else ((old.read(t, w) + bytes(w))[:w], (new.read(x, w) + bytes(w))[:w])
++            r = "import" if t in old.iat else "equal" if p == q else "differs" if w != 4 else "open slot" if old.region(p) and q in hole else "address in both" if old.region(p) and new.region(q) else "differs"
++            if r == "import" and old.iat[t] != new.iat.get(x):
++                r = "differs"
++            c[r] += 1
++            if r == "differs":
++                lines.append((t, x, say(x)))
++    if c["open slot"] and not a.partial:
++        errors.append(f"words that hold the address of a name that nobody defines: {c['open slot']}")
++    errors += [f"value at {t:08x} (build {x:08x} {m}): another word than retail" for t, x, m in lines]
++    with open(f"{a.out}/values.tsv", "w", encoding="utf-8") as f:
++        f.write("retail_address\tbuild_address\tbuild_names\n")
++        f.writelines(f"{t:08x}\t{x:08x}\t{m}\n" for t, x, m in lines)
++    print(f"rows {len(place)} of {len(want)} in the exe, other bytes {len(bad)}; words at data addresses: " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
++    for e in errors[:15]:
++        print("  error:", e)
++    print(f"EXE {'FAILED: ' + str(len(errors)) + ' errors' if errors else 'OK'}")
++    return bool(errors)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py
+new file mode 100644
+index 0000000..7e308f8
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/gen_exe.py
+@@ -0,0 +1,169 @@
++#!/usr/bin/env python3
++"""gen_exe.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt of gen_reach.py> --alias <alias.rsp of
++           gen_data.py> --libs <imports.rsp of gen_implibs.py> [--lib <.lib> ...] [--loose <vendor .obj> ...] --out <folder outside every git tree> [--jobs N]
++What the link of the exe needs beside the objects. Writes to --out only, and refuses a folder inside a git tree, because retail.res comes from the exe:
++  objs_sorted.txt  the objects of --objs, those with a start-up pointer in the order of retail's table (.CRT$XCU: the linker keeps the order of the objects). Only
++                   the objects with a pointer change places among themselves, so every other first definition stays; check_link.py must run on this list again
++  order.tsv        place in retail's table, function, object, moved or not; pointers of retail that no object has
++  retail.res       every resource of the exe (type, name, language, bytes), as a resource compiler writes it
++  settings.rsp     the linker settings, read from the exe's header: base, alignments, subsystem and version, stack, heap, no relocations, entry point. /OPT:NOREF as in retail (a debug directory and functions that nothing calls): every landed row is in the exe
++  exe.rsp          the whole command line for link.exe: settings, objects, vendor objects, aliases, libraries, resources, map and output
++Exit 1 if a start-up pointer is twice or not retail's, or an object has two."""
++import argparse
++import multiprocessing as mp
++import os
++import struct
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import gen_vars as V
++import lkcommon as L
++import uses as U
++
++G = U.G
++SUBSYSTEM = {2: "WINDOWS", 3: "CONSOLE"}
++
++
++def header(path):
++    """the fields of a PE header that the linker settings decide"""
++    b = open(path, "rb").read(0x1000)
++    pe = struct.unpack_from("<I", b, 0x3C)[0]
++    o = pe + 24
++    char = struct.unpack_from("<H", b, pe + 22)[0]
++    f = dict(machine=struct.unpack_from("<H", b, pe + 4)[0], relocations_stripped=char & 1, dll=char >> 13 & 1, large_address=char >> 5 & 1, linker="%d.%d" % (b[o + 2], b[o + 3]))
++    f["entry"] = struct.unpack_from("<I", b, o + 16)[0]
++    f["base"], f["section_alignment"], f["file_alignment"] = struct.unpack_from("<3I", b, o + 28)
++    f["os_version"], f["subsystem_version"] = ("%d.%d" % struct.unpack_from("<2H", b, o + x) for x in (40, 48))
++    f["subsystem"], f["dll_characteristics"] = struct.unpack_from("<2H", b, o + 68)
++    f["stack_reserve"], f["stack_commit"], f["heap_reserve"], f["heap_commit"] = struct.unpack_from("<4I", b, o + 72)
++    return f
++
++
++def settings(h, entry):
++    v = ["/NOLOGO", "/INCREMENTAL:NO", "/NODEFAULTLIB", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO", "/BASE:0x%x" % h["base"], "/ALIGN:0x%x" % h["section_alignment"], "/FILEALIGN:0x%x" % h["file_alignment"],
++         "/SUBSYSTEM:%s,%s" % (SUBSYSTEM[h["subsystem"]], h["subsystem_version"]), "/STACK:0x%x,0x%x" % (h["stack_reserve"], h["stack_commit"]),
++         "/HEAP:0x%x,0x%x" % (h["heap_reserve"], h["heap_commit"]), "/ENTRY:" + entry]
++    return v + ["/FIXED"] * h["relocations_stripped"]
++
++
++def resources(pe):
++    """[(type, name, language, code page, bytes)], type and name are numbers or texts"""
++    base, out = pe.dirs[2][0] + pe.base, []
++
++    def walk(o, path):
++        n = sum(struct.unpack("<HH", pe.read(base + o + 12, 4)))
++        for k in range(n):
++            a, b = struct.unpack("<II", pe.read(base + o + 16 + 8 * k, 8))
++            if a >> 31:
++                q = base + (a & 0x7FFFFFFF)
++                a = pe.read(q + 2, 2 * struct.unpack("<H", pe.read(q, 2))[0]).decode("utf-16le")
++            if b >> 31:
++                walk(b & 0x7FFFFFFF, path + (a,))
++            else:
++                rva, size, page, _ = struct.unpack("<IIII", pe.read(base + b, 16))
++                d = pe.read(rva + pe.base, size)
++                if len(d) != size:
++                    raise SystemExit("a resource reaches past the file")
++                out.append(path + (a, page, d))
++    if pe.dirs[2][0]:
++        walk(0, ())
++    return out
++
++
++def res_file(items):
++    """the resources as a .res file of a 32-bit resource compiler"""
++    def ident(x):
++        return struct.pack("<HH", 0xFFFF, x) if isinstance(x, int) else x.encode("utf-16le") + b"\0\0"
++    pad = lambda b: b + bytes(-len(b) % 4)
++    out = struct.pack("<II", 0, 32) + ident(0) + ident(0) + bytes(16)
++    for ty, name, lang, _, d in items:
++        ids = pad(ident(ty) + ident(name))
++        out += struct.pack("<II", len(d), 24 + len(ids)) + ids + struct.pack("<IHHII", 0, 0x1030, lang, 0, 0) + pad(d)
++    return out
++
++
++def scan(p):
++    o = os.path.basename(p)[:-4]
++    ob = L.Obj(open(p, "rb").read())
++    if not any(V.secname(ob, k).startswith(".CRT$XC") for k in range(1, len(ob.secs) + 1)):
++        return o, []
++    old = f'{G["objdir"]}/{o}.obj'                       # the row's place is known from the object as it was compiled
++    return o, [(f, t) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])] if os.path.exists(old) else []
++
++
++def order(paths, table, jobs):
++    """(sorted paths, lines for order.tsv, errors)"""
++    at, lines, errors = {t: i for i, t in enumerate(table)}, [], []
++    with mp.get_context("fork").Pool(jobs) as p:
++        have = {o: ps for o, ps in p.imap(scan, paths, chunksize=200) if ps}
++    seen = {}
++    for o, ps in have.items():
++        if len(ps) > 1:
++            errors.append(f"{o} has {len(ps)} start-up pointers")
++        for f, t in ps:
++            if t not in at:
++                errors.append(f"{o}: {f} is not in retail's table")
++            elif t in seen:
++                errors.append(f"{t:08x} is started twice: {seen[t]} and {o}")
++            seen[t] = o
++    places = [i for i, p in enumerate(paths) if os.path.basename(p)[:-4] in have]
++    first = lambda p: min((at.get(t, 1 << 30) for _, t in have[os.path.basename(p)[:-4]]), default=0)
++    moved = sorted((paths[i] for i in places), key=first)
++    out = list(paths)
++    for i, p in zip(places, moved):
++        out[i] = p
++    changed = {os.path.basename(p) for i, p in enumerate(out) if p != paths[i]}
++    for i, t in enumerate(table):
++        o = seen.get(t, "")
++        lines.append((str(i), "%08x" % t, G["self"].get("%08x" % t, ""), o or "no object has it", "moved" if o + ".obj" in changed else ""))
++    return out, lines, errors
++
++
++def outside_git(d):
++    d = os.path.realpath(d)
++    while True:
++        if os.path.exists(d + "/.git"):
++            return False
++        if os.path.dirname(d) == d:
++            return True
++        d = os.path.dirname(d)
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "libs", "out"):
++        ap.add_argument("--" + x, required=True)
++    ap.add_argument("--lib", action="append", default=[])
++    ap.add_argument("--loose", action="append", default=[])
++    ap.add_argument("--jobs", type=int, default=2)
++    a = ap.parse_args()
++    if not outside_git(a.out):
++        sys.exit("refused: --out lies in a git tree, and retail.res comes from the exe")
++    os.makedirs(a.out, exist_ok=True)
++    U.setup(a.objdir, a.rows, a.self, a.exe, None)
++    pe, h = G["pe"], header(a.exe)
++    paths, lines, errors = order(open(a.objs).read().split(), V.startup(pe), a.jobs)
++    open(f"{a.out}/objs_sorted.txt", "w").write("".join(p + "\n" for p in paths))
++    with open(f"{a.out}/order.tsv", "w", encoding="utf-8") as f:
++        f.write("place\tfunction\tname\tobject\tmoved\n" + "".join("\t".join(x) + "\n" for x in lines))
++    items = resources(pe)
++    open(f"{a.out}/retail.res", "wb").write(res_file(items))
++    entry = G["self"].get("%08x" % (h["base"] + h["entry"]), "")
++    if not entry.startswith("_"):
++        sys.exit(f"the entry point {h['base'] + h['entry']:08x} has no C name: {entry}")
++    st = settings(h, entry[1:])
++    open(f"{a.out}/settings.rsp", "w").write("".join(x + "\n" for x in st))
++    win = lambda p: "Z:" + os.path.abspath(p).replace("/", "\\") if os.name != "nt" else os.path.abspath(p)
++    q = lambda p: f'"{win(p)}"\n'
++    with open(f"{a.out}/exe.rsp", "w") as f:
++        f.write("".join(x + "\n" for x in st) + '/MAP:' + q(f"{a.out}/build.map") + "/OUT:" + q(f"{a.out}/build.exe"))
++        f.write("".join(map(q, paths + a.loose)) + open(a.alias).read() + "".join(map(q, open(a.libs).read().split("\n")[:-1] + a.lib)) + q(f"{a.out}/retail.res"))
++    print(f"start-up table {len(lines)}: with an object {sum(x[3] != 'no object has it' for x in lines)}, objects that changed places {sum(bool(x[4]) for x in lines)}, errors {len(errors)}")
++    print(f"resources {len(items)}: " + ", ".join(f"{x[0]}/{x[1]} {len(x[4])}" for x in items))
++    print("settings: " + " ".join(st))
++    for e in errors[:10]:
++        print("  error:", e)
++    return bool(errors)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py
+new file mode 100644
+index 0000000..0eb8aba
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/run_link.py
+@@ -0,0 +1,33 @@
++#!/usr/bin/env python3
++"""run_link.py <link.exe> <response file> <log> [link options ...]
++Runs link.exe on a response file and says where the time goes: the linker's own phase messages (/VERBOSE:LIB) with the seconds since the start, its CPU time and its
++largest memory. The whole output goes to the log. Returns the linker's code."""
++import collections
++import os
++import re
++import resource
++import subprocess
++import sys
++import time
++
++link, rsp, log, more = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
++wine = [os.environ.get("FABLE_WINE", "wine")] if os.name != "nt" else []
++win = lambda p: "Z:" + os.path.abspath(p).replace("/", "\\") if wine else os.path.abspath(p)
++env = {k: v for k, v in os.environ.items() if k not in ("LINK", "CL")}
++t0, last, codes = time.time(), None, collections.Counter()
++p = subprocess.Popen(wine + [link, "@" + win(rsp), "/VERBOSE:LIB"] + more, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
++with open(log, "wb") as f:
++    for l in p.stdout:
++        f.write(l)
++        s = l.decode("latin-1").strip()
++        for c in re.findall(r"\bLNK\d{4}\b", s[:4000])[:1]:
++            codes[c] += 1
++        kind = "Searching" if s.startswith("Searching") else s if re.match(r"(Starting|Finished|Done|Invoking|Pass|Generat|Creating)", s) else None
++        if kind and kind != last:
++            print(f"{time.time() - t0:8.0f} s  {s[:120]}", flush=True)
++            last = kind
++rc = p.wait()
++u = resource.getrusage(resource.RUSAGE_CHILDREN)
++print(f"{time.time() - t0:8.0f} s  end, rc {rc}; CPU {u.ru_utime:.0f} s in the program, {u.ru_stime:.0f} s in the system; largest process {u.ru_maxrss >> 10} MB; messages " +
++      (", ".join(f"{k} {v}" for k, v in sorted(codes.items())) or "none"))
++sys.exit(rc)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py
+new file mode 100644
+index 0000000..c1140d5
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_exe.py
+@@ -0,0 +1,100 @@
++#!/usr/bin/env python3
++"""test_exe.py --work <folder outside every git tree> <the arguments of check_exe.py without --out>
++Deliberate mistakes in copies of the linked exe: each must give an error of its own kind that the exe as it is does not give. A header field, the entry point, a
++byte of a resource, the start-up pointers exchanged, one of them doubled, a byte of a row, a call that ends at another function, a constant."""
++import os
++import re
++import struct
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import check_exe as C
++import gen_exe as X
++import gen_vars as V
++import lkcommon as L
++
++argv = sys.argv[1:]
++i = argv.index("--work")
++work = argv[i + 1]
++argv = argv[:i] + argv[i + 2:]
++if not X.outside_git(work):
++    sys.exit("refused: --work lies in a git tree")
++os.makedirs(work, exist_ok=True)
++val = lambda k: argv[argv.index(k) + 1]
++base, fails = open(val("--built"), "rb").read(), 0
++
++
++def errors(b=None):
++    a = list(argv)
++    if b is not None:
++        open(work + "/changed.exe", "wb").write(b)
++        a[a.index("--built") + 1] = work + "/changed.exe"
++    found = []
++    C.print = lambda *x: found.append(" ".join(map(str, x)))
++    try:
++        C.main(a + ["--out", work + "/check"])
++    finally:
++        del C.print
++    n = int(re.search(r"(\d+) errors", found[-1]).group(1)) if "errors" in found[-1] else 0
++    lists = {f: set(open(f"{work}/check/{f}.tsv", encoding="utf-8").read().splitlines()) for f in ("rows", "uses", "values")}
++    return n, [x[9:] for x in found if x.startswith("  error:")], lists, found
++
++
++def patch(va, b):
++    o = pe.off(va)
++    return base[:o] + b + base[o + len(b):]
++
++
++def tell(what, b, hit):
++    global fails
++    n, es, ls, found = errors(b)
++    good = n > n0 and hit(es, ls, found)
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what + f": errors {n0} -> {n}")
++
++
++pe = L.PE(val("--built"))
++n0, e0, l0, f0 = errors()
++print(f"the exe as it is: {n0} errors")
++new = lambda ls, k: [x for x in ls[k] - l0[k]]
++at = struct.unpack_from("<I", base, 0x3C)[0] + 24
++head = lambda o, f, v: base[:at + o] + struct.pack(f, v) + base[at + o + struct.calcsize(f):]
++first = lambda text: lambda es, ls, found: any(x.startswith(text) for x in es)
++tell("the stack reserve doubled", head(72, "<I", 0x200000), first("header: stack_reserve"))
++tell("the entry point four bytes further", head(16, "<I", struct.unpack_from("<I", base, at + 16)[0] + 4), lambda es, ls, found: any("map says" in x for x in es))
++r = X.resources(pe)
++d = max(r, key=lambda x: len(x[4]))[4]
++k = base.index(d)
++tell("a byte of a resource", base[:k + 5] + bytes([base[k + 5] ^ 1]) + base[k + 6:], first("resources: 1 of retail"))
++t = next(s for s in pe.secs if s[0] == ".data")[1]
++ps = V.startup(pe)
++where = [a for a in range(t, t + 4 * len(ps) + 64, 4) if pe.u32(a) in ps]
++a, b = where[1:3]
++two = bytearray(base)
++two[pe.off(a):pe.off(a) + 4], two[pe.off(b):pe.off(b) + 4] = base[pe.off(b):pe.off(b) + 4], base[pe.off(a):pe.off(a) + 4]
++tell("two start-up pointers exchanged", bytes(two), lambda es, ls, found: any("order: no" in x for x in found))
++tell("a start-up pointer doubled", patch(a, struct.pack("<I", pe.u32(b))), lambda es, ls, found: any("order: no" in x for x in found))
++G = C.G                                                  # the next places come from what the check has read
++paths = [p for p in open(val("--objs")).read().split() if os.path.basename(p) not in ("vft.obj", "data.obj")]
++G["new"] = pe
++row = call = const = None
++for p in paths:
++    o, rs, us, code = C.follow(p)
++    ok = [x for x in rs if x[2]]
++    row = row or next((x for x in ok if pe.read(x[1], 1) == b"\x55" or pe.read(x[1], 1) == b"\x56"), None)
++    for t_, x, use, fn, lit, nm in us:
++        if t_ and pe.region(x or 0) and x != pe.base:
++            home = next((r for r in rs if int(r[0], 16) <= use), None)
++            if not call and any(int(r[0], 16) == t_ for r in rs):
++                call = (o, t_, x, use, [h for v, h in code if v <= use], [v for v, h in code if v <= use])
++            if not const and lit == 4 and pe.read(x, 4) == G["pe"].read(t_, 4):
++                const = t_, x
++    if row and call and const:
++        break
++tell(f"the first byte of row {row[0]}", patch(row[1], b"\x90"), lambda es, ls, found: any("other bytes" in x for x in new(ls, "rows")))
++v = max(call[5])
++field = call[4][call[5].index(v)] + call[3] - v
++tell(f"the use at {call[3]:08x} four bytes further", patch(field, struct.pack("<I", (pe.u32(field) + 4) & 0xFFFFFFFF)), lambda es, ls, found: any("%08x" % call[3] in x for x in new(ls, "uses")))
++tell(f"the constant for {const[0]:08x}", patch(const[1], bytes([pe.read(const[1], 1)[0] ^ 1])), lambda es, ls, found: any("%08x" % const[0] in x for x in new(ls, "values")))
++os.remove(work + "/changed.exe")
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))

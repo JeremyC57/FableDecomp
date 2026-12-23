@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099eae0	GEN	callee	new	hand	??1CCharString@@QAE@XZ	01229480,01229e20,0122a460	
+00c62e60	GEN	self	new	hand	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	00c62e60	
+012164c0	GEN	self	new	hand	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	012164c0	
+01229480	GEN	self	new	hand	_$E2	01229480	
+01229e20	GEN	self	new	hand	_$E2	01229e20	
+0122a460	GEN	self	new	hand	_$E2	0122a460	
+0139ca38	GEN	callee	new	hand	?g_RASlaveCallback@@3VPKRASlaveCallback@@A	00c4c8b0,00c4cab0	
+013bab40	GEN	callee	new	hand	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	01229480	
+013baeb0	GEN	callee	new	hand	?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	01229e20	
