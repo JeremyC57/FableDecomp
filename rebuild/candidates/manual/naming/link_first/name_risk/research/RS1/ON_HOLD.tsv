@@ -1,6 +1,6 @@
 row	group	reason	file	state
-00854500	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp	on hold: behaviour of the copies not compared
-00854540	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_scalardeletingdestructor_00854540.cpp	on hold: behaviour of the copies not compared
+00854500	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp	free since 2026-12-23 (RS4: all differing copies behave the same; editor ED3)
+00854540	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_scalardeletingdestructor_00854540.cpp	free since 2026-12-23 (RS4: all differing copies behave the same; editor ED3)
 00cdfb00	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_Main_00cdfb00.cpp	free since 2026-12-23 (gate reads two emitters)
 00ce0600	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ce/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Main_00ce0600.cpp	free since 2026-12-23 (gate reads two emitters)
 00cfc990	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_Main_00cfc990.cpp	free since 2026-12-23 (gate reads two emitters)
