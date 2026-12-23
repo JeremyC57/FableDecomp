@@ -1,0 +1,26 @@
+row	editor	lists	plan_of_C_with_a_proven_patch
+00cdbd00	calls	RS5	C2
+00d167c0	calls	RS6:G024	C2
+00d16bb0	calls	RS6:G024	C2
+00dfde30	calls	RS6:G023	C2
+00ea5130	calls	RS5	C2
+00ecca10	calls	RS5	C2
+00485400	copies	RS3 RS4	C3
+0050b420	copies	RS4	C3
+00800b90	tables	RS2	C3
+0094bb20	copies	RS3	C3
+009825f0	calls	RS6:G033	C3
+00aed2f0	calls	PTRREF	C4
+00b94d30	calls	PTRREF	C4
+004189c2	calls	RS6:G013	C7
+0044f71b	copies	RS3	C7
+0044f753	copies	RS3	C7
+0044f98d	copies	RS3	C7
+0044feeb	copies	RS3	C7
+004d959d	tables	RS2	C7
+008110a0	calls	RS3 RS5	C7
+0084ae00	calls	RS3 RS5	C7
+00883180	calls	RS3 RS5	C7
+009e7f00	calls	PTRREF	C7
+009f1650	calls	PTRREF	C7
+00a399e0	calls	RS6:G022	C7

@@ -51,3 +51,6 @@ Research folder: `rebuild/candidates/manual/naming/link_first/name_risk/research
   finished work folders, below 4500 stop and tell main. No new worktrees.
 - Never `wineserver -k`, never a bare `pkill`. Stop only your own processes, by PID. Jobs over 25 minutes: `nohup setsid ... > log 2>&1 < /dev/null &` and poll. Never edit a running script. The same call failing twice with the same arguments: stop, write it down.
 - Report in plain, short sentences. Say what is not done or not checked. For a ruling: one paragraph with options and your recommendation; go on with something else meanwhile.
+
+## Added 15:55
+- 25 of your rows were planned by account C too, with proven patches: `research/editors/FROM_C.tsv` (row, editor, lists, plan) and `agents/C/plans/<plan>/`. Compare them when you reach such a row and carry both findings in one edit.
