@@ -24,6 +24,10 @@ inline float __stdcall WrapAngle(float angle)   // 0x00C0B4C0
     return angle;
 }
 #endif
+#ifdef FABLE_RETAIL_CRAMPEDPARAM_GETVALUE_WRAPPED
+static const float kPi = 3.14159265f;           // 0x0128F604
+static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
+#endif
 #ifdef FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME
 class CCodaFrame;                               // libpk/CCodaFrameStreamer.h
 #endif
@@ -55,6 +59,21 @@ struct CRampedParam {                           // 0x34-byte ramped audio parame
     float GetValue() const { return m_bAngle ? WrapAngle(m_value) : m_value; }       // out of line 0x00C0B730
     float GetTarget() const { return m_bAngle ? WrapAngle(m_target) : m_target; }    // out of line 0x00C0B770
 #endif
+#ifdef FABLE_RETAIL_CRAMPEDPARAM_GETVALUE_WRAPPED
+    // Opt-in (row 0x00C25EA0), instead of FABLE_RETAIL_CRAMPEDPARAM_GETVALUE: GetValue with the angle wrap written in it. Both spellings compile to retail's
+    // out-of-line copy 0x00C0B730; this one leaves no copy of WrapAngle, which would meet the strong row 0x00C0B4C0 in a link.
+    float GetValue() const
+    {
+        float value = m_value;
+        if (m_bAngle) {
+            if (value >= kPi)
+                value -= 6.28318531f;
+            else if (value < kMinusPi)
+                value += 6.28318531f;
+        }
+        return value;
+    }
+#endif
 #ifdef FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME
     // Nested opt-in (p25N, row 0x00C3A7D0): the ramp step the landed callers bind (?Update@CRampedParam@@QAEXM@Z: CFader::Update
     // 0x00C25F40, CAmbientCube::UpdateLevel 0x00C45980) and this row. Declarations only.
@@ -82,6 +101,9 @@ struct CFader {
     void Update();                              // 0x00C25F40
     bool IsTailOver();                          // 0x00C25DE0
     void FadeIn();                              // 0x00C25E00
+#endif
+#ifdef FABLE_RETAIL_CFADER_FADEOUT
+    void FadeOut();                             // opt-in (kit NE3_FADER_FADEOUT_1): 0x00C25EA0, the twin of FadeIn; descriptive name
 #endif
 #ifdef FABLE_RETAIL_CFADER_CTOR_DTOR
     // R-NFB20-2 (b) opt-in (run sndown, rows 0x00C11D00 / 0x00C13470 / 0x00C25E90): the landed ctor ??0CFader@@QAE@M@Z 0x00C26010 that

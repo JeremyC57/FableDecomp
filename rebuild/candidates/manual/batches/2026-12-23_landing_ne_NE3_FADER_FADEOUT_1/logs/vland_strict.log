@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00c11860   RELOCATION_MATCH PASS   SetReverbParameters
+
+WINS: 1
+  00c11860 RELOCATION_MATCH CSoundEventManager::?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z
+addr       parity           behav  name
+00c25ea0   RELOCATION_MATCH PASS   FadeOut
+
+WINS: 1
+  00c25ea0 RELOCATION_MATCH CFader::?FadeOut@CFader@@QAEXXZ
+addr       parity           behav  name
+012115ba   RELOCATION_MATCH PASS   Unwind@012115ba
+
+WINS: 1
+  012115ba RELOCATION_MATCH _global::Unwind@012115ba

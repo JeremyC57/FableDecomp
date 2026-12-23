@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+012115ba.obj : error LNK2005: "public: virtual bool __thiscall CSoundEventManager::SetReverbParameters(class LHA::CReverbParameters const &)" (?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z) already defined in 00c11860.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_NE3_FADER_FADEOUT_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

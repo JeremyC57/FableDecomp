@@ -22666,7 +22666,7 @@ address	symbol	status	leaf_given
 00c25e00	?FadeIn@CFader@@QAEXXZ	MATCH	?FadeIn@CFader@@QAEXXZ
 00c25e20	?SetFadeInTime@CFader@@QAEXM@Z	MATCH	?SetFadeInTime@CFader@@QAEXM@Z
 00c25e50	?SetFadeOutTime@CFader@@QAEXM@Z	MATCH	?SetFadeOutTime@CFader@@QAEXM@Z
-00c25ea0	?Update@CView_00c11860@@QAEXXZ	RELOCATION_MATCH	Update
+00c25ea0	?FadeOut@CFader@@QAEXXZ	RELOCATION_MATCH	?FadeOut@CFader@@QAEXXZ
 00c25f00	?GetOutput@CFader@@QBEMXZ	RELOCATION_MATCH	GetOutput
 00c25f40	?Update@CFader@@QAEXXZ	RELOCATION_MATCH	Update@CFader
 00c26060	?ReleaseSample@CStreamBuffer@@QAEXXZ	RELOCATION_MATCH	?ReleaseSample@CStreamBuffer@@QAEXXZ

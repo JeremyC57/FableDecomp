@@ -1,0 +1,3 @@
+# leaf ?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L820
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z

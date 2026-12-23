@@ -1,12 +1,28 @@
+// SetReverbParameters (the parent of the unwind funclet 0x012115BA): under the module lock the 21 parameters go to +0x82C, the mark at +0x828 is set, then the fader at +0x7D8 starts to fade out.
+#include "../src/compiled/01/21/global_Unwind012115ba_012115ba.cpp"
 #include <cstdio>
-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
-struct Th { long v[21]; }; static int g_u = 0; struct Vw { void U() { ++g_u; } };
-struct X { unsigned char p[0x7d8]; Vw vw; unsigned char q[0x4f]; bool ch; unsigned char r[3]; Th th; bool Set(const Th* t) { L l(&g_g); th = *t; ch = true; vw.U(); return true; } };
-static bool Check() { Th t; for (int i = 0; i < 21; ++i) t.v[i] = i * 3; X* x = new X; x->ch = false; bool ok = x->Set(&t) && x->ch && x->th.v[20] == 60 && x->th.v[0] == 0 && g_u == 1 && g_l == 0; delete x; return ok; }
-
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("012115ba_TEST FAIL: %s\n", #x); return 1; }
+PKCCriticalSection::PKCCriticalSection() { }
+PKCCriticalSection::~PKCCriticalSection() { }
+PKCCriticalSection g_lock_0143bb14;
+static int held, locks, calls, wrong; static CFader* fader; static double room[sizeof(CSoundEventManager) / 8 + 1]; static LHA::CReverbParameters in;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; ++locks; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::~PKCProtectionInstance() { --held; }
+void CFader::FadeOut()
+{
+    ++calls; fader = this;
+    if (held != 1 || reinterpret_cast<char*>(room)[0x828] != 1 || std::memcmp(reinterpret_cast<char*>(room) + 0x82c, &in, 84)) ++wrong;
+}
 int main()
 {
-    if (!Check()) { std::printf("00c11860_TEST FAIL\n"); return 1; }
+    char* p = reinterpret_cast<char*>(room); int i;
+    for (i = 0; i < 21; ++i) in.Parameters[i] = 0.5f * (i + 1);
+    std::memset(room, 0x55, sizeof(room));
+    bool result = reinterpret_cast<CSoundEventManager*>(room)->CSoundEventManager::SetReverbParameters(in);
+    CHECK(result && locks == 1 && held == 0 && calls == 1 && wrong == 0 && reinterpret_cast<char*>(fader) == p + 0x7d8);
+    for (i = 0; i < 0x890; ++i) if (i != 0x828 && (i < 0x82c || i >= 0x880)) CHECK(p[i] == 0x55);
+    for (i = 0; i < 21; ++i) CHECK(in.Parameters[i] == 0.5f * (i + 1));
     std::printf("012115ba_TEST PASS\n");
     return 0;
 }

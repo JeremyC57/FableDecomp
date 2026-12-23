@@ -1,58 +1,31 @@
-// behaviour test for 0x00C25EA0 CFader::FadeOut: unless silent, go silent at once when the parameter is 0, else start fading out
+// CFader::FadeOut (0x00C25EA0); runs the row's own code: silent stays silent, a zero parameter goes silent at once, any other starts to fade out.
+#include "../src/compiled/00/c2/CFader_FadeOut_00c25ea0.cpp"
 #include <cstdio>
-
-struct CRampedParam {
-    float m_value, m_target, m_targetRate, m_rate, m_10, m_time, m_duration, m_coef[5];
-    bool  m_bAngle;
-    float GetValue() const;
-};
-
-static const float kPi = 3.14159265f;
-static const float kTwoPi = 6.28318531f;
-static const float kMinusPi = -3.14159265f;
-
-inline float CRampedParam::GetValue() const
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00c25ea0_TEST FAIL: %s\n", #x); return 1; }
+static CFader f, before;
+static void set(long state, float value, bool angle)
 {
-    float value = m_value;
-    if (m_bAngle) {
-        if (value >= kPi)
-            value -= kTwoPi;
-        else if (value < kMinusPi)
-            value += kTwoPi;
-    }
-    return value;
+    std::memset(&f, 0x11, sizeof(f));
+    f.m_state = state; f.m_level = 0.7f; f.m_param.m_value = value; f.m_param.m_bAngle = angle;
+    std::memcpy(&before, &f, sizeof(f));
 }
-
-struct CFader {
-    float m_timeStep, m_level;
-    CRampedParam m_param;
-    float m_silentTime, m_maxRate, m_fadeInStep, m_fadeOutStep;
-    int   m_state;
-    void FadeOut();
-};
-
-void CFader::FadeOut()
+static bool rest()      // nothing but the level and the state may change
 {
-    if (m_state != 2) {
-        if (m_param.GetValue() == 0.0f) {
-            m_level = 0.0f;
-            m_state = 2;
-        } else
-            m_state = 0;
-    }
+    before.m_level = f.m_level; before.m_state = f.m_state;
+    return std::memcmp(&before, &f, sizeof(f)) == 0;
 }
-
 int main()
 {
-    CFader f;
-    f.m_param.m_bAngle = false;
-    f.m_level = 0.7f; f.m_state = 3; f.m_param.m_value = 0.0f;
-    f.FadeOut(); bool ok = f.m_state == 2 && f.m_level == 0.0f;
-    f.m_level = 0.7f; f.m_state = 1; f.m_param.m_value = 0.3f;
-    f.FadeOut(); ok = ok && f.m_state == 0 && f.m_level == 0.7f;
-    f.m_level = 0.4f; f.m_state = 2; f.m_param.m_value = 0.0f;   // already silent: untouched
-    f.FadeOut(); ok = ok && f.m_state == 2 && f.m_level == 0.4f;
-    if (!ok) { std::printf("00c25ea0_TEST FAIL\n"); return 1; }
+    long s;
+    for (s = 0; s < 4; ++s) {
+        set(s, 0.0f, false); f.FadeOut(); CHECK(f.m_state == 2 && f.m_level == (s == 2 ? 0.7f : 0.0f) && rest());
+        set(s, 0.3f, false); f.FadeOut(); CHECK(f.m_state == (s == 2 ? 2 : 0) && f.m_level == 0.7f && rest());
+    }
+    set(3, 6.28318531f, true); f.FadeOut(); CHECK(f.m_state == 2 && f.m_level == 0.0f && rest());      // a full turn is the angle zero
+    set(3, -6.28318531f, true); f.FadeOut(); CHECK(f.m_state == 2 && f.m_level == 0.0f && rest());
+    set(3, 6.28318531f, false); f.FadeOut(); CHECK(f.m_state == 0 && f.m_level == 0.7f && rest());     // but not for a plain value
+    set(3, 1.0f, true); f.FadeOut(); CHECK(f.m_state == 0 && f.m_level == 0.7f && rest());
     std::printf("00c25ea0_TEST PASS\n");
     return 0;
 }

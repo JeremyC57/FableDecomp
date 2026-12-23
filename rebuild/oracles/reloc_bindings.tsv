@@ -4002,7 +4002,6 @@ __imp__memmove	01440144	00c0d970
 ?Find@CObservable@@QAEPAUCObserver@@PAX@Z	00c21e20	00c113b0
 ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z	00c21e20	00c114b0
 ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z	00c21e20	00c11650
-?Update@CView_00c11860@@QAEXXZ	00c25ea0	00c11860
 ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z	00c21e20	00c11c00
 ?IsWaiting@CSoundEvent@@QAEJXZ	00c20ef0	00c125e0
 ??1CSoundEventSet@@QAE@XZ	00c22520	00c13470
@@ -47495,3 +47494,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?GetKeyType@CNamedTableItem@@UAEKXZ	00c1fe70	00c1fe70
 ?GetName@CNamedTableItem@@UAEABVCString@@XZ	00c1fe80	00c1fe80
 ?Validate@CNamedTableItem@@UAEXXZ	00c1fe90	00c1fe90
+?FadeOut@CFader@@QAEXXZ	00c25ea0	00c11860

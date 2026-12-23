@@ -1,0 +1,1 @@
+012115ba.obj : error LNK2005: "public: virtual bool __thiscall CSoundEventManager::SetReverbParameters(class LHA::CReverbParameters const &)" (?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z) already defined in 00c11860.obj
