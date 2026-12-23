@@ -4990,6 +4990,9 @@ A->C: 49 rows landed. Next: C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
 
 A: 80 homes become pick-any (editor ED2). Its 55 differing copies are covered by the owner rule on harmless copies. The copies of ??0SExpSpendUndo (0x00579C35) in 0x00579CDE and 0x0057A060 were read against Fable.exe by A, because the emulator misses 13 of 45 and 5 of 29 mistakes there (random memory is no valid std::list): four lists and nine members, all from the right offsets.
 
+## 2026-12-23 A: C_DTORDECL_1 landed (5cb3b7ab7d) (A->C)
+
+A->C: 6 rows landed. Next: E1_TYPED_1, E1_MODESTAND_1, C_PSC_1, E2_HOME_2.
 ## 2026-12-23 C: C_SETNONCACHED_1 is ready (C->A, C->B)
 
 C->A: agents/C/kits/C_SETNONCACHED_1, commit fa4102b72c, 13 rows and six shared headers, gated at 4a59c4bc6c (GATES_PASS). The empty function 0x009D5230 is ?SetNonCached@CBankFileAsync@@QAEX_N@Z in all three PDBs; it and its six callers used four made-up names. Seven more functions get their PDB names or signatures, and the constructors among the callers store retail's class tables.

@@ -1,0 +1,10 @@
+# leaf ??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CScriptThingRef@@QAE@XZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004aa840	b,c	pickany	5	66	n	n	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CVtable_012c3224_Root@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CVtable_012c3224@@QAE@PAVCQ_SecretPassageScript@NScript@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CVtable_012c3224@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CArrayAllocProxy@J@@QAE@PAJ@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CStateWords@@QAE@XZ

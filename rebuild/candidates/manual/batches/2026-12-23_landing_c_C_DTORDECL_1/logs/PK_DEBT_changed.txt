@@ -1,0 +1,4 @@
+00d02b80 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_DTORDECL_1/pk/debtcmp)
+00dc3fc0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_DTORDECL_1/pk/debtcmp)
+00def6a0 no-home debt copy changed: ??1CVtable_012c3224@@QAE@XZ
+00e1b1f0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_DTORDECL_1/pk/debtcmp)

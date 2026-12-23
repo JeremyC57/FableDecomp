@@ -56,63 +56,46 @@ struct CBase {                                          // vtable 0x01231710
 #include "engine/CScriptThing.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-    FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
-};
+#include "engine/CScriptGameResourceObjectBase.h"
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
     CScriptThing m_thing;                               // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive() { }
 };
 }
 using NScript::CIsThingAlive;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
     CScriptGameResourceObjectScriptedThingBase() { }
     // implicit destructor; out-of-line copy 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool);   // 0x007E7390
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+
 public:
-    virtual CScriptThing GetScriptThing() const;   // 0x007E7490
-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
 };
 struct CMovieImpPointer {
     void* Data;
     void* Info;
     ~CMovieImpPointer();                                // 0x006E7AB0
 };
-struct CMovieImpWords { void* Data; void* Info; };
-struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
-    CMovieImpWords PImp;
-    ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
-};
 struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
 inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
-    CMovieImpWords PImp;                                // +0x08
-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
-    FABLE_FORCEINLINE void DestroyInline()
-    {
-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
-        reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
-    }
-    FABLE_FORCEINLINE void Destroy()
-    {
-        reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
-    }
-};
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+{
+    reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+    movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+}
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
@@ -193,13 +176,13 @@ void NScript::CQ_OpeningGraveyardSecretPassageScript::CGraveyardDemon::Main()
                         Game->NewScriptFrame();
                         if (IsActiveThreadTerminating()) {
                             game->PauseAllNonScriptedEntities(false);
-                            movie.DestroyInline();
+                            DestroyMembers(movie);
                             return;
                         }
                     }
                     if (IsActiveThreadTerminating()) {
                         game->PauseAllNonScriptedEntities(false);
-                        movie.Destroy();
+                        movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
                         return;
                     }
                 }
@@ -211,13 +194,13 @@ void NScript::CQ_OpeningGraveyardSecretPassageScript::CGraveyardDemon::Main()
                         Game->NewScriptFrame();
                         if (IsActiveThreadTerminating()) {
                             game->PauseAllNonScriptedEntities(false);
-                            movie.DestroyInline();
+                            DestroyMembers(movie);
                             return;
                         }
                     }
                     if (IsActiveThreadTerminating()) {
                         game->PauseAllNonScriptedEntities(false);
-                        movie.Destroy();
+                        movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
                         return;
                     }
                 }
@@ -229,20 +212,20 @@ void NScript::CQ_OpeningGraveyardSecretPassageScript::CGraveyardDemon::Main()
                         Game->NewScriptFrame();
                         if (IsActiveThreadTerminating()) {
                             game->PauseAllNonScriptedEntities(false);
-                            movie.DestroyInline();
+                            DestroyMembers(movie);
                             return;
                         }
                     }
                     if (IsActiveThreadTerminating()) {
                         game->PauseAllNonScriptedEntities(false);
-                        movie.Destroy();
+                        movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
                         return;
                     }
                 }
                 break;
             }
             game->PauseAllNonScriptedEntities(false);
-            movie.DestroyInline();
+            DestroyMembers(movie);
         }
     }
     if (IsActiveThreadTerminating())

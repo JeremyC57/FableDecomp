@@ -49,19 +49,12 @@ template <class T> class CCountedPointer { public:
 struct CScriptThingImpl;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 #include "engine/C3DVector.h"
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
-    virtual void s001() const; virtual void s002() const;
-    virtual CCharString GetDataString() const;   // slot 3 (+0xc)
-    virtual void s004() const; virtual void s005() const; virtual void s006() const; virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const; virtual void s011() const;
-    virtual void s012() const; virtual void s013() const; virtual void s014() const; virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const;
-    virtual void s020() const;
-    virtual bool MsgIsHitBy(const CCharString& name) const;   // slot 21 (+0x54)
-    virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const;
-    virtual bool MsgIsTalkedToBy(const CCharString& name) const;   // slot 27 (+0x6c)
-    virtual void s028() const; virtual void s029() const; virtual void s030() const; virtual void s031() const; virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const;
-    virtual void s036() const; virtual void s037() const; virtual void s038() const; virtual void s039() const; virtual void s040() const;
-    virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbility ability, const CCharString& name) const;   // slot 41 (+0xa4)
-    virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const;   // slot 42 (+0xa8)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
     CScriptThing(const CScriptThing& other);            // 0x004ABE90
     struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
@@ -70,10 +63,7 @@ class CScriptThing : public CBaseClass { public:                           // vt
 };
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-    FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
-};
+#include "engine/CScriptGameResourceObjectBase.h"
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
@@ -82,35 +72,23 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
     // implicit destructor; out-of-line copy 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
-    virtual CScriptThing GetScriptThing() const;        // 0x007E7490 (Ego_r / FableWin UBE: virtual, called directly on the local)
-    virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // 0x007E7390 (Ego_r / FableWin UAE)
-    virtual bool IsPerformingScriptTask() const;        // 0x007E7450 (Ego_r / FableWin UBE)
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 struct CMovieImpPointer {
     void* Data;
     void* Info;
     ~CMovieImpPointer();                                // 0x006E7AB0
 };
-struct CMovieImpWords { void* Data; void* Info; };
-struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
-    CMovieImpWords PImp;
-    ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
-};
 struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
 inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
-    CMovieImpWords PImp;                                // +0x08
-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
-    FABLE_FORCEINLINE void DestroyInline()
-    {
-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
-        reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
-    }
-    FABLE_FORCEINLINE void Destroy()
-    {
-        reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
-    }
-};
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+{
+    reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+    movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+}
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
@@ -228,21 +206,30 @@ void NScript::CV_FishingCompetitionScript::CFishCompCompetitor::Main()
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating()) {
                         game->PauseAllNonScriptedEntities(false);
-                        movie.DestroyInline();
+                        DestroyMembers(movie);
                         return;
                     }
                 }
                 if (IsActiveThreadTerminating()) {
                     game->PauseAllNonScriptedEntities(false);
-                    movie.DestroyInline();
+                    DestroyMembers(movie);
                     return;
                 }
             }
             game->PauseAllNonScriptedEntities(false);
-            movie.DestroyInline();
+            DestroyMembers(movie);
         }
     }
     if (IsActiveThreadTerminating())
         return;
     Game->EntitySetAsScared(Me, true);
+}
+
+namespace {
+// Emission helper: with a direct call to the destructor in the unit VC7.1 writes the implicit one, and the deleting one with it expanded, as their homes 0x006E7B80 and 0x006E7BD0 have them.
+// 0x006E7B80 has the global function of this name and type.
+void DestroyOne(CScriptGameResourceObjectMovieBase* movie)
+{
+    movie->CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+}
 }

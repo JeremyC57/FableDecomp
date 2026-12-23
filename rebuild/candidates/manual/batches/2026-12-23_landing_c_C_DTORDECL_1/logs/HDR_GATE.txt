@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp: 2 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCGraveyardDemon_Main_00dc3fc0.cpp: 2 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCVillagerScreamer_Main_00e1b1f0.cpp: 2 declarations added to the local model of CIsThingAlive, which has a shared header

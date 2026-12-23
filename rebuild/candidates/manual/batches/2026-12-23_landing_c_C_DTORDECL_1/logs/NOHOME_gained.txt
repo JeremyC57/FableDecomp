@@ -1,0 +1,16 @@
+00d02b80	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00d02b80	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00d02b80	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z	listed: unbooked, unreached
+00d37530	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00d37530	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z	listed: unbooked, unreached
+00dc3fc0	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00dc3fc0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00dc3fc0	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z	listed: unbooked, unreached
+00def6a0	??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ	listed: unbooked, unreached
+00def6a0	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ	listed: unbooked, unreached
+00def6a0	??1CVtable_012c3224@@QAE@XZ	listed: unbooked, unreached
+00e1b1f0	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00e1b1f0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00e1b1f0	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z	listed: unbooked, unreached
+00e7e640	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00e7e640	?DestroyMembers@@YAXAAVCScriptGameResourceObjectMovieBase@@@Z	listed: unbooked, unreached
