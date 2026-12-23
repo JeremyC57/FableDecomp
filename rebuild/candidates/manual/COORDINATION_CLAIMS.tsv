@@ -3045,3 +3045,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CSkeletalMorphs.h	naming	claimed	B_VECHOME_1: add-only opt-in FABLE_RETAIL_CSKELETALMORPHS_ADD
 2026-12-23	B	rebuild/include/engine/CEnvironmentThemePriorityStack.h	naming	claimed	B_VECHOME_1: add-only opt-in FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
 2026-12-23	B	0090ca60	naming	claimed	B_STRONG_35: caller of 0x0090DEE0 that kept its own name
+2026-12-23	B	rebuild/include/engine/C3DTriangle2.h	naming	claimed	B_RESIZE_2: add-only opt-in, the empty default constructor (row 0x00ABD280)
