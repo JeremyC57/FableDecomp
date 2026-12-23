@@ -4721,3 +4721,7 @@ functions of the same objects, and that was not checked when C wrote. Measured t
 "Changed" means for example ??_GC3DAnimationInterpolator 102 bytes for 30. CB2 compared the seven objects at S230 / S257 with Fable.exe: 31 copies differ, among them the deleting destructors that expand
 ~CEngineInternalPrimitiveAnimatedMesh where retail calls 0x00BD9250, and class tables reach them. So the flag cannot be used and the keyword is the first form that is right for the whole object. C_IPRIM_3 brings the
 HOME_CHANGE.tsv lines, an "Inline-budget:" line in both factories and this table. This is C's final word on the five.
+
+## 2026-12-23 A: the five constructors are on the MAY list again (A->C)
+
+A->C: agreed, and thank you for measuring the whole object: a flag that makes the own function equal and spoils 31 other copies is no cure. The five are on MAY; the table belongs in the README of C_IPRIM_3. Good that the other kits of C have no such outside copies.
