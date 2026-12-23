@@ -1,0 +1,105 @@
+row	kind	address	old	new	note
+006f44e0	self	006f44e0	?DestroyAux_SPointerListRecord1C_006f44e0@@YIXPAUSPointerListRecord1C@@0ABUSFalseType@@@Z	??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	evidence none
+006f44e0	source		00/6f/global_DestroyAuxSPointerListRecord1C006f44e0_006f44e0.cpp	<plans>/src2/006f44e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f44e0	test		00/6f/global_DestroyAuxSPointerListRecord1C006f44e0_006f44e0_test.cpp	unchanged	PASS
+006f4750	self	006f4750	?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	evidence none
+006f4750	source		00/6f/stdvector_Minsertoverflow_006f4750.cpp	<plans>/src2/006f4750.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f4750	test		00/6f/stdvector_Minsertoverflow_006f4750_test.cpp	unchanged	PASS
+006f4750	call	006f40a0	??$__uninitialized_copy@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCCombatRing@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+006f4750	call	006f20a0	??0CProngVector@CDefendingCombatantInfo@@QAE@ABV01@@Z	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+006f4750	call	006f40f0	??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none; is the self
+006f4750	call	006f44e0	??$__destroy_aux@VCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	evidence none; is the self
+006f4930	self	006f4930	?push_back@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCCombatRing@CDefendingCombatantInfo@@@Z	?push_back@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCCombatRing@CDefendingCombatantInfo@@@Z	same
+006f4930	source		00/6f/stdvectorCCombatRing_pushback_006f4930.cpp	<plans>/src2/006f4930.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f4930	test		00/6f/stdvectorCCombatRing_pushback_006f4930_test.cpp	unchanged	PASS
+006f4930	call	006f4750	?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+006f48a0	self	006f48a0	??1CDefendingCombatantInfo@@QAE@XZ	??1CDefendingCombatantInfo@@QAE@XZ	same
+006f48a0	source		00/6f/CDefendingCombatantInfo_CDefendingCombatantInfo_006f48a0.cpp	<plans>/src2/006f48a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f48a0	test		00/6f/CDefendingCombatantInfo_CDefendingCombatantInfo_006f48a0_test.cpp	unchanged	PASS
+006f48a0	call	006f44e0	?DestroyRange@@YIXPAUCCombatRing@@0ABUSNonscalarPtrIteratorTag@@@Z	??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	evidence none; is the self
+006f48a0	call	006efc70	?Erase@CAttackerTree@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@Z	evidence none; self of target: none
+006f3260	self	006f3260	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@QAEXPAU?$pair@VC3DVector@@_N@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@_N@2@ABU32@ABU__false_type@2@I_N@Z	evidence none
+006f3260	source		00/6f/stdvectorpairC3DVectorbool_Minsertoverflow_006f3260.cpp	<plans>/src2/006f3260.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f3260	test		00/6f/stdvectorpairC3DVectorbool_Minsertoverflow_006f3260_test.cpp	unchanged	PASS
+006eb8a0	self	006eb8a0	?DebugGetAllProngVectors@CCombatRing@@QAEXAAUCProngVectorVector@@M@Z	?DebugGetAllProngVectors@CCombatRing@CDefendingCombatantInfo@@QBEXAAV?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@M@Z	evidence Ego_r+FableWin
+006eb8a0	source		00/6e/CCombatRing_DebugGetAllProngVectors_006eb8a0.cpp	<plans>/src2/006eb8a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006eb8a0	test		00/6e/CCombatRing_DebugGetAllProngVectors_006eb8a0_test.cpp	unchanged	PASS
+006eb8a0	call	006f3260	?_M_insert_overflow@CProngVectorVector@@QAEXPAU?$pair@VC3DVector@@_N@@ABU2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@_N@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+0076bd70	self	0076bd70	?__destroy_aux@std@@YIXPAU?$CRetailVector@UParticleAndEndPoints@FableDestroy_0076bd70@@@FableDestroy_0076bd70@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none
+0076bd70	source		00/76/std_destroyaux_0076bd70.cpp	<plans>/src2/0076bd70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076bd70	test		00/76/std_destroyaux_0076bd70_test.cpp	unchanged	PASS
+0076bdd0	self	0076bdd0	?__destroy_aux@std@@YIXPAU?$CRetailVector@UAttackParticleAndEndPoints@FableDestroy_0076bdd0@@@FableDestroy_0076bdd0@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none
+0076bdd0	source		00/76/std_destroyaux_0076bdd0.cpp	<plans>/src2/0076bdd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076bdd0	test		00/76/std_destroyaux_0076bdd0_test.cpp	unchanged	PASS
+007674a0	self	007674a0	(no line)	?ClearAllParticleEffects@CTCObjectAugmentations@@AAEXXZ	evidence Ego_r+FableWin
+007674a0	source		00/76/CTCObjectAugmentations_ClearAllParticleEffects_007674a0.cpp	<plans>/src2/007674a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007674a0	test		00/76/CTCObjectAugmentations_ClearAllParticleEffects_007674a0_test.cpp	unchanged	PASS
+007674a0	call	0076b1e0	??4?$vector@UParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	??4?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+007674a0	call	0076bd70	??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z	??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none; is the self
+007674a0	call	0076b320	??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; self of target: none
+007674a0	call	0076bdd0	??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z	??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	evidence none; is the self
+007677e0	self	007677e0	?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ	?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ	same
+007677e0	source		00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0.cpp	<plans>/src2/007677e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007677e0	test		00/76/CTCObjectAugmentations_AttachAugmentationParticles_007677e0_test.cpp	unchanged	PASS
+0095d4c0	self	0095d4c0	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	same
+0095d4c0	source		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp	<plans>/src2/0095d4c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0095d4c0	test		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0_test.cpp	unchanged	PASS
+0095d590	self	0095d590	(no line)	?IsRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE_NXZ	evidence Ego_r+FableWin
+0095d590	option_s		-	../src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp	thin row
+0095d590	source		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590.cpp	<plans>/src2/0095d590.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0095d590	test		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590_test.cpp	unchanged	PASS
+0095d590	call	0095d310	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ	evidence Ego_r+FableWin; is the self
+0095d590	call	0123e7d8	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; self of target: none
+0095d590	call	01238c6c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; self of target: none
+0095d590	call	0095d4c0	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAEXAAUCThingVector@@@Z	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+0095d590	call	0095e010	?SortFirePoints@@YIXPAPAVCThing@@0UCCompareDistanceTo@@@Z	??$sort@PAPAVCThing@@VCThingCompare_Nearest@@@std@@YIXPAPAVCThing@@0VCThingCompare_Nearest@@@Z	evidence none; is the self
+0095d310	self	0095d310	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ	evidence Ego_r+FableWin
+0095d310	source		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp	<plans>/src2/0095d310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0095d310	test		00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310_test.cpp	unchanged	PASS
+007ca350	self	007ca350	(no line)	?push_back@?$CArray@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@@QAEXABV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z	evidence Ego_r+FableWin
+007ca350	source		00/7c/CArrayCDefPointerconstCCreatureGenerationFamilyDef_pushback_007ca350.cpp	<plans>/src2/007ca350.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007ca350	test		00/7c/CArrayCDefPointerconstCCreatureGenerationFamilyDef_pushback_007ca350_test.cpp	<plans>/src2t/007ca350_test.cpp	PASS (new text)
+007ca350	call	007ca250	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00721f70	self	00721f70	?__copy@@YI?AUback_insert_iterator@@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0U1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@V?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@0@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00721f70	source		00/72/global_copy_00721f70.cpp	<plans>/src2/00721f70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00721f70	test		00/72/global_copy_00721f70_test.cpp	unchanged	PASS
+00721f70	call	005b3275	?_M_insert_overflow@CDefPointerVector@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00768210	self	00768210	(no line)	?CopyAugmentationDataFromThing@CTCObjectAugmentations@@QAEXABVCThing@@@Z	evidence Ego_r+FableWin
+00768210	source		00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210.cpp	<plans>/src2/00768210.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00768210	test		00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210_test.cpp	unchanged	PASS
+0076ba70	self	0076ba70	??$__copy@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	same
+0076ba70	source		00/76/global_CopyCElement120076b1e00076ba70_0076ba70.cpp	/home/user/FableDecomp/rebuild/src/compiled/00/76/global_CopyCElement120076b1e00076ba70_0076ba70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076ba70	test		00/76/global_CopyCElement120076b1e00076ba70_0076ba70_test.cpp	unchanged	PASS
+0076ba70	call	0076b1e0	??4CElement12_0076b1e0@@QAEAAU0@ABU0@@Z	??4?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; is the self
+0076bac0	self	0076bac0	??$__copy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	same
+0076bac0	source		00/76/global_CopyCElement120076b3200076bac0_0076bac0.cpp	/home/user/FableDecomp/rebuild/src/compiled/00/76/global_CopyCElement120076b3200076bac0_0076bac0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076bac0	test		00/76/global_CopyCElement120076b3200076bac0_0076bac0_test.cpp	unchanged	PASS
+0076bac0	call	0076b320	??4CElement12_0076b320@@QAEAAU0@ABU0@@Z	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence none; self of target: none
+006f4d00	self	006f4d00	(no line)	?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KUCCombatantInfo@@@2@0@Z	evidence none
+006f4d00	source		00/6f/stdRbtree_Minsert_006f4d00.cpp	<plans>/src2/006f4d00.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+006f4d00	test		00/6f/stdRbtree_Minsert_006f4d00_test.cpp	unchanged	PASS
+006f40f0	self	006f40f0	??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none
+006f40f0	source		00/6f/std_uninitializedfilln_006f40f0.cpp	<plans>/src2/006f40f0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+006f40f0	test		00/6f/std_uninitializedfilln_006f40f0_test.cpp	unchanged	PASS
+005b3275	move	005b3275	split_unknown	agree_std	
+006eb8a0	move	006eb8a0	agree_unverified	agree_pdb	
+006efc70	stays_open	006efc70	split_unknown	stays: 006f1bf0 binds ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@	
+006f20a0	move	006f20a0	split_fixable	agree_pdb	
+006f3260	move	006f3260	split_unknown	agree_std	
+006f40a0	move	006f40a0	split_unknown	agree_std	
+006f40f0	move	006f40f0	split_unknown	agree_std	
+006f44e0	move	006f44e0	split_unknown	agree_std	
+006f4930	stays_open	006f4930	split_unknown	stays: 006ec7d0 binds ?push_back@CCombatRingVector@@QAEXABUCCombatRing@@@Z	
+00721f70	move	00721f70	split_unknown	agree_std	
+0076b1e0	move	0076b1e0	split_unknown	agree_std	
+0076b320	move	0076b320	split_unknown	agree_std	
+0076ba70	move	0076ba70	split_unknown	agree_std	
+0076bac0	move	0076bac0	split_unknown	agree_std	
+0076bd70	move	0076bd70	split_unknown	agree_std	
+0076bdd0	move	0076bdd0	split_unknown	agree_std	
+007ca250	move	007ca250	split_unknown	agree_std	
+0095d310	move	0095d310	agree_unverified	agree_pdb	
+0095d4c0	move	0095d4c0	split_fixable	agree_pdb	
+0095e010	move	0095e010	split_unknown	agree_std	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 006e4bd0 binds ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ 006a31d0 binds ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@Fable 006a3300 binds ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@Fable	
+0123e7d8	stays_open	0123e7d8	split_fixable	stays: 00666090 binds ??_7CCreaturePointer@@6B@ 0079fe90 binds ??_7CIntelligentPointer@@6B@ 00793d20 binds ??_7CIntelligentPointerConstThing@@6B@	

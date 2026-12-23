@@ -1,0 +1,71 @@
+row	kind	address	old	new	note
+006c5310	self	006c5310	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCDataOutputStream@@PBQAVCOpinionDeed@@@Z	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	evidence Ego_r+FableWin
+006c5310	source		00/6c/CPersistTraitsCOpinionDeed_TransferBinaryOut_006c5310.cpp	<plans>/src1/006c5310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c5310	test		00/6c/CPersistTraitsCOpinionDeed_TransferBinaryOut_006c5310_test.cpp	unchanged	PASS
+006c7ba0	self	006c7ba0	??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z	??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z	evidence Ego_r+FableWin
+006c7ba0	option_s		-	../src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferBinaryOut_006c5310.cpp	thin row
+006c7ba0	source		00/6c/global_GFSerialiseVectorBinaryOut_006c7ba0.cpp	<lane>/006c7ba0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c7ba0	test		00/6c/global_GFSerialiseVectorBinaryOut_006c7ba0_test.cpp	unchanged	PASS
+006c7ba0	call	006c5310	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	evidence Ego_r+FableWin; is the self
+006c88d0	self	006c88d0	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCMemoryDataInputStream@@PAPAVCOpinionDeed@@@Z	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	evidence Ego_r+FableWin
+006c88d0	option_s		-	../src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferBinaryOut_006c5310.cpp	thin row
+006c88d0	source		00/6c/CPersistTraitsCOpinionDeed_TransferBinaryIn_006c88d0.cpp	<lane>/006c88d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c88d0	test		00/6c/CPersistTraitsCOpinionDeed_TransferBinaryIn_006c88d0_test.cpp	unchanged	PASS
+006c9e40	self	006c9e40	(no line)	??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z	evidence Ego_r+FableWin
+006c9e40	option_s		-	../src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferBinaryOut_006c5310.cpp	thin row
+006c9e40	source		00/6c/global_GFSerialiseVectorBinaryInpairlongCOpinionDeed_006c9e40.cpp	<lane>/006c9e40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c9e40	test		00/6c/global_GFSerialiseVectorBinaryInpairlongCOpinionDeed_006c9e40_test.cpp	unchanged	PASS
+006c9e40	call	006c9d50	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXI@Z	evidence FableWin; is the self
+006c9e40	call	0040fe60	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	evidence FableWin; is the self
+006c9e40	call	006c88d0	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	evidence Ego_r+FableWin; is the self
+00452335	self	00452335	?TransferBinaryIn_00452335@@YGXPAVCMemoryDataInputStream@@PAUSPersistValue4@@@Z	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z	evidence FableWin
+00452335	source		00/45/unattributed_TransferBinaryIn00452335_00452335.cpp	<lane>/00452335.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00452335	test		00/45/unattributed_TransferBinaryIn00452335_00452335_test.cpp	unchanged	PASS
+004522f4	self	004522f4	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAPAUCShadowArg@@@Z	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z	evidence none
+004522f4	source		00/45/CEngineLightingManager_UpdateShadowScene_004522f4.cpp	<plans>/src1/004522f4.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004522f4	test		00/45/CEngineLightingManager_UpdateShadowScene_004522f4_test.cpp	<lane>/004522f4_test.cpp	PASS new text
+004522f4	call	00404500	_EnterShadowScope@4	?CheckCRC@CPersistContext@@IAEXPBD@Z	evidence Ego_r+FableWin; is the self
+004522f4	call	00993eb0	?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	evidence Ego_r+FableWin; is the self
+004522f4	call	00452335	?Handle@CLocalHolder@@QAEXPAX0@Z	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z	evidence FableWin; is the self
+005cc1e8	self	005cc1e8	(no line)	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	evidence Ego_r+FableWin
+005cc1e8	source		00/5c/CPersistContext_Transfer_005cc1e8.cpp	<lane>/005cc1e8.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005cc1e8	test		00/5c/CPersistContext_Transfer_005cc1e8_test.cpp	unchanged	PASS
+005cc1e8	call	00452335	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z	evidence FableWin; is the self
+004e89f7	self	004e89f7	(no line)	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	evidence Ego_r+FableWin
+004e89f7	source		00/4e/global_GFSerialiseVectorBinaryIn_004e89f7.cpp	<lane>/004e89f7.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004e89f7	test		00/4e/global_GFSerialiseVectorBinaryIn_004e89f7_test.cpp	unchanged	PASS
+004e8997	self	004e8997	?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	evidence none
+004e8997	source		00/4e/CPersistContext_TransferBinary004e8997_004e8997.cpp	<lane>/004e8997.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004e8997	test		00/4e/CPersistContext_TransferBinary004e8997_004e8997_test.cpp	unchanged	PASS
+004e8997	call	004e89f7	?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+004522f4	descriptive	004522f4		??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z	no PDB line; needs a line in descriptive_names.tsv
+006c5310	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006c7ba0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006c88d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006c9e40	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00452335	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004522f4	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005cc1e8	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004e89f7	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004e8997	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00404500	binding	00404500	_EnterShadowScope@4		goes
+0040fe60	binding	0040fe60	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z		STAYS, binders 00463732
+00452335	binding	00452335	?Handle@CLocalHolder@@QAEXPAX0@Z		goes
+00452335	binding	00452335	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z		goes
+004e89f7	binding	004e89f7	?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z		goes
+006c5310	binding	006c5310	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z		goes
+006c88d0	binding	006c88d0	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z		goes
+006c9d50	binding	006c9d50	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z		goes
+00993eb0	binding	00993eb0	?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z		goes
+00404500	stays_open	00404500	split_fixable	stays: 004568bc binds ?Marker@@YGXPBD@Z 0045228f binds ?PrepShadow@@YGXH@Z 00456903 binds ?Prof_Enter@@YGXPBD@Z 00452b4d binds ?SomeGlobalFunc@@YGXPBX@Z	
+0040fe60	stays_open	0040fe60	split_fixable	stays: 0046c3b9 binds ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStrea 00463732 binds ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInpu 006dba50 binds ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAVCMemoryDataInpu	
+004522f4	stays_open	004522f4	split_unknown	stays: 004522c6 binds ?PersistB@CPersistContext@@QAEXPAE@Z 004569a7 binds ?TransferDefIndex@CPersistContext@@QAEXAAH@Z 004de36b binds ?Transfer_004522f4@CPersistContext@@QAEXPAX@Z	
+00452335	move	00452335	split_fixable	agree_pdb	
+004e8997	stays_open	004e8997	split_unknown	stays: 004e8987 binds ?Xfer_004e8997@CPersistContext@@QAEXPAX@Z	
+004e89f7	move	004e89f7	split_fixable	agree_pdb	
+006c5310	move	006c5310	split_unknown	agree_pdb	
+006c7ba0	move	006c7ba0	split_fixable	agree_pdb	
+006c88d0	move	006c88d0	split_unknown	agree_pdb	
+006c9d50	move	006c9d50	split_fixable	agree_pdb	
+006c9e40	move	006c9e40	split_fixable	agree_pdb	
+00993eb0	stays_open	00993eb0	split_fixable	stays: 0086b210 binds ?WriteLong@CDataOutputStreamWriter@@QAEXJ@Z	

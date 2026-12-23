@@ -3213,6 +3213,11 @@ date	account	item	kind	status	note
 2026-12-23	B	006b4900	naming	claimed	plan K1_A of the original lists
 2026-12-23	B	00561dc0,005615c0,00841e90,00840f50,0090aec0	naming	claimed	plan K1_14 of the original lists
 2026-12-23	B	006f40f0	naming	claimed	plan O2_4B of the original lists
+2026-12-23	B	00560d00,00567fc0	naming	claimed	B_LHNET_2, with plan K1_14
 2026-12-23	A	0x00C25EA0	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
 2026-12-23	A	0x00C11860	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
 2026-12-23	A	0x012115BA	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
+2026-12-23	B	004616d6,0046190a,00466889	naming	claimed	plan K1_19 of the original lists
+2026-12-23	B	rebuild/include/engine/CTCFadeOutAndIn.h	naming	claimed	B_CALLERNAMES_2: add-only opt-in, off by default
+2026-12-23	B	rebuild/include/engine/CThingCompare_BestForTargeting2.h	naming	claimed	plan O2_9: add-only opt-in, off by default
+2026-12-23	B	006f0750,007f9e70,008092d0,0082cd80,0091b010,0085d180,0085d680,0085d7a0,0085d870,0085db50,0085e200	naming	claimed	B_CALLERNAMES_2, plans O2_9 and O2_9M of the original lists

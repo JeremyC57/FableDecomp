@@ -1,0 +1,15 @@
+row	kind	address	old	new	note
+00bf44a0	self	00bf44a0	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	same
+00bf44a0	source		00/bf/CEngineLandscapePatch_RenderForegroundWater_00bf44a0.cpp	<plans>/src3/WATERVEC/src/00bf44a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bf44a0	test		00/bf/CEngineLandscapePatch_RenderForegroundWater_00bf44a0_test.cpp	unchanged	PASS
+00bf44a0	call	00bf5db0	?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00bf44a0	call	00bf5fe0	?push_back@CBoxedWaterPatchVector@@QAEXABUSBoxedWaterPatch@@@Z	?push_back@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@@Z	evidence none; is the self
+00bf44a0	call	00bf5ea0	?push_back@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	evidence none; self of target: ?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z
+00bf5fe0	self	00bf5fe0	?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	?push_back@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@@Z	evidence none
+00bf5fe0	source		00/bf/CRetailVectorSRecord28_PushBackSRecord2800bf5fe0_00bf5fe0.cpp	<plans>/src3/WATERVEC/src/00bf5fe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bf5fe0	test		00/bf/CRetailVectorSRecord28_PushBackSRecord2800bf5fe0_00bf5fe0_test.cpp	<plans>/src3t/00bf5fe0_test.cpp	PASS (new text)
+00bf5fe0	call	00bf5ee0	?InsertGrow_00bf5ee0@CRetailVector_SRecord28@@QAEXPAUSRecord28@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@IAEXPAU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; self of target: none
+00bf5db0	stays_open	00bf5db0	split_unknown	stays: 00bf5ea0 binds ?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScal	
+00bf5ea0	stays_open	00bf5ea0	split_unknown	stays: own self binds ?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z	
+00bf5ee0	move	00bf5ee0	split_unknown	agree_std	
+00bf5fe0	move	00bf5fe0	split_unknown	agree_std	

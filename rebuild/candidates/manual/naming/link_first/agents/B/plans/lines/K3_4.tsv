@@ -1,0 +1,131 @@
+row	kind	address	old	new	note
+0098acf0	self	0098acf0	(no line)	?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	evidence Ego_r+FableWin
+0098acf0	source		00/98/CShaderRenderManager_Initialise_0098acf0.cpp	<plans>/src3/CALLERS/src/0098acf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0098acf0	test		00/98/CShaderRenderManager_Initialise_0098acf0_test.cpp	unchanged	PASS
+0098acf0	call	00a5d4d0	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	evidence Ego_r+FableWin; is the self
+0098b860	self	0098b860	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ	same
+0098b860	source		00/98/CShaderRenderManager_CreateResource_0098b860.cpp	<plans>/src3/CALLERS/src/0098b860.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0098b860	test		00/98/CShaderRenderManager_CreateResource_0098b860_test.cpp	unchanged	PASS
+0098b860	call	00a5d4d0	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	evidence Ego_r+FableWin; is the self
+009c3250	self	009c3250	?Unpause@CFileInstaller@@QAEXXZ	?Unpause@CFileInstaller@@QAEXXZ	same
+009c3250	source		00/9c/CFileInstaller_Unpause_009c3250.cpp	<plans>/src3/CALLERS/src/009c3250.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009c3250	test		00/9c/CFileInstaller_Unpause_009c3250_test.cpp	unchanged	PASS
+009c3250	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009c3250	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009c32c0	self	009c32c0	?GetPercentComplete@CFileInstaller@@QAEMXZ	?GetPercentComplete@CFileInstaller@@QAEMXZ	same
+009c32c0	source		00/9c/CFileInstaller_GetPercentComplete_009c32c0.cpp	<plans>/src3/CALLERS/src/009c32c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009c32c0	test		00/9c/CFileInstaller_GetPercentComplete_009c32c0_test.cpp	unchanged	PASS
+009c32c0	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009c32c0	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009c5650	self	009c5650	?SetBuffers@CFileInstaller@@QAEXPAXJ@Z	?SetBuffers@CFileInstaller@@QAEXPAXJ@Z	same
+009c5650	source		00/9c/CFileInstaller_SetBuffers_009c5650.cpp	<plans>/src3/CALLERS/src/009c5650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009c5650	test		00/9c/CFileInstaller_SetBuffers_009c5650_test.cpp	unchanged	PASS
+009c5650	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009c5650	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5440	self	009d5440	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	same
+009d5440	source		00/9d/CBankFileAsyncData_OnFileReadBegin_009d5440.cpp	<plans>/src3/CALLERS/src/009d5440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5440	test		00/9d/CBankFileAsyncData_OnFileReadBegin_009d5440_test.cpp	unchanged	PASS
+009d5440	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d5440	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d54a0	self	009d54a0	?OnFileReadCompletion@CBankFileAsyncData@@UAEX_N@Z	?OnFileReadCompletion@CBankFileAsyncData@@UAEX_N@Z	same
+009d54a0	source		00/9d/CBankFileAsyncData_OnFileReadCompletion_009d54a0.cpp	<plans>/src3/CALLERS/src/009d54a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d54a0	test		00/9d/CBankFileAsyncData_OnFileReadCompletion_009d54a0_test.cpp	unchanged	PASS
+009d54a0	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d54a0	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5530	self	009d5530	?GetData@CBankFileAsyncData@@QAEPAXXZ	?GetData@CBankFileAsyncData@@QAEPAXXZ	same
+009d5530	source		00/9d/CBankFileAsyncData_GetData_009d5530.cpp	<plans>/src3/CALLERS/src/009d5530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5530	test		00/9d/CBankFileAsyncData_GetData_009d5530_test.cpp	unchanged	PASS
+009d5530	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d5530	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5580	self	009d5580	?PeekData@CBankFileAsyncData@@QBEPBXXZ	?PeekData@CBankFileAsyncData@@QBEPBXXZ	same
+009d5580	source		00/9d/CBankFileAsyncData_PeekData_009d5580.cpp	<plans>/src3/CALLERS/src/009d5580.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5580	test		00/9d/CBankFileAsyncData_PeekData_009d5580_test.cpp	unchanged	PASS
+009d5580	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d5580	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d55d0	self	009d55d0	?CanRelocateData@CBankFileAsyncData@@UBE_NJ@Z	?CanRelocateData@CBankFileAsyncData@@UBE_NJ@Z	same
+009d55d0	source		00/9d/CBankFileAsyncData_CanRelocateData_009d55d0.cpp	<plans>/src3/CALLERS/src/009d55d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d55d0	test		00/9d/CBankFileAsyncData_CanRelocateData_009d55d0_test.cpp	unchanged	PASS
+009d55d0	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d55d0	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5670	self	009d5670	?RelocateData@CBankFileAsyncData@@UAEXJPAX0J@Z	?RelocateData@CBankFileAsyncData@@UAEXJPAX0J@Z	same
+009d5670	source		00/9d/CBankFileAsyncData_RelocateData_009d5670.cpp	<plans>/src3/CALLERS/src/009d5670.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5670	test		00/9d/CBankFileAsyncData_RelocateData_009d5670_test.cpp	unchanged	PASS
+009d5670	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d5670	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5b60	self	009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	same
+009d5b60	source		00/9d/CBankFileAsyncData_WaitUntilFinished_009d5b60.cpp	<plans>/src3/CALLERS/src/009d5b60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009d5b60	test		00/9d/CBankFileAsyncData_WaitUntilFinished_009d5b60_test.cpp	unchanged	PASS
+009d5b60	call	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	evidence Ego_r+FableWin; is the self
+009d5b60	call	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009d5b60	call	00a62960	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ	?Release@CCriticalSectionLock@@QAEXXZ	evidence Ego_r+FableWin; is the self
+00a206f0	self	00a206f0	?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	??$__push_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	evidence none
+00a206f0	source		00/a2/global_Pushheap_00a206f0.cpp	<plans>/src3/CALLERS/src/00a206f0.cpp	HEAD grade MATCH; new grade MATCH
+00a206f0	test		00/a2/global_Pushheap_00a206f0_test.cpp	unchanged	PASS
+00a21c30	self	00a21c30	??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z	??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z	same
+00a21c30	source		00/a2/CPriorityQueueCNavigatorAStarCAStarState_UpdateElementCAStarStateTotalGreaterThan_00a21c30.cpp	<plans>/src3/CALLERS/src/00a21c30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a21c30	test		00/a2/CPriorityQueueCNavigatorAStarCAStarState_UpdateElementCAStarStateTotalGreaterThan_00a21c30_test.cpp	unchanged	PASS
+00a21c30	call	00a206f0	?__push_heap@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	??$__push_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	evidence none; is the self
+00a49240	self	00a49240	?ReadFromFile@CSpeechFrame@@QAEXPAVCMemoryDataInputStream@@@Z	?ReadFromFile@CSpeechFrame@@QAEXPAVCMemoryDataInputStream@@@Z	same
+00a49240	source		00/a4/CSpeechFrame_ReadFromFile_00a49240.cpp	<plans>/src3/CALLERS/src/00a49240.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a49240	test		00/a4/CSpeechFrame_ReadFromFile_00a49240_test.cpp	unchanged	PASS
+00a49240	call	00a49f20	?erase@?$CArray@VCComplexNumber@@@@QAEPAVCComplexNumber@@PAV2@0@Z	?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z	evidence none; is the self
+00a49240	call	00a4a3d0	?_M_fill_insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z	?_M_fill_insert@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXPAVCComplexNumber@@IABV3@@Z	evidence none; self of target: none
+00a5d4d0	self	00a5d4d0	?M@C_00a5d4d0@@QAEXK@Z	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	evidence Ego_r+FableWin
+00a5d4d0	source		00/a5/AddExclusiveObserver_AddExclusiveObserver_00a5d4d0.cpp	<plans>/src3/CALLERS/src/00a5d4d0.cpp	HEAD grade MATCH; new grade MATCH
+00a5d4d0	test		00/a5/AddExclusiveObserver_AddExclusiveObserver_00a5d4d0_test.cpp	unchanged	PASS
+00a5d620	self	00a5d620	(no line)	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@K@Z	evidence Ego_r+FableWin
+00a5d620	source		00/a5/CShaderResource_GetPixelShader_00a5d620.cpp	<plans>/src3/CALLERS/src/00a5d620.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5d620	test		00/a5/CShaderResource_GetPixelShader_00a5d620_test.cpp	unchanged	PASS
+00a5d620	call	00a61fb0	?GetShaderData@CShaderDataBank@@QAEPAUCPixelShaderData@@K@Z	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	evidence Ego_r+FableWin; is the self
+00b81e60	self	00b81e60	??1CEngineClothSimulationStaticMesh@@UAE@XZ	??1CEngineClothSimulationStaticMesh@@UAE@XZ	same
+00b81e60	source		00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp	<plans>/src3/CALLERS/src/00b81e60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b81e60	test		00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60_test.cpp	unchanged	PASS
+00b81e60	call	00b833f0	?_Destroy_range@@YIXPAUCParticleSimulationPointer@@0ABUSScalarTag@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00b833f0	self	00b833f0	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z	evidence none
+00b833f0	source		00/b8/STL_destroyaux_00b833f0.cpp	<plans>/src3/CALLERS/src/00b833f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b833f0	test		00/b8/STL_destroyaux_00b833f0_test.cpp	unchanged	PASS
+00b83d30	self	00b83d30	?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	same
+00b83d30	source		00/b8/CArray_DeallocateMemory_00b83d30.cpp	<plans>/src3/CALLERS/src/00b83d30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b83d30	test		00/b8/CArray_DeallocateMemory_00b83d30_test.cpp	unchanged	PASS
+00b83d30	call	00b833f0	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00b84030	self	00b84030	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ	same
+00b84030	source		00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp	<plans>/src3/CALLERS/src/00b84030.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b84030	test		00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030_test.cpp	unchanged	PASS
+00b84030	call	00b833f0	?_Destroy_range@@YIXPAUCParticleSimulationPointer@@0ABUSScalarTag@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00bef810	self	00bef810	?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	?Sort@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ	evidence FableWin
+00bef810	source		00/be/CGuiVarTransferBool_TransferToGui_00bef810.cpp	<plans>/src3/CALLERS/src/00bef810.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bef810	test		00/be/CGuiVarTransferBool_TransferToGui_00bef810_test.cpp	<plans>/src3t/00bef810_test.cpp	PASS (new text)
+00bef810	call	00bef5c0	?CGuiTarget_Set@@YIXPAUCGuiTarget@@H_N@Z	??$sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	evidence none; is the self
+00bf44a0	self	00bf44a0	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	same
+00bf44a0	source		00/bf/CEngineLandscapePatch_RenderForegroundWater_00bf44a0.cpp	<plans>/src3/CALLERS/src/00bf44a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bf44a0	test		00/bf/CEngineLandscapePatch_RenderForegroundWater_00bf44a0_test.cpp	unchanged	PASS
+00bf44a0	call	00bf5db0	?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00bf44a0	call	00bf5ea0	?push_back@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	evidence none; is the self
+00bf5ea0	self	00bf5ea0	?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	evidence none
+00bf5ea0	source		00/bf/global_PushBackdword00bf5ea0_00bf5ea0.cpp	<plans>/src3/CALLERS/src/00bf5ea0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bf5ea0	test		00/bf/global_PushBackdword00bf5ea0_00bf5ea0_test.cpp	unchanged	PASS
+00bf5ea0	call	00bf5db0	?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00bf6d50	self	00bf6d50	?IsBackgroundAtFullDetailInArea@Tree@Native@@QAE_NJJJJ@Z	?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z	evidence Ego_r+FableWin
+00bf6d50	source		00/bf/CLandscapeBackgroundTreeNode_IsBackgroundAtFullDetailInArea_00bf6d50.cpp	<plans>/src3/CALLERS/src/00bf6d50.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bf6d50	test		00/bf/CLandscapeBackgroundTreeNode_IsBackgroundAtFullDetailInArea_00bf6d50_test.cpp	unchanged	PASS
+00bf6d50	call	00bf6130	?GetPatch@Tree@Native@@QAEPAUPatch@2@XZ	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ	evidence Ego_r+FableWin; is the self
+00bf6d50	call	00bf6160	?GetSplitBranch@Tree@Native@@QAEPAUSplit@2@XZ	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ	evidence Ego_r+FableWin; is the self
+00bf6d50	call	00bf6d50	?IsBackgroundAtFullDetailInArea@Tree@Native@@QAE_NJJJJ@Z	?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z	evidence Ego_r+FableWin; is the self
+0098b860	stays_open	0098b860	split_fixable	stays: 00b3b5d0 binds ?CreateResource@CShaderRenderManager@@QAE?AUCShaderResourceP	
+00a206f0	move	00a206f0	split_unknown	agree_std	
+00a49f20	move	00a49f20	split_unknown	agree_std	
+00a4a3d0	move	00a4a3d0	split_unknown	agree_std	
+00a5d4d0	move	00a5d4d0	split_unknown	agree_pdb	
+00a61fb0	move	00a61fb0	split_unknown	agree_pdb	
+00a62920	stays_open	00a62920	split_fixable	stays: 009d6490 binds ??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z 009c4120 binds ??0CCriticalSectionLock@@QAE@PAUSCriticalSection@@_N@Z	
+00a62960	move	00a62960	split_pdb_multi	agree_pdb	
+00a629a0	move	00a629a0	split_fixable	agree_pdb	
+00b833f0	move	00b833f0	split_unknown	agree_std	
+00b83d30	stays_open	00b83d30	split_fixable	stays: 00b81d60 binds ?clear@?$CRetailVector@V?$CCountedPointer@VCParticleSimulati	
+00bef5c0	move	00bef5c0	split_unknown	agree_std	
+00bef810	move	00bef810	standin	agree_pdb	
+00bf5db0	move	00bf5db0	split_unknown	agree_std	
+00bf5ea0	move	00bf5ea0	split_unknown	agree_std	
+00bf6130	move	00bf6130	split_fixable	agree_pdb	
+00bf6160	move	00bf6160	split_fixable	agree_pdb	
+00bf6d50	stays_open	00bf6d50	split_unknown	stays: 00bdc150 binds ?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode	

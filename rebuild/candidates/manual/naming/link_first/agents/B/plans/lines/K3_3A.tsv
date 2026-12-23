@@ -1,0 +1,116 @@
+row	kind	address	old	new	note
+00aed1b0	self	00aed1b0	?CParticleEmitter_HasAllocatedDecals@@YI_NPAUCParticleEmitter@@@Z	?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ	evidence Ego_r+FableWin
+00aed1b0	source		00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp	<plans>/src3/PARTICLESYSTEM/src/00aed1b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aed1b0	test		00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0_test.cpp	unchanged	PASS
+00aed1b0	call	00af3f30	?GetDecalCount@CDecalThing@@QAIHXZ	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	evidence Ego_r+FableWin; is the self
+00aed220	self	00aed220	?CParticleEmitter_HasAllocatedDecals@@YI_NPBUCParticleEmitter@@@Z	?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ	evidence Ego_r+FableWin
+00aed220	source		00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp	<plans>/src3/PARTICLESYSTEM/src/00aed220.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aed220	test		00/ae/CParticleEmitter_HasAllocatedDecals_00aed220_test.cpp	unchanged	PASS
+00aed220	call	00af3f70	?GetCount@CDecalGroup@@QBEHXZ	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	evidence Ego_r+FableWin; is the self
+00af4360	self	00af4360	(no line)	?GetComponentOfType@CParticleSystem@NParticleEngine@@QAEPAVCPSCBase@2@W4EPSCType@2@K@Z	evidence Ego_r+FableWin
+00af4360	source		00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360.cpp	<plans>/src3/PARTICLESYSTEM/src/00af4360.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af4360	test		00/af/NParticleEngineCParticleSystem_GetComponentOfType_00af4360_test.cpp	unchanged	PASS
+00af4360	call	00af60c0	?LowerBound@CComponentMap@NParticleEngine@@QAEPAUCComponentEntry@2@ABW4EPSCType@2@@Z	?LowerBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z	evidence none; self of target: none
+00af4360	call	00af6120	?UpperBound@CComponentMap@NParticleEngine@@QAEPAUCComponentEntry@2@ABW4EPSCType@2@@Z	?UpperBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z	evidence none; is the self
+00af4530	self	00af4530	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z	same
+00af4530	source		00/af/NParticleEngineCParticleSystem_AddComponent_00af4530.cpp	<plans>/src3/PARTICLESYSTEM/src/00af4530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af4530	test		00/af/NParticleEngineCParticleSystem_AddComponent_00af4530_test.cpp	unchanged	PASS
+00af4530	call	00af6120	?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z	?UpperBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z	evidence none; is the self
+00af4530	call	00af7730	?insert@?$vector@U?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@PAU32@ABU32@@Z	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z	evidence none; is the self
+00af7210	self	00af7210	?Destroy@Vec@@QAEXXZ	??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ	evidence FableWin
+00af7210	source		00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp	<plans>/src3/PARTICLESYSTEM/src/00af7210.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af7210	test		00/af/vectorCConversationstd_allocatorCConversation_00af7210_test.cpp	unchanged	PASS
+00bc67d0	self	00bc67d0	?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	same
+00bc67d0	source		00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0.cpp	<plans>/src3/PARTICLESYSTEM/src/00bc67d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bc67d0	test		00/bc/CEngineInternalPrimitiveGroup_scalardeletingdestructor_00bc67d0_test.cpp	unchanged	PASS
+00bc67d0	call	00af7210	?DestructMember_00af7210@@YIXPAX@Z	??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ	evidence FableWin; is the self
+00aeefe0	self	00aeefe0	?DatabaseCopy@CParticleEmitter@@QAEXPBV1@@Z	?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z	evidence Ego_r+FableWin
+00aeefe0	source		00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp	<plans>/src3/PARTICLESYSTEM/src/00aeefe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aeefe0	test		00/ae/CParticleEmitter_DatabaseCopy_00aeefe0_test.cpp	unchanged	PASS
+00aeefe0	call	00aee180	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAVCParticleSystem@NParticleEngine@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00aeefe0	call	00aeef40	?AddParticleSystem@CParticleEmitter@@QAEXPAVCParticleSystem@NParticleEngine@@@Z	?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleSystem@2@@Z	evidence Ego_r+FableWin; self of target: ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
+00aeefe0	call	00aee1e0	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBVCParticleSystem@NParticleEngine@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00aeefe0	call	00af0d00	?__copy@@YIPAUCParticleSystemPtr@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+00af0d00	self	00af0d00	?Move_CountedPointer_00af0d00@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00af0d00	source		00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp	<plans>/src3/PARTICLESYSTEM/src/00af0d00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af0d00	test		00/af/global_MoveCountedPointer00af0d00_00af0d00_test.cpp	unchanged	PASS
+00af6e10	self	00af6e10	?CopyBackward_PairPSCTypeComponentInstance_00af6e10@@YIPAUPairPSCTypeComponentInstance@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00af6e10	source		00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp	<plans>/src3/PARTICLESYSTEM/src/00af6e10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af6e10	test		00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10_test.cpp	unchanged	PASS
+00af7730	self	00af7730	(no line)	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z	evidence none
+00af7730	source		00/af/stdvector_insert_00af7730.cpp	<plans>/src3/PARTICLESYSTEM/src/00af7730.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af7730	test		00/af/stdvector_insert_00af7730_test.cpp	unchanged	PASS
+00af6690	self	00af6690	??4CCountedRecord_00af6690@@QAEAAU0@ABU0@@Z	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z	evidence FableWin
+00af6690	source		00/af/NParticleEngineCComponentInstance_operator_00af6690.cpp	<plans>/src3/PARTICLESYSTEM/src/00af6690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af6690	test		00/af/NParticleEngineCComponentInstance_operator_00af6690_test.cpp	unchanged	PASS
+00af5900	self	00af5900	??1CParticleSystem@NParticleEngine@@QAE@XZ	??1CParticleSystem@NParticleEngine@@UAE@XZ	evidence Ego_r+FableWin
+00af5900	source		00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp	<plans>/src3/PARTICLESYSTEM/src/00af5900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af5900	test		00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900_test.cpp	unchanged	PASS
+00af5900	call	006e2500	??1SUpdateParameters@NParticleEngine@@QAE@XZ	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ	evidence Ego_r+FableWin; self of target: none
+00af5900	call	00af6770	??1SDecalList@NParticleEngine@@QAE@XZ	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ	evidence none; is the self
+00af5900	call	00af6710	??1SParticleList@NParticleEngine@@QAE@XZ	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ	evidence none; is the self
+00af5900	call	00af6f90	?_Destroy_range@NParticleEngine@@YIXPAUCComponentEntry@1@0ABUSScalarTag@1@@Z	??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z	evidence none; is the self
+00af5900	call	0099a2e0	??1CBase@NParticleEngine@@QAE@XZ	??1CBaseClass@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00af0650	self	00af0650	?DatabaseClone@CParticleEmitter@@QBEPAU1@XZ	?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ	evidence Ego_r+FableWin
+00af0650	source		00/af/CParticleEmitter_DatabaseClone_00af0650.cpp	<plans>/src3/PARTICLESYSTEM/src/00af0650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af0650	test		00/af/CParticleEmitter_DatabaseClone_00af0650_test.cpp	unchanged	PASS
+00af0650	call	00af0380	??0CParticleEmitter@@QAE@XZ	??0CParticleEmitter@NParticleEngine@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00af0650	call	00aeefe0	?DatabaseCopy@CParticleEmitter@@QAEXABU1@@Z	?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z	evidence Ego_r+FableWin; is the self
+00af7cc0	self	00af7cc0	?ScalarDeletingDestructor@CParticleSystem@@QAEPAXI@Z	??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z	evidence Ego_d
+00af7cc0	option_s		-	../src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp	thin row
+00af7cc0	source		00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0.cpp	<plans>/src3/PARTICLESYSTEM/src/00af7cc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af7cc0	test		00/af/NParticleEngineCParticleSystem_scalardeletingdestructor_00af7cc0_test.cpp	unchanged	PASS
+00af7cc0	call	00af5900	?Dtor@CParticleSystem@@QAEXXZ	??1CParticleSystem@NParticleEngine@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00aee180	self	00aee180	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z	evidence Ego_r+FableWin
+00aee180	source		00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp	<plans>/src3/PARTICLESYSTEM/src/00aee180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aee180	test		00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180_test.cpp	unchanged	PASS
+00aee1e0	self	00aee1e0	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z	evidence Ego_r+FableWin
+00aee1e0	source		00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp	<plans>/src3/PARTICLESYSTEM/src/00aee1e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aee1e0	test		00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0_test.cpp	unchanged	PASS
+00af58a0	self	00af58a0	?ClearAllParticles@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	evidence Ego_r+FableWin
+00af58a0	source		00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp	<plans>/src3/PARTICLESYSTEM/src/00af58a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af58a0	test		00/af/CParticleSystem_ClearAllParticles_00af58a0_test.cpp	unchanged	PASS
+00af58a0	call	00af5090	?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z	evidence none; is the self
+00af5690	self	00af5690	?DeleteDecal@CParticleSystem@@QAE?AUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@AAU23@@Z	?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z	evidence none
+00af5690	source		00/af/CParticleSystem_DeleteDecal_00af5690.cpp	<plans>/src3/PARTICLESYSTEM/src/00af5690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af5690	test		00/af/CParticleSystem_DeleteDecal_00af5690_test.cpp	unchanged	PASS
+00af5690	call	00af5430	?ClearDecal@CParticleSystem@@QAEXAAUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@@Z	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	evidence none; is the self
+00af58d0	self	00af58d0	?ClearAllDecals@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	evidence Ego_r+FableWin
+00af58d0	source		00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp	<plans>/src3/PARTICLESYSTEM/src/00af58d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af58d0	test		00/af/CParticleSystem_ClearAllDecals_00af58d0_test.cpp	unchanged	PASS
+00af58d0	call	00af5430	?ClearDecal@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@@Z	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	evidence none; is the self
+00af10e0	self	00af10e0	??1CParticleEmitter@NParticleEngine@@UAE@XZ	??1CParticleEmitter@NParticleEngine@@UAE@XZ	same
+00af10e0	source		00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0.cpp	<plans>/src3/PARTICLESYSTEM/src/00af10e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af10e0	test		00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af10e0_test.cpp	unchanged	PASS
+00af10e0	call	006e2500	??1SUpdateParameters@NParticleEngine@@QAE@XZ	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ	evidence Ego_r+FableWin; self of target: none
+006e2500	stays_open	006e2500	split_fixable	stays: 006e2550 binds ?CParticleUpdateParameters_dtor@@YIXPAUCParticleUpdateParame	
+0099a2e0	stays_open	0099a2e0	split_fixable	stays: 00904540 binds ??1CBase@@UAE@XZ 00a006e0 binds ??1CBase_0099a2e0@@QAE@XZ 00aab9a0 binds ?Dtor@CASoundEmitter@@QAEXXZ	
+00aed1b0	move	00aed1b0	split_fixable	agree_pdb	
+00aed220	move	00aed220	split_fixable	agree_pdb	
+00aee180	move	00aee180	split_unknown	agree_pdb	
+00aee1e0	move	00aee1e0	split_unknown	agree_pdb	
+00aeef40	stays_open	00aeef40	split_fixable	stays: own self binds ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z	
+00aeefe0	move	00aeefe0	split_unknown	agree_pdb	
+00af0380	move	00af0380	split_fixable	agree_pdb	
+00af0650	move	00af0650	split_fixable	agree_pdb	
+00af0d00	move	00af0d00	split_unknown	agree_std	
+00af10e0	stays_open	00af10e0	split_fixable	stays: 00af10c0 binds ?CParticleEmitter_dtor@@YIXPAUCParticleEmitter@@@Z	
+00af3f30	move	00af3f30	split_unknown	agree_pdb	
+00af3f70	move	00af3f70	split_unknown	agree_pdb	
+00af5090	stays_open	00af5090	split_fixable	stays: 00af5330 binds ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_Li	
+00af5430	stays_open	00af5430	split_fixable	stays: 00af5770 binds ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAUiterator	
+00af5690	move	00af5690	split_unknown	agree_std	
+00af58a0	move	00af58a0	split_fixable	agree_pdb	
+00af58d0	stays_open	00af58d0	split_unknown	stays: 00aed1e0 binds ?ClearAllDecals@CParticleSystem@@QAEXABVCEnginePrimitiveHand	
+00af5900	move	00af5900	split_unknown	agree_pdb	
+00af60c0	move	00af60c0	split_unknown	agree_std	
+00af6120	move	00af6120	split_unknown	agree_std	
+00af6690	move	00af6690	split_fixable	agree_pdb	
+00af6710	move	00af6710	split_unknown	agree_std	
+00af6770	move	00af6770	split_unknown	agree_std	
+00af6e10	move	00af6e10	split_unknown	agree_std	
+00af6f90	move	00af6f90	split_unknown	agree_std	
+00af7210	move	00af7210	split_fixable	agree_pdb	
+00af7730	move	00af7730	split_unknown	agree_std	
+00af7cc0	move	00af7cc0	agree_unverified	agree_pdb	
+00bc67d0	move	00bc67d0	rtti_identified	agree_unverified	

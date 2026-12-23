@@ -1,0 +1,221 @@
+row	kind	address	old	new	note
+01219eb0	self	01219eb0	_$E1	_$E1	same
+01219eb0	source		01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp	<plans>/src3/ATEXIT/src/01219eb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01219eb0	test		01/21/staticinit_gCStatic012288d0012288d0_01219eb0_test.cpp	unchanged	PASS
+0121f3f0	self	0121f3f0	_$E1	_$E1	same
+0121f3f0	source		01/21/staticinit_glist013baef8_0121f3f0.cpp	<plans>/src3/ATEXIT/src/0121f3f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121f3f0	test		01/21/staticinit_glist013baef8_0121f3f0_test.cpp	unchanged	PASS
+0121f3f0	call	013baef8	?g_list_013baef8@@3UCRetailList_node0x10@@A	?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+0121f410	self	0121f410	_$E1	_$E1	same
+0121f410	source		01/21/staticinit_glist013baefc_0121f410.cpp	<plans>/src3/ATEXIT/src/0121f410.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121f410	test		01/21/staticinit_glist013baefc_0121f410_test.cpp	unchanged	PASS
+0121f410	call	013baefc	?g_list_013baefc@@3UCRetailList_node0x10@@A	?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+0121f490	self	0121f490	_$E1	_$E1	same
+0121f490	source		01/21/staticinit_glist013baf14_0121f490.cpp	<plans>/src3/ATEXIT/src/0121f490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121f490	test		01/21/staticinit_glist013baf14_0121f490_test.cpp	unchanged	PASS
+0121f490	call	013baf14	?g_list_013baf14@@3UCRetailList_node0x10@@A	?AllSummonedCreatures@CTCAISummon@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+01224310	self	01224310	_$E1	_$E1	same
+01224310	source		01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp	<plans>/src3/ATEXIT/src/01224310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01224310	test		01/22/staticinit_gCStatic0122aa800122aa80_01224310_test.cpp	unchanged	PASS
+012288d0	self	012288d0	?Release_013b7d4c@@YAXXZ	_$E2	evidence none
+012288d0	option_s		-	../src/compiled/01/21/staticinit_gCStatic012288d0012288d0_01219eb0.cpp	thin row
+012288d0	source		01/22/global_Release013b7d4c_012288d0.cpp	<plans>/src3/ATEXIT/src/012288d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+012288d0	test		01/22/global_Release013b7d4c_012288d0_test.cpp	unchanged	PASS
+012288d0	call	013b7d4c	?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	?PClass@CUserProfileManager@@0V?$CCountedPointer@VCUserProfileManager@@@@A	evidence Ego_d; self of target: none
+01229e40	self	01229e40	?ClearGlobalList_01229e40@@YIXXZ	_$E2	evidence none
+01229e40	option_s		-	../src/compiled/01/21/staticinit_glist013baef8_0121f3f0.cpp	thin row
+01229e40	source		01/22/global_RenderMeshPrimitiveBlocks_01229e40.cpp	<plans>/src3/ATEXIT/src/01229e40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229e40	test		01/22/global_RenderMeshPrimitiveBlocks_01229e40_test.cpp	unchanged	PASS
+01229e40	call	013baef8	?g_List_013baef8@@3UCRetailList_004b8050@@A	?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229e40	call	004b8050	?clear@CRetailList_004b8050@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; self of target: ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ
+01229e60	self	01229e60	?ClearGlobalList_01229e60@@YIXXZ	_$E2	evidence none
+01229e60	option_s		-	../src/compiled/01/21/staticinit_glist013baefc_0121f410.cpp	thin row
+01229e60	source		01/22/global_RenderMeshPrimitiveBlocks_01229e60.cpp	<plans>/src3/ATEXIT/src/01229e60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229e60	test		01/22/global_RenderMeshPrimitiveBlocks_01229e60_test.cpp	unchanged	PASS
+01229e60	call	013baefc	?g_List_013baefc@@3UCRetailList_004b8050@@A	?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229e60	call	004b8050	?clear@CRetailList_004b8050@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; self of target: ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ
+01229ef0	self	01229ef0	?ClearGlobalList_01229ef0@@YIXXZ	_$E2	evidence none
+01229ef0	option_s		-	../src/compiled/01/21/staticinit_glist013baf14_0121f490.cpp	thin row
+01229ef0	source		01/22/global_RenderMeshPrimitiveBlocks_01229ef0.cpp	<plans>/src3/ATEXIT/src/01229ef0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229ef0	test		01/22/global_RenderMeshPrimitiveBlocks_01229ef0_test.cpp	unchanged	PASS
+01229ef0	call	013baf14	?g_List_013baf14@@3UCRetailList_004b8050@@A	?AllSummonedCreatures@CTCAISummon@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229ef0	call	004b8050	?clear@CRetailList_004b8050@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; self of target: ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ
+0122aa80	self	0122aa80	?DisplayProgress@@YIXXZ	_$E2	evidence none
+0122aa80	option_s		-	../src/compiled/01/22/staticinit_gCStatic0122aa800122aa80_01224310.cpp	thin row
+0122aa80	source		01/22/global_DisplayProgress_0122aa80.cpp	<plans>/src3/ATEXIT/src/0122aa80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0122aa80	test		01/22/global_DisplayProgress_0122aa80_test.cpp	unchanged	PASS
+0122aa80	call	013d2828	?g_AutoTinyOptionalObject_013d2828@@3PAXA	?ProcessStack@CSuspendableProcessMicrothread@@0V?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@A	evidence Ego_d; self of target: none
+007fdeb0	self	007fdeb0	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	same
+007fdeb0	source		00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp	<plans>/src3/ATEXIT/src/007fdeb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fdeb0	test		00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0_test.cpp	unchanged	PASS
+007fdeb0	call	013baf14	?AllSummonedCreatures@CTCAISummon@@2V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	?AllSummonedCreatures@CTCAISummon@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+007fdf60	self	007fdf60	(no line)	?GetNumberCanSummon@CTCAISummon@@QBEJXZ	evidence Ego_r+FableWin
+007fdf60	source		00/7f/CTCAISummon_GetNumberCanSummon_007fdf60.cpp	<plans>/src3/ATEXIT/src/007fdf60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fdf60	test		00/7f/CTCAISummon_GetNumberCanSummon_007fdf60_test.cpp	unchanged	PASS
+007fdf60	call	013baf14	?AllSummonedCreatures@CTCAISummon@@2V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	?AllSummonedCreatures@CTCAISummon@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	evidence Ego_d; self of target: none
+0121e3e0	self	0121e3e0	_$E1	_$E1	same
+0121e3e0	source		01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp	<plans>/src3/ATEXIT/src/0121e3e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121e3e0	test		01/21/staticinit_gCStatic012294f0012294f0_0121e3e0_test.cpp	unchanged	PASS
+0121e3f0	self	0121e3f0	_$E1	_$E1	same
+0121e3f0	source		01/21/staticinit_glist013baba0_0121e3f0.cpp	<plans>/src3/ATEXIT/src/0121e3f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121e3f0	test		01/21/staticinit_glist013baba0_0121e3f0_test.cpp	unchanged	PASS
+0121e3f0	call	013baba0	?g_list_013baba0@@3UCRetailList_node0x20@@A	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+0121e410	self	0121e410	_$E1	_$E1	same
+0121e410	source		01/21/staticinit_gCStatic0122953001229530_0121e410.cpp	<plans>/src3/ATEXIT/src/0121e410.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121e410	test		01/21/staticinit_gCStatic0122953001229530_0121e410_test.cpp	unchanged	PASS
+012294f0	self	012294f0	?DisplayProgress@@YIXXZ	_$E2	evidence none
+012294f0	option_s		-	../src/compiled/01/21/staticinit_gCStatic012294f0012294f0_0121e3e0.cpp	thin row
+012294f0	source		01/22/global_DisplayProgress_012294f0.cpp	<plans>/src3/ATEXIT/src/012294f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+012294f0	test		01/22/global_DisplayProgress_012294f0_test.cpp	unchanged	PASS
+012294f0	call	013bab94	?g_AutoTinyOptionalObject_013bab94@@3PAXA	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	evidence Ego_d; self of target: none
+01229510	self	01229510	?RenderMeshPrimitiveBlocks@@YIXXZ	_$E2	evidence none
+01229510	option_s		-	../src/compiled/01/21/staticinit_glist013baba0_0121e3f0.cpp	thin row
+01229510	source		01/22/global_RenderMeshPrimitiveBlocks_01229510.cpp	<plans>/src3/ATEXIT/src/01229510.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229510	test		01/22/global_RenderMeshPrimitiveBlocks_01229510_test.cpp	unchanged	PASS
+01229510	call	013baba0	?g_List_013baba0@@3UCList_006e4b90@@A	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229510	call	006e4b90	?clear@CList_006e4b90@@QAEXXZ	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ	evidence none; is the self
+01229530	self	01229530	?DisplayProgress@@YIXXZ	_$E2	evidence none
+01229530	option_s		-	../src/compiled/01/21/staticinit_gCStatic0122953001229530_0121e410.cpp	thin row
+01229530	source		01/22/global_DisplayProgress_01229530.cpp	<plans>/src3/ATEXIT/src/01229530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229530	test		01/22/global_DisplayProgress_01229530_test.cpp	unchanged	PASS
+01229530	call	013baba4	?g_AutoTinyOptionalObject_013baba4@@3PAXA	?LayerResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e4b90	self	006e4b90	(no line)	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ	evidence none
+006e4b90	source		00/6e/stdListbase_clear_006e4b90.cpp	<plans>/src3/ATEXIT/src/006e4b90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e4b90	test		00/6e/stdListbase_clear_006e4b90_test.cpp	unchanged	PASS
+006e3ec0	self	006e3ec0	(no line)	?Initialise@NSpeechGainManager@@YIXABVCWorld@@@Z	evidence Ego_r+FableWin
+006e3ec0	source		00/6e/NSpeechGainManager_Initialise_006e3ec0.cpp	<plans>/src3/ATEXIT/src/006e3ec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e3ec0	test		00/6e/NSpeechGainManager_Initialise_006e3ec0_test.cpp	unchanged	PASS
+006e3ec0	call	013bab94	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	evidence Ego_d; self of target: none
+006e3ec0	call	013bab8c	?g_LastUpdateFrame@NSpeechGainManager@@3JA	?LastUpdateFrame@NSpeechGainManager@@3JA	evidence Ego_d; self of target: none
+006e3ec0	call	013baba0	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e3ec0	call	013baba4	?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	?LayerResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e31e0	self	006e31e0	?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z	?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z	same
+006e31e0	source		00/6e/NSpeechGainManager_OnDialogueStart_006e31e0.cpp	<plans>/src3/ATEXIT/src/006e31e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e31e0	test		00/6e/NSpeechGainManager_OnDialogueStart_006e31e0_test.cpp	<plans>/src3t/006e31e0_test.cpp	PASS (new text)
+006e31e0	call	013baba0	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e31e0	call	013bab94	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	evidence Ego_d; self of target: none
+0121a8b5	self	0121a8b5	_$E1	_$E1	same
+0121a8b5	source		01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp	<plans>/src3/ATEXIT/src/0121a8b5.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121a8b5	test		01/21/staticinit_gCStatic01228f1401228f14_0121a8b5_test.cpp	unchanged	PASS
+0121ec80	self	0121ec80	_$E1	_$E1	same
+0121ec80	source		01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp	<plans>/src3/ATEXIT/src/0121ec80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121ec80	test		01/21/staticinit_gCStatic0122999001229990_0121ec80_test.cpp	unchanged	PASS
+0121ee20	self	0121ee20	_$E1	_$E1	same
+0121ee20	source		01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp	<plans>/src3/ATEXIT/src/0121ee20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0121ee20	test		01/21/staticinit_gCStatic01229ab001229ab0_0121ee20_test.cpp	unchanged	PASS
+01223ef0	self	01223ef0	_$E1	_$E1	same
+01223ef0	source		01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp	<plans>/src3/ATEXIT/src/01223ef0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01223ef0	test		01/22/staticinit_gCStatic0122a6600122a660_01223ef0_test.cpp	unchanged	PASS
+012243c0	self	012243c0	_$E1	_$E1	same
+012243c0	source		01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp	<plans>/src3/ATEXIT/src/012243c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+012243c0	test		01/22/staticinit_gCStatic0122aab00122aab0_012243c0_test.cpp	unchanged	PASS
+01224420	self	01224420	_$E1	_$E1	same
+01224420	source		01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp	<plans>/src3/ATEXIT/src/01224420.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01224420	test		01/22/staticinit_gCStatic0122aaf00122aaf0_01224420_test.cpp	unchanged	PASS
+01228f14	self	01228f14	?DisplayProgress@@YIXXZ	_$E2	evidence none
+01228f14	option_s		-	../src/compiled/01/21/staticinit_gCStatic01228f1401228f14_0121a8b5.cpp	thin row
+01228f14	source		01/22/global_DisplayProgress_01228f14.cpp	<plans>/src3/ATEXIT/src/01228f14.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01228f14	test		01/22/global_DisplayProgress_01228f14_test.cpp	unchanged	PASS
+01228f14	call	013b8b40	?g_AutoTinyOptionalObject@@3PAXA	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229990	self	01229990	?DisplayProgress@@YIXXZ	_$E2	evidence none
+01229990	option_s		-	../src/compiled/01/21/staticinit_gCStatic0122999001229990_0121ec80.cpp	thin row
+01229990	source		01/22/global_DisplayProgress_01229990.cpp	<plans>/src3/ATEXIT/src/01229990.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229990	test		01/22/global_DisplayProgress_01229990_test.cpp	unchanged	PASS
+01229990	call	013bad18	?g_AutoTinyOptionalObject_013bad18@@3PAXA	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	evidence Ego_d; self of target: none
+01229ab0	self	01229ab0	?DisplayProgress@@YIXXZ	_$E2	evidence none
+01229ab0	option_s		-	../src/compiled/01/21/staticinit_gCStatic01229ab001229ab0_0121ee20.cpp	thin row
+01229ab0	source		01/22/global_DisplayProgress_01229ab0.cpp	<plans>/src3/ATEXIT/src/01229ab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+01229ab0	test		01/22/global_DisplayProgress_01229ab0_test.cpp	unchanged	PASS
+01229ab0	call	013bad80	?g_AutoTinyOptionalObject_013bad80@@3PAXA	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+0122a660	self	0122a660	?DisplayProgress@@YIXXZ	_$E2	evidence none
+0122a660	option_s		-	../src/compiled/01/22/staticinit_gCStatic0122a6600122a660_01223ef0.cpp	thin row
+0122a660	source		01/22/global_DisplayProgress_0122a660.cpp	<plans>/src3/ATEXIT/src/0122a660.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0122a660	test		01/22/global_DisplayProgress_0122a660_test.cpp	unchanged	PASS
+0122a660	call	013c5a88	?g_AutoTinyOptionalObject_013c5a88@@3PAXA	?GFontPixelLookupTable@?A0x0ff1d2d3@@3V?$CArray@E@@A	evidence Ego_d; self of target: none
+0122aab0	self	0122aab0	?DisplayProgress@@YIXXZ	_$E2	evidence none
+0122aab0	option_s		-	../src/compiled/01/22/staticinit_gCStatic0122aab00122aab0_012243c0.cpp	thin row
+0122aab0	source		01/22/global_DisplayProgress_0122aab0.cpp	<plans>/src3/ATEXIT/src/0122aab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0122aab0	test		01/22/global_DisplayProgress_0122aab0_test.cpp	unchanged	PASS
+0122aab0	call	013d2d1c	?g_AutoTinyOptionalObject_013d2d1c@@3PAXA	?SingleInstanceCollisionSet@CPhysicsMesh@@0V?$vector@JV?$allocator@J@std@@@std@@A	evidence Ego_d; self of target: none
+0122aaf0	self	0122aaf0	?DisplayProgress@@YIXXZ	_$E2	evidence none
+0122aaf0	option_s		-	../src/compiled/01/22/staticinit_gCStatic0122aaf00122aaf0_01224420.cpp	thin row
+0122aaf0	source		01/22/global_DisplayProgress_0122aaf0.cpp	<plans>/src3/ATEXIT/src/0122aaf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0122aaf0	test		01/22/global_DisplayProgress_0122aaf0_test.cpp	unchanged	PASS
+0122aaf0	call	013d2d48	?g_AutoTinyOptionalObject_013d2d48@@3PAXA	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	evidence Ego_d; self of target: none
+00716b30	self	00716b30	(no line)	?SetUpTextAndSpeech@CActionTalkBase@NTCScriptedControl@@AAEXXZ	evidence Ego_r+FableWin
+00716b30	source		00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp	<plans>/src3/ATEXIT/src/00716b30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00716b30	test		00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30_test.cpp	unchanged	PASS
+00716b30	call	013bad18	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@1V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	evidence Ego_d; self of target: none
+00716de0	self	00716de0	(no line)	?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ	evidence Ego_r+FableWin
+00716de0	source		00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp	<plans>/src3/ATEXIT/src/00716de0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00716de0	test		00/71/NTCScriptedControlCActionTalkBase_Update_00716de0_test.cpp	unchanged	PASS
+00716de0	call	013bad18	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@1V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e2b70	self	006e2b70	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z	evidence Ego_r+FableWin
+006e2b70	source		00/6e/NSpeechGainManager_GetTargetGain_006e2b70.cpp	<plans>/src3/ATEXIT/src/006e2b70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e2b70	test		00/6e/NSpeechGainManager_GetTargetGain_006e2b70_test.cpp	unchanged	PASS
+006e2b70	call	013bab94	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@F@std@@A	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	evidence Ego_d; self of target: none
+006e3440	self	006e3440	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z	evidence Ego_r+FableWin
+006e3440	source		00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp	<plans>/src3/ATEXIT/src/006e3440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e3440	test		00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440_test.cpp	unchanged	PASS
+006e3440	call	006e2b70	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+006e3440	call	013baba4	?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@@std@@A	?LayerResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e37d0	self	006e37d0	?Update@NSpeechGainManager@@YIXABVCWorld@@@Z	?Update@NSpeechGainManager@@YIXABVCWorld@@@Z	same
+006e37d0	source		00/6e/NSpeechGainManager_Update_006e37d0.cpp	<plans>/src3/ATEXIT/src/006e37d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e37d0	test		00/6e/NSpeechGainManager_Update_006e37d0_test.cpp	unchanged	PASS
+006e37d0	call	013baba0	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@A	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	evidence Ego_d; self of target: none
+006e37d0	call	013bab8c	?g_LastUpdateFrame@NSpeechGainManager@@3JA	?LastUpdateFrame@NSpeechGainManager@@3JA	evidence Ego_d; self of target: none
+006e37d0	call	006e3440	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+006e37d0	call	013bab94	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@F@std@@A	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	evidence Ego_d; self of target: none
+00406df0	self	00406df0	?Release@CUserProfileManager@@SIXXZ	?Release@CUserProfileManager@@SIXXZ	same
+00406df0	source		00/40/global_Release013b7d4c_00406df0.cpp	<plans>/src3/ATEXIT/src/00406df0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00406df0	test		00/40/global_Release013b7d4c_00406df0_test.cpp	unchanged	PASS
+00406df0	call	013b7d4c	?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	?PClass@CUserProfileManager@@0V?$CCountedPointer@VCUserProfileManager@@@@A	evidence Ego_d; self of target: none
+00406df0	move	00406df0	split_unknown	agree_pdb	
+004b8050	stays_open	004b8050	split_unknown	stays: 0074ab00 binds ?ClearList@@YIXPAX@Z 006d4d40 binds ?clear@CFollowerList@@QAEXXZ 00944e80 binds ?clear@CThingList@@QAEXXZ	
+006e2b70	move	006e2b70	split_fixable	agree_pdb	
+006e3440	move	006e3440	agree_std	agree_pdb	
+006e4b90	stays_open	006e4b90	split_unknown	stays: 006e4d10 binds ?clear@list_T_006e4d10@std@@QAEXXZ 006e4e60 binds ?clear@list_T_006e4e60@std@@QAEXXZ	
+007fdeb0	stays_open	007fdeb0	split_fixable	stays: 0080f240 binds ?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntell	
+01219eb0	move	01219eb0	standin	agree_unverified	
+0121a8b5	move	0121a8b5	standin	agree_unverified	
+0121e3e0	move	0121e3e0	standin	agree_unverified	
+0121e3f0	move	0121e3f0	standin	agree_unverified	
+0121e410	move	0121e410	standin	agree_unverified	
+0121ec80	move	0121ec80	standin	agree_unverified	
+0121ee20	move	0121ee20	standin	agree_unverified	
+0121f3f0	move	0121f3f0	standin	agree_unverified	
+0121f410	move	0121f410	standin	agree_unverified	
+0121f490	move	0121f490	standin	agree_unverified	
+01223ef0	move	01223ef0	standin	agree_unverified	
+01224310	move	01224310	standin	agree_unverified	
+012243c0	move	012243c0	standin	agree_unverified	
+01224420	move	01224420	standin	agree_unverified	
+012288d0	move	012288d0	split_unknown	agree_unverified	
+01228f14	move	01228f14	split_unknown	agree_unverified	
+012294f0	move	012294f0	split_unknown	agree_unverified	
+01229510	move	01229510	split_unknown	agree_unverified	
+01229530	move	01229530	split_unknown	agree_unverified	
+01229990	move	01229990	split_unknown	agree_unverified	
+01229ab0	move	01229ab0	split_unknown	agree_unverified	
+01229e40	move	01229e40	split_unknown	agree_unverified	
+01229e60	move	01229e60	split_unknown	agree_unverified	
+01229ef0	move	01229ef0	split_unknown	agree_unverified	
+0122a660	move	0122a660	split_unknown	agree_unverified	
+0122aa80	move	0122aa80	split_unknown	agree_unverified	
+0122aab0	move	0122aab0	split_unknown	agree_unverified	
+0122aaf0	move	0122aaf0	split_unknown	agree_unverified	
+013b7d4c	move	013b7d4c	split_fixable	agree_pdb	
+013b8b40	stays_open	013b8b40	split_unknown	stays: 0058502d binds ?ContextSensitivePreferredItems@CTCInventory@@2UCContextSens 005829cd binds ?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredIt 00581bfe binds ?g_itemButtonBegin@@3PAUItemButtonEntry@@A	
+013bab8c	move	013bab8c	agree_descriptive	agree_pdb	
+013bab94	move	013bab94	split_unknown	agree_pdb	
+013baba0	move	013baba0	split_unknown	agree_pdb	
+013baba4	move	013baba4	split_unknown	agree_pdb	
+013bad18	stays_open	013bad18	split_unknown	stays: 007167e0 binds ?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@2V?$v	
+013bad80	stays_open	013bad80	split_unknown	stays: 00762090 binds ?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A	
+013baef8	stays_open	013baef8	split_unknown	stays: 007e92d0 binds ?g_ScriptedHookThings@@3UCThingList@@A	
+013baefc	stays_open	013baefc	split_unknown	stays: 007e92d0 binds ?g_AvoidRegionThings@@3UCThingList@@A	
+013baf14	move	013baf14	split_unknown	agree_pdb	
+013c5a88	move	013c5a88	split_fixable	agree_pdb	
+013d2828	move	013d2828	split_unknown	agree_pdb	
+013d2d1c	move	013d2d1c	split_unknown	agree_pdb	
+013d2d48	stays_open	013d2d48	split_unknown	stays: 00a86e20 binds ?g_PhysicsFacesTriangleStamps@@3PAKA 00a86ea0 binds ?g_mapStamps_013d2d48@@3UCRetailVector_long@@A	

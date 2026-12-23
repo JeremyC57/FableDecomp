@@ -1,0 +1,119 @@
+row	kind	address	old	new	note
+00ba6ef0	self	00ba6ef0	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	same
+00ba6ef0	source		00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0.cpp	<plans>/src1/00ba6ef0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ba6ef0	test		00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0_test.cpp	unchanged	PASS
+00ba6ef0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+006dc2e0	self	006dc2e0	(no line)	??$__copy@PBJV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@PBJ0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+006dc2e0	source		00/6d/std_copy_006dc2e0.cpp	<plans>/src1/006dc2e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006dc2e0	test		00/6d/std_copy_006dc2e0_test.cpp	unchanged	PASS
+006dc2e0	call	00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00b9bfa0	self	00b9bfa0	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	same
+00b9bfa0	source		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0.cpp	<plans>/src1/00b9bfa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b9bfa0	test		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_GetSupportedTypes_00b9bfa0_test.cpp	unchanged	PASS
+00b9bfa0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00ba7770	self	00ba7770	(no line)	?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00ba7770	source		00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770.cpp	<plans>/src1/00ba7770.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ba7770	test		00/ba/CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes_00ba7770_test.cpp	unchanged	PASS
+00ba7770	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00babf30	self	00babf30	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00babf30	source		00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30.cpp	<plans>/src1/00babf30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00babf30	test		00/ba/CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes_00babf30_test.cpp	unchanged	PASS
+00babf30	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bacd10	self	00bacd10	(no line)	?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bacd10	source		00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10.cpp	<plans>/src1/00bacd10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bacd10	test		00/ba/CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes_00bacd10_test.cpp	unchanged	PASS
+00bacd10	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bb1600	self	00bb1600	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bb1600	source		00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600.cpp	<plans>/src1/00bb1600.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bb1600	test		00/bb/CEnginePrimitiveManagerSprites_GetSupportedTypes_00bb1600_test.cpp	unchanged	PASS
+00bb1600	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bb6be0	self	00bb6be0	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bb6be0	source		00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0.cpp	<plans>/src1/00bb6be0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bb6be0	test		00/bb/CEnginePrimitiveManagerWeatherMask_GetSupportedTypes_00bb6be0_test.cpp	unchanged	PASS
+00bb6be0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bbac20	self	00bbac20	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bbac20	source		00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20.cpp	<plans>/src1/00bbac20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bbac20	test		00/bb/CEnginePrimitiveManagerDecal_GetSupportedTypes_00bbac20_test.cpp	unchanged	PASS
+00bbac20	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bbcf30	self	00bbcf30	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bbcf30	source		00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30.cpp	<plans>/src1/00bbcf30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bbcf30	test		00/bb/CEnginePrimitiveManagerParticleGroup_GetSupportedTypes_00bbcf30_test.cpp	unchanged	PASS
+00bbcf30	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bbea30	self	00bbea30	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bbea30	source		00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30.cpp	<plans>/src1/00bbea30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bbea30	test		00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes_00bbea30_test.cpp	unchanged	PASS
+00bbea30	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bc5bc0	self	00bc5bc0	(no line)	?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bc5bc0	source		00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0.cpp	<plans>/src1/00bc5bc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bc5bc0	test		00/bc/CEnginePrimitiveChangerManager_GetSupportedTypes_00bc5bc0_test.cpp	unchanged	PASS
+00bc5bc0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bc6540	self	00bc6540	(no line)	?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bc6540	source		00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540.cpp	<plans>/src1/00bc6540.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bc6540	test		00/bc/CEnginePrimitiveGroupManager_GetSupportedTypes_00bc6540_test.cpp	unchanged	PASS
+00bc6540	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bc97c0	self	00bc97c0	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bc97c0	source		00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0.cpp	<plans>/src1/00bc97c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bc97c0	test		00/bc/CEnginePrimitiveManagerLines_GetSupportedTypes_00bc97c0_test.cpp	unchanged	PASS
+00bc97c0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bca910	self	00bca910	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bca910	source		00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910.cpp	<plans>/src1/00bca910.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bca910	test		00/bc/CEnginePrimitiveManagerSpriteTrails_GetSupportedTypes_00bca910_test.cpp	unchanged	PASS
+00bca910	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bcc7c0	self	00bcc7c0	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bcc7c0	source		00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0.cpp	<plans>/src1/00bcc7c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bcc7c0	test		00/bc/CEnginePrimitiveManagerWeaponTrails_GetSupportedTypes_00bcc7c0_test.cpp	unchanged	PASS
+00bcc7c0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bce030	self	00bce030	(no line)	?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00bce030	source		00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030.cpp	<plans>/src1/00bce030.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bce030	test		00/bc/CEnginePrimitiveManagerFlareSprites_GetSupportedTypes_00bce030_test.cpp	unchanged	PASS
+00bce030	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00bd27f0	self	00bd27f0	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	same
+00bd27f0	source		00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0.cpp	<plans>/src1/00bd27f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bd27f0	test		00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0_test.cpp	unchanged	PASS
+00bd27f0	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00be1a80	self	00be1a80	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	same
+00be1a80	source		00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80.cpp	<plans>/src1/00be1a80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00be1a80	test		00/be/CEnginePrimitiveManager2DParticleGroup_GetSupportedTypes_00be1a80_test.cpp	unchanged	PASS
+00be1a80	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00be2280	self	00be2280	(no line)	?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	evidence Ego_r+FableWin
+00be2280	source		00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280.cpp	<plans>/src1/00be2280.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00be2280	test		00/be/CEnginePrimitive2DViewportManager_GetSupportedTypes_00be2280_test.cpp	unchanged	PASS
+00be2280	call	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	evidence none; is the self
+00ba6ef0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006dc2e0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00b9bfa0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00ba7770	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00babf30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bacd10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bb1600	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bb6be0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bbac20	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bbcf30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bbea30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bc5bc0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bc6540	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bc97c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bca910	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bcc7c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bce030	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00bd27f0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00be1a80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00be2280	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00440990	binding	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z		goes
+00440990	binding	00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z		goes
+00440990	move	00440990	split_unknown	agree_std	
+00ba7770	move	00ba7770	rtti_identified	agree_pdb	
+00babf30	move	00babf30	rtti_identified	agree_pdb	
+00bacd10	move	00bacd10	rtti_identified	agree_pdb	
+00bb1600	move	00bb1600	rtti_identified	agree_pdb	
+00bb6be0	move	00bb6be0	rtti_identified	agree_pdb	
+00bbac20	move	00bbac20	rtti_identified	agree_pdb	
+00bbcf30	move	00bbcf30	rtti_identified	agree_pdb	
+00bbea30	move	00bbea30	rtti_identified	agree_pdb	
+00bc5bc0	move	00bc5bc0	rtti_identified	agree_pdb	
+00bc6540	move	00bc6540	rtti_identified	agree_pdb	
+00bc97c0	move	00bc97c0	rtti_identified	agree_pdb	
+00bca910	move	00bca910	rtti_identified	agree_pdb	
+00bcc7c0	move	00bcc7c0	rtti_identified	agree_pdb	
+00bce030	move	00bce030	rtti_identified	agree_pdb	
+00be2280	move	00be2280	rtti_identified	agree_pdb	

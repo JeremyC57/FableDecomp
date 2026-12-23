@@ -1,0 +1,52 @@
+row	kind	address	old	new	note
+0040efb0	self	0040efb0	?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	evidence Ego_r+FableWin
+0040efb0	source		00/40/CPersistTraitsfloat_TransferBinaryIn_0040efb0.cpp	<lane>/0040efb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0040efb0	test		00/40/CPersistTraitsfloat_TransferBinaryIn_0040efb0_test.cpp	unchanged	PASS
+00464d23	self	00464d23	(no line)	??$GFSerialiseVectorBinaryIn@M@@YIXAAVCMemoryDataInputStream@@AAV?$vector@MV?$allocator@M@std@@@std@@@Z	evidence Ego_r+FableWin
+00464d23	source		00/46/global_GFSerialiseVectorBinaryInfloat_00464d23.cpp	<lane>/00464d23.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00464d23	test		00/46/global_GFSerialiseVectorBinaryInfloat_00464d23_test.cpp	unchanged	PASS
+00464d23	call	00442770	?resize@?$vector@M@std@@QAEXIABM@Z	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z	evidence none; is the self
+00464d23	call	0040efb0	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	evidence Ego_r+FableWin; is the self
+0045dadb	self	0045dadb	(no line)	??$GFSerialiseMapBinaryIn@MW4ETargetingType@@U?$less@W4ETargetingType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z	evidence FableWin
+0045dadb	source		00/45/global_GFSerialiseMapBinaryIn_0045dadb.cpp	<lane>/0045dadb.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0045dadb	test		00/45/global_GFSerialiseMapBinaryIn_0045dadb_test.cpp	unchanged	PASS
+0045f360	self	0045f360	(no line)	??$GFSerialiseMapBinaryIn@MW4EOpinion@@U?$less@W4EOpinion@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@@Z	evidence FableWin
+0045f360	source		00/45/global_GFSerialiseMapBinaryIn_0045f360.cpp	<lane>/0045f360.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0045f360	test		00/45/global_GFSerialiseMapBinaryIn_0045f360_test.cpp	unchanged	PASS
+004e6801	self	004e6801	(no line)	??$GFSerialiseMapBinaryIn@MW4EQuakeStrength@@U?$less@W4EQuakeStrength@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@@Z	evidence Ego_r+FableWin
+004e6801	source		00/4e/global_GFSerialiseMapBinaryIn_004e6801.cpp	<lane>/004e6801.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004e6801	test		00/4e/global_GFSerialiseMapBinaryIn_004e6801_test.cpp	unchanged	PASS
+004e6a9c	self	004e6a9c	(no line)	??$GFSerialiseMapBinaryIn@MW4EQuakeLength@@U?$less@W4EQuakeLength@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@@Z	evidence FableWin
+004e6a9c	source		00/4e/global_GFSerialiseMapBinaryIn_004e6a9c.cpp	<lane>/004e6a9c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004e6a9c	test		00/4e/global_GFSerialiseMapBinaryIn_004e6a9c_test.cpp	unchanged	PASS
+004ecdac	self	004ecdac	(no line)	??$GFSerialiseMapBinaryIn@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	evidence FableWin
+004ecdac	source		00/4e/global_GFSerialiseMapBinaryIn_004ecdac.cpp	<lane>/004ecdac.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004ecdac	test		00/4e/global_GFSerialiseMapBinaryIn_004ecdac_test.cpp	unchanged	PASS
+00830fe0	self	00830fe0	(no line)	?SerialiseGameState@CThingAICreature@@UAE_NAAVCPersistContext@@@Z	evidence Ego_r+FableWin
+00830fe0	source		00/83/CThingAICreature_SerialiseGameState_00830fe0.cpp	<lane>/00830fe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00830fe0	test		00/83/CThingAICreature_SerialiseGameState_00830fe0_test.cpp	unchanged	PASS
+004616d6	self	004616d6	(no line)	??$GFSerialiseMapBinaryIn@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z	evidence FableWin
+004616d6	source		00/46/global_GFSerialiseMapBinaryIn_004616d6.cpp	<lane>/004616d6.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004616d6	test		00/46/global_GFSerialiseMapBinaryIn_004616d6_test.cpp	unchanged	PASS
+0046190a	self	0046190a	(no line)	??$GFSerialiseMapBinaryIn@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z	evidence FableWin
+0046190a	source		00/46/global_GFSerialiseMapBinaryIn_0046190a.cpp	<lane>/0046190a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0046190a	test		00/46/global_GFSerialiseMapBinaryIn_0046190a_test.cpp	unchanged	PASS
+00466889	self	00466889	(no line)	??$GFSerialiseMapBinaryIn@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z	evidence FableWin
+00466889	source		00/46/global_GFSerialiseMapBinaryIn_00466889.cpp	<lane>/00466889.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00466889	test		00/46/global_GFSerialiseMapBinaryIn_00466889_test.cpp	unchanged	PASS
+0040efb0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 004e50c0= 004e9642= 0067c200= 00762620= 00b079b0= 00b0d360= 00b17030= 00b1a870= 00b22670=
+00464d23	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0045dadb	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0045f360	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004e6801	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004e6a9c	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004ecdac	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00830fe0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004616d6	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0046190a	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00466889	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0040efb0	binding	0040efb0	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z		goes
+00442770	binding	00442770	?resize@?$vector@M@std@@QAEXIABM@Z		goes
+0040efb0	move	0040efb0	split_fixable	agree_pdb	
+00442770	stays_open	00442770	split_unknown	stays: 007020d0 binds ?resize@?$CArray@M@@QAEXKABM@Z 00bcd660 binds ?resize@?$CNativeVector12@M@@QAEXKABM@Z 0043a380 binds ?resize@CFloatVector@@QAEXKABM@Z	
+00464d23	move	00464d23	split_fixable	agree_pdb	

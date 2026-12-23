@@ -1,0 +1,51 @@
+row	kind	address	old	new	note
+0075b8d0	self	0075b8d0	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin
+0075b8d0	source		00/75/stdvector_operator_0075b8d0.cpp	<plans>/src4/0075b8d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075b8d0	test		00/75/stdvector_operator_0075b8d0_test.cpp	unchanged	PASS
+0075b8d0	call	0075b800	??$_M_allocate_and_copy@PBVC3DVector@@@?$vector@VC3DVector@@@std@@QAEPAVC3DVector@@IPBV2@0@Z	??$_M_allocate_and_copy@PBVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV2@0@Z	evidence none; is the self
+0075b8d0	call	006efdb0	??$__uninitialized_copy@VC3DVector@@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z	??$__uninitialized_copy@PBVC3DVector@@V1@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none; self of target: ??$__uninitialized_copy@VC3DVector@@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_
+00a58130	self	00a58130	?ProcessPoints@CLinearSpline@NBBBMaths@@QAEXJ@Z	?ProcessPoints@CLinearSpline@NBBBMaths@@QAEXJ@Z	same
+00a58130	flags		(default)	/Gr	`// Flags:` line of the source
+00a58130	source		00/a5/NBBBMathsCLinearSpline_ProcessPoints_00a58130.cpp	<plans>/src4/00a58130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a58130	test		00/a5/NBBBMathsCLinearSpline_ProcessPoints_00a58130_test.cpp	unchanged	PASS
+00b13530	self	00b13530	?DatabaseSerialise@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	same
+00b13530	flags		(default)	/Gr	`// Flags:` line of the source
+00b13530	source		00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp	<plans>/src4/00b13530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b13530	test		00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530_test.cpp	unchanged	PASS
+00b149d0	self	00b149d0	?ReadBinary@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	?ReadBinary@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	same
+00b149d0	source		00/b1/NParticleEngineCPSCEmitterGeneric_ReadBinary_00b149d0.cpp	<plans>/src4/00b149d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b149d0	test		00/b1/NParticleEngineCPSCEmitterGeneric_ReadBinary_00b149d0_test.cpp	unchanged	PASS
+00b20fd0	self	00b20fd0	?GetPointAtPos@CSplineRandomOffsetData@@QAEXPAVC3DVector@@MM@Z	?GetPointAtPos@CSplineRandomOffsetData@@QAEXPAVC3DVector@@MM@Z	same
+00b20fd0	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0.cpp	<plans>/src4/00b20fd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b20fd0	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtPos_00b20fd0_test.cpp	unchanged	PASS
+00b21090	self	00b21090	?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z	?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z	same
+00b21090	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090.cpp	<plans>/src4/00b21090.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b21090	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_GetPointAtIndex_00b21090_test.cpp	unchanged	PASS
+00b21160	self	00b21160	?Update@CSplineRandomOffsetData@@QAEXXZ	?Update@CSplineRandomOffsetData@@QAEXXZ	same
+00b21160	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160.cpp	<plans>/src4/00b21160.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b21160	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Update_00b21160_test.cpp	unchanged	PASS
+00b211b0	self	00b211b0	?InterpolateTo@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z	?InterpolateTo@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z	same
+00b211b0	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_InterpolateTo_00b211b0.cpp	<plans>/src4/00b211b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b211b0	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_InterpolateTo_00b211b0_test.cpp	unchanged	PASS
+00b21e90	self	00b21e90	?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z	?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z	same
+00b21e90	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp	<plans>/src4/00b21e90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b21e90	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90_test.cpp	unchanged	PASS
+00b22100	self	00b22100	?ReadBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z	?ReadBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z	same
+00b22100	flags		(default)	/Gr	`// Flags:` line of the source
+00b22100	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp	<plans>/src4/00b22100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22100	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100_test.cpp	unchanged	PASS
+00b22310	self	00b22310	?InterpolateTo@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@M@Z	?InterpolateTo@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@M@Z	same
+00b22310	source		00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp	<plans>/src4/00b22310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22310	test		00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310_test.cpp	unchanged	PASS
+00b22530	self	00b22530	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	same
+00b22530	source		00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp	<plans>/src4/00b22530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22530	test		00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530_test.cpp	unchanged	PASS
+00b22b40	self	00b22b40	?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	same
+00b22b40	source		00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp	<plans>/src4/00b22b40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22b40	test		00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40_test.cpp	unchanged	PASS
+006efdb0	stays_open	006efdb0	split_unknown	stays: own self binds ??$__uninitialized_copy@VC3DVector@@@std@@YIPAVC3DVector@@PB	
+0075b800	move	0075b800	split_unknown	agree_std	
+0075b8d0	stays_open	0075b8d0	split_pdb_multi	stays: 00b21dd0 binds ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z 00764e90 binds ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z 00bcd8f0 binds ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	
+00b20fd0	stays_open	00b20fd0	split_fixable	stays: 00b21940 binds ?GetPointAtPos@CSplineRandomOffsetData@CPSCSplineBase@NParti	
+00b21090	stays_open	00b21090	split_fixable	stays: 00b219a0 binds ?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NPar	
+00b21160	stays_open	00b21160	split_fixable	stays: 00b215e0 binds ?Update@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngi	

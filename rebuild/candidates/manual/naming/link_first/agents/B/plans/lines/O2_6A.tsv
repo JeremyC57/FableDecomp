@@ -1,0 +1,114 @@
+row	kind	address	old	new	note
+009b71b0	self	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none
+009b71b0	source		00/9b/stdvector_Minsertoverflow_009b71b0.cpp	<plans>/src2/009b71b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b71b0	test		00/9b/stdvector_Minsertoverflow_009b71b0_test.cpp	unchanged	not run
+009b05f0	self	009b05f0	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	same
+009b05f0	source		00/9b/CDefinitionManager_CheckDependencies_009b05f0.cpp	<plans>/src2/009b05f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b05f0	test		00/9b/CDefinitionManager_CheckDependencies_009b05f0_test.cpp	unchanged	not run
+009b05f0	call	00999c50	?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	evidence Ego_r+FableWin; self of target: none
+009b05f0	call	009b71b0	?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+009b05f0	call	00999cb0	?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	evidence Ego_r+FableWin; self of target: none
+009b05f0	call	009b8ef0	?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z	??$sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; is the self
+009b8070	self	009b8070	?__destroy_aux@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@1@0ABU__false_type@1@@Z	??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z	evidence none
+009b8070	source		00/9b/std_destroyaux_009b8070.cpp	<plans>/src2/009b8070.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b8070	test		00/9b/std_destroyaux_009b8070_test.cpp	unchanged	not run
+009b02e0	self	009b02e0	??1CDefinitionManager@@QAE@XZ	??1CDefinitionManager@@QAE@XZ	same
+009b02e0	source		00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp	<plans>/src2/009b02e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b02e0	test		00/9b/CDefinitionManager_CDefinitionManager_009b02e0_test.cpp	unchanged	not run
+009b02e0	call	009b8070	?DestroyRange_CDefClassInfo@@YIXPAUCDefClassInfo@@0ABU__false_type@@@Z	??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z	evidence none; is the self
+009b2cb0	self	009b2cb0	??$__unguarded_insertion_sort_aux@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@00V?$CKeyPairCompareLess@KUSValue8@@@@@Z	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none
+009b2cb0	source		00/9b/STL_unguardedinsertionsortaux_009b2cb0.cpp	<plans>/src2/009b2cb0.cpp	HEAD grade MATCH; new grade MATCH
+009b2cb0	test		00/9b/STL_unguardedinsertionsortaux_009b2cb0_test.cpp	unchanged	not run
+009b6830	self	009b6830	?FinalInsertionSort_SElement12_009b6830@@YIXPAUSElement12@@0USCompare@@@Z	??$__final_insertion_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none
+009b6830	source		00/9b/global_FinalInsertionSortSElement12009b6830_009b6830.cpp	<plans>/src2/009b6830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b6830	test		00/9b/global_FinalInsertionSortSElement12009b6830_009b6830_test.cpp	unchanged	not run
+009b6830	call	009b5670	?InsertionSort_009b5670@@YIXPAUSElement12@@0USCompare@@@Z	??$__insertion_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; self of target: none
+009b6830	call	009b2cb0	?UnguardedInsertionSortAux_009b2cb0@@YIXPAUSElement12@@00USCompare@@@Z	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; is the self
+009b84c0	self	009b84c0	?Sort_SElement12_009b84c0@@YIXPAUSElement12@@0USCompare@@@Z	??$sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none
+009b84c0	source		00/9b/global_SortSElement12009b84c0_009b84c0.cpp	<plans>/src2/009b84c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b84c0	test		00/9b/global_SortSElement12009b84c0_009b84c0_test.cpp	unchanged	not run
+009b84c0	call	009b7dd0	?IntrosortLoop_009b7dd0@@YIXPAUSElement12@@00JUSCompare@@@Z	??$__introsort_loop@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; is the self
+009b84c0	call	009b6830	?FinalInsertionSort_009b6830@@YIXPAUSElement12@@0USCompare@@@Z	??$__final_insertion_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; is the self
+009b0200	self	009b0200	(no line)	?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z	evidence Ego_r+FableWin
+009b0200	source		00/9b/CParentDefClassBase_InternalSaveBinary_009b0200.cpp	<plans>/src2/009b0200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b0200	test		00/9b/CParentDefClassBase_InternalSaveBinary_009b0200_test.cpp	unchanged	not run
+009b0200	call	009b84c0	?SortSubDefInfos_009b84c0@@YIXPAUCSubDefInfoPair@@0UCSubDefKeyCompare@@@Z	??$sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; is the self
+009b4650	self	009b4650	??$__linear_insert@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@0U10@V?$CKeyPairCompareLess@KUSValue8@@@@@Z	??$__linear_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none
+009b4650	source		00/9b/STL_linearinsert_009b4650.cpp	<plans>/src2/009b4650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b4650	test		00/9b/STL_linearinsert_009b4650_test.cpp	unchanged	not run
+009b4650	call	009b18e0	??$__copy_backward@PAU?$pair@KUSValue8@@@std@@PAU12@H@std@@YIPAU?$pair@KUSValue8@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+009b4650	call	009b1a30	??$__unguarded_linear_insert@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@U10@V?$CKeyPairCompareLess@KUSValue8@@@@@Z	??$__unguarded_linear_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none; is the self
+009b1a30	self	009b1a30	??$__unguarded_linear_insert@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@U10@V?$CKeyPairCompareLess@KUSValue8@@@@@Z	??$__unguarded_linear_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	evidence none
+009b1a30	source		00/9b/STL_unguardedlinearinsert_009b1a30.cpp	<plans>/src2/009b1a30.cpp	HEAD grade MATCH; new grade MATCH
+009b1a30	test		00/9b/STL_unguardedlinearinsert_009b1a30_test.cpp	unchanged	not run
+009b4430	self	009b4430	??$_M_range_insert@PBQAUCInstantiatedDefInfo@@@?$vector@PAUCInstantiatedDefInfo@@V?$allocator@PAUCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAUCInstantiatedDefInfo@@PBQAU2@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z	evidence none
+009b4430	source		00/9b/stdvectorCInstantiatedDefInfo_Mrangeinsert_009b4430.cpp	<plans>/src2/009b4430.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b4430	test		00/9b/stdvectorCInstantiatedDefInfo_Mrangeinsert_009b4430_test.cpp	unchanged	not run
+009b6eb0	self	009b6eb0	?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@@@@QAEXXZ	?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	evidence Ego_r+FableWin
+009b6eb0	source		00/9b/CArrayCInstantiatedDefInfo_DeallocateUnusedMemory_009b6eb0.cpp	<plans>/src2/009b6eb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b6eb0	test		00/9b/CArrayCInstantiatedDefInfo_DeallocateUnusedMemory_009b6eb0_test.cpp	unchanged	not run
+009b6eb0	call	009b4f30	?reserve@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXI@Z	?reserve@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXI@Z	evidence FableWin; is the self
+009b6eb0	call	009b4430	?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@@PBQAV3@1ABUforward_iterator_tag@2@@Z	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z	evidence none; is the self
+009b6eb0	call	009b4b80	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@@@@QAEXXZ	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	evidence FableWin; is the self
+009ae5f0	self	009ae5f0	(no line)	?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ	evidence Ego_r+FableWin
+009ae5f0	source		00/9a/CDefinitionManager_RemoveUnusedMemory_009ae5f0.cpp	<plans>/src2/009ae5f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ae5f0	test		00/9a/CDefinitionManager_RemoveUnusedMemory_009ae5f0_test.cpp	unchanged	not run
+009ae5f0	call	009b6eb0	?DeallocateUnusedMemory@?$CArray@PAUCInstantiatedDefInfo@@@@QAEXXZ	?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	evidence Ego_r+FableWin; is the self
+009ae5f0	call	009b79b0	?DeallocateUnusedMemory@?$CArray@USSubDefEntry@@@@QAEXXZ	?DeallocateUnusedMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	evidence Ego_r+FableWin; is the self
+00a39a00	self	00a39a00	(no line)	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	evidence FableWin
+00a39a00	source		00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp	<plans>/src2/00a39a00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a39a00	test		00/a3/CArray_DeallocateUnusedMemory_00a39a00_test.cpp	unchanged	not run
+00a39a00	call	00a39610	??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	evidence none; is the self
+009b7ca0	self	009b7ca0	?push_back@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXABU?$pair@VCCharString@@K@2@@Z	?push_back@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXABU?$pair@VCCharString@@K@2@@Z	same
+009b7ca0	source		00/9b/STLvector_pushback_009b7ca0.cpp	<plans>/src2/009b7ca0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b7ca0	test		00/9b/STLvector_pushback_009b7ca0_test.cpp	unchanged	not run
+009b7ca0	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+009b83b0	self	009b83b0	(no line)	?Insert@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXABVCCharString@@ABK@Z	evidence FableWin
+009b83b0	source		00/9b/CVectorMap_Insert_009b83b0.cpp	<plans>/src2/009b83b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b83b0	test		00/9b/CVectorMap_Insert_009b83b0_test.cpp	unchanged	not run
+009b83b0	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ae2d90	self	00ae2d90	(no line)	?AddExportParticle@CParticleProgram@@QAEXABVCCharString@@K@Z	evidence Ego_r+FableWin
+00ae2d90	source		00/ae/CParticleProgram_AddExportParticle_00ae2d90.cpp	<plans>/src2/00ae2d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae2d90	test		00/ae/CParticleProgram_AddExportParticle_00ae2d90_test.cpp	unchanged	not run
+00ae2d90	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ae3c30	self	00ae3c30	(no line)	?ReadFromFile@CParticleProgram@@QAE_NAAVCDataInputStream@@AAVCMovableResourceMemoryPool@@@Z	evidence Ego_r+FableWin
+00ae3c30	source		00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp	<plans>/src2/00ae3c30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae3c30	test		00/ae/CParticleProgram_ReadFromFile_00ae3c30_test.cpp	unchanged	not run
+009b7b10	self	009b7b10	(no line)	?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ	evidence Ego_r+FableWin
+009b7b10	source		00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp	<plans>/src2/009b7b10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b7b10	test		00/9b/CArray_DeallocateUnusedMemory_009b7b10_test.cpp	unchanged	not run
+009b7b10	call	009b54e0	??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z	evidence none; self of target: ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$p
+009b8ef0	self	009b8ef0	?Sort_SElement8_009b8ef0@@YIXPAUSElement8@@0USCompare@@@Z	??$sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none
+009b8ef0	source		00/9b/global_SortSElement8009b8ef0_009b8ef0.cpp	<plans>/src2/009b8ef0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+009b8ef0	test		00/9b/global_SortSElement8009b8ef0_009b8ef0_test.cpp	unchanged	not run
+009b8ef0	call	009b8b50	?IntrosortLoop_009b8b50@@YIXPAUSElement8@@00JUSCompare@@@Z	??$__introsort_loop@PAU?$pair@VCCharString@@K@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@00HV?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; is the self
+009b8ef0	call	009b69e0	?InsertionSort_009b69e0@@YIXPAUSElement8@@0USCompare@@@Z	??$__insertion_sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; is the self
+009b8ef0	call	009b5a20	?UnguardedInsertionSortAux_009b5a20@@YIXPAUSElement8@@00USCompare@@@Z	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@00V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; is the self
+009b5a20	self	009b5a20	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@J@std@@U12@V?$CKeyPairCompareLess@VCCharString@@J@@@std@@YIXPAU?$pair@VCCharString@@J@0@00V?$CKeyPairCompareLess@VCCharString@@J@@@Z	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@00V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none
+009b5a20	source		00/9b/STL_unguardedinsertionsortaux_009b5a20.cpp	<plans>/src2/009b5a20.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+009b5a20	test		00/9b/STL_unguardedinsertionsortaux_009b5a20_test.cpp	unchanged	not run
+009b5a20	call	009b47f0	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@J@std@@U12@V?$CKeyPairCompareLess@VCCharString@@J@@@std@@YIXPAU?$pair@VCCharString@@J@0@U10@V?$CKeyPairCompareLess@VCCharString@@J@@@Z	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@U10@V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; self of target: none
+00999c50	stays_open	00999c50	split_fixable	stays: 009aef60 binds ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@	
+00999cb0	stays_open	00999cb0	split_fixable	stays: 009aef60 binds ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@	
+009b02e0	stays_open	009b02e0	split_fixable	stays: 00cd4330 binds ??1CDefinitionManager@@UAE@XZ	
+009b18e0	move	009b18e0	split_unknown	agree_std	
+009b1a30	move	009b1a30	split_unknown	agree_std	
+009b2cb0	move	009b2cb0	split_unknown	agree_std	
+009b4430	move	009b4430	split_unknown	agree_std	
+009b47f0	move	009b47f0	split_unknown	agree_std	
+009b4b80	move	009b4b80	split_fixable	agree_pdb	
+009b4f30	move	009b4f30	split_fixable	agree_pdb	
+009b54e0	move	009b54e0	agree_std	split_* (stays: own self binds ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@st)	
+009b5670	move	009b5670	split_unknown	agree_std	
+009b5a20	move	009b5a20	split_unknown	agree_std	
+009b6830	move	009b6830	split_unknown	agree_std	
+009b69e0	move	009b69e0	split_unknown	agree_std	
+009b6eb0	move	009b6eb0	split_unknown	agree_pdb	
+009b71b0	move	009b71b0	split_unknown	agree_std	
+009b79b0	move	009b79b0	split_unknown	agree_pdb	
+009b7dd0	move	009b7dd0	split_unknown	agree_std	
+009b8070	move	009b8070	split_unknown	agree_std	
+009b84c0	move	009b84c0	split_unknown	agree_std	
+009b8b50	move	009b8b50	split_unknown	agree_std	
+009b8ef0	move	009b8ef0	split_unknown	agree_std	
+00a39610	move	00a39610	split_unknown	agree_std	

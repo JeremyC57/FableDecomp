@@ -1,0 +1,51 @@
+row	kind	address	old	new	note
+007380d0	self	007380d0	(no line)	??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z	evidence Ego_r+FableWin
+007380d0	source		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockUnarmedAttackDef_007380d0.cpp	<lane>/007380d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007380d0	test		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockUnarmedAttackDef_007380d0_test.cpp	unchanged	PASS
+007381f0	self	007381f0	(no line)	??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z	evidence Ego_r+FableWin
+007381f0	source		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockLightWeaponAttackDef_007381f0.cpp	<lane>/007381f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007381f0	test		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockLightWeaponAttackDef_007381f0_test.cpp	unchanged	PASS
+007382b0	self	007382b0	(no line)	??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z	evidence Ego_r+FableWin
+007382b0	source		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockHeavyWeaponAttackDef_007382b0.cpp	<lane>/007382b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007382b0	test		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockHeavyWeaponAttackDef_007382b0_test.cpp	unchanged	PASS
+00738370	self	00738370	(no line)	??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z	evidence Ego_r+FableWin
+00738370	source		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockProjectileWeaponAtta_00738370.cpp	<lane>/00738370.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00738370	test		00/73/CDefClassBase_GetSubDefCCombatAbilityBlockProjectileWeaponAtta_00738370_test.cpp	unchanged	PASS
+007355f0	self	007355f0	(no line)	?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	evidence Ego_r+FableWin
+007355f0	source		00/73/CTCCombat_SetCombatType_007355f0.cpp	<plans>/src2/007355f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007355f0	test		00/73/CTCCombat_SetCombatType_007355f0_test.cpp	unchanged	PASS
+007363a0	self	007363a0	?OnCreate@CTCCombat@@EAEXXZ	?OnCreate@CTCCombat@@EAEXXZ	same
+007363a0	flags		(default)	/Gr	`// Flags:` line of the source
+007363a0	option_s		-	../src/compiled/00/73/CTCCombat_SetCombatType_007355f0.cpp	thin row
+007363a0	source		00/73/CTCCombat_OnCreate_007363a0.cpp	<plans>/src2/007363a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007363a0	test		00/73/CTCCombat_OnCreate_007363a0_test.cpp	unchanged	PASS
+007363a0	call	00739bc0	?_M_insert_overflow@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00737f80	self	00737f80	?GetDef_00737f80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence FableWin
+00737f80	source		00/73/CDefinitionManager_GetDefCMeleeCombatAbilityDef_00737f80.cpp	<lane>/00737f80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00737f80	test		00/73/CDefinitionManager_GetDefCMeleeCombatAbilityDef_00737f80_test.cpp	unchanged	PASS
+00737ff0	self	00737ff0	?GetDef_00737ff0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence FableWin
+00737ff0	source		00/73/CDefinitionManager_GetDefCMeleeCombatAbilityDef_00737ff0.cpp	<lane>/00737ff0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00737ff0	test		00/73/CDefinitionManager_GetDefCMeleeCombatAbilityDef_00737ff0_test.cpp	unchanged	PASS
+00734320	self	00734320	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ	same
+00734320	source		00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp	<plans>/src2/00734320.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00734320	test		00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp	unchanged	PASS
+00739030	self	00739030	(no line)	??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	evidence Ego_r+FableWin
+00739030	option_s		-	../src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp	thin row
+00739030	source		00/73/CTCCombat_ResetBlockPercentageChance_00739030.cpp	<plans>/src2/00739030.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00739030	test		00/73/CTCCombat_ResetBlockPercentageChance_00739030_test.cpp	unchanged	PASS
+00739140	self	00739140	(no line)	??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	evidence Ego_r+FableWin
+00739140	option_s		-	../src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp	thin row
+00739140	source		00/73/CTCCombat_ResetBlockPercentageChance_00739140.cpp	<plans>/src2/00739140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00739140	test		00/73/CTCCombat_ResetBlockPercentageChance_00739140_test.cpp	unchanged	PASS
+00739250	self	00739250	(no line)	??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	evidence Ego_r+FableWin
+00739250	option_s		-	../src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp	thin row
+00739250	source		00/73/CTCCombat_ResetBlockPercentageChance_00739250.cpp	<plans>/src2/00739250.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00739250	test		00/73/CTCCombat_ResetBlockPercentageChance_00739250_test.cpp	unchanged	PASS
+00739360	self	00739360	(no line)	??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	evidence Ego_r+FableWin
+00739360	flags			(default)	`// Flags:` line of the source
+00739360	option_s		-	../src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp	thin row
+00739360	source		00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360.cpp	<plans>/src2/00739360.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00739360	test		00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360_test.cpp	unchanged	PASS
+00737f80	move	00737f80	split_fixable	agree_pdb	
+00737ff0	move	00737ff0	split_fixable	agree_pdb	
+00739bc0	move	00739bc0	split_unknown	agree_std	

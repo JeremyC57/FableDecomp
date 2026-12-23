@@ -1,0 +1,111 @@
+row	kind	address	old	new	note
+00825440	self	00825440	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	same
+00825440	source		00/82/CHeightMap_SetSizeZAt_00825440.cpp	<lane>/00825440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00825440	test		00/82/CHeightMap_SetSizeZAt_00825440_test.cpp	unchanged	PASS
+008f60c0	self	008f60c0	?AlterHeightBy@CHeightMap@@AAEXJJM@Z	?AlterHeightBy@CHeightMap@@AAEXJJM@Z	same
+008f60c0	source		00/8f/CHeightMap_AlterHeightBy_008f60c0.cpp	<lane>/008f60c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f60c0	test		00/8f/CHeightMap_AlterHeightBy_008f60c0_test.cpp	unchanged	PASS
+008f60c0	call	00825440	?SetSizeZAt@CHeightMap@@QAEXABVC2DCoordI@@M@Z	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	evidence Ego_r+FableWin; is the self
+0099b9a0	self	0099b9a0	??YCWideString@@QAEABV0@G@Z	??YCWideString@@QAEABV0@G@Z	same
+0099b9a0	flags		(default)	/Gr	`// Flags:` line of the source
+0099b9a0	option_s		-	../src/compiled/00/99/global_operator_0099c120.cpp	thin row
+0099b9a0	source		00/99/CWideString_operator_0099b9a0.cpp	<plans>/src2/0099b9a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099b9a0	test		00/99/CWideString_operator_0099b9a0_test.cpp	unchanged	PASS
+0099b9a0	call	0099c990	?reserve@CWideBasicString@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	evidence none; is the self
+0099b9a0	call	005123a0	?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	evidence none; self of target: none
+0099b9a0	call	0099c550	?_M_throw_length_error@CWideBasicString@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	evidence none; self of target: none
+0099b9a0	call	0099b3c0	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	evidence none; is the self
+00a02140	self	00a02140	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z	evidence Ego_r+FableWin
+00a02140	option_s		-	../src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	thin row
+00a02140	source		00/a0/CHandleBasedMemoryPool_BeginCritical_00a02140.cpp	<plans>/src2/00a02140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a02140	test		00/a0/CHandleBasedMemoryPool_BeginCritical_00a02140_test.cpp	unchanged	PASS
+00a02170	self	00a02170	?CHandleBasedMemoryPool_EndCritical@@YIXPAVCHandleBasedMemoryPool@@@Z	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ	evidence Ego_r+FableWin
+00a02170	option_s		-	../src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	thin row
+00a02170	source		00/a0/CHandleBasedMemoryPool_EndCritical_00a02170.cpp	<plans>/src2/00a02170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a02170	test		00/a0/CHandleBasedMemoryPool_EndCritical_00a02170_test.cpp	unchanged	PASS
+00a028b0	self	00a028b0	?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z	?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z	evidence Ego_r+FableWin
+00a028b0	source		00/a0/CHandleBasedMemoryPool_InternalSetResource_00a028b0.cpp	<lane>/00a028b0.cpp	HEAD grade MATCH; new grade MATCH
+00a028b0	test		00/a0/CHandleBasedMemoryPool_InternalSetResource_00a028b0_test.cpp	unchanged	PASS
+00a62e40	self	00a62e40	?AllocateResource@CMovableResourceMemoryPool@@QAE_NPAJPAVCMovableResource@@KK@Z	?AllocateResource@CMovableResourceMemoryPool@@QAE_NPAJPAVCMovableResource@@KK@Z	same
+00a62e40	source		00/a6/CMovableResourceMemoryPool_AllocateResource_00a62e40.cpp	<lane>/00a62e40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a62e40	test		00/a6/CMovableResourceMemoryPool_AllocateResource_00a62e40_test.cpp	unchanged	PASS
+00a62e40	call	00a02140	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z	evidence Ego_r+FableWin; is the self
+00a62e40	call	00a028b0	?InternalSetResource@CHandleBasedMemoryPool@@QAEXJPAX@Z	?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z	evidence Ego_r+FableWin; is the self
+00a62e40	call	00a02170	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ	evidence Ego_r+FableWin; is the self
+0099c120	self	0099c120	(no line)	??H@YI?AVCWideString@@ABV0@G@Z	evidence none
+0099c120	source		00/99/global_operator_0099c120.cpp	<plans>/src2/0099c120.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099c120	test		00/99/global_operator_0099c120_test.cpp	unchanged	PASS
+00a02220	self	00a02220	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z	same
+00a02220	source		00/a0/CHandleBasedMemoryPool_BeginShutdown_00a02220.cpp	<plans>/src2/00a02220.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a02220	test		00/a0/CHandleBasedMemoryPool_BeginShutdown_00a02220_test.cpp	unchanged	PASS
+00a03180	self	00a03180	?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z	?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z	same
+00a03180	source		00/a0/CHandleBasedMemoryPool_Allocate_00a03180.cpp	<plans>/src2/00a03180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a03180	test		00/a0/CHandleBasedMemoryPool_Allocate_00a03180_test.cpp	unchanged	PASS
+0078b230	self	0078b230	?GetDef_0078b230@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	evidence FableWin
+0078b230	source		00/78/CDefinitionManager_GetDef0078b230_0078b230.cpp	<lane>/0078b230.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0078b230	test		00/78/CDefinitionManager_GetDef0078b230_0078b230_test.cpp	unchanged	PASS
+008c0900	self	008c0900	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	same
+008c0900	source		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900.cpp	<lane>/008c0900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c0900	test		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900_test.cpp	unchanged	PASS
+008c0900	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008c0900	call	0078b230	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	evidence FableWin; is the self
+008c0900	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; self of target: none
+008c0900	call	007c0690	?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence Ego_r+FableWin; self of target: none
+008f3100	self	008f3100	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	same
+008f3100	source		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100.cpp	<lane>/008f3100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f3100	test		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100_test.cpp	unchanged	PASS
+008f3100	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008f3100	call	0078b230	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	evidence FableWin; is the self
+008f3100	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
+008f3100	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; self of target: none
+008f3100	call	007c0690	?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence Ego_r+FableWin; self of target: none
+007bd2d1	self	007bd2d1	(no line)	?OnSubShotTrigger@CTCShotDefinitionThrow@NThingShot@@MAEXXZ	evidence Ego_r+FableWin
+007bd2d1	source		00/7b/NThingShotCTCShotDefinitionThrow_OnSubShotTrigger_007bd2d1.cpp	<plans>/src2/007bd2d1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007bd2d1	test		00/7b/NThingShotCTCShotDefinitionThrow_OnSubShotTrigger_007bd2d1_test.cpp	unchanged	PASS
+007c0e80	self	007c0e80	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z	same
+007c0e80	source		00/7c/NThingShot_CreateShot_007c0e80.cpp	<plans>/src2/007c0e80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007c0e80	test		00/7c/NThingShot_CreateShot_007c0e80_test.cpp	unchanged	PASS
+0083c1e0	self	0083c1e0	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ	same
+0083c1e0	source		00/83/CThingSwitch_PeekDefinition_0083c1e0.cpp	<lane>/0083c1e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0083c1e0	test		00/83/CThingSwitch_PeekDefinition_0083c1e0_test.cpp	unchanged	PASS
+0083cc10	self	0083cc10	?OnThingWithScriptNameApplied@CThingSwitch@@UAEXABVCCharString@@ABVC3DVector@@AAVCThingCreatureBase@@@Z	?OnThingWithScriptNameApplied@CThingSwitch@@UAEXABVCCharString@@ABVC3DVector@@AAVCThingCreatureBase@@@Z	same
+0083cc10	source		00/83/CThingSwitch_OnThingWithScriptNameApplied_0083cc10.cpp	<lane>/0083cc10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0083cc10	test		00/83/CThingSwitch_OnThingWithScriptNameApplied_0083cc10_test.cpp	unchanged	PASS
+0083cc10	call	0083cfa0	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	evidence FableWin; is the self
+0083cc10	call	00411570	?Compare@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	evidence Ego_r+FableWin; is the self
+0083cfa0	self	0083cfa0	?GetDef_0083cfa0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	evidence FableWin
+0083cfa0	source		00/83/CDefinitionManager_GetDef0083cfa0_0083cfa0.cpp	<lane>/0083cfa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0083cfa0	test		00/83/CDefinitionManager_GetDef0083cfa0_0083cfa0_test.cpp	unchanged	PASS
+0079acc0	self	0079acc0	?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z	?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z	same
+0079acc0	source		00/79/CTCSummonSpell_CreateMinion_0079acc0.cpp	<lane>/0079acc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0079acc0	test		00/79/CTCSummonSpell_CreateMinion_0079acc0_test.cpp	unchanged	PASS
+00833a10	self	00833a10	(no line)	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	evidence Ego_r+FableWin
+00833a10	source		00/83/CThingAICreature_SuspendAI_00833a10.cpp	<lane>/00833a10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00833a10	test		00/83/CThingAICreature_SuspendAI_00833a10_test.cpp	unchanged	PASS
+00833a10	call	00835560	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z	evidence none; is the self
+00833a10	call	00835960	?Erase@CSuspenderSet@@QAEKABQAX@Z	?erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAEIABQAX@Z	evidence none; self of target: none
+00833a70	self	00833a70	?OnCreate@CThingAICreature@@MAE_NXZ	?OnCreate@CThingAICreature@@MAE_NXZ	same
+00833a70	source		00/83/CThingAICreature_OnCreate_00833a70.cpp	<lane>/00833a70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00833a70	test		00/83/CThingAICreature_OnCreate_00833a70_test.cpp	unchanged	PASS
+00833a70	call	0079bd80	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	evidence FableWin; is the self
+00833a70	call	00835560	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z	evidence none; is the self
+00411570	stays_open	00411570	split_fixable	stays: 008330d0 binds ?Compare@@YIJPBD0@Z 006d41f0 binds ?Compare@N006d41f0@@YIHPBD0@Z 00787f29 binds ?Compare_00411570@@YIJPBD0@Z	
+004c08c0	move	004c08c0	split_fixable	agree_pdb	
+005123a0	move	005123a0	split_unknown	agree_std	
+0078b230	move	0078b230	split_fixable	agree_pdb	
+0079bd80	move	0079bd80	split_fixable	agree_pdb	
+007c0690	move	007c0690	split_fixable	agree_pdb	
+007c0e80	stays_open	007c0e80	split_fixable	stays: 008c89d0 binds ?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VC	
+00825440	move	00825440	split_unknown	agree_pdb	
+00835560	move	00835560	split_unknown	agree_std	
+00835960	move	00835960	split_unknown	agree_std	
+0083cfa0	move	0083cfa0	split_fixable	agree_pdb	
+008f60c0	move	008f60c0	agree_unverified	agree_pdb	
+0099b3c0	move	0099b3c0	split_unknown	agree_descriptive	
+0099c550	stays_open	0099c550	split_unknown	stays: 0099cc80 binds ?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@	
+0099c990	move	0099c990	split_unknown	agree_std	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 006c17b0 binds ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 0065935e binds ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVC 008d06c0 binds ?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	
+00a02140	move	00a02140	agree_unverified	agree_pdb	
+00a02170	move	00a02170	split_unknown	agree_pdb	
+00a028b0	move	00a028b0	split_unknown	agree_pdb	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 006e4bd0 binds ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ 006a31d0 binds ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@Fable 006a3300 binds ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@Fable	

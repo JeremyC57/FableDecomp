@@ -1,0 +1,165 @@
+row	kind	address	old	new	note
+004b74e0	self	004b74e0	?Find_004b74e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	evidence none
+004b74e0	source		00/4b/global_Find004b74e0_004b74e0.cpp	<lane>/004b74e0.cpp	HEAD grade MATCH; new grade MATCH
+004b74e0	test		00/4b/global_Find004b74e0_004b74e0_test.cpp	unchanged	PASS
+004afdd0	self	004afdd0	?ContainsMember@CGroupList_004afdd0@@QAE_NUSMemberEntry_004afdd0@@@Z	?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z	evidence Ego_r+FableWin
+004afdd0	source		00/4a/CQuestManager_IsActiveQuestInRegion_004afdd0.cpp	<lane>/004afdd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004afdd0	test		00/4a/CQuestManager_IsActiveQuestInRegion_004afdd0_test.cpp	unchanged	PASS
+004afdd0	call	004b74e0	?Find_004b74e0@@YIPAUSMemberEntry_004afdd0@@PAU1@0ABU1@ABUrandom_access_iterator_tag_004afdd0@@@Z	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+004b7550	self	004b7550	?Find_004b7550@@YIPAJPAJ0ABJUCIteratorTag@@@Z	??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	evidence none
+004b7550	source		00/4b/global_Find004b7550_004b7550.cpp	<lane>/004b7550.cpp	HEAD grade MATCH; new grade MATCH
+004b7550	test		00/4b/global_Find004b7550_004b7550_test.cpp	unchanged	PASS
+004b3860	self	004b3860	?AddPRegion@CActiveQuest@CQuestManager@@QAEXPBVCRegion@@@Z	?AddPRegion@CActiveQuest@CQuestManager@@QAEXPBVCRegion@@@Z	same
+004b3860	source		00/4b/CQuestManagerCActiveQuest_AddPRegion_004b3860.cpp	<lane>/004b3860.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b3860	test		00/4b/CQuestManagerCActiveQuest_AddPRegion_004b3860_test.cpp	unchanged	PASS
+004b3860	call	004b7550	?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+004b3860	call	004ba640	?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@IAEXPAPBVCRegion@@ABQBV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+004b8770	self	004b8770	?erase@?$vector@VCCharString@@@std@@QAEPAVCCharString@@PAV3@@Z	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z	evidence none
+004b8770	source		00/4b/stdvectorCCharString_erase_004b8770.cpp	<plans>/src1/004b8770.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b8770	test		00/4b/stdvectorCCharString_erase_004b8770_test.cpp	unchanged	PASS
+004b0160	self	004b0160	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	same
+004b0160	source		00/4b/CQuestManager_OnQuestFinishScreenDisplayed_004b0160.cpp	<lane>/004b0160.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b0160	test		00/4b/CQuestManager_OnQuestFinishScreenDisplayed_004b0160_test.cpp	unchanged	PASS
+004b0160	call	004b8e40	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+004b0160	call	004b8770	?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z	evidence none; is the self
+00aebc90	self	00aebc90	?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	?GetVisibleEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z	evidence Ego_r+FableWin
+00aebc90	source		00/ae/CParticleEmitterManager_GetVisibleEmitterNames_00aebc90.cpp	<plans>/src1/00aebc90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aebc90	test		00/ae/CParticleEmitterManager_GetVisibleEmitterNames_00aebc90_test.cpp	unchanged	PASS
+00aebc90	call	004b8e40	??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z	??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+004b2fe0	self	004b2fe0	(no line)	?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	evidence Ego_r+FableWin
+004b2fe0	source		00/4b/CQuestManager_OnQuestStartScreenDisplayed_004b2fe0.cpp	<lane>/004b2fe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b2fe0	test		00/4b/CQuestManager_OnQuestStartScreenDisplayed_004b2fe0_test.cpp	unchanged	PASS
+004b2fe0	call	004b8e40	?FindString@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+004b3810	self	004b3810	?SetCreatureGenerationEnabledDuringScript@CQuestManager@@QAEXABVCCharString@@_N@Z	?SetCreatureGenerationEnabledDuringScript@CQuestManager@@QAEXABVCCharString@@_N@Z	same
+004b3810	source		00/4b/CQuestManager_SetCreatureGenerationEnabledDuringScript_004b3810.cpp	<lane>/004b3810.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b3810	test		00/4b/CQuestManager_SetCreatureGenerationEnabledDuringScript_004b3810_test.cpp	unchanged	PASS
+004b3810	call	004b8e40	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+00aebaf0	self	00aebaf0	(no line)	?GetActiveEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z	evidence Ego_r+FableWin
+00aebaf0	source		00/ae/NParticleEngineCParticleEmitterManager_GetActiveEmitterNames_00aebaf0.cpp	<plans>/src1/00aebaf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aebaf0	test		00/ae/NParticleEngineCParticleEmitterManager_GetActiveEmitterNames_00aebaf0_test.cpp	unchanged	PASS
+00aebaf0	call	004b8e40	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+006a7c00	self	006a7c00	?op@@YI_NPAVCThingFilter_HasInstantiationName@@PAXPAVCThing@@@Z	??RCThingFilter_HasInstantiationName@@QBE_NABVCThing@@@Z	evidence Ego_r+FableWin
+006a7c00	source		00/6a/CThingFilterHasInstantiationName_operator_006a7c00.cpp	<plans>/src1/006a7c00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006a7c00	test		00/6a/CThingFilterHasInstantiationName_operator_006a7c00_test.cpp	unchanged	PASS
+006a7c00	call	004b7980	@helper_4b7980@4	??8CDefString@@QBE_NABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+004b8050	self	004b8050	?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none
+004b8050	source		00/4b/stdlist_clear_004b8050.cpp	<lane>/004b8050.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b8050	test		00/4b/stdlist_clear_004b8050_test.cpp	unchanged	PASS
+006d4d40	self	006d4d40	?RemoveAllFollowers@CTCFollowed@@QAEXXZ	?RemoveAllFollowers@CTCFollowed@@QAEXXZ	same
+006d4d40	source		00/6d/CTCFollowed_RemoveAllFollowers_006d4d40.cpp	<lane>/006d4d40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006d4d40	test		00/6d/CTCFollowed_RemoveAllFollowers_006d4d40_test.cpp	unchanged	PASS
+006d4d40	call	004b8050	?clear@CFollowerList@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+007223d0	self	007223d0	??1CTCHeroMorph@@UAE@XZ	??1CTCHeroMorph@@UAE@XZ	same
+007223d0	source		00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp	<plans>/src1/007223d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007223d0	test		00/72/CTCHeroMorph_CTCHeroMorph_007223d0_test.cpp	unchanged	PASS
+007223d0	call	005b26e9	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z	evidence none; is the self
+007223d0	call	004b8050	?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+0074ab00	self	0074ab00	(no line)	?CTCCreatureGenerator_Destroy@@YIXPAVCTCCreatureGenerator@@@Z	evidence none
+0074ab00	source		00/74/CTCCreatureGenerator_Destroy_0074ab00.cpp	<lane>/0074ab00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0074ab00	test		00/74/CTCCreatureGenerator_Destroy_0074ab00_test.cpp	unchanged	PASS
+0074ab00	call	004b8050	?ClearList@@YIXPAX@Z	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+007fc8e0	self	007fc8e0	?OnInitialActivate@CTCKraken@@UAEXXZ	?OnInitialActivate@CTCKraken@@UAEXXZ	same
+007fc8e0	source		00/7f/CTCKraken_OnInitialActivate_007fc8e0.cpp	<lane>/007fc8e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007fc8e0	test		00/7f/CTCKraken_OnInitialActivate_007fc8e0_test.cpp	unchanged	PASS
+007fc8e0	call	004b8050	?clear@CThingPointerList@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+00944e80	self	00944e80	?IsRunnable@CAIStateGroup_WorkHammerAnvil@@MAE_NXZ	?IsRunnable@CAIStateGroup_WorkHammerAnvil@@MAE_NXZ	same
+00944e80	source		00/94/CAIStateGroupWorkHammerAnvil_IsRunnable_00944e80.cpp	<lane>/00944e80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00944e80	test		00/94/CAIStateGroupWorkHammerAnvil_IsRunnable_00944e80_test.cpp	unchanged	PASS
+00944e80	call	00618da0	??0CThingList@@QAE@ABU0@@Z	??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+00944e80	call	004b8050	?clear@CThingList@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+0071b200	self	0071b200	?OnKill@CTCThingOwner@@UAEXXZ	?OnKill@CTCThingOwner@@UAEXXZ	same
+0071b200	source		00/71/CTCThingOwner_OnKill_0071b200.cpp	<lane>/0071b200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0071b200	test		00/71/CTCThingOwner_OnKill_0071b200_test.cpp	unchanged	PASS
+0071b200	call	004b8050	?clear@CThingList@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+007e92d0	self	007e92d0	?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ	?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ	same
+007e92d0	source		00/7e/CTCAvoidRegionExit_RebuildStaticThingLists_007e92d0.cpp	<lane>/007e92d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007e92d0	test		00/7e/CTCAvoidRegionExit_RebuildStaticThingLists_007e92d0_test.cpp	unchanged	PASS
+007e92d0	call	004b8050	?clear@CThingList@@QAEXXZ	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	evidence none; is the self
+0042ac25	self	0042ac25	??1list_T_0042ac25@std@@QAE@XZ	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	evidence none
+0042ac25	source		00/42/std_list_T_0042ac25_dtor_0042ac25.cpp	<plans>/src1/0042ac25.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042ac25	test		00/42/std_list_T_0042ac25_dtor_0042ac25_test.cpp	unchanged	PASS
+0042ac25	call	0042a1e3	?clear@list_T_0042ac25@std@@QAEXXZ	?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ	evidence none; is the self
+0055cb10	self	0055cb10	(no line)	?SetEvent@CObservable@NUISystem@@UAEXW4EEvent@2@@Z	evidence Ego_r+FableWin
+0055cb10	source		00/55/NUISystemCObservable_SetEvent_0055cb10.cpp	<plans>/src1/0055cb10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0055cb10	test		00/55/NUISystemCObservable_SetEvent_0055cb10_test.cpp	unchanged	PASS
+0055cb10	call	0042ac25	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	evidence none; is the self
+0042bec0	self	0042bec0	?Destroy@Pair@@QAEXXZ	??1CObservable@NUISystem@@QAE@XZ	evidence Ego_r+FableWin
+0042bec0	source		00/42/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0042bec0.cpp	<plans>/src1/0042bec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042bec0	test		00/42/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0042bec0_test.cpp	unchanged	PASS
+0042bec0	call	0042ac25	?Release_0042ac25@Part@@QAEXXZ	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	evidence none; is the self
+0055cbe0	self	0055cbe0	(no line)	?SetOwnedEvent@CObservable@NUISystem@@UAEXPAVCObserver@2@W4EEvent@2@@Z	evidence Ego_r+FableWin
+0055cbe0	source		00/55/NUISystemCObservable_SetOwnedEvent_0055cbe0.cpp	<plans>/src1/0055cbe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0055cbe0	test		00/55/NUISystemCObservable_SetOwnedEvent_0055cbe0_test.cpp	unchanged	PASS
+0055cbe0	call	0055ce90	?_M_insert_dispatch@list@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z	??$_M_insert_dispatch@U?$_List_iterator@PAVCObserver@NUISystem@@U?$_Const_traits@PAVCObserver@NUISystem@@@std@@@std@@@?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCObserver@NUISystem@@U?$_Nonconst_traits@PAVCObserver@NUISystem@@@std@@@1@U?$_List_iterator@PAVCObserver@NUISystem@@U?$_Const_traits@PAVCObserver@NUISystem@@@std@@@1@1ABU__false_type@1@@Z	evidence none; is the self
+004b01b0	self	004b01b0	(no line)	?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z	evidence Ego_r+FableWin
+004b01b0	source		00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp	<lane>/004b01b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b01b0	test		00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0_test.cpp	unchanged	PASS
+004afd80	self	004afd80	(no line)	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z	evidence Ego_r+FableWin
+004afd80	source		00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp	<lane>/004afd80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004afd80	test		00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp	unchanged	PASS
+0042a1e3	self	0042a1e3	?clear_0042a1e3@List@@QAEXXZ	?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ	evidence none
+0042a1e3	source		00/42/CGuiControlTreePane_SortTreeRecursively_0042a1e3.cpp	<plans>/src1/0042a1e3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042a1e3	test		00/42/CGuiControlTreePane_SortTreeRecursively_0042a1e3_test.cpp	unchanged	PASS
+004b74e0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004afdd0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b7550	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b3860	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b8770	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b0160	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00aebc90	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b2fe0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b3810	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00aebaf0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006a7c00	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b8050	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 005fcbe0= 005fd410= 005fd5e0= 005fddd0= 005ff190= 0060c900= 0060eeb0= 00699130= 0069ae80= 0077dc40= 00919ae0= 0093aa40= 0093ab70= 0093b640= +1
+006d4d40	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007223d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0074ab00	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007fc8e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00944e80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0071b200	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007e92d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042ac25	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0041e3f6= 0041e641=
+0055cb10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042bec0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0041e3f6= 0041e641=
+0055cbe0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004b01b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004afd80	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042a1e3	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0041e3f6= 0041e641= 0055c950=
+0042a1e3	binding	0042a1e3	?clear@list_T_0042ac25@std@@QAEXXZ		goes
+0042ac25	binding	0042ac25	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ		goes
+0042ac25	binding	0042ac25	?Release_0042ac25@Part@@QAEXXZ		goes
+004b74e0	binding	004b74e0	?Find_004b74e0@@YIPAUSMemberEntry_004afdd0@@PAU1@0ABU1@ABUrandom_access_iterator_tag_004afdd0@@@Z		goes
+004b7550	binding	004b7550	?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z		goes
+004b7980	binding	004b7980	@helper_4b7980@4		goes
+004b8050	binding	004b8050	?ClearList@@YIXPAX@Z		goes
+004b8050	binding	004b8050	?clear@CFollowerList@@QAEXXZ		goes
+004b8050	binding	004b8050	?clear@CThingList@@QAEXXZ		goes
+004b8050	binding	004b8050	?clear@CThingPointerList@@QAEXXZ		goes
+004b8050	binding	004b8050	?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ		goes
+004b8770	binding	004b8770	?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z		goes
+004b8e40	binding	004b8e40	??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z		goes
+004b8e40	binding	004b8e40	?FindString@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z		goes
+004b8e40	binding	004b8e40	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z		goes
+004ba640	binding	004ba640	?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z		goes
+0055ce90	binding	0055ce90	?_M_insert_dispatch@list@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z		goes
+005b26e9	binding	005b26e9	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z		no line
+00618da0	binding	00618da0	??0CThingList@@QAE@ABU0@@Z		goes
+0042a1e3	move	0042a1e3	split_unknown	agree_std	
+0042ac25	move	0042ac25	split_fixable	agree_std	
+0042bec0	move	0042bec0	split_fixable	agree_pdb	
+004afdd0	move	004afdd0	split_fixable	agree_pdb	
+004b74e0	move	004b74e0	split_unknown	agree_std	
+004b7550	move	004b7550	split_unknown	agree_std	
+004b7980	stays_open	004b7980	split_fixable	stays: 005dcf70 binds ??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z	
+004b8050	stays_open	004b8050	split_unknown	stays: 01229e40 binds ?clear@CRetailList_004b8050@@QAEXXZ	
+004b8770	move	004b8770	split_unknown	agree_std	
+004b8e40	move	004b8e40	split_unknown	agree_std	
+004ba640	move	004ba640	split_unknown	agree_std	
+0055ce90	move	0055ce90	split_unknown	agree_std	
+005b26e9	move	005b26e9	split_unknown	agree_std	
+00618da0	move	00618da0	split_fixable	agree_pdb	
+006a7c00	move	006a7c00	split_fixable	agree_pdb	
+007223d0	stays_open	007223d0	split_fixable	stays: 007223b0 binds ?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z	
+0074ab00	stays_open	0074ab00	split_unknown	stays: 0074dd90 binds ?CTCCreatureGenerator_dtor@@YIXPAVCTCCreatureGenerator@@@Z	
+00aebc90	move	00aebc90	agree_std	agree_pdb	
