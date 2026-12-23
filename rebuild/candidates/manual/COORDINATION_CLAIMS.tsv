@@ -3030,3 +3030,8 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/libpk/CSemaphore.h	naming	done	header of landed B kits
 2026-12-23	B	00431277,0045da9a,0045f31f,00461695,004618c9,00463cdb,004645e0,00466848,0046fa57,004e507f,004e52b3,004e5636,004e5a39,004e628d,004e67c0,004e6a5b,004e7a62,004e9356,004ec62f	naming	claimed	B_MAPOUT_1: GFSerialiseMapBinaryOut homes under their PDB name
 2026-12-23	B	00471b73,00471be9,00471c19,00729360,00729a00,00787f29,00656ef2,006f9b20,006f9240,006f9ac0,006588dc	naming	claimed	B_LISTNAMES_1: list, vector and event name rows with their callers
+2026-12-23	B	rebuild/include/engine/CPersistTraits.h	naming	claimed	B_MAPOUT_1: FABLE_RETAIL_GFSERIALISEMAPBINARYOUT, one add-only opt-in
+2026-12-23	B	rebuild/include/engine/CTCCreatureExpression.h	naming	claimed	B_LISTNAMES_1: CTOR_DECL, one add-only opt-in
+2026-12-23	B	rebuild/include/engine/NAnimationEvents_CManager.h	naming	claimed	B_LISTNAMES_1: EVENT_NAMES, one add-only opt-in
+2026-12-23	B	rebuild/include/engine/C3DAnimationStats.h	naming	claimed	B_LISTNAMES_1: GETALLEVENTNAMES, one add-only opt-in
+2026-12-23	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_STRONG_31B, then B_LISTNAMES_1: LIST_ERASE_FORCEINLINE, one add-only opt-in
