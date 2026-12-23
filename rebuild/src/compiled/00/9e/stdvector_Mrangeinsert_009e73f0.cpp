@@ -1,5 +1,5 @@
-// std::vector::_M_range_insert(pair* pos, const pair* first, const pair* last, const forward_iterator_tag&) -- (vector<pair<CCharString, CSymbolMap::CSymbolInfo> >) STLport vector insert(pos, first, last) of the symbol map's 16-byte entries: shift the tail in place when capacity allows, else reallocate to size + max(size, n), copy prefix, range and suffix, destroy and free the old block
-// Leaf: ??$_M_range_insert@
+// std::vector::_M_range_insert(pair* pos, pair* first, pair* last, const forward_iterator_tag&) -- (vector<pair<CCharString, CSymbolMap::CSymbolInfo> >) STLport vector insert(pos, first, last) of the symbol map's 16-byte entries: shift the tail in place when capacity allows, else reallocate to size + max(size, n), copy prefix, range and suffix, destroy and free the old block
+// Leaf: ??$_M_range_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@00ABUforward_iterator_tag@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009E73F0, 416 bytes, thiscall `ret 10h` (pos, first, last, the tag reference).
 //   Callers: the inline insert(pos, first, last) wrapper 0x009E78F8 (jmp), 0x009E7B34 and CArray<pair<CCharString,
 //   CSymbolInfo> >::DeallocateUnusedMemory 0x009E7C70 (its source names this callee). The catalog label
@@ -202,6 +202,6 @@ public:
 };
 
 typedef pair<CCharString, CSymbolMap::CSymbolInfo> _SymbolPair;
-template void vector<_SymbolPair>::_M_range_insert<const _SymbolPair*>(_SymbolPair*, const _SymbolPair*, const _SymbolPair*,
+template void vector<_SymbolPair>::_M_range_insert<_SymbolPair*>(_SymbolPair*, _SymbolPair*, _SymbolPair*,
                                                                        const forward_iterator_tag&);
 }

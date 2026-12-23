@@ -1,0 +1,15 @@
+??$_Construct@PAVCFontDataBankEntry@@PAV1@@std@@YAXPAPAVCFontDataBankEntry@@ABQAV1@@Z
+??$_Destroy@PAPAVCFontDataBankEntry@@@std@@YAXPAPAVCFontDataBankEntry@@0@Z
+??$__destroy@PAPAVCFontDataBankEntry@@PAV1@@std@@YAXPAPAVCFontDataBankEntry@@00@Z
+??$__destroy_aux@PAPAVCFontDataBankEntry@@@std@@YAXPAPAVCFontDataBankEntry@@0ABU__true_type@0@@Z
+??$fill_n@PAPAVCFontDataBankEntry@@IPAV1@@std@@YAPAPAVCFontDataBankEntry@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??A?$CArray@PAVCFontDataBankEntry@@@@QAEAAPAVCFontDataBankEntry@@I@Z
+?_M_clear@?$vector@PAVCFontDataBankEntry@@V?$allocator@PAVCFontDataBankEntry@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCFontDataBankEntry@@V?$allocator@PAVCFontDataBankEntry@@@std@@@std@@IAEXPAPAVCFontDataBankEntry@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCFontDataBankEntry@@@std@@QAEPAPAVCFontDataBankEntry@@IPBX@Z
+?deallocate@?$allocator@PAVCFontDataBankEntry@@@std@@QAEXPAPAVCFontDataBankEntry@@I@Z
+?push_back@?$vector@PAVCFontDataBankEntry@@V?$allocator@PAVCFontDataBankEntry@@@std@@@std@@QAEXABQAVCFontDataBankEntry@@@Z
+?size@?$vector@PAVCFontDataBankEntry@@V?$allocator@PAVCFontDataBankEntry@@@std@@@std@@QBEIXZ

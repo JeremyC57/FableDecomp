@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_copy@PBVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@VC3DVector@@V1@@std@@YAXPAVC3DVector@@ABV1@@Z

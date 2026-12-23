@@ -13,6 +13,9 @@
 //   CParticleSystem::ReadBinary 0x00AF4660, operator delete 0x00BFE9BC.
 // Layout: retail CParticleEmitter (engine/CParticleEmitter.h FABLE_RETAIL_CPARTICLEEMITTER: ParticleSystems +0x08, flag word +0x40,
 //   flag bytes +0x44/+0x45, Name +0x140, distances +0x158..+0x168); CParticleSystem Enabled = +0x50 bit 1.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CPARTICLEEMITTER
 #define FABLE_RETAIL_CPARTICLESYSTEM

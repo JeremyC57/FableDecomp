@@ -21,6 +21,8 @@
 #define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
 #define FABLE_RETAIL_CTHINGOBJECT
 #define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_NEWROUND
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
 #include "engine/CRightHandedSet.h"

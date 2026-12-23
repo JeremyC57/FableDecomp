@@ -1,0 +1,22 @@
+# leaf ?erase@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@2@U32@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??Y?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@H@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??Z?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@H@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?_M_subtract@?$_Deque_iterator_base@VC2DVector@@@std@@QBEHABU12@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??$?8VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@U12@@std@@YI_NABU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEAAVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_increment@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??G?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEHABU01@@Z
+EQ	EQ	00a0e980	a,b	pickany	81	81	y	y	??H?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBE?AU01@H@Z
+EQ	EQ	00a0ea30	a,b,c	pickany	83	83	y	y	??G?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBE?AU01@H@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?_M_decrement@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??E?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??F?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@XZ
+EQ	EQ	00a0e460	a2,b,c	pickany	178	178	n	y	??$__copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@H@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NEQ	NEQ	00a0ef90	a,b	pickany	178	116	y	y	??$copy_backward@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z
+EQ	EQ	00a0e790	a2,b,c	pickany	118	118	n	y	??$__copy_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z
+EQ	EQ	00a0eb40	a,b,c	pickany	116	116	y	y	??$copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z

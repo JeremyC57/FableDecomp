@@ -402,4 +402,44 @@ Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH 
 Claims needed before the build (newest line is not "B claimed"): 009b54e0
 Risks: Closes 009b2620, the only name that stays open without this part. uc 0 STOP 0 LOOK, 0 newly split, lmpre OK, no class table.
 
+## O2_CLEARA (order 1): STLport clear() pairs: _Rb_tree::clear at the lower address, map::clear or set::clear at the higher one
+
+Names closed (40): 004abb90 004ac190 004adc70 004c6790 005284e0 005537b0 00553ba0 005680b0 00568890 0056d810 0056dc80 005e8e10 005e8f90 00615250 006166e0 006199d0 00619c10 00623a40 006240c0 0067af20 0067af90 0067b000 0067b1c0 0067b220 0067b280 006ae460 006c3560 00708dd0 00739510 007397c0 007560c0 007563e0 00769f70 0076a620 00776ef0 007774a0 008832c0 00883c20 00a61210 00a61400
+Rows to edit (42):
+
+- <plans>/src2 [sheet NOPLAN]: 004abb90 004c6790 004ac190 00708dd0 004adc70 006c3560 005284e0 006ae460 005537b0 00553ba0 005680b0 00568890 0056d810 0056dc80 005e8e10 005e8f90 00615250 006166e0 006199d0 00619c10 00623a40 006240c0 0067af20 0067b1c0 0067af90 0067b220 0067b000 0067b280 00739510 007397c0 007560c0 007563e0 00769f70 0076a620 00776ef0 007774a0 008832c0 00883c20 00a61210 00a61400 006096e0
+- <plans>/src2/after_O2_10 [sheet NOPLAN]: 00756d00
+
+Headers: none.
+Order: READY TO BUILD (2026-12-23). 42 rows, all claimed: 20 pairs and the two callers. No wait, except that 00756d00 stands on the O2_10 text (B_CALLERNAMES_4): the text is src2/after_O2_10/00756d00.cpp; if O2_10 has not landed, build it together or leave the pair 007560c0 / 007563e0 and 00756d00 out. The two rows of a pair exchange their whole text apart from the address line, so both must land in one commit. Descriptive lines: <plans>/O2_CLEAR_descriptive.tsv (42 lines, two belong to part B). Table and trials: <plans>/CLEAR_ORDER.md.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: Checks: 42 rows RELOCATION_MATCH; 42 landed tests PASS unchanged; uc 0 STOP 0 LOOK; selpick 0 STOP 0 LOOK, no name loses a strong definition; vtpre OK (006096e0); 0 newly split. BINDERS: by the relocation census of all landed objects no object outside the kit refers to one of the 40 names; the only callers are 006096e0 (0x006166E0) and 00756d00 (0x007563E0), both in the kit. COPIES: for all 40 names the new home object was compared with the object that holds the name at HEAD (its twin): 40 times IDENTICAL, so every landed pick-any copy stands to its home exactly as before. closes 0: this kit corrects names, it closes none of the list.
+
+## O2_CLEARB (order 1): map<CCharString, CCharString>: the clear() pair and its script callers
+
+Names closed (2): 009aace0 009ef320
+Rows to edit (12):
+
+- <plans>/src2 [sheet NOPLAN]: 009aace0 009ef320 00cff9a0 00d39330 00d7c470 00e55ce0 00e68b20
+- <plans>/src2/after_O2_8 [sheet NOPLAN]: 00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0
+
+Headers: none.
+Order: WAITS FOR A RULING (2026-12-23) on one unused copy, see risks; everything else is ready. 12 rows. After O2_8 (B_CALLERNAMES_7): the texts of 00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0 stand on it (src2/after_O2_8). 00e68b20 after C_SCRIPTTABLES of account C. The two homes exchange their whole text apart from the address line. No new test text.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Claims needed before the build (newest line is not "B claimed"): 00e68b20
+Risks: Checks: 12 rows RELOCATION_MATCH; 12 landed tests PASS unchanged; 0 newly split; selpick 0 STOP 0 LOOK; vtpre OK for 9 class tables. OPEN POINT: in retail the script rows call _Rb_tree::clear 0x009AACE0 directly, so map::clear was expanded there. VC7.1 also writes the expanded map::clear as an own copy: 5 bytes (a jump to the tree) against 51 of the home 009ef320, unused in the object. Rows: 00cff9a0 00d39330 00d7c470 00d823a0 00e2a900 00e3e720 00e68b20 00e80d60 00ee2db0; not 00e55ce0, whose copies are all IDENTICAL. The PK_DEBT rule asks for a landed emitter of the same copy and there is none for this map (for the other map of 00cff9a0 and 00e2a900 it is 00cbfb7d). Closes nothing that O2_8 leaves open: it corrects names.
+
+## O2_WIDE (order 1): five callers of the wide string group
+
+Names closed (0): 
+Rows to edit (5):
+
+- <plans>/src2 [sheet NOPLAN]: 009a64b0 00a3e4b0 00a3e800 00406f70 0099cc80
+
+Headers: four files, patch <plans>/hdr_O2_WIDE.patch, to be landed first: engine/CUserProfileManager.h (FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME), engine/CSoundManagerLH.h (FABLE_RETAIL_CSOUNDMANAGERLH_WIDE_NAMES), engine/LHA_CMusicSystem.h (FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS), engine/CASoundManager.h (return type of ExtractMetaData in the existing branch FABLE_RETAIL_SOUND_METADATA_WRITE_PASS33). fable_string.h is not touched.
+Order: READY TO BUILD (2026-12-23) after the wide string kit WIDESTR (homes 0099af00 0099af10 0099bff0 0099c550) has landed. 5 rows. engine/CSoundManagerLH.h is in the claim of account C (C_CTABLES) and engine/CUserProfileManager.h in our claim for K3_1: settle these two before the build. New test text for 00406f70 only (<plans>/src2t/00406f70_test.cpp: three declarations take the right names, every check unchanged); the other four landed tests are used as they are. 0099af10 closes together with B_SOUNDBANK_1 (00a0b6e0).
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Claims needed before the build (newest line is not "B claimed"): 00406f70 0099cc80 009a64b0 00a3e4b0 00a3e800
+Risks: Checks: 5 rows RELOCATION_MATCH; 5 tests PASS; uc 0 STOP 0 LOOK, 0 newly split, selpick 0 STOP 0 LOOK, no row writes a class table, lmpre OK with one new model (0099cc80: _String_base, also in stlport/fable_string.h). ExtractMetaData becomes void: 00a3e800 leaves al unset and its caller at 0x00418D58 does not read it; with bool the row differs (45 against 39 bytes). Names of OPEN.tsv with one name after WIDESTR and this kit: 0099af00 0099bff0 0099c550; the second name of 00406e30 (@CreateSaveGame@24) goes as well.
+
 

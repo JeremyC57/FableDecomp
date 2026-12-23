@@ -1,0 +1,3 @@
+# try.sh ADDR... : (worktree) compile each row with its catalogue flags to $L/try/ADDR.obj and compare the leaf with retail
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; mkdir -p $L/try; T=$W/tools/decomp_pipeline/linux_lane/lane_tools; cd $W
+for a in "$@"; do f=$(ls rebuild/src/compiled/*/*/*_$a.cpp); s=$(grep -m1 "^// Leaf:" $f | tr -d '\r' | awk '{print $3}'); g=$(python3 $KEEP/fl.py $a); rm -f $L/try/$a.obj; timeout 90 nice -n 10 python3 -I $T/c32x/fx/cc.py $f $L/try/$a.obj $g 2>&1 | grep -v "^rc=0" | head -8; python3 $KEEP/dcmp.py $L/try/$a.obj "$s" $a | cut -c1-420; done

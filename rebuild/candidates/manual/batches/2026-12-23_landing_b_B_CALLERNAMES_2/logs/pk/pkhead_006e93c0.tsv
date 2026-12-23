@@ -1,0 +1,5 @@
+# leaf ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUID@CThingCreatureBase@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?IsRotating@CCombatRing@@QBE_NXZ
+NEQ	NEQ	006f0250	a,a2	strong	84	84	y	y	?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z
+EQ	EQ	006e9360	b	pickany	41	41	n	n	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z

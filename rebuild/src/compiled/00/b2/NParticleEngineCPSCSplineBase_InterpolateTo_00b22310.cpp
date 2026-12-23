@@ -17,6 +17,9 @@
 // Naming (NF126, 2026-11-20, q4802): the local CArray<T> (hand-declared copy ctor / operator=) and CCardinalSpline models replaced by the
 //   shared engine/CCardinalSpline.h (the 0x00B211B0 recipe defines; Get/SetTension, Get/SetControlPoints): the calls now bind the self rows'
 //   STLport spellings vector<C3DVector> copy 0x006F0810 / operator= 0x0075B8D0 and vector<unsigned long>::operator= 0x0045BC09.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#include "rebuild_abi.h"
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
 void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
@@ -26,6 +29,8 @@ void __cdecl operator delete(void* p);                 // 0x00BFE9BC
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
+#include "stlport/fable_containers.h"
+extern template std::vector<unsigned long>& std::vector<unsigned long>::operator=(const std::vector<unsigned long>&);   // 0x0045BC09 is size-optimised in its own unit: called, not instantiated here
 #include "engine/CCardinalSpline.h"
 namespace NParticleEngine { template <class T> CArray<T> __fastcall GFInterpolateArray(const CArray<T>& a, const CArray<T>& b, float t, const T& defaultValue); }
 struct SCountBlock {

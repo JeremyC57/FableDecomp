@@ -1,0 +1,6 @@
+??0__true_type@std@@QAE@XZ
+??A?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEAAPBVCLocalDetailObjectCollectionType@@I@Z
+?begin@?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+?end@?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+?push_back@?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEXABQBVCLocalDetailObjectCollectionType@@@Z
+?size@?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEIXZ

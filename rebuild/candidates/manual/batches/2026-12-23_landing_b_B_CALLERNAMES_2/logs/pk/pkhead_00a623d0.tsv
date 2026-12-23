@@ -1,0 +1,8 @@
+# leaf ?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@PAVCShaderBankEntry@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CArray@PAVCShaderBankEntry@@@@QAEPAPAVCShaderBankEntry@@XZ
+NEQ	NEQ	00a62740	a	pickany	29	216	y	y	?_M_insert_overflow@?$CArray@PAVCShaderBankEntry@@@@QAEXPAPAVCShaderBankEntry@@ABQAV2@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCShaderBankEntry@@@@QAEAAPAVCShaderBankEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CArray@PAVCShaderBankEntry@@@@QAEXABQAVCShaderBankEntry@@@Z

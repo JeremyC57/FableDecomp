@@ -9,9 +9,9 @@
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-template <class T> class CArray;
 class CStreamingFontDataBank;
-struct __true_type { __true_type() { } };
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#include "engine/CArray.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct CBaseClassNonCopyable : CBaseClass {
     protected: CBaseClassNonCopyable(); public:                                 // 0x0099A2F0
@@ -31,38 +31,6 @@ public:
         : Bank(bank), Index(index), DataType(type) { }
     virtual bool IsLoaded() const;                          // slot 1 (0x00A5F220)
 };
-template <class T> class CArray { public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-    void _M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend);   // 0x00A5F8E0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void CArray<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, fill_len);
-    if (p)
-        *p = x;
-    
-}
-#pragma auto_inline(on)
-inline void* operator new(unsigned int, void* p) { return p; }
 class CBankFile {
 protected:
     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);   // 0x009CBC20

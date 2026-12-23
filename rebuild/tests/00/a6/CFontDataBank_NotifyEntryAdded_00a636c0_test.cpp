@@ -52,7 +52,7 @@ struct __true_type { __true_type() {} };
 inline void* operator new(unsigned int, void* where) { return where; }
 extern void* operator new(unsigned int size);       // 0x00BFEA1A
 
-template <class T> struct CRetailPtrVector {
+template <class T> struct vector {
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -73,7 +73,7 @@ void* GrowVectorStorage_s7(void* vector, unsigned long count);
 // Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CRetailPtrVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned long fillLength, bool atEnd)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned long fillLength, bool atEnd)
 {
     T* p = (T*)GrowVectorStorage_s7(this, fillLength);
     if (p)
@@ -92,7 +92,7 @@ protected:
 class CFontDataBank : public CBankFile {
 public:
     unsigned char _pad004[0x11c];
-    CRetailPtrVector<CFontDataBankEntry*> Entries;  // +0x120
+    vector<CFontDataBankEntry*> Entries;  // +0x120
 protected:
     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info);
 };
@@ -113,7 +113,7 @@ typedef CFontDataBankEntry E;
 static E* g_store[8]; static int g_grow = 0, g_base = 0, g_nc = 0; static unsigned long g_baseType = 99, g_baseIndex = 99; static const CArray<char>* g_baseData = 0;
 void* GrowVectorStorage_s7(void* storage, unsigned long count)
 {
-    ++g_grow; CRetailPtrVector<E*>* v = (CRetailPtrVector<E*>*)storage; E** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
+    ++g_grow; vector<E*>* v = (vector<E*>*)storage; E** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
 }
 CBaseClass::~CBaseClass() {}
 CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_nc; }

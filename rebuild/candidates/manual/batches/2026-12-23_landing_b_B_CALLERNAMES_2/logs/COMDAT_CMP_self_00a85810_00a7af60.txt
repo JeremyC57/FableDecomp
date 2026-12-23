@@ -1,0 +1,9 @@
+selection	2	2	same
+size	83	83	same
+value	0	0	same
+bytes	3abe2679bf9d84b555cda88823a219c08493c851	3abe2679bf9d84b555cda88823a219c08493c851	same
+relocs	3	3	same
+  reloc	+24	type 20	??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+2d	type 20	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  reloc	+36	type 20	??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

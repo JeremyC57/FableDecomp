@@ -1,6 +1,11 @@
+// Leaf: ?Initialise@CCreatureAction_SummonerFlameSlice@@UAEXXZ
 // CCreatureAction_SummonerFlameSlice::Initialise -- create physical obstruction and exempt the actor.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail008CBB90,270bytes. Native leaf PObstruction114 versus donor12C.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
 #include "fable_compiler.h"
 #define CCreatureAction_SummonerFlameSlice CCreatureAction_SummonerFlameSlicePdb
 #include "engine/CCreatureAction_SummonerFlameSlice.h"
@@ -26,21 +31,9 @@ class CThing;class CThingCreatureBase;class CCreatureActionBase;class CTCWeaponT
 #include "engine/C3DVector.h"
 class CSoundPair { public:long first,last;CSoundPair():first(0),last(0){}};
 struct CBaseObjectPointer {CBaseObject* object;unsigned long refcount;};
-struct CBaseIntelligentPointer {
- virtual ~CBaseIntelligentPointer();
- CBaseObjectPointer* PData;
- CBaseIntelligentPointer();
- CBaseObject* GetPItem()const;
- void SetPItem(CBaseObject*);
-};
-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer { public:
- CIntelligentPointer():CBaseIntelligentPointer(){}
- explicit CIntelligentPointer(T* p):CBaseIntelligentPointer(){SetPItem(p);}
- T* operator->()const{return static_cast<T*>(GetPItem());}
- T& operator*()const{return *static_cast<T*>(GetPItem());}
- operator T*()const{return static_cast<T*>(GetPItem());}
- bool IsValid()const{return GetPItem()&&!(static_cast<T*>(GetPItem())->DeadFlags&1);}
-};
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
 // Retail DeadFlags91 vs donor ThingStateA1: actual PDB containers add16 bytes before this flag.
 // Creature view adds only the real native SetCurrentAction API; no additional fields touched here.
 class CTCPhysicsBase;struct CDefLookup;
@@ -248,11 +241,10 @@ struct __declspec(novtable) CCombatActionBase:CCreatureActionBase {
  CCombatActionBase(CThingCreatureBase*,CThing*,long,const CSoundPair&); //00857F30
  CCombatActionBase(CThingCreatureBase*,long,const CSoundPair&); //00858030
 };
-struct IntelligentThingVector {CIntelligentPointer<CThing> *Start,*Finish,*End;void PushBack(const CIntelligentPointer<CThing>&);}; //004AD520
 // CTCDPhysicalObstruction native prefix through its named ignore vector; no virtual call is made.
 // NF123 (2026-11-20, q6402): the creator 0x007FD4B0 is the static __fastcall CTCDPhysicalObstruction::Create (Ego_r.pdb 0x007F8750 +
 // FableWin.pdb ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z; was the free CreatePhysicalObstruction): in-place respell.
-class CTCDPhysicalObstruction { public:void* VPtr;CThing* PThing;long State;C3DVector StartPos,EndPos;long LifeTimer;float Radius;IntelligentThingVector ThingsToIgnoreObstruction;
+class CTCDPhysicalObstruction { public:void* VPtr;CThing* PThing;long State;C3DVector StartPos,EndPos;long LifeTimer;float Radius;std::vector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction;
  static CThing* __fastcall Create(const C3DVector&,const C3DVector&,float);}; //007FD4B0 THING_PHYSICAL_OBSTRUCTION
 class CCreatureAction_SummonerFlameSlice:public CCombatActionBase { public:
     virtual CCreatureActionBase* Clone()const;
@@ -268,8 +260,8 @@ void CCreatureAction_SummonerFlameSlice::Initialise(){
  {CCharString name("STRIKE_FLAME_SLICE",-1);SetCombatAnimation(name);}
  CCombatActionBase::Initialise();
  CTCPhysicsBase* physics=PCreature->PhysicsTC;
- {CIntelligentPointer<CThing> obstruction(CTCDPhysicalObstruction::Create(PCreature->GetPos(),PCreature->GetPos(),physics->Radius*2.0f));CThing* created=obstruction;PObstruction.SetPItem(created);}
- CTCDPhysicalObstruction* driver;CThing* object=PObstruction;
+ {CIntelligentPointer<CThing> obstruction(CTCDPhysicalObstruction::Create(PCreature->GetPos(),PCreature->GetPos(),physics->Radius*2.0f));CThing* created=obstruction.Get();PObstruction.SetPItem(created);}
+ CTCDPhysicalObstruction* driver;CThing* object=PObstruction.Get();
  if(object->UsingComponents[7]&0x2000)driver=static_cast<CTCDPhysicalObstruction*>(object->PTCDriver);
- {CIntelligentPointer<CThing> actor(PCreature);driver->ThingsToIgnoreObstruction.PushBack(actor);}
+ {CIntelligentPointer<CThing> actor(PCreature.Get());driver->ThingsToIgnoreObstruction.push_back(actor);}
 }

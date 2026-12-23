@@ -1,0 +1,9 @@
+# leaf ?AddPersonToConversation@CScriptConversation@@QAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NEQ	NEQ	006e66e0	a	strong	18	192	y	y	?__find@@YIPAUCIntelligentPointerThing@@PAU1@0ABQAVCThing@@ABUrandom_access_iterator_tag@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CPeopleVector@@QAEPAUCIntelligentPointerThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CPeopleVector@@QAEPAUCIntelligentPointerThing@@XZ
+NEQ	NEQ	004ad520	a	strong	17	82	y	y	?push_back@CPeopleVector@@QAEXABUCIntelligentPointerThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z

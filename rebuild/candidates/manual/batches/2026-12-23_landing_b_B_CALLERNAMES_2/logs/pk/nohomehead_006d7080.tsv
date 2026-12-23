@@ -1,0 +1,11 @@
+??0const_iterator@CAttackList@@QAE@PBUSAttackNode@@@Z
+??0const_reverse_iterator@CAttackList@@QAE@PBUSAttackNode@@@Z
+??9const_reverse_iterator@CAttackList@@QBE_NABV01@@Z
+??Dconst_iterator@CAttackList@@QBE?AW4EDamageAttribute@@XZ
+??Dconst_reverse_iterator@CAttackList@@QBE?AW4EDamageAttribute@@XZ
+??Econst_reverse_iterator@CAttackList@@QAE?AV01@H@Z
+??Econst_reverse_iterator@CAttackList@@QAEAAV01@XZ
+??Fconst_iterator@CAttackList@@QAEAAV01@XZ
+?empty@CAttackList@@QBE_NXZ
+?rbegin@CAttackList@@QBE?AVconst_reverse_iterator@1@XZ
+?rend@CAttackList@@QBE?AVconst_reverse_iterator@1@XZ

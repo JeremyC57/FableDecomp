@@ -1,0 +1,10 @@
+# leaf ?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerWords@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CFontDataBankEntry@@QAE@PAVCFontDataBank@@K@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCFontDataBankEntry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEAAPAVCFontDataBankEntry@@K@Z
+NEQ	NEQ	00a639e0	a	pickany	29	216	y	y	?_M_insert_overflow@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEXPAPAVCFontDataBankEntry@@ABQAV2@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEXABQAVCFontDataBankEntry@@@Z

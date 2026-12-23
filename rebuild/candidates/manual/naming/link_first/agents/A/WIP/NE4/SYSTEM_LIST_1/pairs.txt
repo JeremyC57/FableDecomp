@@ -1,0 +1,26 @@
+00c0a250	leaf	__ehhandler$?PKCTRList_ErrorHandler_00c0a250@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a250	leaf	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c0a250	x	$T334	$T631
+00c0a300	leaf	__ehhandler$?PKCTRList_ErrorHandler_2_00c0a300@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+00c0a300	leaf	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c0a300	x	$T334	$T631
+00c0a660 SHAPE 6 6 [3] [3, 3, 4]
+00c0a660	leaf	__ehhandler$??0CVtable_012b1c98@@QAE@PAX@Z	__ehhandler$??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+00c0a660	leaf	??_7CVtable_012b1c98@@6B@	??_7CSoundSystemList@@6B@
+00c0a660	leaf	??0CMember_00c194f0@@QAE@PAX@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+00c0a660	x	??1CVtable_012b1c98_Base@@QAE@XZ	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+00c0a660	x	$T347	$T3061
+00c0a160 SHAPE 7 7 [3] [3, 3, 4]
+00c0a160	leaf	__ehhandler$??1CVtable_012b1c98@@QAE@XZ	__ehhandler$??1CSoundSystemList@@UAE@XZ
+00c0a160	leaf	??_7CVtable_012b1c98@@6B@	??_7CSoundSystemList@@6B@
+00c0a160	leaf	??_7CBase_012b1ab0@@6B@	??_7CTypedListBase@@6B@
+00c0a160	x	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+00c0a160	x	$T503	$T3062
+00c0a470 SHAPE 2 2 [] [3, 3, 4]
+00c0a470	leaf	?Dtor_00c0a160@T@@QAEXXZ	??1CSoundSystemList@@UAE@XZ
+00c09db0 SHAPE 1 1 [] [3, 3, 4]
+00c09db0	leaf	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c0a530 SHAPE 2 2 [] [3, 3, 4]
+00c0a530	leaf	?Dtor_00c09db0@T@@QAEXXZ	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+00c098d0	leaf	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c09f10	leaf	?CLandscapeBackgroundPatch_dtor_00c098d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ

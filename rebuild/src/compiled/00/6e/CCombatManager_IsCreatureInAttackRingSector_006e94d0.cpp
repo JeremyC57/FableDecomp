@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_CCOMBATMANAGER
 #define FABLE_RETAIL_CCOMBATMANAGER_GETCOMBATANTINFO_INLINE
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_GETRING_BODY
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
@@ -47,12 +48,6 @@ static const float MOVE_TO_PRONG_NAV_PROXIMITY = 0.6f;
 // GetAttackerProngVector 0x02410110, GetProngSeparationHalfAngle 0x02410280) with Ego_d.pdb's locals; their debug ASSERTs emit
 // nothing in release. Each body also grades MATCH / RELOCATION_MATCH at its own retail address from this TU; the half angle divides by
 // 2.0f (retail `fmul [0.5f]` 0x006E848B; FableWin's debug divides by a double 2.0, which /O2 would keep as a qword constant).
-const CDefendingCombatantInfo::CCombatRing* CDefendingCombatantInfo::CCombatWheel::GetRing(long index) const
-{
-    if (index >= 0 && (unsigned long)index < CombatRings.size())
-        return &CombatRings[index];
-    return 0;
-}
 
 float CDefendingCombatantInfo::CCombatWheel::GetRingRadius(long index) const
 {

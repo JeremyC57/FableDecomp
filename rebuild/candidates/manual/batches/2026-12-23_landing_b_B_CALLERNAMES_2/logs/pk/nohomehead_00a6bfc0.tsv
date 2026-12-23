@@ -1,0 +1,14 @@
+??$_Destroy@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YAXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0@Z
+??$_Destroy@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YAXPAV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+??0?$_STLP_alloc_proxy@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+??0?$_Vector_base@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@@Z
+??0?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@QAE@XZ
+??0?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@@Z
+??0CPreallocTexturePool@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+??1?$_Vector_base@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@XZ
+??1?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@XZ
+??1CPreallocTexturePool@@UAE@XZ
+??_G?$CIVCountedPointer@VCManagedTextureData@@@@QAEPAXI@Z
+?DecRef@CManagedTextureData@@QAEXXZ

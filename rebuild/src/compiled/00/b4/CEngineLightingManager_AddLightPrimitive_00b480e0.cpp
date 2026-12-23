@@ -44,16 +44,8 @@ template <int SIZE, int COUNT> class CDynamicObjectHeap : public CDynamicObjectH
     }
 };
 
-struct CManagerShadowedSpotLight;
 extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;   // 0x01437450 (CreateMoreBlocks 0x00B49010)
 
-struct CManagerShadowedSpotLight {
-    unsigned char _body[56];
-    CManagerShadowedSpotLight(const C3DVector& position, const C3DVector& direction, float radius, float spotRadius,
-                              float coneRadius, const CRGBFloatColour& colour);   // 0x00B493C0
-    static void* operator new(unsigned int) { return LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Alloc(); }
-    static void operator delete(void*) { }
-};
 
 class CEngineInternalPrimitiveShadowedSpotLight { public:
     unsigned char   _base[0x48];
@@ -65,40 +57,18 @@ class CEngineInternalPrimitiveShadowedSpotLight { public:
     float           ConeRadius;                    // +0x78
 };
 
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __true_type { __true_type() { } };
-
-template <class T> struct CPointerVector {         // STLport vector<T*> (12 bytes)
-    T** _M_start;
-    T** _M_finish;
-    T** _M_end_of_storage;
-    void _M_insert_overflow(T** position, T* const& x, const __true_type&, unsigned int fill, bool atEnd);
-    void push_back(T* const& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T*(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-
-#pragma auto_inline(off)
-// Same-TU body of the vector growth member (_M_insert_overflow, instantiated in retail's TU): the new storage receives the value
-// read through its const reference; the empty tag is never touched.
-template <class T>
-__declspec(noinline) void CPointerVector<T>::_M_insert_overflow(T** position, T* const& x, const __true_type& p2, unsigned int fill, bool atEnd)
-{
-    T** p = (T**)GrowVectorStorage_s7(this, fill);
-    if (p)
-        new (p) T*(x);
-}
-#pragma auto_inline(on)
-
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#include "engine/CArray.h"
 class CEngineLightingManager { public:
+    struct CManagerShadowedSpotLight {
+        unsigned char _body[56];
+        CManagerShadowedSpotLight(const C3DVector& position, const C3DVector& direction, float radius, float spotRadius,
+                                  float coneRadius, const CRGBFloatColour& colour);   // 0x00B493C0
+        static void* operator new(unsigned int) { return LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Alloc(); }
+        static void operator delete(void*) { }
+    };
     unsigned char                             _pad[0xb8];
-    CPointerVector<CManagerShadowedSpotLight> ShadowedSpotLightList;   // +0xb8
+    CArray<CManagerShadowedSpotLight*> ShadowedSpotLightList;   // +0xb8
     void AddLightPrimitive(const CEngineInternalPrimitiveShadowedSpotLight& light);
 };
 

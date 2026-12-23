@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??0CStreamingFontDataBankEntry@@QAE@PAVCStreamingFontDataBank@@KK@Z
+??0__true_type@@QAE@XZ
+??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??A?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEAAPAVCStreamingFontDataBankEntry@@K@Z
+??_GCStreamingFontDataBankEntry@@UAEPAXI@Z
+?begin@?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEPAPAVCStreamingFontDataBankEntry@@XZ
+?push_back@?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEXABQAVCStreamingFontDataBankEntry@@@Z
+?size@?$CArray@PAVCStreamingFontDataBankEntry@@@@QBEKXZ

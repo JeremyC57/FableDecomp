@@ -7,7 +7,7 @@ static int fails = 0;
 // ---- source (verbatim) ----
 // CShaderDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) -- grow the shader table to cover the new entry, create the entry for vertex/pixel shader types, then let the bank file record it
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A623D0, 174 bytes, `ret 0Ch` (protected virtual, PDB
-//   `?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$CArray@D@@@Z`).
+//   `?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$vector@D@@@Z`).
 // Leaf: ?NotifyEntryAdded@CShaderDataBank
 // Callees: STLport vector<CShaderBankEntry*>::_M_insert_overflow @ 0x00A62740 (manifest "StdVector_InsertN_Shader"),
 //   operator new @ 0x00BFEA1A, CShaderBankEntry::CShaderBankEntry(unsigned long type, unsigned long index,
@@ -20,7 +20,7 @@ static int fails = 0;
 //   types 0 and 1 get an entry; anything else stores a null pointer (the `xor eax,eax` before the type test).
 // Retail layout: Shaders +0x110 (CBankFile base 0x110 bytes; engine/CShaderDataBank.h carries the PDB +0x174,
 //   so a local model is used, as in the landed CShaderDataBank::CloseShaders 0x00A62050).
-template <class T> class CArray;
+template <class T> class vector;
 class CShaderDataBank;
 
 struct __true_type { __true_type() { } };
@@ -31,7 +31,7 @@ public:
     unsigned char _body[0x24];
 };
 
-template <class T> class CArray { public:                          // retail CArray (STLport vector): 12 bytes
+template <class T> class vector { public:                          // retail vector (STLport vector): 12 bytes
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -49,12 +49,14 @@ template <class T> class CArray { public:                          // retail CAr
             _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
     }
 };
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
+template <class T> class CArray : public vector<T> { };   // the message data argument
+
+void* GrowVectorStorage_s7(void* storage, unsigned long count);
 #pragma auto_inline(off)
 // Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CArray<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
 {
     T* p = (T*)GrowVectorStorage_s7(this, fill_len);
     if (p)
@@ -73,7 +75,7 @@ protected:
 
 class CShaderDataBank : public CBankFile {
 protected:
-    CArray<CShaderBankEntry*> Shaders;                      // +0x110
+    vector<CShaderBankEntry*> Shaders;                      // +0x110
     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
 };
 
@@ -91,15 +93,15 @@ void CShaderDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, 
 // ---- stubs and driver ----
 static CShaderBankEntry* g_store[8]; static int g_grow = 0, g_ctor = 0, g_base = 0;
 static unsigned long g_ctorType = 99, g_ctorIndex = 99, g_baseType = 99, g_baseIndex = 99; static CShaderDataBank* g_ctorBank = 0; static const CArray<char>* g_baseData = 0;
-void* GrowVectorStorage_s7(void* vector, unsigned long count)
+void* GrowVectorStorage_s7(void* storage, unsigned long count)
 {
-    ++g_grow; CArray<CShaderBankEntry*>* v = (CArray<CShaderBankEntry*>*)vector; CShaderBankEntry** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
+    ++g_grow; vector<CShaderBankEntry*>* v = (vector<CShaderBankEntry*>*)storage; CShaderBankEntry** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
 }
 CShaderBankEntry::CShaderBankEntry(unsigned long type, unsigned long index, CShaderDataBank* bank) { ++g_ctor; g_ctorType = type; g_ctorIndex = index; g_ctorBank = bank; _body[0] = (unsigned char)(0x40 + index); }
 void CBankFile::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) { ++g_base; g_baseType = type; g_baseIndex = index; g_baseData = &data; }
 struct TBank : CShaderDataBank {
     void Call(unsigned long type, unsigned long index, const CArray<char>& data) { CShaderDataBank::NotifyEntryAdded(type, index, data); }
-    CArray<CShaderBankEntry*>& V() { return Shaders; }
+    vector<CShaderBankEntry*>& V() { return Shaders; }
 };
 int main()
 {

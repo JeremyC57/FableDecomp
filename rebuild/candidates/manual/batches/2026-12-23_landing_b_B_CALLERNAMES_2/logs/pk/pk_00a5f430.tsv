@@ -1,0 +1,22 @@
+# leaf ?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	y	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEAAPAVCStreamingFontDataBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCStreamingFontDataBankEntry@@PAV1@@std@@YAXPAPAVCStreamingFontDataBankEntry@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXPAPAVCStreamingFontDataBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAEPAPAVCStreamingFontDataBankEntry@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAEXPAPAVCStreamingFontDataBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCStreamingFontDataBankEntry@@IPAV1@@std@@YAPAPAVCStreamingFontDataBankEntry@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CStreamingFontDataBankEntry@@QAE@PAVCStreamingFontDataBank@@KK@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCStreamingFontDataBankEntry@@PAV1@@std@@YAXPAPAVCStreamingFontDataBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	y	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXXZ
+EQ	EQ	00a5f8e0	a,b,c	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXPAPAVCStreamingFontDataBankEntry@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QAEXABQAVCStreamingFontDataBankEntry@@@Z

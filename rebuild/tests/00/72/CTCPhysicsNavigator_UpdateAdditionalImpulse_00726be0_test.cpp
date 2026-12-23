@@ -13,7 +13,7 @@ static int fails = 0;
 // Callees: CThingCreatureBase::IsPerformingAnyAction() const 0x006622A0, the physics TC's virtual slot 83 (+0x14c,
 //   IsPushableByHero as the landed 0x00715710), NCreatureMode::IsPhysicsPushableBySelfAvoidance(const CThing&) 0x0085FE60
 //   (__fastcall), CTCPhysicsNavigator::GetPossibleCollidedWithAreaWithImpulse 0x007267C0 (landed), CTCBase::
-//   PeekThingSearchTools() const 0x006AFD40, CThingSearchTools::GetAllThingsInRoughArea<CThingFilter_IsNot> 0x00725F10,
+//   GetThingSearchTools() const 0x006AFD40, CThingSearchTools::GetAllThingsInRoughArea<CThingFilter_IsNot> 0x00725F10,
 //   std::_For_each<CThingCreatureBase**, CApplyAdditionalImpulseIfInCombatAndTooClose> 0x00727500 (__fastcall, hidden
 //   result in ecx, first in edx, the 0x18-byte functor by value), free 0x00BFEA14.
 // Globals: the additional-impulse enable byte 0x0137574A (name descriptive).
@@ -186,17 +186,17 @@ class CTCPhysicsNavigator : public CTCPhysicsBase {
 public:
     unsigned char _pad38[0x95 - 0x38];
     C3DVector     AdditionalImpulse;                // +0x95
-    const CThingSearchTools* PeekThingSearchTools() const;   // 0x006AFD40 (CTCBase)
+    const CThingSearchTools* GetThingSearchTools() const;   // 0x006AFD40 (CTCBase)
     C2DBoxI GetPossibleCollidedWithAreaWithImpulse(const C3DVector& impulse) const;   // 0x007267C0
     void UpdateAdditionalImpulse();
 };
 #pragma pack(pop)
 
-bool SearchRoughArea_00725f10(CThingSearchTools* tools, const C2DBoxI* area, const CThingFilter_IsNot* filter,
+bool SearchRoughArea(CThingSearchTools* tools, const C2DBoxI* area, const CThingFilter_IsNot* filter,
                               CThingCreatureBase** first, CThingCreatureBase** last, CThingCreatureBase** end);
-CThingCreatureBase** SearchResultFirst_00725f10();
-CThingCreatureBase** SearchResultLast_00725f10();
-CThingCreatureBase** SearchResultEnd_00725f10();
+CThingCreatureBase** SearchResultFirst();
+CThingCreatureBase** SearchResultLast();
+CThingCreatureBase** SearchResultEnd();
 // Same-TU stand-in for the GetAllThingsInRoughArea<IsNot> instantiation 0x00725F10 (not a reconstruction of it, as the
 // landed 0x0092E950): the area and filter go by address, but the result vector's three words are read and rewritten by
 // value, so VC7.1 knows the vector does not escape and keeps its start in a register across the for_each call.
@@ -204,10 +204,10 @@ CThingCreatureBase** SearchResultEnd_00725f10();
 __declspec(noinline) bool CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const CThingFilter_IsNot& filter,
                                                                      vector<CThingCreatureBase*>& out)
 {
-    bool found = SearchRoughArea_00725f10(this, &area, &filter, out._M_start, out._M_finish, out._M_end_of_storage);
-    out._M_start = SearchResultFirst_00725f10();
-    out._M_finish = SearchResultLast_00725f10();
-    out._M_end_of_storage = SearchResultEnd_00725f10();
+    bool found = SearchRoughArea(this, &area, &filter, out._M_start, out._M_finish, out._M_end_of_storage);
+    out._M_start = SearchResultFirst();
+    out._M_finish = SearchResultLast();
+    out._M_end_of_storage = SearchResultEnd();
     return found;
 }
 #pragma auto_inline(on)
@@ -221,7 +221,7 @@ void CTCPhysicsNavigator::UpdateAdditionalImpulse()
             && NCreatureMode::IsPhysicsPushableBySelfAvoidance(*(CThing*)creature)) {
             vector<CThingCreatureBase*> creatures;
             C2DBoxI area = GetPossibleCollidedWithAreaWithImpulse(C3DVector(1.0f, 1.0f, 0.0f));
-            ((CThingSearchTools*)PeekThingSearchTools())->GetAllThingsInRoughArea(area, CThingFilter_IsNot(ParentThing), creatures);
+            ((CThingSearchTools*)GetThingSearchTools())->GetAllThingsInRoughArea(area, CThingFilter_IsNot(ParentThing), creatures);
             std::_For_each(creatures.begin(), creatures.end(),
                            CApplyAdditionalImpulseIfInCombatAndTooClose(Position, Radius, this));
         }
@@ -328,10 +328,10 @@ static C3DVector g_impulse;
 C2DBoxI CTCPhysicsNavigator::GetPossibleCollidedWithAreaWithImpulse(const C3DVector& impulse) const
 { Log("Area"); g_impulse = impulse; C2DBoxI b; b.TopLeft.X = 1; b.TopLeft.Y = 2; b.BottomRight.X = 3; b.BottomRight.Y = 4; return b; }
 static CThingSearchTools g_tools;
-const CThingSearchTools* CTCPhysicsNavigator::PeekThingSearchTools() const { Log("Tools"); return &g_tools; }
+const CThingSearchTools* CTCPhysicsNavigator::GetThingSearchTools() const { Log("Tools"); return &g_tools; }
 static C2DBoxI g_area; static CThing* g_notThing = 0; static int g_nFound = 2; static CThingCreatureBase** g_block = 0;
 static CThingCreatureBase g_c1, g_c2;
-bool SearchRoughArea_00725f10(CThingSearchTools* tools, const C2DBoxI* area, const CThingFilter_IsNot* filter,
+bool SearchRoughArea(CThingSearchTools* tools, const C2DBoxI* area, const CThingFilter_IsNot* filter,
                               CThingCreatureBase** first, CThingCreatureBase** last, CThingCreatureBase** end)
 {
     Log("Search"); g_area = *area; g_notThing = filter->Thing; CHECK(first == 0 && last == 0 && end == 0 && tools == &g_tools);
@@ -340,9 +340,9 @@ bool SearchRoughArea_00725f10(CThingSearchTools* tools, const C2DBoxI* area, con
     if (g_nFound > 1) g_block[1] = &g_c2;
     return g_nFound != 0;
 }
-CThingCreatureBase** SearchResultFirst_00725f10() { return g_block; }
-CThingCreatureBase** SearchResultLast_00725f10() { return g_block ? g_block + g_nFound : 0; }
-CThingCreatureBase** SearchResultEnd_00725f10() { return g_block ? g_block + g_nFound : 0; }
+CThingCreatureBase** SearchResultFirst() { return g_block; }
+CThingCreatureBase** SearchResultLast() { return g_block ? g_block + g_nFound : 0; }
+CThingCreatureBase** SearchResultEnd() { return g_block ? g_block + g_nFound : 0; }
 static int g_applied = 0; static CThingCreatureBase* g_seen[4]; static CApplyAdditionalImpulseIfInCombatAndTooClose* g_fn = 0;
 static C3DVector g_fnPos; static float g_fnRadius; static CTCPhysicsBase* g_fnOwner; static CThingCreatureBase* g_fnCreature;
 namespace std {

@@ -1,0 +1,4 @@
+# leaf ?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CCompositeBlendDesc@@QAE@XZ

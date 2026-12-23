@@ -15,11 +15,11 @@ static int fails = 0;
 // the search runs `i < size()` with size = (last - first) >> 2 re-computed per iteration (`sar` + unsigned `jb`) and
 // `operator[]` = `*(begin() + i)`; a hit returns the element re-read through the vector. A miss allocates the copy
 // (null when the allocation fails, still appended) and push_backs it: room -> placement store at `last` and `last += 4`,
-// full -> InsertGrow(last, value, SScalarTag(), 1, true) with the value and the empty tag both homed in the dead
+// full -> _M_insert_overflow(last, value, __true_type(), 1, true) with the value and the empty tag both homed in the dead
 // argument slot. The generator has no PDB header in the tree; it is modelled locally.
 #include <new>
 
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+struct __true_type { __true_type() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
 
 class CLocalDetailObjectCollectionType { public:          // 0x54 bytes
     unsigned char _body[0x54];
@@ -28,14 +28,14 @@ class CLocalDetailObjectCollectionType { public:          // 0x54 bytes
 };
 
 template <class T>
-struct CRetailVector {                             // STLport vector: first / last / end of storage
+struct vector {                             // STLport vector: first / last / end of storage
     T* first;
     T* last;
     T* end;
     T* begin() { return first; }
     unsigned long size() const { return last - first; }
     T& operator[](unsigned long n) { return *(begin() + n); }
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd);   // 0x00B59F60
+    void _M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool atEnd);   // 0x00B59F60
     void push_back(T value)
     {
         if (last != end) {
@@ -43,15 +43,15 @@ struct CRetailVector {                             // STLport vector: first / la
             ++last;
         }
         else
-            InsertGrow(last, value, SScalarTag(), 1, true);
+            _M_insert_overflow(last, value, __true_type(), 1, true);
     }
 };
 void* GrowVectorStorage_s7(void* vector, unsigned long count);
 #pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool atEnd)
 {
     T* p = (T*)GrowVectorStorage_s7(this, count);
     if (p)
@@ -62,13 +62,13 @@ __declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value,
 
 class CEngineLocalDetailGenerator { public:
     unsigned char _pad00[0xc];
-    CRetailVector<CLocalDetailObjectCollectionType*> m_collectionTypes;   // +0x0C
+    vector<CLocalDetailObjectCollectionType*> m_collectionTypes;   // +0x0C
     CLocalDetailObjectCollectionType* RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type);
 };
 
 CLocalDetailObjectCollectionType* CEngineLocalDetailGenerator::RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type)
 {
-    CRetailVector<CLocalDetailObjectCollectionType*>* types = &m_collectionTypes;
+    vector<CLocalDetailObjectCollectionType*>* types = &m_collectionTypes;
     for (unsigned long i = 0; i < types->size(); ++i) {
         if ((*types)[i]->IsEquivalent(type))
             return (*types)[i];

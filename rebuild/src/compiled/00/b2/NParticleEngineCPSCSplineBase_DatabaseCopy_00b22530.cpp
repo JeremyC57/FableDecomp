@@ -20,11 +20,16 @@
 //   0x0075B8D0 and vector<unsigned long>::operator= 0x0045BC09 (the CArray<T> elements are std::vector<T> through engine/CArray.h).
 void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
 void __cdecl operator delete(void* p);               // 0x00BFE9BC
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#include "rebuild_abi.h"
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
+#include "stlport/fable_containers.h"
+extern template std::vector<unsigned long>& std::vector<unsigned long>::operator=(const std::vector<unsigned long>&);   // 0x0045BC09 is size-optimised in its own unit: called, not instantiated here
 #include "engine/CCardinalSpline.h"
 struct SCountBlock {
     long  m_references;                              // +0

@@ -341,8 +341,30 @@ LHA::CBank* CSoundSystem::LoadBank(const unsigned short* fileName, const LHA::CL
     return owner.Release();
 }
 '''),
+('00c31d90','??1PKCAutoFile@@QAE@XZ','','PKCAutoFile::~PKCAutoFile(): closes the file, if there is one.',"destructor of libpk's holder of an open file (constructor 0x00C31D80, GetChecked 0x00C31DB0, whose assertion names .\\\\PKCAutoFile.cpp); LoadBankByFormat 0x00C174A0 and 0x00C172F0 call it. The class name is the file's.",['BANK_LOAD_WRAPPER_PASS23'],['libpk/PKCAutoFile.h'],
+"""PKCAutoFile::~PKCAutoFile()
+{
+    if (m_pFile)
+        m_pFile->Close();
+}
+"""),
+('00c31db0','?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ','/EHsc','PKCAutoFile::GetChecked(): the open file; reports an empty holder first.',"the assertion's text names .\\\\PKCAutoFile.cpp, line 26; LoadBankByFormat 0x00C174A0 and 0x00C172F0 call it. Descriptive.",['BANK_LOAD_WRAPPER_PASS23','CSTRING_BUILDERS','CSTRING_DEFAULT_CTOR','CSTRING_ALLOCCOPY'],['engine/CString.h','libpk/PKCAutoFile.h'],
+"""CAudioFile* PKCAutoFile::GetChecked()
+{
+    if (m_pFile == 0) {
+        {
+            CString line;
+            line << ".\\\\PKCAutoFile.cpp" << "(" << 26L << ") : " << "Should have checked first..." << "\\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
+        }
+        CDebugBreak();
+    }
+    return m_pFile;
+}
+"""),
 ]
-NOBANK={'00c10100','00c100f0'}
+NOBANK={'00c10100','00c100f0','00c31d90','00c31db0'}
 Q='PAVCStreamSoundBank@@'; LI='file-local function of the bank load chain; libpk has no PDB or RTTI, the name is descriptive. '
 CHAIN=[
 ('00c16ce0','?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z','RunBankProcessor(bank, data, log, settings): gives the bank the samples, drivers and events of the data that has been read.',LI+'Called by ProcessBankEntry 0x00C16D90 and ReadMetadataBank 0x00C17400.'),

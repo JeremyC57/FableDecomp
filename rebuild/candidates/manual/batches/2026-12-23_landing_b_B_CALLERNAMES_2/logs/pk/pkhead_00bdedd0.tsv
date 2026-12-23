@@ -1,0 +1,18 @@
+# leaf ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?ReadUChar@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CLocalDetailObjectCollectionType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLocalDetailObjectCollectionType@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PBVCLocalDetailObjectCollectionType@@@@YAXPAPBVCLocalDetailObjectCollectionType@@ABQBV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__copy_trivial@PBVCLocalDetailObjectCollectionType@@@@YAPAPBVCLocalDetailObjectCollectionType@@PBQBV0@0PAPBV0@@Z
+EQ	EQ	00bdf740	b,c	pickany	30	30	n	y	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@PAPBV2@0@Z
+NEQ	NEQ	00bdfc00	a	pickany	208	216	y	y	?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV2@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXABQBVCLocalDetailObjectCollectionType@@@Z

@@ -1,0 +1,98 @@
+addr       parity           behav  name
+006e67a0   RELOCATION_MATCH PASS   __find
+006e94d0   RELOCATION_MATCH PASS   IsCreatureInAttackRingSector
+007572d0   RELOCATION_MATCH PASS   GetWoundStrength
+007634e0   WARN RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00764bc0 labelled '_global::Move_CountedPointer_00764bc0'
+007634e0   RELOCATION_MATCH PASS   UpdateSubdivisions
+007dc580   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00a2d810   RELOCATION_MATCH PASS   operator[]
+00aeef40   WARN STANDIN_LEAF ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z (catalog CParticleEmitterManager::AddParticleSystem; names another function)
+00aeef40   RELOCATION_MATCH PASS   AddParticleSystem
+00af0a60   MATCH            PASS   __uninitialized_copy
+00b21090   RELOCATION_MATCH PASS   GetPointAtIndex
+00c32220   MATCH            PASS   FindKeyIndex
+00cbcfc0   RELOCATION_MATCH PASS   __partial_sort
+00c324b0   WARN STANDIN_LEAF ?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z (catalog PKCTRArray::FindKey; names another function)
+00c324b0   RELOCATION_MATCH PASS   FindKey
+012141e8   RELOCATION_MATCH PASS   Unwind@012141e8
+012142b2   RELOCATION_MATCH PASS   Unwind@012142b2
+
+WINS: 14
+  006e67a0 RELOCATION_MATCH std::??$__find@PAV?$CIntelligentPointer@VCThing@@@@PBVCThing@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0ABQBVCThing@@ABUrandom_access_iterator_tag@0@@Z
+  006e94d0 RELOCATION_MATCH CCombatManager::?IsCreatureInAttackRingSector@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
+  007572d0 RELOCATION_MATCH CTCWound::CWound::?GetWoundStrength@CWound@CTCWound@@IBEMXZ
+  007634e0 RELOCATION_MATCH NShape::CBasicShape::?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+  007dc580 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+  00a2d810 RELOCATION_MATCH std::map<unsigned long, CCountedPointer<C3DAnimation2> >::??A?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VC3DAnimation2@@@@ABK@Z
+  00aeef40 RELOCATION_MATCH CParticleEmitterManager::?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
+  00af0a60 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@00ABU__false_type@0@@Z
+  00b21090 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z
+  00c32220 MATCH PKCTRArray::?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z
+  00cbcfc0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@000V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
+  00c324b0 RELOCATION_MATCH PKCTRArray::?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z
+  012141e8 RELOCATION_MATCH _global::Unwind@012141e8
+  012142b2 RELOCATION_MATCH _global::Unwind@012142b2
+addr       parity           behav  name
+006e8520   MATCH            PASS   GetRing
+006efdb0   MATCH            PASS   __uninitialized_copy
+00757340   RELOCATION_MATCH PASS   GetScarStrength
+007db2e0   RELOCATION_MATCH PASS   NewRound
+007dc9a0   WARN RELOC_NAME: ?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ -> 007dc930 labelled 'CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12'
+007dc9a0   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z (catalog std::vector<std::vector<CCard *, std::allocator<CCard *>>, std::allocator<std::vector<CCard *, std::allocator<CCard *>>>>::_M_insert_overflow; names another function)
+007dc9a0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a4a2a0   RELOCATION_MATCH PASS   __destroy_aux
+00aef1f0   RELOCATION_MATCH PASS   DatabaseSerialise
+00b13530   RELOCATION_MATCH PASS   DatabaseSerialise
+00b21160   RELOCATION_MATCH PASS   Update
+00cbba60   RELOCATION_MATCH PASS   __pop_heap
+00c322e0   WARN STANDIN_LEAF ?Remove@PKCTRArray@@UAEXPAX0@Z (catalog PKCTRArray::RemoveValue; names another function)
+00c322e0   RELOCATION_MATCH PASS   RemoveValue
+00c32cd0   WARN STANDIN_LEAF ?Add@PKCTRArray@@UAEXPAX0@Z (catalog PKCTRArray::AddValue; names another function)
+00c32cd0   RELOCATION_MATCH PASS   AddValue
+012142a2   RELOCATION_MATCH PASS   Unwind@012142a2
+
+WINS: 13
+  006e8520 MATCH CDefendingCombatantInfo::CCombatWheel::?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z
+  006efdb0 MATCH std::??$__uninitialized_copy@PBVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00757340 RELOCATION_MATCH CTCWound::CWound::?GetScarStrength@CWound@CTCWound@@IBEMXZ
+  007db2e0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?NewRound@CTCTavernGameCardBlackjack@@UAEXXZ
+  007dc9a0 RELOCATION_MATCH std::vector<std::vector<CCard*>>::?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z
+  00a4a2a0 RELOCATION_MATCH std::??$__destroy_aux@PAVCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@0ABU__false_type@0@@Z
+  00aef1f0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?DatabaseSerialise@CParticleEmitter@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b13530 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?DatabaseSerialise@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b21160 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?Update@CSplineRandomOffsetData@@QAEXXZ
+  00cbba60 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@H@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@00U10@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@PAH@Z
+  00c322e0 RELOCATION_MATCH PKCTRArray::?Remove@PKCTRArray@@UAEXPAX0@Z
+  00c32cd0 RELOCATION_MATCH PKCTRArray::?Add@PKCTRArray@@UAEXPAX0@Z
+  012142a2 RELOCATION_MATCH _global::Unwind@012142a2
+addr       parity           behav  name
+006e89b0   WARN RELOC_NAME: ?GetProngVector@CProng@CDefendingCombatantInfo@@QBE?AVC3DVector@@M@Z -> 006e7fd0 labelled 'CProng::GetRotatedPosition'
+006e89b0   RELOCATION_MATCH PASS   GetAttackerPlacementVector
+006f0750   MATCH            PASS   OnCreate
+0075b8d0   RELOCATION_MATCH PASS   operator=
+007dc500   RELOCATION_MATCH PASS   __uninitialized_copy
+00a0e680   RELOCATION_MATCH PASS   uninitialized_copy
+00a58130   RELOCATION_MATCH PASS   ProcessPoints
+00aefaa0   RELOCATION_MATCH PASS   ReadBinary
+00b20fd0   RELOCATION_MATCH PASS   GetPointAtPos
+00c32160   MATCH            PASS   FindValueIndex
+00cbc470   RELOCATION_MATCH PASS   sort_heap
+00c32470   WARN STANDIN_LEAF ?Find@PKCTRArray@@UAEPAXPAXPBX@Z (catalog PKCTRArray::FindValue; names another function)
+00c32470   RELOCATION_MATCH PASS   FindValue
+012141e0   RELOCATION_MATCH PASS   Unwind@012141e0
+012142aa   RELOCATION_MATCH PASS   Unwind@012142aa
+
+WINS: 13
+  006e89b0 RELOCATION_MATCH CDefendingCombatantInfo::CCombatWheel::?GetAttackerPlacementVector@CCombatWheel@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@0J@Z
+  006f0750 MATCH CCombatSequenceGeneric::?OnCreate@CCombatSequenceGeneric@@UAEXXZ
+  0075b8d0 RELOCATION_MATCH std::vector<C3DVector>::??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+  007dc500 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+  00a0e680 RELOCATION_MATCH std::??$uninitialized_copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z
+  00a58130 RELOCATION_MATCH NBBBMaths::CLinearSpline::?ProcessPoints@CLinearSpline@NBBBMaths@@QAEXJ@Z
+  00aefaa0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?ReadBinary@CParticleEmitter@NParticleEngine@@QAEXAAVCDataInputStream@@@Z
+  00b20fd0 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?GetPointAtPos@CSplineRandomOffsetData@@QAEXPAVC3DVector@@MM@Z
+  00c32160 MATCH PKCTRArray::?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z
+  00cbc470 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
+  00c32470 RELOCATION_MATCH PKCTRArray::?Find@PKCTRArray@@UAEPAXPAXPBX@Z
+  012141e0 RELOCATION_MATCH _global::Unwind@012141e0
+  012142aa RELOCATION_MATCH _global::Unwind@012142aa

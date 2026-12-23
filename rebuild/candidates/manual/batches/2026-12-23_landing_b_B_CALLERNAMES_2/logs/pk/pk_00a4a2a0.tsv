@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAVCLipSyncPhonemeSample@@@std@@YIXPAVCLipSyncPhonemeSample@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSpeechFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CLipSyncPhonemeSample@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??_GCLipSyncPhonemeSample@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??$_Destroy@VCLipSyncPhonemeSample@@@std@@YAXPAVCLipSyncPhonemeSample@@@Z

@@ -1,0 +1,18 @@
+# leaf ??_GCPreallocTexturePool@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?DecRef@CManagedTextureData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CIVCountedPointer@VCManagedTextureData@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YAXPAV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+EQ	EQ	00a6b700	a	pickany	50	50	y	y	??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YAXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CPreallocTexturePool@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??1CPreallocTexturePool@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?DestroyLocalPool@@YAXXZ
+NOADDR	NOADDR	-	-	strong	65	-	n	n	?NewPreallocTexturePool@@YAPAVCPreallocTexturePool@@XZ

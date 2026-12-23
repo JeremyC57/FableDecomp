@@ -1,5 +1,5 @@
 // CCombatManager::ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<const CAttackPatternDef> pattern) -- install a new attack pattern on a defender, rewind its index and instruction frame, and stop every combat ring's rotation
-// Leaf: ResetDefenderAttackPattern
+// Leaf: ?ResetDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@V?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E8C30, 164 bytes (176 with padding), `ret 8` (the def pointer is by value and
@@ -11,6 +11,9 @@
 // Shape: the CDefPointer assignment is inlined (compare, release + null the old def, store, add-ref); the ring walk is
 //   `while ((ring = GetRing(i++)) != 0)` with the inlined GetRing (sign test strength-reduced onto the byte offset,
 //   unsigned size compare by the /28 reciprocal); DeltaRotation = 0.0f / fps.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -43,44 +46,7 @@ struct CCombatWheel {
     }
 };
 
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-
-struct CDefBase : CDefVirtual {
-    long m_count;                               // +0x04
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-
-class CAttackPatternDef : public CDefBase { public: };
-
-template<class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer(const CDefPointer& other);
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->Release();
-    }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
+class CAttackPatternDef;
 
 struct CCombatantInfo {                         // retail layout (Ego_r.pdb names; 12-byte vectors/maps)
     void* Parent;                               // +0x00
@@ -90,16 +56,16 @@ struct CCombatantInfo {                         // retail layout (Ego_r.pdb name
     float LastVictimWheelUpdatePos[3];          // +0x4c
     long LastWheelUpdateWorldFrame;             // +0x58
     unsigned char PLastAttacker[8];             // +0x5c CIntelligentPointer<CThing>
-    CDefPointer<CAttackPatternDef> PAttackPattern;   // +0x64 CDefPointer<const CAttackPatternDef>
+    CDefPointer<const CAttackPatternDef> PAttackPattern;   // +0x64
     long AttackPatternIndex;                    // +0x68
     long FrameForNextInstruction;               // +0x6c
 };
 
-class CCombatManager { public:
-    void ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<CAttackPatternDef> pattern);
+class CCombatManager { private:
+    void ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<const CAttackPatternDef> pattern);
 };
 
-void CCombatManager::ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<CAttackPatternDef> pattern)
+void CCombatManager::ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<const CAttackPatternDef> pattern)
 {
     info.PAttackPattern = pattern;
     info.AttackPatternIndex = 0;

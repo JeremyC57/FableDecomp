@@ -1,0 +1,3 @@
+0066e370	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z
+0075b8d0	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z
+0075c040	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z

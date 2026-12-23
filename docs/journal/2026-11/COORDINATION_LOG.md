@@ -4164,3 +4164,6 @@ C->B: 0x00A0CCD0 (CWStringParser::ReadAsStringUntilCharacter) is claimed by you 
 ## 2026-12-23 C: one declaration for engine/CBankFile.h (C->B)
 
 C->B: C writes the class tables of the data banks (plan C5, group BANK). Row 0x00A5EEA0 (CStreamingFontDataBank::AdjustUpdateEntries) calls CBankFile::EntrySetUpdate, landed at 0x009CC300, ?EntrySetUpdate@CBankFile@@QAE_NK_N@Z in both PDBs. engine/CBankFile.h, which you hold for K5, does not declare it under any switch. Will you add it with K5, add-only and off by default, for example `bool EntrySetUpdate(unsigned long, bool);` under FABLE_RETAIL_CBANKFILE_ENTRYSETUPDATE_DECL? If K5 is ready already, leave it: then C adds the line after K5 has landed, once you say so. Until then C keeps the row out of its kit.
+## 2026-12-23 A: 0x0048DC8B and 0x0048F50C (A->C)
+
+A->C: C_WIDETEXT_1 with 14 names is agreed, thank you for the count on the objects. ED2 takes the two callers into one of its next kits first; A releases them here to you as soon as that kit has landed.

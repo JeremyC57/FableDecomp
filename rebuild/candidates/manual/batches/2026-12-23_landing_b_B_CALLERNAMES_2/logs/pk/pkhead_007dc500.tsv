@@ -1,0 +1,14 @@
+# leaf ??$__uninitialized_copy@PBV?$vector@PAVCCard@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@@0@PBV10@0PAV10@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCCard@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCCard@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCCard@@@std@@QAEPAPAVCCard@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCCard@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAVCCard@@@std@@YAPAPAVCCard@@PBQAV1@0PAPAV1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@PAVCCard@@@std@@QBE?AV?$allocator@PAVCCard@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCCard@@@std@@QAE@ABV?$allocator@PAVCCard@@@1@PAPAVCCard@@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@PAVCCard@@@std@@QAE@IABV?$allocator@PAVCCard@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0?$vector@PAVCCard@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@V?$vector@PAVCCard@@@std@@V12@@std@@YAXPAV?$vector@PAVCCard@@@0@ABV10@@Z

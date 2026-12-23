@@ -1,5 +1,5 @@
 // std::copy(_Deque_iterator<C2DVector> first, _Deque_iterator<C2DVector> last, _Deque_iterator<C2DVector> result) -- STLport copy() over deque iterators: forward to __copy_aux with the not-both-pointers __false_type tag
-// Leaf: copy
+// Leaf: ??$copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0EB40, length 116 bytes (+ int3 padding), `ret 30h`.
 // Callees: 0x00A0E790 std::__copy_aux(first, last, result, const __false_type&) (itself forwarding to the random-access __copy 0x00A0E460; deque<C2DVector> by its 8-byte elements).
 // Label correction: the catalog calls this CEnginePrimitiveRenderer::AddStaticMesh (propagated across the three
@@ -12,29 +12,24 @@
 // constructor: no zero store) is passed by const reference in edx and homed in the dead `result` argument slot
 // (`lea edx,[esp+58h]`). That sharing needs a same-TU noinline stand-in for the callee, the const-ref taker of the
 // tag; extern, VC7.1 opens a `push ecx` frame word for it (the "tag over a dead argument slot" lane gap was this escape).
-class C2DVector { public: float X, Y; };
+#define FABLE_RETAIL_STLP_COPY_NOINLINE          // __copy 0x00A0E460 stays a call, its body visible in this file as in retail
+#define FABLE_RETAIL_STLP_STACK_SIZE_PUSH        // with the next two: the iterator difference __copy takes
+#define FABLE_RETAIL_STLP_STACK_TOP_POP
+#define FABLE_RETAIL_STLP_DEQUE_MSUBTRACT_BODY
+#include "engine/C2DVector.h"
+#include "stlport/fable_deque.h"
+
 namespace std {
-struct __false_type { __false_type() { } };
-template <class T> struct _Deque_iterator {        // STLport deque iterator, 16 bytes
-    T*  _M_cur;
-    T*  _M_first;
-    T*  _M_last;
-    T** _M_node;
-    _Deque_iterator(const _Deque_iterator& other) : _M_cur(other._M_cur), _M_first(other._M_first), _M_last(other._M_last), _M_node(other._M_node) { }
-};
-// Same-TU stand-in for 0x00A0E790 (not the retail body).
-void CopyAux_00a0e790(void* out, const void* first, const void* last, const void* result);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) _Deque_iterator<T> __fastcall __copy_aux(_Deque_iterator<T> first, _Deque_iterator<T> last,
-                                                                     _Deque_iterator<T> result, const __false_type& tag)
+template <class _InputIter, class _OutputIter>
+__declspec(noinline) _OutputIter __fastcall __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    CopyAux_00a0e790(&result, &first, &last, &result);
-    return result;
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
-#pragma auto_inline(on)
-template <class T> _Deque_iterator<T> __fastcall copy(_Deque_iterator<T> first, _Deque_iterator<T> last, _Deque_iterator<T> result)
+template <class _InputIter, class _OutputIter>
+_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
 {
-    return __copy_aux(first, last, result, __false_type());
+    return __copy_aux(__first, __last, __result, __false_type());
 }
-template _Deque_iterator<C2DVector> __fastcall copy(_Deque_iterator<C2DVector>, _Deque_iterator<C2DVector>, _Deque_iterator<C2DVector>);
+typedef _Deque_iterator<C2DVector, _Nonconst_traits<C2DVector> > _Iter;
+template _Iter __fastcall copy(_Iter, _Iter, _Iter);
 }

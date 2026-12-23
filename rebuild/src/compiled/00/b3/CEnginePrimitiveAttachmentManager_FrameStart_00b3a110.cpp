@@ -11,46 +11,8 @@
 // folds the `last != end` test of an empty array into the InsertGrow(last = 0, value, SScalarTag(), 1, true) call (the
 // empty tag homed in the dead argument slot); the params' first word (the frame time) is passed by value; the array's
 // inline destructor frees the storage.
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
-
-struct SScalarTag { SScalarTag() { } };           // user constructor: no zero-initialisation of the 1-byte temporary
-
-template <class T>
-class CArray { public:                                    // retail CArray: first / last / end of storage (12 bytes)
-    T* first;
-    T* last;
-    T* end;
-    CArray() : first(0), last(0), end(0) { }
-    ~CArray()
-    {
-        if (first)
-            free(first);
-    }
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd);   // 0x00B3ABC0
-    void push_back(const T& value)
-    {
-        if (last != end) {
-            *last = value;
-            ++last;
-        }
-        else
-            InsertGrow(last, value, SScalarTag(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void CArray<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, count);
-    if (p)
-        *p = value;
-    
-}
-#pragma auto_inline(on)
-
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#include "engine/CArray.h"
 class CEngineCamera;
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }    // 0x01436EA0
 

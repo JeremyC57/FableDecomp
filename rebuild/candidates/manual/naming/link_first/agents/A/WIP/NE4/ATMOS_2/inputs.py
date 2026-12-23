@@ -31,5 +31,6 @@ w('MANIFEST_RELABEL.tsv','address module name manifest_name_now manifest_module_
 w('CATALOG_EDITS.tsv','address field old new',[(a,'Module',mod[a],cm(a)[0]) for a in A if mod[a]!=cm(a)[0]])
 st={l.split('\t')[0]:l.split('\t')[3] for l in open(os.environ['ST'],errors='replace') if l.count('\t')>3}
 mv=[(a,st.get(a,'-'),'agree_descriptive') for a in A]+[(f,st.get(f,'-'),'agree_std') for f,p in FUN if p in A]
-w('EXPECTED_MOVES.tsv','address from to',sorted(x for x in mv if x[1] not in('-',x[2])))
+w('EXPECTED_MOVES.tsv','address from to',sorted(x for x in mv if x[1] not in('-',x[2]) and not(x[1]=='standin' and new.get(x[0],'').startswith('??0?$PKCTRList@'))))
 print(len(own),'rows',len(out),'hand lines',len(mv),'moves; no status:',[x[0] for x in mv if x[1]=='-']); print('no target:',sorted({x[2] for x in out if x[3]=='-' and not x[2].startswith('__eh')}))
+open(os.path.dirname(os.path.abspath(__file__))+'/tables.tsv','w').write(''.join('%s\t%s\n'%(n,x) for n,x in sorted(T.items()) if n.startswith('??_7')))      # for KEEP/extra.py

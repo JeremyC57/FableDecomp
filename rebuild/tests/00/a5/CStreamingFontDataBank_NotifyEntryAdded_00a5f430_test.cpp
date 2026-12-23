@@ -12,7 +12,7 @@ static int fails = 0;
 // Shape: the CShaderDataBank::NotifyEntryAdded twin (0x00A623D0) with the 0x18-byte entry constructor inlined (base ctor,
 //   vtable 0x0129D5B4, zeroed CCountedPointer<CFontBank>, then bank/index/type). Retail Fonts +0x178 (base 0x164 + StateBlock).
 // Leaf: ?NotifyEntryAdded@CStreamingFontDataBank
-template <class T> class CArray;
+template <class T> class vector;
 class CStreamingFontDataBank;
 struct __true_type { __true_type() { } };
 class CBaseClass { public: virtual ~CBaseClass(); };
@@ -36,7 +36,7 @@ public:
         : Bank(bank), Index(index), DataType(type) { }
     virtual bool IsLoaded() const;                          // slot 1 (0x00A5F220)
 };
-template <class T> class CArray { public:
+template <class T> class vector { public:
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -54,12 +54,14 @@ template <class T> class CArray { public:
             _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
     }
 };
+template <class T> class CArray : public vector<T> { };   // the message data argument
+
 void* GrowVectorStorage_s7(void* vector, unsigned long count);
 #pragma auto_inline(off)
 // Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CArray<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
 {
     T* p = (T*)GrowVectorStorage_s7(this, fill_len);
     if (p)
@@ -75,7 +77,7 @@ protected:
 };
 class CStreamingFontDataBank : public CBankFile {
 protected:
-    CArray<CStreamingFontDataBankEntry*> Fonts;             // +0x178
+    vector<CStreamingFontDataBankEntry*> Fonts;             // +0x178
     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
 };
 void CStreamingFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data)
@@ -94,7 +96,7 @@ typedef CStreamingFontDataBankEntry E;
 static E* g_store[8]; static int g_grow = 0, g_base = 0, g_nc = 0; static unsigned long g_baseType = 99, g_baseIndex = 99; static const CArray<char>* g_baseData = 0;
 void* GrowVectorStorage_s7(void* storage, unsigned long count)
 {
-    ++g_grow; CArray<E*>* v = (CArray<E*>*)storage; E** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
+    ++g_grow; vector<E*>* v = (vector<E*>*)storage; E** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
 }
 CBaseClass::~CBaseClass() {}
 CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_nc; }
@@ -103,7 +105,7 @@ bool E::IsLoaded() const { return false; }
 void CBankFile::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) { ++g_base; g_baseType = type; g_baseIndex = index; g_baseData = &data; }
 struct TBank : CStreamingFontDataBank {
     void Call(unsigned long type, unsigned long index, const CArray<char>& data) { CStreamingFontDataBank::NotifyEntryAdded(type, index, data); }
-    CArray<E*>& V() { return Fonts; }
+    vector<E*>& V() { return Fonts; }
 };
 int main()
 {

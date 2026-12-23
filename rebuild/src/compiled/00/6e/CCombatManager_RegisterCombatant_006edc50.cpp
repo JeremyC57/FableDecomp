@@ -1,5 +1,5 @@
 // CCombatManager::RegisterCombatant(CThingCreatureBase&, CThingCreatureBase&, bool) -- start a fight: build (and drop) the "<attacker> attacking <attacked> on frame <n>" trace, register the attacked and the attacking side, then refresh the attacked creature's list of attackers
-// Leaf: RegisterCombatant
+// Leaf: ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006EDC50, 328 bytes. `ret 0Ch`.
 // Callees: CThing::GetDefName 0x004C7CC0, CDefStringTable::GetString 0x009D49B0 on 0x013CA828, CCharString copy ctor
 //          0x0099EC30 / dtor 0x0099EAE0, `__fastcall` operator+(const CCharString&, const char*) 0x0099F600 and
@@ -54,8 +54,8 @@ class CCombatManager { public:
     unsigned char _sequences[0xc];                 // +0x04 RegisteredCombatSequences
     std::map<unsigned __int64, CCombatantInfo> Combatants;     // +0x10
     CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature) { return Combatants.find(creature.GetUID())->second; }
-    void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);   // 0x006ED270
-    void RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool flag);   // 0x006EDA80
+    private: void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);   // 0x006ED270
+    void RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool flag); public:   // 0x006EDA80
     private: void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force); public:   // 0x006ED030
     void RegisterCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool flag);
 };

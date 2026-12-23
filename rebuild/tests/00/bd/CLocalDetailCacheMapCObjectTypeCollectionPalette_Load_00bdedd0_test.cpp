@@ -68,7 +68,8 @@ template <class T> inline T* __copy_trivial(const T* first, const T* last, T* re
     return (T*)((char*)memmove(result, first, n) + n);
 }
 
-template <class T> struct vector {                 // STLport vector, 12 bytes
+template <class T> class vector {                 // STLport vector, 12 bytes
+public:
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;

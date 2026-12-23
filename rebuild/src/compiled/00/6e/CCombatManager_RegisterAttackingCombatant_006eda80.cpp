@@ -2,7 +2,7 @@
 // drop its old attacking record (registering the attacked side when that has none), make sure it has a combatant record,
 // pick its combat sequences, point it at the attacked creature with the next attacker number and reset its wheel state,
 // flag it as attacking and put the attacked creature's stealth component in danger
-// Leaf: ?RegisterAttackingCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z
+// Leaf: ?RegisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0_N@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Shape: the map::insert(const value_type&) forwards to the visible STLport insert_unique body (FABLE_RETAIL_STLP_MAP), so the
 //   dropped result shares the find-key frame slot (frame 0xF8 as retail; declared only it keeps its own slot, 0x100: NF207);
@@ -67,17 +67,21 @@ struct CRetailAllocator {
 };
 // std::__false_type and the declaration-only std::__destroy_aux come from stlport/fable_containers.h (via engine/CArray.h)
 // with FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL: 0x006F2300 std::__destroy_aux<CCountedPointer<CCombatSequenceBase>*>.
-struct CSequenceVector {                    // retail vector<CCountedPointer<CCombatSequenceBase>>, 12 bytes
+namespace std {
+template <> class vector<CCountedPointer<CCombatSequenceBase>, allocator<CCountedPointer<CCombatSequenceBase> > > {   // 12 bytes in retail
+public:
     CCountedPointer<CCombatSequenceBase>* _M_start;
     CCountedPointer<CCombatSequenceBase>* _M_finish;
     CCountedPointer<CCombatSequenceBase>* _M_end_of_storage;
-    ~CSequenceVector()
+    ~vector()
     {
         std::__destroy_aux(_M_start, _M_finish, std::__false_type());
         if (_M_start)
             free(_M_start);
     }
 };
+}
+typedef std::vector<CCountedPointer<CCombatSequenceBase> > CSequenceVector;
 class CAttackingCombatantInfo { public:            // retail 0x30 bytes (Ego_r names)
     CThingCreatureBase* Attacked;           // +0x00
     long AttackerNumber;                    // +0x04
@@ -121,10 +125,10 @@ class CCombatManager { public:
     unsigned char _sequences[0xc];          // +0x04 RegisteredCombatSequences
     std::map<unsigned __int64, CCombatantInfo> Combatants;  // +0x10
     CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature) { return Combatants.find(creature.GetUID())->second; }
-    void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);   // 0x006ED270
+    private: void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked); public:   // 0x006ED270 (both PDBs: private)
     private: void DeregisterAttackingCombatant(CThingCreatureBase& creature); public:   // 0x006ED510 (Ego_r.pdb + FableWin.pdb, private)
-    void GetCombatSequences(CThingCreatureBase* attacker, CThingCreatureBase* attacked, CSequenceVector* sequences);   // 0x006EC4F0
-    void RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool usingCombatWheel);
+    private: void FillCombatSequenceList(CThingCreatureBase& attacker, CThingCreatureBase& attacked, CSequenceVector& sequences) const;   // 0x006EC4F0
+    void RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool usingCombatWheel); public:
 };
 
 void CCombatManager::RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool usingCombatWheel)
@@ -142,7 +146,7 @@ void CCombatManager::RegisterAttackingCombatant(CThingCreatureBase& attacker, CT
         it = result.first;
     }
     CCombatantInfo& info = it->second;
-    GetCombatSequences(&attacker, &attacked, &info.AttackerInfo.CombatSequences);
+    FillCombatSequenceList(attacker, attacked, info.AttackerInfo.CombatSequences);
     info.AttackerInfo.Attacked = &attacked;
     info.AttackerInfo.AttackerNumber = GetCombatantInfo(attacked).DefenderInfo.Attackers.size();
     info.AttackerInfo.CurrentSequence = -1;

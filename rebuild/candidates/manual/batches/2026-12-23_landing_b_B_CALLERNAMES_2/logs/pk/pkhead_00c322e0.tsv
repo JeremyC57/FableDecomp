@@ -1,0 +1,6 @@
+# leaf ?Remove@PKCTRArray@@UAEXPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NEQ	NEQ	00c32160	a	strong	189	191	y	y	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L429
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L430
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Remove@PKCTRArray@@UAEXPAX0@Z

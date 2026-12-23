@@ -1,8 +1,5 @@
 // Leaf: ?Find@PKCTRArray@@UAEPAXPAXPBX@Z
 // Retail 0x00C32470. PKCTRArray::Find. Slot 7 at 012b4e80. Searches by the value comparison pair in slots 0 and 1. The declaration follows libpk/PKCTRList.h.
-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){}};
-class PKCTRArray{public:virtual void UnknownSlot0(){}void** Entries;unsigned int Capacity,Count;int FindValueIndex(CUnprovenArrayComparator*,const void*,int*);int FindKeyIndex(CUnprovenArrayComparator*,const void*,int*);virtual void* Find(void*,const void*);void* FindByKey(void*,const void*);};
-#pragma auto_inline(off)
-int PKCTRArray::FindValueIndex(CUnprovenArrayComparator* cmp,const void* key,int* found){if(Count==0){*found=0;return 0;}int low=0,high=(int)Count-1;while(low<=high){int mid=(low+high)/2;if(cmp->EqualValue(key,Entries[mid])){*found=1;return mid;}if(cmp->LessValue(key,Entries[mid]))high=mid-1;else low=mid+1;}*found=0;int mid=(low+high)/2;return cmp->LessValue(key,Entries[mid])?mid:mid+1;}
-#pragma auto_inline(on)
-void* PKCTRArray::Find(void* owner,const void* key){CUnprovenArrayComparator* cmp=static_cast<CUnprovenArrayComparator*>(owner);int found;int index=FindValueIndex(cmp,key,&found);if(!found)return 0;return Entries[index];}
+// Flags: /EHsc
+// Option S member of 0x00C32160 (PKCTRArray.cpp). Build and link only one production object.
+#include "../src/compiled/00/c3/CSortedPtrArray_FindIndex_00c32160.cpp"

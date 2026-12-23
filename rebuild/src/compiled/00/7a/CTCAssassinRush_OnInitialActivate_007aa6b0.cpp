@@ -1,5 +1,5 @@
 // CTCAssassinRush::OnInitialActivate() -- start the rush: enter creature mode 0x25, fade the hero and every live carried item to the def's alpha (remembering the items), then either suspend a non-dead player-type thing's animation or read the stick override
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCAssassinRush@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail 0x007AA6B0, 368 bytes, 8-aligned ebp frame, `ret`.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (interfaces 0x31 mode manager, 0x46 inventory),
@@ -13,6 +13,10 @@
 // ternary GetTC into a named local declared before the zeroed item vector (so the zero stores follow the lookup); the
 // loop caches the end pointer; each live item goes through an intelligent-pointer temporary into push_back. The 8-byte
 // stack alignment (`and esp,-8`) comes out of VC7.1 for this body as written (no double local is needed).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 class CTCBase;
 class CBaseObject;
@@ -29,17 +33,10 @@ class CTCGraphicAppearance { public:
 }
 using NGraphicAppearance::CTCGraphicAppearance;
 class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
 #include "engine/CIntelligentPointer.h"
 
-template <class T> struct CRetailVector {                  // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CRetailVector() { if (_M_start) free(_M_start); }
-    void push_back(const T& value);                        // 0x004AD520
-};
 class CThingAICreature { public:
     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
 };
@@ -70,7 +67,7 @@ class CTCAssassinRush : public CTCBase  {
 public:
     CSpecialAbilitiesAssassinRushDef*          PDef;       // +0x14
     unsigned char                              _pad18[0x64 - 0x18];
-    CRetailVector<CIntelligentPointer<CThing> > ItemAlphaList;   // +0x64
+    std::vector<CIntelligentPointer<CThing> > ItemAlphaList;   // +0x64
     private:
     void UpdateDirectionOverride();
     public:

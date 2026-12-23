@@ -1,0 +1,4 @@
+?GetDataAndSkip@CMemoryDataInputStream@@QAEPBEJ@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadLong@CDataInputStream@@QAEJXZ

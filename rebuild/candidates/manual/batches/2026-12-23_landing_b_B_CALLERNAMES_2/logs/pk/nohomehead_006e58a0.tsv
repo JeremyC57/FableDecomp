@@ -1,0 +1,7 @@
+??0CConversationLine@CScriptConversation@@QAE@JJABVCCharString@@_N@Z
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CConversationLine@CScriptConversation@@QAE@XZ
+?IsDead@CThing@@QBE_NXZ
+?begin@CPeopleVector@CScriptConversation@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@CPeopleVector@CScriptConversation@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?find@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV2@0ABQBVCThing@@@Z

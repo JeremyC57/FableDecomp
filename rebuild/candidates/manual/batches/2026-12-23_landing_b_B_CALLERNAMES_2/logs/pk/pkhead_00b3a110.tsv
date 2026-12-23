@@ -1,0 +1,6 @@
+# leaf ?FrameStart@CEnginePrimitiveAttachmentManager@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCEngineCamera@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCEngineCamera@@@@QAE@XZ
+NEQ	NEQ	00b3abc0	a	pickany	29	216	y	y	?InsertGrow@?$CArray@PAVCEngineCamera@@@@QAEXPAPAVCEngineCamera@@ABQAV2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?push_back@?$CArray@PAVCEngineCamera@@@@QAEXABQAVCEngineCamera@@@Z

@@ -1,0 +1,5 @@
+# leaf ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCCombatRing@CDefendingCombatantInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEABVCCombatRing@CDefendingCombatantInfo@@I@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfGetRing@?A0x292dbd0c@@YAP8CCombatWheel@CDefendingCombatantInfo@@BEPBVCCombatRing@3@J@ZXZ

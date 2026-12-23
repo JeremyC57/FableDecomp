@@ -127,3 +127,6 @@ symbol	shape	source	note
 ??_GCMC_MinionGuard@CQ_MinionCampScript@NScript@@UAEPAXI@Z	addr:00d9ffa0	C_SCRIPTDTOR_1	slot 0 of the CMC_MinionGuard vftable 0x012D6D28 that the Alloc 0x00D9EA80 stores (reached by the leaf through the ??_E alias); with the destructor implicit the 40-byte copy of 0x00D9EA80 and 0x00D9EB20 grades EQ at 0x00D9FFA0 (home row leaf ??_G)
 ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z	addr:00ce6c80	C_SCRIPTTAB_01	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00CE1A00 0x00CE6C40; gate step 5 grades the copy at 0x00CE6C80
 ??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z	addr:00d035c0	C_SCRIPTTAB_01	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00D03580; gate step 5 grades the copy at 0x00D035C0
+??_GCTCFadeOutAndIn@@UAEPAXI@Z	addr:006c4430	B_CALLERNAMES_2	slot 0 of the class table 0x0125DA0C, reached by the constructor 0x006C3C30 that stores the table; grades EQ
+??_GCCombatSequenceGeneric@@UAEPAXI@Z	addr:006f1750	B_CALLERNAMES_2	slot 0 of the class table 0x01261D74, reached by 0x006EC4F0 that stores the table; the row 0x006F1750 is landed under a private name; grades EQ
+??1CCombatSequenceGeneric@@UAE@XZ	addr:006f1770	B_CALLERNAMES_2	called by the slot 0 body 0x006F1750; the row 0x006F1770 is landed under a private name; grades EQ

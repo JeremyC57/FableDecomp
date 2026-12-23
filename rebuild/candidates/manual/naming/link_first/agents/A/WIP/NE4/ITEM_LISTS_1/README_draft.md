@@ -1,6 +1,6 @@
 # NE3_ITEM_LISTS_1: the two item lists of libpk, their keyed bases, their dispatcher and visitors work on one item class, CItem
 
-Built at BASE with `respell_batch.py prep / build --headers` (hand row edits: `logs/edits.patch`). Names and class models only; no function byte changes and no behaviour change is known.
+Built at BASE with `respell_batch.py prep / build --headers` (row and header edits: `logs/edits.patch`; the tests stand in the stage). Names and class models only; no function byte changes and no behaviour change is known.
 
 **One class had several names.**
 - CListItem, the item of these lists, is CItem of libpk/CItem.h, and CClaimSource, what its slot 5 answers, is CItemTable. SetHandler(this) is Detach(dispatcher); Notify(1) is the deleting destructor.
@@ -44,7 +44,9 @@ Outside the kit the tables of two landed rows change with the two getters: 0x00C
 
 **Left open.** 0x00C0ECE0 / 0x00C0EDF0 are CStreamSoundBank's destructor and constructor and 0x00C08940 is a member of CSoundSystem, still under address names. CNamedSet of libpk/CBankProcessor.h is CItemDispatcher and CEventTriggerRef is CItemAction. Rows 0x00C10140, 0x00C1EE60 and the Attach and Detach rows still use the older model of the dispatcher in libpk/CItem.h, which gives the same calls.
 
-**Tracker.** MOVES
+**Class tables without type information** (gate step 6, with the kit's name tables). TABLE_CHANGES.tsv has three table names that respell_batch.py does not add by itself: the adapter's 0x012B1C88 and the two keyed bases, 0x012B1D50 and 0x012B1D98. No row bound the last two before (their constructors 0x00C0A490 and 0x00C0A4D0 have no row yet), so vtgate2 says "only the kit binds it" and nothing else against 32 rows. They stand in VT_ACCEPT.tsv, as in NE3_ITEM_TABLE_1 and B_SALREVERB_1; the evidence is the store in the two constructors (0x00C0A499, 0x00C0A4D9), the next table's start after 18 slots, and all 18 slots read and equal (`logs/vtnortti_<row>.txt`). From the next kit on the two names are landed.
+
+**Tracker.** 44 names move (EXPECTED_MOVES.tsv): 9 rows of the two lists, the dispatcher and the action, their two class tables 0x012B1B78 and 0x012B1C40 among them, from split_unknown to agree_descriptive (one address had two or more names); 23 shared stand-ins, 17 of them unwind funclets, get the name of their class or parent; 4 generated link-only names, 2 more rows and 6 unwind funclets become agree_descriptive or agree_std. The constructor 0x00C09DE0 keeps the tracker's label for every PKCTRList constructor (standin) although its self is a real one.
 
 ## Landing
 - Queue subject: `land: libpk's two item lists, their dispatcher and visitors work on one item class, CItem, 90 rows (NE3_ITEM_LISTS_1)`

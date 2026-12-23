@@ -1,0 +1,4 @@
+delete	??_7?$PKCTRItemAdapter@UCListItem@@@@6B@	012b1c88	00c0a0a0	NE3_ITEM_LISTS_1: every binder of this spelling is respelt (00c0a0a0,00c0a0f0,00c0a140,01210cc0)
+add	??_7?$PKCTRItemAdapter@UCItem@@@@6B@	012b1c88	00c0a0a0	NE3_ITEM_LISTS_1: ForEach 0x00C0A0A0 stores it at 0x00C0A0BC; slot 1 is the ??_G of the class, 0x00C0A140
+add	??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@	012b1d50	00c0a4b0	NE3_ITEM_LISTS_1: bound by 00c0a4b0, whose ??_G is slot 4 of this table; the constructor 0x00C0A490 (no row yet) stores it at 0x00C0A499
+add	??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@	012b1d98	00c0a4f0	NE3_ITEM_LISTS_1: bound by 00c0a4f0, whose ??_G is slot 4 of this table; the constructor 0x00C0A4D0 (no row yet) stores it at 0x00C0A4D9

@@ -1,0 +1,4 @@
+00464931	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+0075b8d0	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z
+0075b8d0	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z

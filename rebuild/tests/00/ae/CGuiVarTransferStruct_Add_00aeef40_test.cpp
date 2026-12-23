@@ -20,12 +20,12 @@ static int fails = 0;
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
 class CGuiVarTransferBase;
-void __fastcall DestroyGuiVarTransfer(void* object);   // 0x00AF0710: the per-type deleter stored in the block
+void __fastcall DeleteData(void* object);   // 0x00AF0710: the per-type deleter stored in the block
 struct SCountBlock {
     long  m_references;                            // +0
     void (__fastcall* m_pfnDestroy)(void*);        // +4
     void* m_pObject;                               // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DestroyGuiVarTransfer), m_pObject(object) {}
+    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DeleteData), m_pObject(object) {}
 };
 template <class T> class CCountedPointer { public:
     T*           Data;
@@ -44,12 +44,12 @@ template <class T> class CCountedPointer { public:
         }
     }
 };
-struct SScalarTag { SScalarTag() {} };
-template <class T> struct CRetailVector {
+struct __true_type { __true_type() {} };
+template <class T> struct vector {
     T* first;
     T* last;
     T* end;
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00AF0FA0
+    void _M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool noTail);   // 0x00AF0FA0
     void push_back(const T& value)
     {
         if (last != end) {
@@ -57,15 +57,15 @@ template <class T> struct CRetailVector {
             ++last;
         }
         else
-            InsertGrow(last, value, SScalarTag(), 1, true);
+            _M_insert_overflow(last, value, __true_type(), 1, true);
     }
 };
 void* GrowVectorStorage_s7(void* vector, unsigned long count);
 #pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool noTail)
 {
     T* p = (T*)GrowVectorStorage_s7(this, count);
     if (p)
@@ -76,7 +76,7 @@ __declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value,
 class CGuiVarTransferStruct { public:
     virtual void v00();
     long                                                m_04;
-    CRetailVector< CCountedPointer<CGuiVarTransferBase> > Members;   // +0x08
+    vector< CCountedPointer<CGuiVarTransferBase> > Members;   // +0x08
     void Add(CGuiVarTransferBase* var);
 };
 
@@ -90,9 +90,9 @@ typedef CCountedPointer<CGuiVarTransferBase> P;
 static unsigned char g_raw[8 * sizeof(P)]; static int g_grow = 0, g_destroy = 0; static void* g_destroyed = 0;
 void* GrowVectorStorage_s7(void* storage, unsigned long count)
 {
-    ++g_grow; CRetailVector<P>* v = (CRetailVector<P>*)storage; P* p = v->last; v->last += count; if (v->end < v->last) v->end = v->last; return p;
+    ++g_grow; vector<P>* v = (vector<P>*)storage; P* p = v->last; v->last += count; if (v->end < v->last) v->end = v->last; return p;
 }
-void __fastcall DestroyGuiVarTransfer(void* object) { ++g_destroy; g_destroyed = object; }
+void __fastcall DeleteData(void* object) { ++g_destroy; g_destroyed = object; }
 void CGuiVarTransferStruct::v00() {}
 int main()
 {
@@ -100,7 +100,7 @@ int main()
     CGuiVarTransferStruct s; s.Members.first = store; s.Members.last = store; s.Members.end = store + 1;
     CGuiVarTransferBase* a = (CGuiVarTransferBase*)0x100; CGuiVarTransferBase* b = (CGuiVarTransferBase*)0x200;
     s.Add(a);
-    CHECK(s.Members.last == store + 1 && g_grow == 0); CHECK(store[0].Data == a && store[0].Info != 0 && store[0].Info->m_references == 1 && store[0].Info->m_pObject == a && store[0].Info->m_pfnDestroy == DestroyGuiVarTransfer);
+    CHECK(s.Members.last == store + 1 && g_grow == 0); CHECK(store[0].Data == a && store[0].Info != 0 && store[0].Info->m_references == 1 && store[0].Info->m_pObject == a && store[0].Info->m_pfnDestroy == DeleteData);
     CHECK(g_destroy == 0);
     s.Add(b);   // growth path: the stored copy holds the reference, the temporary's release leaves it at 1
     CHECK(s.Members.last == store + 2 && g_grow == 1); CHECK(store[1].Data == b && store[1].Info != 0 && store[1].Info->m_references == 1 && store[1].Info->m_pObject == b);

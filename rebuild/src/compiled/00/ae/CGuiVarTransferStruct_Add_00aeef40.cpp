@@ -8,47 +8,24 @@
 // construction with the reference bump, `add [ecx+4],8`, else the insert with the tag in the dead argument slot); the
 // temporary's destructor releases the block from the registers.
 // Model: local (the member vector at +8; the variable type is opaque).
-// Leaf: ?Add@CGuiVarTransferStruct@@
+// Leaf: ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets). Spellings unified: 00af0710: ?DestroyGuiVarTransfer@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z
 #include <new>
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
-class CGuiVarTransferBase;
-void __fastcall DestroyGuiVarTransfer(void* object);   // 0x00AF0710: the per-type deleter stored in the block
-#include "engine/CCountedPointer.h"
-struct SScalarTag { SScalarTag() {} };
-template <class T> struct CRetailVector {
-    T* first;
-    T* last;
-    T* end;
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00AF0FA0
-    void push_back(const T& value)
-    {
-        if (last != end) {
-            new (last) T(value);
-            ++last;
-        }
-        else
-            InsertGrow(last, value, SScalarTag(), 1, true);
-    }
+class CGuiVarTransferBase { public:
+    virtual ~CGuiVarTransferBase();   // slot 0: DeleteData 0x00AF0710 calls [vtable+0] with 1
 };
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, count);
-    if (p)
-        new (p) T(value);
-    
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
 class CGuiVarTransferStruct { public:
     virtual void v00();
     long                                                m_04;
-    CRetailVector< CCountedPointer<CGuiVarTransferBase> > Members;   // +0x08
+    std::vector<CCountedPointer<CGuiVarTransferBase> > Members;   // +0x08
     void Add(CGuiVarTransferBase* var);
 };
 

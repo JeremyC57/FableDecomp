@@ -1,0 +1,413 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesForcePushDef_CSpecialAbilitiesForcePushDef_0045767e.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesForcePushDef_CSpecialAbilitiesForcePushDef_0045767e.cpp
+@@ -50,6 +50,8 @@
+     std::vector<float> ObjectDamage;            // +0x8C
+     std::vector<float> TimeDelayBetweenCastsSec; // +0x98
+     CSpecialAbilitiesForcePushDef();
++public:
++    virtual ~CSpecialAbilitiesForcePushDef();   // 0x004576DB, called by the deleting destructor 0x004576BF in slot 0
+ };
+ 
+ CSpecialAbilitiesForcePushDef::CSpecialAbilitiesForcePushDef()
+--- a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004773f1.cpp
++++ b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004773f1.cpp
+@@ -28,6 +28,8 @@
+     CRetailLayerVector_00477428     m_layers;      // +0x3c (Ego_r.pdb: std::vector<float> SpacingFromLayer)
+     CRetailObjectDefVector_004774d6 m_objectDefs;  // +0x48 (Ego_r.pdb: std::vector<CEngineLocalDetailObjectDef> Objects)
+     CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other);
++public:
++    virtual ~CEngineLocalDetailLayerDef();   // 0x0047747C, called by the deleting destructor 0x00477460 in slot 0
+ };
+ 
+ CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other)
+--- a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706d10.cpp
++++ b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706d10.cpp
+@@ -121,6 +121,8 @@
+     CModifierListVector                          AppearanceModifiers;      // +0x30
+     CRetailVector<CModifierGraphic>              Graphics;                 // +0x3c
+     CTCHeroAttachableAppearanceModifiers(CThing& owner);
++public:
++    virtual ~CTCHeroAttachableAppearanceModifiers();   // 0x00706E00, called by the deleting destructor 0x00709970 in slot 0
+ };
+ 
+ CTCHeroAttachableAppearanceModifiers::CTCHeroAttachableAppearanceModifiers(CThing& owner)
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_CTCHeroMorph_0071e180.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_CTCHeroMorph_0071e180.cpp
+@@ -102,6 +102,8 @@
+     float         Tan;                               // +0x5C
+     bool          Teenager;                          // +0x60
+     CTCHeroMorph(CThing& thing);
++public:
++    virtual ~CTCHeroMorph();   // 0x007223D0, called by the deleting destructor 0x007223B0 in slot 0
+ };
+ 
+ CTCHeroMorph::CTCHeroMorph(CThing& thing)
+--- a/rebuild/src/compiled/00/77/CTCFamilyMember_CTCFamilyMember_00778ae0.cpp
++++ b/rebuild/src/compiled/00/77/CTCFamilyMember_CTCFamilyMember_00778ae0.cpp
+@@ -8,11 +8,11 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+  class CBaseClassNonCopyable:public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
+ };
+-class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
++class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); virtual ~CTCBase(); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
+ namespace std {
+ template<class T> class allocator {};
+ template<class V,class T,class Alloc> class _STLP_alloc_proxy:public Alloc { public: V _M_data; };
+ template<class T,class Alloc=allocator<T> > class vector { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,Alloc> _M_end_of_storage; vector():_M_start(0),_M_finish(0) { _M_end_of_storage._M_data=0; } };
+ }
+-class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&); };
++class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&); public: virtual ~CTCFamilyMember(); };
+ CTCFamilyMember::CTCFamilyMember(CThing& thing):CTCBase(thing) {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+@@ -48,6 +48,8 @@
+     long                   CreationPattern;           // +0x50
+     virtual void v00();
+     CScriptedMapBrush(const CScriptedMapBrush& other);
++public:
++    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
+ };
+ 
+ CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other)
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
+@@ -197,6 +197,8 @@
+     CScriptedMapBrush();
+     CScriptedMapBrush(const CScriptedMapBrushInit& init);
+     void RemoveThing(unsigned __int64 uid);
++public:
++    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
+ };
+ 
+ CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrushInit& init)
+--- a/rebuild/src/compiled/00/85/NThingMapCThingMap_CThingMap_0085d370.cpp
++++ b/rebuild/src/compiled/00/85/NThingMapCThingMap_CThingMap_0085d370.cpp
+@@ -42,6 +42,8 @@
+     CThingMap(CThingMapManager& manager, const C2DBoxI& area);
+     protected: void InitMapwhoLevels(); public:                       // 0x0085D180
+     void Clear();                                  // 0x0085CEC0
++public:
++    virtual ~CThingMap();   // 0x0085D0A0, called by the deleting destructor 0x0085ECF0 in slot 0
+ };
+ 
+ CThingMap::CThingMap(CThingMapManager& manager, const C2DBoxI& area)
+--- a/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8a10.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8a10.cpp
+@@ -18,6 +18,8 @@
+ public:
+     CCombatActionBase(const CCombatActionBase& other);   // 0x0062F3B0
+     unsigned char _body[0x114 - 4];
++public:
++    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructor 0x008B87C0 in slot 0
+ };
+ #pragma pack(push, 1)
+ #include "engine/C3DVector.h"
+--- a/rebuild/src/compiled/00/8c/CCreatureActionJackGetUp_CCreatureActionJackGetUp_008c3810.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionJackGetUp_CCreatureActionJackGetUp_008c3810.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_JackGetUp:public CCombatActionBase{public:CCreatureAction_JackGetUp(CThingCreatureBase& creature);};
+ CCreatureAction_JackGetUp::CCreatureAction_JackGetUp(CThingCreatureBase& creature):CCombatActionBase(creature,250,GetSoundPair(creature,"SWORD_SWING")){SetCombatAnimation("ST_GET_UP_FROM_FALL");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionNymphIdleAfterShot_CCreatureActionNymphIdleAfterShot_008ca700.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionNymphIdleAfterShot_CCreatureActionNymphIdleAfterShot_008ca700.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_NymphIdleAfterShot:public CCombatActionBase{public:CCreatureAction_NymphIdleAfterShot(CThingCreatureBase& creature,CThingCreatureBase& enemy);};
+ CCreatureAction_NymphIdleAfterShot::CCreatureAction_NymphIdleAfterShot(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,150,GetSoundPair(creature,0)){SetCombatAnimation("IDLE_AFTER_SHOT");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionNymphShot_CCreatureActionNymphShot_008ca680.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionNymphShot_CCreatureActionNymphShot_008ca680.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_NymphShot:public CCombatActionBase{public:CCreatureAction_NymphShot(CThingCreatureBase& creature,CThingCreatureBase& enemy);};
+ CCreatureAction_NymphShot::CCreatureAction_NymphShot(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,150,GetSoundPair(creature,0)){SetCombatAnimation("STRIKE_MEDIUM_FRONT");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDiveAttack_CCreatureActionWaspQueenDiveAttack_008c5410.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDiveAttack_CCreatureActionWaspQueenDiveAttack_008c5410.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_WaspQueenDiveAttack:public CCombatActionBase{public:CCreatureAction_WaspQueenDiveAttack(CThingCreatureBase& creature,CThingCreatureBase& enemy);};
+ CCreatureAction_WaspQueenDiveAttack::CCreatureAction_WaspQueenDiveAttack(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,150,GetSoundPair(creature,0)){SetCombatAnimation("DIVE_ATTACK");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
+@@ -37,6 +37,8 @@
+     CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
+ protected:
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0
++public:
++    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructor 0x008E4DA0 in slot 0
+ };
+ class CCreatureAction_DragonFireBeamOutOf : public CCombatActionBase {
+ public:
+--- a/rebuild/src/compiled/00/90/CCreatureActionFodderIdle_CCreatureActionFodderIdle_009074c0.cpp
++++ b/rebuild/src/compiled/00/90/CCreatureActionFodderIdle_CCreatureActionFodderIdle_009074c0.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_FodderIdle:public CCombatActionBase{public:CCreatureAction_FodderIdle(CThingCreatureBase&,CThing&);};
+ CCreatureAction_FodderIdle::CCreatureAction_FodderIdle(CThingCreatureBase& creature,CThing& enemy):CCombatActionBase(creature,enemy,50,GetSoundPair(creature,0)){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/96/CCreatureActionWhisperSommersaultBackward_CCreatureActionWhisperSommersaultBackward_0096bf90.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionWhisperSommersaultBackward_CCreatureActionWhisperSommersaultBackward_0096bf90.cpp
+@@ -4,6 +4,6 @@
+ // Layout: generated action/base headers flatten polymorphic bases, omit constructor API and have donor-derived member offsets; local actual real base chain preserves action168/combat276/Landed276. CThing tags only provide reference conversions, never object fields or size. Shared CSoundPair header absent.
+ class CThing{};class CThingCreatureBase:public CThing{};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_WhisperSommersaultBackward:public CCombatActionBase{public:bool Landed;CCreatureAction_WhisperSommersaultBackward(CThingCreatureBase&,CThingCreatureBase&);};
+ CCreatureAction_WhisperSommersaultBackward::CCreatureAction_WhisperSommersaultBackward(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,CSoundPair()),Landed(false){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/96/CCreatureActionWhisperSommersaultForward_CCreatureActionWhisperSommersaultForward_0096bf10.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionWhisperSommersaultForward_CCreatureActionWhisperSommersaultForward_0096bf10.cpp
+@@ -4,6 +4,6 @@
+ // Layout: generated action/base headers flatten polymorphic bases, omit constructor API and have donor-derived member offsets; local actual real base chain preserves action168/combat276/Landed276. CThing tags only provide reference conversions, never object fields or size. Shared CSoundPair header absent.
+ class CThing{};class CThingCreatureBase:public CThing{};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_WhisperSommersaultForward:public CCombatActionBase{public:bool Landed;CCreatureAction_WhisperSommersaultForward(CThingCreatureBase&,CThingCreatureBase&);};
+ CCreatureAction_WhisperSommersaultForward::CCreatureAction_WhisperSommersaultForward(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,CSoundPair()),Landed(false){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionJackDeathInto_CCreatureActionJackDeathInto_009771f0.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionJackDeathInto_CCreatureActionJackDeathInto_009771f0.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_JackDeathInto:public CCombatActionBase{public:CCreatureAction_JackDeathInto(CThingCreatureBase& creature);};
+ CCreatureAction_JackDeathInto::CCreatureAction_JackDeathInto(CThingCreatureBase& creature):CCombatActionBase(creature,250,GetSoundPair(creature,"SWORD_SWING")){SetCombatAnimation("DEATH_INTO");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionJackFall_CCreatureActionJackFall_00977320.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionJackFall_CCreatureActionJackFall_00977320.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_JackFall:public CCombatActionBase{public:CCreatureAction_JackFall(CThingCreatureBase& creature);};
+ CCreatureAction_JackFall::CCreatureAction_JackFall(CThingCreatureBase& creature):CCombatActionBase(creature,250,GetSoundPair(creature,"SWORD_SWING")){SetCombatAnimation("ST_FALL_TO_GROUND");}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionVillagerAdvance_CCreatureActionVillagerAdvance_0097cff0.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionVillagerAdvance_CCreatureActionVillagerAdvance_0097cff0.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_VillagerAdvance:public CCombatActionBase{public:CCreatureAction_VillagerAdvance(CThingCreatureBase&,CThingCreatureBase&);};
+ CCreatureAction_VillagerAdvance::CCreatureAction_VillagerAdvance(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,GetSoundPair(creature,0)){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/97/CCreatureActionVillagerBackOff_CCreatureActionVillagerBackOff_0097d050.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionVillagerBackOff_CCreatureActionVillagerBackOff_0097d050.cpp
+@@ -8,6 +8,6 @@
+ #endif
+ class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&);};
++class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
+ class CCreatureAction_VillagerBackOff:public CCombatActionBase{public:CCreatureAction_VillagerBackOff(CThingCreatureBase&,CThingCreatureBase&);};
+ CCreatureAction_VillagerBackOff::CCreatureAction_VillagerBackOff(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,GetSoundPair(creature,0)){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098ab00.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098ab00.cpp
+@@ -117,6 +117,8 @@
+     CVector<void*>              BoneMatrices;               // +0x3dc CArray<CPreTransposedBoneMatrix>
+ 
+     CShaderRenderManager();
++public:
++    virtual ~CShaderRenderManager();   // 0x0098ABF0, called by the deleting destructor 0x0098DE90 in slot 0
+ };
+ 
+ CShaderRenderManager::CShaderRenderManager()
+--- a/rebuild/src/compiled/00/9a/CBankFileManager_CBankFileManager_009a7ac0.cpp
++++ b/rebuild/src/compiled/00/9a/CBankFileManager_CBankFileManager_009a7ac0.cpp
+@@ -148,6 +148,8 @@
+     std::set<CWideString>                                      CreatedRetailBanks;  // +0x28
+     unsigned long                                               FileVersion;         // +0x34
+     CBankFileManager();
++public:
++    virtual ~CBankFileManager();   // 0x009A7B70, called by the deleting destructor 0x009AC870 in slot 0
+ };
+ 
+ CBankFileManager::CBankFileManager()
+--- a/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f8690.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f8690.cpp
+@@ -32,6 +32,8 @@
+ class CGraphicBankManager : public CBaseClassNonCopyable { public:               // vtable 0x0129C7E4
+     CRetailList<CGraphicDataBankInfo> GraphicDataBanks;   // +0x04
+     CGraphicBankManager();
++public:
++    virtual ~CGraphicBankManager();   // 0x009F86C0, called by the deleting destructor 0x009F8AF0 in slot 0
+ };
+ 
+ CGraphicBankManager::CGraphicBankManager()
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44e80.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44e80.cpp
+@@ -33,6 +33,8 @@
+     CArray          MorphParameters;       // +0x4
+     CCountedPointer CombinedMorph;         // +0x10
+     C3DSkeletalMorph();
++public:
++    virtual ~C3DSkeletalMorph();   // 0x00A44EB0, called by the deleting destructor 0x00A47020 in slot 0
+ };
+ 
+ C3DSkeletalMorph::C3DSkeletalMorph()
+--- a/rebuild/src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp
++++ b/rebuild/src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp
+@@ -23,10 +23,19 @@
+ class CAFile : public CBaseClassNonCopyable { public:
+ };
+ 
+-struct CByteArray {                             // retail CArray<unsigned char>: {first, last} + capacity
++struct CByteArrayRange {                        // retail CArray<unsigned char>: {first, last} ...
+     unsigned char* m_pFirst;
+     unsigned char* m_pLast;
+-    CByteArray() : m_pFirst(0), m_pLast(0) { }
++    CByteArrayRange() : m_pFirst(0), m_pLast(0) { }
++};
++
++struct CByteArrayEnd {                          // ... + the end-of-storage word, its own inline-constructed part
++    unsigned char* m_pEnd;
++    CByteArrayEnd() : m_pEnd(0) { }
++};
++
++struct CByteArray : CByteArrayRange {           // as in the landed copy constructor 0x00A5B760
++    CByteArrayEnd m_end;
+ };
+ 
+ typedef unsigned short wchar_t;
+@@ -47,16 +56,17 @@
+     long            Position;                   // +0x04
+     long            BufferStartPosition;        // +0x08
+     CByteArray      DataBuffer;                 // +0x0C
+-    long            DataBufferCapacity;         // +0x14
+     CWideString     Pathname;                   // +0x18
+     CCountedPointer PDiskFile;                  // +0x1C
+     bool            Opened;                     // +0x24
+     bool            BufferValid;                // +0x25
+-    CCachedFile(const CCachedFile& other) : CAFile(), DataBuffer(), DataBufferCapacity(0), Pathname(), PDiskFile()
++    CCachedFile(const CCachedFile& other) : CAFile(), DataBuffer(), Pathname(), PDiskFile()
+     {
+         Copy(other);
+     }
+     private: void Copy(const CCachedFile& other); public:        // 0x00A5B650
++public:
++    virtual ~CCachedFile();   // 0x00826380, called by the deleting destructor 0x00826420 in slot 0
+ };
+ 
+ CAFile* CCachedFile::Clone() const
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBankEntry_CStreamingFontDataBankEntry_00a5f110.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBankEntry_CStreamingFontDataBankEntry_00a5f110.cpp
+@@ -21,6 +21,8 @@
+     long m_b;                                      // +0x10
+     long m_a;                                      // +0x14
+     CStreamingFontDataBankEntry(long a, long b, long c);
++public:
++    virtual ~CStreamingFontDataBankEntry();   // 0x00A5F150, called by the deleting destructor 0x00A5F800 in slot 0
+ };
+ 
+ CStreamingFontDataBankEntry::CStreamingFontDataBankEntry(long a, long b, long c)
+--- a/rebuild/src/compiled/00/a6/CFontDataBankEntry_CFontDataBankEntry_00a63440.cpp
++++ b/rebuild/src/compiled/00/a6/CFontDataBankEntry_CFontDataBankEntry_00a63440.cpp
+@@ -21,6 +21,8 @@
+     long m_b;                                      // +0x10
+     long m_a;                                      // +0x14
+     CFontDataBankEntry(long a, long b, long c);
++public:
++    virtual ~CFontDataBankEntry();   // 0x00A63480, called by the deleting destructor 0x00A63970 in slot 0
+ };
+ 
+ CFontDataBankEntry::CFontDataBankEntry(long a, long b, long c)
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_CDeviceIndependent_00a98100.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_CDeviceIndependent_00a98100.cpp
+@@ -38,6 +38,8 @@
+     CArray<C3DVector>        UTangents;       // +0x38
+     CArray<C3DVector>        VTangents;       // +0x44
+     CDeviceIndependent();
++public:
++    virtual ~CDeviceIndependent();   // 0x00A98470, called by the deleting destructor 0x00A98450 in slot 0
+ };
+ 
+ CDeviceIndependent::CDeviceIndependent()
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
+@@ -44,6 +44,8 @@
+     float          AttractorInfluenceForce;         // +0x20
+     C3DVectorArray AttractorUserPointsArray;        // +0x24
+     CPSCAttractor();
++public:
++    virtual ~CPSCAttractor();   // 0x00B18780, called by the deleting destructor 0x00B18760 in slot 0
+ };
+ 
+ CPSCAttractor::CPSCAttractor()
+--- a/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineLayerRenderer_CEngineLayerRenderer_00b29720.cpp
+@@ -30,6 +30,8 @@
+     void*             m_pTarget;              // +0x0c
+     CRenderItemVector m_items;                // +0x10
+     CEngineLayerRenderer(void* scene, void* layer, void* target);
++public:
++    virtual ~CEngineLayerRenderer();   // 0x00B29780, called by the deleting destructor 0x00B29760 in slot 0
+ };
+ 
+ CEngineLayerRenderer::CEngineLayerRenderer(void* scene, void* layer, void* target)
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp
+@@ -99,6 +99,8 @@
+     CPixelShader PixelShaderOutlineSmoothFillDP3Alpha;                      // +0x214
+     CPixelShader* PixelShaderShadowBufferRender;                            // +0x21c
+     unsigned char _rest[0x268 - 0x220];         // +0x220 the remaining shader pointers and debug flags
++public:
++    virtual ~CEnginePrimitiveRendererSharedData();   // 0x00B36EC0, called by the deleting destructor 0x00B37410 in slot 0
+ };
+ 
+ CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData()
+--- a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc2e0.cpp
++++ b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc2e0.cpp
+@@ -37,6 +37,8 @@
+     bool Tesselated;                                                    // +0x28
+     bool Vertical;                                                      // +0x29
+     CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource);
++public:
++    virtual ~CPatchTesselationEdgeStrip();   // 0x00BFC410, called by the deleting destructor 0x00BFC860 in slot 0
+ };
+ 
+ CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource)
+--- a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc370.cpp
++++ b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc370.cpp
+@@ -40,6 +40,8 @@
+ class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable { public:       // vtable 0x012A8318
+     SEdgeStripState m_state;                       // +0x04
+     CPatchTesselationEdgeStrip();
++public:
++    virtual ~CPatchTesselationEdgeStrip();   // 0x00BFC410, called by the deleting destructor 0x00BFC860 in slot 0
+ };
+ 
+ CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip()

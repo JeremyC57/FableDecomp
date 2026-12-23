@@ -1,5 +1,8 @@
 // NParticleEngine::CParticleEmitter::DatabaseSerialise(CPersistContext &,NParticleEngine::CEmitterDatabaseSerialiseInfo const &) -- transfer the particle emitter database state.
 // Leaf: ?DatabaseSerialise@CParticleEmitter@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CPARTICLEEMITTER
 #define FABLE_RETAIL_CSTRINGPARSER
