@@ -1,0 +1,12 @@
+??$GetConstInterface@VCTCTalk@@@CThing@@QBE_NPAPBVCTCTalk@@J@Z
+??$GetInterface@VCTCCombat@@@CThing@@QAE_NPAPAVCTCCombat@@J@Z
+??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ
+??C?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ
+?GetParentCreature@CActionTalkBase@NTCScriptedControl@@QBEAAVCThingCreatureBase@@XZ
+?IsLivingThing@@YA_NPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

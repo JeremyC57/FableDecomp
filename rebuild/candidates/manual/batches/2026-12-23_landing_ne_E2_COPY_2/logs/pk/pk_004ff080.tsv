@@ -1,0 +1,10 @@
+# leaf ?LoadTopologyFromFile@CWorldMap@@UAEXJV?$CCountedPointer@VCAFile@@@@AAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	24	-	n	y	?CopyTrivial@@YAPAJPBJ0PAJ@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?WorldDefinitionManager@CWorldMap@@QBEABVCGameDefinitionManager@@XZ
+EQ	EQ	0050d700	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCAFile@@@@QBEAAVCAFile@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?_SweepBegin1@?$CArray@VCMapInfo@@@@QBEPAVCMapInfo@@XZ
+NEQ	NEQ	00440990	a,b,c	pickany	151	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@K@Z
+NEQ	NEQ	00485ff3	b	pickany	50	49	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z

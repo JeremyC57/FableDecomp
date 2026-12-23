@@ -1,0 +1,5 @@
+00786700.obj ??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@ retail 01238c50 slots 1 OK notes 1
+  0 OK 004a7d00 ??_E?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00786700.obj ??_7CSkeletalMorphResourceManager@@6B@ retail 01238f84 slots 1 BAD notes 1
+  0 BAD 004ae3b0 ??_ECSkeletalMorphResourceManager@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

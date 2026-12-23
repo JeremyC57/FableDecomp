@@ -1,0 +1,18 @@
+# leaf ?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	005ed300	b	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CNavigationInput@@QAE@XZ
+EQ	EQ	0093e760	b,c	pickany	85	85	n	n	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NEQ	NEQ	0048afb0	b	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+EQ	EQ	00668d90	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+NOHOME_EQ	NOHOME_EQ	0048a4f0	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetAsPerformAction@CBrainOutput@@QAEXPBVCCreatureActionBase@@@Z
+EQ	EQ	00835620	a,b,c	pickany	89	89	y	y	??0CBrainOutput@@QAE@XZ
+EQ	EQ	006d60c0	b,c	pickany	57	57	n	n	??1CBrainOutput@@QAE@XZ

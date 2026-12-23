@@ -18,6 +18,7 @@
 //   out-of-line Reset(T*) 0x00668D90 (was a stand-in operator=(T*) at that address), the inline ctor release is the header ReleaseData.
 // Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
 //   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CCreatureActionBase> is 0x00668610
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CThing { public:
@@ -33,7 +34,6 @@ class CBaseObject;
 // FableWin.pdb. Name and access only (C03-2): the stand-in's v00 virtual is kept, so this object's copy of the vftable COMDAT has two
 // slots where retail 0x01237F1C has one (0x0048A4F0); debt for a later port onto engine/CIntelligentPointer.h. Leaf bytes unchanged.
 template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
-    virtual void v00();
     CIntelligentPointer() : CBaseIntelligentPointer() { }
     CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }

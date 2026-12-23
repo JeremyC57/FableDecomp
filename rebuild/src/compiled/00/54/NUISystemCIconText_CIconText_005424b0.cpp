@@ -19,6 +19,7 @@
 //   stores); the CIVCountedPointer release dec-tests the pointee's IVRefCount through a local copy (`dec [ecx+4]`), while the
 //   CDefPointer release calls the pointee's Release() (long from the unsigned count: the `mov edx,edi` copy) on a copy taken
 //   inside the null test.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 void operator delete(void* block);                      // 0x00BFE9BC

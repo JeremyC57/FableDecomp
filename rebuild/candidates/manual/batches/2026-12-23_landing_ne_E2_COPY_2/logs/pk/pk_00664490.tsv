@@ -1,0 +1,15 @@
+# leaf ?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QBEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??F?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCCreatureActionBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCCreatureActionBase@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_create_node@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@2@ABV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?insert@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@@2@U32@ABV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z

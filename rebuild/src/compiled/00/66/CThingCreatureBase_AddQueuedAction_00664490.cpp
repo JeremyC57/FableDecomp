@@ -15,6 +15,7 @@
 // with STLport's inline push_back -> insert(end(), x) -> _M_create_node: the empty temporary's copy (count bump) and
 // destruction fold away into the two zero stores behind the placement null test; back() re-reads the sentinel.
 // No pragma (speed TU: `add esp,4` after malloc).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CCreatureActionBase> is 0x00668D90
 #include <stddef.h>
 
 extern "C" void* __cdecl malloc(size_t size);      // 0x00BFEA0E

@@ -29,6 +29,7 @@ inline void* operator new(unsigned int, void* where) { return where; }
 class CMainGameComponent;
 class CPlayerManager;
 class CGameDefinitionManager;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset is 0x004AB300, 0x004AB370, 0x004A9A10, 0x004AE650 (CAtmosProcess, CScriptInfoManager, CQuestManager, CMusicManager)
 #include "engine/CCountedPointer.h"
 class CWorld;
 class CDisplayEngine;

@@ -67,6 +67,7 @@ class CGameScriptThingManager { public:
     unsigned char _pad[0x10];
     CGameScriptThingManager();                       // 0x00704A80
 };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CGameScriptThingManager> is 0x004BB9D0
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"

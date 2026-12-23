@@ -1,0 +1,16 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??1?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE@XZ
+??1?$_Rb_tree_base@PAXV?$allocator@PAX@std@@@std@@QAE@XZ
+??1?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QAE@XZ
+??_GCThingAICreature@@UAEPAXI@Z
+?IsNull@?$CCountedPointer@VCCreatureInteraction@@@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCAIBrain@@@@QAEXXZ
+?_M_leftmost@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+?_M_rightmost@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+?_M_root@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+?clear@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitiveHandle@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@PAX@std@@@std@@QAEXPAU?$_Rb_tree_node@PAX@2@I@Z

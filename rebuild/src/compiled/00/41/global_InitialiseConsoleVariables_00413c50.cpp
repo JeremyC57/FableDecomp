@@ -48,6 +48,7 @@ namespace std
 }
 class CGenericVar;
 class CFontBank;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CConsole> is 0x00413520
 #include "engine/CCountedPointer.h"
 extern "C" void __cdecl free(void* p);                                              // 0x00BFEA14
 enum EGenericVarType { };

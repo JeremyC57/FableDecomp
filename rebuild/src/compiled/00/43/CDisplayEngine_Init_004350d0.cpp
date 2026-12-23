@@ -35,6 +35,7 @@ public:
     long m_first;
     long m_second;
 };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CDisplayViewManager> is 0x00436CC0
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CDisplayEngine : public CBaseClass {               // vtable 0x01231574

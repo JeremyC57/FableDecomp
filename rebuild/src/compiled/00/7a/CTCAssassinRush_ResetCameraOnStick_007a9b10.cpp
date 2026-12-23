@@ -14,6 +14,7 @@
 //   the landed CTCDRumble 0x007F1930 model), operator new 0x00BFEA1A (0x68 bytes), NCameraModes::
 //   CScriptModuleCameraOnAStick ctor 0x007AB450 (the landed `void*` spelling), CCountedPointer<CScriptModuleBase>(T*)
 //   0x005ED270, CGameCameraManager::SetGameScriptedCameraMode(CCountedPointer<CScriptModuleBase>, bool) 0x00697B70.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // only declared: the constructor of CCountedPointer<CScriptModuleBase> is 0x005ED270
 #include "engine/C3DVector.h"
 class CThing;
 namespace NCameraModes {

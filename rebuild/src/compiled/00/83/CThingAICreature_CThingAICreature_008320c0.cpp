@@ -93,6 +93,7 @@ class set { public:
 };
 } // namespace std
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CAIBrain> is 0x00834A10
 #include "engine/CCountedPointer.h"
 
 class CCharString { public:

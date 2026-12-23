@@ -1,0 +1,16 @@
+# leaf ??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSTLVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CVectorMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CStringSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CRuntimeQuestPersistence@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCGameScriptThingManager@@@@QAE@XZ
+EQ	EQ	004b7aa0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCGameScriptThingManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CSTLList@$0BA@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CSTLList@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CSTLList@$0CI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CSTLList@$0BE@@@QAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004bbba0	c	pickany	30	30	n	y	??_GCQuestManager@@UAEPAXI@Z

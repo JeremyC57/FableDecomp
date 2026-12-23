@@ -1,0 +1,8 @@
+# leaf ?IsUnderScriptSupervision@CThing@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+EQ	EQ	004c7e50	b	strong	26	26	n	n	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ
+EQ	EQ	004c7e70	b	strong	18	18	n	n	?HasScriptThing@CThing@@QBE_NXZ

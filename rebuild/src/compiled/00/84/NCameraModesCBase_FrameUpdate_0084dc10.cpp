@@ -118,13 +118,13 @@ bool CBase::IsCameraOcclusionFromTo(const C3DVector& from_pos,const C3DVector& t
     C3DVector shooter_perp,shooter_up;
     shooter_perp.Z=0;
     bool perform_extended_checks=GetCameraModeDef()->PerformExtendedOcclusionTests;
-    if (fabs(look_dir.Y)>0.0001f) {
+    if (fabs(look_dir.Y)>DELTA_NOTIONAL_ZERO) {
         shooter_perp.X=1;
         shooter_perp.Y=-shooter_perp.X*look_dir.X/look_dir.Y;
         shooter_perp.AccurateNormalise();
         shooter_up=look_dir.Cross(shooter_perp);
         shooter_up.AccurateNormalise();
-    } else if (fabs(look_dir.X)>0.0001f) {
+    } else if (fabs(look_dir.X)>DELTA_NOTIONAL_ZERO) {
         shooter_perp.Y=1;
         shooter_perp.X=-shooter_perp.Y*look_dir.Y/look_dir.X;
         shooter_perp.AccurateNormalise();

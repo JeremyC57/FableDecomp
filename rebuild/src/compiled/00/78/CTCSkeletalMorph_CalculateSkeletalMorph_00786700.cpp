@@ -16,6 +16,8 @@
 //   engine/CSkeletalMorphResourceManager.h (overlay opt-ins _INLINE_CTOR and _GETMORPHTARGET, PDB GetMorphTarget returns a
 //   non-const reference), the counted pointers are engine/CCountedPointer.h, CCharString is fable_string.h. Local
 //   SCountBlock / CCountedPointer / CMorphMap / CSkeletalMorphResourceManager / CCharString models deleted.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<C3DSkeletalMorphParameter> is 0x00786A30
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CSkeletalMorphResourceManager> is 0x004A9A80
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_INLINE_CTOR
 #define FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_GETMORPHTARGET

@@ -29,8 +29,10 @@ FABLE_FORCEINLINE CScriptThing::~CScriptThing(){}
 CScriptThing CThing::GetScriptThing()const{
  return CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data->CreateScriptThing(*this);
 }
-bool CThing::HasScriptThing()const{
- return CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data->HasScriptThing(*this);
+bool CThing::HasScriptThing() const
+{
+    CGameScriptThingManager* manager = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data;
+    return manager->HasScriptThing(*this);
 }
 bool CThing::IsUnderScriptSupervision()const{
  return HasScriptThing() && GetScriptThing().GetScriptCounter()>0;

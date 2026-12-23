@@ -25,6 +25,7 @@
 //   store (it fixed the camera-point vcall loading the component straight into ecx), the inline template
 //   CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointTrack> (its out-of-line COMDAT sits at 0x0072A430) and the engine
 //   CCountedPointer (mode Data kept in esi across SetPCameraPoint). The prior's three register residues all came from stand-ins.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CScriptModuleBase> is 0x005ECF50
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING

@@ -26,10 +26,12 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CombatDialogueManager.h"
 
-bool CombatDialogueManager::IsSpeechGroupAllowed(unsigned long textGroup) const
+bool CombatDialogueManager::IsSpeechGroupAllowed(unsigned long group) const
 {
-    long frame = CMainGameComponent::Get()->GetCurrentWorldFrame();
-    return frame >= SpeechGroupInfoMap.find(textGroup)->second.NextAllowedFrame;
+    const long frame = CMainGameComponent::Get()->GetCurrentWorldFrame();
+    std::map<unsigned long, TSpeechGroupInfo>::const_iterator it = SpeechGroupInfoMap.find(group);
+    bool allowed = frame >= it->second.NextAllowedFrame;
+    return allowed;
 }
 
 bool CombatDialogueManager::CanSaySpeech(CThingCreatureBase& creature, unsigned long textGroup) const

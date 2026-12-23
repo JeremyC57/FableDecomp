@@ -1,0 +1,5 @@
+004a8220	?DeleteData@?$CCountedPointer@VCQuestManager@@@@SIXPAX@Z
+004a9b50	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z
+004a9b70	?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z
+004ae510	?DeleteData@?$CCountedPointer@VCMusicManager@@@@SIXPAX@Z
+004b7d80	?ReleaseData@?$CCountedPointer@VCQuestManager@@@@QAEXXZ

@@ -1,0 +1,6 @@
+??C?$CCountedPointer@VCScriptInfoManager@@@@QBEPAVCScriptInfoManager@@XZ
+??D?$CCountedPointer@VCScriptInfoManager@@@@QBEAAVCScriptInfoManager@@XZ
+??D?$scoped_ptr@VCGameScriptInterface@@@@QBEAAVCGameScriptInterface@@XZ
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+?Set@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIXPAVCQuestManager@@@Z
+?reset@?$scoped_ptr@VCGameScriptInterface@@@@QAEXPAVCGameScriptInterface@@@Z

@@ -36,6 +36,7 @@ public:
     unsigned char _body[0x24];
 };
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
 #include "engine/CCountedPointer.h"
 
 namespace NAnimationEvents {
