@@ -3208,3 +3208,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCCameraPointScriptedSpline.h	naming	claimed	plan O2_7A: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	naming	claimed	plan O2_7B: add-only opt-in
 2026-12-23	B	rebuild/include/engine/NGraphicAppearance_CMeshInfo.h	naming	claimed	plan O2_7B: add-only opt-in
+2026-12-23	A	0x00C200D0	naming	claimed	NE4: libpk item class, ITEM_TABLE_3
