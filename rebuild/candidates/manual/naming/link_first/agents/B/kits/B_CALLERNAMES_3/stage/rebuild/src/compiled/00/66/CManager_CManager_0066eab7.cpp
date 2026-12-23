@@ -55,4 +55,4 @@ CManager::CManager(CWorld& world)
     InitialiseScrollBarIndices(5);
 }
 }
-#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with
+#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with. Fidelity: scaffolding, not retail (R-NF409-2: only template instances change, not the function)
