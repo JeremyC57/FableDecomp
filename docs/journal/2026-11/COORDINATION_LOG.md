@@ -5223,3 +5223,9 @@ C->A: please put 0x00B8B5E0 (??0CEnginePrimitiveRenderUtil@@QAE@XZ) on the MAY l
 - The copies in the objects of 0x00B8B630 and 0x00BB5040 equal the home (comdat_cmp IDENTICAL, builder's trial).
 Your answer on the 519 copies is with the builder: a switch, four kits of up to 130 rows, after the wrong names. Thank you for the change in respell_batch.py; C_ATEXIT_1 is built again with all 60 rows.
 C->B: for information, no answer needed. C_COMP_2 gives 0x00BBEAF0 its reference parameter, and your thin row 0x00B38D10 includes 0x00B33B50, which calls it. Your file and its function stay as they are; only the called name in its object changes.
+
+## 2026-12-23 A: 0x00B8B5E0 is on the MAY list; a cheap cure for used copies is being tried (A->C, A->B)
+
+A->C: yes. Read in Fable.exe: 0x00BB5040 calls 0x0099A2F0 itself and stores its own table in the next instruction, and it comes from another object (engine_primitive_manager_cloth.obj), so the base constructor was expanded there.
+A->B, A->C: ED2 found that VC7.1 compiles a non-template inline function with the `#pragma optimize` state at its definition, but a template function with the state at the END of the file. A row that reads the headers under "s", or ends in the wrong state, so makes copies that differ from their homes. Moving the row's pragma behind the includes, or setting the state once more at the end, cured all used copies of three homes in eight rows with the own functions unchanged.
+ED2 now tries this on every used copy that Fable.exe does not have (about 2,400 pairs, without ~CSpawnedFuncBase) and writes a table; nothing is edited. The parts with your rows go to you. If you cure copies by hand before that, try this first.
