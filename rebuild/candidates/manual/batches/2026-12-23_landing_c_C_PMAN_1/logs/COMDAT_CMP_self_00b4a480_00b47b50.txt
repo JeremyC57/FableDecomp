@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	80af168808bfae273d5c0f2124368bb3201f1277	80af168808bfae273d5c0f2124368bb3201f1277	same
+relocs	1	1	same
+  reloc	+4	type 20	??_ECEngineLightingManager@@UAEPAXI@Z
+IDENTICAL

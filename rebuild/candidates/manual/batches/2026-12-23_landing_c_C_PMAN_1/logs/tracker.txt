@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00b47b50	split_fixable	->	agree_pdb	1	??1CEngineLightingManager@@UAE@XZ
+MOVE	00b4a480	standin	->	agree_pdb	1	??_GCEngineLightingManager@@WM@AEPAXI@Z
+MOVE	00b4a4a0	rtti_identified	->	agree_pdb	1	??_GCEngineLightingManager@@UAEPAXI@Z
+MOVE	00baa4d0	rtti_identified	->	agree_pdb	1	?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+MOVE	00bb18b0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+MOVE	00bbddc0	rtti_identified	->	agree_pdb	1	?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+MOVE	00bbf1a0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+MOVE	00bbf1c0	split_unknown	->	agree_pdb	1	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+MOVE	00bc34d0	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bc5400	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+MOVE	00bc5420	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ
+MOVE	00bce4b0	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@Z
+MOVE	00beda90	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

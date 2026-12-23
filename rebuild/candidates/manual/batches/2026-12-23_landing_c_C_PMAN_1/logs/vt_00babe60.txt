@@ -1,0 +1,15 @@
+00babe60.obj ??_7CEnginePrimitiveManagerRepeatedZSprites@@6B@ retail 012a5314 slots 13 OK notes 0
+  0 OK 00bac970 ??_ECEnginePrimitiveManagerRepeatedZSprites@@UAEPAXI@Z ??_G bytes EQ (30)
+00babe60.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00babe60.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00babe60.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00babe60.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00babe60.obj ??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 5 OK notes 0
+  0 OK 009e2890 ??_ECVertexBufferWin32@@UAEPAXI@Z ??_G bytes EQ (43)
+00babe60.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

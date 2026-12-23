@@ -3598,7 +3598,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CShaderPointLight@@6B@	012a2114	00b49320
 ??_7CManagerShadowedSpotLight@CEngineLightingManager@@6B@	012a2120	00b493c0
 ??_7CShaderDirectionalLight@@6B@	012a221c	00b49950
-?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ	00b4a4a0	00b4a480
 ??_7CEngineWeatherSettings@@6B@	012a2424	00b50be0
 ??_7CEngineComponent@@6B@	012a2544	00b59710
 ?FableVtbl_CEngineComponent_b59730@@3PAPAXA	012a2544	00b59730
@@ -3682,9 +3681,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineInternalPrimitiveParticleGroup@@6B@	012a59d4	00bbceb0
 ?resize@CEnginePrimitiveHandleList@@QAEXKABVCEnginePrimitiveHandle@@@Z	00bbdc60	00bbdcb0
 ??_7CEngineInternalPrimitiveParticleSpriteTrailGroup@@6B@	012a5bfc	00bbea70
-??_7CPixelShaderNativeView@@6B@	0129a054	00bbf1c0
-??_7CShaderBaseNativeView@@6B@	0129a030	00bbf1c0
-??_7CVertexShaderNativeView@@6B@	0129b3d0	00bbf1c0
 ??_7CEngineInternalPrimitiveParticleMesh@@6B@	012a6184	00bc3410
 ??_7CEngineInternalPrimitiveParticleMeshGroup@@6B@	012a61fc	00bc3410
 ??_7CPixelShader_Retail@@6B@	0129a054	00bc5420
@@ -3708,7 +3704,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?resize@?$CNativeVector12@M@@QAEXKABM@Z	00442770	00bcd660
 ??1CTrailArray@@QAE@XZ	00bcdad0	00bcde40
 ??_7CEngineInternalPrimitiveFlareSprite@@6B@	012a6ba4	00bcdf50
-?Erase@CVertexBufferMap@@QAEXPAUSVertexBufferTreeNode@@@Z	00bce4b0	00bce160
 ??_7CEngineSubPrimitiveAnimatedMesh@@6B@	012a6c5c	00bce740
 ?MZ@Sub@@QAEXPAX@Z	00bebe90	00bd2b70
 ?Copy@CRetailTree_00bd8b30@@QAEPAUnode@1@PAU21@0@Z	00bd8b30	00bd8d00
@@ -39414,13 +39409,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineInternalPrimitiveAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	00bd9250	00bd94c0
 ?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	00bd9ed0	00bdaf60
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
-?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z	00b47b50	00b4a4a0
 ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
 ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
-?CEnginePrimitiveManagerParticleLineGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleLineGroup@@@Z	00bc5420	00bc5400
-?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z	00bbf1c0	00bbf1a0
 ?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0	00bcbe80
-?CEnginePrimitiveManagerSprites_dtor@@YIXPAVCEnginePrimitiveManagerSprites@@@Z	0099a300	00bb18b0
 ?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0	00bcd7a0
 ?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300	00bb6cc0
 ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590	00b38870
@@ -39736,7 +39727,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ	00bebc50	00ba8210
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
 ?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300	00b4b6c0
-?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	00b38590	00beda90
 ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70
@@ -47466,3 +47456,17 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0CStaticMapBankFile@@QAE@XZ	00b3ecc0	00b3ecc0
 ??_GCStaticMapBankFile@@UAEPAXI@Z	00b43320	00b43320
 ??_GCEngineWorldMap@@UAEPAXI@Z	00b44440	00b44440
+??4CPixelShader@@QAEXABV0@@Z	00987e50	00987e50
+??1CEngineLightingManager@@UAE@XZ	00b47b50	00b47b50
+??_ECEngineLightingManager@@WM@AEPAXI@Z	00b4a480	00b4a480
+??_ECEngineLightingManager@@UAEPAXI@Z	00b4a4a0	00b4a480
+??_GCEngineLightingManager@@UAEPAXI@Z	00b4a4a0	00b4a4a0
+?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00baa4d0	00baa4d0
+??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z	00bb18b0	00bb18b0
+?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbddc0	00bbddc0
+??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z	00bbf1a0	00bbf1a0
+??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	00bbf1c0	00bbf1a0
+??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z	00bc3c00	00bc3c00
+??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z	00bc5400	00bc5400
+??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	00bc5420	00bc5400
+??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z	00beda90	00beda90

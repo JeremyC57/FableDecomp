@@ -1,0 +1,4 @@
+# leaf ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveRenderUtil@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManager@@UAE@XZ
+EQ	EQ	00bacf70	b,c	strong	25	25	n	n	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z

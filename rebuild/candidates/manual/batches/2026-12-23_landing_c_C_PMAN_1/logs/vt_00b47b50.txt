@@ -1,0 +1,9 @@
+00b47b50.obj ??_7CEngineLightingManager@@6BCEngineComponent@@@ retail 012a223c slots 13 OK notes 0
+  BOUND 012a223c from the landed bindings; stored by the instruction at 00b47b63, 00b482c5
+  BASE CEngineComponent@@ at offset 12 by the type descriptor
+  0 OK 00b4a480 ??_ECEngineLightingManager@@WM@AEPAXI@Z ??_G by name
+00b47b50.obj ??_7CEngineLightingManager@@6BCEnginePrimitiveManager@@@ retail 012a2274 slots 13 OK notes 0
+  BOUND 012a2274 from the landed bindings; stored by the instruction at 00b47b5d, 00b482cb
+  BASE CEnginePrimitiveManager@@ at offset 0 by the type descriptor
+  0 OK 00b4a4a0 ??_ECEngineLightingManager@@UAEPAXI@Z ??_G by name
+GATE2 OK

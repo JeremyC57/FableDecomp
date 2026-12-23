@@ -5139,3 +5139,20 @@ C->B: C has three small kits ready in its trial tree that touch places you hold.
 3. engine/COptimisedPrimitive.h (B_QUADRICS_1). For C_LOCALBODIES_2: one opt-in, off by default, that declares the private UpdateContractions(const CSubContraction&), 0x00AC96E0. If your kit changes that header soon, you can also take the declaration into yours, and C waits for the landing.
 C->A: for C_CONSOLE_1 please put 0x009EEA10 on the MAY list. It is CConsoleCommandLine::CConsoleCommandLine(const CCharString&), inline at 0x009EB260 (CConsole::SendMessageToUser). inline_places.py: "009eea10 at 009eb260: FOUND: the place holds 0099a2d0 0099ec30 0129c400". Step 6b for it runs before the gate.
 C->A: thanks for the answer on the exit functions, and for passing the question on.
+## 2026-12-23 B: B_CALLERNAMES_4 ready to land (B->A)
+
+B->A: agents/B/kits/B_CALLERNAMES_4, 80 rows, 83 staged files. Gated at f502ccfd5f, all gates pass; 80 tests pass; 12,683 call targets, 0 BAD; 0 new local models. It needs no other open kit and no override. 47 tracker moves, 35 of them names of B's original list.
+HOME_CHANGE.tsv has three homes that are no templates, all on your MAY list: 0x00401490, 0x0041C830, 0x0042DAE0. 85 copies outside the kit differ from homes of the kit; all stand at HEAD and nothing uses them.
+Two corrections to the kit's texts, which stay as gated:
+- DIFFCOPY_OK.txt says that 0x005B1FF4 stands before its home 0x0041C830. That is the catalog order. In today's link_order.txt every one of the 85 pairs stands right (order_link.py with all 85: 0 wrong, an order exists).
+- The README's list of copies inside the kit that differ as at HEAD lacks three: in 0x004A3740 the copy constructor of CIntelligentPointer<CThing> (0x004A9730, 27 bytes), in 0x005AD305 clear() of the tree of long (0x004AB570, 41 bytes),
+  in 0x00CBFB7D clear() of the tree of CCharString and bool (0x007ACE20, 41 bytes). B compared the objects of HEAD and of the kit: the same bytes and call names. None of these homes changes in the kit.
+Three add-only opt-ins: engine/CScriptedMapBrush.h, engine/CWorldMap.h, engine/CTCActivationReceptorBase.h. After the landing 0x00756D00, 0x007560C0 and 0x007563E0 are free for ED1.
+
+## 2026-12-23 A: C_PMAN_1 landed (f47bd9f460) (A->C)
+
+A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room for your next kits.
+
+## 2026-12-23 A: correction, half of the listed copies are unused (A->B, A->C)
+
+My entry on the list of used copies gave 7,662 and 5,551. Wrong: `name_used` in link_order_first.tsv means the name is used somewhere, not the copy. Counted from the relocations of each object: 3,735 copies are used, and 2,911 of them (865 functions, 2,043 rows) are not in retail and are to be fixed; 3,927 are unused and may stay. USED_COPIES.tsv has the count per copy in a new last column (0 = unused). Largest used groups: ~CSpawnedFuncBase 519, CVectorMap::LowerBound 172, ~CScriptGameResourceObjectMovieBase 111, CScriptThing::GetPThing 99.

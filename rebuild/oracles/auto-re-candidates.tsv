@@ -22589,7 +22589,7 @@ address	name	length	bytes
 009d80a0	CBankFileAsyncData::`vector deleting destructor'`adjustor{4}'	8	83e904e9d8000000
 00a55400	_unattributed::Override_00a555c0	8	83e92ce9b8010000
 00b38cc0	_unattributed::Override_00b38d10	11	81e968020000e945000000
-00b4a480	_unattributed::Override_00b4a4a0	8	83e90ce918000000
+00b4a480	CEngineLightingManager::`vector deleting destructor'	8	83e90ce918000000
 00b86510	_unattributed::Override_00b866a0	8	83e904e988010000
 00bdaec0	_unattributed::Override_00bdaf60	8	83e904e998000000
 004ddae5	CTCTargetingAI::GetPBestEnemyCreatureForAttack	8	83c138e963405200

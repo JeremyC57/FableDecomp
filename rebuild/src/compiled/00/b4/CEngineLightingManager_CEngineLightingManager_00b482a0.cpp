@@ -10,6 +10,9 @@
 // Shape: the members are built by their own inline constructors in declaration order (the STLport vector constructors with
 //   their allocator temporaries, CShaderLightAttenuation's zeroed floats, the theme-channel desc, CEngineLocalLightArray's
 //   LightCount); the body then clears both grids and sets the state in Ego_r.pdb member order.
+#ifndef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+#define FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+#endif
 #define FABLE_RETAIL_CENGINELIGHTINGMANAGER
 #define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER

@@ -1,0 +1,11 @@
+??1?$_Rb_tree_base@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@std@@QAE@XZ
+??1CEnginePrimitiveManager@@UAE@XZ
+??1CEnginePrimitiveManagerSprites@@UAE@XZ
+??1CEnginePrimitiveRenderUtil@@UAE@XZ
+??1CShaderBase@@UAE@XZ
+??1CVertexShader@@UAE@XZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Release@CVertexShaderData@@AAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@I@Z

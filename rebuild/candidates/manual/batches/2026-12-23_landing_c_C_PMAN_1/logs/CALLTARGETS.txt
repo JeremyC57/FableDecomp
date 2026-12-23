@@ -1,0 +1,4 @@
+stand-in 00b47b50 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b482a0 -> 00b8fad0 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrim | home self ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEn
+stand-in 00b4a480 -> 00b4a4a0 ??_ECEngineLightingManager@@UAEPAXI@Z | home self ??_GCEngineLightingManager@@UAEPAXI@Z
+CALLTARGETS C_PMAN_1: 478 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

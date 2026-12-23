@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00b482a0   RELOCATION_MATCH PASS   CEngineLightingManager
+00bbbf40   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleGroup
+00b4a4a0   WARN STANDIN_LEAF ??_GCEngineLightingManager@@UAEPAXI@Z (catalog CEngineLightingManager::`scalar_deleting_destructor'; names another function)
+00b4a4a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00b482a0 RELOCATION_MATCH CEngineLightingManager::??0CEngineLightingManager@@QAE@XZ
+  00bbbf40 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00b4a4a0 RELOCATION_MATCH CEngineLightingManager::??_GCEngineLightingManager@@UAEPAXI@Z
+addr       parity           behav  name
+00b4a480   WARN RELOC_NAME: ??_ECEngineLightingManager@@UAEPAXI@Z -> 00b4a4a0 labelled 'CEngineLightingManager::`scalar_deleting_destructor''
+00b4a480   RELOCATION_MATCH PASS   `vector deleting destructor'
+00bbd660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00b4a480 RELOCATION_MATCH CEngineLightingManager::??_ECEngineLightingManager@@WM@AEPAXI@Z
+  00bbd660 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
+addr       parity           behav  name
+00baa4d0   MATCH            PASS   RenderSubPrimitive
+00bbddc0   MATCH            PASS   RenderSubPrimitive
+
+WINS: 2
+  00baa4d0 MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bbddc0 MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

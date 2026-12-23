@@ -1,0 +1,27 @@
+# leaf ??1CEngineLightingManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveRenderUtil@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@QAEXPAUCThemeChannel@CEngineLightingManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAUCManagerLocalLight@CEngineLightingManager@@@std@@QAEXPAPAUCManagerLocalLight@CEngineLightingManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@QAEXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAUCManagerLocalLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerLocalLight@CEngineLightingManager@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCThemeChannel@CEngineLightingManager@@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAUCManagerLocalLight@CEngineLightingManager@@V?$allocator@PAUCManagerLocalLight@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAUCManagerLocalLight@CEngineLightingManager@@PAU12@@std@@YAXPAPAUCManagerLocalLight@CEngineLightingManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@PAU12@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCThemeChannel@CEngineLightingManager@@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAUCManagerLocalLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerLocalLight@CEngineLightingManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCThemeChannel@CEngineLightingManager@@U12@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAUCManagerLocalLight@CEngineLightingManager@@V?$allocator@PAUCManagerLocalLight@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCThemeChannel@CEngineLightingManager@@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAUCManagerLocalLight@CEngineLightingManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCThemeChannel@CEngineLightingManager@@@@QAE@XZ
+EQ	EQ	00b4a480	b,c	pickany	8	8	n	y	??_ECEngineLightingManager@@WM@AEPAXI@Z
+EQ	EQ	00b4a4a0	b,c	pickany	30	30	n	y	??_GCEngineLightingManager@@UAEPAXI@Z

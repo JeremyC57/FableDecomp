@@ -1,0 +1,7 @@
+# leaf ??1CEnginePrimitiveManagerFlareSprites@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@QAE@XZ
+EQ	EQ	009be1e0	c	pickany	35	35	n	n	??1CVertexShader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CVertexBufferMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CVertexBufferMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManager@@UAE@XZ
+EQ	EQ	00bce630	c	pickany	30	30	n	y	??_GCEnginePrimitiveManagerFlareSprites@@UAEPAXI@Z

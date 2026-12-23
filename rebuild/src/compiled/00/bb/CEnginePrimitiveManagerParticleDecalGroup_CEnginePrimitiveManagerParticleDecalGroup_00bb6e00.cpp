@@ -18,8 +18,12 @@
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #include "fable_string.h"
 #include "engine/CVertexShader.h"
+#include "engine/CVertexBufferWin32.h"
 #include "engine/CPixelShader.h"
 #include "engine/CEngineResourceManager.h"
 #include "engine/CShaderResource.h"
@@ -27,42 +31,40 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 struct CEngineSceneArray;
 template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
 class CEngineScene;
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-struct IDirect3DVertexBuffer9;
-class CVertexCompressionParams { public:
-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
-    CVertexCompressionParams()
-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
-};
-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
-    unsigned long            Length;               // +0x08
-    long                     Type;                 // +0x0c
-    unsigned char            Stride;               // +0x10
-    CVertexCompressionParams CompressionParams;    // +0x14
-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
-};
-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
-    virtual void VSlot1();
-    CVertexBufferWin32()
-    {
-        PVertexBuffer = 0;
-        Stride = 0;
-    }
-};
+class C3DVector;
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveBase;
+class CEngineSubPrimitiveChain;
+enum EEnginePrimitiveType;
+enum EEngineRenderLayer;
+enum ERenderPassType;
+enum ERendered;
+enum ESubPrimitiveType;
+namespace NEngineShadowRenderer { class CShadowSceneContext; }
 class CIndexBuffer { public:                              // 0x14 bytes
     void* _vtable;
     unsigned char _body[0x10];
     CIndexBuffer();                                // 0x00AC1EC0
 };
 class CEnginePrimitiveManager { public:                   // 0x0c bytes
+public:
+    // 0x0c bytes
     virtual ~CEnginePrimitiveManager();
+    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType) = 0;   // slot 1
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const = 0;                      // slot 2
+    virtual void FrameStart();                                                                 // slot 3  0x00BACD90
+    virtual void FrameEnd();                                                                   // slot 4  0x00BACDA0
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B4A450
+    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B4A460
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &) = 0; // slot 7
+    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase &);           // slot 8  0x00B38810
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B38820
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase &, CEngineSubPrimitiveChain &, ESubPrimitiveType); // slot 10  0x00B38830
+    virtual void RenderNonsortedPrimitives();                                                  // slot 11  0x00B38840
+    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase &, NEngineShadowRenderer::CShadowSceneContext &); // slot 12  0x00B38850
+public:
+    
     unsigned char _body[0x8];
     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
@@ -85,7 +87,12 @@ class CEnginePrimitiveManagerParticleDecalGroup : public CEnginePrimitiveManager
     CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0xdc
     CIndexBuffer       MeshDecalIndexBuffer;                    // +0x110
     CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes);
+public:
     virtual ~CEnginePrimitiveManagerParticleDecalGroup();
+    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType);       // slot 1  0x00BB8690
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const;                          // slot 2  0x00BB8610
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00BB8EF0
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &); // slot 7  0x00BB6DE0
 };
 
 CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes)

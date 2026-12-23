@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14035 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 207 landed candidate objects
+orphan check: preprocessor cache 111 hits, 107 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 205 hits (11 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPixelShaderNativeView@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CShaderBaseNativeView@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVertexShaderNativeView@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLightingManager_scalar_deleting_destructor@@YIPAXPAVCEngineLightingManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerParticleLineGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleLineGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerParticleLineGroup_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerParticleLineGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive@@YGXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerParticleSpriteTrailGroup_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive@@YGXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSprites_dtor@@YIXPAVCEnginePrimitiveManagerSprites@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerSprites_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerSprites@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CVertexBufferMap@@QAEXPAUSVertexBufferTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManagerMeshBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

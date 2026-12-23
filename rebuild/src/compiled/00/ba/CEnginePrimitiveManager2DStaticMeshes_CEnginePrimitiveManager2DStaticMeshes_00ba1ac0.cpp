@@ -12,6 +12,18 @@
 //   the direct base declares its out-of-line destructor CEnginePrimitiveManagerStaticMeshesBase::~CEnginePrimitiveManagerStaticMeshesBase (0x00BA8C70, the landed self), so this unit emits the
 //   deleting destructor exactly as retail (a call of the base destructor) for its Option S thin row, and no longer emits inline copies of the
 //   intermediate base destructors (they were NEQ against their homes). The constructor's bytes are unchanged (LEAFEQ).
+// Types that the virtual functions below name (declarations only)
+class C3DVector;
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveBase;
+class CEngineSubPrimitiveChain;
+enum EEnginePrimitiveType;
+enum EEngineRenderLayer;
+enum ERenderPassType;
+enum ERendered;
+enum ESubPrimitiveType;
+namespace NEngineShadowRenderer { class CShadowSceneContext; }
 class CCharString { public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                // 0x0099EAE0
@@ -20,24 +32,63 @@ class CCharString { public:
 template <class T> class CArray;
 class CEngineScene;
 
-class CEnginePrimitiveManager { public:
+#include "engine/CEnginePrimitiveRenderUtil.h"
+class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
+public:
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
+    virtual void FrameStart();
+    virtual void FrameEnd();
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
+    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
+    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
+    virtual void RenderNonsortedPrimitives();
+    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
+private:
+ public:
     virtual ~CEnginePrimitiveManager();
     CArray<CEngineScene*>* SceneList;              // +0x04
     bool                   Enable;                 // +0x08
     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
 };
-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager { public:
+class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
+public:
+    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
+private:
+ public:
     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);
 };
-class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase { public:
+class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
+ public:
     CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes);
 };
-class CEnginePrimitiveManagerStaticMeshesBase : public CEnginePrimitiveManagerMeshBase { public:
+class CEnginePrimitiveManagerStaticMeshesBase : public CEnginePrimitiveManagerMeshBase {
+public:
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
+    virtual void FrameStart();
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
+    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
+private:
+    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
+ public:
     CEnginePrimitiveManagerStaticMeshesBase(CArray<CEngineScene*>& scenes);     // 0x00B9ECE0
     virtual ~CEnginePrimitiveManagerStaticMeshesBase();                          // 0x00BA8C70
 };
-class CEnginePrimitiveManager2DStaticMeshes : public CEnginePrimitiveManagerStaticMeshesBase { public:   // vtable 0x012A5160
+class CEnginePrimitiveManager2DStaticMeshes : public CEnginePrimitiveManagerStaticMeshesBase {
+public:
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
+private:
+ public:   // vtable 0x012A5160
     CEnginePrimitiveManager2DStaticMeshes(CArray<CEngineScene*>& scenes);
 };
 

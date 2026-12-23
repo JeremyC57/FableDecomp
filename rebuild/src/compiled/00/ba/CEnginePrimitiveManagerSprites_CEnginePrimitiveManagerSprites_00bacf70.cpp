@@ -11,19 +11,11 @@
 // Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
 //   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 
-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
-class CEngineScene;
-class CEnginePrimitiveManager { public:
-    virtual void v00();
-    CEnginePrimitiveManager(CArray<CEngineScene*>& argument);            // 0x00BACDB0
-};
+#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+#include "engine/CEnginePrimitiveManagerSprites.h"
 
-class CEnginePrimitiveManagerSprites : public CEnginePrimitiveManager { public:
-    virtual void v00();
-    CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& argument);
-};
-
-CEnginePrimitiveManagerSprites::CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& argument)
-    : CEnginePrimitiveManager(argument)
+CEnginePrimitiveManagerSprites::CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& scenes)
+    : CEnginePrimitiveManager(scenes)
 {
 }

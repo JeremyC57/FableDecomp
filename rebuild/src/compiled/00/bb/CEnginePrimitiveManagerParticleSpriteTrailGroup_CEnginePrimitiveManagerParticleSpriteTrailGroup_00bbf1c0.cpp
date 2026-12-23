@@ -1,30 +1,10 @@
-// CEnginePrimitiveManagerParticleSpriteTrailGroup::~CEnginePrimitiveManagerParticleSpriteTrailGroup -- drop trail manager, counted shaders, array and base; retail00bbf1c0 217bytes. RTTI012a5d94 slot0 deleting00bbf1a0 calls this body. Shared donor header CArray16 vs retail12 shifts fields after array by-4; lifecycle native view uses actual retail offsets. Shader headers are flat data records; native views supply genuine virtual destruction.
-// Leaf: ??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView
-#include "fable_compiler.h"
-#ifdef _MSC_VER
-#include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
-#include "engine/CVertexShader.h"
-#else
-#define __declspec(x)
-#define __forceinline inline
-#define __fastcall
-#endif
-#include <stdlib.h>
-class CBaseClassNonCopyable { public: protected: virtual ~CBaseClassNonCopyable(); public: }; // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBaseNativeView, naming wave 15)
-struct CShaderBaseNativeView { virtual ~CShaderBaseNativeView(){} };
-struct CPixelShaderDataNativeView { virtual ~CPixelShaderDataNativeView(); void* PixelShader;long ReferenceCount; };
-struct CVertexShaderData { virtual ~CVertexShaderData();void* VertexDeclaration;void* VertexShader;const void* FormatDecl;long ReferenceCount; };
-struct CPixelShaderNativeView:CShaderBaseNativeView { CPixelShaderDataNativeView* Data; FABLE_FORCEINLINE virtual ~CPixelShaderNativeView(){CPixelShaderDataNativeView* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
-struct CVertexShaderNativeView:CShaderBaseNativeView { CVertexShaderData* Data; FABLE_FORCEINLINE virtual ~CVertexShaderNativeView(){CVertexShaderData* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
-struct CShaderArrayNativeView { CVertexShaderNativeView* Start;CVertexShaderNativeView* Finish;CVertexShaderNativeView* End; FABLE_FORCEINLINE ~CShaderArrayNativeView(){CVertexShaderNativeView* last=Finish;for(CVertexShaderNativeView* p=Start;p!=last;++p)p->~CVertexShaderNativeView();if(Start)free(Start);} };
-struct CTrailManagerCountInfo {long ReferenceCount;void (__fastcall* Destroy)(void*);void* Object;};
-struct CTrailManagerPointer { void* Data;CTrailManagerCountInfo* Info;FABLE_FORCEINLINE ~CTrailManagerPointer(){if(Info){--Info->ReferenceCount;if(Info->ReferenceCount==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;} };
-struct __declspec(novtable) CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView:CBaseClassNonCopyable {
- unsigned long Type;bool Enabled;
- CShaderArrayNativeView VertexShadersSpriteTrailPointLights;
- CVertexShaderNativeView VertexShaderDisplacement;
- CPixelShaderNativeView PixelShader,PixelShaderStipple,PixelShaderDisplacement;
- CTrailManagerPointer PTrailManager;
- virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView();
-};
-CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView::~CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView(){}
+// CEnginePrimitiveManagerParticleSpriteTrailGroup::~CEnginePrimitiveManagerParticleSpriteTrailGroup() -- implicit: releases the trail manager pointer, the four shaders and the shader array, then the root base
+// Leaf: ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBF1C0.
+// Identity: its only caller is the deleting destructor 0x00BBF1A0, slot 0 of the vftable 0x012A5D94 that RTTI gives to the class; members as in the constructor 0x00BBEAF0. The spelling is in Ego_r.pdb and FableWin.pdb. Was a row-local ...NativeView model.
+// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag ~CEnginePrimitiveManagerParticleSpriteTrailGroup compgen=1; (2) the body stores only
+//   the table 0x0129B3D0 of its CVertexShader member and never its own 0x012A5D94, and ends in ~CBaseClassNonCopyable 0x0099A300; (3) the class declares no destructor
+//   and the compiler's own equals retail; (4) the PDB spelling, called by slot 0 of the class's table.
+// Option S thin row: the landed unit 0x00BBEAF0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
+//   retail's bytes; it is included below with no code of its own.
+#include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp"
