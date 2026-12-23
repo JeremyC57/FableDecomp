@@ -1,0 +1,7 @@
+# leaf ?Initialise@CSpellContainer@NUISystem@@UAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CCountedVector@VCChangingStateComponent@NUISystem@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CCountedVector@VCChangingStateComponent@NUISystem@@@@QAEAAV?$CCountedPointer@VCChangingStateComponent@NUISystem@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCChangingStateComponent@NUISystem@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$CCountedVector@VCChangingStateComponent@NUISystem@@@@QAEXABV?$CCountedPointer@VCChangingStateComponent@NUISystem@@@@@Z

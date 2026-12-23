@@ -1,4 +1,5 @@
 // CTCTalk::SetAsUsingNarrator(const CCharString& narrator) -- a pure-AI speaker stops being one when the narrator is not in the game's narrator name list
+// Leaf: ?SetAsUsingNarrator@CTCTalk@@QAEXABVCCharString@@@Z
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the tagged four-argument find called directly (no by-value inline wrapper): the first pointer is then loaded straight into ecx after the tag push, as retail (a wrapper taking its iterators by const reference matches too)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E2CF0, length 64 bytes (ret 4).
 // Callees: CGameDefinitionManager::Get() @ 0x0044C6B0 (static __fastcall singleton accessor, as landed at 0x007C3040),
@@ -12,20 +13,17 @@
 // CTCBuyableHouse 0x00747450 shape); `last` is a named local kept in esi for the compare after the call.
 class CCharString { public: void* m_pData; };
 
-struct SRandomAccessTag { SRandomAccessTag() {} };   // random_access_iterator_tag
+#include "stlport/fable_containers.h"   // random_access_iterator_tag
+namespace std {
+template <class _RandomAccessIter, class _Tp>
+_RandomAccessIter __fastcall __find(_RandomAccessIter first, _RandomAccessIter last, const _Tp& value, const random_access_iterator_tag&);
+}   // 0x004B8FF0
 
-CCharString* __fastcall FindString(CCharString* first, CCharString* last,
-                                   const CCharString& value, const SRandomAccessTag& tag);   // 0x004B8FF0
-
-inline CCharString* Find(CCharString* first, CCharString* last, const CCharString& value)
-{
-    return FindString(first, last, value, SRandomAccessTag());
-}
 
 struct SNarratorRecord {
     unsigned char _pad_0x00[0x100];
-    CCharString*  m_pNamesFirst;             // +0x100 vector<CCharString> first
-    CCharString*  m_pNamesLast;              // +0x104 vector<CCharString> last
+    const CCharString*  m_pNamesFirst;             // +0x100 vector<CCharString> first
+    const CCharString*  m_pNamesLast;              // +0x104 vector<CCharString> last
 };
 
 class CGameDefinitionManager { public:
@@ -44,8 +42,8 @@ void CTCTalk::SetAsUsingNarrator(const CCharString& narrator)
 {
     if (IsPureAISpeaker) {
         SNarratorRecord* narrators = CGameDefinitionManager::Get().m_pNarrators;
-        CCharString* last = narrators->m_pNamesLast;
-        if (FindString(narrators->m_pNamesFirst, last, narrator, SRandomAccessTag()) == last)
+        const CCharString* last = narrators->m_pNamesLast;
+        if (std::__find(narrators->m_pNamesFirst, last, narrator, std::random_access_iterator_tag()) == last)
             IsPureAISpeaker = false;
     }
 }

@@ -1,4 +1,5 @@
 // NInventory::CTCInventoryBase::UpdateItemStatsForThing(const CThing& thing) -- refreshes the item stats of the inventory category the thing's inventory-item component belongs to
+// Leaf: ?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed; map pointer made const (the row grades the const LowerBound).
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- HasTC + the ternary GetTC model into a zero-initialised local: both arms load the component straight into ecx
@@ -21,7 +22,17 @@
 #pragma optimize("s", on)
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CCATEGORY_ITEMQUERIES
+#define FABLE_RETAIL_CCATEGORY_UPDATEITEMSTATSFORTHING
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
 #include "engine/CVectorMap.h"
+class CThing;
+#include "engine/CCategory.h"                                // CCategory, CIsInventoryCategory
+#include "stlport/fable_algorithm.h"                         // std::find_if 0x005C08D3, declared only
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -41,13 +52,6 @@ class CThing { public:
 class CTCInventoryItem { public:                             // interface type 0x1A
     long GetInventoryCategory() const;               // 0x005D91F0 (Ego_r.pdb 0x0055A140 / FableWin.pdb 0x01E010E0)
 };
-namespace NInventory {
-class CCategory { public:
-    unsigned char _body[0x2C];
-    void UpdateItemStatsForThing(const CThing& thing);   // 0x005BF16E
-};
-}
-NInventory::CCategory* __fastcall FindCategory(NInventory::CCategory* first, NInventory::CCategory* last, long ident);   // 0x005C08D3
 
 struct CTCInventoryBase_Retail {
     unsigned char _pad_0x00[0x20];
@@ -63,5 +67,5 @@ void CTCInventoryBase_Retail::UpdateItemStatsForThing(const CThing& thing)
     if (const_cast<CThing&>(thing).HasTC(0x1A))
         item = const_cast<CThing&>(thing).GetTC<CTCInventoryItem>(0x1A);
     long ident = item->GetInventoryCategory();
-    FindCategory(CategoriesFirst, CategoriesLast, ident)->UpdateItemStatsForThing(thing);
+    std::find_if(CategoriesFirst, CategoriesLast, NInventory::CIsInventoryCategory(ident))->UpdateItemStatsForThing(thing);
 }

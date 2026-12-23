@@ -45386,7 +45386,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad3940'
-        Module = 'CTCLook'
+        Module = 'QuadricOptimiserInternals::CIndexList'
         Source = '00/ad/CTCLook_IsTurningBody_00ad3940.cpp'
         TestSource = '00/ad/CTCLook_IsTurningBody_00ad3940_test.cpp'
         PassPattern = 'OK_TURN'
@@ -91300,7 +91300,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f992'
-        Module = 'vector<EWeaponClass'
+        Module = 'std'
         Source = '00/57/vectorEWeaponClass_UmoveEWeaponClass_0057f992.cpp'
         TestSource = '00/57/vectorEWeaponClass_UmoveEWeaponClass_0057f992_test.cpp'
         PassPattern = 'PASS_0057f992'
@@ -175958,7 +175958,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f97d'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/57/unattributed_ForwardCForwarder0057f97d_0057f97d.cpp'
         TestSource = '00/57/unattributed_ForwardCForwarder0057f97d_0057f97d_test.cpp'
         PassPattern = '0057f97d_TEST PASS'
@@ -175986,7 +175986,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00592e2b'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/59/unattributed_ForwardCForwarder00592e2b_00592e2b.cpp'
         TestSource = '00/59/unattributed_ForwardCForwarder00592e2b_00592e2b_test.cpp'
         PassPattern = '00592e2b_TEST PASS'
@@ -212281,7 +212281,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ad650'
-        Module = 'COwner_004ad650'
+        Module = 'CMessageEventManager'
         Source = '00/4a/COwner004ad650_scalardeletingdestructor_004ad650.cpp'
         TestSource = '00/4a/COwner004ad650_scalardeletingdestructor_004ad650_test.cpp'
         PassPattern = '004ad650_TEST PASS'
@@ -241033,7 +241033,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad7400'
-        Module = 'CWound'
+        Module = 'QuadricOptimiserInternals::COptimisedVertex'
         Source = '00/ad/CWound_Kill_00ad7400.cpp'
         TestSource = '00/ad/CWound_Kill_00ad7400_test.cpp'
         PassPattern = '00ad7400_TEST PASS'

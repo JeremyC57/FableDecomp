@@ -28,6 +28,9 @@
 // Components +0x58, CurStartPauseTime +0x68, AccumulativePausedTime +0x70, OpenInventory +0xA8 (PDB +0xC8),
 // PVideoOptionsNotAcceptedDialog +0xB0, PVideoOptionsChangedDialog +0xB4; CWorld::FrameStarted3DRendering +0x8C.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"                // std::list: _List_base::clear 0x004855A3 stays out of line
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -143,10 +146,10 @@ struct CIconsDefPointer {                            // CDefPointer<const NUISys
     FABLE_FORCEINLINE ~CIconsDefPointer() { if (Object) Object->ReleaseTemporary(); }
     CUIIconsDef* operator->() const { return Object; }
 };
+#define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT     // NUISystem::CList::GPreviousSelected and its public getter
+#include "engine/NUISystem_CList.h"
 namespace NUISystem {
-class CComponent { public:
-    virtual ~CComponent();                           // slot 0 (scalar deleting destructor)
-};
 class CManager { public:
     virtual void m00(); virtual void m01(); virtual void m02(); virtual void m03(); virtual void m04(); virtual void m05();
     virtual void ResetA();                           // slot 6 (+0x18)
@@ -166,8 +169,6 @@ class CManager { public:
     static void __fastcall OnCloseMenus();           // 0x0041D165 (Ego_r 0x0042D999 / FableWin 0x01B101F9 ?OnCloseMenus@CManager@NUISystem@@SIXXZ)
 };
 }
-struct CGlobalList { void clear(); };                // 0x004855A3
-extern CGlobalList g_UIList;                         // 0x013B8A98
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
@@ -232,7 +233,7 @@ void CTCInGameMenu::CloseInGameMenu()
     PVideoOptionsChangedDialog = 0;
     NUISystem::CManager::GetInstance()->ResetA();
     NUISystem::CManager::GetInstance()->ResetB();
-    g_UIList.clear();
+    NUISystem::CList::GetPreviousSelected().clear();                                           // CList::ClearPreviousSelected 0x0048573D expanded
     NUISystem::CManager::GetInstance()->ResetC();
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
     InGameMenuOpen = false;

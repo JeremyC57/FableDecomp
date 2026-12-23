@@ -73,7 +73,6 @@ class CSubDefClassBase : public CDefClassBase {         // vtable 0x01231D54, Eg
 class CPersistContext {
 public:
     template <class V, class K> void TransferMap(std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& map);   // 0x00431493 <long, CCharString> (NF104 q4182: the landed self row's spelling)
-    void Transfer(CDefString& value);                            // 0x0045228F
     template <class T> void Transfer(T& value);              // enum instances: ETrapTriggerType 0x004E5DA4, ETrapType 0x004E5E48
 };
 class CTrapDef : public CSubDefClassBase {    // vtable 0x01243054

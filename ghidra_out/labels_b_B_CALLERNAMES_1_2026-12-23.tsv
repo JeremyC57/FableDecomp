@@ -1,0 +1,10 @@
+address	name	evidence
+004ad650	CMessageEventManager::`scalar deleting destructor'	FableWin.pdb ??_GCMessageEventManager@@QAEPAXI@Z; destroys std::list<CMessageEvent> Messages at +4 through 0x004A9CF0
+0057f97d	std::__copy_backward_ptrs<CHeroMarriageInfo*, CHeroMarriageInfo*>	STLport 4.6 _algobase.h shape, as landed 0x00476497; passes first, last, result with an iterator tag and a null distance pointer to std::__copy_backward<CHeroMarriageInfo*> 0x0057F338 (repo STLport spelling; both PDBs are Dinkumware builds)
+0057f992	std::uninitialized_fill_n<CHeroMarriageInfo*, unsigned int, CHeroMarriageInfo>	STLport 4.6 _uninitialized.h shape, as landed 0x00476505; calls std::__uninitialized_fill_n<CHeroMarriageInfo*> 0x0057F2D1 (repo STLport spelling; both PDBs are Dinkumware builds)
+00592e2b	std::__copy_backward_ptrs<CFadeInFadeOutBase*, CFadeInFadeOutBase*>	as 0x0057F97D; calls std::__copy_backward<CFadeInFadeOutBase*> 0x005927AB (repo STLport spelling; both PDBs are Dinkumware builds)
+0059387c	std::uninitialized_fill_n<CFadeInFadeOutBase*, unsigned int, CFadeInFadeOutBase>	as 0x0057F992; calls std::__uninitialized_fill_n<CFadeInFadeOutBase*> 0x00592FD5 (repo STLport spelling; both PDBs are Dinkumware builds)
+005939c7	_unattributed::ForwardCopyBackward_005939c7	descriptive: forwards first, last and result to std::__copy_backward<pair<long, CDefPointer<const CContextSensitiveItemDef> >*> 0x005930C4
+00593ebb	_unattributed::ForwardCopyBackward_00593ebb	descriptive: byte twin of 0x005939C7 with the same callee 0x005930C4
+00ad3940	QuadricOptimiserInternals::CIndexList::AddIndex	FableWin.pdb 0x034C2420 ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z (one PDB); inserts the index into the set<unsigned long> through 0x00514C10; stands beside CIndexList::Clear 0x00AD3900
+00ad7400	QuadricOptimiserInternals::COptimisedVertex::~COptimisedVertex	the landed self; destroys the trees PairContractions, Groups and FaceList; called by the scalar deleting destructor 0x00AD79C0

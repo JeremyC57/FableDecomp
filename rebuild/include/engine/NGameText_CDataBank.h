@@ -295,6 +295,11 @@ public:
     const CDataBankTextEntry* GetTextInfo(unsigned long textId) const;             // 0x009C7D00
     CIVCountedPointer<const CTextEntry> GetPTextEntry(unsigned long textId, bool a) const;   // 0x009C9070
     const CWideString GetTextBySymbol(const CCharString& symbol) const;            // 0x009C95E0
+#ifdef FABLE_RETAIL_NGAMETEXT_GETALLTEXTENTRIES_DECL
+    // Opt-in: caller 0x008A0CB0 CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing. Both PDBs, public. Declaration only;
+    // needs stlport/fable_map.h with FABLE_RETAIL_STLP_SET before this header.
+    void GetAllTextEntriesForNarrator(const CCharString& narrator, std::set<unsigned long>& entries, unsigned long language) const;   // 0x009C8990
+#endif
 #ifdef FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
     void Validate();                                                               // 0x009C9170 ?Validate@CDataBank@NGameText@@QAEXXZ (both PDBs)
 #endif

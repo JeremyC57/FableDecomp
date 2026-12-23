@@ -21,6 +21,9 @@
 // Shape: frame-pointer size TU; the hero and each thing are named locals bound by reference to IS_THING_ALIVE (kept in the frame and
 // re-read for the relation tests); the count before the interface test is kept in a local; the component lookup is one ternary.
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL              // list<T>::erase(iterator) 0x006550E2 is called out of line
+#include "stlport/fable_containers.h"
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHINGPHYSICAL
@@ -40,6 +43,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCENEMY_QUERIES
 #include "engine/CTCEnemy.h"
+typedef std::list<CIntelligentPointer<const CThing> > CPerceivedThingList;   // Ego_r.pdb CDrawPerceivers::Things; erase 0x006550E2
 class CPlayer { public:
     const CThingPlayerCreature* PeekPControlledCreature() const; // 0x00487DD0
 };
@@ -56,23 +60,6 @@ public:
     bool IsAwareOfThing() const;   // 0x00643B3B
 };
 
-struct CRetailThingPointerList {                   // VC6 Dinkumware list<CIntelligentPointer<const CThing>>: one sentinel pointer
-    struct node { node* next; node* prev; CIntelligentPointer<CThing> value; };
-    struct iterator {
-        node* m_pNode;
-        iterator() { }
-        explicit iterator(node* n) : m_pNode(n) { }
-        iterator(const iterator& o) : m_pNode(o.m_pNode) { }
-        CIntelligentPointer<CThing>& operator*() const { return m_pNode->value; }
-        iterator& operator++() { m_pNode = m_pNode->next; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    node* head;
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
-    iterator erase(iterator where);                // 0x006550E2
-};
-
 namespace NPlayerGui {
 
 class CDrawPerceivers { public:
@@ -84,7 +71,7 @@ class CDrawPerceivers { public:
     long                    Allegiance;            // +0x2c
     unsigned char           _pad30[8];             // FrameInterp, ThrobScale
     long                    ThingCount;            // +0x38
-    CRetailThingPointerList Things;                // +0x3c
+    CPerceivedThingList Things;                // +0x3c
     void Update();
 };
 
@@ -96,7 +83,7 @@ void CDrawPerceivers::Update()
     const CThingPlayerCreature* hero = PlayerManager->GetMainPlayer().PeekPControlledCreature();
     if (!IS_THING_ALIVE(hero))
         return;
-    for (CRetailThingPointerList::iterator it = Things.begin(); it != Things.end(); ) {
+    for (CPerceivedThingList::iterator it = Things.begin(); it != Things.end(); ) {
         const CThing* thing = (*it).Get();
         if (IS_THING_ALIVE(thing)) {
             long countBefore = ThingCount;

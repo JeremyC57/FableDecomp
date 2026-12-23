@@ -1,45 +1,42 @@
-#include <cstdio>
+// Behaviour test for 0x00AD3940 QuadricOptimiserInternals::CIndexList::AddIndex(unsigned long index)
+// Links with the row's object: the list's set is the tree the insert is called on, the index goes through by address, and the returned pair is dropped.
+#include <stdio.h>
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
+#include <new>
+#include "stlport/fable_map.h"
 
-struct Loc { int x; int y; };
-struct Arg { int v; };
-
-class CTCLook { public:
-    int state;
-    bool helper2(Loc* out, Arg* in);
-    bool IsTurningBody(Arg inArg);
-};
-
-bool CTCLook::IsTurningBody(Arg inArg)
-{
-    Loc local;
-    Loc* pLocal = &local;
-    Arg* pArg = &inArg;
-    return helper2(pLocal, pArg);
+namespace QuadricOptimiserInternals {
+class CIndexList { public: void AddIndex(unsigned long index); void* Header; unsigned int Count; int Compare; };
 }
-
-// Local stand-in for the forwarded helper (0x514c10). Uses this, writes the
-// out-local, and decides "turning" from the argument.
-bool CTCLook::helper2(Loc* out, Arg* in)
+typedef std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> > TULongTree;
+static void* g_this = 0;
+static unsigned long g_value = 0;
+static int g_calls = 0;
+namespace std {
+template <> pair<TULongTree::iterator, bool> TULongTree::insert_unique(const unsigned long& value)   // 0x00514C10
 {
-    out->x = state;
-    out->y = in->v;
-    return (in->v != 0) && (state != 0);
+    g_this = this;
+    g_value = value;
+    ++g_calls;
+    pair<TULongTree::iterator, bool> r;
+    r.second = true;
+    return r;
 }
+}
+typedef void (QuadricOptimiserInternals::CIndexList::*TAddIndex)(unsigned long);
+namespace QuadricOptimiserInternals { TAddIndex IndexListAddIndexAddress(); }
 
 int main()
 {
-    CTCLook look;
-    look.state = 5;
-
-    Arg a;
-    a.v = 3;
-    bool turning = look.IsTurningBody(a);
-
-    Arg b;
-    b.v = 0;
-    bool notturning = look.IsTurningBody(b);
-
-    printf("turn=%d notturn=%d %s\n", (int)turning, (int)notturning,
-           (turning && !notturning) ? "OK_TURN" : "BAD");
-    return (turning && !notturning) ? 0 : 1;
+    QuadricOptimiserInternals::CIndexList list;
+    list.Header = 0;
+    list.Count = 7;
+    list.Compare = 0;
+    (list.*QuadricOptimiserInternals::IndexListAddIndexAddress())(0x1234);
+    if (g_calls != 1 || g_this != &list || g_value != 0x1234 || list.Count != 7) { printf("FAIL\n"); return 1; }
+    printf("OK_TURN\n");
+    return 0;
 }

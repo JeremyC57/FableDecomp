@@ -52,6 +52,8 @@ template <class T> struct CPODVector {             // STLport vector of a trivia
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
@@ -60,31 +62,14 @@ struct CPrimitiveHandleVector {                    // vector<CEnginePrimitiveHan
     ~CPrimitiveHandleVector();                     // 0x00440C40
 };
 class CDateAndTime { public: long Words[4]; };
-class CInventoryDef { public:
-    virtual void v00();
-    virtual void Destroy();                        // slot 1 (+0x04)
-    long RefCount;                                 // +0x04
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-struct CDefPointer {                               // CDefPointer<CInventoryDef const>
-    CInventoryDef* Object;
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+class CInventoryDef;
 
+#define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT     // NUISystem::CList::GPreviousSelected and its public getter
+#include "engine/NUISystem_CList.h"
 namespace NUISystem {
-class CComponent { public:
-    virtual ~CComponent();
-};
 class CManager { public:
     virtual void v000();
     virtual void v001();
@@ -127,11 +112,6 @@ class CManager { public:
     static CManager* __fastcall GetInstance();   // 0x0041E5F2
 };
 }
-struct CNodeList {
-    void* m_pHead;
-    void clear();                                  // 0x004855A3
-};
-extern CNodeList g_frontEndNodeList;               // 0x013B8A98
 struct CYesNo;
 
 class CTCBase {                                    // engine/CTCBase.h offsets
@@ -146,7 +126,7 @@ public:
 class CTCInGameMenu : public CTCBase {             // vtable 0x01236804
 public:
     bool InGameMenuOpen;                           // +0x0c
-    CDefPointer PDef;                              // +0x10
+    CDefPointer<const CInventoryDef> PDef;         // +0x10
     long GlobalDefIndex;                           // +0x14
     long ActiveScreen;                             // +0x18
     long ItemCount;                                // +0x1c
@@ -191,6 +171,6 @@ CTCInGameMenu::~CTCInGameMenu()
     PVideoOptionsChangedDialog = 0;
     NUISystem::CManager::GetInstance()->Slot06();
     NUISystem::CManager::GetInstance()->Slot29();
-    g_frontEndNodeList.clear();
+    NUISystem::CList::GetPreviousSelected().clear();                                           // CList::ClearPreviousSelected 0x0048573D expanded
     NUISystem::CManager::GetInstance()->Slot37();
 }

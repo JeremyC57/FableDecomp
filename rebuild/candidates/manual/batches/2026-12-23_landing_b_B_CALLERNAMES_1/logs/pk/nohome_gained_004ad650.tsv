@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCMessageEvent@@@std@@U12@V?$allocator@U?$_List_node@VCMessageEvent@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCMessageEvent@@@std@@@std@@QAE@XZ
+??1CMessageEventManager@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@VCMessageEvent@@@std@@@std@@QAEXPAU?$_List_node@VCMessageEvent@@@2@I@Z

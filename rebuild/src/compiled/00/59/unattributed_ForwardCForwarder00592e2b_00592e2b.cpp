@@ -1,25 +1,19 @@
-#pragma optimize("s",on)
-// CForwarder_00592e2b::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x005927AB with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592E2B, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x005927AB together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
+#pragma optimize("s", on)
+// std::__copy_backward_ptrs(CFadeInFadeOutBase* first, CFadeInFadeOutBase* last, CFadeInFadeOutBase* result, const __false_type&)
+// Leaf: ??$__copy_backward_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00592E2B, 21 bytes; calls std::__copy_backward<CFadeInFadeOutBase*, CFadeInFadeOutBase*, int> 0x005927AB.
 #pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00592e2b {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x005927AB
-    void* Forward_CForwarder_00592e2b(void* first, void* unused);
-};
-
-void* CForwarder_00592e2b::Forward_CForwarder_00592e2b(void* first, void* unused)
+class CFadeInFadeOutBase;
+#include "stlport/fable_containers.h"   // __false_type, random_access_iterator_tag
+namespace std {
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+                                              const random_access_iterator_tag&, _Distance*);   // 0x005927AB
+template <class _BidirectionalIter1, class _BidirectionalIter2>
+_BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+                                                    _BidirectionalIter2 __result, const __false_type&)
 {
-    return Helper(first, SScalarTag(), 0);
+    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template CFadeInFadeOutBase* __fastcall __copy_backward_ptrs<CFadeInFadeOutBase*, CFadeInFadeOutBase*>(CFadeInFadeOutBase*, CFadeInFadeOutBase*, CFadeInFadeOutBase*, const __false_type&);
 }

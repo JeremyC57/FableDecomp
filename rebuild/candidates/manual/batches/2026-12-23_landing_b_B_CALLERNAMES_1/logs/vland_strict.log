@@ -1,0 +1,37 @@
+addr       parity           behav  name
+004ad650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0057f992   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z -> 0057f2d1 labelled '_global::UninitFillN_CHeroMarriageInfo_0057f2d1'
+0057f992   RELOCATION_MATCH PASS   uninitialized_fill_n<CHeroMarriageInfo*, unsigned int, CHeroMarriageInfo>
+005939c7   WARN STANDIN_LEAF ?ForwardCopyBackward_005939c7@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z (catalog _unattributed::ForwardCopyBackward_005939c7; address-only name)
+005939c7   RELOCATION_MATCH PASS   ForwardCopyBackward_005939c7
+00ad71b0   RELOCATION_MATCH PASS   Kill
+
+WINS: 4
+  004ad650 RELOCATION_MATCH CMessageEventManager::??_GCMessageEventManager@@QAEPAXI@Z
+  0057f992 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@@Z
+  005939c7 RELOCATION_MATCH _unattributed::?ForwardCopyBackward_005939c7@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z
+  00ad71b0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?Kill@COptimisedVertex@QuadricOptimiserInternals@@QAEXXZ
+addr       parity           behav  name
+00545e60   RELOCATION_MATCH PASS   Initialise
+00592e2b   RELOCATION_MATCH PASS   __copy_backward_ptrs<CFadeInFadeOutBase*, CFadeInFadeOutBase*>
+00593ebb   WARN STANDIN_LEAF ?ForwardCopyBackward_00593ebb@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z (catalog _unattributed::ForwardCopyBackward_00593ebb; address-only name)
+00593ebb   RELOCATION_MATCH PASS   ForwardCopyBackward_00593ebb
+00ad7400   RELOCATION_MATCH PASS   ~COptimisedVertex
+
+WINS: 4
+  00545e60 RELOCATION_MATCH NUISystem::CSpellContainer::?Initialise@CSpellContainer@NUISystem@@UAEXXZ
+  00592e2b RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+  00593ebb RELOCATION_MATCH _unattributed::?ForwardCopyBackward_00593ebb@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z
+  00ad7400 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::??1COptimisedVertex@QuadricOptimiserInternals@@QAE@XZ
+addr       parity           behav  name
+0057f97d   RELOCATION_MATCH PASS   __copy_backward_ptrs<CHeroMarriageInfo*, CHeroMarriageInfo*>
+0059387c   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@ABU__false_type@0@@Z -> 00592fd5 labelled '_global::UninitFillN_CFadeInFadeOutBase_00592fd5'
+0059387c   RELOCATION_MATCH PASS   uninitialized_fill_n<CFadeInFadeOutBase*, unsigned int, CFadeInFadeOutBase>
+009d2b50   RELOCATION_MATCH PASS   _M_upper_bound
+00ae7150   RELOCATION_MATCH PASS   ~CRetailTree_erase004cf810
+
+WINS: 4
+  0057f97d RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z
+  0059387c RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@@Z
+  009d2b50 RELOCATION_MATCH std::_Rb_tree::?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z
+  00ae7150 RELOCATION_MATCH CRetailTree_erase004cf810::??1CRetailTree_erase004cf810@@QAE@XZ

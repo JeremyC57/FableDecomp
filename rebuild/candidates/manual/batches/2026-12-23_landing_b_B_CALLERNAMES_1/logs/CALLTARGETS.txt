@@ -1,0 +1,11 @@
+stand-in 00463bff -> 00463f3c ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EWeaponClass@@V?$allocato | home self ?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+stand-in 00463bff -> 00463ca6 ?Transfer@CPersistContext@@QAEXAAVCHeroAbilityStatPackage@@@Z | home self ??$TransferMap@JW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$m
+stand-in 0047d78b -> 00485aa7 ?erase@CComponentVector@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z | home self ?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NU
+stand-in 0047e07f -> 00485aa7 ?erase@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUIS | home self ?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NU
+stand-in 0047e07f -> 00440c40 ??1CPrimitiveHandleVector@@QAE@XZ | home self ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHan
+stand-in 0047e07f -> 00440c40 ??1CPrimitiveHandleVector@@QAE@XZ | home self ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHan
+stand-in 004a0220 -> 006bd870 ?ResetMusicEntriesOffsets@CMusicManager@@QAEXXZ | home self ?ResetMusicEntriesOffsets@CMusicManager_006bd870@@QAEXXZ
+stand-in 005bf654 -> 005d91f0 ?GetCategoryIdentifier@CTCInventoryItem@@QBEJXZ | home self ?GetInventoryCategory@CTCInventoryItem@@QBEJXZ
+stand-in 006301a0 -> 00630a10 ?_M_erase@?$CRbTree@$0A@@@QAEXPAUCRbTreeNode@@@Z | home self ?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSp
+stand-in 009ccdf0 -> 0099ed10 ?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ | home self ?GetAsLowerCase@CCharString@@QBE?AV1@XZ
+CALLTARGETS B_CALLERNAMES_1: 250 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,9 @@
+SAME	0x004AD650 new self (pickany) v 0x004A6E30 (pickany): ??_GCMessageEventManager@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004AD650 new self (pickany) v 0x004A9260 (pickany): ??_GCMessageEventManager@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004AD650 new self (pickany) v 0x004ADC40 (pickany): ??_GCMessageEventManager@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD3940 new self (pickany) v 0x00AC8360 (pickany): ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD3940 new self (pickany) v 0x00ACA830 (pickany): ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD3940 new self (pickany) v 0x00ACCBF0 (pickany): ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD3940 new self (pickany) v 0x00ACDB80 (pickany): ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z [comdat_cmp IDENTICAL]
+HEAD	0047d78b (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005bf654 (strong) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z

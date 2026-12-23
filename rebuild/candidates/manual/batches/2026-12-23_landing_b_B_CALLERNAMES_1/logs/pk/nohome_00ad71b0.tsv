@@ -1,0 +1,10 @@
+??$_Destroy@K@std@@YAXPAK@Z
+??$_Destroy@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@YAXPAU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@0@@Z
+??1?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAE@XZ
+??1?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@QAE@XZ
+??1CContractionReference@QuadricOptimiserInternals@@QAE@XZ
+??_G?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@QAEPAXI@Z
+?clear@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXXZ
+?clear@?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@I@Z

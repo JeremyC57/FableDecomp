@@ -186,17 +186,12 @@ class CCategory { public:
     bool AddItem(CThing& thing, bool silent, long price);   // 0x005BF5A4
 };
 }
-NInventory::CCategory* __fastcall FindCategory(NInventory::CCategory* first, NInventory::CCategory* last, long ident);   // 0x005C08D3
-long TmplSink_s7_1(const void* self, long seen);   // stand-in: the work FindCategory does (outside the bytes graded here)
-#pragma auto_inline(off)
-// Same-TU stand-in for the FindCategory instantiation (template bodies are compiled in the caller's TU): reads the const-reference
-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
-__declspec(noinline) NInventory::CCategory* __fastcall FindCategory(NInventory::CCategory* first, NInventory::CCategory* last, long ident)
-{
-    long r = TmplSink_s7_1(first, ident);   // the search over [first, last) for the category with this identifier
-    return r ? (NInventory::CCategory*)r : last;
+namespace NInventory {
+class CIsInventoryCategory { public: long Index; CIsInventoryCategory(long i) : Index(i) { } };   // FableWin.pdb predicate class
 }
-#pragma auto_inline(on)
+namespace std {
+template <class _InputIter, class _Predicate> _InputIter __fastcall find_if(_InputIter, _InputIter, _Predicate);   // 0x005C08D3
+}
 
 namespace NInventory {
 class CTCInventoryBase { public:
@@ -311,7 +306,7 @@ bool CTCInventoryBase::AddItemToInventory(CThing& item, bool silent, bool fromSh
         const CThing* constItem = &item;
         CTCInventoryItem* inventoryItem = 0;
         constItem->GetInterface(&inventoryItem, 0x1a);
-        CCategory* category = FindCategory(m_categoriesFirst, m_categoriesLast, inventoryItem->GetCategoryIdentifier());
+        CCategory* category = std::find_if(m_categoriesFirst, m_categoriesLast, CIsInventoryCategory(inventoryItem->GetCategoryIdentifier()));
         if (category->AddItem(item, silent, price)) {
             OnItemAdded(item.DefIndex, fromShop, noTutorials);
             return true;

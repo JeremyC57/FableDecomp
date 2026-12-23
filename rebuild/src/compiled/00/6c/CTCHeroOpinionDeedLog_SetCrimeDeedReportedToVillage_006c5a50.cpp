@@ -1,3 +1,4 @@
+// Leaf: ?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z
 // CTCHeroOpinionDeedLog::SetCrimeDeedReportedToVillage(long) -- marks the deed with this handle as reported to the village, if it is still logged
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C5A50, 44 bytes (+4 int3 padding).
 // Callees: map<long,COpinionDeed*>::find(const long&) @ 0x006C77E0 (STLport red-black tree, non-const; the const
@@ -21,41 +22,20 @@ class COpinionDeed { public:
     long          ExtraData;                  // +0x24
 };
 
-struct SOpinionDeedNode {                     // STLport _Rb_tree_node<pair<const long, COpinionDeed*>>
-    long              Color;                  // +0x00
-    SOpinionDeedNode* Parent;                 // +0x04
-    SOpinionDeedNode* Left;                   // +0x08
-    SOpinionDeedNode* Right;                  // +0x0C
-    long              Key;                    // +0x10
-    COpinionDeed*     Value;                  // +0x14
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CRIMES
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#include "engine/CTCHeroOpinionDeedLog.h"             // OpinionDeedMap +0x0C
 
-struct COpinionDeedIterator {
-    SOpinionDeedNode* m_pNode;
-    COpinionDeedIterator(SOpinionDeedNode* node) : m_pNode(node) {}
-    bool operator!=(const COpinionDeedIterator& other) const { return m_pNode != other.m_pNode; }
-    SOpinionDeedNode* operator->() const { return m_pNode; }
-};
-
-struct COpinionDeedMap {                      // retail map<long, COpinionDeed*>: header pointer, count, compare
-    SOpinionDeedNode* m_pHeader;              // +0x00
-    unsigned long     m_count;                // +0x04
-    unsigned char     m_compare[4];           // +0x08
-    COpinionDeedIterator find(const long& key);            // 0x006C77E0
-    COpinionDeedIterator end() { return COpinionDeedIterator(m_pHeader); }
-};
-
-struct CTCHeroOpinionDeedLog_Retail {
-    void*           __vftable;                // +0x00
-    unsigned char   _pad_0x04[0x8];           // +0x04 CTCBase
-    COpinionDeedMap OpinionDeedMap;           // +0x0C
-
-    void SetCrimeDeedReportedToVillage(long handle);
-};
-
-void CTCHeroOpinionDeedLog_Retail::SetCrimeDeedReportedToVillage(long handle)
+void CTCHeroOpinionDeedLog::SetCrimeDeedReportedToVillage(long handle)
 {
-    COpinionDeedIterator it = OpinionDeedMap.find(handle);
+    std::map<long, COpinionDeed*>::iterator it = OpinionDeedMap.find(handle);
     if (it != OpinionDeedMap.end())
-        it->Value->IsCrimeReportedToVillage = true;
+        it->second->IsCrimeReportedToVillage = true;
 }

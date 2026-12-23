@@ -1,5 +1,5 @@
 // NUISystem::CSpellContainer::Initialise() -- the state-component initialisation, then copy every child into the base-spell list and clear the pending spell
-// Leaf: Initialise
+// Leaf: ?Initialise@CSpellContainer@NUISystem@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount, Destroy->DeleteFunc, Item->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00545E60, 147 bytes (plain `ret`).
 // Callees: NUISystem::NUISystem::CChangingStateComponent::Initialise @ 0x0052C730 (landed), vector<CCountedPointer<CComponent>>::
@@ -12,46 +12,26 @@
 // placement copy (the counted-pointer copy constructor bumps the count) and `_M_finish += 1`; full -> _M_insert_overflow with
 // the empty __false_type temporary homed in the top byte of the `push ecx` word, fill 1, at end. ebp holds the zero for the
 // placement test and the two NewSpell stores.
-#include <stddef.h>
-inline void* operator new(size_t, void* where) { return where; }
-
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // _M_insert_overflow 0x005359D0 is called out of line
+#include <new>
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
-struct __false_type {
-    __false_type() {}
-};
-template <class T> class CCountedVector {         // STLport vector<CCountedPointer<T>> (12 bytes)
-public:
-    CCountedPointer<T>* _M_start;
-    CCountedPointer<T>* _M_finish;
-    CCountedPointer<T>* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    CCountedPointer<T>& operator[](unsigned long n) { return _M_start[n]; }
-    void _M_insert_overflow(CCountedPointer<T>* position, const CCountedPointer<T>& x, const __false_type&,
-                            unsigned long fillLength, bool atEnd);   // 0x005359D0
-    void push_back(const CCountedPointer<T>& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CCountedPointer<T>(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
 
+#include "engine/NUISystem_CComponent.h"
 namespace NUISystem {
 class CChangingStateComponent {
 public:
     virtual void v000();
     unsigned char _pad04[0xb0 - 4];
-    CCountedVector<CChangingStateComponent> Children;   // +0xb0
+    std::vector<CCountedPointer<CComponent> > Children;   // +0xb0
     unsigned char _padbc[0x15c - 0xbc];
 public:
     virtual void Initialise();   // 0x0052C730
 };
 class CSpellContainer : public CChangingStateComponent {
 public:
-    CCountedVector<CChangingStateComponent> BaseSpells;   // +0x15c
+    std::vector<CCountedPointer<CComponent> > BaseSpells;   // +0x15c
     CChangingStateComponent* NewSpellComponent;    // +0x168
     unsigned long            NewSpellIndex;        // +0x16c
     void Initialise();

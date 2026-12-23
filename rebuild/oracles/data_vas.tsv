@@ -5272,7 +5272,7 @@ va	section	kind	evidence
 0x013B8A84	.data	bound	?g_NoThingsUpdated_013b8a84@@3JA (witness 0051fcc0)
 0x013B8A88	.data	bound	?HeroSwapInProgress@NThingManager@@3_NA (witness 00521cf0)
 0x013B8A8C	.data	bound	?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@std@@V?$allocator@U?$pair@$$CB_K_K@std@@@2@@std@@A (witness 0121a670)
-0x013B8A98	.data	bound	?g_frontEndNodeList@@3UCNodeList@@A (witness 0047e07f)
+0x013B8A98	.data	bound	?g_BoastList@@3PAUSListNode@@A (witness 0056be00)
 0x013B8AA0	.data	bound	?GLastInputTime@CMenuEntry@NUISystem@@1NA (witness 0053d720)
 0x013B8AA8	.data	bound	?GForceProcessing@CMenuEntry@NUISystem@@1_NA (witness 0041e6d3)
 0x013B8AAC	.data	bound	?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (witness 0041da2d)

@@ -1,4 +1,5 @@
 // CBankFile::FindIndexByFilename(const CCharString&, long) -- find a normalized basename, optionally restricting its entry type.
+// Leaf: ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z
 // Plan phase 5 (2026-11-05), CArray wave: the local CArray stand-in replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>). Also: the local CArray's pointer members First/Last are the header CArray's (public STLport vector<T>) begin() / end() (STLport vector start +0 / finish +4).
 // Retail: 0x009CCDF0, 242 bytes. Leaf: FindIndexByFilename
 // CBankFile.h donor arrays/maps are 16 bytes versus retail12. RuntimeData+20,
@@ -8,6 +9,11 @@
 // ToLower0099ED10, destructor0099EAE0, upper_bound009D2B50, lower_bound0042AD34,
 // packed lookup00A629F0. Node color/parent/left/right/key/value at0/4/8/c/10/14.
 #ifndef FABLE_WIDE_STRING_HOST_TYPES
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_MULTIMAP_EQUAL_RANGE
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #include "fable_string.h"
 #endif
 struct CCharStringLowerView { void* PStringData; CCharString ToLower() const; }; //0099ED10
@@ -15,11 +21,6 @@ inline CCharString ToLower(const CCharString& s) { return reinterpret_cast<const
 struct CFilenameNode {
     long Color; CFilenameNode* Parent; CFilenameNode* Left; CFilenameNode* Right;
     CCharString Key; unsigned long Value;
-};
-struct CFilenameMap {
-    CFilenameNode* Head; unsigned long Count; unsigned char Compare;
-    CFilenameNode* UpperBound(const CCharString&); //009D2B50
-    CFilenameNode* LowerBound(const CCharString&); //0042AD34
 };
 inline CFilenameNode* NextFilenameNode(CFilenameNode* p) {
     if (p->Right) { p=p->Right; while(p->Left) p=p->Left; }
@@ -38,7 +39,7 @@ class CBankFile { public:
     CArray<CRuntimeData> RuntimeData; CArray<void*> UpdateData;
     CPackedUIntArray PackedDataOffset,PackedDataSize,PackedDataType,PackedValid;
     unsigned char _otherBankState[0x4c];
-    CFilenameMap FilenameIndices;
+    std::multimap<CCharString,unsigned long> FilenameIndices;
     private: CCharString ConvertPathToFilename(const CCharString&) const; public: //009CBE10
     unsigned long GetDataType(unsigned long i) const { if(PackedDataType.Size) return PackedDataType[i-1];return RuntimeData.begin()[i].DataType; }
     unsigned long FindIndexByFilename(const CCharString&,long);
@@ -46,8 +47,10 @@ class CBankFile { public:
 unsigned long CBankFile::FindIndexByFilename(const CCharString& path,long type)
 {
     CCharString name=reinterpret_cast<const CCharStringLowerView&>(static_cast<const CCharString&>(ConvertPathToFilename(path))).ToLower();
-    CFilenameNode* end=FilenameIndices.UpperBound(name);
-    CFilenameNode* p=FilenameIndices.LowerBound(name);
+    typedef std::multimap<CCharString,unsigned long>::const_iterator CIndexIterator;
+    std::pair<CIndexIterator,CIndexIterator> range=FilenameIndices.equal_range(name);
+    CFilenameNode* end=(CFilenameNode*)range.second._M_node;
+    CFilenameNode* p=(CFilenameNode*)range.first._M_node;
     for(;p!=end;p=NextFilenameNode(p)) {
         unsigned long index=p->Value;
         if(type==-1 || GetDataType(index)==(unsigned long)type) return index;

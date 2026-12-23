@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 30160 landed candidate objects
+orphan check: preprocessor cache 30656 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30159 hits (497 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$__copy_backward_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward_ptrs@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMessageEventManager@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z: 4 landed objects define or reference it, 4 not cleared
+  ?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@UBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardCopyBackward_005939c7@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardCopyBackward_00593ebb@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared

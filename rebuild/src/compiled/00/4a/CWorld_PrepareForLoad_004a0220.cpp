@@ -26,6 +26,8 @@
 // NF48 (round 7): std::vector is STLport 4.6.2's from the shared stlport/fable_containers.h (was a local namespace-std vector model);
 // FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE keeps vector<CEnginePrimitiveHandle>::erase(iterator, iterator) 0x00440D70 out of line.
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "stlport/fable_containers.h"
 enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
 class CCPPointerInfo { public:
@@ -101,12 +103,10 @@ class CMainGameComponent { public:
     unsigned char   _pad00[0x28];
     CDisplayEngine* PDisplayEngine;                     // +0x28
 };
-struct CMessageList {
-    void clear();                                       // 0x004A9CF0
-};
+class CMessageEvent;
 class CMessageEventManager { public:
     void*        _vptr;
-    CMessageList Messages;                              // +0x04
+    std::list<CMessageEvent> Messages;                  // +0x04 (clear 0x004A9CF0)
 };
 class CEnginePrimitiveHandle;
 

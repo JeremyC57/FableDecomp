@@ -1,0 +1,9 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	2ea325817ef98300cee7afda62acf5670e9cc4d1	2ea325817ef98300cee7afda62acf5670e9cc4d1	same
+relocs	3	3	same
+  reloc	+a	type 20	?clear@?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAEXXZ
+  reloc	+16	type 20	_free
+  reloc	+26	type 20	??3@YAXPAX@Z
+IDENTICAL

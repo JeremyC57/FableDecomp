@@ -1,6 +1,6 @@
 // CTCHeroOpinionDeedLog::RemoveCrimeFromVillage(long handle) -- when the crime village is alive, has its village component and is not flagged, withdraw the crime from the village and clear the logged deed's reported flag
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- HasTC + the ternary GetTC model (landed 0x00584157 idiom) instead of the GetInterface out-pointer: the component loads straight into ecx
-// Leaf: RemoveCrimeFromVillage
+// Leaf: ?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C5F80, length 128 bytes (+16 int3 padding), `ret 4`.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020
@@ -31,25 +31,9 @@ class COpinionDeed { public:
     unsigned char _pad00[0x22];
     bool          ReportedToVillage;            // +0x22
 };
-struct SDeedNode {
-    long       _M_color;
-    SDeedNode* _M_parent;
-    SDeedNode* _M_left;
-    SDeedNode* _M_right;
-    long          first;                        // +0x10
-    COpinionDeed* second;                       // +0x14
-};
-struct CDeedMapIterator {                       // STLport _Rb_tree_iterator (returned by hidden pointer)
-    SDeedNode* _M_node;
-    CDeedMapIterator(SDeedNode* n) : _M_node(n) {}
-    SDeedNode* operator->() const { return _M_node; }
-};
-struct COpinionDeedMap {                        // STLport map<long, COpinionDeed*> (12 bytes)
-    SDeedNode*   _M_header;
-    unsigned int _M_node_count;
-    long         _M_key_compare;
-    CDeedMapIterator find(const long& key);     // 0x006C77E0
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE
+#include "stlport/fable_map.h"
 class CTCBaseRoot {
 public:
     virtual ~CTCBaseRoot();
@@ -59,7 +43,7 @@ public:
 };
 class CTCHeroOpinionDeedLog : public CTCBaseRoot {
 public:
-    COpinionDeedMap OpinionDeedMap;             // +0x0c
+    std::map<long, COpinionDeed*> OpinionDeedMap;             // +0x0c
     void*           OpinionDeedsSearchingForWitnesses;   // +0x18
     long            NextHandle;                 // +0x1c
     CIntelligentPointer<CThing> VillageForCrimes;        // +0x20
@@ -74,8 +58,8 @@ void CTCHeroOpinionDeedLog::RemoveCrimeFromVillage(long handle)
             CTCVillage* village = ((CTCVillage*)&villageThing->GetTC(TCI_VILLAGE));
             if (!village->CrimeReportedFlag) {
                 village->RemoveCrime(handle);
-                CDeedMapIterator it = OpinionDeedMap.find(handle);
-                if (it._M_node != OpinionDeedMap._M_header)
+                std::map<long, COpinionDeed*>::iterator it = OpinionDeedMap.find(handle);
+                if (it != OpinionDeedMap.end())
                     it->second->ReportedToVillage = false;
             }
         }

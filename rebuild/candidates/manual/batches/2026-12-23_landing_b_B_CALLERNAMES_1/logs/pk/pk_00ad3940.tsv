@@ -1,0 +1,5 @@
+# leaf ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@1@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAE@ABU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@_N@2@ABK@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?IndexListAddIndexAddress@QuadricOptimiserInternals@@YAP8CIndexList@1@AEXK@ZXZ

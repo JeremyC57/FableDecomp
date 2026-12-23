@@ -1,5 +1,5 @@
 // CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing(set<CCharString>& entries) const -- clear the entries, then list the text entries of the debug narrator when one is set, else of the hero's current target's text bank (retrying with the "_1_5" suffix when the plain bank name yields nothing)
-// Leaf: DebugGetAllTextEntriesForTargetedThing
+// Leaf: ?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@UBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008A0CB0, 454 bytes, `ret 4`.
@@ -15,60 +15,19 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013B86F8 GDebugPlaySpeechForNarratorName (global; initializer 0x0121A070), was g_DebugNarrator.
 #include "fable_compiler.h"
-#include <string.h>
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-    bool operator==(const char* text) const;            // 0x004115A0
-};
-class CCharStringData { public: CBasicString<char> Data; long NoRefs; };
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    ~CCharString();                                      // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-    bool operator!=(const char* text) const;             // 0x0099E960
-};
-CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
-struct _Rb_tree_node_base {
-    char                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-struct CStringSet {                                      // STLport set<CCharString> (retail 12 bytes)
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    long                _M_compare;
-    void _M_erase(_Rb_tree_node_base* x);                // 0x004CF810
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-};
-struct CTextDataBank {
-    void GetAllTextEntriesForNarrator(const CCharString& narrator, CStringSet& entries, long language);   // 0x009C8990
-};
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_NGAMETEXT_GETALLTEXTENTRIES_DECL
+#include "engine/NGameText_CDataBank.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCTALK_GETDIALOGUEVOICE_DECL_PASS33
+#include "engine/CTCTalk.h"                                 // GetDialogueVoice 0x004FAEE0, declared only
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
@@ -97,7 +56,6 @@ struct CTCTargeting {
     virtual void v032();
     virtual CThing* GetTarget() const;   // slot 33 (+0x84)
 };
-struct CTCText { CCharString GetBankHandle() const; };  // 0x004FAEE0
 class CPlayer { public: const CThingPlayerCreature* PeekPControlledCreature() const; };      // 0x00487DD0
 // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
@@ -111,7 +69,7 @@ public:
     static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
 private: public:
     unsigned char   Data[0x14];
-    CTextDataBank*  TextBank;                            // +0x14
+    NGameText::CDataBank*  TextBank;                            // +0x14
     unsigned char   Data2[4];
     CPlayerManager* PlayerManager;                       // +0x1c
     const CPlayerManager& PeekPlayerManager() const { return *PlayerManager; }   // FableWin.pdb ?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
@@ -127,10 +85,10 @@ template <class T, long TYPE> FABLE_FORCEINLINE T* GetComponent(const CThing* th
 }
 class CGameScriptInterface { public:
     virtual void v000();
-    void DebugGetAllTextEntriesForTargetedThing(CStringSet& entries) const;
+    virtual void DebugGetAllTextEntriesForTargetedThing(std::set<unsigned long>& entries) const;   // Ego_r / FableWin UBE
 };
 
-void CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing(CStringSet& entries) const
+void CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing(std::set<unsigned long>& entries) const
 {
     entries.clear();
     const CThing* hero;
@@ -139,12 +97,12 @@ void CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing(CStringSet& en
         && !(hero->LifeFlags & 1) && (hero->UsingComponents[0] & 0x100)
         && (target = GetComponent<CTCTargeting, 8>(hero)->GetTarget()) != 0 && (target->ThingTypeFlags & 0x10)) {
         if (target->UsingComponents[0] & 0x8000) {
-            CTCText* text = GetComponent<CTCText, 0xf>(target);
-            if (text->GetBankHandle() != "") {
-                CTextDataBank* bank = CMainGameComponent::Get()->TextBank;
-                bank->GetAllTextEntriesForNarrator(text->GetBankHandle(), entries, g_TextLanguage);
-                if (entries._M_node_count == 0)
-                    bank->GetAllTextEntriesForNarrator(text->GetBankHandle() + "_1_5", entries, g_TextLanguage);
+            CTCTalk* text = GetComponent<CTCTalk, 0xf>(target);
+            if (text->GetDialogueVoice() != "") {
+                NGameText::CDataBank* bank = CMainGameComponent::Get()->TextBank;
+                bank->GetAllTextEntriesForNarrator(text->GetDialogueVoice(), entries, g_TextLanguage);
+                if (entries.empty())
+                    bank->GetAllTextEntriesForNarrator(text->GetDialogueVoice() + "_1_5", entries, g_TextLanguage);
             }
         }
     } else {

@@ -1,5 +1,5 @@
 // NUISystem::CUIDef::~CUIDef() -- destroy the UI def's members in reverse order (shape children, swapping times/states, movie name, action order, the two action maps, the four child/separation vectors, the sprite map, the text value, the state vector), then the inlined def bases free the SubDefInfoMap buffer and tail-call ~CResource
-// Leaf: ??1CUIDef
+// Leaf: ??1CUIDef@NUISystem@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006301A0, length 432 bytes (428 + int3 padding), tail `jmp`, no EH frame.
 // Label correction: the catalog's "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated; the body stores
 //   vtable 0x01259F8C, which rtti-vtables.tsv names NUISystem::CUIDef, and frees exactly the PDB CUIDef containers.
@@ -21,6 +21,9 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 // (nf44 entry 55). CWideString / CCharString come from the shared fable_string.h (the local CWideString stand-in is gone). The other
 // containers, CResource / CDefPointeeBase and the CUIDef layout stay the row's pre-existing local models (NF50 NOTES).
 #include "fable_string.h"
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26   // clear 0x00430046, ~_Rb_tree 0x004301F3, _M_erase 0x0042FE07 as in the landed constructors
 #include "stlport/fable_map.h"
 
 class CResource { public:                                    // engine/CResource.h: the 0x1c-byte root
@@ -108,7 +111,7 @@ class CUIDef : public CParentDefClassBase { public:                       // vta
     CRetailVector<unsigned long> NonScrollingChildren;      // +0x94
     unsigned char              _padA0[0x1a8 - 0xa0];        // MeshType .. Redefiner
     std::map<unsigned long, CCharString> ActionMap;         // +0x1a8 (stlport/fable_map.h)
-    CRbTree<2>                 ActionMapAliases;            // +0x1b4 map<unsigned long, unsigned long>
+    std::map<unsigned long, unsigned long> ActionMapAliases;            // +0x1b4 map<unsigned long, unsigned long>
     CRetailVector<unsigned long> ActionOrder;               // +0x1c0
     unsigned char              _pad1cc[0x1d8 - 0x1cc];      // edit-box settings
     CWideString                MovieFilename;               // +0x1d8

@@ -1,0 +1,8 @@
+??$GetInterface@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@J@Z
+??$GetInterface@VCTCInventoryItem@@@CThing@@QBE_NPAPAVCTCInventoryItem@@J@Z
+??0?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?AddRef@CDefPointeeBase@@QAEXXZ
+?Release@CDefPointeeBase@@QAEXXZ

@@ -1,0 +1,8 @@
+# leaf ??_GCMessageEventManager@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCMessageEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCMessageEvent@@@std@@@std@@QAEXPAU?$_List_node@VCMessageEvent@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCMessageEvent@@@std@@U12@V?$allocator@U?$_List_node@VCMessageEvent@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	004ab610	b,c	pickany	25	25	n	n	??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+EQ	EQ	004ac250	b,c	pickany	25	25	n	n	??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CMessageEventManager@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?DeleteMessageEventManager@@YAXPAVCMessageEventManager@@@Z

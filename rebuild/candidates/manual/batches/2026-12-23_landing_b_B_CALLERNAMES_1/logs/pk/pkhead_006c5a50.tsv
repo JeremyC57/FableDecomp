@@ -1,0 +1,5 @@
+# leaf ?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog_Retail@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0COpinionDeedIterator@@QAE@PAUSOpinionDeedNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9COpinionDeedIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCOpinionDeedIterator@@QBEPAUSOpinionDeedNode@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@COpinionDeedMap@@QAE?AUCOpinionDeedIterator@@XZ

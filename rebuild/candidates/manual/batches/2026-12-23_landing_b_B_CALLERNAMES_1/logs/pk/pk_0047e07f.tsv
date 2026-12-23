@@ -1,0 +1,24 @@
+# leaf ??1CTCInGameMenu@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPODVector@VCDateAndTime@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPODVector@PAVCComponent@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CPODVector@PAVCComponent@NUISystem@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPODVector@J@@QAE@XZ
+EQ	EQ	00484ff9	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCWideString@@_N@std@@QAE@XZ
+EQ	EQ	0048548b	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CPODVector@PAVCComponent@NUISystem@@@@QAEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@?$CPODVector@PAVCComponent@NUISystem@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$pair@$$CBVCWideString@@_N@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBVCWideString@@_N@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@U?$pair@$$CBVCWideString@@_N@std@@@std@@YAXPAU?$pair@$$CBVCWideString@@_N@0@@Z
+EQ	EQ	004857e0	a2,b,c	pickany	53	53	n	y	?_M_erase@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@@Z
+EQ	EQ	00485aef	a2,b,c	pickany	41	41	n	y	?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAEXXZ
+EQ	EQ	00485e45	a,b	pickany	23	23	y	y	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCTCInGameMenu@@UAEPAXI@Z
