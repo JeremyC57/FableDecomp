@@ -1,0 +1,16 @@
+symbol	address	reason
+??0CSalSwReverb@@QAE@XZ	00c54090	the function itself; the other addresses are its EH unwind funclet rows
+??0CSalSwReverb@@QAE@XZ	01216100	EH unwind funclet row that only includes the source of 0x00C54090: its self is the name of the function it is graded in, as at HEAD (??0CAIStateGroupBase_00c54090@@QAE@XZ); it makes no binding at its own address
+??1CSalSwReverb@@UAE@XZ	00c54110	the function itself; the other addresses are its EH unwind funclet rows
+??1CSalSwReverb@@UAE@XZ	01216120	EH unwind funclet row that only includes the source of 0x00C54110: its self is the name of the function it is graded in, as at HEAD (??1CScriptDefinitionManager_00c54110@@QAE@XZ); it makes no binding at its own address
+?Initialize@CSalSwReverb@@AAE_NXZ	00c54510	the function itself; the other addresses are its EH unwind funclet rows
+?Initialize@CSalSwReverb@@AAE_NXZ	01216140	EH unwind funclet row that only includes the source of 0x00C54510: its self is the name of the function it is graded in, as at HEAD (?Initialise@CDecodedStream@@QAE_NXZ); it makes no binding at its own address
+?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	00c55f00	the function itself; the other addresses are its EH unwind funclet rows
+?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	01216230	EH unwind funclet row that only includes the source of 0x00C55F00: its self is the name of the function it is graded in, as at HEAD (?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ); it makes no binding at its own address
+??1CFloatReverbEngine@@QAE@XZ	00c6ae90	the function itself; the other addresses are its EH unwind funclet rows
+??1CFloatReverbEngine@@QAE@XZ	012166e0	EH unwind funclet row that only includes the source of 0x00C6AE90: its self is the name of the function it is graded in, as at HEAD (??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ); it makes no binding at its own address
+??1CFloatReverbEngine@@QAE@XZ	012166ee	EH unwind funclet row that only includes the source of 0x00C6AE90: its self is the name of the function it is graded in, as at HEAD (??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ); it makes no binding at its own address
+??0CFloatReverbEngine@@QAE@XZ	00c6afc0	the function itself; the other addresses are its EH unwind funclet rows
+??0CFloatReverbEngine@@QAE@XZ	01216710	EH unwind funclet row that only includes the source of 0x00C6AFC0: its self is the name of the function it is graded in, as at HEAD (??0CSoundOutput00c6afc0@@QAE@XZ); it makes no binding at its own address
+??1CSalOpenALReverb@@UAE@XZ	00c71cf0	the function itself; the other addresses are its EH unwind funclet rows
+??1CSalOpenALReverb@@UAE@XZ	01216730	EH unwind funclet row that only includes the source of 0x00C71CF0: its self is the name of the function it is graded in, as at HEAD (??1CAudioContextEAX@@QAE@XZ); it makes no binding at its own address

@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+005482d0	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??_7CMovie@NUISystem@@6BCComponentInterface@1@@	??_7CMovie@NUISystem@@6BCUIInterface@1@@
+005482d0	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	??_7CMovie@NUISystem@@6BCObserver@1@@
+005482d0	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	??_7CMovie@NUISystem@@6BCActionParam@1@@
+00548530	??_ECMovie@NUISystem@@W3AEPAXI@Z	??_ECMovie@NUISystem@@W3AEPAXI@Z
+00548540	??_ECMovie@NUISystem@@WBI@AEPAXI@Z	??_ECMovie@NUISystem@@WBI@AEPAXI@Z

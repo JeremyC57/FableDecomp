@@ -1,0 +1,114 @@
+diff --git a/rebuild/include/engine/CSymbolMap.h b/rebuild/include/engine/CSymbolMap.h
+index 9fd70b905b..ff95185bab 100644
+--- a/rebuild/include/engine/CSymbolMap.h
++++ b/rebuild/include/engine/CSymbolMap.h
+@@ -133,4 +133,21 @@ protected:
+     bool CheckForDuplicateSymbols;
+ };
+ FABLE_STATIC_ASSERT_AT(72, sizeof(CSymbolMap)==0x24);
++#ifdef FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
++// Per-TU opt-in (rows 0x009E5170, its home, and 0x006FA4E0 NAnimationEvents::CManager::Load, which matches only when the compiler sees this
++// body): FindSymbol as an inline member that stays out of line, so that every object emits the same pick-any copy. Needs
++// FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL, _SLONGMAP and the comparator opt-ins of the row 0x009E6910 (LowerBound).
++#ifdef _MSC_VER
++__declspec(noinline)
++#endif
++inline bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
++{
++    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
++    if (it != SLONGMap.end()) {
++        value = it->second.Val;
++        return true;
++    }
++    return false;
++}
++#endif
+ #endif
+diff --git a/rebuild/src/compiled/00/49/CSubtitleRenderer_GetGraphicFromEmbeddedTag_00490be0.cpp b/rebuild/src/compiled/00/49/CSubtitleRenderer_GetGraphicFromEmbeddedTag_00490be0.cpp
+index e0c384a0bf..0a8bb13bf5 100644
+--- a/rebuild/src/compiled/00/49/CSubtitleRenderer_GetGraphicFromEmbeddedTag_00490be0.cpp
++++ b/rebuild/src/compiled/00/49/CSubtitleRenderer_GetGraphicFromEmbeddedTag_00490be0.cpp
+@@ -26,8 +26,8 @@
+ #define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
+ #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
+ #define FABLE_RETAIL_CCHARSTRING_GETASUPPERCASE
+-#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+ #define FABLE_RETAIL_CPLAYERGUIDEF_SCRIPTSPRITES
+ #define FABLE_RETAIL_CSUBTITLERENDERER_GRAPHICTAG
+ #define FABLE_RETAIL_CPLAYERGUI
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
+index 4a44868ec7..837c14ed93 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
+@@ -7,6 +7,7 @@
+ #define FABLE_RETAIL_CSYMBOLMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
+ #define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+ #define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+@@ -32,23 +33,6 @@ extern bool GUseCompiledAnimationEvents;
+ extern bool GAllowDataGeneration;
+ namespace NBankFileManager { CWideString FABLE_FASTCALL GetHeaderDir(); }
+ 
+-// Inline-budget: the retail loader calls the separately emitted CSymbolMap::FindSymbol.
+-#ifdef _MSC_VER
+-#pragma auto_inline(off)
+-#endif
+-bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
+-{
+-    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
+-    if (it != SLONGMap.end()) {
+-        value = it->second.Val;
+-        return true;
+-    }
+-    return false;
+-}
+-#ifdef _MSC_VER
+-#pragma auto_inline(on)
+-#endif
+-
+ bool NAnimationEvents::CManager::Load(const CWideString& animation_events_save_path)
+ {
+     if (GUseCompiledAnimationEvents) {
+diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_FindSymbol_009e5170.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_FindSymbol_009e5170.cpp
+index a319896f4d..2d7f52036a 100644
+--- a/rebuild/src/compiled/00/9e/CSymbolMap_FindSymbol_009e5170.cpp
++++ b/rebuild/src/compiled/00/9e/CSymbolMap_FindSymbol_009e5170.cpp
+@@ -1,8 +1,8 @@
+ // CSymbolMap::FindSymbol(const CCharString& name, long& value) -- look the name up in the SLONGMap vector map (lower bound, then reject when the key sorts before the found entry); on a hit store the symbol's value and return true
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E5170, length 76 bytes. PDB: ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z.
+ // Label correction: the catalog's "SymbolMap_Lookup" is CSymbolMap::FindSymbol(name, value&) (`ret 8`, bool in al).
+-// Callees: CVectorMap<CCharString,CSymbolInfo,CCompareString>::LowerBound @ 0x009E6910 (landed), CCharString::operator<
+-//   @ 0x009E6530 (`key < entry.first`).
++// Callees: CVectorMap<CCharString,CSymbolInfo,CCompareString>::LowerBound @ 0x009E6910 (landed), CCharString::FastCompare
++//   @ 0x009E6530 (`key.FastCompare(entry.first)`).
+ // Model: the landed sibling GetSymbolSLONG (0x009E5120, landed as "CSymbolMap::Lookup"): PDB CSymbolMap {_padding_ +0,
+ //   SLONGMap +4}, CSymbolInfo {GroupName, EntryName, Val}, the retail 12-byte vector under the vector map.
+ // Shape: the inline map Find reads end() once after LowerBound and keeps it as the default result; the caller re-reads
+@@ -17,18 +17,14 @@
+ #define FABLE_RETAIL_CSYMBOLMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
+ #define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+ #define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+ #define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+ #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
+ #include "fable_string.h"
+ #include "engine/CSymbolMap.h"
+-bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
+-{
+-    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
+-    if (it != SLONGMap.end()) {
+-        value = it->second.Val;
+-        return true;
+-    }
+-    return false;
++namespace {
++// Not retail code: taking the address makes the compiler emit the inline member; nothing calls this function.
++bool (CSymbolMap::*EmitFindSymbol())(const CCharString&, long&) const { return &CSymbolMap::FindSymbol; }
+ }

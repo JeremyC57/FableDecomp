@@ -1,0 +1,7 @@
+owner	old	new	target
+005482d0	??_7CMovie@NUISystem@@6BCComponentInterface@1@@	??_7CMovie@NUISystem@@6BCUIInterface@1@@	0124881c
+005482d0	??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	??_7CMovie@NUISystem@@6BCObserver@1@@	012487f4
+005482d0	??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	??_7CMovie@NUISystem@@6BCActionParam@1@@	012487ec
+00548520	?IsPlaying@CMovieRecoveredTail@@QBE_NXZ	?IsPlaying@CMovie@NUISystem@@UAE_NXZ	00548520
+00548530	??_ECMovie@NUISystem@@W3AEPAXI@Z	??_ECMovie@NUISystem@@W3AEPAXI@Z	00548530
+00548540	??_ECMovie@NUISystem@@WBI@AEPAXI@Z	??_ECMovie@NUISystem@@WBI@AEPAXI@Z	00548540

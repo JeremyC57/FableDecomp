@@ -1,0 +1,2 @@
+start	length	name	evidence
+00c69840	37	CFloatReverbConstants::CFloatReverbConstants	B_SALREVERB_1: GameCODA SDK 2.10 symbol with the same 37 bytes; starts at a 16-byte boundary after the padding of 0x00C69800 and ends with ret before the padding in front of 0x00C69870

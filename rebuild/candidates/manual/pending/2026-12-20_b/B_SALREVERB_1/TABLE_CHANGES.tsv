@@ -1,0 +1,67 @@
+action	symbol	target	witness	note
+delete	??0CAudioContextBase@@QAE@XZ	00c6ad70	00c54090	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54090,00c71710,01216100)
+delete	??0CAudioContextEAX@@QAE@XZ	00c71710	00c55f00	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c55f00,00c71710,01216230)
+delete	??0CHLRvbParams@@QAE@XZ	00c6adb0	00c6b050	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6b050)
+delete	??0CSoundOutput00c6afc0@@QAE@XZ	00c6afc0	00c54090	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54090,00c6afc0,01216100,01216710)
+delete	??0CSoundRecord00c77770@@QAE@XZ	00c77770	00c6afc0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6afc0,01216710)
+delete	??1CAIStateGroupMember_00c54110@@QAE@XZ	00c6ae90	00c54110	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54110,01216120)
+delete	??1CAIStateGroupRoot_00c54110@@QAE@XZ	00c6ac50	00c54110	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54110,01216120)
+delete	??1CAudioContextBase_00c71cf0@@QAE@XZ	00c6ac50	00c71cf0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c71cf0,01216730)
+delete	??1CTimerList_00c6ae90@@QAE@XZ	00c6a780	00c6ae90	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ae90,012166e0,012166ee)
+delete	??_7CAIStateGroupBase_00c54090@@6B@	012b89c8	00c54090	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54090,01216100)
+delete	??_7CAudioContextEAX@@6B@	012bedf4	00c71cf0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c71710,00c71cf0,01216730)
+delete	??_7CScriptDefinitionManager_00c54110@@6B@	012b89c8	00c54110	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54110,01216120)
+delete	??_7CTimerSlot_00c6ae90@@6B@	012b89c4	00c6ae90	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ae90,012166e0,012166ee)
+delete	??_7T@@6B@	012b5868	00c6ac20	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ac20,00c6ac50)
+delete	?CLandscapeBackgroundPatch_dtor_00c6ac20@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6ac20	00c6ac30	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ac30)
+delete	?CLandscapeBackgroundPatch_dtor_00c6ac50@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6ac50	00c6ad90	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ad90)
+delete	?CLandscapeBackgroundPatch_dtor_00c71cf0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c71cf0	00c71cd0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c71cd0)
+delete	?CSimpleMemoryPool_vtbl@@3QAXA	012b95c4	00c6ad70	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ad70)
+delete	?Clear@CTimerList_00c6ae90@@QAEXXZ	00c6a3d0	00c6ae90	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c6ae90,012166e0,012166ee)
+delete	?Dtor_00c54110@T@@QAEXXZ	00c54110	00c54780	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54780)
+delete	?Initialise@CDecodedStream@@QAE_NXZ	00c54510	00c547a0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54510,00c547a0,01216140)
+delete	?ReturnTrue_00c54100@T@@QAE_NXZ	00c54100	00c54100	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54100)
+delete	?SetPosition@C3DSoundSource@@QAEXABVC3DVector@@@Z	00c53d50	00c54190	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c53d50,00c54190)
+delete	?SetVelocity@C3DSoundSource@@QAEXABVC3DVector@@@Z	00c53e40	00c54190	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c53e40,00c54190)
+delete	?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	00c6af50	00c546e0	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c546e0,00c6af50)
+delete	?g_defaultSourceProperties_012b89f8@@3USSourceProperties@@B	012b89f8	00c54510	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54510,01216140)
+delete	@FableSub_c54170@4	00c6a3d0	00c54170	respell_batch B_SALREVERB_1: every binder of this spelling is respelt (00c54170)
+add	??0CHLRvbParams@@QAE@XZ	00c53400	00c53400	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c53400
+add	?SetReflectionsPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z	00c53d50	00c53d50	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c53d50
+add	?SetReverbPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z	00c53e40	00c53e40	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c53e40
+add	??0CSalBaseReverb@@QAE@XZ	00c6ad70	00c54090	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54090
+add	??0CFloatReverbEngine@@QAE@XZ	00c6afc0	00c54090	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54090
+add	??_7CSalSwReverb@@6B@	012b89c8	00c54090	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54090
+add	__ehhandler$??0CSalSwReverb@@QAE@XZ	01216108	00c54090	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54090
+add	?IsSoftware@CSalSwReverb@@UBE_NXZ	00c54100	00c54100	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54100
+add	??1CSalSwReverb@@UAE@XZ	00c54110	00c54110	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54110
+add	??1CSalBaseReverb@@UAE@XZ	00c6ac50	00c54110	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54110
+add	??1CFloatReverbEngine@@QAE@XZ	00c6ae90	00c54110	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54110
+add	__ehhandler$??1CSalSwReverb@@UAE@XZ	01216128	00c54110	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54110
+add	?Release@CSalSwReverb@@UAEXXZ	00c54170	00c54170	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54170
+add	?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z	00c54190	00c54190	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54190
+add	?Initialize@CSalSwReverb@@AAE_NXZ	00c54510	00c54510	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54510
+add	?g_defaultSourceProperties_012b89f8@@3U_CENVIRONMENT@@B	012b89f8	00c54510	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54510
+add	__ehhandler$?Initialize@CSalSwReverb@@AAE_NXZ	01216148	00c54510	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54510
+add	?Process@CSalSwReverb@@UAEXXZ	00c546e0	00c546e0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c546e0
+add	?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z	00c6af50	00c546e0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c546e0
+add	??_GCSalSwReverb@@UAEPAXI@Z	00c54780	00c54780	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c54780
+add	?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z	00c547a0	00c547a0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c547a0
+add	??0CSalOpenALReverb@@QAE@XZ	00c71710	00c55f00	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c55f00
+add	?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z	00c6abf0	00c6abf0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6abf0
+add	??1CSalReverb@@UAE@XZ	00c6ac20	00c6ac20	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6ac20
+add	??_GCSalReverb@@UAEPAXI@Z	00c6ac30	00c6ac30	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6ac30
+add	??_7CSalBaseReverb@@6B@	012b95c4	00c6ad70	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6ad70
+add	??_GCSalBaseReverb@@UAEPAXI@Z	00c6ad90	00c6ad90	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6ad90
+add	?SetDefaults@CHLRvbParams@@QAEXXZ	00c6adb0	00c6adb0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6adb0
+add	__ehhandler$??1CFloatReverbEngine@@QAE@XZ	012166fc	00c6ae90	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6ae90
+add	??0CFloatReverbParameterTranslator@@QAE@XZ	00c77770	00c6afc0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6afc0
+add	__ehhandler$??0CFloatReverbEngine@@QAE@XZ	0121671e	00c6afc0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c6afc0
+add	??_7CSalOpenALReverb@@6B@	012bedf4	00c71710	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71710
+add	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z	00c71730	00c71730	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71730
+add	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z	00c71750	00c71750	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71750
+add	?Release@CSalOpenALReverb@@UAEXXZ	00c71820	00c71820	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71820
+add	??_GCSalOpenALReverb@@UAEPAXI@Z	00c71cd0	00c71cd0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71cd0
+add	??1CSalOpenALReverb@@UAE@XZ	00c71cf0	00c71cd0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71cd0
+add	__ehhandler$??1CSalOpenALReverb@@UAE@XZ	01216738	00c71cf0	respell_batch B_SALREVERB_1: the PDB spelling, bound by 00c71cf0
+add	??3CCodaObjectBase@@SAXPAX@Z	00c33100	01216230	respell_batch B_SALREVERB_1: the PDB spelling, bound by 01216230

@@ -3537,3 +3537,19 @@ Four STLport tree destructors, the fire effect map and its set (0x004E0A05 famil
 ## 2026-12-23 B: B_STRONG_31B handed over (20 rows)
 
 Two Option S units: 0x005BF77D with 0x005BF03C 0x005BF2C6 0x005BF482, and 0x00C196A0 with 0x00C19680; eight callers bind the real spelling, PlayEvent (0x00C133D0) and PlaySoundList use CNamedEntry. New header libpk/CObjectMap.h, two add-only opt-ins in stlport/fable_containers.h, libpk/CSoundEventManager.h on the text of 22db5046ea. No home change. Gated at a58c279725; reviewed by B: 146 call targets, 0 wrong. 0x00C196A0 still has local CItemDispatcher and CNamedSet; the cure is tried and follows in B_SUBEVENT_1.
+
+## 2026-12-23 B: B_FINDSYMBOL_1 handed over (3 rows)
+
+CSymbolMap::FindSymbol 0x009E5170 is one inline body of its class (strong to pick-any), so 0x006FA4E0 no longer defines it a second time; 0x00490BE0 loses its used differing copies of CCharString::operator< and _M_find. One add-only opt-in in engine/CSymbolMap.h. Gated at 141d8a753b with the new orphan check; reviewed by B: 236 call targets, 0 wrong.
+
+## 2026-12-23 B: B_SALREVERB_1 handed over (40 rows, one new)
+
+CSalReverb, CSalBaseReverb, CSalOpenALReverb, CSalSwReverb, CFloatReverbEngine and CHLRvbParams replace the made-up reverb classes; four class tables without RTTI have their names (record for 0x012B95C4 in VT_ACCEPT.tsv, one store, eight slots read and equal). New row 0x00C69840. Six homes go strong to pick-any, all copies identical. Every constructor and destructor is written out. Gated at 59f1af8b3e; reviewed by B: 150 call targets, 0 wrong. The landing has to generate data_vas.tsv again (five lines).
+
+## 2026-12-23 B: B_MOVIE_1 handed over (4 rows)
+
+The constructor of NUISystem::CMovie 0x005482D0 is defined once; 0x00548530 and 0x00548540 are thin rows of it, 0x00548520 is IsPlaying. One add-only opt-in in engine/CMovie.h, 0x00548550 booked. No home change from strong to pick-any. Gated at 59f1af8b3e; reviewed by B: 12 call targets, 0 wrong.
+
+## 2026-12-23 B: B_MAPOUT_1 handed over (18 rows)
+
+Eighteen instances of GFSerialiseMapBinaryOut take their FableWin.pdb names in place of WriteState_<address> and share one body in engine/CPersistTraits.h (one add-only opt-in below the include guard). Eighteen homes go strong to pick-any; no landed object outside the kit holds a copy. Gated at 59f1af8b3e; reviewed by B: 72 call targets, 0 wrong.

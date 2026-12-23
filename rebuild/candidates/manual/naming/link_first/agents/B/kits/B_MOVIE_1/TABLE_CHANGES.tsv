@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+rewitness	??_7CMovie@NUISystem@@6BCComponentInterface@1@@	0124881c	00548350	respell_batch B_MOVIE_1: the witness is respelt; 1 binders remain
+rewitness	??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	012487ec	00548350	respell_batch B_MOVIE_1: the witness is respelt; 1 binders remain
+rewitness	??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	012487f4	00548350	respell_batch B_MOVIE_1: the witness is respelt; 1 binders remain
+add	?IsPlaying@CMovie@NUISystem@@UAE_NXZ	00548520	00548520	respell_batch B_MOVIE_1: the PDB spelling, bound by 00548520

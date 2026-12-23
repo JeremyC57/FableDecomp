@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00490be0	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z
+009e5170	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z

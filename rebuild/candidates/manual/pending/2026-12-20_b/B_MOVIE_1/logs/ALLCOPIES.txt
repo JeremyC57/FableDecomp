@@ -1,0 +1,4 @@
+compared 11 IDENTICAL 8 other 3 (defined functions without a landed home: 22 )
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 005482d0 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00548530 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00548540 selection 1 2 DIFF; DIFFERENT
