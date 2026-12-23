@@ -1,0 +1,4 @@
+address	verdict
+00c6ac30	an include row of 0x00C6AD70, the same table: one table without RTTI: ??_7CSalBaseReverb@@6B@ 0x012B95C4, stored at 0x00C6AD78 in the constructor 0x00C6AD70; all 8 slots read and equal; HEAD binds the address under a data name only
+00c6ad70	one table without RTTI: ??_7CSalBaseReverb@@6B@ 0x012B95C4, stored at 0x00C6AD78 in the constructor 0x00C6AD70; all 8 slots read and equal; HEAD binds the address under a data name only
+00c6ad90	slot 0 of the table and an include row of 0x00C6AD70: one table without RTTI: ??_7CSalBaseReverb@@6B@ 0x012B95C4, stored at 0x00C6AD78 in the constructor 0x00C6AD70; all 8 slots read and equal; HEAD binds the address under a data name only

@@ -1,0 +1,9 @@
+??_7CCodaObjectBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5868
+00c6ad90.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b586c starts here: its address is stored by the instruction at 00c3c8a4
+??_7CSalBaseReverb@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b95c4
+00c6ad90.obj ??_7CSalBaseReverb@@6B@ retail 012b95c4 slots 8 OK notes 0
+  0 OK 00c6ad90 ??_ECSalBaseReverb@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CSalReverb@@6B@ retail vftable not found
+GATE2 BAD

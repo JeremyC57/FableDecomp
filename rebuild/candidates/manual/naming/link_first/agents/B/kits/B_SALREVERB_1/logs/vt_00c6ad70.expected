@@ -1,0 +1,11 @@
+00c6ad70.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c6ad70.obj ??_7CSalBaseReverb@@6B@ retail 012b95c4 slots 8 BAD notes 0
+  BINDING_BY_KIT 012b95c4: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b95c4 from the landed bindings; stored by the instruction at 00c6ad78
+  BAD the address 012b95c4 is no landed class table: only the kit binds it
+  0 OK 00c6ad90 ??_ECSalBaseReverb@@UAEPAXI@Z ??_G by name
+??_7CSalReverb@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

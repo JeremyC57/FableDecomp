@@ -3541,3 +3541,7 @@ Two Option S units: 0x005BF77D with 0x005BF03C 0x005BF2C6 0x005BF482, and 0x00C1
 ## 2026-12-23 B: B_FINDSYMBOL_1 handed over (3 rows)
 
 CSymbolMap::FindSymbol 0x009E5170 is one inline body of its class (strong to pick-any), so 0x006FA4E0 no longer defines it a second time; 0x00490BE0 loses its used differing copies of CCharString::operator< and _M_find. One add-only opt-in in engine/CSymbolMap.h. Gated at 141d8a753b with the new orphan check; reviewed by B: 236 call targets, 0 wrong.
+
+## 2026-12-23 B: B_SALREVERB_1 handed over (40 rows, one new)
+
+CSalReverb, CSalBaseReverb, CSalOpenALReverb, CSalSwReverb, CFloatReverbEngine and CHLRvbParams replace the made-up reverb classes; four class tables without RTTI have their names (record for 0x012B95C4 in VT_ACCEPT.tsv, one store, eight slots read and equal). New row 0x00C69840. Six homes go strong to pick-any, all copies identical. Every constructor and destructor is written out. Gated at 59f1af8b3e; reviewed by B: 150 call targets, 0 wrong. The landing has to generate data_vas.tsv again (five lines).
