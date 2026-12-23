@@ -3328,3 +3328,5 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01214276	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
 2026-12-23	A	0x01214288	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
 2026-12-23	A	0x01214290	naming	claimed	NE4: PKCTRArray and PKCTRRedblackTree constructors and bases (NE3_CONTAINERS_1)
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveRenderer.h	naming	claimed	B_ENGINETABLES_1 (RS3_early): add-only opt-in
+2026-12-23	B	rebuild/include/engine/CEngineSubPrimitiveRenderer.h	naming	claimed	B_ENGINETABLES_1 (RS3_early): destructor declared inside the _CTOR opt-in
