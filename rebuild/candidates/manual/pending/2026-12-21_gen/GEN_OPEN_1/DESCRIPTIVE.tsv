@@ -1,0 +1,13 @@
+action	address	symbol	basis	note
+add	00c62e60	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	style	libpk has no PDB. The class is named after its file (".\PKRASlaveObject.cpp" is the file string of the function) and its use as the read callback of the slave objects; ReplyToUser is the name of the same slot (bool, void*) in the landed interface IUserCallback (0x00C32060, table 0x012B32CC). Slot 0 and only slot of the table 0x012B93DC.
+add	012b93dc	??_7PKRASlaveCallback@@6B@	style	the class table of PKRASlaveCallback (one slot, 0x00C62E60); the constructor 0x00C62F50 stores it, and the object 0x0139CA38 holds it. No type descriptor in the exe.
+add	0139ca38	?g_RASlaveCallback@@3VPKRASlaveCallback@@A	style	the one object of the class PKRASlaveCallback (four bytes, the word 0x012B93DC); 0x00C4C8B0 and 0x00C4CAB0 pass its address as the callback of a block read.
+add	00c62e10	??1PKRASlaveObject@@UAE@XZ	style	libpk has no PDB. The destructor of PKRASlaveObject (0x00C62E20, 0x00C62E40, class table 0x012B93D4): it stores that table; its slot 0 calls it.
+add	00c62f30	??_GPKRASlaveObject@@UAEPAXI@Z	style	libpk has no PDB. Compiler-generated: slot 0 of the class table 0x012B93D4, calls the destructor 0x00C62E10.
+add	012b93d4	??_7PKRASlaveObject@@6B@	style	libpk has no PDB. The class table of PKRASlaveObject, two slots; stored by 0x00C62E20 and 0x00C62E10.
+add	00c62c70	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	style	libpk has no PDB. The class is named after the file string ".\PKRASlaveObject_Local.cpp" of this constructor; it derives from PKRASlaveObject and stores the table 0x012B938C.
+add	00c62bb0	??1PKRASlaveObject_Local@@UAE@XZ	style	libpk has no PDB. The destructor that stores the table 0x012B938C, frees the buffer of 0x00C62C70 and calls the base destructor 0x00C62E10.
+add	00c62df0	??_GPKRASlaveObject_Local@@UAEPAXI@Z	style	libpk has no PDB. Compiler-generated: slot 0 of the class table 0x012B938C, calls the destructor 0x00C62BB0.
+add	00c62c20	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	style	libpk has no PDB. Returns the buffer (+0x14) that 0x00C62C70 allocates; its caller 0x00C4C8B0 hands it to the reader.
+add	00c62c30	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z	style	libpk has no PDB. Slot 1 of the class table 0x012B938C, the override of PKRASlaveObject::OnComplete 0x00C62E40.
+add	012b938c	??_7PKRASlaveObject_Local@@6B@	style	libpk has no PDB. The class table of PKRASlaveObject_Local, two slots; stored by 0x00C62C70 and 0x00C62BB0.

@@ -1,0 +1,12 @@
+old_symbol	target
+?CreateCRC@@YIXXZ	01229480
+?CreateCRC@@YIXXZ	01229e20
+?CreateCRC@@YIXXZ	0122a460
+?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	00c62e60
+??1T@@QAE@XZ	00c62e10
+?VecDel@T@@QAEPAXI@Z	00c62f30
+?M@C_00c62c20@@QAEKXZ	00c62c20
+?OnComplete@CVtable_012b938c@@UAEX_NJ@Z	00c62c30
+??1CTCInventoryItem_00c62bb0@@QAE@XZ	00c62bb0
+??0CSBAgents_00c62c70@@QAE@PAXK000@Z	00c62c70
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c62df0

@@ -1,0 +1,12 @@
+symbol	address	reason
+_$E2	01229480	the compiler's own name, a file static of this row's object (storage class 3): the exit function that destroys the static array
+_$E2	01229e20	the compiler's own name, a file static of this row's object (storage class 3): the exit function that destroys the static array
+_$E2	0122a460	the compiler's own name, a file static of this row's object (storage class 3): the exit function that destroys the static array
+?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	00c62e60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62E60.
+?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	012164c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62E60.
+??1PKRASlaveObject_Local@@UAE@XZ	01216480	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62BB0.
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	01216492	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62C70.
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	0121649a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62C70.
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	012164a2	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62C70.
+??1PKRASlaveObject_Local@@UAE@XZ	00c62bb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62BB0.
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	00c62c70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62C70.

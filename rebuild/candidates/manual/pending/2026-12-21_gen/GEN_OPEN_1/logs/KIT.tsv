@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099eae0	GEN	callee	new	hand	??1CCharString@@QAE@XZ	01229480,01229e20,0122a460	
+00c62bb0	GEN	self	new	hand	??1PKRASlaveObject_Local@@UAE@XZ	00c62bb0,00c62df0	
+00c62c20	GEN	self	new	hand	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	00c4c8b0,00c62c20	
+00c62c30	GEN	self	new	hand	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z	00c62c30	
+00c62c70	GEN	self	new	hand	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	00c4c8b0,00c62c70	
+00c62df0	GEN	self	new	hand	??_GPKRASlaveObject_Local@@UAEPAXI@Z	00c62df0	
+00c62e10	GEN	self	new	hand	??1PKRASlaveObject@@UAE@XZ	00c62bb0,00c62e10,00c62f30	
+00c62e60	GEN	self	new	hand	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	00c62e60	
+00c62f30	GEN	self	new	hand	??_GPKRASlaveObject@@UAEPAXI@Z	00c62f30	
+01216480	GEN	self	new	hand	??1PKRASlaveObject_Local@@UAE@XZ	01216480	
+01216492	GEN	self	new	hand	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	01216492	
+0121649a	GEN	self	new	hand	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	0121649a	
+012164a2	GEN	self	new	hand	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	012164a2	
+012164c0	GEN	self	new	hand	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	012164c0	
+01229480	GEN	self	new	hand	_$E2	01229480	
+01229e20	GEN	self	new	hand	_$E2	01229e20	
+0122a460	GEN	self	new	hand	_$E2	0122a460	
+012b938c	GEN	callee	new	hand	??_7PKRASlaveObject_Local@@6B@	00c62bb0,00c62c70	
+012b93d4	GEN	callee	new	hand	??_7PKRASlaveObject@@6B@	00c62e10	
+0139ca38	GEN	callee	new	hand	?g_RASlaveCallback@@3VPKRASlaveCallback@@A	00c4c8b0,00c4cab0	
+013bab40	GEN	callee	new	hand	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	01229480	
+013baeb0	GEN	callee	new	hand	?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	01229e20	
