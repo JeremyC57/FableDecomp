@@ -1,0 +1,228 @@
+row	kind	address	old	new	note
+004298f3	self	004298f3	?ScalarDeletingDestructor@CYesNo@@QAEPAXI@Z	??_GCYesNo@NUISystem@@UAEPAXI@Z	evidence Ego_d
+004298f3	option_s		-	../src/compiled/00/41/NUISystemCYesNo_CYesNo_0041cadc.cpp	thin row
+004298f3	source		00/42/NUISystemCYesNo_scalardeletingdestructor_004298f3.cpp	<lane>/004298f3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004298f3	test		00/42/NUISystemCYesNo_scalardeletingdestructor_004298f3_test.cpp	unchanged	PASS
+004298f3	call	0052ccf0	?Dtor@CYesNo@@QAEXXZ	??1CChangingStateComponent@NUISystem@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0042983f	self	0042983f	?Override_004298f3@CMulti_004298f3@@W3AEXXZ	??_ECYesNo@NUISystem@@W3AEPAXI@Z	evidence Ego_d
+0042983f	option_s		-	../src/compiled/00/41/NUISystemCYesNo_CYesNo_0041cadc.cpp	thin row
+0042983f	source		00/42/unattributed_Override004298f3_0042983f.cpp	<lane>/0042983f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042983f	test		00/42/unattributed_Override004298f3_0042983f_test.cpp	unchanged	PASS
+0042983f	call	004298f3	?Override_004298f3@CMulti_004298f3@@UAEXXZ	??_ECYesNo@NUISystem@@UAEPAXI@Z	evidence FableWin; self of target: ??_GCYesNo@NUISystem@@UAEPAXI@Z
+0042990f	self	0042990f	?ScalarDeletingDestructor@COk@@QAEPAXI@Z	??_GCOk@NUISystem@@UAEPAXI@Z	evidence Ego_d
+0042990f	option_s		-	../src/compiled/00/41/NUISystemCOk_COk_0041cb70.cpp	thin row
+0042990f	source		00/42/NUISystemCOk_scalardeletingdestructor_0042990f.cpp	<lane>/0042990f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042990f	test		00/42/NUISystemCOk_scalardeletingdestructor_0042990f_test.cpp	unchanged	PASS
+0042990f	call	0052ccf0	?Dtor@COk@@QAEXXZ	??1CChangingStateComponent@NUISystem@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0042984f	self	0042984f	?Override_0042990f@CMulti_0042990f@@W3AEXXZ	??_ECOk@NUISystem@@W3AEPAXI@Z	evidence Ego_d
+0042984f	option_s		-	../src/compiled/00/41/NUISystemCOk_COk_0041cb70.cpp	thin row
+0042984f	source		00/42/unattributed_Override0042990f_0042984f.cpp	<lane>/0042984f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042984f	test		00/42/unattributed_Override0042990f_0042984f_test.cpp	unchanged	PASS
+0042984f	call	0042990f	?Override_0042990f@CMulti_0042990f@@UAEXXZ	??_ECOk@NUISystem@@UAEPAXI@Z	evidence FableWin; self of target: ??_GCOk@NUISystem@@UAEPAXI@Z
+0042992b	self	0042992b	?ScalarDeletingDestructor@CControllerDisconnect@@QAEPAXI@Z	??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z	evidence FableWin
+0042992b	option_s		-	../src/compiled/00/41/NUISystemCControllerDisconnect_CControllerDisconnect_0041cbe4.cpp	thin row
+0042992b	source		00/42/NUISystemCControllerDisconnect_scalardeletingdestructor_0042992b.cpp	<lane>/0042992b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042992b	test		00/42/NUISystemCControllerDisconnect_scalardeletingdestructor_0042992b_test.cpp	unchanged	PASS
+0042992b	call	0052ccf0	?Dtor@CControllerDisconnect@@QAEXXZ	??1CChangingStateComponent@NUISystem@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0042982f	self	0042982f	?Override_0042992b@CMulti_0042992b@@W3AEXXZ	??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z	evidence Ego_d
+0042982f	option_s		-	../src/compiled/00/41/NUISystemCControllerDisconnect_CControllerDisconnect_0041cbe4.cpp	thin row
+0042982f	source		00/42/unattributed_Override0042992b_0042982f.cpp	<lane>/0042982f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042982f	test		00/42/unattributed_Override0042992b_0042982f_test.cpp	unchanged	PASS
+0042982f	call	0042992b	?Override_0042992b@CMulti_0042992b@@UAEXXZ	??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z	evidence Ego_r; self of target: ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+004aa0d0	self	004aa0d0	?__uninitialized_fill_n@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none
+004aa0d0	source		00/4a/STL_uninitializedfilln_004aa0d0.cpp	<lane>/004aa0d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004aa0d0	test		00/4a/STL_uninitializedfilln_004aa0d0_test.cpp	unchanged	PASS
+004adb50	self	004adb50	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@std@@I_N@Z	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z	evidence none
+004adb50	source		00/4a/STLvectorCTestQuest_Minsertoverflow_004adb50.cpp	<lane>/004adb50.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004adb50	test		00/4a/STLvectorCTestQuest_Minsertoverflow_004adb50_test.cpp	unchanged	PASS
+0061a8a0	self	0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	evidence Ego_r+FableWin
+0061a8a0	source		00/61/CTCInventoryQuests_GetTestQuestsToDisplay_0061a8a0.cpp	<lane>/0061a8a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061a8a0	test		00/61/CTCInventoryQuests_GetTestQuestsToDisplay_0061a8a0_test.cpp	unchanged	PASS
+0061a8a0	call	00624a30	??4CTestQuestVector@@QAEAAU0@ABU0@@Z	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0061a8a0	call	006257c0	?SortTestQuests@@YIXPAVCTestQuest@@0UCTestQuestLess@@@Z	??$sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z	evidence none; is the self
+0061a8a0	call	004adb50	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@@K_N@Z	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+0061a8a0	call	004abd90	?_Destroy@@YIXPAVCTestQuest@@0ABU__false_type@@@Z	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	evidence none; is the self
+0061ab30	self	0061ab30	?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ	?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ	same
+0061ab30	source		00/61/CTCInventoryQuests_ActivateSelectedTestQuest_0061ab30.cpp	<lane>/0061ab30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061ab30	test		00/61/CTCInventoryQuests_ActivateSelectedTestQuest_0061ab30_test.cpp	unchanged	PASS
+0061ab30	call	0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+0061ab30	call	00414c90	?Get@CConsole@@SAPAV1@XZ	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	evidence Ego_r+FableWin; is the self
+0061ab30	call	004abd90	?_Destroy@@YIXPAVCTestQuest@@0ABU__false_type@@@Z	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	evidence none; is the self
+00623390	self	00623390	?CopyBackward_SStringRecord1C_00623390@@YIPAUSStringRecord1C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00623390	source		00/62/global_CopyBackwardSStringRecord1C00623390_00623390.cpp	<lane>/00623390.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00623390	test		00/62/global_CopyBackwardSStringRecord1C00623390_00623390_test.cpp	unchanged	PASS
+00624760	self	00624760	?__linear_insert@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z	??$__linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z	evidence none
+00624760	source		00/62/global_linearinsert_00624760.cpp	<lane>/00624760.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00624760	test		00/62/global_linearinsert_00624760_test.cpp	unchanged	PASS
+00624760	call	00623390	?__copy_backward@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+00624760	call	00623e90	?__unguarded_linear_insert@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z	??$__unguarded_linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z	evidence none; is the self
+005d8c6a	self	005d8c6a	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	evidence FableWin
+005d8c6a	source		00/5d/CPersistContext_Transferlong_005d8c6a.cpp	<plans>/src1/005d8c6a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005d8c6a	test		00/5d/CPersistContext_Transferlong_005d8c6a_test.cpp	unchanged	PASS
+005d8c6a	call	005d8978	?CPersistContext_TransferHelper@@YGXPADPAJ1@Z	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABJ@Z	evidence Ego_r+FableWin; is the self
+005d7fab	self	005d7fab	?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z	same
+005d7fab	source		00/5d/CTCInventoryStats_OnSerialise_005d7fab.cpp	<plans>/src1/005d7fab.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005d7fab	test		00/5d/CTCInventoryStats_OnSerialise_005d7fab_test.cpp	unchanged	PASS
+005d7fab	call	005d8c6a	??$Transfer@UCCreatureKillMap@@@CPersistContext@@QAEXPBDPAUCCreatureKillMap@@@Z	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	evidence FableWin; is the self
+00657d90	self	00657d90	?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	same
+00657d90	option_s		-	../src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionPositionMapping_00657ba0.cpp	thin row
+00657d90	source		00/65/NPlayerGuiCDrawAbilityButtonsPC_DrawExpressionList_00657d90.cpp	<lane>/00657d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00657d90	test		00/65/NPlayerGuiCDrawAbilityButtonsPC_DrawExpressionList_00657d90_test.cpp	unchanged	PASS
+00657d90	call	00657ba0	?GetExpressionSlotOffsets@CDrawAbilityButtonsPC@NPlayerGui@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+0041cadc	self	0041cadc	??0CYesNo@NUISystem@@QAE@J@Z	??0CYesNo@NUISystem@@QAE@J@Z	same
+0041cadc	source		00/41/NUISystemCYesNo_CYesNo_0041cadc.cpp	<plans>/src1/0041cadc.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0041cadc	test		00/41/NUISystemCYesNo_CYesNo_0041cadc_test.cpp	unchanged	PASS
+0041cadc	call	0122f884	??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@	??_7CYesNo@NUISystem@@6BCUIInterface@1@@	evidence Ego_d; self of target: none
+0041cadc	call	0122f85c	??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@	??_7CYesNo@NUISystem@@6BCObserver@1@@	evidence Ego_d; self of target: none
+0041cadc	call	0122f854	??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@	??_7CYesNo@NUISystem@@6BCActionParam@1@@	evidence Ego_d; self of target: none
+0041cb70	self	0041cb70	??0COk@NUISystem@@QAE@J@Z	??0COk@NUISystem@@QAE@J@Z	same
+0041cb70	source		00/41/NUISystemCOk_COk_0041cb70.cpp	<lane>/0041cb70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0041cb70	test		00/41/NUISystemCOk_COk_0041cb70_test.cpp	unchanged	PASS
+0041cb70	call	0122faf4	??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@	??_7COk@NUISystem@@6BCUIInterface@1@@	evidence Ego_d; self of target: none
+0041cb70	call	0122fad0	??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@	??_7COk@NUISystem@@6BCObserver@1@@	evidence Ego_d; self of target: none
+0041cb70	call	0122fac8	??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@	??_7COk@NUISystem@@6BCActionParam@1@@	evidence Ego_d; self of target: none
+0041cbe4	self	0041cbe4	??0CControllerDisconnect@NUISystem@@QAE@J@Z	??0CControllerDisconnect@NUISystem@@QAE@J@Z	same
+0041cbe4	source		00/41/NUISystemCControllerDisconnect_CControllerDisconnect_0041cbe4.cpp	<lane>/0041cbe4.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0041cbe4	test		00/41/NUISystemCControllerDisconnect_CControllerDisconnect_0041cbe4_test.cpp	unchanged	PASS
+0041cbe4	call	0122fd64	??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@	??_7CControllerDisconnect@NUISystem@@6BCUIInterface@1@@	evidence Ego_d; self of target: none
+0041cbe4	call	0122fd3c	??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@	??_7CControllerDisconnect@NUISystem@@6BCObserver@1@@	evidence Ego_d; self of target: none
+0041cbe4	call	0122fd34	??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@	??_7CControllerDisconnect@NUISystem@@6BCActionParam@1@@	evidence Ego_d; self of target: none
+00429837	self	00429837	?Override_0042992b@CMulti_0042992b@@WBI@AEXXZ	??_ECControllerDisconnect@NUISystem@@WBI@AEPAXI@Z	evidence none
+00429837	option_s		-	../src/compiled/00/41/NUISystemCControllerDisconnect_CControllerDisconnect_0041cbe4.cpp	thin row
+00429837	source		00/42/unattributed_Override0042992b_00429837.cpp	<lane>/00429837.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00429837	test		00/42/unattributed_Override0042992b_00429837_test.cpp	unchanged	PASS
+00429837	call	0042992b	?Override_0042992b@CMulti_0042992b@@UAEXXZ	??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z	evidence Ego_r; self of target: ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+00429847	self	00429847	?Override_004298f3@CMulti_004298f3@@WBI@AEXXZ	??_ECYesNo@NUISystem@@WBI@AEPAXI@Z	evidence none
+00429847	option_s		-	../src/compiled/00/41/NUISystemCYesNo_CYesNo_0041cadc.cpp	thin row
+00429847	source		00/42/unattributed_Override004298f3_00429847.cpp	<lane>/00429847.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00429847	test		00/42/unattributed_Override004298f3_00429847_test.cpp	unchanged	PASS
+00429847	call	004298f3	?Override_004298f3@CMulti_004298f3@@UAEXXZ	??_ECYesNo@NUISystem@@UAEPAXI@Z	evidence FableWin; self of target: ??_GCYesNo@NUISystem@@UAEPAXI@Z
+00429857	self	00429857	?Override_0042990f@CMulti_0042990f@@WBI@AEXXZ	??_ECOk@NUISystem@@WBI@AEPAXI@Z	evidence none
+00429857	option_s		-	../src/compiled/00/41/NUISystemCOk_COk_0041cb70.cpp	thin row
+00429857	source		00/42/unattributed_Override0042990f_00429857.cpp	<lane>/00429857.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00429857	test		00/42/unattributed_Override0042990f_00429857_test.cpp	unchanged	PASS
+00429857	call	0042990f	?Override_0042990f@CMulti_0042990f@@UAEXXZ	??_ECOk@NUISystem@@UAEPAXI@Z	evidence FableWin; self of target: ??_GCOk@NUISystem@@UAEPAXI@Z
+0061a9d0	self	0061a9d0	(no line)	?MoveToNextTestQuest@CTCInventoryQuests@@QAEXXZ	evidence Ego_r+FableWin
+0061a9d0	flags		none	(catalog)	`// Flags:` line of the source
+0061a9d0	source		00/61/CTCInventoryQuests_MoveToNextTestQuest_0061a9d0.cpp	<lane>/0061a9d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061a9d0	test		00/61/CTCInventoryQuests_MoveToNextTestQuest_0061a9d0_test.cpp	unchanged	PASS
+0061aa80	self	0061aa80	(no line)	?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ	evidence Ego_r+FableWin
+0061aa80	flags			(catalog)	`// Flags:` line of the source
+0061aa80	source		00/61/CTCInventoryQuests_MoveToPreviousTestQuest_0061aa80.cpp	<lane>/0061aa80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061aa80	test		00/61/CTCInventoryQuests_MoveToPreviousTestQuest_0061aa80_test.cpp	unchanged	PASS
+0061ac60	self	0061ac60	?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ	?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ	same
+0061ac60	source		00/61/CTCInventoryQuests_DeactivateSelectedTestQuest_0061ac60.cpp	<lane>/0061ac60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061ac60	test		00/61/CTCInventoryQuests_DeactivateSelectedTestQuest_0061ac60_test.cpp	unchanged	PASS
+0061ac60	call	0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+0061ac60	call	00414c90	?Get@CConsole@@SAPAV1@XZ	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	evidence Ego_r+FableWin; is the self
+0061ac60	call	004abd90	?_Destroy@@YIXPAVCTestQuest@@0ABU__false_type@@@Z	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	evidence none; is the self
+0061ad60	self	0061ad60	(no line)	?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	evidence Ego_r+FableWin
+0061ad60	source		00/61/CTCInventoryQuests_DrawActiveTestQuests_0061ad60.cpp	<lane>/0061ad60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0061ad60	test		00/61/CTCInventoryQuests_DrawActiveTestQuests_0061ad60_test.cpp	unchanged	PASS
+00623e90	self	00623e90	?__unguarded_linear_insert@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z	??$__unguarded_linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z	evidence none
+00623e90	source		00/62/global_unguardedlinearinsert_00623e90.cpp	<lane>/00623e90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00623e90	test		00/62/global_unguardedlinearinsert_00623e90_test.cpp	unchanged	PASS
+00657ba0	self	00657ba0	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	same
+00657ba0	source		00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionPositionMapping_00657ba0.cpp	<lane>/00657ba0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00657ba0	test		00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionPositionMapping_00657ba0_test.cpp	unchanged	PASS
+0041cc11	self	0041cc11	?ProcessEvent@CControllerDisconnect@@QAEXH@Z	?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z	evidence FableWin
+0041cc11	source		00/41/NUISystemCControllerDisconnect_ProcessEvent_0041cc11.cpp	<lane>/0041cc11.cpp	HEAD grade MATCH; new grade MATCH
+0041cc11	test		00/41/NUISystemCControllerDisconnect_ProcessEvent_0041cc11_test.cpp	unchanged	PASS
+00624c90	self	00624c90	?__insertion_sort@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z	??$__insertion_sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z	evidence none
+00624c90	source		00/62/global_insertionsort_00624c90.cpp	<lane>/00624c90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00624c90	test		00/62/global_insertionsort_00624c90_test.cpp	unchanged	PASS
+00624c90	call	00624760	?__linear_insert@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z	??$__linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z	evidence none; is the self
+004a0d90	self	004a0d90	(no line)	?LoadQuestsFromFile@CWorld@@QAEXAAVCAFile@@_N@Z	evidence Ego_r+FableWin
+004a0d90	source		00/4a/CWorld_LoadQuestsFromFile_004a0d90.cpp	<plans>/src1/004a0d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004a0d90	test		00/4a/CWorld_LoadQuestsFromFile_004a0d90_test.cpp	unchanged	PASS
+004298f3	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042983f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042990f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042984f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042992b	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0042982f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004aa0d0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 004adf40=
+004adb50	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 004adf40=
+0061a8a0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0061ab30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00623390	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00624760	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005d8c6a	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005d7fab	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00657d90	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0041cadc	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0041cb70	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0041cbe4	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00429837	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00429847	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00429857	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0061a9d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0061aa80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0061ac60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0061ad60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00623e90	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00657ba0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0041cc11	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00624c90	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004a0d90	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00414c90	binding	00414c90	?Get@CConsole@@SAPAV1@XZ		STAYS, binders 004175e5
+004298f3	binding	004298f3	?Override_004298f3@CMulti_004298f3@@UAEXXZ		goes
+0042990f	binding	0042990f	?Override_0042990f@CMulti_0042990f@@UAEXXZ		goes
+0042992b	binding	0042992b	?Override_0042992b@CMulti_0042992b@@UAEXXZ		goes
+004abd90	binding	004abd90	?_Destroy@@YIXPAVCTestQuest@@0ABU__false_type@@@Z		goes
+004adb50	binding	004adb50	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@@K_N@Z		goes
+0052ccf0	binding	0052ccf0	?Dtor@CControllerDisconnect@@QAEXXZ		goes
+0052ccf0	binding	0052ccf0	?Dtor@COk@@QAEXXZ		goes
+0052ccf0	binding	0052ccf0	?Dtor@CYesNo@@QAEXXZ		goes
+005d8978	binding	005d8978	?CPersistContext_TransferHelper@@YGXPADPAJ1@Z		goes
+005d8c6a	binding	005d8c6a	??$Transfer@UCCreatureKillMap@@@CPersistContext@@QAEXPBDPAUCCreatureKillMap@@@Z		goes
+0061a8a0	binding	0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z		goes
+00623390	binding	00623390	?__copy_backward@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z		goes
+00623e90	binding	00623e90	?__unguarded_linear_insert@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z		goes
+00624760	binding	00624760	?__linear_insert@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z		goes
+00624a30	binding	00624a30	??4CTestQuestVector@@QAEAAU0@ABU0@@Z		goes
+006257c0	binding	006257c0	?SortTestQuests@@YIXPAVCTestQuest@@0UCTestQuestLess@@@Z		goes
+00657ba0	binding	00657ba0	?GetExpressionSlotOffsets@CDrawAbilityButtonsPC@NPlayerGui@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z		goes
+0122f854	binding	0122f854	??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@		goes
+0122f85c	binding	0122f85c	??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@		goes
+0122f884	binding	0122f884	??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@		goes
+0122fac8	binding	0122fac8	??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@		goes
+0122fad0	binding	0122fad0	??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@		goes
+0122faf4	binding	0122faf4	??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@		goes
+0122fd34	binding	0122fd34	??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@		goes
+0122fd3c	binding	0122fd3c	??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@		goes
+0122fd64	binding	0122fd64	??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@		goes
+00414c90	stays_open	00414c90	split_fixable	stays: 004175e5 binds ?Get@CConsole@@SAPAV1@XZ	
+0041cc11	move	0041cc11	agree_unverified	agree_pdb	
+0042982f	move	0042982f	standin	agree_pdb	
+00429837	move	00429837	standin	agree_std	
+0042983f	move	0042983f	standin	agree_pdb	
+00429847	move	00429847	standin	agree_std	
+0042984f	move	0042984f	standin	agree_pdb	
+00429857	move	00429857	standin	agree_std	
+004298f3	move	004298f3	split_unknown	agree_pdb	
+0042990f	move	0042990f	split_unknown	agree_pdb	
+0042992b	move	0042992b	split_unknown	agree_pdb	
+004aa0d0	move	004aa0d0	split_unknown	agree_std	
+004abd90	stays_open	004abd90	split_unknown	stays: 004a6ab0 binds ?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@	
+004adb50	move	004adb50	split_unknown	agree_std	
+0052ccf0	move	0052ccf0	split_fixable	agree_pdb	
+005d8978	move	005d8978	split_fixable	agree_pdb	
+005d8c6a	move	005d8c6a	split_unknown	agree_pdb	
+0061a8a0	move	0061a8a0	split_fixable	agree_pdb	
+00623390	move	00623390	split_unknown	agree_std	
+00623e90	move	00623e90	split_unknown	agree_std	
+00624760	move	00624760	agree_unverified	agree_std	
+00624a30	move	00624a30	split_fixable	agree_pdb	
+00624c90	move	00624c90	split_unknown	agree_std	
+006257c0	move	006257c0	split_unknown	agree_std	
+00657ba0	move	00657ba0	split_fixable	agree_pdb	
+0122f854	move	0122f854	standin	agree_pdb	
+0122f85c	move	0122f85c	standin	agree_pdb	
+0122f884	move	0122f884	standin	agree_pdb	
+0122fac8	move	0122fac8	standin	agree_pdb	
+0122fad0	move	0122fad0	standin	agree_pdb	
+0122faf4	move	0122faf4	standin	agree_pdb	
+0122fd34	move	0122fd34	standin	agree_pdb	
+0122fd3c	move	0122fd3c	standin	agree_pdb	
+0122fd64	move	0122fd64	standin	agree_pdb	

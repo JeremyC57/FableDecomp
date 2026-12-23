@@ -1,0 +1,127 @@
+row	kind	address	old	new	note
+0056d0c0	self	0056d0c0	?GetDef_0056d0c0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence FableWin
+0056d0c0	source		00/56/CDefinitionManager_GetDef0056d0c0_0056d0c0.cpp	<lane>/0056d0c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0056d0c0	test		00/56/CDefinitionManager_GetDef0056d0c0_0056d0c0_test.cpp	unchanged	PASS
+0069a1a0	self	0069a1a0	?InitSpecialCameraList@CGameCameraManager@@AAEXXZ	?InitSpecialCameraList@CGameCameraManager@@AAEXXZ	same
+0069a1a0	source		00/69/CGameCameraManager_InitSpecialCameraList_0069a1a0.cpp	<lane>/0069a1a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069a1a0	test		00/69/CGameCameraManager_InitSpecialCameraList_0069a1a0_test.cpp	unchanged	PASS
+0069a1a0	call	0069cb80	??$__copy@PBV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0069a1a0	call	0056d0c0	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence FableWin; is the self
+0069a010	self	0069a010	?InitManualCameraList@CGameCameraManager@@AAEXXZ	?InitManualCameraList@CGameCameraManager@@AAEXXZ	same
+0069a010	source		00/69/CGameCameraManager_InitManualCameraList_0069a010.cpp	<plans>/src1/0069a010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069a010	test		00/69/CGameCameraManager_InitManualCameraList_0069a010_test.cpp	unchanged	PASS
+0069a010	call	0056d0c0	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence FableWin; is the self
+00698e40	self	00698e40	?PushZTargetMode@CGameCameraManager@@QAEXXZ	?PushZTargetMode@CGameCameraManager@@QAEXXZ	same
+00698e40	source		00/69/CGameCameraManager_PushZTargetMode_00698e40.cpp	<lane>/00698e40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00698e40	test		00/69/CGameCameraManager_PushZTargetMode_00698e40_test.cpp	unchanged	PASS
+00698e40	call	00698a30	?PlayCameraSoundThroughObservedThing@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	?PlayCameraSoundThroughObservedThing@?A0xc6e04e4c@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	evidence Ego_r+FableWin; is the self
+00698e40	call	0056d0c0	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence FableWin; is the self
+00698e40	call	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence Ego_r+FableWin; is the self
+00698e40	call	0056c050	??0CCameraModePointer@@QAE@ABU0@@Z	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z	evidence FableWin; is the self
+00698e40	call	00697e20	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	evidence Ego_r+FableWin; is the self
+0069a850	self	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABUCDefPointer@@@Z	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence Ego_r+FableWin
+0069a850	source		00/69/CGameCameraManager_SetCameraManagerDef_0069a850.cpp	<lane>/0069a850.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069a850	test		00/69/CGameCameraManager_SetCameraManagerDef_0069a850_test.cpp	unchanged	PASS
+0069a920	self	0069a920	?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	same
+0069a920	source		00/69/CGameCameraManager_RemoveCombatCameraMode_0069a920.cpp	<lane>/0069a920.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069a920	test		00/69/CGameCameraManager_RemoveCombatCameraMode_0069a920_test.cpp	unchanged	PASS
+0069a920	call	0069ce80	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z	??$GetDef@VCCameraManagerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence FableWin; is the self
+0069a920	call	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0069a8b0	self	0069a8b0	(no line)	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	evidence Ego_r+FableWin
+0069a8b0	source		00/69/CGameCameraManager_PushCombatCameraMode_0069a8b0.cpp	<lane>/0069a8b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069a8b0	test		00/69/CGameCameraManager_PushCombatCameraMode_0069a8b0_test.cpp	unchanged	PASS
+0069a8b0	call	0069ce80	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	??$GetDef@VCCameraManagerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence FableWin; is the self
+0069a8b0	call	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0069ac90	self	0069ac90	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerSetDef@@@@@Z	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z	evidence Ego_r+FableWin
+0069ac90	source		00/69/CGameCameraManager_SetCameraManagerSetDef_0069ac90.cpp	<lane>/0069ac90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069ac90	test		00/69/CGameCameraManager_SetCameraManagerSetDef_0069ac90_test.cpp	unchanged	PASS
+0069ac90	call	0069ce80	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z	??$GetDef@VCCameraManagerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence FableWin; is the self
+0069ac90	call	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0069ce80	self	0069ce80	?GetDef_0069ce80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCCameraManagerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	evidence FableWin
+0069ce80	source		00/69/CDefinitionManager_GetDef0069ce80_0069ce80.cpp	<lane>/0069ce80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069ce80	test		00/69/CDefinitionManager_GetDef0069ce80_0069ce80_test.cpp	unchanged	PASS
+005f89f2	self	005f89f2	?GetDef_005f89f2@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	evidence FableWin
+005f89f2	source		00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2.cpp	<lane>/005f89f2.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f89f2	test		00/5f/CDefinitionManager_GetDefCHeroAbilityDef_005f89f2_test.cpp	unchanged	PASS
+00698840	self	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence Ego_r+FableWin
+00698840	source		00/69/CGameCameraManager_PreparePendingMode_00698840.cpp	<plans>/src1/00698840.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00698840	test		00/69/CGameCameraManager_PreparePendingMode_00698840_test.cpp	unchanged	PASS
+00698840	call	0084d270	?AllocMain@CBaseInit@NCameraModes@@QAEPAVCBase@2@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence Ego_r+FableWin; is the self
+006988b0	self	006988b0	(no line)	?PushCurrentManualMode@CGameCameraManager@@QAEXXZ	evidence Ego_r+FableWin
+006988b0	source		00/69/CGameCameraManager_PushCurrentManualMode_006988b0.cpp	<plans>/src1/006988b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006988b0	test		00/69/CGameCameraManager_PushCurrentManualMode_006988b0_test.cpp	unchanged	PASS
+006988b0	call	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence Ego_r+FableWin; is the self
+00698c30	self	00698c30	?PushDownManualCameraList@CGameCameraManager@@QAEXXZ	?PushDownManualCameraList@CGameCameraManager@@QAEXXZ	same
+00698c30	source		00/69/CGameCameraManager_PushDownManualCameraList_00698c30.cpp	<plans>/src1/00698c30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00698c30	test		00/69/CGameCameraManager_PushDownManualCameraList_00698c30_test.cpp	unchanged	PASS
+00698c30	call	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0069d2b0	self	0069d2b0	?Destroy_0069d2b0@@YIXPAUCCountedPointer@@0J@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0ABU__false_type@0@@Z	evidence none
+0069d2b0	source		00/69/global_Destroy0069d2b0_0069d2b0.cpp	<lane>/0069d2b0.cpp	HEAD grade MATCH; new grade MATCH
+0069d2b0	test		00/69/global_Destroy0069d2b0_0069d2b0_test.cpp	unchanged	PASS
+0069adc0	self	0069adc0	?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ	?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ	same
+0069adc0	source		00/69/CGameCameraManager_SetUpMainCameraManagerSetDef_0069adc0.cpp	<lane>/0069adc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069adc0	test		00/69/CGameCameraManager_SetUpMainCameraManagerSetDef_0069adc0_test.cpp	unchanged	PASS
+008111f0	self	008111f0	(no line)	??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z	evidence Ego_r+FableWin
+008111f0	source		00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0.cpp	<lane>/008111f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008111f0	test		00/81/NEntityEventsCEventPerformedSpecialAbility_CEventPerformedSpecialAbility_008111f0_test.cpp	unchanged	PASS
+00811830	self	00811830	(no line)	??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z	evidence Ego_r+FableWin
+00811830	source		00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830.cpp	<lane>/00811830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00811830	test		00/81/NEntityEventsCEventHitBySpecialAbility_CEventHitBySpecialAbility_00811830_test.cpp	unchanged	PASS
+005eede2	self	005eede2	?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ	?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ	same
+005eede2	source		00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp	<plans>/src1/005eede2.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005eede2	test		00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2_test.cpp	unchanged	PASS
+0069ae80	self	0069ae80	(no line)	??0CGameCameraManager@@QAE@ABVCWorld@@@Z	evidence Ego_r+FableWin
+0069ae80	source		00/69/CGameCameraManager_CGameCameraManager_0069ae80.cpp	<lane>/0069ae80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069ae80	test		00/69/CGameCameraManager_CGameCameraManager_0069ae80_test.cpp	unchanged	PASS
+0069b610	self	0069b610	?RemoveBuildingCameraMode@CGameCameraManager@@QAEXXZ	?RemoveBuildingCameraMode@CGameCameraManager@@QAEXXZ	same
+0069b610	source		00/69/CGameCameraManager_RemoveBuildingCameraMode_0069b610.cpp	<plans>/src1/0069b610.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0069b610	test		00/69/CGameCameraManager_RemoveBuildingCameraMode_0069b610_test.cpp	unchanged	PASS
+0069b610	call	0069a8b0	?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	evidence Ego_r+FableWin; is the self
+0056d0c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069a1a0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069a010	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00698e40	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069a850	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069a920	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069a8b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069ac90	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069ce80	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f89f2	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00698840	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+006988b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00698c30	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069d2b0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069adc0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008111f0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00811830	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005eede2	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069ae80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0069b610	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0056c050	binding	0056c050	??0CCameraModePointer@@QAE@ABU0@@Z		goes
+0056d0c0	binding	0056d0c0	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z		goes
+0056d0c0	binding	0056d0c0	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z		goes
+0056d0c0	binding	0056d0c0	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z		goes
+00697e20	binding	00697e20	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z		goes
+00698840	binding	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z		goes
+00698840	binding	00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z		goes
+00698a30	binding	00698a30	?PlayCameraSoundThroughObservedThing@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z		goes
+0069a850	binding	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z		goes
+0069a850	binding	0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z		goes
+0069a8b0	binding	0069a8b0	?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ		goes
+0069cb80	binding	0069cb80	??$__copy@PBV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z		goes
+0069ce80	binding	0069ce80	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z		goes
+0069ce80	binding	0069ce80	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z		goes
+0084d270	binding	0084d270	?AllocMain@CBaseInit@NCameraModes@@QAEPAVCBase@2@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z		goes
+0056c050	move	0056c050	split_fixable	agree_pdb	
+0056d0c0	move	0056d0c0	split_fixable	agree_pdb	
+005f89f2	move	005f89f2	split_fixable	agree_pdb	
+00697e20	move	00697e20	split_fixable	agree_pdb	
+00698840	move	00698840	split_fixable	agree_pdb	
+00698a30	stays_open	00698a30	split_fixable	stays: 00698b20 binds ?PlayCameraSoundThroughObservedThing@@YIXPAVCThing@@PBVCCame 00699090 binds @Inner_call_edx@8	
+0069a850	move	0069a850	split_unknown	agree_pdb	
+0069a8b0	move	0069a8b0	split_fixable	agree_pdb	
+0069ac90	move	0069ac90	split_fixable	agree_pdb	
+0069cb80	move	0069cb80	split_unknown	agree_std	
+0069ce80	move	0069ce80	split_unknown	agree_pdb	
+0069d2b0	move	0069d2b0	split_unknown	agree_std	
+0084d270	stays_open	0084d270	split_fixable	stays: own self binds ?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AA	

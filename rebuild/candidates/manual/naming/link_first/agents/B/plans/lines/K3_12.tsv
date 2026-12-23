@@ -1,0 +1,82 @@
+row	kind	address	old	new	note
+00a98ab0	self	00a98ab0	(no line)	?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00a98ab0	source		00/a9/C3DAnimFileRootChunk_CreateNewInstance_00a98ab0.cpp	<plans>/src3/CHUNKEDFILE/src/00a98ab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a98ab0	test		00/a9/C3DAnimFileRootChunk_CreateNewInstance_00a98ab0_test.cpp	unchanged	PASS
+00a9a2e0	self	00a9a2e0	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	same
+00a9a2e0	source		00/a9/C3DAnimFileRootChunk_scalardeletingdestructor_00a9a2e0.cpp	<plans>/src3/CHUNKEDFILE/src/00a9a2e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a9a2e0	test		00/a9/C3DAnimFileRootChunk_scalardeletingdestructor_00a9a2e0_test.cpp	unchanged	PASS
+00a9a2e0	call	00aa8490	?Dtor@C3DAnimFileRootChunk@@QAEXXZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00a9a8c0	self	00a9a8c0	(no line)	?CreateNewInstance@C3DMeshFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00a9a8c0	source		00/a9/C3DMeshFileRootChunk_CreateNewInstance_00a9a8c0.cpp	<plans>/src3/CHUNKEDFILE/src/00a9a8c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a9a8c0	test		00/a9/C3DMeshFileRootChunk_CreateNewInstance_00a9a8c0_test.cpp	unchanged	PASS
+00a9c960	self	00a9c960	(no line)	?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z	evidence none
+00a9c960	source		00/a9/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00a9c960.cpp	<plans>/src3/CHUNKEDFILE/src/00a9c960.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a9c960	test		00/a9/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00a9c960_test.cpp	unchanged	PASS
+00a9c960	call	00aa8490	??1FirstPart@@QAE@XZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00a9ce20	self	00a9ce20	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	same
+00a9ce20	source		00/a9/C3DMeshFileRootChunk_scalardeletingdestructor_00a9ce20.cpp	<plans>/src3/CHUNKEDFILE/src/00a9ce20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a9ce20	test		00/a9/C3DMeshFileRootChunk_scalardeletingdestructor_00a9ce20_test.cpp	unchanged	PASS
+00a9ce20	call	00aa8490	?Dtor@C3DMeshFileRootChunk@@QAEXXZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin; is the self
+00aa7590	self	00aa7590	??0CChunkedFileChunk_Retail@@QAE@PBD@Z	??0CChunkedFileChunk@@IAE@PBD@Z	evidence Ego_r+FableWin
+00aa7590	flags		(default)	/GS	`// Flags:` line of the source
+00aa7590	option_s		-	../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp	thin row
+00aa7590	source		00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa7590.cpp	<plans>/src3/CHUNKEDFILE/src/00aa7590.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa7590	test		00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa7590_test.cpp	unchanged	PASS
+00aa7590	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
+00aa75c0	self	00aa75c0	(no line)	??1CChunkedFileChunk@@UAE@XZ	evidence Ego_r+FableWin
+00aa75c0	flags		(default)	/GS	`// Flags:` line of the source
+00aa75c0	option_s		-	../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp	thin row
+00aa75c0	source		00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa75c0.cpp	<plans>/src3/CHUNKEDFILE/src/00aa75c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa75c0	test		00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa75c0_test.cpp	unchanged	PASS
+00aa76d0	self	00aa76d0	??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z	??0CChunkedFileRawDataChunk@@QAE@PBD@Z	evidence Ego_r+FableWin
+00aa76d0	flags		(default)	/GS	`// Flags:` line of the source
+00aa76d0	option_s		-	../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp	thin row
+00aa76d0	source		00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa76d0.cpp	<plans>/src3/CHUNKEDFILE/src/00aa76d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa76d0	test		00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa76d0_test.cpp	unchanged	PASS
+00aa76d0	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
+00aa76d0	call	0129e4b8	??_7CChunkedFileRawDataChunk_Retail@@6B@	??_7CChunkedFileRawDataChunk@@6B@	evidence Ego_d; self of target: none
+00aa7850	self	00aa7850	?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00aa7850	source		00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850.cpp	<plans>/src3/CHUNKEDFILE/src/00aa7850.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa7850	test		00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850_test.cpp	unchanged	PASS
+00aa7850	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
+00aa7850	call	0129e4b8	??_7CChunkedFileRawDataChunk_Retail@@6B@	??_7CChunkedFileRawDataChunk@@6B@	evidence Ego_d; self of target: none
+00aa83b0	self	00aa83b0	??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z	evidence Ego_r+FableWin
+00aa83b0	source		00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa83b0.cpp	<plans>/src3/CHUNKEDFILE/src/00aa83b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa83b0	test		00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa83b0_test.cpp	unchanged	PASS
+00aa83b0	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
+00aa83b0	call	0129e4f0	??_7CChunkedFileSuperChunk_Retail@@6B@	??_7CChunkedFileSuperChunk@@6B@	evidence Ego_d; self of target: none
+00aa8490	self	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	??1CChunkedFileSuperChunk@@UAE@XZ	evidence Ego_r+FableWin
+00aa8490	source		00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490.cpp	<plans>/src3/CHUNKEDFILE/src/00aa8490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa8490	test		00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp	unchanged	PASS
+00aa8490	call	0129e4f0	??_7CChunkedFileSuperChunk_Retail@@6B@	??_7CChunkedFileSuperChunk@@6B@	evidence Ego_d; self of target: none
+00aa8490	call	00aa8400	?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ	evidence Ego_r+FableWin; self of target: none
+00aa8490	call	0129e474	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	evidence Ego_d; self of target: none
+00aa9670	self	00aa9670	(no line)	?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00aa9670	source		00/aa/C3DMeshFileHelpersChunk_CreateNewInstance_00aa9670.cpp	<plans>/src3/CHUNKEDFILE/src/00aa9670.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aa9670	test		00/aa/C3DMeshFileHelpersChunk_CreateNewInstance_00aa9670_test.cpp	unchanged	PASS
+00aae0b0	self	00aae0b0	(no line)	?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00aae0b0	source		00/aa/C3DAnimFileHelpersChunk_CreateNewInstance_00aae0b0.cpp	<plans>/src3/CHUNKEDFILE/src/00aae0b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aae0b0	test		00/aa/C3DAnimFileHelpersChunk_CreateNewInstance_00aae0b0_test.cpp	unchanged	PASS
+00aae400	self	00aae400	(no line)	?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00aae400	source		00/aa/C3DAnimFileMovementVectorChunk_CreateNewInstance_00aae400.cpp	<plans>/src3/CHUNKEDFILE/src/00aae400.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aae400	test		00/aa/C3DAnimFileMovementVectorChunk_CreateNewInstance_00aae400_test.cpp	unchanged	PASS
+00abc8e0	self	00abc8e0	(no line)	?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00abc8e0	source		00/ab/C3DMeshFileTrianglesChunk_CreateNewInstance_00abc8e0.cpp	<plans>/src3/CHUNKEDFILE/src/00abc8e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00abc8e0	test		00/ab/C3DMeshFileTrianglesChunk_CreateNewInstance_00abc8e0_test.cpp	unchanged	PASS
+00abfbb0	self	00abfbb0	(no line)	?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ	evidence Ego_r+FableWin
+00abfbb0	source		00/ab/C3DMeshFileMaterialListChunk_CreateNewInstance_00abfbb0.cpp	<plans>/src3/CHUNKEDFILE/src/00abfbb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00abfbb0	test		00/ab/C3DMeshFileMaterialListChunk_CreateNewInstance_00abfbb0_test.cpp	unchanged	PASS
+00a9c960	descriptive	00a9c960		?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z	no PDB line found by ev(); see note in KITS3.md
+00a9a2e0	move	00a9a2e0	rtti_identified	agree_unverified	
+00a9c960	move	00a9c960	agree_unverified	agree_descriptive	
+00a9ce20	move	00a9ce20	rtti_identified	agree_unverified	
+00aa7590	move	00aa7590	split_fixable	agree_pdb	
+00aa75c0	stays_open	00aa75c0	split_fixable	stays: 00aa7370 binds ??1CChunkedFileChunk@@QAE@XZ	
+00aa76d0	move	00aa76d0	standin	agree_pdb	
+00aa7850	move	00aa7850	rtti_identified	agree_pdb	
+00aa83b0	move	00aa83b0	standin	agree_pdb	
+00aa8400	move	00aa8400	split_fixable	agree_pdb	
+00aa8490	move	00aa8490	split_fixable	agree_pdb	
+0129e474	move	0129e474	split_fixable	agree_pdb	
+0129e4b8	move	0129e4b8	split_fixable	agree_pdb	
+0129e4f0	move	0129e4f0	split_fixable	agree_pdb	

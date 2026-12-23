@@ -1,0 +1,119 @@
+row	kind	address	old	new	note
+005edea3	self	005edea3	?GetAbilityMaximumLevel@CTCInventoryAbilities_Retail@@QAEJJ@Z	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	evidence Ego_r+FableWin
+005edea3	source		00/5e/CTCInventoryAbilities_GetAbilityMaximumLevel_005edea3.cpp	<lane>/ab_005edea3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005edea3	test		00/5e/CTCInventoryAbilities_GetAbilityMaximumLevel_005edea3_test.cpp	unchanged	PASS
+005f79bd	self	005f79bd	?__uninitialized_copy@std@@YIPAUSValue04@FableCopy_005f79bd@@PBU23@0PAU23@ABU__false_type@@@Z	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z	evidence none
+005f79bd	source		00/5f/std_uninitializedcopy_005f79bd.cpp	<lane>/005f79bd.cpp	HEAD grade MATCH; new grade MATCH
+005f79bd	test		00/5f/std_uninitializedcopy_005f79bd_test.cpp	unchanged	PASS
+005f9495	self	005f9495	?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	same
+005f9495	source		00/5f/stdvectorEHeroAbility_Minsertoverflow_005f9495.cpp	<plans>/src1/005f9495.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f9495	test		00/5f/stdvectorEHeroAbility_Minsertoverflow_005f9495_test.cpp	unchanged	PASS
+005f9495	call	005f79bd	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PBW42@0PAW42@ABU__false_type@1@@Z	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z	evidence none; is the self
+005f9633	self	005f9633	?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z	?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z	same
+005f9633	source		00/5f/stdvectorEHeroAbility_Mfillinsert_005f9633.cpp	<plans>/src1/005f9633.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f9633	test		00/5f/stdvectorEHeroAbility_Mfillinsert_005f9633_test.cpp	unchanged	PASS
+005f9633	call	005f79bd	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z	evidence none; is the self
+005f9633	call	005f7c13	?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+005f9633	call	005f8220	?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z	??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z	evidence none; is the self
+005f8220	self	005f8220	?Fill_n_impl@@YIPAKPAKI0@Z	??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z	evidence none
+005f8220	source		00/5f/global_Fillnunsignedlongunsignedintunsignedlong_005f8220.cpp	<lane>/005f8220.cpp	HEAD grade MATCH; new grade MATCH
+005f8220	test		00/5f/global_Fillnunsignedlongunsignedintunsignedlong_005f8220_test.cpp	<lane>/005f8220_test.cpp	PASS new text
+005f82fb	self	005f82fb	?Forward_CForwarder_005f82fb@CForwarder_005f82fb@@QAEPAXPAX0@Z	??$__copy_backward_ptrs@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z	evidence none
+005f82fb	source		00/5f/unattributed_ForwardCForwarder005f82fb_005f82fb.cpp	<plans>/src1/005f82fb.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f82fb	test		00/5f/unattributed_ForwardCForwarder005f82fb_005f82fb_test.cpp	unchanged	PASS
+005f82fb	call	005f7c13	?Helper@CForwarder_005f82fb@@QAEPAXPAXABUSScalarTag@@J@Z	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0058509f	self	0058509f	?OnItemAdded@CTCInventory@@MAEXJ_N0@Z	?OnItemAdded@CTCInventory@@MAEXJ_N0@Z	same
+0058509f	source		00/58/CTCInventory_OnItemAdded_0058509f.cpp	<lane>/in_0058509f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0058509f	test		00/58/CTCInventory_OnItemAdded_0058509f_test.cpp	unchanged	PASS
+0058509f	call	00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	evidence Ego_r+FableWin; is the self
+005c0c99	self	005c0c99	?GetDef_005c0c99@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z	evidence FableWin
+005c0c99	source		00/5c/CDefinitionManager_GetDef005c0c99_005c0c99.cpp	<lane>/005c0c99.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c0c99	test		00/5c/CDefinitionManager_GetDef005c0c99_005c0c99_test.cpp	unchanged	PASS
+005c024a	self	005c024a	?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z	?AddCategory@CTCInventoryBase@NInventory@@IAEXPAV12@JPAVCThing@@@Z	evidence Ego_r+FableWin
+005c024a	source		00/5c/CTCInventoryBase_AddCategory_005c024a.cpp	<plans>/src1/005c024a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c024a	test		00/5c/CTCInventoryBase_AddCategory_005c024a_test.cpp	unchanged	PASS
+005c024a	call	005c0c99	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerSlot@@@Z	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z	evidence FableWin; is the self
+005c024a	call	005bfcd9	??0CCategory@NInventory@@QAE@UCDefPointer@@PAUCTCInventoryBase_Retail@@J@Z	??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z	evidence Ego_r+FableWin; is the self
+005c024a	call	005c2d32	?push_back@CCategoryVector@@QAEXABVCCategory@NInventory@@@Z	?push_back@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEXABVCCategory@NInventory@@@Z	evidence none; is the self
+005eeee6	self	005eeee6	?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z	?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z	same
+005eeee6	source		00/5e/CTCInventoryAbilities_UpgradeAbility_005eeee6.cpp	<lane>/ab_005eeee6.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005eeee6	test		00/5e/CTCInventoryAbilities_UpgradeAbility_005eeee6_test.cpp	unchanged	PASS
+005eeee6	call	006ac690	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	?LearnAbility@CThingPlayerCreature@@QAE_NW4EHeroAbility@@_NJ1@Z	evidence Ego_r+FableWin; is the self
+005eef84	self	005eef84	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z	same
+005eef84	source		00/5e/CTCInventoryAbilities_ForceAbilityLevelTo_005eef84.cpp	<lane>/ab_005eef84.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005eef84	test		00/5e/CTCInventoryAbilities_ForceAbilityLevelTo_005eef84_test.cpp	unchanged	PASS
+005f3eca	self	005f3eca	?ForceAllAbilitiesToLevel@CTCInventoryAbilities_Retail@@QAEXJ@Z	?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z	evidence Ego_r+FableWin
+005f3eca	source		00/5f/CTCInventoryAbilities_ForceAllAbilitiesToLevel_005f3eca.cpp	<plans>/src1/005f3eca.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f3eca	test		00/5f/CTCInventoryAbilities_ForceAllAbilitiesToLevel_005f3eca_test.cpp	unchanged	PASS
+005f3eca	call	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	evidence Ego_r+FableWin; is the self
+005f3eca	call	005eef84	?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z	evidence Ego_r+FableWin; is the self
+005f3f14	self	005f3f14	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities_Retail@@QAEXXZ	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ	evidence Ego_r+FableWin
+005f3f14	source		00/5f/CTCInventoryAbilities_ForceAllAbilitiesToNextLevel_005f3f14.cpp	<plans>/src1/005f3f14.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f3f14	test		00/5f/CTCInventoryAbilities_ForceAllAbilitiesToNextLevel_005f3f14_test.cpp	unchanged	PASS
+005f3f14	call	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	evidence Ego_r+FableWin; is the self
+005f3f14	call	005eef84	?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z	evidence Ego_r+FableWin; is the self
+005f1b10	self	005f1b10	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z	same
+005f1b10	source		00/5f/CTCInventoryAbilities_ConstructPCMagicList_005f1b10.cpp	<lane>/005f1b10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f1b10	test		00/5f/CTCInventoryAbilities_ConstructPCMagicList_005f1b10_test.cpp	unchanged	PASS
+005f519f	self	005f519f	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z	same
+005f519f	source		00/5f/CTCInventoryAbilities_ConstructScreen_005f519f.cpp	<plans>/src1/005f519f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f519f	test		00/5f/CTCInventoryAbilities_ConstructScreen_005f519f_test.cpp	unchanged	PASS
+00582027	self	00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	same
+00582027	source		00/58/CTCInventory_GetQuickAccessNextFreeSlot_00582027.cpp	<lane>/in_00582027.cpp	HEAD grade MATCH; new grade MATCH
+00582027	test		00/58/CTCInventory_GetQuickAccessNextFreeSlot_00582027_test.cpp	unchanged	PASS
+005bfcd9	self	005bfcd9	??0CCategory_Retail@@QAE@VCDefPointer@@PAUCTCInventoryBase@@J@Z	??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z	evidence Ego_r+FableWin
+005bfcd9	source		00/5b/CCategory_CCategory_005bfcd9.cpp	<plans>/src1/005bfcd9.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bfcd9	test		00/5b/CCategory_CCategory_005bfcd9_test.cpp	unchanged	PASS
+005bfcd9	call	005c2aa9	?resize@CItemVector@@QAEXK@Z	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin; self of target: ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z
+005c0121	self	005c0121	(no line)	?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ	evidence Ego_r+FableWin
+005c0121	source		00/5c/NInventoryCTCInventoryBase_OnCreate_005c0121.cpp	<lane>/005c0121.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c0121	test		00/5c/NInventoryCTCInventoryBase_OnCreate_005c0121_test.cpp	unchanged	PASS
+005edea3	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f79bd	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 005eeff2=
+005f9495	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f9633	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f8220	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 005eeff2=
+005f82fb	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0058509f	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005c0c99	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005c024a	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005eeee6	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005eef84	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f3eca	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f3f14	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f1b10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f519f	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00582027	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005bfcd9	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005c0121	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00582027	binding	00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z		goes
+005bfcd9	binding	005bfcd9	??0CCategory@NInventory@@QAE@UCDefPointer@@PAUCTCInventoryBase_Retail@@J@Z		goes
+005c0c99	binding	005c0c99	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerSlot@@@Z		goes
+005c2aa9	binding	005c2aa9	?resize@CItemVector@@QAEXK@Z		goes
+005c2d32	binding	005c2d32	?push_back@CCategoryVector@@QAEXABVCCategory@NInventory@@@Z		no line
+005ee02e	binding	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z		STAYS, binders 005ee0e7
+005eef84	binding	005eef84	?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z		goes
+005f79bd	binding	005f79bd	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z		goes
+005f79bd	binding	005f79bd	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PBW42@0PAW42@ABU__false_type@1@@Z		goes
+005f7c13	binding	005f7c13	?Helper@CForwarder_005f82fb@@QAEPAXPAXABUSScalarTag@@J@Z		goes
+005f7c13	binding	005f7c13	?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z		goes
+005f8220	binding	005f8220	?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z		goes
+006ac690	binding	006ac690	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z		STAYS, binders 005ee0e7
+00582027	move	00582027	split_fixable	agree_pdb	
+005bfcd9	move	005bfcd9	split_fixable	agree_pdb	
+005c024a	move	005c024a	split_fixable	agree_pdb	
+005c0c99	move	005c0c99	split_fixable	agree_pdb	
+005c2aa9	stays_open	005c2aa9	split_unknown	stays: 005c2ad8 binds ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z own self binds ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	
+005c2d32	move	005c2d32	split_unknown	agree_std	
+005edea3	move	005edea3	split_fixable	agree_pdb	
+005ee02e	stays_open	005ee02e	split_fixable	stays: 005ee0e7 binds ?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@	
+005eef84	move	005eef84	split_fixable	agree_pdb	
+005f3eca	move	005f3eca	standin	agree_pdb	
+005f3f14	move	005f3f14	standin	agree_pdb	
+005f79bd	move	005f79bd	split_unknown	agree_std	
+005f7c13	move	005f7c13	split_unknown	agree_std	
+005f8220	move	005f8220	split_unknown	agree_std	
+005f82fb	move	005f82fb	standin	agree_std	
+005f9495	stays_open	005f9495	split_unknown	stays: 005f9bcd binds ?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4	
+005f9633	stays_open	005f9633	split_unknown	stays: 005f9df8 binds ?_M_fill_insert@?$vector@W4EHeroAbility@@V?$allocator@W4EHer	
+006ac690	stays_open	006ac690	split_fixable	stays: 005ee0e7 binds ?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	

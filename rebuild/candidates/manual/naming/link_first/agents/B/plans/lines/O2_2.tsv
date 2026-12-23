@@ -1,0 +1,138 @@
+row	kind	address	old	new	note
+007366c0	self	007366c0	?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z	?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z	same
+007366c0	source		00/73/CTCCombat_RemoveMeleeFlourishAbility_007366c0.cpp	<lane>/007366c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007366c0	test		00/73/CTCCombat_RemoveMeleeFlourishAbility_007366c0_test.cpp	unchanged	PASS
+007366c0	call	00738810	?__find@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none; is the self
+007366c0	call	00738720	?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	??$remove_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	evidence none; is the self
+007366c0	call	00737cf0	?__copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+007366c0	call	00738c20	?__destroy_aux@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00738720	self	00738720	?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	??$remove_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	evidence none
+00738720	source		00/73/global_removecopy_00738720.cpp	<lane>/00738720.cpp	HEAD grade MATCH; new grade MATCH
+00738720	test		00/73/global_removecopy_00738720_test.cpp	unchanged	PASS
+00738810	self	00738810	?Find_00738810@@YIPAJPAJ0ABJUCIteratorTag@@@Z	??$__find@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	evidence none
+00738810	source		00/73/global_Find00738810_00738810.cpp	<lane>/00738810.cpp	HEAD grade MATCH; new grade MATCH
+00738810	test		00/73/global_Find00738810_00738810_test.cpp	unchanged	PASS
+00738c20	self	00738c20	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z	same
+00738c20	source		00/73/global_Destroy00738c20_00738c20.cpp	<lane>/00738c20.cpp	HEAD grade MATCH; new grade MATCH
+00738c20	test		00/73/global_Destroy00738c20_00738c20_test.cpp	unchanged	PASS
+00693250	self	00693250	?GetPActionAnimSet@?A0x1087b3ed@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	?GetPActionAnimSet@?A0x348506c0@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	same
+00693250	source		00/69/anonymousnamespace_GetPActionAnimSet_00693250.cpp	<lane>/00693250.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00693250	test		00/69/anonymousnamespace_GetPActionAnimSet_00693250_test.cpp	unchanged	PASS
+00693250	call	00693140	?GetActionAnimSetList@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z	?GetActionAnimSetList@?A0x348506c0@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z	evidence Ego_r+FableWin; is the self
+008f4aa0	self	008f4aa0	?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThingCreatureBase@@J@Z	?GetPActionAnimSet@?A0xa658874a@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	evidence Ego_r+FableWin
+008f4aa0	source		00/8f/global_GetSingleActionAnimSet_008f4aa0.cpp	<lane>/008f4aa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f4aa0	test		00/8f/global_GetSingleActionAnimSet_008f4aa0_test.cpp	unchanged	PASS
+008f4aa0	call	008f4990	?GetActionAnimSetList_008f4990@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z	?GetActionAnimSetList@?A0xa658874a@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z	evidence Ego_r+FableWin; is the self
+008f4b00	self	008f4b00	(no line)	?Initialise@CCreatureAction_DragonFlyInto@@UAEXXZ	evidence Ego_r+FableWin
+008f4b00	source		00/8f/CCreatureActionDragonFlyInto_Initialise_008f4b00.cpp	<lane>/008f4b00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f4b00	test		00/8f/CCreatureActionDragonFlyInto_Initialise_008f4b00_test.cpp	unchanged	PASS
+008f4b00	call	008f4aa0	?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThing@@J@Z	?GetPActionAnimSet@?A0x98de60db@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	evidence Ego_r+FableWin; is the self
+006f9f90	self	006f9f90	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	same
+006f9f90	source		00/6f/NAnimationEventsCManager_LoadBinary_006f9f90.cpp	<lane>/006f9f90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006f9f90	test		00/6f/NAnimationEventsCManager_LoadBinary_006f9f90_test.cpp	unchanged	PASS
+006f9f90	call	006fcf90	?resize@EventPairVector@NAnimationEvents@@QAEXKABUEventPair@2@@Z	?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXIABU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@@Z	evidence none; is the self
+006f9f90	call	006fade0	?resize@EventVector@NAnimationEvents@@QAEXJABVCEvent@2@@Z	?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@Z	evidence Ego_r+FableWin; is the self
+006fd170	self	006fd170	?SetAsAttachingWithMode@CThingPropertyDialog@@QAEXK@Z	?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXI@Z	evidence Ego_r+FableWin
+006fd170	source		00/6f/CThingPropertyDialog_SetAsAttachingWithMode_006fd170.cpp	<lane>/006fd170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006fd170	test		00/6f/CThingPropertyDialog_SetAsAttachingWithMode_006fd170_test.cpp	unchanged	PASS
+006fd170	call	006fcf90	?Resize@CThingPropertyDialog@@QAEXKABUSElement@@@Z	?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXIABU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@@Z	evidence none; is the self
+00744d00	self	00744d00	?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ	?ReactToAlerts@CTCPerceiveThing@@AAEXXZ	evidence Ego_r+FableWin
+00744d00	source		00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp	<plans>/src2/00744d00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00744d00	test		00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp	unchanged	PASS
+00744d00	call	00746260	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABU?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	evidence Ego_r+FableWin; is the self
+00744d00	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+00744d00	call	007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveAlert@@QAEXXZ	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	evidence Ego_r+FableWin; is the self
+00746260	self	00746260	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	evidence Ego_r+FableWin
+00746260	source		00/74/CMessageEventManager_FindMostRecentMessage_00746260.cpp	<lane>/00746260.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00746260	test		00/74/CMessageEventManager_FindMostRecentMessage_00746260_test.cpp	unchanged	PASS
+0090f110	self	0090f110	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	same
+0090f110	source		00/90/CAIStateGroupMinionReactToAlert_FindAlertEvent_0090f110.cpp	<lane>/0090f110.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0090f110	test		00/90/CAIStateGroupMinionReactToAlert_FindAlertEvent_0090f110_test.cpp	unchanged	PASS
+0090f110	call	00746260	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@@Z	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	evidence Ego_r+FableWin; is the self
+00655c13	self	00655c13	?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABUvalue_type_00654d58@1@@Z	?_M_create_node@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence none
+00655c13	source		00/65/CRetailListnode0x10_Buynode_00655c13.cpp	<lane>/00655c13.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00655c13	test		00/65/CRetailListnode0x10_Buynode_00655c13_test.cpp	unchanged	PASS
+00655c13	call	00654d58	??0value_type_00654d58@CRetailList_node0x10@@QAE@ABU01@@Z	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	evidence FableWin; is the self
+00655f8b	self	00655f8b	(no line)	?insert@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence none
+00655f8b	source		00/65/global_ListNodeInsertBefore00655f8b_00655f8b.cpp	<lane>/00655f8b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00655f8b	test		00/65/global_ListNodeInsertBefore00655f8b_00655f8b_test.cpp	unchanged	PASS
+00655f8b	call	00655c13	?AllocateInsertNode_00655f8b@@YGPAUInsertNode_00655f8b@@K@Z	?_M_create_node@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence none; is the self
+0065617d	self	0065617d	?ListPushFrontWrapper_0065617d@ListWrapper_0065617d@@QAEXK@Z	?push_back@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence FableWin
+0065617d	source		00/65/global_ListPushFrontWrapper0065617d_0065617d.cpp	<lane>/0065617d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065617d	test		00/65/global_ListPushFrontWrapper0065617d_0065617d_test.cpp	unchanged	PASS
+0065617d	call	00655f8b	?InsertBefore@ListWrapper_0065617d@@QAEXPAKUListIterator_0065617d@@K@Z	?insert@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence none; is the self
+0076d1b0	self	0076d1b0	(no line)	?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	evidence Ego_r+FableWin
+0076d1b0	source		00/76/CTCEnemy_AddEnemyThing_0076d1b0.cpp	<lane>/0076d1b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076d1b0	test		00/76/CTCEnemy_AddEnemyThing_0076d1b0_test.cpp	unchanged	PASS
+0076d1b0	call	0076d5d0	?__find@std@@YI?AUCThingListIterator@@U2@0ABQAVCThing@@ABUinput_iterator_tag@1@@Z	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	evidence none; is the self
+0076d1b0	call	0065617d	?push_back@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	?push_back@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	evidence FableWin; is the self
+0076d6f0	self	0076d6f0	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	evidence none
+0076d6f0	source		00/76/global_FindThingInList_0076d6f0.cpp	<lane>/0076d6f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076d6f0	test		00/76/global_FindThingInList_0076d6f0_test.cpp	unchanged	PASS
+0076d6f0	call	0076d5d0	?FindThingInListImpl@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	evidence none; is the self
+0076cc00	self	0076cc00	(no line)	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	evidence Ego_r+FableWin
+0076cc00	source		00/76/CTCEnemy_RemoveEnemyThing_0076cc00.cpp	<plans>/src2/0076cc00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0076cc00	test		00/76/CTCEnemy_RemoveEnemyThing_0076cc00_test.cpp	unchanged	PASS
+0076cc00	call	0076d6f0	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	evidence none; is the self
+0071f5e0	self	0071f5e0	?__unguarded_linear_insert@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	??$__unguarded_linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z	evidence none
+0071f5e0	source		00/71/global_unguardedlinearinsert_0071f5e0.cpp	<lane>/0071f5e0.cpp	HEAD grade MATCH; new grade MATCH
+0071f5e0	test		00/71/global_unguardedlinearinsert_0071f5e0_test.cpp	unchanged	PASS
+00720cb0	self	00720cb0	??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z	??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z	same
+00720cb0	source		00/72/global_linearinsert_00720cb0.cpp	<lane>/00720cb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00720cb0	test		00/72/global_linearinsert_00720cb0_test.cpp	unchanged	PASS
+00720cb0	call	0071edd0	?__copy_backward@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@H@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; self of target: ?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAccessIterato
+00720cb0	call	005ba48a	??0SRecordTail@@QAE@ABU0@@Z	??0CCompositeBlendDesc@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00720cb0	call	0071f5e0	?__unguarded_linear_insert@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	??$__unguarded_linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z	evidence none; is the self
+0086d5a0	self	0086d5a0	?__copy_backward@@YIPAUSVectorMap@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0086d5a0	source		00/86/STL_copybackward_0086d5a0.cpp	<lane>/0086d5a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0086d5a0	test		00/86/STL_copybackward_0086d5a0_test.cpp	unchanged	PASS
+0086d5a0	call	006741e0	??4SVector_006741e0@@QAEAAU0@ABU0@@Z	??4?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	evidence FableWin; self of target: none
+0086d530	self	0086d530	??$__uninitialized_copy@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABU__false_type@0@@Z	same
+0086d530	source		00/86/std_uninitializedcopyCTextureMorphMapCTextureMorphMa_0086d530.cpp	<lane>/0086d530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0086d530	test		00/86/std_uninitializedcopyCTextureMorphMapCTextureMorphMa_0086d530_test.cpp	unchanged	PASS
+0086e4b0	self	0086e4b0	?FillInsert@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@IABU2@@Z	?_M_fill_insert@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@IABV3@@Z	evidence none
+0086e4b0	source		00/86/STLVectorElement16_FillInsert0086e4b0_0086e4b0.cpp	<lane>/0086e4b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0086e4b0	test		00/86/STLVectorElement16_FillInsert0086e4b0_0086e4b0_test.cpp	unchanged	PASS
+0086e4b0	call	00673e10	??0Inner_0086e4b0@@QAE@ABU0@@Z	??0?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0086e4b0	call	0086d530	?UninitCopy@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@@Z	??$__uninitialized_copy@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABU__false_type@0@@Z	evidence none; is the self
+0086e4b0	call	0086d5a0	?CopyBackward@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@PAH@Z	??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0086e4b0	call	0086d570	?UninitFill@@YIPAUElement_0086e4b0@@PAU1@IABU1@@Z	??$uninitialized_fill_n@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@IV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@IABV1@@Z	evidence none; is the self
+0086e4b0	call	0086d980	?Fill@@YIXPAUElement_0086e4b0@@0ABU1@@Z	??$fill@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V1@@std@@YIXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@0ABV1@@Z	evidence none; is the self
+0086e4b0	call	0086e1c0	?Grow@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@ABU2@ABUTag_0086e4b0@@I_N@Z	?_M_insert_overflow@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@IAEXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+0086ea80	self	0086ea80	(no line)	?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin
+0086ea80	source		00/86/STLvector_resize_0086ea80.cpp	<plans>/src2/0086ea80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0086ea80	test		00/86/STLvector_resize_0086ea80_test.cpp	unchanged	PASS
+005ba48a	move	005ba48a	split_fixable	agree_pdb	
+00654d58	move	00654d58	split_fixable	agree_pdb	
+00655c13	move	00655c13	split_unknown	agree_std	
+00655f8b	move	00655f8b	split_unknown	agree_std	
+0065617d	move	0065617d	split_fixable	agree_pdb	
+00673e10	stays_open	00673e10	split_fixable	stays: 0086e5c0 binds ??0Buffer@N0086e5c0@@QAE@ABU01@@Z 00674a80 binds ??0CCharString@N_00673e10@@QAE@ABU01@@Z 00674ce0 binds ??0CEntryVector@@QAE@ABU0@@Z	
+006741e0	stays_open	006741e0	split_fixable	stays: 00675b60 binds ??4?$CArray@UCTextureMorph@@@@QAEAAV0@ABV0@@Z 0086d980 binds ??4?$CVector@U?$CKeyValuePair@KVCTextureMorph@CRandomAppeara 0086dc50 binds ??4?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@	
+00693140	move	00693140	split_fixable	agree_pdb	
+006fade0	stays_open	006fade0	split_fixable	stays: 006f9820 binds ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@NAnim 006fa3f0 binds ?resize@EventVector@NAnimationEvents@@QAEXJABVCEvent@2@@Z	
+006fcf90	move	006fcf90	split_unknown	agree_std	
+006fd170	move	006fd170	agree_unverified	agree_pdb	
+0071edd0	move	0071edd0	standin	split_* (stays: own self binds ?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00U)	
+0071f5e0	move	0071f5e0	split_unknown	agree_std	
+00720cb0	stays_open	00720cb0	split_unknown	stays: 00721360 binds ?LinearInsert_00720cb0@@YIXPAUSPair@@0U1@USCompare@@@Z	
+00737cf0	move	00737cf0	split_unknown	agree_std	
+00738720	move	00738720	agree_unverified	agree_std	
+00738810	move	00738810	split_unknown	agree_std	
+00738c20	move	00738c20	split_unknown	agree_std	
+007449b0	move	007449b0	split_fixable	agree_pdb	
+00744d00	move	00744d00	split_fixable	agree_pdb	
+00746260	move	00746260	split_unknown	agree_pdb	
+0076cc00	stays_open	0076cc00	split_fixable	stays: 0065a852 binds ?RemoveEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	
+0076d5d0	move	0076d5d0	split_unknown	agree_std	
+0076d6f0	move	0076d6f0	standin	agree_std	
+0086d530	move	0086d530	split_unknown	agree_std	
+0086d570	move	0086d570	split_unknown	agree_std	
+0086d5a0	move	0086d5a0	split_unknown	agree_std	
+0086d980	move	0086d980	split_unknown	agree_std	
+0086e1c0	move	0086e1c0	split_unknown	agree_std	
+0086e4b0	move	0086e4b0	split_unknown	agree_std	
+0086ea80	move	0086ea80	split_fixable	agree_pdb	
+008f4990	move	008f4990	split_fixable	agree_pdb	
+008f4aa0	move	008f4aa0	split_unknown	agree_pdb	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 006c17b0 binds ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 0065935e binds ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVC 008d06c0 binds ?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	

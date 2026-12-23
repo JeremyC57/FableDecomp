@@ -1,0 +1,67 @@
+row	kind	address	old	new	note
+007719c0	self	007719c0	?GetDef_007719c0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCOpinionSourceDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionSourceDef@@@@@Z	evidence FableWin
+007719c0	source		00/77/CDefinitionManager_GetDefCOpinionSourceDef_007719c0.cpp	<lane>/007719c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007719c0	test		00/77/CDefinitionManager_GetDefCOpinionSourceDef_007719c0_test.cpp	unchanged	not run
+007713c0	self	007713c0	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	same
+007713c0	source		00/77/CTCOpinionSource_SetupFromDef_007713c0.cpp	<plans>/src2/007713c0.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(219v219)
+007713c0	test		00/77/CTCOpinionSource_SetupFromDef_007713c0_test.cpp	unchanged	not run
+007713c0	call	007719c0	??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z	??$GetDef@VCOpinionSourceDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionSourceDef@@@@@Z	evidence FableWin; is the self
+00750be0	self	00750be0	??0CTCExplodingObject@@QAE@AAVCThing@@@Z	??0CTCExplodingObject@@QAE@AAVCThing@@@Z	same
+00750be0	source		00/75/CTCExplodingObject_CTCExplodingObject_00750be0.cpp	<plans>/src2/00750be0.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(232v234)
+00750be0	test		00/75/CTCExplodingObject_CTCExplodingObject_00750be0_test.cpp	unchanged	not run
+00750be0	call	00751190	??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	??$GetSubDef@VCExplosionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	evidence Ego_r+FableWin; is the self
+0080c3c0	self	0080c3c0	?OnInitialActivate@CTCDExplosion@@UAEXXZ	?OnInitialActivate@CTCDExplosion@@UAEXXZ	same
+0080c3c0	source		00/80/CTCDExplosion_OnInitialActivate_0080c3c0.cpp	<plans>/src2/0080c3c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080c3c0	test		00/80/CTCDExplosion_OnInitialActivate_0080c3c0_test.cpp	unchanged	not run
+0080c3c0	call	00751190	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z	??$GetSubDef@VCExplosionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	evidence Ego_r+FableWin; is the self
+009ca4c0	self	009ca4c0	?UninitCopy_CountedPointerLong_009ca4c0@@YIPAUSCountedPointerLong_009ca4c0@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z	evidence none
+009ca4c0	source		00/9c/global_UninitCopyCountedPointerLong009ca4c0_009ca4c0.cpp	<plans>/src2/009ca4c0.cpp	HEAD grade MATCH; new grade MATCH
+009ca4c0	test		00/9c/global_UninitCopyCountedPointerLong009ca4c0_009ca4c0_test.cpp	unchanged	not run
+009cb1f0	self	009cb1f0	(no line)	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin
+009cb1f0	source		00/9c/stdvectorNGameTextCDataBankTextEntry_reserve_009cb1f0.cpp	<plans>/src2/009cb1f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009cb1f0	test		00/9c/stdvectorNGameTextCDataBankTextEntry_reserve_009cb1f0_test.cpp	unchanged	not run
+009e6a70	self	009e6a70	??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@UCSymbolGroupEquals@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0UCSymbolGroupEquals@@ABUrandom_access_iterator_tag@0@@Z	??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@ABUrandom_access_iterator_tag@0@@Z	evidence none
+009e6a70	source		00/9e/std_findif_009e6a70.cpp	<plans>/src2/009e6a70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e6a70	test		00/9e/std_findif_009e6a70_test.cpp	unchanged	not run
+009e6a70	call	00411570	?Compare@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	evidence Ego_r+FableWin; is the self
+009e7380	self	009e7380	??$remove_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@@Z	??$remove_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@@Z	same
+009e7380	source		00/9e/std_removeifpairCCharStringCSymbolInfoCPredHasGroupN_009e7380.cpp	<plans>/src2/009e7380.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e7380	test		00/9e/std_removeifpairCCharStringCSymbolInfoCPredHasGroupN_009e7380_test.cpp	unchanged	not run
+009e9900	self	009e9900	??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+009e9900	source		00/9e/STL_copy_009e9900.cpp	<plans>/src2/009e9900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e9900	test		00/9e/STL_copy_009e9900_test.cpp	unchanged	not run
+009e9900	call	00485b6c	?_M_insert_overflow@?$vector@E@std@@QAEXPAEABEABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z	evidence none; is the self
+009e99c0	self	009e99c0	??0CMemoryFile@@QAE@ABV0@@Z	??0CMemoryFile@@QAE@ABV0@@Z	same
+009e99c0	source		00/9e/CMemoryFile_CMemoryFile_009e99c0.cpp	<plans>/src2/009e99c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e99c0	test		00/9e/CMemoryFile_CMemoryFile_009e99c0_test.cpp	unchanged	not run
+009e99c0	call	009e9900	?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0098ba10	self	0098ba10	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z	evidence FableWin
+0098ba10	source		00/98/CCountedPointerCShaderResource_DeleteData_0098ba10.cpp	<plans>/src2/0098ba10.cpp	HEAD grade MATCH; new grade MATCH
+0098ba10	test		00/98/CCountedPointerCShaderResource_DeleteData_0098ba10_test.cpp	unchanged	not run
+0098b860	self	0098b860	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ	same
+0098b860	source		00/98/CShaderRenderManager_CreateResource_0098b860.cpp	<plans>/src2/0098b860.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+0098b860	test		00/98/CShaderRenderManager_CreateResource_0098b860_test.cpp	unchanged	not run
+0098b860	call	00a5d4d0	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	evidence Ego_r+FableWin; self of target: ?M@C_00a5d4d0@@QAEXK@Z
+009e9760	self	009e9760	?Copy@CMemoryFile@@AAEXABV1@@Z	?Copy@CMemoryFile@@AAEXABV1@@Z	same
+009e9760	source		00/9e/CMemoryFile_Copy_009e9760.cpp	<plans>/src2/009e9760.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e9760	test		00/9e/CMemoryFile_Copy_009e9760_test.cpp	unchanged	not run
+00a5b650	self	00a5b650	(no line)	?Copy@CCachedFile@@AAEXABV1@@Z	evidence Ego_r+FableWin
+00a5b650	source		00/a5/CCachedFile_Copy_00a5b650.cpp	<plans>/src2/00a5b650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5b650	test		00/a5/CCachedFile_Copy_00a5b650_test.cpp	unchanged	not run
+009c82c0	self	009c82c0	(no line)	?NotifyBankSize@CDataBank@NGameText@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	evidence Ego_r+FableWin
+009c82c0	source		00/9c/NGameTextCDataBank_NotifyBankSize_009c82c0.cpp	<plans>/src2/009c82c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009c82c0	test		00/9c/NGameTextCDataBank_NotifyBankSize_009c82c0_test.cpp	unchanged	not run
+009c82c0	call	009cb1f0	?reserve@?$CArray@VCDataBankTextEntry@NGameText@@@@QAEXK@Z	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXI@Z	evidence Ego_r+FableWin; is the self
+009c82c0	call	009cb2a0	?reserve@?$CArray@VCDataBankGroupEntry@NGameText@@@@QAEXK@Z	?reserve@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXI@Z	evidence FableWin; self of target: none
+00411570	stays_open	00411570	split_fixable	stays: 008330d0 binds ?Compare@@YIJPBD0@Z 006d41f0 binds ?Compare@N006d41f0@@YIHPBD0@Z 00787f29 binds ?Compare_00411570@@YIJPBD0@Z	
+00485b6c	move	00485b6c	split_unknown	agree_std	
+00751190	move	00751190	split_fixable	agree_pdb	
+007719c0	move	007719c0	split_unknown	agree_pdb	
+0098b860	stays_open	0098b860	split_fixable	stays: 00b3b5d0 binds ?CreateResource@CShaderRenderManager@@QAE?AUCShaderResourceP	
+0098ba10	move	0098ba10	split_fixable	agree_pdb	
+009ca4c0	move	009ca4c0	split_unknown	agree_std	
+009cb1f0	move	009cb1f0	split_fixable	agree_pdb	
+009cb2a0	move	009cb2a0	split_fixable	agree_pdb	
+009e6a70	move	009e6a70	split_unknown	agree_std	
+009e9900	move	009e9900	split_unknown	agree_std	
+00a5d4d0	stays_open	00a5d4d0	split_unknown	stays: own self binds ?M@C_00a5d4d0@@QAEXK@Z	

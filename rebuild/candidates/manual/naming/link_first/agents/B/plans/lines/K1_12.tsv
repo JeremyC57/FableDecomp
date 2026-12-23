@@ -1,0 +1,90 @@
+row	kind	address	old	new	note
+0042dae0	self	0042dae0	??0CDefClassInit@@QAE@ABVCCharString@@P6APAVCDefClassBase@@XZ@Z	??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	evidence FableWin
+0042dae0	source		00/42/CDefClassInit_CDefClassInit_0042dae0.cpp	<plans>/src4/0042dae0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042dae0	test		00/42/CDefClassInit_CDefClassInit_0042dae0_test.cpp	unchanged	PASS
+0043e1c0	self	0043e1c0	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	evidence FableWin
+0043e1c0	source		00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp	<plans>/src4/0043e1c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0043e1c0	test		00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0_test.cpp	unchanged	PASS
+0053c7ef	self	0053c7ef	?erase@?$vector@E@std@@QAEPAEPAE@Z	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N@Z	evidence none (STLport form)
+0053c7ef	source		00/53/stdvectorunsignedchar_erase_0053c7ef.cpp	<plans>/src4/0053c7ef.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0053c7ef	test		00/53/stdvectorunsignedchar_erase_0053c7ef_test.cpp	unchanged	PASS
+0053c7ef	call	00405ba0	?__copy_trivial@@YIPAXPBX0PAX@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z	evidence none; is the self
+00443540	self	00443540	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z	evidence FableWin
+00443540	source		00/44/global_Catch0047e8cc_00443540.cpp	<plans>/src4/00443540.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00443540	test		00/44/global_Catch0047e8cc_00443540_test.cpp	unchanged	PASS
+00614a10	self	00614a10	?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z	evidence none (STLport form)
+00614a10	source		00/61/stdRbtreelonglongIdentitylonglesslongallocatorlong_Mfind_00614a10.cpp	<plans>/src4/00614a10.cpp	HEAD grade MATCH; new grade MATCH
+00614a10	test		00/61/stdRbtreelonglongIdentitylonglesslongallocatorlong_Mfind_00614a10_test.cpp	unchanged	PASS
+0065914b	self	0065914b	?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z	?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z	same
+0065914b	source		00/65/CTCVillage_HasCrimeBeenReported_0065914b.cpp	<plans>/src4/0065914b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065914b	test		00/65/CTCVillage_HasCrimeBeenReported_0065914b_test.cpp	unchanged	PASS
+0065914b	call	00614a10	?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z	evidence none; is the self
+005c1946	self	005c1946	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z	same
+005c1946	source		00/5c/CCountedPointer_Reset_005c1946.cpp	<plans>/src4/005c1946.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c1946	test		00/5c/CCountedPointer_Reset_005c1946_test.cpp	unchanged	PASS
+005c1946	call	005c04bf	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	evidence FableWin; is the self
+005bf00b	self	005bf00b	?RemoveItem@CItem@NInventory@@QAEXJ@Z	?RemoveItem@CItem@NInventory@@QAEXJ@Z	same
+005bf00b	source		00/5b/NInventoryCItem_RemoveItem_005bf00b.cpp	<plans>/src4/005bf00b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bf00b	test		00/5b/NInventoryCItem_RemoveItem_005bf00b_test.cpp	unchanged	PASS
+005bf00b	call	005c04bf	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	evidence FableWin; is the self
+005157f0	self	005157f0	??0_Rb_tree_T_node0x14_005157f0@std@@QAE@XZ	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	evidence FableWin
+005157f0	source		00/51/std__Rb_tree_T_node0x14_005157f0__Rb_tree_005157f0.cpp	<plans>/src4/005157f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005157f0	test		00/51/std__Rb_tree_T_node0x14_005157f0__Rb_tree_005157f0_test.cpp	unchanged	PASS
+0065b400	self	0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CTCVillage@@QAE@AAVCThing@@@Z	same
+0065b400	source		00/65/CTCVillage_CTCVillage_0065b400.cpp	<plans>/src4/0065b400.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065b400	test		00/65/CTCVillage_CTCVillage_0065b400_test.cpp	unchanged	PASS
+0065b400	call	0065f1ad	??0CBuildingList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f1df	??0CObjectList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f211	??0CTrackNodeList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f243	??0CTorchTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f25e	??0CHornTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f279	??0CPatrolTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f294	??0CCropTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f2af	??0CSweepTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z	evidence none; is the self
+0065b400	call	0065f2ca	??0CCrateTaskList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z	evidence none; is the self
+0065b400	call	005157f0	??0CLongSet@@QAE@XZ	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	evidence FableWin; is the self
+0065b400	call	0065f2e5	??0CMarkerList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z	evidence none; is the self
+0064a3ed	self	0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	same
+0064a3ed	source		00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp	<plans>/src4/0064a3ed.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0064a3ed	test		00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed_test.cpp	unchanged	PASS
+00655eea	self	00655eea	?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z	?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z	same
+00655eea	source		00/65/stdlist_erase_00655eea.cpp	<plans>/src4/00655eea.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00655eea	test		00/65/stdlist_erase_00655eea_test.cpp	unchanged	PASS
+0053b321	self	0053b321	?RemoveChild@CList@NUISystem@@UAEXK@Z	?RemoveChild@CList@NUISystem@@UAEXK@Z	same
+0053b321	source		00/53/NUISystemCList_RemoveChild_0053b321.cpp	<plans>/src4/0053b321.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0053b321	test		00/53/NUISystemCList_RemoveChild_0053b321_test.cpp	unchanged	PASS
+00444130	self	00444130	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z	same
+00444130	source		00/44/CCountedPointerNPlayerGuiCDrawCombatMultiplier_Reset_00444130.cpp	<plans>/src4/00444130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00444130	test		00/44/CCountedPointerNPlayerGuiCDrawCombatMultiplier_Reset_00444130_test.cpp	unchanged	PASS
+0065cb6b	self	0065cb6b	?ReportCrime@CTCVillage@@QAEXJ@Z	?ReportCrime@CTCVillage@@QAEXJ@Z	same
+0065cb6b	source		00/65/CTCVillage_ReportCrime_0065cb6b.cpp	<plans>/src4/0065cb6b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065cb6b	test		00/65/CTCVillage_ReportCrime_0065cb6b_test.cpp	unchanged	PASS
+005ad305	self	005ad305	?ApplyTattooCard@CTCInventoryTrade@@QAEXJ@Z	?ApplyTattooCard@CTCInventoryTrade@@QAEXJ@Z	same
+005ad305	source		00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305.cpp	<plans>/src4/005ad305.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005ad305	test		00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305_test.cpp	unchanged	PASS
+004ee23f	self	004ee23f	?RegisterTCs@CTCBase@@SIXXZ	?RegisterTCs@CTCBase@@SIXXZ	same
+004ee23f	source		00/4e/CTCBase_RegisterTCs_004ee23f.cpp	<plans>/src4/004ee23f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004ee23f	test		00/4e/CTCBase_RegisterTCs_004ee23f_test.cpp	unchanged	PASS
+00405ba0	stays_open	00405ba0	split_unknown	stays: 0066ece6 binds ?ListBoxDataHelper@@YIKKKK@Z 00660213 binds ?__copy_trivial@@YIPAXPBX0PAX@Z	
+0042dae0	move	0042dae0	split_fixable	agree_pdb	
+0043e1c0	move	0043e1c0	split_pdb_multi	agree_pdb	
+00443540	move	00443540	split_fixable	agree_pdb	
+005157f0	move	005157f0	split_fixable	agree_pdb	
+0053c7ef	move	0053c7ef	split_unknown	agree_std	
+005bf00b	stays_open	005bf00b	split_fixable	stays: 005bf24a binds ?RemoveItem@CItem_Methods@@QAEXJ@Z	
+005c04bf	stays_open	005c04bf	split_pdb_multi	stays: 005c04eb binds ?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@Q	
+005c1946	stays_open	005c1946	split_fixable	stays: 005bec40 binds ?Reset@CCountedPointer_PerItemData@@QAEXPAUCPerItemData@@@Z	
+00614a10	move	00614a10	split_unknown	agree_std	
+0064a3ed	move	0064a3ed	split_fixable	agree_pdb	
+00655eea	stays_open	00655eea	split_unknown	stays: 00647319 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312 00647357 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312 00647403 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312	
+0065914b	stays_open	0065914b	split_fixable	stays: 00930a70 binds ?IsDeedHandled@CTCVillage@@QAE_NJ@Z	
+0065f1ad	move	0065f1ad	split_unknown	agree_std	
+0065f1df	move	0065f1df	split_unknown	agree_std	
+0065f211	move	0065f211	split_unknown	agree_std	
+0065f243	move	0065f243	split_unknown	agree_std	
+0065f25e	move	0065f25e	split_unknown	agree_std	
+0065f279	move	0065f279	split_unknown	agree_std	
+0065f294	move	0065f294	split_unknown	agree_std	
+0065f2af	move	0065f2af	split_unknown	agree_std	
+0065f2ca	move	0065f2ca	split_unknown	agree_std	
+0065f2e5	move	0065f2e5	split_unknown	agree_std	

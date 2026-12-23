@@ -1,0 +1,109 @@
+row	kind	address	old	new	note
+00889300	self	00889300	??$__uninitialized_copy@PAUCEnvironmentThemePriorityStackEntry@@PAU1@@std@@YIPAUCEnvironmentThemePriorityStackEntry@@PAU1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z	evidence none
+00889300	source		00/88/STL_uninitializedcopy_00889300.cpp	<lane>/00889300.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00889300	test		00/88/STL_uninitializedcopy_00889300_test.cpp	unchanged	PASS
+00889300	call	006b58f0	??0CThemeWeightVector@@QAE@ABU0@@Z	??0?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+008893d0	self	008893d0	?CopyBackward_Record30_008893d0@@YIPAUSRecord30@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+008893d0	source		00/88/global_CopyBackwardRecord30008893d0_008893d0.cpp	<plans>/src2/008893d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008893d0	test		00/88/global_CopyBackwardRecord30008893d0_008893d0_test.cpp	unchanged	PASS
+008893d0	call	00888ee0	??4SVector@@QAEAAU0@ABU0@@Z	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+006b6710	self	006b6710	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@@@Z	??$__uninitialized_copy@PBVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBV12@0PAV12@ABU__false_type@0@@Z	evidence none
+006b6710	source		00/6b/std_uninitializedcopy_006b6710.cpp	<lane>/006b6710.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006b6710	test		00/6b/std_uninitializedcopy_006b6710_test.cpp	unchanged	PASS
+006b6710	call	006b58f0	??0CThemeWeightArray@NEnvironmentInternal@@QAE@ABU01@@Z	??0?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00889da0	self	00889da0	?_M_fill_insert@?$vector@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@QAEXPAUCEnvironmentThemePriorityStackEntry@2@IABU32@@Z	?_M_fill_insert@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABV34@@Z	evidence none
+00889da0	flags		/O2 /Oy /W3	(default)	`// Flags:` line of the source
+00889da0	source		00/88/stdvector_Growandinsert_00889da0.cpp	<plans>/src2/00889da0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00889da0	test		00/88/stdvector_Growandinsert_00889da0_test.cpp	unchanged	PASS
+00889da0	call	006b62b0	??0CEnvironmentThemePriorityStackEntry@N00889da0@@QAE@ABU01@@Z	??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z	evidence FableWin; is the self
+00889da0	call	00889300	??$__uninitialized_copy@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+00889da0	call	008893d0	??$__copy_backward@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+00889da0	call	00889230	??$__uninitialized_fill_n@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@IABU10@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z	evidence none; is the self
+00889da0	call	008895f0	??$fill@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIXPAUCEnvironmentThemePriorityStackEntry@0@0ABU10@@Z	??$fill@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABV12@@Z	evidence none; is the self
+00889da0	call	00889b20	?_M_insert_overflow@?$vector@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@QAEXPAUCEnvironmentThemePriorityStackEntry@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+00885ca0	self	00885ca0	??$__uninitialized_copy@PAVCBrainBehaviour@@PAV1@@std@@YIPAVCBrainBehaviour@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABU__false_type@0@@Z	evidence none
+00885ca0	source		00/88/std_uninitializedcopy_00885ca0.cpp	<plans>/src2/00885ca0.cpp	HEAD grade MATCH; new grade MATCH
+00885ca0	test		00/88/std_uninitializedcopy_00885ca0_test.cpp	unchanged	PASS
+00885dd0	self	00885dd0	??$uninitialized_fill_n@PAUCThemeWeight@@IU1@@std@@YIPAUCThemeWeight@@PAU1@IABU1@@Z	??$uninitialized_fill_n@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@IABU123@@Z	evidence none
+00885dd0	source		00/88/STL_uninitializedfilln_00885dd0.cpp	<plans>/src2/00885dd0.cpp	HEAD grade MATCH; new grade MATCH
+00885dd0	test		00/88/STL_uninitializedfilln_00885dd0_test.cpp	unchanged	PASS
+00885e60	self	00885e60	?CopyBackward_SElement12_00885e60@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00885e60	source		00/88/global_CopyBackwardSElement1200885e60_00885e60.cpp	<plans>/src2/00885e60.cpp	HEAD grade MATCH; new grade MATCH
+00885e60	test		00/88/global_CopyBackwardSElement1200885e60_00885e60_test.cpp	unchanged	PASS
+00885d90	self	00885d90	?Fill_00885d90@@YIXPAUSElement@@0ABU1@@Z	??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z	evidence FableWin
+00885d90	source		00/88/global_Fill00885d90_00885d90.cpp	<plans>/src2/00885d90.cpp	HEAD grade MATCH; new grade MATCH
+00885d90	test		00/88/global_Fill00885d90_00885d90_test.cpp	unchanged	PASS
+008890f0	self	008890f0	?_M_fill_insert@?$vector@UElement@N008890f0@@@N008890f0@@QAEXPAUElement@2@IABU32@@Z	?_M_fill_insert@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABU345@@Z	evidence none
+008890f0	flags		/O2 /Oy /W3	(default)	`// Flags:` line of the source
+008890f0	source		00/88/std_vectorinsertn_008890f0.cpp	<plans>/src2/008890f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008890f0	test		00/88/std_vectorinsertn_008890f0_test.cpp	unchanged	PASS
+008890f0	call	00885ca0	??$__uninitialized_copy@UElement@N008890f0@@@N008890f0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABU__false_type@0@@Z	evidence none; is the self
+008890f0	call	00885e60	??$__copy_backward@UElement@N008890f0@@@N008890f0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+008890f0	call	00885d90	??$fill@UElement@N008890f0@@@N008890f0@@YIXPAUElement@0@0ABU10@@Z	??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z	evidence FableWin; is the self
+008890f0	call	00885dd0	??$__uninitialized_fill_n@UElement@N008890f0@@@N008890f0@@YIPAUElement@0@PAU10@IABU10@@Z	??$uninitialized_fill_n@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@IABU123@@Z	evidence none; is the self
+008890f0	call	00889010	?_M_insert_overflow@?$vector@UElement@N008890f0@@@N008890f0@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU345@ABU__false_type@2@I_N@Z	evidence none; is the self
+00889440	self	00889440	(no line)	?resize@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXIABUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z	evidence none
+00889440	source		00/88/stdvectorCBrainBehaviour_resize_00889440.cpp	<plans>/src2/00889440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00889440	test		00/88/stdvectorCBrainBehaviour_resize_00889440_test.cpp	unchanged	PASS
+00889440	call	008890f0	?_M_fill_insert@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABU345@@Z	?_M_fill_insert@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABU345@@Z	evidence none; is the self
+00888ee0	self	00888ee0	??4?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence FableWin
+00888ee0	source		00/88/stdvector_operator_00888ee0.cpp	<plans>/src2/00888ee0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00888ee0	test		00/88/stdvector_operator_00888ee0_test.cpp	unchanged	PASS
+00888ee0	call	006b56f0	??$__uninitialized_copy@PBUSElement12@@PAU1@@std@@YIPAUSElement12@@PBU1@0PAU1@ABU__false_type@0@@Z	??$__uninitialized_copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBU123@0PAU123@ABU__false_type@0@@Z	evidence none; is the self
+00888ee0	call	00885ed0	??$__copy@PBUSElement12@@PAU1@H@std@@YIPAUSElement12@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBU123@0PAU123@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; self of target: ?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PA
+00889650	self	00889650	(no line)	??$__copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00889650	source		00/88/std_copyNEnvironmentInternalCEnvironmentThemePriorityStackEntryNEnvironmentInternalCEnvironmentThemePriorityStackEntryint_00889650.cpp	<plans>/src2/00889650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00889650	test		00/88/std_copyNEnvironmentInternalCEnvironmentThemePriorityStackEntryNEnvironmentInternalCEnvironmentThemePriorityStackEntryint_00889650_test.cpp	unchanged	PASS
+00889650	call	00888ee0	??4SMember0C_8@@QAEAAU0@ABU0@@Z	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+008895f0	self	008895f0	??$fill@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABV12@@Z	??$fill@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABV12@@Z	same
+008895f0	source		00/88/std_fill_008895f0.cpp	<plans>/src2/008895f0.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(40v82)
+008895f0	test		00/88/std_fill_008895f0_test.cpp	unchanged	PASS
+008895f0	call	00888ee0	??4?$CArray@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@NEnvironmentInternal@@QAEAAU01@ABU01@@Z	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+008e60d0	self	008e60d0	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	evidence Ego_r+FableWin
+008e60d0	source		00/8e/GetAllThingsInRoughAreaCThingGameObjectconststdvectorCIntelligentPointerCThingco_allocatorCIntelligentPointerCThingconstCThingFil_008e60d0.cpp	<plans>/src2/008e60d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008e60d0	test		00/8e/GetAllThingsInRoughAreaCThingGameObjectconststdvectorCIntelligentPointerCThingco_allocatorCIntelligentPointerCThingconstCThingFil_008e60d0_test.cpp	unchanged	PASS
+008e60d0	call	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	evidence Ego_r+FableWin; self of target: none
+008e60d0	call	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	evidence Ego_r+FableWin; self of target: none
+008e60d0	call	00436ac0	?_M_insert_overflow@ThingVector@@QAEXPAPAVCThing@@ABQAV2@ABUFalseType@@I_N@Z	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+008e57d0	self	008e57d0	(no line)	?GetPossibleInteractedWithList@CTCPhysicsStandard@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@M@Z	evidence Ego_r+FableWin
+008e57d0	source		00/8e/CTCPhysicsStandard_GetPossibleInteractedWithList_008e57d0.cpp	<plans>/src2/008e57d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008e57d0	test		00/8e/CTCPhysicsStandard_GetPossibleInteractedWithList_008e57d0_test.cpp	unchanged	PASS
+008e57d0	call	008e60d0	??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+006689e0	self	006689e0	(no line)	??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z	evidence Ego_r+FableWin
+006689e0	source		00/66/CThingFilterOverlappingSphere_operator_006689e0.cpp	<plans>/src2/006689e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006689e0	test		00/66/CThingFilterOverlappingSphere_operator_006689e0_test.cpp	unchanged	PASS
+006fe5b0	self	006fe5b0	(no line)	??$?RVCThingGameObject@@@?$CFilter_Bind2@VCThingFilter_MinAllowedRadius@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCThingGameObject@@@Z	evidence FableWin
+006fe5b0	source		00/6f/CFilterBind2_operator_006fe5b0.cpp	<plans>/src2/006fe5b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006fe5b0	test		00/6f/CFilterBind2_operator_006fe5b0_test.cpp	unchanged	PASS
+00877eb0	self	00877eb0	(no line)	??$?RVCUnprovenThing_00877eb0@@@?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCUnprovenThing_00877eb0@@@Z	evidence none
+00877eb0	source		00/87/CFilterBind2_operator_00877eb0.cpp	<plans>/src2/00877eb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00877eb0	test		00/87/CFilterBind2_operator_00877eb0_test.cpp	unchanged	PASS
+00877f40	self	00877f40	(no line)	??$?RVCUnprovenThing_00877f40@@@?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCUnprovenThing_00877f40@@@Z	evidence none
+00877f40	source		00/87/CFilterBind2_operator_00877f40.cpp	<plans>/src2/00877f40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00877f40	test		00/87/CFilterBind2_operator_00877f40_test.cpp	unchanged	PASS
+00877eb0	descriptive	00877eb0		??$?RVCUnprovenThing_00877eb0@@@?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCUnprovenThing_00877eb0@@@Z	no PDB line found by ev(); see note in KITS2.md
+00877f40	descriptive	00877f40		??$?RVCUnprovenThing_00877f40@@@?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCUnprovenThing_00877f40@@@Z	no PDB line found by ev(); see note in KITS2.md
+00436ac0	stays_open	00436ac0	split_unknown	stays: 006aee40 binds ?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@AB 00799fb0 binds ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXP	
+0049c6f0	stays_open	0049c6f0	split_fixable	stays: 007fdb10 binds ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBo	
+0049c700	stays_open	0049c700	split_fixable	stays: 007fdb10 binds ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Cal	
+006b56f0	move	006b56f0	split_unknown	agree_std	
+006b58f0	stays_open	006b58f0	split_fixable	stays: 006b62b0 binds ??0CThemeWeightArray@CEnvironmentThemePriorityStackEntry@NEn 006b6670 binds ??0CThemeWeightArray@N006b6670@@QAE@ABU01@@Z	
+006b62b0	move	006b62b0	split_fixable	agree_pdb	
+006b6710	move	006b6710	split_unknown	agree_std	
+00877eb0	move	00877eb0	standin	agree_descriptive	
+00877f40	move	00877f40	standin	agree_descriptive	
+00885ca0	move	00885ca0	split_unknown	agree_std	
+00885d90	move	00885d90	split_unknown	agree_pdb	
+00885dd0	move	00885dd0	split_unknown	agree_std	
+00885e60	move	00885e60	split_unknown	agree_std	
+00885ed0	stays_open	00885ed0	split_unknown	stays: own self binds ?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomA	
+00888ee0	move	00888ee0	split_unknown	agree_pdb	
+00889010	move	00889010	split_unknown	agree_std	
+008890f0	move	008890f0	split_unknown	agree_std	
+00889230	move	00889230	split_unknown	agree_std	
+00889300	move	00889300	split_unknown	agree_std	
+008893d0	move	008893d0	split_unknown	agree_std	
+008895f0	move	008895f0	split_unknown	agree_std	
+00889b20	move	00889b20	split_unknown	agree_std	
+00889da0	move	00889da0	split_unknown	agree_std	
+008e60d0	move	008e60d0	split_unknown	agree_pdb	

@@ -1,0 +1,117 @@
+row	kind	address	old	new	note
+00748af0	self	00748af0	?Copy_SThingPointerRecord10_00748af0@@YIPAUSThingPointerRecord10@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00748af0	source		00/74/global_CopySThingPointerRecord1000748af0_00748af0.cpp	<plans>/src2/00748af0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00748af0	test		00/74/global_CopySThingPointerRecord1000748af0_00748af0_test.cpp	unchanged	PASS
+00749280	self	00749280	?erase@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@PAU32@0@Z	?erase@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@PAU32@0@Z	same
+00749280	source		00/74/stdvector_erase_00749280.cpp	<plans>/src2/00749280.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00749280	test		00/74/stdvector_erase_00749280_test.cpp	unchanged	PASS
+00749420	self	00749420	?_M_insert_overflow@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEXPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@IAEXPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@ABU32@ABU__false_type@2@I_N@Z	evidence none
+00749420	source		00/74/stdvector_Minsertoverflow_00749420.cpp	<plans>/src2/00749420.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00749420	test		00/74/stdvector_Minsertoverflow_00749420_test.cpp	unchanged	PASS
+00749420	call	00748a40	??$__uninitialized_copy@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	??$__uninitialized_copy@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00ABU__false_type@0@@Z	evidence none; is the self
+00749420	call	00748aa0	??$__uninitialized_fill_n@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@IABU10@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@IU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@IABU10@ABU__false_type@0@@Z	evidence none; is the self
+00749620	self	00749620	(no line)	?push_back@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@@Z	evidence none
+00749620	source		00/74/stdvector_pushback_00749620.cpp	<plans>/src2/00749620.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00749620	test		00/74/stdvector_pushback_00749620_test.cpp	unchanged	PASS
+0075ef00	self	0075ef00	??4CKeyCamera@@QAEAAU0@ABU0@@Z	??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z	evidence FableWin
+0075ef00	source		00/75/CKeyCamera_operator_0075ef00.cpp	<plans>/src2/0075ef00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075ef00	test		00/75/CKeyCamera_operator_0075ef00_test.cpp	unchanged	PASS
+0075f1f0	self	0075f1f0	??0CKeyCamera@@QAE@ABU0@@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z	evidence Ego_r+FableWin
+0075f1f0	source		00/75/CKeyCamera_CKeyCamera_0075f1f0.cpp	<plans>/src2/0075f1f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f1f0	test		00/75/CKeyCamera_CKeyCamera_0075f1f0_test.cpp	unchanged	PASS
+0075f180	self	0075f180	??0CKeyCamera@@QAE@ABVC3DVector@@0MMMMM@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABVC3DVector@@0MMMMM@Z	evidence FableWin
+0075f180	source		00/75/CKeyCamera_CKeyCamera_0075f180.cpp	<plans>/src2/0075f180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f180	test		00/75/CKeyCamera_CKeyCamera_0075f180_test.cpp	unchanged	PASS
+0075f0e0	self	0075f0e0	(no line)	??$__copy_backward@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@H@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0075f0e0	source		00/75/std_copybackwardCKeyCameraCKeyCameraint_0075f0e0.cpp	<plans>/src2/0075f0e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f0e0	test		00/75/std_copybackwardCKeyCameraCKeyCameraint_0075f0e0_test.cpp	unchanged	PASS
+0075f0e0	call	0075ef00	??4CKeyCamera@@QAEAAV0@ABV0@@Z	??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+0075f3e0	self	0075f3e0	(no line)	??$__uninitialized_copy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABU__false_type@0@@Z	evidence none
+0075f3e0	source		00/75/std_uninitializedcopyCKeyCameraCKeyCamera_0075f3e0.cpp	<plans>/src2/0075f3e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f3e0	test		00/75/std_uninitializedcopyCKeyCameraCKeyCamera_0075f3e0_test.cpp	unchanged	PASS
+0075f3e0	call	0075f1f0	??0CKeyCamera@@QAE@ABV0@@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0075f130	self	0075f130	?Copy_CKeyCamera_0075f130@@YIPAUCKeyCamera@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@H@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+0075f130	source		00/75/global_CopyCKeyCamera0075f130_0075f130.cpp	<plans>/src2/0075f130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f130	test		00/75/global_CopyCKeyCamera0075f130_0075f130_test.cpp	unchanged	PASS
+0075f130	call	0075ef00	??4CKeyCamera@@QAEAAU0@ABU0@@Z	??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+0075f860	self	0075f860	?_M_insert_overflow@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QAEXPAVCKeyCamera@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV34@ABU__false_type@2@I_N@Z	evidence none
+0075f860	source		00/75/stdvector_Minsertoverflow_0075f860.cpp	<plans>/src2/0075f860.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075f860	test		00/75/stdvector_Minsertoverflow_0075f860_test.cpp	unchanged	PASS
+0075f860	call	0075f1f0	??0CKeyCamera@@QAE@ABV0@@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0075f860	call	0075f3e0	??$__uninitialized_copy@PAVCKeyCamera@@PAV1@@std@@YIPAVCKeyCamera@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+0075faa0	self	0075faa0	?PushBack_CKeyCamera_0075faa0@CRetailVector_CKeyCamera@@QAEXABUCKeyCamera@@@Z	?push_back@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEXABVCKeyCamera@CTCCameraPointScriptedSpline@@@Z	evidence Ego_r+FableWin
+0075faa0	source		00/75/global_PushBackCKeyCamera0075faa0_0075faa0.cpp	<plans>/src2/0075faa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075faa0	test		00/75/global_PushBackCKeyCamera0075faa0_0075faa0_test.cpp	unchanged	PASS
+0075faa0	call	0075f1f0	??0CKeyCamera@@QAE@ABU0@@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0075faa0	call	0075f860	?InsertGrow@CRetailVector_CKeyCamera@@QAEXPAUCKeyCamera@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+0075fae0	self	0075fae0	?insert@?$vector@VCKeyCamera@@@std@@QAEPAVCKeyCamera@@PAV3@ABV3@@Z	?insert@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV34@ABV34@@Z	evidence none
+0075fae0	source		00/75/stdvectorCKeyCamera_insert_0075fae0.cpp	<plans>/src2/0075fae0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075fae0	test		00/75/stdvectorCKeyCamera_insert_0075fae0_test.cpp	unchanged	PASS
+0075fae0	call	0075f1f0	??0CKeyCamera@@QAE@ABV0@@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0075fae0	call	0075f0e0	??$__copy_backward@PAVCKeyCamera@@PAV1@H@std@@YIPAVCKeyCamera@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@H@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+0075fae0	call	0075ef00	??4CKeyCamera@@QAEAAV0@ABV0@@Z	??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z	evidence FableWin; is the self
+0075fae0	call	0075f860	?_M_insert_overflow@?$vector@VCKeyCamera@@@std@@QAEXPAVCKeyCamera@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV34@ABU__false_type@2@I_N@Z	evidence none; is the self
+0075e460	self	0075e460	?InsertSample@CLipSyncDataBank_0075e460@@QAEXPBUSSampleSource_0075e460@@@Z	?EditUpdateInsert@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z	evidence Ego_r+FableWin
+0075e460	source		00/75/CLipSyncDataBank0075e460_InsertSample_0075e460.cpp	<plans>/src2/0075e460.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075e460	test		00/75/CLipSyncDataBank0075e460_InsertSample_0075e460_test.cpp	unchanged	PASS
+0075e460	call	0075f180	??0SLipSyncSample_0075e460@@QAE@PBUSSampleSource_0075e460@@PBVC3DVector@@JJMMJ@Z	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABVC3DVector@@0MMMMM@Z	evidence FableWin; is the self
+0075e460	call	0075fae0	?insert@CRetailVector_0075e460@@QAEPAUSLipSyncSample_0075e460@@PAU2@ABU2@@Z	?insert@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV34@ABV34@@Z	evidence none; is the self
+0075e460	call	0075ddf0	?Refresh@CLipSyncDataBank_0075e460@@QAEXXZ	?UpdateSplines@CTCCameraPointScriptedSpline@@AAEXXZ	evidence Ego_r+FableWin; is the self
+0075e4c0	self	0075e4c0	(no line)	?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z	evidence Ego_r+FableWin
+0075e4c0	source		00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp	<plans>/src2/0075e4c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0075e4c0	test		00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0_test.cpp	unchanged	PASS
+00916ef0	self	00916ef0	?PushBack_dword_00916ef0@CRetailVector_dword@@QAEXABJ@Z	?push_back@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAEXABQBVCCharString@@@Z	evidence none
+00916ef0	source		00/91/global_PushBackdword00916ef0_00916ef0.cpp	<plans>/src2/00916ef0.cpp	HEAD grade RELOCATION_MATCH; new grade DIFFER(216v50)
+00916ef0	test		00/91/global_PushBackdword00916ef0_00916ef0_test.cpp	unchanged	PASS
+00916ef0	call	00916d50	?InsertGrow_00916d50@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@IAEXPAPBVCCharString@@ABQBV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00917130	self	00917130	?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ	?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ	same
+00917130	source		00/91/CAIStateGroupThrowLogsOnFire_Update_00917130.cpp	<plans>/src2/00917130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00917130	test		00/91/CAIStateGroupThrowLogsOnFire_Update_00917130_test.cpp	unchanged	PASS
+00917130	call	00917050	?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	evidence Ego_r+FableWin; self of target: none
+00917130	call	009170b0	?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ	?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	evidence Ego_r+FableWin; self of target: none
+00917130	call	00662a00	?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z	?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z	evidence Ego_r+FableWin; self of target: none
+00917130	call	00916ef0	?push_back@?$vector@PBVCCharString@@@@QAEXABQBVCCharString@@@Z	?push_back@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAEXABQBVCCharString@@@Z	evidence none; is the self
+00917130	call	00916ce0	??0?$vector@PBVCCharString@@@@QAE@ABU0@@Z	??0?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00917130	call	00915890	?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligentPointer@VCThing@@@@MU?$vector@PBVCCharString@@@@ABVCAIFilterBase@CAIStateGroupBase@@PAVCThing@@@Z	?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	evidence Ego_r+FableWin; self of target: ?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligentPointer@VCThing@@@@
+00917130	call	00916d50	??$_M_insert_overflow@U__true_type@@@?$vector@PBVCCharString@@@@QAEXPAPBVCCharString@@ABQBV1@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@IAEXPAPBVCCharString@@ABQBV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00917130	call	00915b60	?PlaceGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligentPointer@VCThing@@@@MU?$vector@PBVCCharString@@@@ABVCAIFilterBase@CAIStateGroupBase@@PAVCThing@@@Z	?PlaceGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	evidence Ego_r+FableWin; self of target: none
+0070d2f0	self	0070d2f0	?AddAnim@CAnimSet@@QAEXFM@Z	?AddAnim@CAnimSet@@QAEXFM@Z	same
+0070d2f0	source		00/70/CAnimSet_AddAnim_0070d2f0.cpp	<plans>/src2/0070d2f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070d2f0	test		00/70/CAnimSet_AddAnim_0070d2f0_test.cpp	unchanged	PASS
+0070d2f0	call	00710980	?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z	evidence none; is the self
+0070d2f0	call	00710f70	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@@@QAEXPAVCTransitionBlendAlpha@@ABV2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@IAEXPAVCTransitionBlendAlpha@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+0081d580	self	0081d580	(no line)	??$__partial_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@000V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	evidence none
+0081d580	source		00/81/std_partialsortordinarySTLportalgorithmoveritsactual_0081d580.cpp	<plans>/src2/0081d580.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0081d580	test		00/81/std_partialsortordinarySTLportalgorithmoveritsactual_0081d580_test.cpp	unchanged	PASS
+0081d580	call	0081c7d0	??$__sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	??$sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	evidence FableWin; is the self
+0086d0c0	self	0086d0c0	(no line)	??$__partial_sort@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@000V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z	evidence none
+0086d0c0	source		00/86/std_partialsortordinarySTLportalgorithmoveritsactual_0086d0c0.cpp	<plans>/src2/0086d0c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0086d0c0	test		00/86/std_partialsortordinarySTLportalgorithmoveritsactual_0086d0c0_test.cpp	unchanged	PASS
+0086d0c0	call	0086c890	??$__sort_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z	??$sort_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z	evidence FableWin; is the self
+00662a00	stays_open	00662a00	split_fixable	stays: 00663510 binds ?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@	
+00710980	move	00710980	split_unknown	agree_std	
+00710f70	move	00710f70	split_unknown	agree_std	
+00748a40	move	00748a40	split_unknown	agree_std	
+00748aa0	move	00748aa0	split_unknown	agree_std	
+00748af0	move	00748af0	split_unknown	agree_std	
+00749420	move	00749420	split_unknown	agree_std	
+00749620	move	00749620	split_unknown	agree_std	
+0075ddf0	stays_open	0075ddf0	split_fixable	stays: 0075e3f0 binds ?UpdateSplines@CTCCameraPointScriptedSpline@@QAEXXZ	
+0075e460	move	0075e460	standin	agree_pdb	
+0075ef00	move	0075ef00	split_unknown	agree_pdb	
+0075f130	move	0075f130	standin	agree_std	
+0075f180	move	0075f180	split_fixable	agree_pdb	
+0075f1f0	move	0075f1f0	split_fixable	agree_pdb	
+0075f860	move	0075f860	split_unknown	agree_std	
+0075faa0	move	0075faa0	standin	agree_pdb	
+0075fae0	move	0075fae0	split_unknown	agree_std	
+0081c7d0	move	0081c7d0	split_fixable	agree_pdb	
+0086c890	move	0086c890	split_fixable	agree_pdb	
+0086d0c0	stays_open	0086d0c0	split_unknown	stays: 0086da30 binds ?__partial_sort@FableSort_0086da30@@YIXPAU?$pair@IU?$pair@II	
+00915890	stays_open	00915890	split_fixable	stays: own self binds ?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligen	
+00915b60	move	00915b60	split_fixable	agree_pdb	
+00916ce0	move	00916ce0	split_fixable	agree_pdb	
+00916d50	move	00916d50	split_unknown	agree_std	
+00916ef0	move	00916ef0	split_unknown	agree_std	
+00917050	move	00917050	split_fixable	agree_pdb	
+009170b0	move	009170b0	split_fixable	agree_pdb	

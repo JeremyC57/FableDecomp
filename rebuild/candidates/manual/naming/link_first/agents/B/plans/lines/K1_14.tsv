@@ -1,0 +1,37 @@
+row	kind	address	old	new	note
+00561dc0	self	00561dc0	?DownloadMemberListForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	?DownloadMemberListForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	same
+00561dc0	flags		(default)	/Gr	`// Flags:` line of the source
+00561dc0	source		00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp	<plans>/src4/00561dc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00561dc0	test		00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0_test.cpp	unchanged	PASS
+00561dc0	call	005672d0	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z	evidence none; self of target: ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@
+00561dc0	call	0055f710	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z	evidence none; is the self
+00561dc0	call	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	evidence Ego_r+FableWin; is the self
+00561dc0	call	00560bb0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	evidence none; is the self
+00561dc0	call	00566ea0	??9@YA_NABULHString@@PBD@Z	??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z	evidence none; is the self
+00561dc0	call	00569940	??1LHStringVector@@QAE@XZ	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	evidence none; is the self
+00561dc0	call	0055ecb0	?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z	?ReplaceDoubleApostrophes@?A0x16d6375d@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	evidence none; is the self
+00561dc0	call	00567fc0	?push_back@CMemberList@@QAEXABUCClanMember@@@Z	?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z	evidence FableWin; self of target: ?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAEXABVCClanMember
+00841e90	self	00841e90	??0LAddress@LHNetworkLib@@QAE@XZ	??0LAddress@LHNetworkLib@@QAE@XZ	same
+00841e90	source		00/84/LHNetworkLibLAddress_LAddress_00841e90.cpp	<plans>/src4/00841e90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00841e90	test		00/84/LHNetworkLibLAddress_LAddress_00841e90_test.cpp	unchanged	PASS
+00841e90	call	005693b0	?Assign@CRetailString@@QAEAAU1@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	evidence none; is the self
+00840f50	self	00840f50	??0LHHttp2@LHNetworkLib@@QAE@XZ	??0LHHttp2@LHNetworkLib@@QAE@XZ	same
+00840f50	source		00/84/LHNetworkLibLHHttp2_LHHttp2_00840f50.cpp	<plans>/src4/00840f50.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00840f50	test		00/84/LHNetworkLibLHHttp2_LHHttp2_00840f50_test.cpp	unchanged	PASS
+00840f50	call	005693b0	?Assign@CRetailString@@QAEAAU1@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	evidence none; is the self
+0090aec0	self	0090aec0	??0LSocketServer@@QAE@XZ	??0LSocketServer@LHNetworkLib@@QAE@XZ	evidence Ego_r+FableWin
+0090aec0	source		00/90/LSocketServer_LSocketServer_0090aec0.cpp	<plans>/src4/0090aec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0090aec0	test		00/90/LSocketServer_LSocketServer_0090aec0_test.cpp	unchanged	PASS
+0090aec0	call	005693b0	?Assign@CRetailString@@QAEAAU1@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	evidence none; is the self
+0090aec0	call	013bb664	?ListOfSocketContainers@LSocketServer@@2V?$list@PAVLSocketServer@@@@A	?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	evidence none; self of target: none
+0055ecb0	move	0055ecb0	split_unknown	agree_std	
+0055f710	move	0055f710	split_unknown	agree_std	
+0055fb80	move	0055fb80	split_fixable	agree_pdb	
+00560bb0	move	00560bb0	split_unknown	agree_std	
+00566ea0	move	00566ea0	split_unknown	agree_std	
+005672d0	stays_open	005672d0	split_unknown	stays: 00568440 binds ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@ own self binds ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@	
+00567fc0	stays_open	00567fc0	split_unknown	stays: own self binds ?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std	
+005693b0	stays_open	005693b0	split_unknown	stays: 0083f980 binds ?Assign@CRetailString@@QAEAAU1@PBD0@Z 00569c50 binds ?assign@basic_string@std@@QAEAAV12@PBD0@Z	
+00569940	move	00569940	split_unknown	agree_std	
+0090aec0	move	0090aec0	agree_descriptive	agree_pdb	
+013bb664	stays_open	013bb664	split_unknown	stays: 0122a230 binds ?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A 01221840 binds ?g_list_013bb664@@3UCRetailList_node0xc@@A	

@@ -1,0 +1,75 @@
+row	kind	address	old	new	note
+00b3a110	self	00b3a110	?FrameStart@CEnginePrimitiveAttachmentManager@@UAEXABVCEngineComponentParams@@@Z	?FrameStart@CEnginePrimitiveAttachmentManager@@UAEXABVCEngineComponentParams@@@Z	same
+00b3a110	source		00/b3/CEnginePrimitiveAttachmentManager_FrameStart_00b3a110.cpp	<plans>/src4/00b3a110.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b3a110	test		00/b3/CEnginePrimitiveAttachmentManager_FrameStart_00b3a110_test.cpp	<plans>/src4t/00b3a110_test.cpp	PASS (new text)
+00b3a110	call	00b3abc0	?InsertGrow@?$CArray@PAVCEngineCamera@@@@QAEXPAPAVCEngineCamera@@ABQAV2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCEngineCamera@@V?$allocator@PAVCEngineCamera@@@std@@@std@@IAEXPAPAVCEngineCamera@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00b262c0	self	00b262c0	?AddRenderLayer@CEngine@@AAEAAVCEngineLayerRenderer@@PAV2@@Z	?AddRenderLayer@CEngine@@AAEAAVCEngineLayerRenderer@@PAV2@@Z	same
+00b262c0	source		00/b2/CEngine_AddRenderLayer_00b262c0.cpp	<plans>/src4/00b262c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b262c0	test		00/b2/CEngine_AddRenderLayer_00b262c0_test.cpp	unchanged	PASS
+00b262c0	call	00b29470	?_M_insert_overflow@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@QAEXPAPAVCEngineLayerRenderer@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@IAEXPAPAVCEngineLayerRenderer@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00a623d0	self	00a623d0	?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$CArray@D@@@Z	?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$CArray@D@@@Z	same
+00a623d0	source		00/a6/CShaderDataBank_NotifyEntryAdded_00a623d0.cpp	<plans>/src4/00a623d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a623d0	test		00/a6/CShaderDataBank_NotifyEntryAdded_00a623d0_test.cpp	<plans>/src4t/00a623d0_test.cpp	PASS (new text)
+00a623d0	call	00a62740	?_M_insert_overflow@?$CArray@PAVCShaderBankEntry@@@@QAEXPAPAVCShaderBankEntry@@ABQAV2@ABU__true_type@@K_N@Z	?_M_insert_overflow@?$vector@PAVCShaderBankEntry@@V?$allocator@PAVCShaderBankEntry@@@std@@@std@@IAEXPAPAVCShaderBankEntry@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00a5f430	self	00a5f430	?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z	?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z	same
+00a5f430	source		00/a5/CStreamingFontDataBank_NotifyEntryAdded_00a5f430.cpp	<plans>/src4/00a5f430.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a5f430	test		00/a5/CStreamingFontDataBank_NotifyEntryAdded_00a5f430_test.cpp	<plans>/src4t/00a5f430_test.cpp	PASS (new text)
+00a5f430	call	00a5f8e0	?_M_insert_overflow@?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEXPAPAVCStreamingFontDataBankEntry@@ABQAV2@ABU__true_type@@K_N@Z	?_M_insert_overflow@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXPAPAVCStreamingFontDataBankEntry@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00a636c0	self	00a636c0	?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z	?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z	same
+00a636c0	source		00/a6/CFontDataBank_NotifyEntryAdded_00a636c0.cpp	<plans>/src4/00a636c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a636c0	test		00/a6/CFontDataBank_NotifyEntryAdded_00a636c0_test.cpp	<plans>/src4t/00a636c0_test.cpp	PASS (new text)
+00a636c0	call	00a639e0	?_M_insert_overflow@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEXPAPAVCFontDataBankEntry@@ABQAV2@ABU__true_type@@K_N@Z	?_M_insert_overflow@?$vector@PAVCFontDataBankEntry@@V?$allocator@PAVCFontDataBankEntry@@@std@@@std@@IAEXPAPAVCFontDataBankEntry@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00b59c70	self	00b59c70	?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z	?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z	same
+00b59c70	source		00/b5/CEngineLocalDetailGenerator_RegisterObjectCollectionType_00b59c70.cpp	<plans>/src4/00b59c70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b59c70	test		00/b5/CEngineLocalDetailGenerator_RegisterObjectCollectionType_00b59c70_test.cpp	<plans>/src4t/00b59c70_test.cpp	PASS (new text)
+00b59c70	call	00b59f60	?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@IAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00b480e0	self	00b480e0	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z	same
+00b480e0	source		00/b4/CEngineLightingManager_AddLightPrimitive_00b480e0.cpp	<plans>/src4/00b480e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b480e0	test		00/b4/CEngineLightingManager_AddLightPrimitive_00b480e0_test.cpp	<plans>/src4t/00b480e0_test.cpp	PASS (new text)
+00b480e0	call	00b493c0	??0CManagerShadowedSpotLight@@QAE@ABVC3DVector@@0MMMABVCRGBFloatColour@@@Z	??0CManagerShadowedSpotLight@CEngineLightingManager@@QAE@ABVC3DVector@@0MMMABVCRGBFloatColour@@@Z	evidence Ego_r+FableWin; is the self
+00b480e0	call	00b49ed0	?_M_insert_overflow@?$CPointerVector@UCManagerShadowedSpotLight@@@@QAEXPAPAUCManagerShadowedSpotLight@@ABQAU2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@IAEXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@ABQAU34@ABU__true_type@2@I_N@Z	evidence none; is the self
+00bdef40	self	00bdef40	?GetIndexFromType@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEJPBVCLocalDetailObjectCollectionType@@@Z	?GetIndexFromType@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEJPBVCLocalDetailObjectCollectionType@@@Z	same
+00bdef40	source		00/bd/CLocalDetailCacheMapCObjectTypeCollectionPalette_GetIndexFromType_00bdef40.cpp	<plans>/src4/00bdef40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bdef40	test		00/bd/CLocalDetailCacheMapCObjectTypeCollectionPalette_GetIndexFromType_00bdef40_test.cpp	<plans>/src4t/00bdef40_test.cpp	PASS (new text)
+00bdef40	call	00bdfc00	?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@U?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@IAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00bdedd0	self	00bdedd0	?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	same
+00bdedd0	source		00/bd/CLocalDetailCacheMapCObjectTypeCollectionPalette_Load_00bdedd0.cpp	<plans>/src4/00bdedd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bdedd0	test		00/bd/CLocalDetailCacheMapCObjectTypeCollectionPalette_Load_00bdedd0_test.cpp	<plans>/src4t/00bdedd0_test.cpp	PASS (new text)
+00bdedd0	call	00bdfc00	?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV2@ABU__true_type@@K_N@Z	?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@IAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+00a6bfc0	self	00a6bfc0	??_GCPreallocTexturePool@@UAEPAXI@Z	??_GCPreallocTexturePool@@UAEPAXI@Z	same
+00a6bfc0	source		00/a6/CPreallocTexturePool_scalardeletingdestructor_00a6bfc0.cpp	<plans>/src4/00a6bfc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a6bfc0	test		00/a6/CPreallocTexturePool_scalardeletingdestructor_00a6bfc0_test.cpp	unchanged	PASS
+00a6bfc0	call	00a6b700	??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV__false_type@0@@Z	??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00b83750	self	00b83750	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	same
+00b83750	source		00/b8/CEngineInternalPrimitiveAnimatedMesh_GetBoneScalings_00b83750.cpp	<plans>/src4/00b83750.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b83750	test		00/b8/CEngineInternalPrimitiveAnimatedMesh_GetBoneScalings_00b83750_test.cpp	<plans>/src4t/00b83750_test.cpp	PASS; PASS (new text)
+00b83750	call	00b83520	?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z	evidence none; is the self
+00a2d810	self	00a2d810	??A?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VC3DAnimation2@@@@ABK@Z	??A?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VC3DAnimation2@@@@ABK@Z	same
+00a2d810	source		00/a2/STLmapunsignedlongCCountedPointerC3DAnimation2_operator_00a2d810.cpp	<plans>/src4/00a2d810.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a2d810	test		00/a2/STLmapunsignedlongCCountedPointerC3DAnimation2_operator_00a2d810_test.cpp	unchanged	PASS
+00a2d810	call	00a2ccf0	?insert_unique@?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE?AUiterator@12@U312@ABU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@2@@Z	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@2@U32@ABU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@2@@Z	evidence none; is the self
+00be91e0	self	00be91e0	?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z	?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z	same
+00be91e0	source		00/be/CWaterSeaGenerator_LoadSea_00be91e0.cpp	<plans>/src4/00be91e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00be91e0	test		00/be/CWaterSeaGenerator_LoadSea_00be91e0_test.cpp	unchanged	PASS
+00be91e0	call	00993c10	?SetPositionAssumeWithinSourceChunk@CMemoryDataInputStream@@QAEXK@Z	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	evidence Ego_r+FableWin; is the self
+009e73f0	self	009e73f0	??$_M_range_insert@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@00ABUforward_iterator_tag@1@@Z	evidence none (STLport form)
+009e73f0	source		00/9e/stdvector_Mrangeinsert_009e73f0.cpp	<plans>/src4/009e73f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e73f0	test		00/9e/stdvector_Mrangeinsert_009e73f0_test.cpp	unchanged	PASS
+009e73f0	call	009e6600	??$__copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+00993c10	move	00993c10	split_fixable	agree_pdb	
+009e6600	move	009e6600	split_unknown	agree_std	
+009e73f0	stays_open	009e73f0	split_unknown	stays: 009e7c70 binds ?_M_range_insert@?$CArray@USSymbolPair@@@@QAEXPAUSSymbolPair	
+00a2ccf0	move	00a2ccf0	split_unknown	agree_std	
+00a5f8e0	move	00a5f8e0	split_unknown	agree_std	
+00a62740	move	00a62740	split_unknown	agree_std	
+00a639e0	move	00a639e0	split_unknown	agree_std	
+00a6b700	move	00a6b700	split_unknown	agree_std	
+00b29470	move	00b29470	split_unknown	agree_std	
+00b3abc0	move	00b3abc0	split_unknown	agree_std	
+00b493c0	move	00b493c0	split_fixable	agree_pdb	
+00b49ed0	move	00b49ed0	split_unknown	agree_std	
+00b59f60	move	00b59f60	split_unknown	agree_std	
+00b83520	move	00b83520	split_unknown	agree_std	
+00b83750	stays_open	00b83750	split_fixable	stays: 00b814b0 binds ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPB 00b81640 binds ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPB 00b82100 binds ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPB	
+00bdfc00	move	00bdfc00	split_unknown	agree_std	
+00be91e0	stays_open	00be91e0	split_fixable	stays: 00b6d420 binds ?LoadSea@CWaterSeaGenerator_00b6d420@@QAEXPAVCMemoryDataInpu	
