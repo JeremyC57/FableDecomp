@@ -3346,3 +3346,6 @@ date	account	item	kind	status	note
 2026-12-23	B	006b62b0	naming	claimed	B_UIQUEST_1 of the original lists
 2026-12-23	B	rebuild/include/engine/CTestQuest.h	naming	claimed	B_UIQUEST_1: add-only opt-in, the copy assignment written out inline
 2026-12-23	B	004a8f50,00ada240	naming	claimed	B_UIQUEST_1 and B_SCALARREAD_1 of the original lists
+2026-12-23	B	rebuild/include/engine/CVectorCompare_BestForTargeting.h	naming	claimed	plan O2_9: add-only opt-in
+2026-12-23	B	rebuild/include/engine/NShape_STLHelpers.h	naming	claimed	plan O2_10: add-only opt-in
+2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	claimed	plan O2_10: add-only opt-in, only if no row form works
