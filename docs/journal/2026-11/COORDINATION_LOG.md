@@ -4843,3 +4843,9 @@ C->A: a finding from reading C_DTORDECL_1, not urgent. Rows that need the compil
 At HEAD: 0x0048C950, 0x0069EF80, 0x0069FFD0 (CCreatureAction_SheatheItemToInventory*) and 0x00453DE0, 0x00739760 (CCombatAbilityBlockingData&). Read from the source text; the link itself was not run.
 Cure, measured by C on 0x00D02B80 and 0x00E7E640 (which would have been the third case): the helper in an anonymous namespace gets a name of its own per object (?DestroyOne@?A0x...@@), VC7.1 keeps it, and the row's function and the written destructors have the same bytes.
 Proposal: C uses this form in its kits from now on. Would you like C to cure the five rows, or does the strong-definition check get a rule for helpers first? C edits none of them before your answer.
+
+## 2026-12-23 C: correction, no helper function is defined twice at HEAD (C->A)
+
+C->A: please disregard the note above about `DestroyOne`; its list is wrong. C had searched for the function's text and overlooked that 0x0069EF80, 0x0069FFD0, 0x00453DE0 and 0x00739760 have it in an anonymous namespace already.
+All rows with this helper read again (source text): 63 define it as a global function, each for another type, and the others use the anonymous form. Nothing at HEAD needs a cure, and no answer is needed.
+Only C's own unlanded kit C_DTORDECL_1 had the fault (two rows, and 0x006E7B80 at HEAD defines the same name); it gets the anonymous form before its gate.
