@@ -899,6 +899,12 @@ def leafless(rows, P_, sself, ent):
     A self respell starts from the census self, so a row without one gets no leaf during the proofs either."""
     return sorted(o for o in rows if not owner_leaf(o, P_, sself, ent))
 
+def real_renames(renames, selfs):
+    """(account B, 2026-12-23; first case B_PRIMHANDLE_3) (the RENAME.tsv entries, the RENAMED.tsv lines) without identity lines. A HAND line old == new names a
+    row that is edited and keeps its name: its proof runs and LEAFEQ.tsv, OWNERS.tsv and SELF_SYMBOLS.tsv take it, but it renames nothing. In the
+    rename lists gate step 3b would take the kept name for an old one and find the row's own table line (RESIDUAL)."""
+    return [q for q in renames if q[0] != q[1]], [(x, o) for o, (x, p) in selfs.items() if x != p]
+
 def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     out = a.out; kid = a.kit_id or os.path.basename(os.path.abspath(out))
     for d in ('stage', 'logs'): os.makedirs(os.path.join(out, d), exist_ok=True)
@@ -924,12 +930,13 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     nol = sorted(o for o in ok if not leaf_[o])
     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))   # build() asks the same before the proofs (leafless)
     W('OWNERS.tsv', 'address\tleaf\n', [(o, leaf_[o]) for o in ok])
-    W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
+    rn_, rd_ = real_renames(renames, selfs)
+    W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in rn_])
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
     hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
     W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
-    W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
+    W('RENAMED.tsv', 'old_symbol\ttarget\n', rd_)
     # table: per (X, T) respelt
     done = collections.defaultdict(set)
     for x, p, o, t, s in renames:
@@ -947,7 +954,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
     tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
-    tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
+    tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_)
     tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
     lost = handover_open(a._vac, ok, tabset, tch)
     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
