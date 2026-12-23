@@ -2966,3 +2966,9 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CString.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CSTRING_ASSIGN_SETAT
 2026-12-23	B	rebuild/include/libpk/CBankProcessor.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
 2026-12-23	B	00c69840	naming	claimed	B_SALREVERB_1: new row, CFloatReverbConstants constructor
+2026-12-23	B	00c53d50,00c53e40	naming	claimed	B_SALREVERB_1: class CSalSwReverb
+2026-12-23	B	rebuild/include/engine/CSalPlatform.h	naming	claimed	B_SALREVERB_1: add-only opt-in, inline GetMixer
+2026-12-23	B	rebuild/include/engine/CHLRvbParams.h	naming	claimed	B_SALREVERB_1: add-only opt-in, constructor undeclared for 0x00C54090
+2026-12-23	B	rebuild/include/engine/CSalSwReverb.h	naming	claimed	B_SALREVERB_1: add-only opt-ins, members and private functions
+2026-12-23	B	rebuild/include/engine/CFloatReverbEngine.h	naming	claimed	B_SALREVERB_1: add-only opt-ins
+2026-12-23	B	rebuild/include/engine/CFloatReverbParameterTranslator.h	naming	claimed	B_SALREVERB_1: add-only opt-in, constructor
