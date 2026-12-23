@@ -1,0 +1,161 @@
+// NScript::CV_BodyGuardScript::CHenchmanComment::Main() -- body-guard henchman chatter: collects the "BodyGuard" things and notes which one is the CREATURE_BODY_GUARD itself; then every frame, while any other henchman is within 10 units and more than 6 seconds have passed, asks the body-guard script for a comment (stopping once one is made); the timer restarts whenever no henchman is near
+// Leaf: ?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ
+// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountBlock (= CCPPointerInfo) members References->RefCount are the header CCPPointerInfo's (same offsets).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00E5F2B0, length 783 bytes (+ int3 padding).
+// Callees: IsActiveThreadTerminating 0x00F35B30, IsDistanceBetweenThingsUnder 0x00CBE2FF (__fastcall), CCharString(const
+//   char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CBaseClass() 0x0099A2D0 / ~CBaseClass 0x0099A2E0, ~CScriptThing 0x004AA840,
+//   CV_BodyGuardScript::MakeHenchmanComment 0x00E5EBD0; CScriptThing slots 2 GetDefName / 3 GetDataString,
+//   Compare 0x00411570 (the inlined CCharString ==), CCounter operator> 0x00D90670 / operator=(float) 0x00D90550 and its inline
+//   ctor (pDSTGame 0x0143E8F8 slot 653 GetWorldFrame); CGameScriptInterfaceBase slots
+//   7 NewScriptFrame, 75 GetAllThingsWithScriptName.
+// Data: "BodyGuard" 0x012CB3F0, "CREATURE_BODY_GUARD" 0x012578FC, "" 0x0122D70E.
+// Layout: Ego_r.pdb CHenchmanComment (40 bytes): CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14,
+//   PMasterData +0x18, HenchmanVector +0x1c (retail STLport vector, 12 bytes).
+// Shape: the comment call sits behind `counter > 6.0f &&`, so its two temporaries carry construction flags; the counter
+//   lives in its own block (so the spilled `this` of the first loop can share its slot) and one function-scope index
+//   serves both loops (a per-loop index swaps the index/offset frame words).
+// Naming wave 35: identity reg 00e5d59f "HenchmanComment" in 00e5d4f0; Alloc 00e5f1c0; vtable 012e70c8 slot 1; PDB ?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@; refs=1; was under-qualified CHenchmanComment::Main (wave3/labels_alloc.tsv); PDB ?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+//   Was `?Main@CHenchmanComment@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
+#include "fable_compiler.h"
+class CCharString;
+class C3DVector;
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+#include "engine/CCountedPointer.h"
+#include "engine/fable_slot_types.h"
+class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C {vptr, PImp_Data, PImp_Info}
+ 
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+ CCountedPointer<CScriptThing> PImp;                                  // +0x04 Data, +0x08 Info
+ struct InlineCopy { };                                 // tag: the inline copy retail expands at by-value call sites
+ CScriptThing() { }
+ CScriptThing(const CScriptThing& other);               // 0x004ABE90 (the out-of-line copy)
+ CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+ virtual ~CScriptThing();                                       // 0x004AA840
+ CScriptThing& operator=(const CScriptThing& other);    // 0x008AB980
+};
+// NF78 (round 7, q10795; NF70 blocked/port): 0x0143E8F8 is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS), reached
+//   through the shared engine/CGameScriptInterfaceBase.h (FABLE_RETAIL_NSCRIPT, as the landed 0x00CBE716 / 0x00D9E930); its slot 653 is
+//   GetWorldFrame (the CCounter ctor). The local GameCalls (845 slots) and CThingManager_Calls (654 slots) interface models and their
+//   forward declarations are gone.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+namespace NScript {
+class CPredicateBase { public:virtual bool operator()()const=0;virtual CPredicateBase* Clone()const=0;virtual ~CPredicateBase(){}};
+class CIsThingAlive:public CPredicateBase { public:
+ CScriptThing Thing;
+ FABLE_FORCEINLINE CIsThingAlive(const CScriptThing& t):Thing(t){}
+ virtual bool operator()()const;virtual CPredicateBase* Clone()const;
+ ~CIsThingAlive(){}
+};
+}
+#include <string.h>
+// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
+//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
+//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#include "fable_string.h"
+struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#include "engine/CScriptGameResourceObjectBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
+bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);    // 0x00CBE3EA
+namespace std {
+template <> class vector<CScriptThing, allocator<CScriptThing> > {  // STLport vector (retail 12 bytes)
+public:
+ CScriptThing* _M_start;
+ CScriptThing* _M_finish;
+ CScriptThing* _M_end_of_storage;
+ unsigned int size() const { return _M_finish - _M_start; }
+ CScriptThing* begin() { return _M_start; }
+ CScriptThing& operator[](unsigned int n) { return *(begin() + n); }
+};
+}
+namespace NScript {
+class CV_BodyGuardScript { public:                     // NScript script class (both PDBs)
+ enum EHENCHMAN_COMMENT { };                           // nested comment kind (Ego_r / FableWin W4EHENCHMAN_COMMENT@CV_BodyGuardScript@NScript@@)
+ bool MakeHenchmanComment(const CCharString& text, long priority, EHENCHMAN_COMMENT type, const CScriptThing& target);   // 0x00E5EBD0
+public:
+    class CHenchmanComment;          // the entity class below (naming wave 35)
+};
+}
+using NScript::CV_BodyGuardScript;
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS)
+class CCounter { public:                                    // Ego_r.pdb CCounter { long RelevantWorldFrame }
+ long RelevantWorldFrame;
+ CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }   // out of line 0x00CD4490 (slot 653)
+ bool operator>(float seconds) const;               // 0x00D90670
+ CCounter& operator=(float seconds);                // 0x00D90550
+};
+class CEntityScriptBase
+{
+    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
+
+public:
+    bool IsActiveThreadTerminating() const;   // 0x00F35B30
+};
+
+namespace NScript {
+class CV_BodyGuardScript::CHenchmanComment : public CEntityScriptBase {
+public:
+  CGameScriptInterfaceBase* Game; CScriptThing Me;   // Ego_r.pdb CEntityScriptBase::Game (CGameScriptInterfaceBase*)
+ CV_BodyGuardScript* ParentClass;                    // +0x14
+ void* PMasterData;                                  // +0x18
+ std::vector<CScriptThing, std::allocator<CScriptThing> > HenchmanVector;   // +0x1c
+private:
+    virtual void Main();                          // PDB ?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ
+};
+}
+void NScript::CV_BodyGuardScript::CHenchmanComment::Main()
+{
+ Game->GetAllThingsWithScriptName("BodyGuard", HenchmanVector);
+ if (HenchmanVector.size() == 0) {
+  IsActiveThreadTerminating();
+  return;
+ }
+ unsigned int bodyGuard = (unsigned int)-1;
+ unsigned int i;
+ for (i = 0; i < HenchmanVector.size(); ++i) {
+  if (IsActiveThreadTerminating()) return;
+  if (HenchmanVector[i].GetDefName() == "CREATURE_BODY_GUARD") {
+   if (IsActiveThreadTerminating()) return;
+   bodyGuard = i;
+  }
+ }
+ if (IsActiveThreadTerminating()) return;
+ {
+ CCounter sinceComment;
+ while (!IsActiveThreadTerminating()) {
+  bool anyNear = false;
+  for (i = 0; i < HenchmanVector.size(); ++i) {
+   if (IsActiveThreadTerminating()) return;
+   if (bodyGuard != i && IsDistanceBetweenThingsUnder(Me, HenchmanVector[i], 10.0f)) {
+    if (IsActiveThreadTerminating()) return;
+    anyNear = true;
+    if (sinceComment > 6.0f && ParentClass->MakeHenchmanComment(Me.GetDataString(), 2, (CV_BodyGuardScript::EHENCHMAN_COMMENT)2, CScriptThing())) {
+     IsActiveThreadTerminating();
+     return;
+    }
+   }
+  }
+  if (IsActiveThreadTerminating()) return;
+  if (!anyNear) {
+   if (IsActiveThreadTerminating()) return;
+   sinceComment = 0.0f;
+  }
+  Game->NewScriptFrame();
+ }
+ }
+}

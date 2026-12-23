@@ -1,0 +1,10 @@
+00f08e90.obj ??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@ retail 012f7ebc slots 2 BAD notes 0
+  BOUND 012f7ebc from the landed bindings; stored by the instruction at 00f06048, 00f065b1, 00f08330
+  0 OK 00f09c70 ??_E?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z ??_G by name
+  1 BAD 00a44880 ?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ want ?RunSuspendableProcess@CSuspendableProcessMicrothread@@UAEXXZ
+  RETAIL_LONGER next dword 00a44840 is a manifest function start
+00f08e90.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00f08e90.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

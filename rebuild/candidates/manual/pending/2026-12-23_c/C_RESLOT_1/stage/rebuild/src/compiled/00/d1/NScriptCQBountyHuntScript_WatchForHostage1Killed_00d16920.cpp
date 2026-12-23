@@ -1,0 +1,53 @@
+// NScript::CQ_BountyHuntScript::WatchForHostage1Killed(CScriptThing thing) -- Watch the hostage death message until cancellation.
+// Leaf: ?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+// Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Identity: Own CBH_Hostage1 Init builds spawned member callback00d16865 with literal WatchForHostage1Killed and ParentClass., passes parent+20; original PDB CQ_BountyHuntScript public method(CScriptThing by value). Real flag84 reconciles typed script base. CScriptThing MsgIsKilledBy const slot18, Game NewScriptFrame const slot7, CScriptBase IsActiveThreadTerminating00cb7940.
+// Layout: real typed script/level/container/handle ancestry; parent Game64 and flags84/85. Original CScriptThing vtable and counted-pointer destructor/copy semantics, no synthetic dispatch. Unused virtual slots descriptive. Shared headers aliased for real hierarchy.
+#define CScriptThing CScriptThing_HeaderLayout
+#include "engine/CScriptThing.h"
+#undef CScriptThing
+#ifndef _MSC_VER
+#define __fastcall
+#define __forceinline inline
+typedef unsigned long RetailUID;
+#else
+typedef unsigned __int64 RetailUID;
+#endif
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char*,long=-1);~CCharString();bool FastCompare(const CCharString&)const;};
+#include "engine/CCountedPointer.h"
+
+class CEntityScriptBindingBase;class CActiveEntityScriptBase;class CSpawnedFuncBase;
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
+template<class V>class CCompareString{public:bool operator()(const std::pair<CCharString,V>& a,const std::pair<CCharString,V>& b)const{return a.first.FastCompare(b.first);}};
+
+class CPersistContext;class CBaseObjectPointer;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#include "engine/CScriptGameResourceObjectBase.h"
+#include "engine/fable_slot_types.h"
+class CScriptThing:public CBaseClass{public:CCountedPointer<CScriptThing> PImp;CScriptThing(){}CScriptThing(const CScriptThing& s): CBaseClass(s), PImp(s.PImp){}virtual ~CScriptThing(){}
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 17
+#include "engine/CScriptThingSlots.h"
+virtual bool MsgIsKilledBy(const CCharString& who)const{if(!PImp.Data)return false;return PImp->MsgIsKilledBy(who);}
+#define FABLE_SLOT_FIRST 19
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+};
+namespace NScript{class CRuntimeScriptedEntityPersist{public:class CPersistInfo;CVectorMap<RetailUID,CPersistInfo> PersistScripts;};class CQ_SunnyvaleMasterData;}
+// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CLevelScriptBase.h"
+class CGameScriptInterfaceBase;
+class CGameScriptInterfaceBase:public CBaseClassNonCopyable{public:virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void NewScriptFrame()const=0;};
+namespace NScript{class CQ_BountyHuntScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:bool QuestFailed;bool QuestSucceeded;bool QuestOver;bool QuestStarted;bool FishermanDeactivated;bool VillagerKilled;bool VillagerIntroDone;bool LeaderKilled;bool Deputy1Killed;bool Deputy2Killed;bool Deputy1IntroComplete;bool Deputy2IntroComplete;bool Hostage1Killed;bool Hostage2Killed;void WatchForHostage1Killed(CScriptThing);};void CQ_BountyHuntScript::WatchForHostage1Killed(CScriptThing thing){while(!thing.MsgIsKilledBy("")){Game->NewScriptFrame();if(IsActiveThreadTerminating())return;}
+if(IsActiveThreadTerminating())return;Hostage1Killed=true;
+return;
+}}
+#ifdef _MSC_VER
+typedef char FlagOffset[offsetof(NScript::CQ_BountyHuntScript,Hostage1Killed)==84?1:-1];
+#endif

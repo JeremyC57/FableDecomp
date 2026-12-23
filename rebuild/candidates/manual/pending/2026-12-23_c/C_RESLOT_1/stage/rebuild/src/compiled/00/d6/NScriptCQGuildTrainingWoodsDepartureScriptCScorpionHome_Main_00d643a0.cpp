@@ -1,0 +1,168 @@
+// CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::Main() -- wait for departure mission point 1, show the beetle counter; while the point stays 1, count the live guild scorpions each frame, update the counter, and whenever fewer than three are about either finish the point (none alive, none left to spawn: point 2 and the next objective) or spawn another stag beetle at the spawn point furthest from the hero; finally remove the counter
+// Leaf: ?Main@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D643A0, 1090 bytes (int3 padded to 1104).
+// Callees: CEntityScriptBase::IsActiveThreadTerminating 0x00F35B30 (manifest "CCreatureAction_TrollWhackGroundBase::Initialise" is
+//   propagated), CCharString 0x0099EBF0 / ~ 0x0099EAE0, __ftol2 0x00BFEA70, CCountedPointer<CScriptThing>::operator=
+//   0x00704580, ~vector<CScriptThing> 0x008AC970 (IsDone exit; inline copy with free 0x00BFEA14 at the loop end);
+//   CScriptThing::GetPos / SetToKillOnLevelUnload inlined (imp slots 6, 70); pGlobalScriptDef 0x0143E90C
+//   (GUI_DepartureBeetles +0xF0C), zero vector 0x0143E8E0; Game slots 7, 75, 78, 91, 296, 321, 327, 335, 338, 465.
+// Layout: entity-script base {vptr, Game +4, CScriptThing Me +8}; Ego_r.pdb CScorpionHome ParentClass +0x14,
+//   ScorpionsLeft +0x1c; parent CQ_GuildTrainingWoodsDepartureScript (PDB - 0x14) DepartureMissionPoint +0x4c.
+// NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+//   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+//   class-keyed); this row's class is now declared there, and CScorpionHome is nested in it as Ego_r.pdb spells it
+//   (?Main@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ, a private virtual; FableWin ?OnPredicateFail@/?GetParentScript@ the same) (wrapped, struct->class). Same bytes.
+#include "fable_compiler.h"
+namespace NScript { class CPredicateBase; }
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING                       // agentNF60: was a local CWideString stand-in (ctor 0x0099B6B0, dtor 0x0099B510)
+#include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
+extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+class CCPPointerInfo { public:                                 // CCountedPointer's shared block
+    long RefCount;
+    void (__fastcall* DeleteFunc)(void* data);          // destroys the pointee
+    void* Data;
+};
+template <class T> class CCountedPointer { public:
+    T*              Data;
+    CCPPointerInfo* Info;
+    CCountedPointer() : Data(0), Info(0) {}
+    CCountedPointer& operator=(const CCountedPointer& other);   // 0x00704580 (CScriptThing instance)
+    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+    ~CCountedPointer()
+    {
+        if (Info) {
+            --Info->RefCount;
+            if (Info->RefCount == 0) {
+                Info->DeleteFunc(Info->Data);
+                delete Info;
+            }
+        }
+        Data = 0;
+        Info = 0;
+    }
+};
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/C3DVector.h"
+#include "engine/fable_slot_types.h"
+class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
+protected:
+    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+public:
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 5
+#include "engine/CScriptThingSlots.h"
+    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+    virtual const C3DVector& GetPos() const             // slot 6 (+0x18) 0x004AA980
+    { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+#define FABLE_SLOT_FIRST 7
+#define FABLE_SLOT_LAST 69
+#include "engine/CScriptThingSlots.h"
+virtual void SetToKillOnLevelUnload(bool kill)      // slot 70 (+0x118) 0x004AB0C0
+    {
+        if (PImp.Data)
+            PImp.Data->SetToKillOnLevelUnload(kill);
+    }
+#define FABLE_SLOT_FIRST 71
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+    // NF122 (2026-11-20, q6278 / q6417 / q6471): CScriptThing::PImp is CCountedPointer<CScriptThing> (engine/CScriptThing.h; FableWin.pdb
+    //   ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z = 0x00704580); the pointee's virtual slots are CScriptThing's own (GetPos 6,
+    //   SetToKillOnLevelUnload 70). Was CCountedPointer<CScriptThingImpl> on a local pimpl stand-in with the same slots.
+    CCountedPointer<CScriptThing> PImp;                 // +0x04 Data, +0x08 Info
+#ifdef THING_INLINE_COPY
+    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
+#else
+    CScriptThing(const CScriptThing& other);            // 0x004ABE90
+#endif
+    CScriptThing() {}
+    CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+    ~CScriptThing() {}
+};
+// agentNF60: std::vector is the shared STLport 4.6 vector (stlport/fable_containers.h; was a local namespace-std stand-in).
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "stlport/fable_containers.h"
+// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
+namespace NScript {
+class CQ_GuildTrainingWoodsDepartureScript {
+public:
+    unsigned char _pad[0x4c];
+    long DepartureMissionPoint;                         // +0x4c
+    class CScorpionHome;                                // nested entity script (Ego_r ...@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@)
+};
+} // namespace NScript
+using NScript::CQ_GuildTrainingWoodsDepartureScript;
+class CEntityScriptBase { public:
+    virtual void Main() = 0;
+    CGameScriptInterface* Game;                         // +0x04
+    CScriptThing          Me;                           // +0x08
+public:
+    bool IsActiveThreadTerminating() const;   // 0x00F35B30
+};
+class NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome : public CEntityScriptBase {
+public:
+    CQ_GuildTrainingWoodsDepartureScript* ParentClass;  // +0x14
+    void*                                 PMasterData;  // +0x18
+    long                                  ScorpionsLeft;    // +0x1c
+    bool                                  FlourishHint; // +0x20
+private:
+    virtual void Main();                                // private virtual (Ego_r `EAEXXZ`)
+};
+
+void NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::Main()
+{
+    while (ParentClass->DepartureMissionPoint != 1) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+    }
+    if (IsActiveThreadTerminating())
+        return;
+    long counter = Game->AddQuestInfoCounter("HUD_BEETLE_ICON", (long)pGlobalScriptDef->GUI_DepartureBeetles, 1.0f);
+    Game->DisplayQuestInfo(true);
+    while (ParentClass->DepartureMissionPoint == 1) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+        std::vector<CScriptThing> scorpions;
+        Game->GetAllThingsWithScriptName("GuildScorpions", scorpions);
+        Game->UpdateQuestInfoCounter(counter, (long)(pGlobalScriptDef->GUI_DepartureBeetles - ScorpionsLeft - scorpions.size()), -1);
+        if (scorpions.size() < 3) {
+            if (IsActiveThreadTerminating())
+            {
+                return;
+            }
+            if (scorpions.size() == 0 && ScorpionsLeft == 0) {
+                if (IsActiveThreadTerminating())
+                {
+                    return;
+                }
+                ParentClass->DepartureMissionPoint = 2;
+                Game->SetQuestCardObjective("Q_GuildTraining", "TEXT_QUEST_GUILD_TRAINING_OBJECTIVE_12", "", "");
+            } else if (ScorpionsLeft > 0) {
+                if (IsActiveThreadTerminating())
+                {
+                    return;
+                }
+                CScriptThing spawn = Game->GetFurthestWithScriptName(Game->GetHero(), "ScorpionSpawn");
+                spawn = Game->CreateCreature("CREATURE_GUILD_STAG_BEETLE", spawn.GetPos(), "GuildScorpions", false);
+                spawn.SetToKillOnLevelUnload(false);
+                Game->EntityAttachToScript(spawn, "Q_GuildTrainingWoodsDeparture");
+                --ScorpionsLeft;
+            }
+        }
+    }
+    if (IsActiveThreadTerminating())
+        return;
+    Game->RemoveQuestInfoElement(counter);
+    Game->DisplayQuestInfo(false);
+}
