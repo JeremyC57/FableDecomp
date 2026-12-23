@@ -1168,13 +1168,10 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
                                              a._hcmp.get(r['home'].lower(), '-') if r['copy'].lower() == r['parent'].lower() else '-')) + '\n')
         dl = [(h_, par_, ad_, s_) for h_, (par_, d_) in sorted(a._hdebt.items()) if h_ in oks for ad_, s_ in d_]
         if dl:   # the parent TU's NEQ debt the thin home now carries: booked for gate step 5, a T3 line per copy to fix in the parent
-            with open(os.path.join(out, 'PK_DEBT.tsv'), 'w') as f:
-                f.write('address\tsymbol\temitter\n')
-                for h_, par_, ad_, s_ in dl: f.write('%s\t%s\t%s\n' % (h_, s_, par_))
-            with open(os.path.join(out, 'T3_ADD.tsv'), 'w') as f:
-                for h_, par_, ad_, s_ in dl:
-                    f.write('%s\t0x%s\tpick-any debt (copy)\t%s: NEQ pick-any copy (retail %s) in the TU of 0x%s, at HEAD already; the Option S thin row 0x%s books it by PK_DEBT (object-identical); fix the copy in 0x%s\n'
-                            % (kid, par_.upper(), s_, ad_, par_.upper(), h_.upper(), par_.upper()))
+            debt_lines(out, 'PK_DEBT.tsv', 'address\tsymbol\temitter\n', ['%s\t%s\t%s\n' % (h_, s_, par_) for h_, par_, ad_, s_ in dl], bool(pkd))
+            debt_lines(out, 'T3_ADD.tsv', 'source\taddress\tunit\treason\n', [
+                       '%s\t0x%s\tpick-any debt (copy)\t%s: NEQ pick-any copy (retail %s) in the TU of 0x%s, at HEAD already; the Option S thin row 0x%s books it by PK_DEBT (object-identical); fix the copy in 0x%s\n'
+                            % (kid, par_.upper(), s_, ad_, par_.upper(), h_.upper(), par_.upper()) for h_, par_, ad_, s_ in dl], bool(pkd))
         if hp_:
             nh = len({r['home'] for r in hp_})
             with open(rd, 'a') as f:
@@ -1427,6 +1424,13 @@ def handover_open(vac, ok, tabset=None, tch=()):
         elif tabset is not None and (p, t) in tabset and not any(c[0] == 'delete' and c[1] == p and c[2] == t for c in tch):
             out.append('%s takes %s from %s, but its table line there stays' % (o, p[:60], t))
     return out
+
+def debt_lines(out, name, header, lines, more):
+    """write one of the debt tables; more: this build has written it already (--pk-debt and --hthin in one kit), so add the lines that are not in it
+    (account C, 2026-12-23: C_ENGNAMES_1 lost its --pk-debt lines here without a message). A table of an earlier build is never added to."""
+    p = os.path.join(out, name); had = open(p, encoding='utf-8').read() if more else header
+    had += ''.join(l for l in dict.fromkeys(lines) if l not in had.splitlines(True))
+    with open(p, 'w', encoding='utf-8') as f: f.write(had)
 
 def pk_debt_check(o, sym, new_obj, new_src, emitter, ent, emit_obj):
     """'' when the gained copy sym of row o may be booked as debt against emitter (coordinator ruling 2026-12-18), else the reason"""

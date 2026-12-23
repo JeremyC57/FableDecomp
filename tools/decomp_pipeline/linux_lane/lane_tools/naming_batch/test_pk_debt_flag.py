@@ -86,6 +86,17 @@ class Check(unittest.TestCase):
         self.assertIn('IDENTICAL', chk('0054a390', eo=diff))
         self.assertEqual(chk('0054a390'), '')
 
+class BothFlags(unittest.TestCase):
+    """--pk-debt and --hthin in one kit: the second writer adds to the first one's tables (account C, C_ENGNAMES_1)"""
+    def test_P5(self):
+        H = 'address\tsymbol\temitter\n'; d = tempfile.mkdtemp(dir=TMP); p = os.path.join(d, 'PK_DEBT.tsv'); rd = lambda: open(p).read()
+        RB.debt_lines(d, 'PK_DEBT.tsv', H, ['a\tx\tb\n'], False); self.assertEqual(rd(), H + 'a\tx\tb\n')
+        RB.debt_lines(d, 'PK_DEBT.tsv', H, ['c\ty\td\n', 'a\tx\tb\n', 'c\ty\td\n'], True); self.assertEqual(rd(), H + 'a\tx\tb\nc\ty\td\n')
+        RB.debt_lines(d, 'PK_DEBT.tsv', H, ['e\tz\tf\n'], False); self.assertEqual(rd(), H + 'e\tz\tf\n')   # an earlier build's table is replaced
+    def test_P5_wiring(self):
+        s = open(RB.__file__, encoding='utf-8').read()
+        self.assertEqual(s.count("dl], bool(pkd))"), 2); self.assertNotIn("open(os.path.join(out, 'PK_DEBT.tsv'), 'w')", s)
+
 class Wiring(unittest.TestCase):
     def test_P4(self):
         t = open(os.path.join(HERE, 'respell_batch.py')).read()
