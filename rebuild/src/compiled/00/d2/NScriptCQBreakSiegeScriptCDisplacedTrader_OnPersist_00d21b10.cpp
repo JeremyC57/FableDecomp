@@ -44,7 +44,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CDisplacedTrader();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -52,6 +51,8 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
+private:
+    virtual void Init();
 };
 };
 

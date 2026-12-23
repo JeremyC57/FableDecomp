@@ -40,7 +40,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CBanditForger();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -48,6 +47,8 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
+private:
+    virtual void Init();
 };
 };
 

@@ -1,0 +1,8 @@
+00d52230.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d52230.obj ??_7CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@6B@ retail 012cf874 slots 7 OK notes 0
+  BOUND 012cf874 from the landed bindings; stored by the instruction at 00d52264
+  0 OK 00d522f0 ??_ECPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012cf890 starts here, stored by the instruction at 00d52395
+GATE2 OK

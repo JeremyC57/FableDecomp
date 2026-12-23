@@ -42,7 +42,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CAppleGirl();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -50,6 +49,9 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CAppleGirl@CQ_GuildTrainingScript@NScript@@EAEXXZ (slot 5)
+private:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 };
 

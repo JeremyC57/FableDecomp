@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScriptCApprenticeSpeedTest_Alloc_00d3e1f0.cpp: 2 declarations added to the local model of CApprenticeSpeedTest, which has a shared header
+NOTE	rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScriptCApprenticeSpeedTest_GetParentScript_00d3e290.cpp: 2 declarations added to the local model of CApprenticeSpeedTest, which has a shared header
+NOTE	rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScriptCApprenticeSpeedTest_OnPredicateFail_00d3e2b0.cpp: 1 declarations added to the local model of CApprenticeSpeedTest, which has a shared header
+NOTE	rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCApprenticeSpeedTest_OnPersist_00d446a0.cpp: 1 declarations added to the local model of CApprenticeSpeedTest, which has a shared header

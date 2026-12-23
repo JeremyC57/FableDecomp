@@ -1,0 +1,613 @@
+addr       parity           behav  name
+00d06770   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d06770   MATCH            PASS   OnPredicateFail
+00d07dc0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d07dc0   MATCH            PASS   GetParentScript
+00d08ef0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08ef0   MATCH            PASS   GetParentScript
+00d0c360   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0c360   MATCH            PASS   GetParentScript
+00d1dde0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1dde0   RELOCATION_MATCH PASS   Alloc
+00d1e230   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e230   RELOCATION_MATCH PASS   Alloc
+00d1f510   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f510   RELOCATION_MATCH PASS   Alloc
+00d1fc30   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1fc30   RELOCATION_MATCH PASS   Alloc
+00d24210   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d24210   RELOCATION_MATCH PASS   Alloc
+00d24300   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d24300   MATCH            PASS   OnPredicateFail
+00d257d0   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d257d0   RELOCATION_MATCH PASS   Alloc
+00d25d00   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25d00   MATCH            PASS   GetParentScript
+00d28f70   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d28f70   RELOCATION_MATCH PASS   Alloc
+00d29460   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29460   RELOCATION_MATCH PASS   Alloc
+00d2c1e0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c1e0   MATCH            PASS   GetParentScript
+00d2c340   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c340   RELOCATION_MATCH PASS   Alloc
+00d2c430   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c430   RELOCATION_MATCH PASS   Alloc
+00d2c650   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c650   RELOCATION_MATCH PASS   Alloc
+00d2c7d0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c7d0   MATCH            PASS   GetParentScript
+00d2fa40   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fa40   RELOCATION_MATCH PASS   Alloc
+00d2fca0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fca0   MATCH            PASS   GetParentScript
+00d2fdc0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fdc0   RELOCATION_MATCH PASS   Alloc
+00d36350   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36350   MATCH            PASS   GetParentScript
+00d365e0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d365e0   MATCH            PASS   GetParentScript
+00d36720   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36720   MATCH            PASS   GetParentScript
+00d36830   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36830   MATCH            PASS   GetParentScript
+00d37240   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37240   RELOCATION_MATCH PASS   Alloc
+00d37470   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37470   MATCH            PASS   GetParentScript
+00d3d120   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3d120   MATCH            PASS   OnPredicateFail
+00d3e2b0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3e2b0   WARN SHARED_HEADER_AVAILABLE CApprenticeSpeedTest (engine/CApprenticeSpeedTest.h)
+00d3e2b0   MATCH            PASS   OnPredicateFail
+00d40b30   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40b30   RELOCATION_MATCH PASS   Alloc
+00d40cb0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40cb0   MATCH            PASS   GetParentScript
+00d41b10   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41b10   RELOCATION_MATCH PASS   Alloc
+00d41c90   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41c90   MATCH            PASS   GetParentScript
+00d42fe0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d42fe0   MATCH            PASS   GetParentScript
+00d430e0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d430e0   MATCH            PASS   GetParentScript
+00d43360   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43360   RELOCATION_MATCH PASS   Alloc
+00d446a0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d446a0   WARN SHARED_HEADER_AVAILABLE CApprenticeSpeedTest (engine/CApprenticeSpeedTest.h)
+00d446a0   RELOCATION_MATCH PASS   OnPersist
+00d51e20   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d51e20   RELOCATION_MATCH PASS   Alloc
+00d565c0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d565c0   RELOCATION_MATCH PASS   Alloc
+00d56740   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d56740   MATCH            PASS   GetParentScript
+00d5abe0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingSkillScript (engine/CQ_GuildTrainingSkillScript.h)
+00d5abe0   RELOCATION_MATCH PASS   Alloc
+00d5de80   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d5de80   MATCH            PASS   GetParentScript
+00d62330   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62330   MATCH            PASS   OnPredicateFail
+00d62450   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62450   MATCH            PASS   OnPredicateFail
+00d63d70   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d63d70   MATCH            PASS   OnPredicateFail
+00d66c50   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsMeleeScript (engine/CQ_GuildTrainingWoodsMeleeScript.h)
+00d66c50   MATCH            PASS   OnPredicateFail
+00d687e0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsWillScript (engine/CQ_GuildTrainingWoodsWillScript.h)
+00d687e0   MATCH            PASS   OnPredicateFail
+00d69e30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69e30   RELOCATION_MATCH PASS   Alloc
+00d6a070   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a070   MATCH            PASS   GetParentScript
+00d6ad70   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ad70   RELOCATION_MATCH PASS   Alloc
+00d6b220   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b220   MATCH            PASS   GetParentScript
+00d6fe50   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fe50   RELOCATION_MATCH PASS   Alloc
+00d6ffd0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6ffd0   MATCH            PASS   GetParentScript
+00d70520   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d70520   RELOCATION_MATCH PASS   Alloc
+00d71a20   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71a20   MATCH            PASS   GetParentScript
+00d7b400   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsThunderScript (engine/CQ_HeroSoulsThunderScript.h)
+00d7b400   RELOCATION_MATCH PASS   Alloc
+00d7f020   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f020   RELOCATION_MATCH PASS   Alloc
+00d816d0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d816d0   MATCH            PASS   GetParentScript
+00d81c00   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81c00   MATCH            PASS   GetParentScript
+00d85fa0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d85fa0   RELOCATION_MATCH PASS   Alloc
+00d86430   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86430   MATCH            PASS   GetParentScript
+00d88420   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d88420   RELOCATION_MATCH PASS   Alloc
+00d89140   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d89140   MATCH            PASS   GetParentScript
+00d8a4b0   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a4b0   RELOCATION_MATCH PASS   Alloc
+00d8a6f0   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a6f0   MATCH            PASS   GetParentScript
+00d8f310   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8f310   RELOCATION_MATCH PASS   Alloc
+
+WINS: 67
+  00d06770 MATCH NScript::CQ_BanditCampBossBattleScript::CBCGameMaster::?OnPredicateFail@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d07dc0 MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage::?GetParentScript@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d08ef0 MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostageGuard::?GetParentScript@CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d0c360 MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::?GetParentScript@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d1dde0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::?Alloc@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1e230 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::?Alloc@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1f510 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditAttacker::?Alloc@CBanditAttacker@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1fc30 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CDisplacedTrader::?Alloc@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d24210 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuard::?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d24300 MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuard::?OnPredicateFail@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXXZ
+  00d257d0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDragon::?Alloc@CDragon@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d25d00 MATCH NScript::CQ_DragonBossFightScript::CDBMinion::?GetParentScript@CDBMinion@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d28f70 RELOCATION_MATCH NScript::CQ_EndGameScript::CHookCoastTeleporter::?Alloc@CHookCoastTeleporter@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d29460 RELOCATION_MATCH NScript::CQ_EndGameScript::CMK_GHC_HERO3::?Alloc@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c1e0 MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameFocalSite::?GetParentScript@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2c340 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CBattleMinion::?Alloc@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c430 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CBattleGuard::?Alloc@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c650 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::?Alloc@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c7d0 MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::?GetParentScript@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2fa40 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CEndGameJackOfBladesBoss::?Alloc@CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2fca0 MATCH NScript::CQ_EndGameBossBattleScript::CEndGameSister::?GetParentScript@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2fdc0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d36350 MATCH NScript::CQ_FireHeartScript::CDF_Fireheart::?GetParentScript@CDF_Fireheart@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d365e0 MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::?GetParentScript@CFH_Prisoner@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d36720 MATCH NScript::CQ_FireHeartScript::CProphetCage::?GetParentScript@CProphetCage@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d36830 MATCH NScript::CQ_FireHeartScript::CFH_GuildMaster::?GetParentScript@CFH_GuildMaster@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d37240 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_BriarRose::?Alloc@CFH_BriarRose@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d37470 MATCH NScript::CQ_FireHeartScript::CFH_Villager::?GetParentScript@CFH_Villager@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d3d120 MATCH NScript::CQ_GuildTrainingScript::CAppleGirl::?OnPredicateFail@CAppleGirl@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d3e2b0 MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::?OnPredicateFail@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d40b30 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CHeroBed::?Alloc@CHeroBed@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d40cb0 MATCH NScript::CQ_GuildTrainingScript::CMeleeApprentice::?GetParentScript@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d41b10 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillApprentice::?Alloc@CSkillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d41c90 MATCH NScript::CQ_GuildTrainingScript::CSkillTarget::?GetParentScript@CSkillTarget@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d42fe0 MATCH NScript::CQ_GuildTrainingScript::CBirdKiller::?GetParentScript@CBirdKiller@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d430e0 MATCH NScript::CQ_GuildTrainingScript::CKillBird::?GetParentScript@CKillBird@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d43360 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillDummy::?Alloc@CWillDummy@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d446a0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::?OnPersist@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d51e20 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d565c0 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d56740 MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeOpponent::?GetParentScript@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d5abe0 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d5de80 MATCH NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster::?GetParentScript@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d62330 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CFinalMaze::?OnPredicateFail@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+  00d62450 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CArtifactThief::?OnPredicateFail@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+  00d63d70 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::?OnPredicateFail@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+  00d66c50 MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::?OnPredicateFail@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@EAEXXZ
+  00d687e0 MATCH NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper::?OnPredicateFail@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@EAEXXZ
+  00d69e30 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Prisoner::?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6a070 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Executioner::?GetParentScript@CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6ad70 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::?Alloc@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6b220 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Audience::?GetParentScript@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6fe50 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointCond::?Alloc@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6ffd0 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointRear::?GetParentScript@CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d70520 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Guard::?Alloc@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d71a20 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d7b400 RELOCATION_MATCH NScript::CQ_HeroSoulsThunderScript::CHeroThunder::?Alloc@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d7f020 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CHeroSoulsEnemy::?Alloc@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d816d0 MATCH NScript::CQ_HeroSoulsBriarScript::CBriarRose::?GetParentScript@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d81c00 MATCH NScript::CQ_HeroSoulsBriarScript::CHSB_MagicBarrier::?GetParentScript@CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d85fa0 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardOutsideWoods::?Alloc@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d86430 MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardInWoods::?GetParentScript@CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d88420 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CSummonerToKill::?Alloc@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d89140 MATCH NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE::?GetParentScript@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8a4b0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CGhostFisherman::?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8a6f0 MATCH NScript::CQ_HerosOldHouseScript::CFishermansWife::?GetParentScript@CFishermansWife@CQ_HerosOldHouseScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8f310 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeSpawn::?Alloc@CHobbeSpawn@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00d07290   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d07290   MATCH            PASS   GetParentScript
+00d08670   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08670   RELOCATION_MATCH PASS   Alloc
+00d0a700   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0a700   RELOCATION_MATCH PASS   Alloc
+00d0ee10   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0ee10   RELOCATION_MATCH PASS   OnPersist
+00d1df20   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1df20   RELOCATION_MATCH PASS   Alloc
+00d1e2e0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e2e0   MATCH            PASS   OnPredicateFail
+00d1f5e0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f5e0   MATCH            PASS   OnPredicateFail
+00d21010   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d21010   RELOCATION_MATCH PASS   OnPersist
+00d242b0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d242b0   MATCH            PASS   GetParentScript
+00d24330   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d24330   RELOCATION_MATCH PASS   Alloc
+00d25870   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25870   MATCH            PASS   GetParentScript
+00d25e30   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25e30   RELOCATION_MATCH PASS   Alloc
+00d290a0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d290a0   RELOCATION_MATCH PASS   Alloc
+00d29570   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29570   RELOCATION_MATCH PASS   Alloc
+00d2c260   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c260   RELOCATION_MATCH PASS   Alloc
+00d2c3e0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c3e0   MATCH            PASS   GetParentScript
+00d2c4d0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c4d0   MATCH            PASS   GetParentScript
+00d2c6f0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c6f0   MATCH            PASS   GetParentScript
+00d2cf80   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2cf80   RELOCATION_MATCH PASS   Alloc
+00d2fae0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fae0   MATCH            PASS   GetParentScript
+00d2fce0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fce0   RELOCATION_MATCH PASS   Alloc
+00d2fe60   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fe60   MATCH            PASS   GetParentScript
+00d36370   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36370   MATCH            PASS   OnPredicateFail
+00d365f0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d365f0   MATCH            PASS   OnPredicateFail
+00d36760   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36760   MATCH            PASS   OnPredicateFail
+00d37140   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37140   RELOCATION_MATCH PASS   Alloc
+00d372e0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d372e0   MATCH            PASS   GetParentScript
+00d3d060   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3d060   RELOCATION_MATCH PASS   Alloc
+00d3e1f0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3e1f0   WARN SHARED_HEADER_AVAILABLE CApprenticeSpeedTest (engine/CApprenticeSpeedTest.h)
+00d3e1f0   RELOCATION_MATCH PASS   Alloc
+00d409e0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d409e0   RELOCATION_MATCH PASS   Alloc
+00d40bd0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40bd0   MATCH            PASS   GetParentScript
+00d41a30   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41a30   RELOCATION_MATCH PASS   Alloc
+00d41bb0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41bb0   MATCH            PASS   GetParentScript
+00d41cd0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41cd0   MATCH            PASS   OnPredicateFail
+00d43010   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43010   MATCH            PASS   OnPredicateFail
+00d43280   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43280   RELOCATION_MATCH PASS   Alloc
+00d43cd0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43cd0   RELOCATION_MATCH PASS   Alloc
+00d509d0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d509d0   RELOCATION_MATCH PASS   Alloc
+00d51f00   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d51f00   RELOCATION_MATCH PASS   Alloc
+00d56660   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d56660   MATCH            PASS   GetParentScript
+00d57fa0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d57fa0   RELOCATION_MATCH PASS   Alloc
+00d5ac80   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingSkillScript (engine/CQ_GuildTrainingSkillScript.h)
+00d5ac80   MATCH            PASS   GetParentScript
+00d62270   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62270   RELOCATION_MATCH PASS   Alloc
+00d62360   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62360   RELOCATION_MATCH PASS   Alloc
+00d63cc0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d63cc0   RELOCATION_MATCH PASS   Alloc
+00d66ba0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsMeleeScript (engine/CQ_GuildTrainingWoodsMeleeScript.h)
+00d66ba0   RELOCATION_MATCH PASS   Alloc
+00d68720   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsWillScript (engine/CQ_GuildTrainingWoodsWillScript.h)
+00d68720   RELOCATION_MATCH PASS   Alloc
+00d69d50   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69d50   RELOCATION_MATCH PASS   Alloc
+00d69ed0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69ed0   MATCH            PASS   GetParentScript
+00d6a3d0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a3d0   RELOCATION_MATCH PASS   Alloc
+00d6ae10   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ae10   MATCH            PASS   GetParentScript
+00d6fd70   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fd70   RELOCATION_MATCH PASS   Alloc
+00d6fef0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fef0   MATCH            PASS   GetParentScript
+00d700e0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d700e0   RELOCATION_MATCH PASS   Alloc
+00d705c0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d705c0   MATCH            PASS   GetParentScript
+00d724d0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d724d0   RELOCATION_MATCH PASS   Alloc
+00d7b4a0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsThunderScript (engine/CQ_HeroSoulsThunderScript.h)
+00d7b4a0   MATCH            PASS   GetParentScript
+00d7f380   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f380   RELOCATION_MATCH PASS   Alloc
+00d816f0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d816f0   RELOCATION_MATCH PASS   OnPredicateFail
+00d85a30   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d85a30   RELOCATION_MATCH PASS   Alloc
+00d86040   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86040   MATCH            PASS   GetParentScript
+00d86560   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86560   RELOCATION_MATCH PASS   Alloc
+00d884c0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d884c0   MATCH            PASS   GetParentScript
+00d892a0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d892a0   RELOCATION_MATCH PASS   Alloc
+00d8a550   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a550   MATCH            PASS   GetParentScript
+00d8ab70   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8ab70   RELOCATION_MATCH PASS   OnPersist
+00d8f3b0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8f3b0   MATCH            PASS   GetParentScript
+
+WINS: 67
+  00d07290 MATCH NScript::CQ_BanditCampBossBattleScript::CGate2Guard1::?GetParentScript@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d08670 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage2::?Alloc@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d0a700 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditKing::?Alloc@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d0ee10 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBCGameMaster::?OnPersist@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d1df20 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_Sheriff::?Alloc@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1e2e0 MATCH NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::?OnPredicateFail@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00d1f5e0 MATCH NScript::CQ_BreakSiegeScript::CBanditAttacker::?OnPredicateFail@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00d21010 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_Sheriff::?OnPersist@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d242b0 MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuard::?GetParentScript@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d24330 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d25870 MATCH NScript::CQ_DragonBossFightScript::CDragon::?GetParentScript@CDragon@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d25e30 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBSummoner::?Alloc@CDBSummoner@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d290a0 RELOCATION_MATCH NScript::CQ_EndGameScript::CM_UndeadSpawn::?Alloc@CM_UndeadSpawn@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d29570 RELOCATION_MATCH NScript::CQ_EndGameScript::CMazeJournal::?Alloc@CMazeJournal@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c260 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::?Alloc@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c3e0 MATCH NScript::CQ_EndGameFocalSitesScript::CBattleMinion::?GetParentScript@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2c4d0 MATCH NScript::CQ_EndGameFocalSitesScript::CBattleGuard::?GetParentScript@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2c6f0 MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::?GetParentScript@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2cf80 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScarletRobe::?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2fae0 MATCH NScript::CQ_EndGameBossBattleScript::CEndGameJackOfBladesBoss::?GetParentScript@CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2fce0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CSwordVoid::?Alloc@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2fe60 MATCH NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::?GetParentScript@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d36370 MATCH NScript::CQ_FireHeartScript::CDF_Fireheart::?OnPredicateFail@CDF_Fireheart@CQ_FireHeartScript@NScript@@EAEXXZ
+  00d365f0 MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::?OnPredicateFail@CFH_Prisoner@CQ_FireHeartScript@NScript@@EAEXXZ
+  00d36760 MATCH NScript::CQ_FireHeartScript::CProphetCage::?OnPredicateFail@CProphetCage@CQ_FireHeartScript@NScript@@EAEXXZ
+  00d37140 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Scythe::?Alloc@CFH_Scythe@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d372e0 MATCH NScript::CQ_FireHeartScript::CFH_BriarRose::?GetParentScript@CFH_BriarRose@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d3d060 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CAppleGirl::?Alloc@CAppleGirl@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d3e1f0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::?Alloc@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d409e0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CRaceMarker::?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d40bd0 MATCH NScript::CQ_GuildTrainingScript::CHeroBed::?GetParentScript@CHeroBed@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d41a30 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::?Alloc@CCombatApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d41bb0 MATCH NScript::CQ_GuildTrainingScript::CSkillApprentice::?GetParentScript@CSkillApprentice@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d41cd0 MATCH NScript::CQ_GuildTrainingScript::CSkillTarget::?OnPredicateFail@CSkillTarget@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d43010 MATCH NScript::CQ_GuildTrainingScript::CBirdKiller::?OnPredicateFail@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d43280 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillApprentice::?Alloc@CWillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d43cd0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CPreMeleeMaze::?Alloc@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d509d0 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d51f00 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CPreMeleeDummy::?Alloc@CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d56660 MATCH NScript::CQ_GuildTrainingMeleeScript::CTheRealGuildmaster::?GetParentScript@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d57fa0 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeThunder::?Alloc@CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d5ac80 MATCH NScript::CQ_GuildTrainingSkillScript::CTheRealGuildmaster::?GetParentScript@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d62270 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CFinalMaze::?Alloc@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d62360 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CArtifactThief::?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d63cc0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::?Alloc@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d66ba0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::?Alloc@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d68720 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper::?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d69d50 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::?Alloc@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d69ed0 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Prisoner::?GetParentScript@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6a3d0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_FreedomFighter::?Alloc@CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6ae10 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::?GetParentScript@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6fd70 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPoint::?Alloc@CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6fef0 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointCond::?GetParentScript@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d700e0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::?Alloc@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d705c0 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Guard::?GetParentScript@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d724d0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Boss::?Alloc@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d7b4a0 MATCH NScript::CQ_HeroSoulsThunderScript::CHeroThunder::?GetParentScript@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d7f380 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CDyingVillager::?Alloc@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d816f0 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CBriarRose::?OnPredicateFail@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@EAEXXZ
+  00d85a30 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::?Alloc@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d86040 MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardOutsideWoods::?GetParentScript@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d86560 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CWaitingGuardInWoods::?Alloc@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d884c0 MATCH NScript::CQ_HeroSoulsNostroScript::CSummonerToKill::?GetParentScript@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d892a0 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CNostro::?Alloc@CNostro@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8a550 MATCH NScript::CQ_HerosOldHouseScript::CGhostFisherman::?GetParentScript@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8ab70 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CGhostFisherman::?OnPersist@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d8f3b0 MATCH NScript::CQ_HobbeCaveScript::CHobbeSpawn::?GetParentScript@CHobbeSpawn@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+addr       parity           behav  name
+00d073e0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d073e0   MATCH            PASS   GetParentScript
+00d08710   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08710   MATCH            PASS   GetParentScript
+00d0a7a0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0a7a0   MATCH            PASS   GetParentScript
+00d0ee40   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0ee40   RELOCATION_MATCH PASS   OnPersist
+00d1e090   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e090   RELOCATION_MATCH PASS   Alloc
+00d1ea10   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1ea10   RELOCATION_MATCH PASS   Alloc
+00d1f910   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f910   RELOCATION_MATCH PASS   Alloc
+00d21b10   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d21b10   RELOCATION_MATCH PASS   OnPersist
+00d242f0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d242f0   MATCH            PASS   OnPersist
+00d243d0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d243d0   MATCH            PASS   GetParentScript
+00d25c60   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25c60   RELOCATION_MATCH PASS   Alloc
+00d25ed0   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25ed0   MATCH            PASS   GetParentScript
+00d29230   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29230   RELOCATION_MATCH PASS   Alloc
+00d2c140   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c140   RELOCATION_MATCH PASS   Alloc
+00d2c300   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c300   MATCH            PASS   GetParentScript
+00d2c400   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c400   MATCH            PASS   OnPredicateFail
+00d2c500   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c500   MATCH            PASS   OnPredicateFail
+00d2c730   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c730   RELOCATION_MATCH PASS   Alloc
+00d2d020   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2d020   MATCH            PASS   GetParentScript
+00d2fc00   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fc00   RELOCATION_MATCH PASS   Alloc
+00d2fd80   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fd80   MATCH            PASS   GetParentScript
+00d362b0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d362b0   RELOCATION_MATCH PASS   Alloc
+00d36540   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36540   RELOCATION_MATCH PASS   Alloc
+00d36680   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36680   RELOCATION_MATCH PASS   Alloc
+00d36790   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36790   RELOCATION_MATCH PASS   Alloc
+00d371e0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d371e0   MATCH            PASS   GetParentScript
+00d373d0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d373d0   RELOCATION_MATCH PASS   Alloc
+00d3d100   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3d100   MATCH            PASS   GetParentScript
+00d3e290   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3e290   WARN SHARED_HEADER_AVAILABLE CApprenticeSpeedTest (engine/CApprenticeSpeedTest.h)
+00d3e290   MATCH            PASS   GetParentScript
+00d40a80   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40a80   MATCH            PASS   GetParentScript
+00d40c10   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40c10   RELOCATION_MATCH PASS   Alloc
+00d41ad0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41ad0   MATCH            PASS   GetParentScript
+00d41bf0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41bf0   RELOCATION_MATCH PASS   Alloc
+00d42f40   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d42f40   RELOCATION_MATCH PASS   Alloc
+00d43040   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43040   RELOCATION_MATCH PASS   Alloc
+00d43320   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43320   MATCH            PASS   GetParentScript
+00d43d70   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43d70   MATCH            PASS   GetParentScript
+00d50a70   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d50a70   MATCH            PASS   GetParentScript
+00d52230   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d52230   RELOCATION_MATCH PASS   Alloc
+00d566a0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d566a0   RELOCATION_MATCH PASS   Alloc
+00d58040   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d58040   MATCH            PASS   GetParentScript
+00d5dde0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d5dde0   RELOCATION_MATCH PASS   Alloc
+00d62310   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62310   MATCH            PASS   GetParentScript
+00d62400   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62400   MATCH            PASS   GetParentScript
+00d63d60   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d63d60   MATCH            PASS   GetParentScript
+00d66c40   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsMeleeScript (engine/CQ_GuildTrainingWoodsMeleeScript.h)
+00d66c40   MATCH            PASS   GetParentScript
+00d687c0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsWillScript (engine/CQ_GuildTrainingWoodsWillScript.h)
+00d687c0   MATCH            PASS   GetParentScript
+00d69df0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69df0   MATCH            PASS   GetParentScript
+00d69fd0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69fd0   RELOCATION_MATCH PASS   Alloc
+00d6a470   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a470   MATCH            PASS   GetParentScript
+00d6b180   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b180   RELOCATION_MATCH PASS   Alloc
+00d6fe10   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fe10   MATCH            PASS   GetParentScript
+00d6ff30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6ff30   RELOCATION_MATCH PASS   Alloc
+00d70180   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d70180   MATCH            PASS   GetParentScript
+00d71980   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71980   RELOCATION_MATCH PASS   Alloc
+00d72570   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d72570   MATCH            PASS   GetParentScript
+00d7dc90   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7dc90   RELOCATION_MATCH PASS   Alloc
+00d81630   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81630   RELOCATION_MATCH PASS   Alloc
+00d81b60   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81b60   RELOCATION_MATCH PASS   Alloc
+00d85ad0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d85ad0   MATCH            PASS   GetParentScript
+00d86390   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86390   RELOCATION_MATCH PASS   Alloc
+00d86600   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86600   MATCH            PASS   GetParentScript
+00d890a0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d890a0   RELOCATION_MATCH PASS   Alloc
+00d89340   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d89340   MATCH            PASS   GetParentScript
+00d8a650   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a650   RELOCATION_MATCH PASS   Alloc
+00d8aba0   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8aba0   RELOCATION_MATCH PASS   OnPersist
+
+WINS: 66
+  00d073e0 MATCH NScript::CQ_BanditCampBossBattleScript::CGate3Guard::?GetParentScript@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d08710 MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage2::?GetParentScript@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d0a7a0 MATCH NScript::CQ_BanditCampBossBattleScript::CBanditKing::?GetParentScript@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d0ee40 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d1e090 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader::?Alloc@CImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1ea10 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardToHelpDefend::?Alloc@CGuardToHelpDefend@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1f910 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditFirstWave::?Alloc@CBanditFirstWave@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d21b10 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CDisplacedTrader::?OnPersist@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d242f0 MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuard::?OnPersist@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d243d0 MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::?GetParentScript@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d25c60 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBMinion::?Alloc@CDBMinion@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d25ed0 MATCH NScript::CQ_DragonBossFightScript::CDBSummoner::?GetParentScript@CDBSummoner@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d29230 RELOCATION_MATCH NScript::CQ_EndGameScript::CGatewayUndead::?Alloc@CGatewayUndead@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c140 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameFocalSite::?Alloc@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2c300 MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::?GetParentScript@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2c400 MATCH NScript::CQ_EndGameFocalSitesScript::CBattleMinion::?OnPredicateFail@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+  00d2c500 MATCH NScript::CQ_EndGameFocalSitesScript::CBattleGuard::?OnPredicateFail@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+  00d2c730 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::?Alloc@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2d020 MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScarletRobe::?GetParentScript@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d2fc00 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CEndGameSister::?Alloc@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d2fd80 MATCH NScript::CQ_EndGameBossBattleScript::CSwordVoid::?GetParentScript@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d362b0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CDF_Fireheart::?Alloc@CDF_Fireheart@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d36540 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::?Alloc@CFH_Prisoner@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d36680 RELOCATION_MATCH NScript::CQ_FireHeartScript::CProphetCage::?Alloc@CProphetCage@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d36790 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_GuildMaster::?Alloc@CFH_GuildMaster@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d371e0 MATCH NScript::CQ_FireHeartScript::CFH_Scythe::?GetParentScript@CFH_Scythe@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d373d0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::?Alloc@CFH_Villager@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d3d100 MATCH NScript::CQ_GuildTrainingScript::CAppleGirl::?GetParentScript@CAppleGirl@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d3e290 MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::?GetParentScript@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d40a80 MATCH NScript::CQ_GuildTrainingScript::CRaceMarker::?GetParentScript@CRaceMarker@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d40c10 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CMeleeApprentice::?Alloc@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d41ad0 MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::?GetParentScript@CCombatApprentice@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d41bf0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillTarget::?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d42f40 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CBirdKiller::?Alloc@CBirdKiller@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d43040 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CKillBird::?Alloc@CKillBird@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d43320 MATCH NScript::CQ_GuildTrainingScript::CWillApprentice::?GetParentScript@CWillApprentice@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d43d70 MATCH NScript::CQ_GuildTrainingScript::CPreMeleeMaze::?GetParentScript@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d50a70 MATCH NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::?GetParentScript@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d52230 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CPreMeleeWhisper::?Alloc@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d566a0 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeOpponent::?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d58040 MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeThunder::?GetParentScript@CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d5dde0 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d62310 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CFinalMaze::?GetParentScript@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d62400 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CArtifactThief::?GetParentScript@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d63d60 MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::?GetParentScript@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d66c40 MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::?GetParentScript@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d687c0 MATCH NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper::?GetParentScript@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d69df0 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::?GetParentScript@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d69fd0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Executioner::?Alloc@CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6a470 MATCH NScript::CQ_HangingTreeEvilScript::CHTE_FreedomFighter::?GetParentScript@CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6b180 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Audience::?Alloc@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d6fe10 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPoint::?GetParentScript@CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d6ff30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointRear::?Alloc@CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d70180 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::?GetParentScript@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d71980 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d72570 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Boss::?GetParentScript@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d7dc90 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::?Alloc@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d81630 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CBriarRose::?Alloc@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d81b60 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CHSB_MagicBarrier::?Alloc@CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d85ad0 MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::?GetParentScript@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d86390 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardInWoods::?Alloc@CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d86600 MATCH NScript::CQ_HeroSoulsGuildmasterScript::CWaitingGuardInWoods::?GetParentScript@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d890a0 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE::?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d89340 MATCH NScript::CQ_HeroSoulsNostroScript::CNostro::?GetParentScript@CNostro@CQ_HeroSoulsNostroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8a650 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CFishermansWife::?Alloc@CFishermansWife@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8aba0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CFishermansWife::?OnPersist@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXAAVCPersistContext@@@Z
