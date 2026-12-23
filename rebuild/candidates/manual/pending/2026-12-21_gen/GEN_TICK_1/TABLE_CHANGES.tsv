@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Close@CDevice_00c1c110@@QAEXXZ	00c092d0	00c1c110	GEN_TICK_1: every row that used this name is respelt (00c1c110)
+delete	?Finish@CTarget_00c092d0@@QAEXXZ	00c15c70	00c092d0	GEN_TICK_1: every row that used this name is respelt (00c092d0)
+delete	?Release@COwner_00c1c110@@QAEXXZ	00c11f50	00c1c110	GEN_TICK_1: every row that used this name is respelt (00c1c110)
+delete	?Shutdown@CPixelShader_00c092d0@@QAEXXZ	00c091f0	00c092d0	GEN_TICK_1: every row that used this name is respelt (00c092d0)
+add	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ	00c11f50	00c1c110	GEN_TICK_1: bound by 00c1c110
+add	?Tick@CAudioResources@@UAEXXZ	00c1c110	00c1c110	GEN_TICK_1: bound by 00c1c110
+add	?TimerUpdate@CSoundSystem@@QAEXXZ	00c092d0	00c1c110	GEN_TICK_1: bound by 00c1c110
+add	?Update@CSoundPlayer@@QAEXXZ	00c15c70	00c092d0	GEN_TICK_1: bound by 00c092d0

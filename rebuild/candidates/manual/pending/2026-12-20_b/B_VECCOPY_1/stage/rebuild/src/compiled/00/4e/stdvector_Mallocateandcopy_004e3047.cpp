@@ -1,0 +1,15 @@
+// std::vector<CExplosionRing>::_M_allocate_and_copy(size_type n, const CExplosionRing* first, const CExplosionRing* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+// Leaf: ??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E3047, 65 bytes, thiscall (this unused), `ret 0Ch` (size-optimised module).
+// Identity (proven): its one caller is the operator= of the same vector, 0x004E2F56, which binds this name.
+// Callees: malloc 0x00BFEA0E (not called for n == 0).
+// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CExplosionRing.h; it had a vector of its own.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "stlport/fable_containers.h"
+#include "engine/CExplosionRing.h"
+template CExplosionRing* std::vector<CExplosionRing>::_M_allocate_and_copy<const CExplosionRing*>(unsigned int, const CExplosionRing*, const CExplosionRing*);

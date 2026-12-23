@@ -1,0 +1,16 @@
+address	leaf
+00454586	??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z
+0045bbc5	??$_M_allocate_and_copy@PBVCRGBColour@@@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEPAVCRGBColour@@IPBV2@0@Z
+00460bec	??$_M_allocate_and_copy@PBVCSoundBankEntry@@@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEPAVCSoundBankEntry@@IPBV2@0@Z
+00460e66	??$_M_allocate_and_copy@PBVCMusicEntry@@@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@IAEPAVCMusicEntry@@IPBV2@0@Z
+00460fc6	??$_M_allocate_and_copy@PBVCMusicSetEntry@@@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEPAVCMusicSetEntry@@IPBV2@0@Z
+00461136	??$_M_allocate_and_copy@PBVCReverbEnvironmentEntry@@@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z
+00469012	?_M_fill_insert@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXPAVCRGBColour@@IABV3@@Z
+00469149	??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z
+0046916b	?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z
+0047204b	??$_M_allocate_and_copy@PBVCOpinionDeedReactionDef@@@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z
+004e3047	??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z
+004e6088	??$_M_allocate_and_copy@PBVCEngineGraphic@@@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@IAEPAVCEngineGraphic@@IPBV2@0@Z
+004e70cf	??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@1@IPBU21@0@Z
+004e7279	??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@1@IPBU21@0@Z
+004e741d	??$_M_allocate_and_copy@PBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@1@IPBU21@0@Z

@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+00454586	std::vector<CDegradableInfo>	_M_allocate_and_copy	AllocateAndCopy_SElement28	_global
+00460e66	std::vector<CMusicEntry>	_M_allocate_and_copy	_M_allocate_and_copy<CMusicEntry const *>	std::vector<CMusicEntry, std::allocator<CMusicEntry>>
+00460fc6	std::vector<CMusicSetEntry>	_M_allocate_and_copy	_M_allocate_and_copy<CMusicSetEntry const *>	std::vector<CMusicSetEntry, std::allocator<CMusicSetEntry>>
+00469149	std	uninitialized_fill_n	UninitFillN_00469149	_global
+0047204b	std::vector<COpinionDeedReactionDef>	_M_allocate_and_copy	_M_allocate_and_copy<COpinionDeedReactionDef const *>	std::vector<COpinionDeedReactionDef, std::allocator<COpinionDeedReactionDef>>
+004e3047	std::vector<CExplosionRing>	_M_allocate_and_copy	_M_allocate_and_copy<CExplosionRing const *>	std::vector<CExplosionRing, std::allocator<CExplosionRing>>
+004e70cf	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<pair<EHeroMorphType,CTextureMorphEntry>>
+004e7279	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<pair<EHeroMorphType,CParticleMorphs::CEntry>>
+004e741d	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<pair<unsigned long,CSkeletalMorphs::CEntry>>

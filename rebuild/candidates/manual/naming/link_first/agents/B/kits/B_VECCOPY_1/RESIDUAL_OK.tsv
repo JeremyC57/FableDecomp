@@ -1,0 +1,3 @@
+symbol	reason
+?_Construct@std@@YIXPAVCRGBColour@@ABV2@@Z	respell_batch: the text census greps `std::_Construct`, which also matches 77 other landed rows and 27 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045BB8F
+?uninitialized_fill_n@std@@YIPAVCRGBColour@@PAV2@IABV2@@Z	respell_batch: the text census greps `std::uninitialized_fill_n`, which also matches 109 other landed rows and 34 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00469149

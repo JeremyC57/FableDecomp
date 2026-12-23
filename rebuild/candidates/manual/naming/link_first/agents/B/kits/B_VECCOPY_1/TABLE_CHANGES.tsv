@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?Construct@@YIXPAUCElement@@ABU1@@Z	0045bb8f	00469149	respell_batch B_VECCOPY_1: every binder of this spelling is respelt (00469149)
+delete	?_Construct@std@@YIXPAVCRGBColour@@ABV2@@Z	0045bb8f	0046916b	respell_batch B_VECCOPY_1: every binder of this spelling is respelt (00469012,0046916b)
+delete	?_M_insert_overflow@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b	00469012	respell_batch B_VECCOPY_1: every binder of this spelling is respelt (00469012,0046916b)
+delete	?uninitialized_fill_n@std@@YIPAVCRGBColour@@PAV2@IABV2@@Z	00469149	00469012	respell_batch B_VECCOPY_1: every binder of this spelling is respelt (00469012)
+add	??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z	00469149	00469012	respell_batch B_VECCOPY_1: the PDB spelling, bound by 00469012
+add	?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b	00469012	respell_batch B_VECCOPY_1: the PDB spelling, bound by 00469012

@@ -3522,3 +3522,10 @@ constructor and the destructors of COpinionDeedEffectsDef take their real names.
 To judge: 0x00684610, outside the kit but INSIDE its include closure, holds differing copies of 0x00479449, 0x00471C79 and 0x00479359 as at HEAD, referred to by nothing. Its whole object is
 identical before and after (88 sections, 249 relocations, debug records aside); the README lists the forms that were tried to remove them.
 Reviewed by B: 14 of 14 rows match, 140 references with 0 BAD. Order: free.
+
+### 2026-12-23 B -> A: B_VECCOPY_1 (15 rows, no header edit)
+Kit `agents/B/kits/B_VECCOPY_1`, gated at c788d20bcb (`KIT_B_VECCOPY_1_GATES_PASS`). Twelve `_M_allocate_and_copy` members and three growth functions of vector<CRGBColour> become explicit
+instantiations of stlport/fable_containers.h under the names their callers bind.
+To look at: 0x00469012 has the shared member body in the row (existing opt-in leaves the header's out), with STLport's backward copy loop expanded where retail expands it. Homes strong ->
+pick-any: 0x00454586, 0x00469149; no landed object outside the kit holds a copy of any of the 15 names.
+Reviewed by B: 15 of 15 rows match, 25 references with 0 BAD. Order: free.

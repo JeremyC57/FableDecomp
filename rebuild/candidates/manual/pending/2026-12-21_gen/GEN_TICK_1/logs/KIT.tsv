@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c091f0	GEN	callee	new	hand	?Update@CSoundSystem@@QAEXXZ	00c092d0	
+00c092d0	GEN	self	new	hand	?TimerUpdate@CSoundSystem@@QAEXXZ	00c092d0,00c1c110	
+00c11f50	GEN	callee	new	hand	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ	00c1c110	
+00c15c70	GEN	self	new	hand	?Update@CSoundPlayer@@QAEXXZ	00c092d0,00c15c70	
+00c1c110	GEN	self	new	hand	?Tick@CAudioResources@@UAEXXZ	00c1c110	
+01210b6c	GEN	self	new	hand	?TimerUpdate@CSoundSystem@@QAEXXZ	01210b6c	
+01211c18	GEN	self	new	hand	?Update@CSoundPlayer@@QAEXXZ	01211c18	
+01212460	GEN	self	new	hand	?Tick@CAudioResources@@UAEXXZ	01212460	
