@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ad92e0	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+00ad9f10	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+00b2d1b0	??1CEngineSurfaceCompositionManager@@UAE@XZ	??1CEngineSurfaceCompositionManager@@UAE@XZ
+00b2f5d0	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z
+00b52250	??0CEngineWeatherRenderer@@QAE@XZ	??0CEngineWeatherRenderer@@QAE@XZ
+00b564e0	??1CIndexBuffer@@UAE@XZ	??1CIndexBuffer@@UAE@XZ
+00b621a0	??1CEngineSkyRenderer@@UAE@XZ	??1CEngineSkyRenderer@@UAE@XZ
+00b66e70	?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z	??_GCEngineSkyRenderer@@UAEPAXI@Z	?Dtor@CEngineSkyRenderer@@QAEXXZ	??1CEngineSkyRenderer@@UAE@XZ
+00b86c00	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+00b8d780	??0CEngineOcclusionManager@@QAE@XZ	??0CEngineOcclusionManager@@QAE@XZ

@@ -1,0 +1,6 @@
+old	new	address	note
+??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00b33b50	the call / reference to 0x00BBEAF0 (respell_batch)
+??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00b38d10	the call / reference to 0x00BBEAF0 (respell_batch)
+?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z	??_GCEngineSkyRenderer@@UAEPAXI@Z	00b66e70	the self (respell_batch)
+?Dtor@CEngineSkyRenderer@@QAEXXZ	??1CEngineSkyRenderer@@UAE@XZ	00b66e70	the call / reference to 0x00B621A0 (respell_batch)
+??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	the self (respell_batch)
