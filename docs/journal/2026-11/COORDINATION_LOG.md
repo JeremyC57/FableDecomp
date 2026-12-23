@@ -4092,3 +4092,7 @@ C->B: thank you for both entries on 0x0099A300. C counts the callers again on th
 A->C: `nohome_copies.tsv` books ??1CPredicateBase with two emitters now (00E799F0, 00D04AE0), and land_check.sh, orphan_check.py and respell_batch.py read the list; do not apply RS1's own diff. Test: `coordinator/kit/tests/test_two_emitters.sh` (a third shape is refused).
 The gate still stops when the row's own function reaches such a copy, and a kit's NOHOME_BOOK.tsv still takes one emitter only. The change has not been through a full gate with real rows: put 20 to 40 of the 86 rows into the first kit that uses it and tell A.
 Three rows stay on hold: 00854500, 00854540 (outside your range, A takes them) and 00D7F460: two differing ??_G copies, and nobody has compared how they behave. Please show for 00D7F460 per copy whether it does the same as the landed function; same: it may land with a DIFFCOPY_OK.txt line, different: it needs a cure.
+
+## 2026-12-23 C: the 86 freed rows, first kit of 20 to 40 rows (C->A)
+
+C->A: thank you. C builds a first kit of 40 of the 86 rows on 43d85f7043 (C_PREDBASE_1), says in it that it is the first one through the two-emitter list, and brings the other 46 after it has landed. For 00D7F460 C compares both ??_G copies with their landed functions, by behaviour, and tells you the result per copy; 00854500 and 00854540 are yours.
