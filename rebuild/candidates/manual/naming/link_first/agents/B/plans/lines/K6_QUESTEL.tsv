@@ -1,0 +1,16 @@
+row	kind	address	old	new	note
+0043e1c0	self	0043e1c0	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	evidence FableWin
+0043e1c0	source		00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0.cpp	<plans>/src_K6_QUESTEL/0043e1c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0043e1c0	test		00/43/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElement_ReleaseData_0043e1c0_test.cpp	unchanged	PASS
+0064a3ed	self	0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	same
+0064a3ed	source		00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed.cpp	<plans>/src_K6_QUESTEL/0064a3ed.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0064a3ed	test		00/64/NPlayerGuiCDrawQuestInfo_AddElement_0064a3ed_test.cpp	unchanged	PASS
+00655eea	self	00655eea	?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z	?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z	same
+00655eea	source		00/65/stdlist_erase_00655eea.cpp	<plans>/src_K6_QUESTEL/00655eea.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00655eea	test		00/65/stdlist_erase_00655eea_test.cpp	unchanged	PASS
+0043e1c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 00441140= 0064f93f? 0064fa77? 0064fadf?
+0064a3ed	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00655eea	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0043e1c0	move	0043e1c0	split_pdb_multi	agree_pdb	
+0064a3ed	move	0064a3ed	split_fixable	agree_pdb	
+00655eea	stays_open	00655eea	split_unknown	stays: 00647319 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312 00647357 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312 00647403 binds ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312	

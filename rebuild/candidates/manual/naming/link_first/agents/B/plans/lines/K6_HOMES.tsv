@@ -1,0 +1,13 @@
+row	kind	address	old	new	note
+00403c60	self	00403c60	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z	same
+00403c60	source		00/40/Global_MemCmpUnsigned16_00403c60.cpp	<plans>/src_K6_HOMES/00403c60.cpp	HEAD grade MATCH; new grade MATCH
+00403c60	test		00/40/Global_MemCmpUnsigned16_00403c60_test.cpp	unchanged	PASS
+00414e30	self	00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	same
+00414e30	source		00/41/CStringParser_CStringParser_00414e30.cpp	<plans>/src_K6_HOMES/00414e30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00414e30	test		00/41/CStringParser_CStringParser_00414e30_test.cpp	unchanged	PASS
+00431020	self	00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	??$Transfer@K@CPersistContext@@QAEXAAK@Z	same
+00431020	source		00/43/CPersistContext_Transferunsignedlong_00431020.cpp	<plans>/src_K6_HOMES/00431020.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00431020	test		00/43/CPersistContext_Transferunsignedlong_00431020_test.cpp	unchanged	PASS
+00403c60	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 004091c0? 0047a9f0? 00491ad2? 00567240=
+00414e30	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 00501d30= 0088b0c0? 009ade90? 009af1e0? 009e5ad0? 00a38e50?
+00431020	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 00520670? 00521620? 00524ec0? 00675e20?

@@ -1,0 +1,21 @@
+row	kind	address	old	new	note
+008c0900	self	008c0900	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	same
+008c0900	source		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900.cpp	<plans>/src2/008c0900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008c0900	test		00/8c/CCreatureActionBriarRoseShotFarOutof_PerformAction_008c0900_test.cpp	unchanged	PASS
+008c0900	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008c0900	call	0078b230	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	evidence FableWin; self of target: ?GetDef_0078b230@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@
+008c0900	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; self of target: none
+008c0900	call	007c0690	?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence Ego_r+FableWin; is the self
+008f3100	self	008f3100	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	same
+008f3100	source		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100.cpp	<plans>/src2/008f3100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f3100	test		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100_test.cpp	unchanged	PASS
+008f3100	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008f3100	call	0078b230	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	evidence FableWin; self of target: ?GetDef_0078b230@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@
+008f3100	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
+008f3100	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; self of target: none
+008f3100	call	007c0690	?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	evidence Ego_r+FableWin; is the self
+004c08c0	move	004c08c0	split_fixable	agree_pdb	
+0078b230	move	0078b230	split_fixable	agree_pdb	the home has its name since O2_3B
+007c0690	move	007c0690	split_fixable	agree_pdb	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 006c17b0 binds ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 0065935e binds ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVC 008d06c0 binds ?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 006e4bd0 binds ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ 006a31d0 binds ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@Fable 006a3300 binds ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@Fable	

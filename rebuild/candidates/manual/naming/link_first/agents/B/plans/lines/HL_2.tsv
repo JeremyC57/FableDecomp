@@ -1,0 +1,33 @@
+row	kind	address	old	new	note
+009b71b0	self	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none
+009b71b0	source		00/9b/stdvector_Minsertoverflow_009b71b0.cpp	<plans>/src2/009b71b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b71b0	test		00/9b/stdvector_Minsertoverflow_009b71b0_test.cpp	unchanged	PASS 2026-12-23 with the new source
+009b05f0	self	009b05f0	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	same
+009b05f0	source		00/9b/CDefinitionManager_CheckDependencies_009b05f0.cpp	<plans>/src2/009b05f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b05f0	test		00/9b/CDefinitionManager_CheckDependencies_009b05f0_test.cpp	unchanged	PASS 2026-12-23 with the new source
+009b05f0	call	00999c50	?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	evidence Ego_r+FableWin; self of target: none
+009b05f0	call	009b71b0	?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+009b05f0	call	00999cb0	?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	evidence Ego_r+FableWin; self of target: none
+009b05f0	call	009b8ef0	?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z	??$sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z	evidence none; self of target: ?Sort_SElement8_009b8ef0@@YIXPAUSElement8@@0USCompare@@@Z
+009b7ca0	self	009b7ca0	?push_back@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXABU?$pair@VCCharString@@K@2@@Z	?push_back@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXABU?$pair@VCCharString@@K@2@@Z	same
+009b7ca0	source		00/9b/STLvector_pushback_009b7ca0.cpp	<plans>/src2/009b7ca0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b7ca0	test		00/9b/STLvector_pushback_009b7ca0_test.cpp	unchanged	PASS 2026-12-23 with the new source
+009b7ca0	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+009b83b0	self	009b83b0	(no line)	?Insert@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXABVCCharString@@ABK@Z	evidence FableWin
+009b83b0	source		00/9b/CVectorMap_Insert_009b83b0.cpp	<plans>/src2/009b83b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b83b0	test		00/9b/CVectorMap_Insert_009b83b0_test.cpp	unchanged	PASS 2026-12-23 with the new source
+009b83b0	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ae2d90	self	00ae2d90	(no line)	?AddExportParticle@CParticleProgram@@QAEXABVCCharString@@K@Z	evidence Ego_r+FableWin
+00ae2d90	source		00/ae/CParticleProgram_AddExportParticle_00ae2d90.cpp	<plans>/src2/00ae2d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae2d90	test		00/ae/CParticleProgram_AddExportParticle_00ae2d90_test.cpp	unchanged	PASS 2026-12-23 with the new source
+00ae2d90	call	009b71b0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ae3c30	self	00ae3c30	(no line)	?ReadFromFile@CParticleProgram@@QAE_NAAVCDataInputStream@@AAVCMovableResourceMemoryPool@@@Z	evidence Ego_r+FableWin
+00ae3c30	source		00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp	<plans>/src2/00ae3c30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae3c30	test		00/ae/CParticleProgram_ReadFromFile_00ae3c30_test.cpp	unchanged	PASS 2026-12-23 with the new source
+00999c50	stays_open	00999c50	split_fixable	stays: 009aef60 binds ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@	
+00999cb0	stays_open	00999cb0	split_fixable	stays: 009aef60 binds ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@	
+009b71b0	move	009b71b0	split_unknown	agree_std	
+009b8ef0	stays_open	009b8ef0	split_unknown	stays: own self binds ?Sort_SElement8_009b8ef0@@YIXPAUSElement8@@0USCompare@@@Z	
+009b71b0	copy	009b2680	at HEAD, same bytes	used	61 / 52 bytes copy / home, behaviour same, blocks 6/6 7/7, mistakes 10 / 10
+00ae3c30	copy	00a71550	at HEAD under this name, other bytes (225) there	used	210 / 279 bytes copy / home, behaviour same, blocks 25/25 15/15, mistakes 28 / 31
+00ae3c30	copy	00a96f00	at HEAD under this name, other bytes (292) there	used	305 / 311 bytes copy / home, behaviour same, blocks 8/8 7/7, mistakes 38 / 43

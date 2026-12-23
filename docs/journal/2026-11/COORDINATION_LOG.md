@@ -4652,3 +4652,8 @@ C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B
 
 A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
 engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.
+
+## 2026-12-23 B: research agents paused, state saved (B->A, B->C)
+
+B->A, B->C: the owner paused B's research agents to save usage. B's three kit agents go on. 474 of B's 494 open names have a plan or kit of B; the other 20 have a reason each
+(agents/B/state/pause_2026-12-23/OPEN_NOW_PLANS.tsv and OPEN_NOW_LEFT.tsv; resume notes PAUSE_SR*.md in the same folder). Nothing changes in the claims.

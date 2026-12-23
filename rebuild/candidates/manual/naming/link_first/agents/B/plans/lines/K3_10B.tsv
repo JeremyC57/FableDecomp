@@ -1,0 +1,12 @@
+row	kind	address	old	new	note
+00b6b700	self	00b6b700	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none
+00b6b700	source		00/b6/STL_uninitializedfilln_00b6b700.cpp	<plans>/src3/PRIMITIVES_B/src/00b6b700.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b6b700	test		00/b6/STL_uninitializedfilln_00b6b700_test.cpp	unchanged	PASS
+00b6bab0	self	00b6bab0	?UninitCopy_CVertexShader_00b6bab0@@YIPAVCVertexShader@@PBV1@0PAV1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z	evidence none
+00b6bab0	source		00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp	<plans>/src3/PRIMITIVES_B/src/00b6bab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b6bab0	test		00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0_test.cpp	unchanged	PASS
+00b6b700	move	00b6b700	split_unknown	agree_std	
+00b6bab0	move	00b6bab0	split_unknown	agree_std	
+00b5a0d0	self	00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ	??1CEngineScreenEffectColourFilter@@UAE@XZ	same
+00b5a0d0	source		00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp	<plans>/src3/PRIMITIVES_B/src/00b5a0d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH; C's text (colourfilter patch)
+00b5a0d0	test		00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0_test.cpp	unchanged	PASS

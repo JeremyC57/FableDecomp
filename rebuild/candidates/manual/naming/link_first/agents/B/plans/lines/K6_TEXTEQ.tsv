@@ -1,0 +1,21 @@
+row	kind	address	old	new	note
+006d41f0	self	006d41f0	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	same
+006d41f0	source		00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp	<plans>/src_K6_TEXTEQ/006d41f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006d41f0	test		00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0_test.cpp	unchanged	PASS
+006d41f0	call	0099e4b0	??0CCharString@N006d41f0@@QAE@XZ	??0CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	009ba790	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	00411570	?Compare@N006d41f0@@YIHPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	evidence Ego_r+FableWin; is the self
+006d41f0	call	0099eae0	??1CCharString@N006d41f0@@QAE@XZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	004115a0	?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	evidence Ego_r+FableWin; is the self
+006d41f0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00411570	binding	00411570	?Compare@N006d41f0@@YIHPBD0@Z		goes
+004115a0	binding	004115a0	?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z		goes
+0099e4b0	binding	0099e4b0	??0CCharString@N006d41f0@@QAE@XZ		goes
+0099eae0	binding	0099eae0	??1CCharString@N006d41f0@@QAE@XZ		goes
+009ba790	binding	009ba790	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ		goes
+00411570	stays_open	00411570	split_fixable	stays: 00431606 binds ?Compare@@YIJPBD0@Z 004316cf binds ?Compare@@YIJPBD0@Z 004636cf binds ?Compare@@YIJPBD0@Z 004af610 binds ?Compare@@YIJPBD0@Z	
+004115a0	stays_open	004115a0	split_fixable	stays: 004fe630 binds ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	
+006d41f0	move	006d41f0	split_unknown	agree_pdb	
+0099e4b0	stays_open	0099e4b0	split_fixable	stays: 009cb910 binds ?HelperReset@C3DAnimationBlendState@@QAEXXZ 00a16d50 binds ?Init@SubInit@@QAEXXZ	
+0099eae0	stays_open	0099eae0	split_fixable	stays: 005dcf70 binds ??1CCharString@NErase005dcf70@@QAE@XZ 00820e20 binds ??1CCharString@NManager00820e20@@QAE@XZ 00546140 binds ??1CCharString@NUISystem@@QAE@XZ 006e11f0 binds ??1CCharString@X_006e11f0@@QAE@XZ	
+009ba790	move	009ba790	split_fixable	agree_pdb	

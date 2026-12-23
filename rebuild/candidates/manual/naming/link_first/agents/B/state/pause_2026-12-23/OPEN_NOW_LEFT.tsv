@@ -1,0 +1,21 @@
+address	who	kit	why no plan of B closes it	what is needed
+004507a1	B	B_LEFTOVER_1	the new objects of 00ada240 and 00adcb90 in B4's folder bind the right name; only the lists lack the line	closes with B_LEFTOVER_1
+005693b0	B	B_LHNET_1	the new object of 0083f980 (k65 of B6, thin row of 0083ebd0) calls the real name; the first version of this list read only the lines of the kit	closes with B_LHNET_1
+0063fd40	-	-	settled by main 2026-12-22: 0063e950 keeps its strong stand-in, without it the row does not match	stays open
+0099a2e0	C	C_BASEDTOR	callers of B: none left; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099a300	C and B	C_BASEDTOR; B_CALLERNAMES_6, B_HOTNAMES_1, B_LHNET_2	callers of B: B_CALLERNAMES_6, B_HOTNAMES_1, B_LHNET_2; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099a380	C and B	C_BASEDTOR; B_BANKTREES_1	callers of B: B_BANKTREES_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099b510	C and B	C_STRINGS; B_SHARED_1	callers of B: B_SHARED_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099eae0	C and B	C_STRINGS; B_CALLERNAMES_6, B_LEFTOVER_1, B_SHAPES_1, B_SHARED_1, B_STLHOMES_1, K_LAST_1	callers of B: B_CALLERNAMES_6, B_LEFTOVER_1, B_SHAPES_1, B_SHARED_1, B_STLHOMES_1, K_LAST_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099ebf0	C and B	C_STRINGS; B_CALLERNAMES_7, B_SHAPES_1	callers of B: B_CALLERNAMES_7, B_SHAPES_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+0099ec30	C and B	C_STRINGS; B_CONSTRUCT_2, B_HOTNAMES_2, B_LEFTOVER_1, B_SHARED_1	callers of B: B_CONSTRUCT_2, B_HOTNAMES_2, B_LEFTOVER_1, B_SHARED_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+00a01b10	B	B_TARGETSORT_1	no other wrong caller at HEAD (the pair of 006a3180 in the builders' table is old)	closes with B_TARGETSORT_1
+00a01b50	C and B	C_STRINGS; B_TARGETSORT_1, K_LAST_1	callers of B: B_TARGETSORT_1, K_LAST_1; the others are claimed by C (one line per caller of B: CALLERS_8_B.tsv)	C's callers
+00a555c0	-	-	home ??_G, callers ??_E: the compiler's own alias of one function	no edit; the tracker must read ??_E and ??_G as one name
+00af5090	B	K3_3B	texts in src3/PARTICLESYSTEM/src; KITS3.md says "run queued"; there is no K3_3B_lines.tsv and no builder folder	finish K3_3B (8 rows, SR30)
+00af5430	B	K3_3B	as 00af5090	finish K3_3B
+00b38d10	-	-	as 00a555c0	no edit
+00b866a0	-	-	as 00a555c0	no edit
+00bc34d0	C	C_IPRIM_1	home still has its stand-in name; C claims it with B's text	-
+00c17640	A	NE4 BANK_CLASS_1	claim of the home: A, "NE4 (OpenBankFile unit)", 2026-12-23; the caller 00c08d40: B released it to A on 2026-12-22 (GEN5 / NE3). Both are respelled in A/WIP/NE4/BANK_CLASS_1/HAND.tsv	closes with BANK_CLASS_1 of A
+00c9ec20	-	-	file-local ilog in several files (PLAN3): each file has its own	stays, no edit

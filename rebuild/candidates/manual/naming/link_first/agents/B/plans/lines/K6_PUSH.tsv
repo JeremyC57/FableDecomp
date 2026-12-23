@@ -1,0 +1,90 @@
+row	kind	address	old	new	note
+0078839a	self	0078839a	?SetThingAsImmune@CTCTrapBase@@QAEXAAVCThing@@@Z	?SetThingAsImmune@CTCTrapBase@@QAEXAAVCThing@@@Z	same
+0078839a	source		00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp	<plans>/src_K6_PUSH/0078839a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0078839a	test		00/78/CTCTrapBase_SetThingAsImmune_0078839a_test.cpp	unchanged	PASS
+0078839a	call	004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	evidence Ego_r+FableWin; is the self
+0078839a	call	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+007898a3	self	007898a3	?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z	?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z	same
+007898a3	source		00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3.cpp	<plans>/src_K6_PUSH/007898a3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007898a3	test		00/78/CTCDPhysicalObstruction_SetThingToIgnoreObstruction_007898a3_test.cpp	unchanged	PASS
+007898a3	call	004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	evidence Ego_r+FableWin; is the self
+007898a3	call	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+0078f4d0	self	0078f4d0	?OnCreate@CTCDivineWrath@@UAEXXZ	?OnCreate@CTCDivineWrath@@UAEXXZ	same
+0078f4d0	source		00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp	<plans>/src_K6_PUSH/0078f4d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0078f4d0	test		00/78/CTCDivineWrath_OnCreate_0078f4d0_test.cpp	unchanged	PASS
+0078f4d0	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+0078f4d0	call	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+007949f0	self	007949f0	?OnCreate@CTCUnholyPower@@UAEXXZ	?OnCreate@CTCUnholyPower@@UAEXXZ	same
+007949f0	source		00/79/CTCUnholyPower_OnCreate_007949f0.cpp	<plans>/src_K6_PUSH/007949f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007949f0	test		00/79/CTCUnholyPower_OnCreate_007949f0_test.cpp	unchanged	PASS
+007949f0	call	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+007cc2b0	self	007cc2b0	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	same
+007cc2b0	source		00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0.cpp	<plans>/src_K6_PUSH/007cc2b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007cc2b0	test		00/7c/CTCMultiArrow_CreateAmmoEffect_007cc2b0_test.cpp	unchanged	PASS
+007cc2b0	call	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+007cdd10	self	007cdd10	?Reset@CTCBurntEffect@@QAEXXZ	?Reset@CTCBurntEffect@@QAEXXZ	same
+007cdd10	source		00/7c/CTCBurntEffect_Reset_007cdd10.cpp	<plans>/src_K6_PUSH/007cdd10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007cdd10	test		00/7c/CTCBurntEffect_Reset_007cdd10_test.cpp	unchanged	PASS
+007cdd10	call	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+007f8890	self	007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ	?AttachParticles@CTCParticleAttacher@@QAEXXZ	same
+007f8890	source		00/7f/CTCParticleAttacher_AttachParticles_007f8890.cpp	<plans>/src_K6_PUSH/007f8890.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f8890	test		00/7f/CTCParticleAttacher_AttachParticles_007f8890_test.cpp	unchanged	PASS
+007f8890	call	004be000	?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	?GetNoDummyObjects@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z	evidence Ego_r+FableWin; is the self
+007f8890	call	004bde90	?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	?GetNoHelperPoints@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z	evidence Ego_r+FableWin; is the self
+007f8890	call	004ad520	?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+0080ca20	self	0080ca20	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	same
+0080ca20	source		00/80/CTCDExplosion_GiveDamageToThing_0080ca20.cpp	<plans>/src_K6_PUSH/0080ca20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0080ca20	test		00/80/CTCDExplosion_GiveDamageToThing_0080ca20_test.cpp	unchanged	PASS
+0080ca20	call	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+008f5060	self	008f5060	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	same
+008f5060	source		00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp	<plans>/src_K6_PUSH/008f5060.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f5060	test		00/8f/CCreatureActionSnapDragon_PerformAction_008f5060_test.cpp	unchanged	PASS
+008f5060	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
+008f5060	call	01238c6c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+008f5060	call	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+008f5220	self	008f5220	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	same
+008f5220	source		00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp	<plans>/src_K6_PUSH/008f5220.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f5220	test		00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220_test.cpp	unchanged	PASS
+008f5220	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
+008f5220	call	007fd4b0	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z	evidence Ego_r+FableWin; is the self
+008f5220	call	01238c6c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
+008f5220	call	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+008f5220	call	0080c500	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z	evidence Ego_r+FableWin; is the self
+008f5490	self	008f5490	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	same
+008f5490	source		00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp	<plans>/src_K6_PUSH/008f5490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008f5490	test		00/8f/CCreatureActionDragonRoar_PerformAction_008f5490_test.cpp	unchanged	PASS
+008f5490	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
+008f5490	call	007fd4b0	?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z	evidence Ego_r+FableWin; is the self
+008f5490	call	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
+0078839a	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007898a3	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0078f4d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007949f0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007cc2b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007cdd10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+007f8890	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0080ca20	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008f5060	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008f5220	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+008f5490	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004a96f0	binding	004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z		STAYS, binders 004dabbc 004daee9 00789238 00961fb0
+004ad520	binding	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z		goes
+004ad520	binding	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z		goes
+004ad520	binding	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z		goes
+004ad520	binding	004ad520	?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z		goes
+004bde90	binding	004bde90	?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z		goes
+004be000	binding	004be000	?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z		goes
+004c08c0	binding	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z		STAYS, binders 0080f5e0 008db620 008e9460 008f3100 0093e8c0 009432c0
+007fd4b0	binding	007fd4b0	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z		STAYS, binders 008c6b20
+007fd4b0	binding	007fd4b0	?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z		goes
+0080c500	binding	0080c500	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z		STAYS, binders 007fbe50
+01238c6c	binding	01238c6c	??_7CIntelligentPointer@@6B@		STAYS, binders 004ab270 004cbfb0 0062ef60 0062efe0 0062f060 0062f0e0
+01238c6c	binding	01238c6c	??_7CIntelligentPointerThing@@6B@		STAYS, binders 006dff30 007004b0 00740450 00741db0 00784b30 0078e700
+004a96f0	stays_open	004a96f0	split_fixable	stays: 004dabbc binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 004daee9 binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 00789238 binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 00961fb0 binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z	
+004ad520	move	004ad520	split_fixable	agree_pdb	
+004bde90	move	004bde90	split_fixable	agree_pdb	
+004be000	move	004be000	split_fixable	agree_pdb	
+004c08c0	stays_open	004c08c0	split_fixable	stays: 0080f5e0 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008db620 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008e9460 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008f3100 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J	
+007fd4b0	stays_open	007fd4b0	split_fixable	stays: 008c6b20 binds ?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	
+0080c500	stays_open	0080c500	split_fixable	stays: 007fbe50 binds ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 006e4bd0 binds ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ 006a31d0 binds ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@Fable 006a3300 binds ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@Fable 007c6760 binds ??_7CCreatureIntelligentPointer@@6B@	

@@ -1,0 +1,130 @@
+row	kind	address	old	new	note
+00a82000	self	00a82000	??$__copy@PAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAV12@H@std@@YIPAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z	??$__copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00a82000	source		00/a8/STL_copy_00a82000.cpp	<plans>/src3/PRIMITIVES/src/00a82000.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a82000	test		00/a8/STL_copy_00a82000_test.cpp	unchanged	PASS
+00a84940	self	00a84940	??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	same
+00a84940	source		00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp	<plans>/src3/PRIMITIVES/src/00a84940.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a84940	test		00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940_test.cpp	unchanged	PASS
+00b0f670	self	00b0f670	?UninitCopy_ParamDescPair_00b0f670@@YIPAUCParamDescPair@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABU__false_type@0@@Z	evidence none
+00b0f670	source		00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp	<plans>/src3/PRIMITIVES/src/00b0f670.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b0f670	test		00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670_test.cpp	unchanged	PASS
+00b0f670	call	0125fee4	??_7CParticleUpdateParamDesc@@6B@	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	evidence Ego_d; self of target: none
+00b1b4d0	self	00b1b4d0	??0SDecalRequest@@QAE@PAX_NJJMF@Z	??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z	evidence FableWin
+00b1b4d0	source		00/b1/SDecalRequest_SDecalRequest_00b1b4d0.cpp	<plans>/src3/PRIMITIVES/src/00b1b4d0.cpp	HEAD grade MATCH; new grade MATCH
+00b1b4d0	test		00/b1/SDecalRequest_SDecalRequest_00b1b4d0_test.cpp	unchanged	PASS
+00b20b60	self	00b20b60	?CopyFrom@CSplineData_00b20b60@@QAEXPBU1@@Z	?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z	evidence Ego_r+FableWin
+00b20b60	source		00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp	<plans>/src3/PRIMITIVES/src/00b20b60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b20b60	test		00/b2/CSplineData00b20b60_CopyFrom_00b20b60_test.cpp	unchanged	PASS
+00b21a00	self	00b21a00	??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin
+00b21a00	source		00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp	<plans>/src3/PRIMITIVES/src/00b21a00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b21a00	test		00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00_test.cpp	unchanged	PASS
+00b21dd0	self	00b21dd0	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin
+00b21dd0	source		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp	<plans>/src3/PRIMITIVES/src/00b21dd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b21dd0	test		00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0_test.cpp	unchanged	PASS
+00b22310	self	00b22310	?InterpolateTo@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@M@Z	?InterpolateTo@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@M@Z	same
+00b22310	source		00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp	<plans>/src3/PRIMITIVES/src/00b22310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22310	test		00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310_test.cpp	unchanged	PASS
+00b22310	call	00b21dd0	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin; is the self
+00b22310	call	00b20b60	??4CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEAAV012@ABV012@@Z	?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z	evidence Ego_r+FableWin; is the self
+00b22310	call	00b21a00	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin; is the self
+00b22530	self	00b22530	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	same
+00b22530	source		00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp	<plans>/src3/PRIMITIVES/src/00b22530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22530	test		00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530_test.cpp	unchanged	PASS
+00b22530	call	00b21dd0	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin; is the self
+00b22530	call	00b21a00	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin; is the self
+00b22b40	self	00b22b40	?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	same
+00b22b40	source		00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp	<plans>/src3/PRIMITIVES/src/00b22b40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b22b40	test		00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40_test.cpp	unchanged	PASS
+00b22b40	call	00b21dd0	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	evidence Ego_r+FableWin; is the self
+00b2efb0	self	00b2efb0	?__destroy_aux@std@@YIXPAVCGraphicFrame@@0ABU__false_type@1@@Z	??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z	evidence none
+00b2efb0	source		00/b2/std_destroyaux_00b2efb0.cpp	<plans>/src3/PRIMITIVES/src/00b2efb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b2efb0	test		00/b2/std_destroyaux_00b2efb0_test.cpp	unchanged	PASS
+00b5a1d0	self	00b5a1d0	??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z	??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z	evidence Ego_r+FableWin
+00b5a1d0	source		00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp	<plans>/src3/PRIMITIVES/src/00b5a1d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b5a1d0	test		00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0_test.cpp	unchanged	PASS
+00b5bb00	self	00b5bb00	(no line)	??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z	evidence Ego_r
+00b5bb00	source		00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp	<plans>/src3/PRIMITIVES/src/00b5bb00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b5bb00	test		00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00_test.cpp	unchanged	PASS
+00b95fa0	self	00b95fa0	?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none
+00b95fa0	source		00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp	<plans>/src3/PRIMITIVES/src/00b95fa0.cpp	HEAD grade MATCH; new grade MATCH
+00b95fa0	test		00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp	unchanged	PASS
+00b96760	self	00b96760	(no line)	??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z	evidence FableWin
+00b96760	source		00/b9/std_fill_00b96760.cpp	<plans>/src3/PRIMITIVES/src/00b96760.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b96760	test		00/b9/std_fill_00b96760_test.cpp	unchanged	PASS
+00b97e90	self	00b97e90	(no line)	?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z	evidence none
+00b97e90	source		00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp	<plans>/src3/PRIMITIVES/src/00b97e90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b97e90	test		00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90_test.cpp	unchanged	PASS
+00b97e90	call	00b95f60	??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z	evidence none; self of target: ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z
+00b97e90	call	00b96280	??$__copy_backward@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none; is the self
+00b97e90	call	00b96150	??$uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@@Z	??$uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@@Z	evidence none; is the self
+00b97e90	call	00b96760	??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z	??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z	evidence FableWin; is the self
+00b97e90	call	00b97cb0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; self of target: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?
+00b99d90	self	00b99d90	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	evidence Ego_r+FableWin
+00b99d90	source		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp	<plans>/src3/PRIMITIVES/src/00b99d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b99d90	test		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90_test.cpp	unchanged	PASS
+00b99d90	call	00bebc30	??0CEnginePrimitiveGroupManager@@QAE@PAUCEngineSceneArray@@@Z	??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	evidence Ego_r+FableWin; is the self
+00b9c6d0	self	00b9c6d0	(no line)	??_GCEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z	evidence Ego_d
+00b9c6d0	source		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp	<plans>/src3/PRIMITIVES/src/00b9c6d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b9c6d0	test		00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0_test.cpp	unchanged	PASS
+00bbbf70	self	00bbbf70	?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	same
+00bbbf70	source		00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp	<plans>/src3/PRIMITIVES/src/00bbbf70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bbbf70	test		00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70_test.cpp	unchanged	PASS
+00bbbf70	call	00bbbdb0	??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	evidence Ego_r+FableWin; is the self
+00be0cd0	self	00be0cd0	?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	same
+00be0cd0	source		00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp	<plans>/src3/PRIMITIVES/src/00be0cd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00be0cd0	test		00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0_test.cpp	unchanged	PASS
+00be0cd0	call	00bbbdb0	??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	evidence Ego_r+FableWin; is the self
+00becba0	self	00becba0	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	same
+00becba0	source		00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp	<plans>/src3/PRIMITIVES/src/00becba0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00becba0	test		00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0_test.cpp	unchanged	PASS
+00bed440	self	00bed440	(no line)	??0CCompositeSurfaceInfo@@QAE@XZ	evidence FableWin
+00bed440	source		00/be/CCompositeSurfaceInfo_CCompositeSurfaceInfo_00bed440.cpp	<plans>/src3/PRIMITIVES/src/00bed440.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bed440	test		00/be/CCompositeSurfaceInfo_CCompositeSurfaceInfo_00bed440_test.cpp	unchanged	PASS
+00bedb60	self	00bedb60	?UninitCopy_PairLongCompositeSurfaceInfo_00bedb60@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	??$__uninitialized_copy@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@00ABU__false_type@0@@Z	evidence none
+00bedb60	source		00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp	<plans>/src3/PRIMITIVES/src/00bedb60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bedb60	test		00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60_test.cpp	unchanged	PASS
+00bee7b0	self	00bee7b0	?Copy_PairLongPairTextureDecal_00bee7b0@@YIPAUPairLongPairTextureDecal@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@H@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00bee7b0	source		00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0.cpp	<plans>/src3/PRIMITIVES/src/00bee7b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bee7b0	test		00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0_test.cpp	unchanged	PASS
+00bee7b0	call	006cade0	??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z	??4?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00beeb80	self	00beeb80	?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z	?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z	same
+00beeb80	source		00/be/STLvector_reserve_00beeb80.cpp	<plans>/src3/PRIMITIVES/src/00beeb80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00beeb80	test		00/be/STLvector_reserve_00beeb80_test.cpp	unchanged	PASS
+00beeb80	call	00bedb60	??$__uninitialized_copy@PBU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	??$__uninitialized_copy@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@00ABU__false_type@0@@Z	evidence none; is the self
+00bef580	self	00bef580	?_M_clear@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXXZ	?_M_clear@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXXZ	same
+00bef580	source		00/be/stdvector_Mclear_00bef580.cpp	<plans>/src3/PRIMITIVES/src/00bef580.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bef580	test		00/be/stdvector_Mclear_00bef580_test.cpp	unchanged	PASS
+006cade0	stays_open	006cade0	split_fixable	stays: 00bee420 binds ??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee42 00bee4e0 binds ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z	
+00a82000	move	00a82000	split_unknown	agree_std	
+00a84940	stays_open	00a84940	split_fixable	stays: 00a85740 binds ??4SVector0C_18@@QAEAAU0@ABU0@@Z 00a85870 binds ??4SVectorC@@QAEAAU0@ABU0@@Z	
+00b0f670	move	00b0f670	split_unknown	agree_std	
+00b1b4d0	move	00b1b4d0	split_fixable	agree_pdb	
+00b20b60	move	00b20b60	split_unknown	agree_pdb	
+00b21a00	move	00b21a00	split_unknown	agree_pdb	
+00b21dd0	move	00b21dd0	split_fixable	agree_pdb	
+00b2efb0	move	00b2efb0	split_unknown	agree_std	
+00b5a1d0	move	00b5a1d0	split_fixable	agree_pdb	
+00b95f60	stays_open	00b95f60	split_unknown	stays: 00b97cb0 binds ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPoint own self binds ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	
+00b95fa0	stays_open	00b95fa0	split_unknown	stays: 00b97cb0 binds ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPoi	
+00b96150	move	00b96150	split_unknown	agree_std	
+00b96280	move	00b96280	split_unknown	agree_std	
+00b96760	move	00b96760	standin	agree_pdb	
+00b97cb0	move	00b97cb0	standin	split_* (stays: own self binds ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPo)	
+00b97e90	stays_open	00b97e90	split_unknown	stays: 00b98170 binds ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGri	
+00b99d90	move	00b99d90	split_fixable	agree_pdb	
+00bbbdb0	move	00bbbdb0	split_fixable	agree_pdb	
+00bebc30	move	00bebc30	split_fixable	agree_pdb	
+00becba0	stays_open	00becba0	split_unknown	stays: 00b9e570 binds ?MX@Sub@@QAEXPAX@Z 00bd2b70 binds ?MY_00becba0@Sub@@QAEXPAX@Z	
+00bedb60	move	00bedb60	split_unknown	agree_std	
+00bee7b0	move	00bee7b0	split_unknown	agree_std	
+00beeb80	move	00beeb80	split_fixable	agree_pdb	
+0125fee4	stays_open	0125fee4	split_fixable	stays: 0076bb70 binds ??_7?$CParticleUpdateParamDesc@KK@@6B@ 00b0f310 binds ??_7CParticleUpdateParamDesc@@6B@	
+00bbbdb0	self	00bbbdb0	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	same
+00bbbdb0	source		00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp	<plans>/src3/PRIMITIVES/src/00bbbdb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH; strong home of a copy the kit emits
+00bbbdb0	test		00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0_test.cpp	unchanged	PASS
+00b1f200	self	00b1f200	?PreparePrimitives@CPSCDecalRenderer@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	?PreparePrimitives@CPSCDecalRenderer@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	same
+00b1f200	source		00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp	<plans>/src3/PRIMITIVES/src/00b1f200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH; defines the kit's own home as an ordinary function
+00b1f200	test		00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200_test.cpp	unchanged	PASS
+00b22670	self	00b22670	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	same
+00b22670	source		00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp	<plans>/src3/PRIMITIVES/src/00b22670.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH; defines the kit's own home as an ordinary function
+00b22670	test		00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670_test.cpp	unchanged	PASS

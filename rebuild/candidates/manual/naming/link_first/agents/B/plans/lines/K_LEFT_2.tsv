@@ -4,33 +4,30 @@ row	kind	address	old	new	note
 00401400	test		00/40/global_VectorDestructorIterator_00401400_test.cpp	unchanged	PASS
 004e366b	self	004e366b	??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	same
 004e366b	source		00/4e/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004e366b.cpp	<plans>/src4/004e366b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-004e366b	test		00/4e/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004e366b_test.cpp	unchanged	not run
+004e366b	test		00/4e/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004e366b_test.cpp	<plans>/src4t/004e366b_test.cpp	PASS (new text)
 004e366b	call	004db5bb	?destroy@Pair@@QAEXXZ	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	evidence FableWin; is the self
-00b3ea70	self	00b3ea70	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z	evidence none (STLport form)
-00b3ea70	source		00/b3/STLvector_Minsertoverflow_00b3ea70.cpp	<plans>/src4/00b3ea70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-00b3ea70	test		00/b3/STLvector_Minsertoverflow_00b3ea70_test.cpp	unchanged	not run
-00b3ea70	call	00b3e340	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	evidence none; self of target: ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureMana
-00b3ea70	call	00b3e390	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; self of target: ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureMan
-00472033	self	00472033	_ForwardCall_00472033	@ForwardCall_00472033@4	evidence none
-00472033	source		00/47/CActiveFile_OnReadFinished_00472033.cpp	<plans>/src4/00472033.cpp	HEAD grade MATCH; new grade MATCH
-00472033	test		00/47/CActiveFile_OnReadFinished_00472033_test.cpp	unchanged	not run
+00472033	self	00472033	_ForwardCall_00472033	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	evidence FableWin
+00472033	source		00/47/CActiveFile_OnReadFinished_00472033.cpp	<plans>/src1/00472033.cpp	HEAD grade MATCH; new grade MATCH
+00472033	test		00/47/CActiveFile_OnReadFinished_00472033_test.cpp	unchanged	PASS
 00472033	call	00472038	_ForwardTarget_00472038	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	evidence none; is the self
 00615520	self	00615520	?DoublyLinkedList_InitializeHead@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	evidence none (STLport form)
 00615520	source		00/61/global_DoublyLinkedListInitializeHead_00615520.cpp	<plans>/src4/00615520.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-00615520	test		00/61/global_DoublyLinkedListInitializeHead_00615520_test.cpp	unchanged	not run
+00615520	test		00/61/global_DoublyLinkedListInitializeHead_00615520_test.cpp	unchanged	PASS
 00859a70	self	00859a70	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ	same
 00859a70	source		00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp	<plans>/src4/00859a70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-00859a70	test		00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70_test.cpp	unchanged	not run
+00859a70	test		00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70_test.cpp	unchanged	PASS
 00859a70	call	00856780	?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z	?IsValidStrikeEventName@?A0x3c88866b@@YI_NABVCCharString@@AA_N111@Z	evidence Ego_r+FableWin; is the self
 00859a70	call	0085b720	??RCFindStrikeEventEnd@CCombatActionBase@@QAEXABUCAnimEvent@@@Z	??RCGetMatchingStrikeEndEventName@?A0x3c88866b@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	evidence FableWin; is the self
+0047200d	self	0047200d	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	same
+0047200d	source		00/47/COpinionDeedReactionDef_scalardeletingdestructor_0047200d.cpp	<plans>/src1/0047200d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0047200d	test		00/47/COpinionDeedReactionDef_scalardeletingdestructor_0047200d_test.cpp	<plans>/src4t/0047200d_test.cpp	PASS (new text)
+0047200d	call	00472033	?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	evidence FableWin; is the self
 00401400	move	00401400	split_fixable	agree_pdb	
-00472033	stays_open	00472033	split_unknown	stays: 0047200d binds ?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReac	
+0047200d	move	0047200d	rtti_identified	agree_unverified	
+00472033	move	00472033	split_unknown	agree_pdb	
 00472038	move	00472038	split_unknown	agree_std	
 004db5bb	move	004db5bb	split_fixable	agree_pdb	
 004e366b	move	004e366b	split_unknown	agree_std	
 00615520	move	00615520	split_unknown	agree_std	
 00856780	move	00856780	split_fixable	agree_pdb	
 0085b720	move	0085b720	split_fixable	agree_pdb	
-00b3e340	move	00b3e340	agree_std	split_* (stays: own self binds ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@st)	
-00b3e390	stays_open	00b3e390	split_unknown	stays: 00b3e920 binds ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@s own self binds ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@s	
-00b3ea70	move	00b3ea70	split_unknown	agree_std	

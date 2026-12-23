@@ -1,0 +1,16 @@
+row	kind	address	old	new	note
+004fde80	self	004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	same
+004fde80	source		00/4f/CWorldMap_SaveGameState_004fde80.cpp	<plans>/src_K6_WMAP/004fde80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004fde80	test		00/4f/CWorldMap_SaveGameState_004fde80_test.cpp	unchanged	PASS
+004fde80	call	0040f8a0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	evidence FableWin; is the self
+005079c0	self	005079c0	(no line)	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	evidence Ego_r+FableWin
+005079c0	source		00/50/CWorldMap_LoadGameState_005079c0.cpp	<plans>/src_K6_WMAP/005079c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005079c0	test		00/50/CWorldMap_LoadGameState_005079c0_test.cpp	unchanged	PASS
+005079c0	call	0040f8a0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	evidence FableWin; is the self
+005079c0	call	0051d350	?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	evidence none; is the self
+004fde80	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005079c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0040f8a0	binding	0040f8a0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z		goes
+0051d350	binding	0051d350	?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z		goes
+0040f8a0	move	0040f8a0	split_fixable	agree_pdb	
+0051d350	move	0051d350	split_unknown	agree_std	

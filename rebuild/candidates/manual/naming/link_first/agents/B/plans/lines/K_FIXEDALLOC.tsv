@@ -1,0 +1,48 @@
+row	kind	address	old	new	note
+00a65e70	self	00a65e70	?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a65e70@@@Z	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin
+00a65e70	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a65e70	source		00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp	<plans>/src4/K_FIXEDALLOC/00a65e70.cpp	HEAD grade MATCH; new grade MATCH
+00a65e70	test		00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70_test.cpp	unchanged	PASS
+00a65ec0	self	00a65ec0	?AddWindow@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z	?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin
+00a65ec0	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a65ec0	source		00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp	<plans>/src4/K_FIXEDALLOC/00a65ec0.cpp	HEAD grade MATCH; new grade MATCH
+00a65ec0	test		00/a6/CGuiWindowManager_AddWindow_00a65ec0_test.cpp	unchanged	PASS
+00a65f00	self	00a65f00	?AddWindowToFront@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z	?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin
+00a65f00	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a65f00	source		00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp	<plans>/src4/K_FIXEDALLOC/00a65f00.cpp	HEAD grade MATCH; new grade MATCH
+00a65f00	test		00/a6/CGuiWindowManager_AddWindowToFront_00a65f00_test.cpp	unchanged	PASS
+00a66160	self	00a66160	?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUCMemoryAreaChunk@@@Z	?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin
+00a66160	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a66160	source		00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp	<plans>/src4/K_FIXEDALLOC/00a66160.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a66160	test		00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160_test.cpp	unchanged	PASS
+00a662a0	self	00a662a0	?Deallocate@FixedSizeAllocator@@QAEXPAX@Z	?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z	evidence Ego_r+FableWin
+00a662a0	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a662a0	source		00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp	<plans>/src4/K_FIXEDALLOC/00a662a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a662a0	test		00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0_test.cpp	unchanged	PASS
+00a662a0	call	00a65e70	?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin; is the self
+00a662a0	call	00a65ec0	?PrependChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin; is the self
+00a662a0	call	00a66160	?DeleteEmptyChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin; is the self
+00a663d0	self	00a663d0	?NewChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@XZ	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	evidence Ego_r+FableWin
+00a663d0	option_s		-	../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	thin row
+00a663d0	source		00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp	<plans>/src4/K_FIXEDALLOC/00a663d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a663d0	test		00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0_test.cpp	unchanged	PASS
+00a663d0	call	00a65f40	?InternalAlloc@CMemoryAllocatorFixedSizeChunks@@QAEKKPAPAX@Z	?InternalAlloc@CMemoryAllocatorFixedSize@@IAEKKPAPAX@Z	evidence Ego_r+FableWin; is the self
+00a663d0	call	00a661d0	?CreateChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@PAX@Z	?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z	evidence Ego_r+FableWin; is the self
+00a66450	self	00a66450	?Allocate@FixedSizeAllocator@@QAEPAXK@Z	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	evidence Ego_r+FableWin
+00a66450	source		00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp	<plans>/src4/K_FIXEDALLOC/00a66450.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a66450	test		00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450_test.cpp	unchanged	PASS
+00a66450	call	00a663d0	?NewChunk@FixedSizeAllocator@@QAEPAUCMemoryAreaChunk@@XZ	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	evidence Ego_r+FableWin; is the self
+00a66450	call	00a65e70	?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin; is the self
+00a66450	call	00a65f00	?AppendChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	evidence Ego_r+FableWin; is the self
+00a661d0	self	00a661d0	?CreateChunk@CMemoryAllocatorFixedSize@@QAEPAUCMemoryAreaChunk@@PAX@Z	?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z	evidence Ego_r+FableWin
+00a661d0	source		00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp	<plans>/src4/K_FIXEDALLOC/00a661d0.cpp	HEAD grade MATCH; new grade MATCH
+00a661d0	test		00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0_test.cpp	unchanged	PASS
+00a65e70	move	00a65e70	split_unknown	agree_pdb	
+00a65ec0	move	00a65ec0	split_unknown	agree_pdb	
+00a65f00	move	00a65f00	split_unknown	agree_pdb	
+00a65f40	move	00a65f40	split_fixable	agree_pdb	
+00a66160	move	00a66160	split_unknown	agree_pdb	
+00a661d0	move	00a661d0	split_unknown	agree_pdb	
+00a662a0	move	00a662a0	rtti_identified	agree_pdb	
+00a663d0	move	00a663d0	split_unknown	agree_pdb	
+00a66450	move	00a66450	rtti_identified	agree_pdb	

@@ -1,0 +1,25 @@
+row	kind	address	old	new	note
+0057ae53	self	0057ae53	?GetWivesInMarriageState@CTCHeroStats@@QBEXAAUCThingList@@J@Z	?GetWivesInMarriageState@CTCHeroStats@@QBEXAAV?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@W4EMarriageState@@@Z	evidence Ego_r+FableWin
+0057ae53	source		00/57/CTCHeroStats_GetWivesInMarriageState_0057ae53.cpp	<plans>/src4/K_WIVES/0057ae53.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0057ae53	test		00/57/CTCHeroStats_GetWivesInMarriageState_0057ae53_test.cpp	unchanged	PASS
+0057ae53	call	0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	evidence none; is the self
+0057ae53	call	005805c9	?push_back@CThingList@@QAEXABQAVCThingCreatureBase@@@Z	?push_back@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXABQBVCThingAICreature@@@Z	evidence none; is the self
+0057f5e1	self	0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	evidence none (STLport form)
+0057f5e1	source		00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp	<plans>/src4/K_WIVES/0057f5e1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0057f5e1	test		00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1_test.cpp	unchanged	PASS
+0057f525	self	0057f525	?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	?_M_create_node@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@IAEPAU?$_List_node@PBVCThingAICreature@@@2@ABQBVCThingAICreature@@@Z	evidence none (STLport form)
+0057f525	source		00/57/CRetailListnode0xcdword_Buynode_0057f525.cpp	<plans>/src4/K_WIVES/0057f525.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0057f525	test		00/57/CRetailListnode0xcdword_Buynode_0057f525_test.cpp	unchanged	PASS
+0057fe01	self	0057fe01	?LinkedList_InsertNode@@YGPAPAUInsertNode_0057fe01@@PAPAU1@PAU1@K@Z	?insert@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@2@U32@ABQBVCThingAICreature@@@Z	evidence none (STLport form)
+0057fe01	source		00/57/global_LinkedListInsertNode_0057fe01.cpp	<plans>/src4/K_WIVES/0057fe01.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0057fe01	test		00/57/global_LinkedListInsertNode_0057fe01_test.cpp	unchanged	PASS
+0057fe01	call	0057f525	?AllocateInsertNode_0057fe01@@YGPAUInsertNode_0057fe01@@K@Z	?_M_create_node@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@IAEPAU?$_List_node@PBVCThingAICreature@@@2@ABQBVCThingAICreature@@@Z	evidence none; is the self
+005805c9	self	005805c9	?ListPushFrontWrapper_005805c9@ListWrapper_005805c9@@QAEXK@Z	?push_back@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXABQBVCThingAICreature@@@Z	evidence none (STLport form)
+005805c9	source		00/58/global_ListPushFrontWrapper005805c9_005805c9.cpp	<plans>/src4/K_WIVES/005805c9.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005805c9	test		00/58/global_ListPushFrontWrapper005805c9_005805c9_test.cpp	unchanged	PASS
+005805c9	call	0057fe01	?InsertBefore@ListWrapper_005805c9@@QAEXPAKUListIterator_005805c9@@K@Z	?insert@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@2@U32@ABQBVCThingAICreature@@@Z	evidence none; is the self
+0057ae53	move	0057ae53	split_fixable	agree_pdb	
+0057f525	move	0057f525	split_unknown	agree_std	
+0057f5e1	move	0057f5e1	split_unknown	agree_std	
+0057fe01	move	0057fe01	split_unknown	agree_std	
+005805c9	move	005805c9	split_unknown	agree_std	

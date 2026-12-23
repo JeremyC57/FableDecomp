@@ -1,0 +1,67 @@
+row	kind	address	old	new	note
+00ae89e0	self	00ae89e0	?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@JJ@Z	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z	evidence Ego_r+FableWin
+00ae89e0	source		00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp	<plans>/src3/PARTICLEMAPS/src/00ae89e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae89e0	test		00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0_test.cpp	unchanged	PASS
+00ae89e0	call	00af1280	?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAUCParticleEmitterInfo@@J@Z	?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z	evidence Ego_r+FableWin; is the self
+00ae89e0	call	00af1480	?GetEmitterTemplate@CParticleEmitterInfo@@QAE_NAAUCEmitterPointer@@J@Z	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	evidence Ego_r+FableWin; is the self
+00ae89e0	call	00ae94a0	??1CEmitterPointer@@QAE@XZ	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	evidence FableWin; is the self
+00ae89e0	call	00ae9520	?LowerBound@CEmitterVectorMap@@QAEPAUSEmitterEntry@@PBJ@Z	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@ABJ@Z	evidence none; self of target: none
+00aeb2d0	self	00aeb2d0	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAUCEmitterList@2@JABVCEnginePrimitivePrepareInfo@@@Z	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@JABVCEnginePrimitivePrepareInfo@@@Z	evidence Ego_r+FableWin
+00aeb2d0	source		00/ae/NParticleEngineCParticleEmitterList_FindVisible_00aeb2d0.cpp	<plans>/src3/PARTICLEMAPS/src/00aeb2d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aeb2d0	test		00/ae/NParticleEngineCParticleEmitterList_FindVisible_00aeb2d0_test.cpp	unchanged	PASS
+00aeb2d0	call	00aed2f0	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	evidence Ego_r+FableWin; is the self
+00aeb2d0	call	00aeb190	?InsertSorted@CParticleEmitterList@NParticleEngine@@QAE_NAAUCEmitterList@2@ABUCEmitterPointer@2@J@Z	?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z	evidence Ego_r+FableWin; self of target: none
+00aeb2d0	call	00aec7c0	?EraseOutOfLine@CEmitterList@NParticleEngine@@QAE?AUCEmitterIterator@2@U32@@Z	?erase@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@@Z	evidence none; is the self
+00aeb990	self	00aeb990	?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	same
+00aeb990	source		00/ae/NParticleEngineCParticleEmitterManager_PreparePrimitives_00aeb990.cpp	<plans>/src3/PARTICLEMAPS/src/00aeb990.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aeb990	test		00/ae/NParticleEngineCParticleEmitterManager_PreparePrimitives_00aeb990_test.cpp	unchanged	PASS
+00aed2f0	self	00aed2f0	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	evidence Ego_r+FableWin
+00aed2f0	source		00/ae/NParticleEngineCParticleEmitter_IsVisible_00aed2f0.cpp	<plans>/src3/PARTICLEMAPS/src/00aed2f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aed2f0	test		00/ae/NParticleEngineCParticleEmitter_IsVisible_00aed2f0_test.cpp	unchanged	PASS
+00aee560	self	00aee560	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	same
+00aee560	source		00/ae/CParticleEmitter_PreparePrimitives_00aee560.cpp	<plans>/src3/PARTICLEMAPS/src/00aee560.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aee560	test		00/ae/CParticleEmitter_PreparePrimitives_00aee560_test.cpp	unchanged	PASS
+00af1280	self	00af1280	?GetEmitterInfo@CParticleDataBank@@QAEPAUCCategory@@J@Z	?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z	evidence Ego_r+FableWin
+00af1280	source		00/af/NParticleEngineCParticleDataBank_GetEmitterInfo_00af1280.cpp	<plans>/src3/PARTICLEMAPS/src/00af1280.cpp	HEAD grade MATCH; new grade MATCH
+00af1280	test		00/af/NParticleEngineCParticleDataBank_GetEmitterInfo_00af1280_test.cpp	unchanged	PASS
+00af2c50	self	00af2c50	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	evidence none
+00af2c50	source		00/af/CVectorMapunsignedlong_LowerBound_00af2c50.cpp	<plans>/src3/PARTICLEMAPS/src/00af2c50.cpp	HEAD grade MATCH; new grade MATCH
+00af2c50	test		00/af/CVectorMapunsignedlong_LowerBound_00af2c50_test.cpp	unchanged	PASS
+00af3080	self	00af3080	(no line)	?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z	evidence Ego_r+FableWin
+00af3080	source		00/af/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetUpdateParam_00af3080.cpp	<plans>/src3/PARTICLEMAPS/src/00af3080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af3080	test		00/af/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetUpdateParam_00af3080_test.cpp	unchanged	PASS
+00af3080	call	00af2c50	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	evidence none; is the self
+00af40b0	self	00af40b0	?PreparePrimitives@CParticleSystem@@QAEXMPAVCEnginePrimitivePrepareInfo@@PAVCEnginePrimitiveHandle@@@Z	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	evidence Ego_r+FableWin
+00af40b0	source		00/af/CParticleSystem_PreparePrimitives_00af40b0.cpp	<plans>/src3/PARTICLEMAPS/src/00af40b0.cpp	HEAD grade MATCH; new grade MATCH
+00af40b0	test		00/af/CParticleSystem_PreparePrimitives_00af40b0_test.cpp	unchanged	PASS
+00b05890	self	00b05890	?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	evidence none
+00b05890	source		00/b0/CVectorMapunsignedlong_LowerBound_00b05890.cpp	<plans>/src3/PARTICLEMAPS/src/00b05890.cpp	HEAD grade MATCH; new grade MATCH
+00b05890	test		00/b0/CVectorMapunsignedlong_LowerBound_00b05890_test.cpp	unchanged	PASS
+00b059f0	self	00b059f0	?GetVectorParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABK@Z	?GetVectorParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABK@Z	same
+00b059f0	source		00/b0/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetVectorParam_00b059f0.cpp	<plans>/src3/PARTICLEMAPS/src/00b059f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b059f0	test		00/b0/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetVectorParam_00b059f0_test.cpp	unchanged	PASS
+00b059f0	call	00b05890	?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	evidence none; is the self
+00b087c0	self	00b087c0	(no line)	?PreparePrimitives@CPSCSingleSprite@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	evidence Ego_r+FableWin
+00b087c0	source		00/b0/NParticleEngineCPSCSingleSprite_PreparePrimitives_00b087c0.cpp	<plans>/src3/PARTICLEMAPS/src/00b087c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b087c0	test		00/b0/NParticleEngineCPSCSingleSprite_PreparePrimitives_00b087c0_test.cpp	unchanged	PASS
+00b15b50	self	00b15b50	(no line)	?GetUpdateParamDesc@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAV?$CParticleUpdateParamDesc@KK@2@ABK@Z	evidence Ego_r+FableWin
+00b15b50	source		00/b1/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetUpdateParamDesc_00b15b50.cpp	<plans>/src3/PARTICLEMAPS/src/00b15b50.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b15b50	test		00/b1/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_GetUpdateParamDesc_00b15b50_test.cpp	unchanged	PASS
+00b15b50	call	00af2c50	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	evidence none; is the self
+00b179a0	self	00b179a0	(no line)	?Update@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	evidence Ego_r+FableWin
+00b179a0	source		00/b1/NParticleEngineCPSCAttractor_Update_00b179a0.cpp	<plans>/src3/PARTICLEMAPS/src/00b179a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b179a0	test		00/b1/NParticleEngineCPSCAttractor_Update_00b179a0_test.cpp	unchanged	PASS
+00b179a0	call	00b05890	?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	evidence none; is the self
+00ae89e0	move	00ae89e0	split_fixable	agree_pdb	
+00ae94a0	move	00ae94a0	split_fixable	agree_pdb	
+00ae9520	move	00ae9520	split_unknown	agree_std	
+00aeb190	move	00aeb190	split_fixable	agree_pdb	
+00aeb2d0	move	00aeb2d0	split_fixable	agree_pdb	
+00aec7c0	move	00aec7c0	split_unknown	agree_std	
+00aed2f0	move	00aed2f0	agree_unverified	agree_pdb	
+00aee560	stays_open	00aee560	split_fixable	stays: 00b0c910 binds ?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPB	
+00af1280	move	00af1280	split_unknown	agree_pdb	
+00af1480	move	00af1480	split_fixable	agree_pdb	
+00af2c50	move	00af2c50	split_unknown	agree_std	
+00af40b0	move	00af40b0	split_fixable	agree_pdb	
+00b05890	move	00b05890	split_unknown	agree_std	

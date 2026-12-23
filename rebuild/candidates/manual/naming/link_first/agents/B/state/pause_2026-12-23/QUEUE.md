@@ -1,0 +1,584 @@
+# Kit queue of the three builders (main keeps this file; researchers read it, builders follow it). State 2026-12-22 06:20 UTC
+Sheets: $S/sr/sheets/<GROUP>/. Kit contents: KITPLAN.tsv and KITPLAN.rows.tsv beside this file. 20 to 30 rows per kit; a group that fails a pre-check comes out at once unless one line fixes it.
+Before a kit: check STALE_ROWS.tsv beside this file.
+Order after the queued kits: PROBE_ORDER.tsv beside this file (findings of the trial link of 2026-12-22 per kit; most strong duplicates first, as A asked).
+Free since 2026-12-22 12:44 (NE2_LINK_1, b336fc28c0, has landed; start from the new header text): sheets HDR_MAPINDEX_3 HEROLOGBOOK TREEIT_INC (CHeroLogBook.h: nested classes open with FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS or FABLE_RETAIL_CHEROLOGBOOK_GIVENQUESTS), VECOVF_PTR, MINIMAPDATA. NE3_STL_1 (A, queued) edits stlport/fable_deque.h.
+Rule: never run git in /home/user/FableDecomp, not even `git status` (index lock), and write no file there. Merge FullDecomp into your own tree before a new build. Rulings: $S/sr/BUILD_NOTES.md (end of the file).
+- B4: B_SH_RANGEHOMES_1 (early, A asked: LISTERASE + RANGEDESTROY + LIGHTNINGBRANCH + 0046ece7 0046ec57 0046ebe4 of HDR_TREE; with 00450a3c, free since 13:01), B_SH_SCALAR_READERS, B_SH_ABILITY, B_SH_SPLINEPOS_CTOR
+- B6: B_SH_VECOVF_POD (28 rows, ready to build), B_SH_FIND_LONG (25 rows with 007b3760 and B_SH_PERCEIVERS_FIND, without SUBEVENT, which B7 has in B_STRONG_31), B_SH_SORT_SKELMORPH (27 rows: SORT_SKELMORPH, BLURRED_ATTITUDES, MEMBERDTOR), LHNETWORKLIB part 1, CTCCOMBAT_1 and CTCCOMBAT_2 (when A frees 007355f0). Out: B_COPYTATTOO_1 (00721f70 + 00768210; facts in $S/p9_b6/B_COPYTATTOO_1/FACTS.txt)
+- B7: B_GETSUBDEF_1 (whole, 24 rows; NE3_NR6_A has landed, start from its text; carries the table repair of 008c5a50, after B_SH_EFFECTSDEF_2; 25 rows, in its last pre-check), B_LINK_ROWBUGS_1 (A's rebuild/candidates/manual/naming/link_first/LINK_ROWBUGS.tsv: rows that name the wrong library function; without 004012ce 00401312), B_TIMESETEVENT_1 (00ca6f90 00cb0c10), B_STRONG_35 = MSGEVENT + CITEM + FIRSTTHING_0056D050 + GETALLTHINGS_004BAA50 + STRIKEEVENT + THINGLIST_004FE030, B_SH_ANIMEVENTS = ANIMEVENTS + HEAP_SCRIPT + THINGSHUFFLE + HEAP_THING + OVF_COIN, B_STRONG_34 with RING, 31 (with 005bfd5e, sheets INVSELECTED and INVENTORY_005BF482), 32, LIGHTNING, B_GETEVENT_2 (sheet GETEVENT_2: three units, two header opt-ins), B_ANIMFILTER_1 to _4 (sheet MODECTORS goes into _2; 00742da0 moves from _3 to _2)
+NOTE 13:42: order after the claimed kits depends on A's list of open names (see BUILD_NOTES 13:42).
+- 13:50: B_LINK_ROWBUGS_1 = 8 rows; 0092e7e0 0092e810 0092da20 -> B_LINK_ROWBUGS_2 (after GETSUBDEF_1; two tests include the .inl like the landed test of 0092e3e0, must be told to A). BODYPARTMESH takes 0086cc50 0086bb60 0086d740 with 0086bfb0 (trial sources in p9_b6/B_SKEL/dropped*); SORT_SKELMORPH = 24 rows.
+- 13:58: B_SH_FIND_LONG = 21 rows; bribe deque group 007b3760 007b5400 007b5530 007b5560 + 007b4f70 007b5270 007b5030 = new sheet BRIBEDEQUE on stlport/fable_deque.h (trial sources p9_b6/k37/dropped). Builder hint (B6): a short ??_G copy (30 bytes, calls the dtor) can come out expanded when an anonymous-namespace helper holds a local object of the class (worked for 004ab170 with FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR, 00625160, 0067c520); mark the helper as scaffolding in source and README.
+- landed: B_GETSUBDEF_1 39ebbb10a9 (13:48), B_SH_VECOVF_POD 52a9d820e7 (13:53). 51 landed.
+- 14:02: comdat_cmp.py cannot read static functions (storage class 3): UnboundLocalError 'hit', shown by the gate as 'debt copy changed'. Told A. 00c174a0 waits for the fix in B_LINK_ROWBUGS_2 (with 0092e7e0 0092e810 0092da20); ROWBUGS_1 = 7 rows.
+
+# ORDER 14:55 (A's LINK_OWN_NAMES.tsv: 317 rows ours; replaces everything not yet built above)
+Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if his column is empty he takes the first line of "free".
+| Kit | Sheets | Rows | Who | State |
+|---|---|---|---|---|
+| B_SH_RANGEHOMES_1 | (fix of A's stop) | 19 | B4 | gate |
+| B_SH_SCALAR_READERS | + LISTSIZE_1 (75 blocks) | 23 | B4 | next |
+| B_TREEIT_1 | TREEIT_DEC, TREEIT_INC | 29 | B4 | |
+| B_DSHOW_1 | DSHOW_SLOTS (grants given), VORBIS_ILOG2 | 22 | B4 | |
+| B_VECCLEAR_1 | VECCLEAR_1 | 22 | B4 | |
+| B_SH_SORT_SKELMORPH | - | 23 | B6 | building |
+| B_LISTBASE_1 | LISTBASE_1 without the opinion half, LISTDTOR, home 0048ca60 | ~22 | B6 | |
+| B_DTORHOMES_1 | VECCLEAR_2, DTOR_HOMES (48 blocks) | 33 | B6 | |
+| B_FORWARD_1 | FWD_GAME, FWD_LIGHTNING (after RANGEHOMES_1), LIBPK_REGIONKEY / SEGMENTREADER / SEQUENCETRACK | 27 | B6 | |
+| B_TREE_ERASE_1 | TREE_ERASE_1 + 005797fa | 22 | B7 | building |
+| B_OWN_1 | OWNNAMES_SINGLETON, CTXDEF_PAIR (61 blocks) | 22 | B7 | trials match |
+| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers + 004e35d4 004e4108 (sheet PRIMITIVEHANDLE_DTOR) + 004308f0 | 15 | B7 | ready |
+| B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 26 | B7 | |
+| B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
+| B_TREEITER_1 | TREEITER_1 | 26 | B4 | |
+| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | B6 | |
+| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | B7, waits for the owner (class tables without type descriptors) | |
+| B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 17 | B7 | |
+| B_DATAVALUES_1 | DATA_VALUES_1 without 009a25d0 and 006d7e10 | 27 | B4, after VECCLEAR_1 | |
+| B_SH_TREEIT_2 | eight ++ homes and their eight insert_unique callers | 16 | B4, after DATAVALUES_1 | |
+| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | B4, after TREEITER_1 | |
+| B_CALLTARGETS_1 | CALL_TARGETS_1 (without 005359a0; 0074b770 from alt/, no header edit) + EXPLOSION_2 + CARRAYUSHORT_COPY (2) + home 0074fae0 with 0074f900 | ~24 | free, second | |
+| B_CALLTARGETS_2 | THING_PEEKWORLD (8) + HOLYSITE + POINTER_OWNERS + QUESTBOAST_COPY (1) | ~20 | free, third | |
+| B_PRIMHANDLE_1 | PRIMITIVEHANDLE_DTOR (ten rows, header opt-in) + twelve rows of PRIMITIVEHANDLE_LOCAL_2 with the extra virtual (00bdfd80 goes with B_DELDTOR_3); all drafts compiled and match; 0041c4a0 stays strong | 12 now, 10 wait for the owner (class-table check) | B7, after B_TREE_ERASE_3 | |
+| B_PRIMHANDLE_2 | PRIMITIVEHANDLE_LOCAL src/ (23 rows, wrong code) + 00839940 (CIVCountedPointer.h opt-in) + 009c8890 (double Delete); all drafts compiled and match | 25 | B7, after B_PRIMHANDLE_1 | |
+| B_TREE_BOUNDS_2 | TREE_BOUNDS_3 (6) + ERASEKEY_SCAN (6): wrong code in linked copies, urgent | 12 | B6, after B_DELDTOR_1 | |
+| B_ERASEKEY_GUARD (edits fable_map.h: after B_TREE_ERASE_3 has landed) | #error in the shared tree header for ERASE_KEY without _POSTINC / _DECL_ONLY / _UNUSED; the seven harmless rows (00990430 005bab9d 009d5bf0 0098eff0 0098eb20 00639250 00734320) take _UNUSED with one comment line; SAMEOBJ.tsv; one GOTCHAS line; README: every ERASE_KEY row and test compiles, a row without the way out stops (A, 17:28) | 7 | B6, after B_TREE_BOUNDS_2 has LANDED | |
+| B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
+| B_SOUNDPARAMS_1 | given to A (NE3) 22nd 18:55 with the sheet | 0 | A | |
+| B_SALREVERB_1 | SALREVERB (10 rows, header opt-ins claimed; 00c6ac50 in written form) | 11 | B4 | |
+| B_REVERB_1 | REVERB_DSPMODULE (with 00c77650 00c77590 00c77470; claimed) | 29 | free | |
+| B_DELDTOR_1 | nine rows with a table verdict OK or HEAD: 00415d10 00419300 004174f1 0044c3ee 0067c2f0 0067c330 0067c350 0067f570 00678760 | 9 | B6 | |
+| B_DELDTOR_3 | the 18 held rows + 00be65a0 00be8dc0 00be63f0 00be8db0 00be5ca0; after GEN5 has landed the 14 HIT_1 slots and 00bdf6d0; no VT_ACCEPT line before the owner decides on VT_QUESTION.md + 009d8180 009d80a0; five rows on the owner list: 009d61f0 00d1fa00 00d85b40 00d9f6c0 00d408b0 | 25 | B6, waits | |
+| B_DELDTOR_2 | OWNNAMES_DELDTOR_2 without 00a3e290 00a3f9c0 00a3f9e0 00a3ef00 (A, GEN5) + SET_EWEAPONCLASS (00739760, 00453e1a) + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~14 | B6 | |
+| B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | B7 (21 + blocks) | |
+| B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | B7 | |
+| B_IPTR_1 | IPTR_CTORS, MEMBERHOMES_1, SPOTADDITION_DTOR | 25 | free | |
+| B_FILLN_1 | FILL_N, COMBATACTION_VEC, CLOTHINGSUITPART_FIND, VECMEMBERS, SORT_MORPHENTRY | ~25 | free | |
+| B_RESIZE_1 | HDR_VECRESIZE, EXPERIENCESPEND_RESIZE, APPEARANCEENTRY_RESIZE, VERTEXBLEND2_ERASE, SORT_PARTICLEVEC | split if over 30 | free | |
+- Waits: SAL_SYSMIXERCTRL (9) for NE3_NR6_D; 005794c3 for TREE_BUILDING.
+- Set aside until the list is done: STRONG_35/34/31/32, SH_ANIMEVENTS, LIGHTNING, GETEVENT_2, ANIMFILTER_1-4, SH_ABILITY, SPLINEPOS_CTOR, LHNETWORKLIB, CTCCOMBAT, BRIBEDEQUE, BODYPARTMESH, GetSubDef<CCreatureDef>.
+- Replaced sheets, do not build: TREEITER_2, TREE_SCOREBOARD, TREE_MEMBERS_1, TREE_BUILDING_FIND, SCREENEFFECT_SET, CBASELIST, ctxdef, VILLAGE_LISTDTOR, MEMBERDTOR, GLOBALDEF_DTORS, OPINIONDEED_DTORS, CAMEVENT_DTOR (rows of A's list).
+- 55 of 56 finished kits have landed.
+- For the next message to A: 004c3760 and 00a2adc0 share a find name (A holds both); callers 004bfe20 00a26c60 have strong local copies. Facts in sheets/TREE_BOUNDS_2.
+- 15:08: all 317 rows of LINK_OWN_NAMES.tsv are placed: 311 in queued sheets, 0048ca60 in B_LISTBASE_1, 00594697 / 0092da20 / 0086c620 in kits, 009d2a40 009f9f70 00c10940 settled without an edit. Research is finished except TREE_BOUNDS_2 (two finds).
+- 15:20: A accepts the proof for 00a2adc0; the README of the TREE_BOUNDS kit names the addresses (00a26ad0 allocates 0x7c, constructor 00a4ee10, node 0x1c in 00a2c4e0, Ego_r CAnimationData.Animations +0x1c). RANGEHOMES_1 queued by A (0b2ceba3b3).
+- 15:58: LISTSIZE_1 back in B_VECCLEAR_1 (27), with DIFFCOPY_REF.tsv and the three tests A asked for.
+- Side finding (B6, LISTBASE_1): bodies landed as ~list that are ~_List_base: 004db5bb 0053c9bc 0090b7d0 009c6730 009c67d0 00a16cb0. Later kit, with 006153c0 005fbd90 00936910 00936c70.
+- 16:20: after B_VECCLEAR_1 has landed: small kit B_REFPAIRS_1 = 005bc080 005bc0a3 (B6 sources), 004da6f7 with FWD_LIGHTNING (B6), 00440bd0 0053cc6a (B7), with DIFFCOPY_REF.tsv. Six wrong ~list bodies are ours if we want them (after link-breaking rows).
+- Follow-up from A, no hurry: engine/CBaseVideoRenderer.h: give its CAMEvent the destructor behind an opt-in, 00ca6370 and 00cb01b0 use it instead of local models (with the next kit that edits that header).
+- PAIRS_2 (005b26e9 with four rows): A says yes, after B_VECCLEAR_1; joins B_REFPAIRS_1.
+- 17:05: B_DATAVALUES_2 stays open until A has sent the result of calltargets.py over every landed row. 00827e40 is ours now (extern). README shows the new test of 00c36150. respell_batch_witness.patch is on FullDecomp (edb058a67d).
+- 17:00 (22nd): CALL_TARGETS.tsv is settled (sheet CALL_TARGETS_1). 005359a0 goes with STLHOMES_1 (B7). A freed 0056cb40 0058301a 0074fae0: all in B_CALLTARGETS_1. 005794c3 calls its right target with B_TREE_ERASE_2 (own name later, TREE_BUILDING), 0076aae0 is in B_RESIZE_1. 00725b70 stays with A (NR5_C).
+- 0074b770: the sheet's header.patch changes a member type for everyone and is inferred: use the alt/ draft.
+- Sheet BLENDEDPARTICLE_HDR (15 rows, new header, all claimed): after the link-breaking kits.
+- 17:00 (22nd): leafeq_per_offset.patch is merged on FullDecomp; B_DATAVALUES_2 is the first real gate run with it: keep its step 7d output in the kit's logs/ (A asks). Sixth column of LEAFEQ.tsv = hex offset of the relocation, __real@ constants only.
+- 17:15 (22nd): 00475026 and 008ae380 (left out of B_TREE_BOUNDS_1) are settled in sheet TREE_BOUNDS_3 (6 rows, claimed): kit B_TREE_BOUNDS_2 = TREE_BOUNDS_3 + the rows of the ERASE_KEY-without-POSTINC scan (sheet ERASEKEY_SCAN, SR30).
+- 17:10 (22nd): 00c73ea0 00c88890 go back into B_OWN_2 as out-of-line user-declared destructors with their real class names on the shared libpk header, no home change (A, 17:07: all three source forms give the same 7 bytes). README says the bytes do not show whether retail declared them.
+- 17:35 (22nd): 00739760 is settled (sheet SET_EWEAPONCLASS, no header edit): goes into B_DELDTOR_2 with 00453e1a. 0045358b is ~set<EWeaponClass>, a 5-byte function no row covers (manifest-gaps.tsv). Later: 004549b2 needs its own name; its ??_G copy in 00739760 differs.
+- 17:35 (22nd), from A: the played link takes only the home's definition of a name that has a home, so a differing copy hurts only where the name has no home (private per object). Such copies are worth repairing too.
+- 17:58 (22nd): B_DSHOW_1 stopped at gate step 6 on 00a3bd00 (its table verdict loses one line). No accept line: B4 tries a smaller edit, else 00a3bd00 and 00caaac0 leave the kit. Cases for the owner: p9_b6/k42/VT_QUESTION.md, p9_b4/VT_QUESTION.md. Later: the five CTextureRenderer tables of 00a3bd00 hold __purecall where retail has CBaseRenderer functions.
+- 18:00 (22nd): B_DSHOW_1 = 23 rows; 00a3bd00 and 00caaac0 are open (with the owner's list of VT_QUESTION.md).
+- 18:02 (22nd): 00c73ea0 00c88890 are out of B_OWN_2 again: their table verdict changes only by the class name (libpk has no type descriptors), which would need an accept line. On the owner's list (p9_b7/VT_QUESTION.md). SALREVERB_1 will meet the same.
+- Low priority: 005cacb9 keeps a 77-byte copy of erase(const key&) (home 005cc31b, 73 bytes).
+- After 0041c4a0 has become pick-any: the 19 rows of PRIMITIVEHANDLE_LOCAL take equal/ (both copies equal the homes).
+- 18:18 (22nd), from A: 00caefb0 is ??1CMediaPosition@@UAE@XZ by its own vendor-proof line (landed as ??1CAudioObjectBase00caefb0): in B_DSHOW_1 if not yet gated, else the next DirectShow kit.
+- 18:25 (22nd): B_DSHOW_1 = 16 rows (with 00caefb0). B_DSHOW_2 (waits for the owner): 00ca7340 00ca73d0 00ca7a20 00caaf90 00cab750 00cabc60 (class-table verdict), 00ca7310 00caa410 (needed by them), 00a3bd00 00caaac0. Five have tables of multiple inheritance, which vtgate2 does not read: change 2 of the owner's question should cover them too (table found by its landed binding, every slot compared).
+- 18:55 (22nd): owner said yes to the class-table changes; patch at A (agents/B/tools/vtcheck). B_DSHOW_2 is a class-model job (tables really wrong): sheet DSHOW_MODEL by SR30 first. B_DELDTOR_1 at A. B_DELDTOR_3 + 009bdc00 009bdc10 009bdc30 009d5d30.
+- 19:05 (22nd): B_OWN_2 at A. B_PRIMHANDLE_1 19 rows; B_PRIMHANDLE_2 22 rows (after PRIMHANDLE_1 and the class-table patch landed; 0064e978 with VT_GONE -> 0041c500); 00c73ea0 00c88890 read OK, free for a later kit; SR29 on VT_CURES (4 rows), SR30 on DSHOW_MODEL.
+- leads from A (Codex returns pass32/pass33 respell/, never landed; a landed caller binds the new name): 00807b70 remove_copy_if<CTargetPoint*...> (compare B_STRONG_30), 00991e10 ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z (sheet LIPSYNC_DELETEDATA); no caller yet: 00c12940 00c133d0 00cd325f (last one is in VECCLEAR_1).
+- 19:15 (22nd): B_SCRIPT_SLOTS_1 = 26 rows, all tables OK under the new check (cures 00cdff50 00d732a0 00e54990 00e57aa0; two header opt-ins claimed); builds after B_VECMEMBERS_1 landed and the check patch is on FullDecomp. B_PRIMHANDLE_2 = 23 rows (+00839940). Open of the 28: 00485d30 and SR29's four.
+- 19:25 (22nd): B_VECCLEAR_1 = 22 rows; out: 00cd325f 00cd3d0b 00cd36df 00cd3dcd 00cbfb7d (cure: _M_insert_overflow of vector<float> / vector<C3DVector> first; Codex pass32/33 respell/ has a unit for 00cd325f). B_TREEITER_1 + 0056a370.
+- 19:30 (22nd): class-table check is on FullDecomp (8d2fcbe635). Free to build: B_DELDTOR_3 (after GEN_HIT_0), B_SCRIPT_SLOTS_1 (after VECMEMBERS_1), B_PRIMHANDLE_2 (after PRIMHANDLE_1). A: 258 landed tables read wrong, list to be asked.
+- 19:45 (22nd): **B_DSHOW_2** (B4, after B_DSHOW_1 landed): sheet DSHOW_MODEL; rows 00caaac0 00ca7a20 00caaf90 00cab750 00cabc60 00caa410 00ca7340 00ca73d0 00ca7310, parents 00ca6370 00ca9690 00a3b970, slot rows 00a3b5f0 00a3bdc0 00ca6080 00ca6620 00ca6a30 00ca7620 00ca77f0 00ca8420 00ca8590 00ca9ec0 00caa290, 00ca4f40 00cabe00. Out: 00a3bd00 (its CUnknown table has no emitter; asked A). Needs from A: 00a3bcd0, vendor_names.patch. Headers claimed.
+- 19:45 (22nd): **B_VTCURES_1** (B7, after B_PRIMHANDLE_1 landed): sheet VT_CURES; 00b012e0 00b1dfd0 004dc737 00afb7c0 00af29c0 00af29d0 00b1db00 00b1ba10 00b1b810 00afe480 007f5070 (00b1ffc0 stays in PRIMHANDLE_1 with the sheet's text). Headers claimed.
+- 19:55 (22nd), A: wrong tables of landed rows wait (the build writes 2,416 of 2,419 from the exe). Best use of B's time: B_DELDTOR_3, B_PRIMHANDLE_1 (real bug), B_VECCLEAR_1, rows in LINK_BREAKING_OPEN. Do not start on LINK_TABLES_OPEN.
+- 20:00 (22nd): A merged vendor_names.patch; 00a3bcd0 landed as ?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ (c731a17288). B_DSHOW_2 waits only for B_DSHOW_1. Tables HEAD has and retail does not: kitplans/PHANTOM_TABLES.tsv (rows stay out; A brings one proposal to the owner if more turn up).
+- 20:05 (22nd): link_first/LINK_OPEN_NOW.tsv (641 names) replaces LINK_BREAKING_OPEN; not to be prepared by hand until A's link agent has closed what the build can close and A splits the rest.
+- 19:25 (22nd), B6: open, taken out of B_DELDTOR_2: 005f9f14 005f9f37 (homes, ~vector and _M_clear of vector<CDefPointer<const CHeroAbilityDef>>) with 005f4b30 005f64dd 0064db2b. The edit that makes the definers' copies equal the homes also changes reached helper copies without an address. Step 5: `005f4b30 no-home (reached) STOP NOADDR: ??$_Construct@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V1@@std@@YAX...`, the same for __uninitialized_copy, __uninitialized_fill_n and _M_insert_overflow of that type (005f64dd too); 0064db2b `NEQ debt changed: ?HasTC@CThing@@...`. Sources and KIT lines: p9_b6/k43/dropped.
+- 20:25 (22nd): sheet B_LEFT92 (SR28): of our 92 unplanned claimed rows 39 are cured, 15 strong copies / shared names, 38 alias rows (home mostly right, callers bind another name); none stands in LINK_OPEN_NOW. New: IS_THING_ALIVE defined strongly in several objects (sheet IS_THING_ALIVE by SR29). 007786f0 runs a shortened copy of 00778610 (real wrong behaviour; cured by B_STRONG_31, so B_STRONG_31 comes right after B_PRIMHANDLE_1). 007a91a0 / 008258d0 have crossed names.
+- B_STLHOMES_1: 004dd7ea is a second caller beside 004da6c8 and 004e1c5c. B_STRONG_31: 005bdec1's own name is not listed for respelling.
+- 20:35 (22nd): A_INFLIGHT.txt = A's new list A_INFLIGHT_NOW (2,669 rows). Released to A: 48 rows (list in the claims file); B_IPTR_1 loses 00c1f540 00c350f0 00c35120 00c35160 00c35170. Asked to keep: 004549b2 00bbcf70 00bfbd80 00cabe00. A row neither in that list nor in LINK_OPEN_NOW may be claimed without asking.
+- 20:40 (22nd): A: 004549b2 00bbcf70 00bfbd80 00cabe00 are B's. Build on HEAD's text: 00bbcf70 (GEN_HAND_1), 00bfbd80 (GEN_GDEL_2: CMovableResource slots 2, 3 declared only, bind 009d50f0 009d5100), 00cabe00 (NE3_NR6_D: calls 00cb12e0 00cb1540 by name).
+- 20:55 (22nd): DirectShow (strmbase, renbase) belongs to B from now on (A). 00ca71e0 00ca7200 ours; 00ca4870 00ca7a10 may be taken on request. CSoundPlayParameters is NE3's entirely.
+- 21:10 (22nd): 00ca7200 landed as Vendor-library row (7ae83602d5). B_DSHOW_2 waits only for B_DSHOW_1. A's queue is empty.
+- 21:20 (22nd): B_STRONG_31 = 18 rows (no header edit), B_STRONG_31B = 18 (OBJECTMAP SUBEVENT INVENTORY_005BF482; opt-in in fable_containers.h claimed), B_STLHOMES_1 = 19.
+- 21:35 (22nd): B_TREE_ERASE_3 shipped (2d148137bf). B_THINGALIVE_1 (sheet IS_THING_ALIVE, 12 rows, header claimed) -> B6 after B_DELDTOR_3. B_DELDTOR_3 = 25 rows. 008258d0: take out of HDR_OVERFLOW_1 / B_SH_DANGERSTATUS. for_GETDEF_CTHINGBASEDEF.txt belongs to that set-aside kit (005b4eba).
+- 21:50 (22nd): TREEITER_1 kit of B4 ships as B_TREEITER_2 (name clash with a landed kit of 12-20). B_VTCURES_1 = 15 rows (+00b05ad0 00b1ffa0 00afe5a0 004de431).
+- 22:00 (22nd): B_THINGALIVE_1 = 10 rows (0040dce0 004cc340 released).
+- 22:10 (22nd): B_STRONG_31B waits for A's NE3_SOUND_PARAMS_1 (00c199a0). B_DELDTOR_2 gate passed, in review.
+- 22:20 (22nd): B_DELDTOR_2 shipped (32b37d634c).
+- 22:35 (22nd): landed B_TREE_ERASE_3, B_DELDTOR_2. B_DSHOW_1 shipped (0ce8e61fec). B_TREEITER_2 in the gate again under its new name.
+- 23:00 (22nd): B_DSHOW_1 landed dde0533cea -> B_DSHOW_2 free.
+- 23:20 (22nd): B_TREEITER_2 regated at 38218663d8, pushed 7d28650ce5, A asked to queue. B_DSHOW_2 = 45 rows (13 funclets, comments only).
+- 23:45 (22nd): B_PRIMHANDLE_1 shipped (afdaa3eda4). B_STRONG_31 = 17 rows (00c5c130 out, waits for a change of respell_batch.py).
+- 00:05 (23rd): A queued B_PRIMHANDLE_1 (69a1ee70a5) behind B_TREEITER_2. SR30 on sheet TOOL_STATIC_SELF (patch for respell_batch.py, A's five conditions).
+- 00:15 (23rd): B_CALLTARGETS_1 and _2 -> B7 (preparing, built after the ordered kits). B_STRONG_31 at the gate, 17 rows.
+- 00:35 (23rd): B_STRONG_31 shipped (45ea6b2f2c).
+- 01:05 (23rd): landed B_PRIMHANDLE_1 (abf9365ace), B_STRONG_31 queued. static_self patch with A (fe5361edb9). 00c5c130 -> B_STRONG_31B after the merge.
+- 01:15 (23rd): landed B_TREEITER_2 (35d9fe750e), B_PRIMHANDLE_1; B_STRONG_31 landing.
+- 01:20 (23rd): static_self merged (c8f1ea0860); 00c5c130 -> B7's next unbuilt kit with room, agree_descriptive + DESCRIPTIVE line gamecoda-sdk.
+- 01:45 (23rd): 00c21f30 (sheet LIBPK_RETURNEVENT) and 00c133d0 to NE3 (NE3_EVENT_SET_1); LIBPK_RETURNEVENT out of B_OWN_3.
+- 02:00 (23rd): B_VECMEMBERS_1 at the gate. B_CALLTARGETS_1 = 23 rows (00a5dee0 released, 00c5c130 in), _2 = 15 (+2). Later unit: 00488b20 -> 0048d5c0, 004a0940 -> 004adcb0 (private callee names, need a port to shared headers).
+- 02:25 (23rd): B_VECMEMBERS_1 in review. B_OWN_3 -> B7 (without LIBPK_RETURNEVENT). Guard form: typedef with an undeclared identifier as array size (B6).
+- 02:35 (23rd): B_VECMEMBERS_1 shipped (62ad350b9f).
+- 03:00 (23rd): A's played link: 67 open names (was 641), list link_first/LINK_STILL_OPEN.tsv; 17 hang on 00c33400 = B_DATAVALUES_2, now B4's first priority. A splits the rest after a new snapshot.
+- 03:30 (23rd): B_OWN_3 (24 rows) claimed with seven headers, after B_PRIMHANDLE_2; left out 008e60d0 008e57d0 (trial kept by B7), 00c5d550 00c5d5b0 (A).
+- 03:45 (23rd): NE3_CREATE_REVERB_1 landed 82f3c351fe (engine/CSalSwReverb.h); A's queue empty. B_DATAVALUES_2 at the gate.
+- 04:00 (23rd): B_DATAVALUES_2 shipped (2472e62d10), front of A's queue.
+- 04:10 (23rd): B_DATAVALUES_2 queued first at A, then NE3_SOUND_PARAMS_1 (00c199a0). B_STRONG_31B free after that; 00c133d0 out if NE3_EVENT_SET_1 is not in.
+- 04:20 (23rd): libpk/CObjectMap.h claimed for B_STRONG_31B; 00c133d0 out of it.
+- 04:30 (23rd): landed B_DATAVALUES_2 (200a29d704). 31B: SObjectKey = LHA::CET (A).
+- 04:40 (23rd): B7 prepares B_REVERB_1 (29 rows, REVERB_DSPMODULE). CSoundEventManager.h claimed for 31B (edit in PASS33 block).
+- 04:55 (23rd): CSoundEventManager.h edit out of 31B (debt), follows with 00c133d0 after NE3_EVENT_SET_1. A's rows near B_REVERB_1: GEN5 00c6ac00 00c73ed0 00c73ee0 00c73f80 00c73fb0 00c888a0 00c888d0 00c888e0 00c88900 00c70040 00c70a60 00c54090 00c540e0-00c547a0; NE3 00c6d350 00c6cac0 00c73e60 00c73e70 00c6ac20 (none in our 29).
+- 05:00 (23rd): NE3_SOUND_PARAMS_1 landed 2272477f7e; B_STRONG_31B free.
+- 05:15 (23rd): reverb names from the SDK (CFloatReverbEngine 00c6afc0 00c6ae90, CFloatReverbDspEngine 00c6a650 00c6a780 00c6a3d0, CReverbDspEngine table 012bf0c8, CFloatReverbParameterTranslator 00c77770) sent to A; land in B_REVERB_1 (B7), may split into _1 and _2.
+- 05:30 (23rd): B_REVERB_1 (26 rows, CReverbDspProcessor unit) then B_REVERB_2 (SDK engine classes, 00c6afc0 00c6ae90 for GEN5). engine/CSalSwReverb.h is GEN5's.
+- 05:40 (23rd): reverb in three kits: _1 = CReverbFns/CReverbFnsSSE tables (14 kernels claimed, 00c74360 00c88a30 00c763d0 00c74450 00c74480; opens ApplyFilterOrder2_quad; asked A for 00c73fb0 00c88a40), _2 = CReverbDspProcessor + 20 callers, _3 = engine classes. _1 comes third in B7's order.
+- 06:30 (23rd): A released 00c73fb0 00c88a40 to B_REVERB_1. No small kit for 00c6afc0/00c6ae90 needed.
+- 07:00 (23rd): B_DELDTOR_3 shipped (d8df6e1631). B_REVERB_1 = 22 rows (+00c763c0, CReverbFnsSSE.h claimed). Later: 00d9f6c0 CTimer strong pair -> B_DELDTOR_4. A_INFLIGHT copy refreshed from A_INFLIGHT_NOW.
+- 07:15 (23rd): 005482d0 out of B_PRIMHANDLE_2 (22 rows). New kit B_MOVIE_1 (005482d0 00548530 00548540 00548520, CMovie.h) for B7. B_REVERB_1 building.
+- 07:25 (23rd): B_THINGALIVE_1 = 20 rows (ten callers with a wrong copy added).
+- 07:45 (23rd): B_DELDTOR_3 landed b0ad245e28. 0067f710 0067f770 0067f7b0 given to GEN5; B_DELDTOR_4 = 00bdf720 00bdfb50 00bfaa80 00bfac70 00bfbc50 00d408b0 + 00d9f6c0 CTimer.
+- 07:55 (23rd): GEN5 drafts for the three hit-location rows in agents/B/handover/gen5_hitlocations; headers Cylinder/Mesh/Sphere released. NOTE: sync_research.py copies only .md/.tsv; when pointing A to drafts, copy the .cpp into handover/ first. Sheets DSHOW_MODEL VT_CURES B_LEFT92 IS_THING_ALIVE TOOL_STATIC_SELF synced (without .cpp).
+- 08:50 (23rd): tool patch funclet_head_object with A; B_REVERB_1 (23 rows) waits for its merge, then B7 builds. B4 order: B_VECCLEAR_1 (24), B_DSHOW_2 (45), B_SALREVERB_1 (12). Later kit: 0047a3ea ??_GCAbilityTrackDef copy (optimize s).
+- 09:20 (23rd): SAL_SYSMIXERCTRL (9) given to GEN5 (GEN_SDK_5). B_REVERB_2 = 33 rows with funclets. EVENT follow-up kit (after NE3_EVENT_SET_1 lands): 00c133d0, five header lines, plus 00c131c0 00c13310 (PlaySoundList) and callers, CObject_00c196a0 -> CNamedEntry.
+- 09:35 (23rd): tool patch merged by A (c33aad944b); B_REVERB_1 may build.
+- 09:50 (23rd): played link at 23 open names. B_LINKREPAIR_1 (12 rows, claimed f79b34cddc) FIRST for B6 after B_ERASEKEY_GUARD; sheets LINKREPAIR_ENGINE (SR29), LINKREPAIR_SOUND (SR30) being made.
+- 10:05 (23rd): B_REVERB_3 = 3A engines / 3B parts, 39+1 more rows claimed. 00c54170 ours; 00c54090 00c54110 are GEN5's: A asked to release them to 3A or respell after it. B_REVERB_1 built (23 rows, 6 moves), pre-check.
+- 10:15 (23rd): A released class CSalSwReverb (9 rows + header engine/CSalSwReverb.h) to B_REVERB_3A; 00c3e640's object must stay equal.
+- 10:25 (23rd): B_DSHOW_2 = 54 rows (34 changed), repair after 5/6b pre-check; B4 order VECCLEAR_1 (gate, 2nd run), SALREVERB_1, DSHOW_2. CSalSwReverb rows claimed (dca273ebc6).
+- 10:45 (23rd): B_REVERB_3 -> 3A (CReverbDspEngine 10 + 4 callers), 3B (float engine unit + parts + new row 00c69840), 3C (CFloatReverbEngine + CSalSwReverb, after SALREVERB_1). 13 headers claimed. OWNER QUESTION open: SDK debug type records as proof for compgen destructors + default constructors (00c69870 00c69880 00c698d0 00c6a280 00c75530); stay {} until answered.
+- 10:55 (23rd): B_REVERB_3A = engines + parts joined (~41 rows, 3-4 sources, ~20 comment-only funclets); 3B = CFloatReverbEngine + CSalSwReverb.
+- 11:15 (23rd): B_LINKREPAIR_1 = sound, 8 rows, sheet READY (CSalHrtf.h claimed); engine half = B_LINKREPAIR_2, sheet being made. filter44 has 2222 records (checked in exe). Later: SUnprovenImpulse52 rows 00c70f80 00c705b0 00c71120 00c70750 -> FirFilter.
+- 11:40 (23rd): B_LINKREPAIR_2 = 16 rows (10 allocator, 5 range compressor, 0090d030), sheet LINKREPAIR_ENGINE READY, 3 headers claimed; fable_containers.h before B_STRONG_31B's edit: one after the other. TotalDecompressTime/Data in 3 PDBs -> same kit (00f39ed0).
+- 11:55 (23rd): A agrees to CMemoryAllocator.h replace (tests of 009a0ae0 009f1f90 0122a9a0 run; no g_AllocatorInfo left). NE3_EVENT_SET_1 queued 22:35.
+- 12:05 (23rd): OWNER ANSWER: "Allow all five" (compgen form for 00c69870 00c69880 00c698d0 00c6a280 00c75530 with SDK debug type records). These five rows only. A writes it into EXTRA_RULES.
+- 12:20 (23rd): B7 writes tool patch leafeq --eh (krw/toolpatch) for funclet rows of unit parents (B_REVERB_3A, _2); I check, then A. Gate order: THINGALIVE_1, VECCLEAR_1, REVERB_1, PRIMHANDLE_2; LINKREPAIR_1 to the front when built.
+- 12:50 (23rd): B_THINGALIVE_1 shipped (c04692b9ee). ERASEKEY_GUARD in gate. LINKREPAIR_1/_2 match, use DATA_ADDEND.
+- 13:10 (23rd): B_THINGALIVE_1 accepted by A, queued. Free small kit B_THINGALIVE_2 (14 called copies: 0047d21c 0047d78b 0062cf90 0064b668 0064d6a8 0064d92a 00659164 0065ac0e 0065b0b4 0065c781 00689df0 00690480 00896a30 007bdd77; same opt-ins), not urgent, unclaimed.
+- 13:30 (23rd): 00b38780 claimed into B_PRIMHANDLE_2 (23 rows). B4 order: SALREVERB_1, VECCLEAR_1 (rebuilt after LNK2005 in 7b), DSHOW_2 (54). B6: LINKREPAIR_1 first in gate queue, then ERASEKEY_GUARD, LINKREPAIR_2. B_THINGALIVE_2: list is from A (homes 0043dbd0 + 007bdd77), check the calls first.
+- 13:45 (23rd): NE3_EVENT_SET_1 landed (205808a6e2). Follow-up rows 00c133d0 00c131c0 00c13310 claimed; B7 may join them to B_STRONG_31B.
+- 14:20 (23rd): B_REVERB_1 shipped (cc6ca98891); it does NOT supply 00c88e60 (library row, link must take it from ReverbFns_SSE.obj). B_LINKREPAIR_1: 00c33770 keeps self InitTimerGlobals; self goes to GEN_SDK_3. 31B = 23 rows with event follow-up, builds after LINKREPAIR_2. B_THINGALIVE_2 = 13 rows (without 007bdd77).
+- 14:35 (23rd): NE2_CLASS_3A withdrawn by A; after REVERB_2/3A/3B no CVtable_012bf050 / CVtable_012BF050 / CDspObject may be left; rest = last small kit. LINKREPAIR_1 keeps old self (Way 1) although A would accept the backward move: step 3b refuses it.
+- 14:45 (23rd): B_REVERB_4 = test-only (13 + 29 tests with CReverbDspProcessor stand-ins), very last for B7, unclaimed.
+- 15:00 (23rd): B_REVERB_1 accepted, queued. A agrees: HOME_CHANGE.tsv (address from to rule) for leafeq --eh, only the five reverb rows. After B_LINKREPAIR_1 lands: release 00c33770 to A (GEN_SDK_3).
+- 15:10 (23rd): B_SALREVERB_1 + 00c6ad70 00c6ad90 00c6abf0 00c540f0 (claimed; 00c540f0 out of 3B) + 00c54090 (one call); 00c6ac00 asked from A (GEN5).
+- 15:40 (23rd): tool patch funclet_eh with A (asks to widen rule 2: parent = kit row with own LEAFEQ line; hits DSHOW_2 13 rows, SALREVERB_1 1). SALREVERB_1 = 19 rows (+01216100).
+- 23:05 UTC: B_THINGALIVE_1 landed (ec5b268c0f), B_REVERB_1 in A gate. A accepts wider rule 2 for leafeq --eh; B7 makes ONE complete patch + list of the 339 rows. After it: replace agents/B/tools/funclet_eh.
+- 23:10 UTC: asked A for LEAFEQ_SITE.tsv (B_DSHOW_2 row 01216c00: old name for two functions 00cb1890 / 00ca7a10). Follow-up DSHOW: 00ca48c0 landed as CScopedSectionLock (also bound as CAutoLock_00ca98e0), vendor proof says ??1CAutoLock.
+- 23:06 UTC: B_REVERB_1 landed (3c6d650f40). A queue empty -> B_LINKREPAIR_1 next, goes straight in.
+- 23:08 UTC: LEAFEQ_SITE.tsv agreed by A (separate part of funclet_eh). B_DSHOW_2 waits for that merge; B_SALREVERB_1 before it.
+- 23:12 UTC: B_ERASEKEY_GUARD shipped to A.
+- 23:08 UTC: B_ERASEKEY_GUARD accepted, A lands it now + GOTCHAS line. B_LINKREPAIR_1 goes in front of everything at A.
+- 23:15 UTC: B_SALREVERB_1 takes class CSalSwReverb from 3B (00c54090 00c54110 00c54780 00c547a0 00c54170 00c54100 00c54190 00c546e0 00c540e0 + 01216100 01216120 + engine/CSalSwReverb.h); 00c6ad70 00c6ad90 stay as at HEAD (table 012b95c4 bound as data only). 3B = CFloatReverbEngine only. If it needs the real CFloatReverbEngine: behind 3A.
+- 23:20 UTC: 3A = 43 rows (renames 00c6a3d0 to Destroy@CFloatReverbDspEngine), 3B = 00c6ae90? 00c6afc0 00c6af50 00c77770 + 3 funclets + call in 00c54170 (private name @FableSub_c54170@4 until then).
+- 23:25 UTC: DECIDED: B_SALREVERB_1 = joint kit by B4 after B_REVERB_3A landed: 15 SALREVERB rows + CSalSwReverb (9 + 2 funclets + header) + former 3B (00c6afc0 00c6ae90 00c6af50 00c77770 + 012166e0 012166ee 01216710). B7 has no 3B any more. B4 next: VECCLEAR_1 gate, REFPAIRS_1, DSHOW_2 after tool merge. Notes $S/p9_b4/k_sa/NOTE.txt, $S/p9_b7/k3b/for_B4/
+- 23:30 UTC: 00c6ac10 00c540e0 00c71740 00c6ac00 00c540f0 (link-breaking plain slots) go early in B_REFPAIRS_1; 00c71730 00c71750 00c71820 00c6abf0 stay for the joint kit.
+- 23:20 UTC: B_LINKREPAIR_1 rebuilt, waits at gate.lock behind B_VECCLEAR_1 (6b); README, tables and four data relocations already checked in the exe by main.
+- 23:30 UTC: B_VECCLEAR_1 shipped (974f685540). Complete funclet_eh patch with A. B_LINKREPAIR_1 2nd gate run (Leaf line fixed). 3A: 00c6ae90 left out completely; 00c6afc0 only the callee name of 00c6a650 changes there, rest B4. B_REFPAIRS_1 = 14 rows, gate after VECCLEAR lands.
+- 23:35 UTC: B_STRONG_31B 23 rows (+012117f8). 3A: 00c6afc0 takes engine/CFloatReverbDspEngine.h with engine and constants member; class name, self, record member 00c77770 stay for B4.
+- 23:40 UTC: B_LINKREPAIR_1 shipped. After landing: release 00c33770 to A (GEN_SDK_3).
+- 23:45 UTC: B_DELDTOR_4 = 20 rows (7 + 13 of B_THINGALIVE_2), claimed; order B6: LINKREPAIR_2, TREE_BOUNDS_1, DELDTOR_4.
+- 23:48 UTC: sheet GETDEF_CTHINGBASEDEF (00659164, home 005b4eba, 00512fe0; five opt-ins, row draft not compiled) must start from the 00659164 of B_DELDTOR_4 -> build after that lands.
+- 23:30 UTC: leafeq --eh merged (8ae2f0d2a2). B_VECCLEAR_1 in A gate, B_LINKREPAIR_1 next. A wants: LINKREPAIR_2, DSHOW_2, reverb kits.
+- 23:38 UTC: B_VECCLEAR_1 (310f74eaf3) and B_LINKREPAIR_1 (59feb0a775) landed. A queue empty after GEN_SDK_5.
+- 23:42 UTC: B_LINKREPAIR_2 built (16 rows), waits at gate.lock behind B_PRIMHANDLE_2; README, headers, tables already checked by main. Follow-up idea: 00a66750 has four names (operator_delete self, ReleaseAllocator, ReleaseAllocator_00a66750, FreeSelf@CMemoryAllocatorVariableSize).
+- 23:55 UTC: B_DSHOW_2 = 55 rows (+00ca7210); 7 thunks (00ca6170 00ca6180 00ca6190 00caa720 00caa730 00caa740 00caa770) become include rows; owner answer 2026-11-08 "Keep, label as library" (EXTRA_RULES 132-134): row, label, readable class text (shared header) must stay; tell A. B_REFPAIRS_1 = 15 rows (+00721240).
+- 00:05 UTC (24th): B_PRIMHANDLE_2 shipped. 00bfb590 -> B_DELDTOR_4 (21 rows). B_REVERB_2 built, pre-checks; B_REVERB_3A text done, builds after _2 landed, 16 homes strong->pick-any (ask A), 00c69840 left out (builder has no new-row path).
+- 00:15 UTC (24th): B_DELDTOR_4 21 rows incl. 00bfb590 (wrong operator delete, FreeVirtual 00bd9b90). Lead for B_CALLTARGETS_2: 009e6530 = CCharString::FastCompare (home right); callers 009e5120 (binds operator<) and 009e6fa0 (binds SymbolString::operator<) to respell. B_TREE_BOUNDS_1 built, 27 rows, 12 moves, pre-checks.
+- 00:20 UTC (24th): B_PRIMHANDLE_2 queued at A (96835ffdec). 3A 16 homes agreed in 3 groups (??_G only where HEAD has a stand-in name, no gthin). 00c69840 evidence -> k3b/NEW_00c69840.md, then to A (GEN lane).
+- 00:30 UTC (24th): A agrees: six pick-any ??_G rows become include rows (3A five, 00c75a00 in REVERB_2 = 34 rows). 00c69840 to A after 3A landed. B_PRIMHANDLE_2 in A gate.
+- 23rd 00:05 UTC: B_LINKREPAIR_2 shipped. When landed: B7 may build B_STRONG_31B (fable_containers.h). B_TREE_BOUNDS_1 last pre-checks.
+- 00:25 UTC (23rd): A container replaced 00:09, landing stopped until owner gives the game again. FullDecomp frozen at 99eedfeed7 (B_PRIMHANDLE_2 landed). B_LINKREPAIR_2 (dc2422be74) and B_REFPAIRS_1 handed over, wait. WIP rescue: sr/backup_wip.py go, commit with every ship.
+- 00:35 UTC (23rd): 009e5120 + 009e6fa0 moved up into B_CALLTARGETS_1 (link takes operator< copy instead of FastCompare). B_TREE_BOUNDS_1: A agreed on 00cd39b1; asked about 009d2ba0 00a2ac30.
+- 00:40 UTC (23rd): A: no hold on B_TREE_BOUNDS_1 three rows. 009e5120/009e6fa0 = B7 next kit (B_CALLTARGETS_1). Research WRONG_BODY given to SR29 (names bound to X with other self + differing definition elsewhere).
+- 00:45 UTC (23rd): B_CALLTARGETS_1 + 009e51c0, 009e5120, 009e6fa0 (drafted in kc1). B_REVERB_2 = 37 rows (+00c77410 00c77430 00c77470 from 3A), steps 4-6b pre-check.
+- 00:55 UTC (23rd): NEW kit B_FASTCOMPARE_1 (B7, folder kfc, 33 rows claimed): sorts of CCharString maps bind operator< at 009e6530 = FastCompare; link sorts by text and searches by FastCompare. Order B7: REVERB_2 gate, CALLTARGETS_1, FASTCOMPARE_1, MOVIE_1.
+- 01:05 UTC (23rd): B_SH_LISTBASE_2 (B6, k53, 23 rows) claimed. Switch "~_List_base declared only, ctor inline" for fable_containers.h -> into B_STRONG_31B (then 004db5bb + 8 callers, 00770d60 00770990). 009e6530 callers 009e65d0 009e66a0 00a6ebb0 00a6eef0 00a74880 00cb9900 00cbaf20 are unreferenced functions, not in the catalog.
+- 01:10 UTC (23rd): A lands LINKREPAIR_2, then CALLTARGETS_1 + FASTCOMPARE_1 as a pair, then REFPAIRS_1. WRONG_BODY gets a reachable column (A).
+- 01:15 UTC (23rd): CHANGED: B_FASTCOMPARE_1 = 36 rows incl. 009e5120 009e51c0 009e6fa0, lands alone (no pair) behind LINKREPAIR_2; B_CALLTARGETS_1 = 23 rows, after it.
+- 01:20 UTC (23rd): B_TREE_BOUNDS_1 28 rows (+0064dd9a, one-line opt-in, from HEAD with VECCLEAR_1). B_SH_LISTBASE_2 28 rows (+0065f1fa 0065f300 00660611 005bb5ae 005f8908).
+- 01:30 UTC (23rd): B_VECCLEAR_3 (B4, k_v3, 20 rows) claimed. B_DSHOW_2 pre-check again (SELF_MULTI_OK added), then gate. Follow-up DSHOW: 00a3b510 copy of ??_GCTextureRenderer calls ~CBaseVideoRenderer.
+- 01:40 UTC (23rd): B_VECCLEAR_3 26 rows. 00a3b510 (one line, virtual ~CTextureRenderer) -> next DSHOW kit.
+- 01:50 UTC (23rd): B_DELDTOR_4 = 19 rows; out, claims kept: 00d408b0 (CPREDICATEBASE_NOVTABLE switch drops the table store in copies of 00cddb10; same fault in landed 00d3e2e0 00db5330 00dc4d70), 00689df0 (needs lmap.py: $name$NNNN goto labels). B_SH_LISTBASE_2: 00456dc0 out -> later with 00456da4 (~COpinionDeedEffectsDef, header opt-in). HDR_FOR_31B.md ready for B7.
+- 00:36 UTC (23rd): user typed in A session "Rebuild, and ask B if it remembers the drive links": links sent to A by direct message. lmap_goto patch in agents/B/tools/lmap_goto. B_SH_LISTBASE_2 = 25 rows; out with claims kept: 00729a00, 004792cf (needs 00479369 0047931e), 00456dc0.
+- 00:45 UTC (23rd): B_VECCLEAR_3 all 26 match; headers CExplosionDef.h CTCHeroMorph.h CSkeletalMorphs.h claimed (opt-ins).
+- 00:50 UTC (23rd): also COpinionDeedReactionDef.h claimed for B_VECCLEAR_3. B_REVERB_2 gate PASS, in review.
+- 00:58 UTC (23rd): B_REVERB_2 shipped. At A: LINKREPAIR_2, (FASTCOMPARE_1), REFPAIRS_1, REVERB_2, DSHOW_2. 3A must fix the 00c75a00 copy of ~CReverbDiffuser (include row).
+- 01:02 UTC (23rd): A has game and debug files (SHA-1 equal), lane rebuilt; census cache fills about 1 h, then landing resumes: LINKREPAIR_2, FASTCOMPARE_1, REFPAIRS_1, REVERB_2.
+- 01:10 UTC (23rd): B_SH_LISTBASE_2 27 rows (+005f8197 00a17570).
+- 01:20 UTC (23rd): FASTCOMPARE_1 built 36/36, pre-checks. Wrong line ??MCCharString -> 009e6530 stays in reloc_bindings (witness 00428494 only defines a copy); follow-up B7: nohome booking or ask A for a no-home line.
+- 01:28 UTC (23rd): B_DSHOW_2 58 rows (+00ca48c0 00ca98e0 01216d00). Next DSHOW kit: 00cb0bc0 -> ?AmGetLastErrorToHResult@@YGJXZ (7 binders, two spellings), 00a3b510.
+- 01:35 UTC (23rd): B_DELDTOR_4 = 14 rows. Later kit LOCALDETAIL_DTOR: 00bdf720 00bdfb50 00bfaa80 00bfac70 00bfbc50, waits for 00bdf6d0 (A, GEN5; asked).
+- 01:42 UTC (23rd): 00bdf6d0 released by A; kit LOCALDETAIL_DTOR = 6 rows + its binders. A has no builders until the owner says go.
+- 01:55 UTC (23rd): B_FASTCOMPARE_1 37 rows (+006fa4e0, its own FindSymbol + LowerBound copy). operator< has 7 copy shapes: A asked for a no-home line in reloc_bindings.
+- 02:05 UTC (23rd): FASTCOMPARE_1: 006fa4e0 keeps a FindSymbol body (identical to home). Follow-up B_FINDSYMBOL_1 (b7): inline member opt-in in engine/CSymbolMap.h, 009e5170 strong->pick-any + 006fa4e0; NOT in STRONG_LIST.
+- 02:20 UTC (23rd): B_TREE_BOUNDS_1 = 26 rows (0064dd9a + 00787f29 out, need a fable_string.h switch: p9_b6/hdr_fable_string.md; collect more needs, one kit FABLE_STRING_HDR). LOCALDETAIL_DTOR 7/7 match. FINDSYMBOL_1 claimed. Coverage count: scratchpad cov.py (566 names have a sheet and no kit; unresearched 0052bb40 0057f5e1 00737cf0 007e9250 009e11a0 00ad5030 00adb670).
+- 02:25 UTC (23rd): WRONG_BODY ranked by kind: a no home row, b PRIVATE_COPIES called by own object, c home row (last). Commit for LK2 (A) before 02:15 UTC real time. LINK_DUPLICATES (26) gets split by A after the snapshot.
+- 02:30 UTC (23rd): "inline only" table DROPPED: retail has operator< at 0042a990 (gap, unreferenced). B_CHARLESS_1 (new row 0042a990 + table line) waits for A answer. Idea for WRONG_BODY/unmatched: other MISSING unreferenced functions may be true homes of bound names too.
+- 02:35 UTC (23rd): B_CHARLESS_1 agreed by A, 0042a990 claimed. After it lands: calltargets over all landed rows that bind ??MCCharString or FastCompare.
+- 02:42 UTC (23rd): A allows DIFFCOPY_REF for 00490be0 00cbfb7d in B_CHARLESS_1 (trial + disassembly in README).
+- 02:50 UTC (23rd): WRONG_BODY: under gen_cut.py no wrong body reached so far (161/164 bound, sample b 0). Class A = later work (link without generated input). LINK_DATA etc unaffected. Sheet to be committed before 02:15 real UTC.
+- 02:55 UTC (23rd): A: no builder on class A before the first start. When LK2 new open list is there (after ~02:15 real UTC), its names come FIRST; until then the open kits.
+- 03:00 UTC (23rd): B_TREE_BOUNDS_1 pre-checks PASS, gate behind FASTCOMPARE_1. hdr_fable_string.md ready (no line shift). k54 = LOCALDETAIL_DTOR.
+- 03:05 UTC (23rd): 00490be0 (drop CCHARSTRING_LESS_INLINE) goes into B_FINDSYMBOL_1, which then lands after B_CHARLESS_1.
+- 03:12 UTC (23rd): WRONG_BODY done + committed. Kit idea B_WRONGTYPE_1 = group 12 (callers with a wrong type in the source): 0062b070 0056cb40 005fb4b0 00725b70 00726be0 0065ee66 00961e80 0096e540 00c49100(?) 00918150. All SR agents idle.
+- 03:20 UTC (23rd): B_FASTCOMPARE_1 shipped. Later: 00cb8960 stand-in LowerBound 00cb9840 / _M_insert_overflow 00cbc850 (own code calls them).
+- 03:25 UTC (23rd): A lands from ~02:40 real UTC. Two tool patches (lmap_goto, number_symbol) come together; then builders merge FullDecomp before the next build. 12 vendor names taken by LK2: no kit.
+- 03:35 UTC (23rd): B_DSHOW_2 60 rows (+00caf820 012172c0), builds. Next DSHOW kit (~20 rows): 00a3b510, 00cb0bc0 + 7 binders, 00caf820 -> CCmdQueue::Run, local lock classes 00caff70 00caf680 00cadd00 00cadc10 00caabe0 00caab30 00ca6a30 00caf890.
+- 03:45 UTC (23rd): sr/kit_overlap.py = rows in more than one open kit; run before every review. TREE_BOUNDS_1 gate PASS but 00cba190 00cba1f0 overlap FASTCOMPARE_1 -> out, 24 rows, rebuild; the two go to B7 with 00cb8960 (B_SCRIPT_SLOTS_1).
+- 03:52 UTC (23rd): 00c33590 00c1c700 released to A (GEN6); offered the other 4 rows of CODA_OUTPUTCONFIG (00c3ea60 00c3ea80 00c59960 00c599c0) too: do not build until A answers.
+- 03:56 UTC (23rd): all six CODA_OUTPUTCONFIG rows are A (GEN6): B_SH_SAL_SYSMIXERCTRL without them.
+- 04:10 UTC (23rd): B_CTIMER_1 (b6, 22 rows claimed; more definers may exist, CLASSIFY.part2 lines 264/521). VECCLEAR_3: 00460ea7 00461009 asked from A (GEN5). DELDTOR_4 13 rows (00d9f6c0 -> CTIMER). TREE_BOUNDS_1 24 rows rebuilding.
+- 04:15 UTC (23rd): B_SCRIPTMAP_1 (b7) 00cb8960 00cba190 00cba1f0 + CEntityScriptBindingBase.h, after FASTCOMPARE_1. B_CALLTARGETS_1 last pre-check.
+- 04:25 UTC (23rd): 00460ea7 00461009 released by A + claimed: B_VECCLEAR_3 31 rows. A lands from 02:10-02:40 real UTC.
+- 04:32 UTC (23rd): B_SCRIPTMAP_1 11 rows (+00cbdef0 00cbdfd0 00cbe010 00cbdf70 00cbdff0 00cbe030 00cbd5d0 00cb8930). B_CALLTARGETS_1 22 rows (00c5c130 out: asm note without asm in the thin row).
+- 04:45 UTC (23rd): owner ruling in A session (2026-12-23): class tables allowed per row where retail surely did it so (ctor/dtor proven in exe, all slots proven); NE4 gate patch first, build nothing before A names the commit. TODO: list our rows. sr/draft_literals.py compares literals draft vs landed.
+- 04:52 UTC (23rd): class table numbers: only A rows 00c1fea0 00c1fef0 (text scan); nothing to do for B.
+- 04:58 UTC (23rd): SR29 follow-up: ten private names of A + 23 unread + 43 uncompared pairs, same sheet WRONG_BODY.
+- 05:12 UTC (23rd): B_TREE_BOUNDS_1 shipped (24 rows): must land BEFORE B_CHARLESS_1; CHARLESS takes its 3 PK_DEBT lines out. B_CTIMER_1 24 rows, sources done.
+- 05:25 UTC (23rd): B_DELDTOR_4 shipped (13 rows). CTIMER_1 27 rows. CALLTARGETS_1 24 rows (+004dce88 007f50b0). Later family ~CLevelScriptBase<T> copies (149 entries raw, same behaviour). T3_PORT_QUEUE debt lines at 009e6530: A removes at booking of CHARLESS_1 (asked).
+- 05:35 UTC (23rd): B_SH_LISTBASE_2 = 24 rows; out 005fbd90 00936c70 00936910 (builder: gained unreferenced ~list copy at a retired binding). B6 writes a respell_batch patch + tests, then a small kit. Builder patches pending: B4 second patch (kit flags, funclet self, offsets), B6 this one.
+- 05:42 UTC (23rd): B_OWN_3 23 rows (+00744fb0, CThingNoiseFilters.h; released 0041c150 0041c700 CGraphicFrame.h CTCCreatureOpinionOfHero.h).
+- Open: names of 0041c150 0041c700 (~CGraphicFrame / ReleaseData, only PDB order; 12+ landed copies).
+- 05:50 UTC (23rd): B_DSHOW_2 gate stopped at 3d: +00cab770 00cac300 claimed (local struct PIN_INFO -> _PinInfo), 62 rows. BUILD NOTE for all: run kit/orphan_check.py before the gate, the pre-check leaves 3d out.
+- 06:00 UTC (23rd): B6 retired_copy patch read + tests pass: allowed for the small kit 005fbd90 00936c70 00936910 (name B_LISTDTOR_3). To A after that gate.
+- 06:15 UTC (23rd): B_DSHOW_2 66 rows. B_OWN_3 25 rows (+0041c150 0041c700 thin on 0041b550). Wrong types for a kit: 00619620 (ECategory), 0048d5c0 (kc2 has it), 00c49100, 00c1f5a0/00c1f5f0 (~CFirst x3). Funclet names in the census can be wrong (first equal bytes).
+- 06:45 UTC (23rd): B_CALLTARGETS_2 (kc2) 19 rows, +00619620 00619890 00619470 (ECategory).
+- 02:30 UTC real time (23rd): B_CALLTARGETS_1 + B_VECCLEAR_3 shipped (8 kits wait at A). B_IPTR_1 17 rows + 5 headers claimed (B7); COpinionDeedReactionDef.h shared with VECCLEAR_3. B_DSHOW_2 rebuilds.
+- 02:20 UTC (23rd), A: landing runs, order LINKREPAIR_2 (in gate) FASTCOMPARE_1 REVERB_2 REFPAIRS_1 TREE_BOUNDS_1 DELDTOR_4 CALLTARGETS_1 VECCLEAR_3. LK2 open list ~05:30 UTC. Later: 00918230 009182d0 00927c00 take the shared ~CAIStateGroup_Gaze class when touched (with 00918f30 00918f70 00918f90).
+- 02:35 UTC (23rd): B_OWN_3 now 18 rows; REPEATEDMESH part out (00b31fe0 00b32f70 00b991d0 00b9ab30 00bf9bc0 00bf9cc0 00bfaba0 + 4 headers, match): homes 0041be50 005bb9e4 0041c4a0 (CEnginePrimitiveHandle ctor/dtor) are strong; needs pick-any homes -> kit B_REPMESH_1. B7 has a strong-home pre-check.
+- 02:45 UTC (23rd): B_REPMESH_1 moves from B7 to B6 as B_PRIMHOMES_1: homes 0041be50 005bb9e4 0041c4a0 + B_LOCALDETAIL_DTOR (7) + REPEATEDMESH (7, B7 drafts) in one kit, after B_SH_LISTBASE_2.
+- 02:40 UTC real (23rd): LANDED LINKREPAIR_2 FASTCOMPARE_1 REVERB_2. B_CTIMER_1 shipped. B7 order: OWN_3 gate, REVERB_3A, STRONG_31B, MOVIE_1, IPTR_1; CHARLESS_1 after TREE_BOUNDS_1.
+- 02:45 UTC real (23rd): B_SH_LISTBASE_2 28 rows (+0121a6ac). After IPTR_1: B_FILLN_1 (29 rows) and B_MORPHSORT_1 (SORT_MORPHENTRY 9 rows + CTCHeroMorph.h; both need VECCLEAR_3 landed for 00479875 / the header). 0046324a stays with VECCLEAR_3.
+- 02:52 UTC real (23rd): B_PRIMHOMES_1 18 rows (+005bb32e): 005bb9e4/005bb32e = __default_constructed(_aux)<CEnginePrimitiveHandle>, not ctors. B_SH_LISTBASE_2 26 rows; LATER kit: 0090b7d0 0090aa40 + 0090b160 (~list<LSocket*>). Container restart 02:36, all resumed.
+- 02:58 UTC real (23rd): B_MORPHSORT_1 10 rows (+0081d620). B_OWN_3 in gate since 02:50, REVERB_3A builds.
+- 03:05 UTC real (23rd): B_OWN_3 shipped (7 wait). B_FILLN_1 30 rows (+00656a40 0049d380, 0085e570 open: register order). Later: 00485a46 private pair name (binds 004853bd).
+- 03:05 UTC real (23rd): A sent B_OWN_3 back: rebuild 14 rows as B_OWN_3_2 (without 0041c150 0041c700 00471c79 00471c9a); B_OWN_4 = those four + 0041ac20 009fe780 009ff220 00a69f70 00b2d330 00682810 00684610 (claimed).
+- 03:15 UTC real (23rd): B_DSHOW_2 67 rows (+00a3b510). outdiff check: 12 prepared kits clean; SCRIPT_SLOTS_1 (00e57a80) and STLHOMES_1 (0043027a 004da6c8 00655a2e) have differing copies. B_CHARLESS_1 waits for A: 32 unreferenced differing copies of operator<.
+- 03:10 UTC real (23rd): A ACCEPTED the unreferenced copies for new row 0042a990 (B_CHARLESS_1), 4 conditions (sizes+identical to HEAD, catalog positions, sheet of the 33 rows COPIES_TO_CURE.tsv, later kit cures a copy it refers to). NEW pick-any rows are not under the scope limit.
+- 03:15 UTC (23rd): new sheet CHARLESS_COPIES (33 rows to cure later; 7 cheap, 26 need the string header port).
+- 03:25 UTC (23rd): B_OWN_4 10 rows (+0041c090, CGraphicFrame.h). Open: 00471c79 _M_create_node (copies 00682810 00684610 expand the ctor, 60 v 33 bytes). REVERB_3A second pre-check stopped at a strong-definition line.
+- 03:22 UTC (23rd): A accepted strongdef_chain; one commit with number_symbol, lmap_goto, --eh addend follows after a gate run. Then: B_REVERB_3A real gate (B7), 00689df0 (B6, goto labels).
+- 03:35 UTC (23rd): B_SH_LISTBASE_2 shipped, 23 rows (7 wait). Left there: 009c6730 009c67d0 009c6de0 (CActiveFile lists, 009c53a0), 0090b7d0 0090aa40 0090b160, 00729a00, 004792cf 00479369 0047931e, 00456dc0 00456da4, trees 004dd32b 004dd42f 004dd470 004e6df5.
+- 03:45 UTC (23rd): B_PRIMHOMES_1 waits (48 rows with differing ~CEnginePrimitiveHandle). First B_PRIMHANDLE_3 (22 rows) and _4 (17 rows), B6, claimed. B7 adds the handle switches in B_MOVIE_1 (005482d0 00548530 00548540) and B_VTCURES_1 (004dc737 00afb7c0 00b012e0 00b1dfd0); A asked for 00b3acd0 00bae160 (GEN5). B7 order: OWN_3_2, 31B, MOVIE_1, VTCURES_1, IPTR_1 ...
+- 03:24 UTC real (23rd): A queued B_SH_LISTBASE_2 after CTIMER_1; the three builder patches go in right after the gate patches -> then builders merge FullDecomp and drop their private builder copies.
+- 03:32 UTC (23rd): A commit a8c4a42978 on FullDecomp: number_symbol, lmap_goto, --eh addend, strongdef_chain, three builder patches. B_REVERB_3A free for real pre-check + gate. 00e54310 claimed for B_SCRIPT_SLOTS_1. 00689df0 (goto) possible now for B6.
+- 03:36 UTC (23rd): A released 00b3acd0 00bae160 -> B_PRIMHANDLE_4 (19 rows), claimed.
+- 03:42 UTC (23rd): B_DSHOW_2 shipped, 67 rows (8 wait). B4 next: B_VECCOPY_1 (_M_allocate_and_copy homes), B_SALREVERB_1 after 3A lands, B_DSHOW_3 after DSHOW_2 lands.
+- 03:48 UTC (23rd): B_OWN_3_2 shipped, 14 rows (9 wait). B_STLHOMES_1 12 rows, open: 0043027a 00655a2e 004da6c8 (differing copies) + 004dd7ea 004e1c5c 00818ca0. B_SCRIPT_SLOTS_1 27 rows.
+- 03:37 UTC real (23rd): A queued B_DSHOW_2 (library thunks accepted). REFPAIRS_1 expected through ~04:10 UTC, then TREE_BOUNDS_1.
+- 03:45 UTC (23rd): B_RESIZE_1 (B7) 14 rows + 2 headers claimed; B_RESIZE_2 = HDR_VECRESIZE later; 00af59a0 port later.
+- 04:05 UTC (23rd): REVERB_3A stopped at 7b (tool, one-step chain in onetu/lnk_gained) -> agents/B/tools/lnk_chain with A. PRIMHANDLE_3 stopped at 3b (identity lines in RENAME lists), cured, second gate allowed; PRIMHANDLE_4 behind it; STRONG_31B too.
+- 03:58 UTC real (23rd): lnk_chain is in (22be66bc73): B_REVERB_3A gate again.
+- 04:03 UTC real (23rd): identity_lines merged on FullDecomp; no hand step any more.
+- 04:12 UTC real (23rd): B_PRIMHANDLE_3 shipped 22 rows (10 wait). B_PRIMHOMES_1 19 rows (+00bfaae0). B_RESIZE_2 22 rows + CMapInfo.h claimed; out: 0050f910 00515250 00519cd0 00506940 0051a350 (~CMapInfo identity only probable, owner condition 4). Asked A for 00476212 (NE3).
+- 04:07 UTC real (23rd): A released 00476212 -> B_RESIZE_2 (23 rows). REFPAIRS_1 at gate step 4 since 04:04, queue moves again.
+- 04:15 UTC (23rd): B_VECGROW_1 19 rows (0046916b 00469012 00469149 out: middle edit of fable_containers.h) and B_VECCOPY_1 12 rows (after VECCLEAR_3) claimed. OPEN vector homes: differing copy outside 0066c3f0 00673f90 006f25a0 0088cc20 004adb50 0070b240 0086cc50 00a82380 00a82480 0086e5c0; gain a strong ctor 00477169 009e1750; caller to respell 0043212b 00f261a0 00f27440 00f26150 00f26ae0; 00471b73 needs 00471be9 00471c19 00471c40 00471c79.
+- 04:20 UTC (23rd): B_REVERB_3A shipped 72 rows (11 wait). After it lands: 00c69840 evidence to A.
+- 04:35 UTC (23rd): B_TREE_DTOR_1 (b6 k59, 28 rows + 3 headers) claimed; 00471c79 00471c9a move from B_OWN_4 (now 8 rows) to it. Default ctors 00456d69 004e0a05 must stay WRITTEN OUT (owner rule covers implicit dtors and copy ctors, default ctors only for the five reverb rows). Constructor flags: scratch m2.py on meth.py.
+- 04:16 UTC (23rd): A accepted and queued REVERB_3A and PRIMHANDLE_3 (after GEN_OPEN_1), no open point.
+- 04:40 UTC (23rd): B_TREE_DTOR_1 = 17 rows. NEW later kit B_OPINION_1 (B6): 00456d69 00456dc0 00456da4 004792cf 00479369 0047931e 00450d90 00450855 00479359 00479449 00471c40 + 00471c79 00471c9a + cure 00682810 00684610 (claimed); class COpinionTransientOffset stands in CTCCreatureOpinionOfHero.h (92 includers); then 00471c19 00471be9 00471b73 (B4 list).
+- 04:27 UTC (23rd): REFPAIRS_1 LANDED (6f23dbd018). TREE_BOUNDS_1 next at A. k59 needs no HOME_CHANGE line.
+- 04:31 UTC (23rd): TREE_BOUNDS_1 LANDED (bf7b66368b) -> B_CHARLESS_1 to the front for B7. A: ~9 min per kit now.
+- 04:45 UTC (23rd): B_VECGROW_1 28 rows; B_REVERB_4 tests (13 + 42 rows of 3A) claimed, last. B_CHARLESS_1 next after STRONG_31B.
+- 04:47 UTC (23rd): 00c75e90 00c89b60 still stand as A claimed (round 9 NF99P2, old); ASK A with the next message, needed only for B_REVERB_4 (last).
+- 04:38 UTC (23rd): DELDTOR_4 LANDED (1bb7786ef7). Item tables: 00c1f640 00c1f720 00c20230 (ours) only after A ITEM_TABLE_1 lands, class CSingleItemTable from libpk/CItem.h; 00c1f540 A; asked A: 00c35170 00c350f0 00c35120 00c35160, and 00c75e90 00c89b60. 00c1e780 00c1e7d0 (SOUNDPARAMS_GET) ours.
+- 04:40 UTC (23rd): 00c75e90 00c89b60 claimed for B_REVERB_4. 00c35170 00c350f0 00c35120 00c35160 offered to NE4: DO NOT START until A answers.
+- 04:42 UTC (23rd): CALLTARGETS_1 LANDED (3c96843455). 00c35170 00c350f0 00c35120 00c35160 = A (ITEM_TABLE_1). For 00c1f640 00c1f720 00c20230 later bind U spellings: ??1CItem ??1CItemTable ??1CSingleItemTable ??1CHashedItem ??1CKeyedItem @@UAE@XZ, ??0CSingleItemTable@@QAE@XZ.
+- 04:50 UTC (23rd): PRIMHANDLE_4 = 17 rows (006414a0 00641c30 out -> thin form Option S, to PRIMHOMES_1). B_OPINION_1: asked A about 00684610 (differing copies of 00479449 00479359 00471c79); until answered these + 00479369 0047931e 00471c40 out.
+- 04:53 UTC (23rd): VECCLEAR_3 (b0031c3357) and CTIMER_1 (a0511e43b0) LANDED; SH_LISTBASE_2 in A gate. 00684610: A says no exception needed: optimize state at END of file, else DIFFCOPY_REF.tsv lines (see his 3 conditions); told B6.
+- 04:58 UTC (23rd): VECGROW_1 built (28/28, 31 moves, 15 x /Gr; homes strong->any 0040e9a0 00526fe0 00527bb0), pre-checks -> gate. Review: review_toolset_cat.py.
+- 05:03 UTC (23rd): STRONG_31B = 20 rows (00c2e8d0 00c2e960 00c2ecd0 out: 01213c2c 01213c3e name ??1CString, retail 00c2eba0; SR30 looks for the class, sheet BANKPROC_LOCAL). B_CHARLESS_1 first, then 31B.
+- 05:08 UTC (23rd): PRIMHANDLE_4 second gate (4 _$E SELF_MULTI_OK lines allowed). k59 B_TREE_DTOR_1 = 19 rows (+006414a0 00641c30 thin form). k60 B_OPINION_1 = 14 rows, 00684610 by CPCALL_2 wording: POINT A TO the include closure (header edited, opt-in off, object identical).
+- 05:10 UTC (23rd): SH_LISTBASE_2 LANDED (fa3d31393a). Waiting at A: DSHOW_2 OWN_3_2 PRIMHANDLE_3 REVERB_3A.
+- 05:18 UTC (23rd): NEW kit B_SUBEVENT_1 (B7, 9 rows, sheet BANKPROC_LOCAL, descriptive class CSubEventName, dtor WRITTEN OUT empty in class), after 31B, before IPTR_1.
+- 05:25 UTC (23rd): PRIMHANDLE_4 shipped 17 rows.
+- 05:30 UTC (23rd): B_SUBEVENT_1 headers claimed (libpk/CSubEventName.h new, engine/CString.h, libpk/CBankProcessor.h). FOLLOW-UP: m_option76 -> m_bAllowSubEventDecoding in 00c17640 00c16d90 00c17400 00c16f00, local models 00c2e0c0 00c2e140.
+- 05:32 UTC (23rd): DSHOW_2 LANDED (f58d920151) -> B4 B_DSHOW_3 free. Waiting at A: OWN_3_2 PRIMHANDLE_3 REVERB_3A PRIMHANDLE_4.
+- 05:36 UTC (23rd): k59 B_TREE_DTOR_1 building (19 rows, no tool patch needed); k60 B_OPINION_1 written, builds after it.
+- 05:55 UTC (23rd): CHARLESS_1 (1 row) and VECGROW_1 (28 rows) shipped. B_VECCOPY_1 15 rows (+0046916b 00469012 00469149).
+- 06:05 UTC (23rd): REVERB_3A LANDED (94dd4f1be4) -> B4 B_SALREVERB_1 free, B7 3B/4 free, send 00c69840 evidence to A. respell_retired_wide patch sent to A; k59 waits for it.
+- 06:07 UTC (23rd): OWN_3_2 LANDED (c8db65f8de) -> B_OWN_4 (8 rows) free.
+- 06:12 UTC (23rd): CHARLESS_1 and VECGROW_1 queued at A. SR29 writes orphan_check op_rx patch (sr/orphan_op/). Hand-staged rows: HDR_AS_HEAD.txt lines (told all).
+- 06:20 UTC (23rd): CORRECTION: 3B is NOT B7; it is part of B4 B_SALREVERB_1, with new row 00c69840 (A asked). B_REVERB_4 after it.
+- 06:25 UTC (23rd): PRIMHANDLE_3 LANDED (f83b236a80); retired_wide merged (920e11319f) -> k59 builds. 00c69840 = ours, in B_SALREVERB_1 (compare copies in 00c6a650 00c6afc0). Owner allowed A compgen dtors 00c202f0 00c1fea0 00c1fef0 00c1f540 (A rows only).
+- 06:35 UTC (23rd): B_SALREVERB_1 + 00c53d50 00c53e40 claimed + 6 headers; 00c54510 asked from A (old NF99P2 claim); header patch to main before build.
+- 06:38 UTC (23rd): B_SALREVERB_1 builds AFTER A GEN_CODA_1 landed (same header CSalPlatform.h).
+- 06:42 UTC (23rd): 00c54510 claimed; whole NF99P2 claim (29 reverb rows) released by A. GEN_CODA_1 in A gate, then PRIMHANDLE_4 CHARLESS_1 VECGROW_1.
+- 06:50 UTC (23rd): VECCOPY_1 pre-check passed -> gate. B_SALREVERB_1 headers reviewed OK, + 00c6adb0 00c6b050 00c53400 00c6ac30 claimed; 00c6ac20 asked from A (NE3).
+- 06:58 UTC (23rd): B_OPINION_1 shipped 14 rows.
+- 07:02 UTC (23rd): B_DSHOW_3 40 rows + CCmdQueue.h claimed. GEN_CODA_1 LANDED (5f46dd2e79) -> B_SALREVERB_1 may build (00c6ac20 still open at A).
+- 07:08 UTC (23rd): B_VECCOPY_1 shipped 15 rows. At A: PRIMHANDLE_4 CHARLESS_1 VECGROW_1 OPINION_1 VECCOPY_1.
+- 07:12 UTC (23rd): 00c6ac20 claimed, ~CSalReverb must be WRITTEN OUT in class. B_SALREVERB_1 complete.
+- 07:15 UTC (23rd): B_OPINION_1 HELD by A: A asks the OWNER about 00684610 (homes 00471c79 00479359 strong->any with differing copies). If no: 00479449 00479359 00471c79 00479369 0047931e 00471c40 out. PRIMHANDLE_4: _$E reloc_bindings lines removed by A, regate; B6 writes builder patch. VECCOPY_1 queued.
+- 07:28 UTC (23rd): respell_perfile_names patch sent to A. Tool tests: scratch clone scratchpad/tooltest_clone (sparse), fetch + checkout --detach there.
+- 07:35 UTC (23rd): OWNER: "Allow unused copies" (EXTRA_RULES, rule 3). B_OPINION_1 queued unchanged. Held-back homes with only unused copies can come back (see BUILD_NOTES).
+- 07:50 UTC (23rd): orphan_candidates patch (SR29) sent to A.
+- 07:58 UTC (23rd): STRONG_31B in gate; 00c196a0 has local CItemDispatcher + CNamedSet beside shared headers (README says so), cured in B_SUBEVENT_1 (row + CNAMEDSET_FINDBYHASH claimed). TELL A at hand-over; if A refuses: rebuild (way B).
+- 08:00 UTC (23rd): per-file names patch merged (bead471345).
+- 08:02 UTC (23rd): CHARLESS_1 LANDED (397f976288) -> B_FINDSYMBOL_1 free (B7). A not answered yet on the two USED copies.
+- 08:04 UTC (23rd): PRIMHANDLE_4 LANDED (2373f487a3). At A: VECGROW_1 OPINION_1 VECCOPY_1.
+- 08:10 UTC (23rd): B_TREE_DTOR_1 = 21 rows (+0049d150 strong->any, 004bbf00).
+- 08:15 UTC (23rd): LK2 second link check (snapshot d9be0fb1ba): 0 OPEN NAMES; all 1,251 WRONG_BODY call places right; exe link running at A. Orphan patch: A tests with a gate. Used copies wait for the owner always. B_FINDSYMBOL_1 soon.
+- 08:20 UTC (23rd): B_SALREVERB_1 40 rows BUILDING. Review: review_toolset_cat.py (/EHsc on 00c54780 00c53400).
+- 08:28 UTC (23rd): B_MOVIE_1 + 00548550. B_FINDSYMBOL_1 + 00cbfb7d + fable_map.h opt-in: cures BOTH used operator< copies; 4 used _M_find copies in 00cbfb7d open (homes 00cd2b86 0042b467 007acc90 009ab5d0). STRONG_31B in gate step 5.
+- 23rd, later: split. B_FINDSYMBOL_1 = 3 rows (00490be0 006fa4e0 009e5170), building. B_CUTSCENECOPY_1 = 00cbfb7d + fable_map.h opt-in, NOT BUILT: waits for A (rule scope: own names only, or all used differing copies in an edited row; 45 old ones there). Order B7: FINDSYMBOL_1, MOVIE_1, SUBEVENT_1 (after 31B lands), VTCURES_1.
+- Clock note: the entries above marked 07:50 to 08:28 UTC (23rd) were really written 05:50 to 06:01 UTC.
+- 06:03 UTC (23rd): A answered (a): B_CUTSCENECOPY_1 free to build (README: used differing copies before/after by name). Rows on the link list come first.
+- 06:12 UTC (23rd): B_CUTSCENECOPY_1 = 5 rows (00cbfb7d 00603000 0064a639 00595cc1 009c46b0). Left: 009c47a0 00501450 (insert_unique, no form); 0041e6d3 (_M_find, one line) -> B6.
+- 06:15 UTC (23rd): VECGROW_1 LANDED (54d36515ba), 14 today. At A: OPINION_1 VECCOPY_1.
+- 06:07 UTC (23rd): A confirms: FINDSYMBOL_1 and CUTSCENECOPY_1 do not wait. (the last three times above are about 8 min fast)
+- 06:09 UTC (23rd): orphan patch MERGED (037ed3b6db), gate trial on OPINION_1 passed. NUMBER_SYMBOL class-table lines (ee50cccc1b). GEN_OPEN_1 landed.
+- 06:15 UTC (23rd): B_TREE_DTOR_1 (21 rows) queued for the gate, built at 144bcd3346. Gate line: STRONG_31B, then TREE_DTOR_1. 0041e6d3: MFIND_DECL not clean there (second _M_find, 35667 vs 35651), lead kept by B6; stays a used copy named in B_FINDSYMBOL_1.
+- 06:15 UTC (23rd): STRONG_31B PASSED (06:09:46) but NOT SHIPPED: A 22db5046ea moved CSoundEventManager.h; B7 rebases + regates after TREE_DTOR_1. My review otherwise clean (0 BAD, grades ok); on return: file check, orphan result, ship, point A to local classes in 00c196a0. A asked to leave that header alone. B6 checks ctor copy in kvt/p/004dc737.cpp. FINDSYMBOL_1 pre-check passed.
+- 06:16 UTC (23rd): A agrees: CSoundEventManager.h stays untouched until STRONG_31B lands; A compares its kits headers with our claims from now on. Next at A: VECCOPY_1 (gate), OPINION_1, ITEM_TABLE_1.
+- 06:20 UTC (23rd): B_DSHOW_3 = 47 rows, headers CBaseList CBaseVideoRenderer CBasePin claimed; 00cb0f10 is A (NE3), keeps a made-up binding to 00cb1380: tell A at hand-over. 00cadd00 wrong data cured (_TIME_FORMAT_MEDIA_TIME 012aa3f4).
+- 06:28 UTC (23rd): VECCOPY_1 LANDED (12e04a7d4b), 15 today. B_TREE_DTOR_1 SHIPPED (b00a2cd1ba). At A: OPINION_1 (gate), TREE_DTOR_1, ITEM_TABLE_1 (A). A ship.sh stops on our claimed rows: append done lines for landed kits (TODO), propose newest-line rule (sent).
+- 06:20 UTC (23rd): claims of landed kits closed (1,135 rows, 27 headers); A ship.sh reads newest lines (claims_of.py). At A only OPINION_1 and TREE_DTOR_1.
+- 06:28 UTC (23rd): B_SALREVERB_1 built (41 rows), WAITS for A on vtgate2 table 012b95c4 (HEAD binds it as data name CSimpleMemoryPool_vtbl; way 1 tool patch, way 2 VT_ACCEPT).
+- 06:30 UTC (23rd): TREE_DTOR_1 QUEUED at A. Later (after the link work): 0090aa40 takes stlport/fable_containers.h instead of its local list model. Thin ??_G condition now in EXTRA_RULES after "Not yet approved: gthin" (row only includes the row whose object stores the table).
+- 06:20 UTC (23rd): ITEM_TABLE_1 queued behind TREE_DTOR_1; then 00c1f640 00c1f720 00c20230 free (FABLE_RETAIL_CITEM_TABLES, names in its README 'Names for account B'). Builder: funclet self lines automatic now.
+- 06:21 UTC (23rd): OPINION_1 LANDED (fc0e0f684e), 16 today. At A: TREE_DTOR_1, then A ITEM_TABLE_1 (NE3_ITEM_TABLE_1, queued as 59d4f0d49b, not landed yet).
+- 06:21 UTC (23rd): A agrees: VT_ACCEPT record for 012b95c4 in B_SALREVERB_1 + data name replaced (reloc_bindings, data_vas). Then gate after STRONG_31B.
+- 06:27 UTC (23rd): SALREVERB_1 record done, pre-gate checks run. LATER (new rows, not in the list): ??0CSalReverb 0x00C6ABE0, ??0CCodaObjectBase 0x00C3C890, no caller (default ctors made by cl: written out, else owner question). At hand-over tell A: data_vas via fin.sh.
+- 06:30 UTC (23rd): TREE_DTOR_1 LANDED (7ac992eb73), 17 today; NE3_ITEM_TABLE_1 landed (3b2748c4d1) -> 00c1f640 00c1f720 00c20230 FREE (B7, small kit B_ITEMTABLE_1). A queue EMPTY: ship fast.
+- 06:35 UTC (23rd): B_STRONG_31B SHIPPED. Gate: FINDSYMBOL_1 now, SALREVERB_1 next. B_ITEMTABLES_1 (00c1f640 strong->any, 00c1f720 CKeyedItem ctor, 00c20230).
+- 06:37 UTC (23rd): B6 next: B_MAPOUT_1 (18 rows, CPersistTraits.h; 004618c9 left out, new unused differing operator++ copy, asked A) -> B_LISTNAMES_1 (11 rows, 4 headers, after STRONG_31B lands). 0064dd9a: used copies 12->1 but one NEW (pair ctor 0065470c 42 vs 41) = owner question, at A. ~CLevelScriptBase 137 rows later. 009c53a0 family blocked.
+- 06:40 UTC (23rd): B_FINDSYMBOL_1 SHIPPED; STRONG_31B queued at A (condition: B_SUBEVENT_1 next kit of B7). 004618c9 allowed as pick-any debt if the home links first. First whole link: 12 min, 0 unresolved, 2 doubles from 0x0083EBD0 (std::basic_string copy ctor/dtor beside msvcprt.lib; row is OURS, LK2 repairs build copies -> row cure as a follow-up).
+- 06:40 UTC (23rd): B_MOVIE_1 back to 4 rows (00548550 booked; follows in B_ITEMTABLES_1 after MOVIE_1, or after PRIMHOMES_1). B7 order: SUBEVENT_1 (after 31B lands), CUTSCENECOPY_1, ITEMTABLES_1, VTCURES_1.
+- 06:40 UTC (23rd): B_MAPOUT_1 header approved, 18 rows (004618c9 out: builder wants an identical landed emitter; k61/gf/later). LATER: header comment of 006da040 says 102 bytes, real 62.
+- 06:40 UTC (23rd): FINDSYMBOL_1 queued behind STRONG_31B (in A gate). 0083ebd0: LK2 will send its change + addresses (MSVCP71 exports basic_string copy ctor/dtor) -> row cure.
+- 06:42 UTC (23rd): SALREVERB_1 IN GATE since 06:41 (59f1af8b3e); DSHOW_3 building (28 rows + 19 funclets).
+- 06:52 UTC (23rd): OWNER asked about the ORIGINAL link-breaking lists (832+347+586 = 1,621; 880 done, 741 open, sr/ORIG_OPEN). From now on: after the kits already built or ready, ALL new kits come from ORIG_OPEN. SR24/SR28/SR30 plan PART1/2/3. SHIPPED: SALREVERB_1, MOVIE_1. LISTNAMES_1 12 rows (+00456da4).
+- 06:54 UTC (23rd): MAPOUT_1 SHIPPED. FIRST EXE linked 06:46 (17,608,704 bytes). FAULT: 0083ebd0 calls MSVCP71 reserve -> B_LHNET_1 (B6, FIRST). B7 order by names closed: FILLN_1 10, RESIZE_2 7, STRONG_35 7, RESIZE_1 4, then 2s; IPTR_1 1; OWN_4 / SCRIPT_SLOTS_1 last.
+- 06:57 UTC (23rd): CORRECTION A: 0083ebd0 NOT urgent and no fault of the row (A's link tool cut the row's own copy of reserve). B_LHNET_1 stays (0083ebd0 is on S347), after LISTNAMES_1. A holds 9 of the 586 (see ORIG_OPEN/BRIEF.md). Order inside lists: strong doubles + undefined first, wrong bodies, spellings last.
+- 06:56 UTC (23rd): B4 next = B_VECHOME_1 (13 homes of ORIG_OPEN, ~35 rows, no header edit; /Gr on 4 rows needs evidence). 0049c370 stays with B7 (CALLTARGETS_2).
+- 07:00 UTC (23rd): STRONG_31B LANDED (dd8c46031a), 18 today -> LISTNAMES_1 (B6) may build; SUBEVENT_1 building. FILLN_1 +7 rows (14 names).
+- 07:02 UTC (23rd): VTCURES_1 SHIPPED (11 rows). wt_coord updated to 2966f13a88.
+- 07:03 UTC (23rd): VECHOME_1: 21 rows /Gr with evidence, +00a737b0, 3 headers claimed.
+- 07:04 UTC (23rd): A queue: FINDSYMBOL_1 (gate) SALREVERB_1 MOVIE_1 VTCURES_1 MAPOUT_1. Asked A for uses + proven targets of the 741 (state/ORIG_OPEN_2026-12-23.tsv).
+- 07:10 UTC (23rd): DSHOW_3 SHIPPED (47 rows). VECHOME_1 headers approved, builds next (B4). RESIZE_2 +00abd280, C3DTriangle2.h.
+- 07:11 UTC (23rd): LHNET_1 = 13 rows, 0 used differing copies left, NO owner question; headers approved+claimed; builds after LISTNAMES_1. LHNET_2 planned (005672d0 00568440 007748e0 0083f870 0083fb20 008405f0).
+- 07:12 UTC (23rd): FINDSYMBOL_1 LANDED (626642fa9c), 19 today. A's facts table for the 741: ORIG_OPEN/FACTS.tsv, FACTPRIO.tsv. Researchers' kits ready so far: O2_1 (12 names, 31 rows), K3_1 ATEXIT, K3_2.
+- 07:12 UTC (23rd): DSHOW_3 queued at A (last of five behind SALREVERB_1). LATER, no hurry: shared header for CRendererPosPassThru (>=10 rows with a local model, ctlutil.h names; idea from A).
+- 07:20 UTC (23rd): K1_1 -> B4 as B_CALLERNAMES_1 (29 rows, 19 names) after VECHOME_1; O2_1 -> B6 as B_TARGETING_1 (31 rows, 12 names) after LHNET_1, before PRIMHOMES_1. K1_2 (37 rows claimed), K3_2 next in line.
+- 07:21 UTC (23rd): LISTNAMES_1 second build (00787f29). LHNET_1 patch 1 changed (char_traits copy __fastcall): approved with evidence. SR29 -> PART4.tsv (B6's PORTS list, priority 2).
+- 07:22 UTC (23rd): SUBEVENT_1 third build (header patch rewritten, +01212100). CALLTARGETS_2 +10 rows, 2 headers.
+- 07:28 UTC (23rd): LANDED SALREVERB_1 MOVIE_1 VTCURES_1 MAPOUT_1 DSHOW_3 (24 today); nothing of ours at A. New gate step 4d row data (merge before gate); 17 rows held by A/NE4 (ORIG_OPEN/A_NE4.txt). PRIMHOMES_1 + VTCURES_2 + ITEMTABLES_1 free.
+- 07:29 UTC (23rd): VECHOME_1 now 35 rows (29 /Gr), ready to build.
+- 07:32 UTC (23rd): O2_2 (31 rows, 14 names) + O2_3 (43 rows, 14 names) claimed, no builder yet; SR28 makes them builder-ready (tests, copies, HAND lines). CPU full: builder first, mass checks niced.
+- 07:37 UTC (23rd): LISTNAMES_1 built; SUBEVENT_1 building. STLHOMES_1 +007a16f0 008023a0, 2 headers, runs alone.
+- 07:44 UTC (23rd): TARGETING_1 (k66) headers approved, +2 names; CTCTargetingPlayer.h shared with STLHOMES_1 (TARGETING_1 first, B7 rebases). B7's kan (SH_ANIMEVENTS) dropped. LHNET_1 builds next.
+- 07:46 UTC (23rd): O2_2 READY (24 rows, 15 names) -> B4 as B_MELEEVEC_1 after CALLERNAMES_1. O2_2W waits for GEN5 + 4 GetSubDef rows.
+- 07:51 UTC (23rd): A released 00592701, 007355f0. Linked exe reaches main menu, new game, autosave.
+- 07:53 UTC (23rd): VECHOME_1 rebuilds (9 flag-only rows staged now). CALLERNAMES_1 +0047d78b -00675e20. SUBEVENT_1 built, pre-checks. All 741 ours (A released 16).
+- 07:56 UTC (23rd): LISTNAMES_1 rebuilds with 11 rows (00787f29 out: exposes used copy in 0064dd9a). LHNET_2 = 20 rows claimed, after LHNET_1 lands.
+- 07:57 UTC (23rd): K3_2 -> B7 B_SOUNDDTORS_1 (13 rows, 12 names), K1_2a -> B7 B_GETDEF_1 (18 rows, 8 names); B7 order SUBEVENT_1(gate) FILLN_1 RESIZE_2 STRONG_35 SOUNDDTORS_1 GETDEF_1 then rest. LHNET_2 waits.
+- 08:00 UTC (23rd): claimed O2_3A (29) O2_3B (21) O2_2W (13); SR28 finishes lines + tests.
+- 08:03 UTC (23rd): SUBEVENT_1 SHIPPED. K4_1 (16 rows, 15 names) + K4_2 (26 rows, 14 names) claimed -> B6 after TARGETING_1, before PRIMHOMES_1/LHNET_2. SR29: K4 lines+tests, then prio 2 of PART1.
+- 08:04 UTC (23rd): ready + claimed, no builder yet: K1_2b (20) K1_3 (13) K1_21 (21, without 0065b6dd) K1_20 (20). SR24 K1_4-7,19,20; SR29 K1_8-17.
+- 08:05 UTC (23rd): VECHOME_1 built 35/35, pre-checks. CALLERNAMES_1 = 28 rows (00472033 0047200d out). SUBEVENT_1 reviewed by A, queued after NE3_ITEM_TABLE_2.
+- 08:05 UTC (23rd): O2_3A (29) O2_3B (21) O2_2W (13) builder-ready, 18 names. O2_2W->B4 after MELEEVEC_1; O2_3A->B6 after K4_2; O2_3B->B7 after GETDEF_1.
+- 08:06 UTC (23rd): sr/selpick.py = new pre-build check for all builders (names going strong to pick-any inside a kit row).
+- 08:07 UTC (23rd): A: 007bd2d1 pragma ok (tier 1, conditions sent to B7). SUBEVENT_1 in A's gate.
+- 08:08 UTC (23rd): SR24's bk.py had written 72 files into the main tree (08:06:37-08:09); restored, patch in ORIG_OPEN/main_tree_0806.
+- 08:10 UTC (23rd): LHNET_2 = 29 rows. CALLERNAMES_2 (B6, k68) = K4_1 + 24 rows of K4_2; O2_3A kit = 31 rows with 00a4a2a0 00726be0.
+- 08:16 UTC (23rd): K3_1 (39 rows, builder-ready, no callers = prio 4, LAST), K3_4 (25, prio 1), K3_12 (15) claimed. SR30 finishes K3_4, K3_12, then K3_3, K3_5-8 prio 1.
+- 08:17 UTC (23rd): VECHOME_1 at the gate. CALLERNAMES_1 (28 rows, 15 names) queued to build; MELEEVEC_1 = O2_2 + O2_2W, 37 rows. Follow-up kit 'leftover copies' (SHARED.md).
+- 08:19 UTC (23rd): K4_1 loses 00b97cb0 0075b8d0 (used differing bodies outside); K4_3 (13 rows, closes 0075b800) claimed -> B6, into CALLERNAMES_2 or O2_3A kit.
+- 08:19 UTC (23rd): CALLERNAMES_2 (k68) = 51 rows (K4_1 14 + K4_2 24 + K4_3 13); LHNET_2 29 rows, all tests pass.
+- 08:21 UTC (23rd): K4_3 OUT of CALLERNAMES_2 (rule 2, seven used copies change); CALLERNAMES_2 = 40 rows (K4_1 14 + K4_2 26), O2_3A 29. LISTNAMES_1 built 11/11, pre-checks.
+- 08:29 UTC (23rd): VECHOME_1 SHIPPED (35 rows, 13 names). 0042bec0 0041cc11 + 3 headers claimed (K1_4, K1_7).
+- 08:30 UTC (23rd): SUBEVENT_1 LANDED (3e14af5ac8), 25 today. K4_3 solved -> B6 with O2_3A (42 rows), after VECHOME_1 lands.
+- 08:30 UTC (23rd): MELEEVEC_1 = 38 rows (+0076d270, copies cured).
+- 08:30 UTC (23rd): LISTNAMES_1 at the gate; LHNET_1 builds next.
+- 08:31 UTC (23rd): FILLN_1 second build since 08:31. B7: RESIZE_2, STRONG_35, SOUND_GETDEF_1 (31), O2_3B (18 of 21) prepared.
+- 08:34 UTC (23rd): O2_3B +5 CWideString rows (0099be70 0099bf30 0099bff0 0099b6b0 0099b940).
+- 08:41 UTC (23rd): O2_3B -> B_GETDEF_2, 14 rows; WIDESTR kit later (SHARED.md), claims kept. User answered SR28's prompt 08:35.
+- 08:42 UTC (23rd): K1_3 READY (14 rows) -> B4 with K1_2b after MELEEVEC_1.
+- 08:43 UTC (23rd): claimed O2_4A (27) O2_4B (18 + 006f4d00).
+- 08:47 UTC (23rd): K3_4 READY (25 rows, 2 headers) -> B7 after SOUND_GETDEF_1, before CALLTARGETS_2. SR30: K3_12 next.
+- 08:50 UTC (23rd): DISK was 1.1 GB, cleaned to 5.5G: check df at every kit. O2_3A + K4_3 = B_COMBATNAMES_1 (B6, k69, 42 rows) ready, waits for VECHOME_1.
+- 08:50 UTC (23rd): VECHOME_1 LANDED (d3b385c44a), 26 today: first 13 of the 741 closed, 728 open. COMBATNAMES_1 free to build.
+- 08:50 UTC (23rd): B4: CALLERNAMES_1 second build (four rows moved to shared headers; five homes strong->any, 0 outside copies), MELEEVEC_1 (38) ready, then K1_3.
+- 08:51 UTC (23rd): strongpre.py now stops on a tree without .git (gave a false 0 lines before; B7 re-ran its kits). B_SOUND_GETDEF_1 = 45 rows. Disk 11 GB free.
+- 08:52 UTC (23rd): K1_2b READY -> B4, one kit of 34 with K1_3.
+- 08:54 UTC (23rd): O2_4A/B READY (46 rows, 13 names) -> B4 after K1_3+K1_2b. O2_5A/B claimed; 008e57d0 008e60d0 leave B_CALLTARGETS_2.
+- 08:55 UTC (23rd): 00cb0ca0 released to A. 006689e0 006fe5b0 00877eb0 00877f40 + OverlappingSphere opt-in move from CALLTARGETS_2 (now 23) to O2_5A.
+- 09:00 UTC (23rd): B_LISTNAMES_1 SHIPPED to A (11 rows, 13 moves). LHNET_1 built, pre-checks.
+- 09:03 UTC (23rd): FILLN_1 built (37), gate next with B7's kit_tests_cat.py (patch proposed to A). RESIZE_2 building; CALLERS_1 (K3_4) and SOUND_GETDEF_1 ready.
+- 09:05 UTC (23rd): LHNET_1 +00bfee7a (14 rows; __thiscall keyword stops orphan_check). B6: CALLERNAMES_2 = K4_1 + K4_2 + O2_3A + K4_3, 82 rows (k70).
+- 09:07 UTC (23rd): VECHOME_1 re-tested with /Gr, 29 PASS. CALLERNAMES_1 BUILT, checks then gate. MELEEVEC_1 building. K1_3+K1_2b (34) headers done. O2_4A+B one kit of 46.
+- 09:07 UTC (23rd): FILLN_1 +005c2ad8 (38 rows), short rebuild after RESIZE_2.
+- 09:12 UTC (23rd): CALLERNAMES_1 one more build (local models moved to shared headers), header NGameText_CDataBank.h claimed.
+- 09:13 UTC (23rd): kit_tests.py patch is in FullDecomp (value '-' takes a field out). LISTNAMES_1 reviewed by A, gate runs.
+- 09:22 UTC (23rd): O2_4A O2_4B O2_5A (19) O2_5B (7) READY with lmpre: B4 after K1_3+K1_2b, O2_5A+B one kit. Claimed WIDESTR, O2_6A, O2_6B (0098b860 only after K3_4).
+- 09:30 UTC (23rd): K1_8 + K1_9 READY (59 rows, 41 names) -> B6 B_CALLERNAMES_3 after CALLERNAMES_2. SR29 next: K1_11 K1_12.
+- 09:33 UTC (23rd): CALLERNAMES_3 = 58 rows (004dbe8e stays with B7's STLHOMES_1; 0048d0d0 0048d5c0 004adcb0 leave B7's CALLTARGETS_2, now 20). LHNET_1 14 rows building.
+- 09:34 UTC (23rd): step 6b has its own lock strong6b.lock (GATE_JOBS=2). RESIZE_2 24 rows waits for 6b; FILLN_1 38 rebuild after it. B7 ready: CALLERS_1 25, SOUND_GETDEF_1 45, STRONG_35 22, CALLTARGETS_2 20. LHNET_1 build at its last step.
+- 09:36 UTC (23rd): LHNET_1 WAITS for A: patch row_00bfee7a_fastcall.patch, then rebuild with 13 rows; LHNET_2 after it. CALLERNAMES_2 builds now.
+- 09:41 UTC (23rd): MEASURED on 32fd8d625b+: 721 of the 741 open (20 closed: VECHOME_1 14, LISTNAMES_1 1, others). LISTNAMES_1 LANDED (27 today). Names of the 741 closed per open kit: CALLERNAMES_1 15, MELEEVEC_1 15, K1_3+K1_2b 12, O2_4 14, O2_5 14 (B4); CALLERNAMES_2 38, CALLERNAMES_3 28, TARGETING_1 12, LHNET_2 6, LHNET_1 1, PRIMHOMES_1 1 (B6); FILLN_1 14, RESIZE_2 8, CALLERS_1 12, STRONG_35 ~10, STLHOMES_1 ~7, CALLTARGETS_2 <=6 (B7); K3_1 14, K1_21 9, K3_12 2, K1_20 1 (no builder yet). Kits that close few names go last.
+- 09:42 UTC (23rd): order by yield. B7: RESIZE_2 (gate), FILLN_1, SOUND_GETDEF_1 19 + CALLERS_1 12 (one kit if possible), STRONG_35 8, MORPHSORT_1 4, RESIZE_1 4, CALLTARGETS_2 3 + WIDESTR 1, STLHOMES_1 4, IPTR_1 2, SCRIPTMAP_1 2; five kits with 0 wait. Research: SR28 O2_6 O2_7 O2_9 O2_10 O2_8; SR24 K1_21 K1_7 K1_4 K1_5; SR30 K3_3A K3_6 K3_8 K3_5 K3_7 K3_10 K3_13; SR29 K1_11 K1_12 K1_10 K1_14 K1_13 K1_18 K1_16.
+- 09:43 UTC (23rd): counted by closes.py: K1_21 8 (19 rows, nearly READY; -> B4, with K1_3+K1_2b if in time), K1_7 8, K1_20 1.
+- 09:44 UTC (23rd): CALLERNAMES_3: 19 used differing copies cleared by SR29, 006758b0 new text (IAE), closes 28. SR29: K1_11 10, K1_12 6 next.
+- 09:44 UTC (23rd): K1_3+K1_2b = 35 rows (+005dd670), no flag change; DIFFCOPY_OK for 00471a4f in 005e2b30 005e2c20.
+- 09:47 UTC (23rd): RESIZE_2 GATES_PASS (review runs). K1_21 READY -> B4 with K1_3+K1_2b (54 rows, 20 names). SOUND_GETDEF_1 = 70 rows, 31 names.
+- 09:48 UTC (23rd): B_RESIZE_2 SHIPPED to A.
+- 09:50 UTC (23rd): CALLERNAMES_2 BUILT (82 rows in 8 min). K1_10+11+12 READY -> B7 B_CALLERNAMES_4 (71 rows, 33 names) after SOUND_GETDEF_1; 00516f10 asked for at A. K1_7 READY -> B4 with O2_4A+B (72 rows). Kits without header edits build in ~8 min, with popular headers ~25 min.
+- 09:50 UTC (23rd): RESIZE_2 reviewed by A, queued behind NE3_STREAM_UNIT_1. Emit helpers in anonymous namespace.
+- 09:52 UTC (23rd): A released all but 00c00000-00c1ffff; A_INFLIGHT.txt refreshed. 00516f10 claimed (K1_10 now 33 rows). New plan K1_A (SR29): 00450a14 00451b4b 0048ca60 00615420 00a376a0 0099a2f0 009d31b0, maybe 00515cc0 0052b270.
+- 09:53 UTC (23rd): CALLERNAMES_2 second build with 80 rows (006f2c00 006f2de0 out, no name lost). TARGETING_1 WAITS for respell_anon.patch at A.
+- 09:56 UTC (23rd): O2_6A (21, 9 names) -> B6 with CALLERNAMES_3 or alone. O2_6B (15, 6 names) after SOUND_GETDEF_1 landed. 00419650 claimed (K1_3 kit 55 rows). CALLERNAMES_1 BUILT 28/28, checks. MELEEVEC_1 building. respell_anon.patch tested by me (4 cases; 3 fail with the old rule).
+- 09:57 UTC (23rd): respell_anon.patch on FullDecomp (acfc8f2db0): TARGETING_1 free. RESIZE_2 in A's gate since 09:52.
+- 09:59 UTC (23rd): 00471a09 claimed, K1_3+K1_2b+K1_21 = 56 rows.
+- 10:00 UTC (23rd): O2_7 = O2_7A (20) + O2_7B (20), lists follow. FILLN_1 built 38/38, 3 tracker mismatches to look at (B7).
+- 10:03 UTC (23rd): K1_4 READY (30 rows, 10 names) -> B4 with O2_5A+B (56 rows). K1_5 headers claimed.
+- 10:07 UTC (23rd): B4's K1_3+K1_2b+K1_21 = B_CAMERA_ANIMENTRY_1 (p9_b4/k_an, 55 rows with 006c9e40, without 005dcf70 00471a09).
+- 10:14 UTC (23rd): CALLERNAMES_2 80 proven, tracker/orphan checks wait for the lock. CALLERNAMES_3 + O2_6A = 65 rows ready. 006efdb0 gets worse in _2, cured in TARGETING_1 (EXPECTED_MOVES line).
+- 10:15 UTC (23rd): K1_5 READY (19 rows, 6 names) -> B4 with O2_5A+B + K1_4 (75 rows).
+- 10:17 UTC (23rd): RESIZE_2 LANDED (167b89fa92), 28 today, 713 open. K3_1 (39, 14 names) + K3_3A (20, 7 names) READY -> B6 after TARGETING_1; K3_14 (2 rows, 0 names) with O2_6B; K3_12 last. FILLN_1 stopped at 6b: 0085d180 holds used differing copies of 0085e470 0085ebb0 (B7). CALLERNAMES_1 goes to the gate.
+- 10:17 UTC (23rd): CALLERNAMES_1 PRECHECK_PASS, enters the gate. MELEEVEC_1 BUILT (007363a0 flag change: review with sr/review_toolset_cat.py). Then k_an (55), k_o2 (72), k_o5 (75).
+- 10:18 UTC (23rd): K1_A (21, 9 names) nearly READY -> B7 after CALLERNAMES_4 (which takes 00603000_K1_A.cpp and 004fb310, 73 rows). CALLERNAMES_3 +00675820. K1_H = header kit (005c04bf 00728830 00567240).
+- 10:24 UTC (23rd): CALLERNAMES_2 tracker+orphan OK (52 moves), pre-checks then gate. CALLERNAMES_3 = 72 rows (three marked specializations back in, 35 names), builds next. K3_1+K3_3A in preparation (B6).
+- 10:26 UTC (23rd): O2_7A+B READY (34 rows, 16 names) -> B7 with K1_A. Hold 007677e0 006f4750 (k_o2).
+- 10:31 UTC (23rd): B_CALLERNAMES_1 SHIPPED to A. FILLN_1 = 30 rows, 10 names, rebuilt after SOUND_GETDEF_1 (building). CALLERNAMES_4 = 67 rows, 32 names. CThingMapCell group -> SR28 with O2_9.
+- 10:33 UTC (23rd): K1_14 READY (5 rows, 4 names) -> B6 in B_LHNET_2.
+- 10:41 UTC (23rd): k_o2 free: O2_4A+B + K1_7 = 73 rows. Count 10:37: 713 open, 908 done; plans cover 270+.
+- 10:41 UTC (23rd): nothing on hold; k_o5 = O2_5A+B + K1_4 (30) + K1_5 (18) = 74 rows.
+- 10:41 UTC (23rd): K1_6 READY (9 rows, 3 names) -> B4 k_o5 (83 rows). K1_19 (11 rows) follows.
+- 10:43 UTC (23rd): split with A agreed: B = CALLS + SHARED (51 differing names), original list first (HOT.tsv 185, 103 unplanned). A = class tables, copies. After the list: 402 CALLS lines and the other rows of the 51 names.
+- 10:45 UTC (23rd): K1_19 READY (11 rows, 0040efb0) -> B4 k_o5; nothing on hold for B4.
+- 10:46 UTC (23rd): B_CALLERNAMES_2 = 81 rows now (006f0750, opt-in CTCFadeOutAndIn.h), one rebuild.
+- 10:47 UTC (23rd): plans exported to agents/B/plans (sr/export_plans.py; rerun as plans come). A has 6 researchers: RS5 answers CALLS+SHARED beyond our 185 -> name_risk/research/RS5. OUR researchers: original list only.
+- 10:53 UTC (23rd): B_CALLERNAMES_3 started ~10:50; then CALLERNAMES_2 rebuilt with 83 rows (006efdb0 cured there, 007db2e0). B6 next: B_ATEXIT_1, LHNET_1/2, TARGETING_1, then K1_17.
+- 10:55 UTC (23rd): B4 kits: B_MELEEVEC_1 (leaf check), B_CAMERA_ANIMENTRY_1 (rebuilding), B_EVENTVEC_QUEST_1 (70 rows, k_o2), k_o5 (74), B_SCALARREAD_1 (20: K1_6+K1_19).
+- 10:55 UTC (23rd): B_SOUND_GETDEF_1 rebuilt since 10:45. B_CALLERNAMES_5 = 54 rows, 24 names. B7 order: SOUND_GETDEF_1, FILLN_1, CALLERNAMES_4, _5.
+- 10:59 UTC (23rd): B_ATEXIT_1 (60 rows, 21 names, 9 headers incl. NSpeechGainManager extern renames) approved, before LHNET. CALLERNAMES_4 = 71 rows, _5 = 55 rows. B7 order: SOUND_GETDEF_1, _4, _5, FILLN_1.
+- 11:08 UTC (23rd): B_EVENTVEC_QUEST_1 = 69 rows; open through it 0076bd70 0076bdd0. MELEEVEC_1 = 37 rows.
+- 11:09 UTC (23rd): B_CALLERNAMES_4 builds first; B_SOUND_GETDEF_1 rebuilt with 67 rows, 28 names.
+- 11:10 UTC (23rd): B_CALLERNAMES_1 LANDED 8a7309acb6 (29 today). A cures tables of C3DAnimation2, CEnginePrimitiveRenderer, CEngineSubPrimitiveRenderer first, then the 3 thin rows.
+- 11:15 UTC (23rd): B_CALLERNAMES_4 building; SOUND_GETDEF_1 = 65 rows/30 names after it; CALLERNAMES_5 = 54/23.
+- 11:17 UTC (23rd): B_ENGINETABLES_1 (A's RS3_early, 11 rows, 2 headers) -> B7 after SOUND_GETDEF_1. Account C exists.
+- 11:22 UTC (23rd): plan B_SOUNDBANK_1 (CSoundBankLH, 14 rows + header) -> SR29, after its HOT kits.
+- 11:24 UTC (23rd): K1_13 + K1_17 (27 rows, 4 names) -> B6 as next small kit.
+- 11:26 UTC (23rd): k_o5 = B_UIQUEST_1; B_CAMERA_ANIMENTRY_1 built (18 names).
+- 11:32 UTC (23rd): B_UIQUEST_1 = 74 rows, 27 names, 10 headers (CTestQuest.h, 004a8f50 claimed). B_SCALARREAD_1 = 21 rows (00ada240). CThingFilter_OverlappingSphere.h: UIQUEST_1 and CALLTARGETS_2 both, check order.
+- 11:38 UTC (23rd): B_MELEEVEC_1 SHIPPED e8f4b1ec92 (28 names, 15 on list). CALLERNAMES_4 rebuild with 0051a2f0 after SOUND_GETDEF_1. O2_9 39 rows, O2_10 21 rows, READY reports follow.
+- 11:41 UTC (23rd): B4 next: K1_20 (early), O2_10, O2_9, K3_12 (A: go) + B_CHUNKTABLES_1 when A's RS3 diff is there.
+- 11:49 UTC (23rd): B_CALLERNAMES_3 in gate; _2 building; ATEXIT_1 next. B6 then LHNET_1, LHNET_2, TARGETING_1, K1_13+K1_17, PRIMHOMES_1.
+- 11:55 UTC (23rd): B_MELEEVEC_1 LANDED c92c99c519 (30 today). respell_pkdebt.patch at A; B_EVENTVEC_QUEST_1 waits for it, B_UIQUEST_1 builds first.
+- 11:57 UTC (23rd): O2_9 + O2_9M (41 rows, 17 names) -> B7 after CALLERNAMES_5; O2_10 + O2_9S (40 rows, 10 names) -> B4 after K1_20; O2_10 after B_ATEXIT_1 (CTCShapeManager.h).
+- 11:57 UTC (23rd): respell_pkdebt applied by A (4be431e2de); B_EVENTVEC_QUEST_1 free. A's queue empty.
+- 11:58 UTC (23rd): K1_13+K1_17+K1_18 (47 rows, 11 names) -> B6 after ATEXIT_1.
+- 11:59 UTC (23rd): O2_4C (4 rows, 2 names) READY -> B4 with O2_10. sr/selpick.sh for all.
+- 12:08 UTC (23rd): B_CHUNKTABLES_1 (67 rows beyond K3_12) -> B4 with or after B_CHUNKEDFILE_1.
+- 12:19 UTC (23rd): B_CALLERNAMES_3 SHIPPED cfd1b6521a (33 on list). B6's kit of K1_13+17+18 = B_CALLERNAMES_6 (47+ rows, after B7's _4 because of 004a3740). O2_8 19 rows, K1_23 16 rows (5 HOT) coming.
+- 12:21 UTC (23rd): CALLERNAMES_3 queued at A. B_CALLERNAMES_6 = 55 rows + 004a3740; 00ae7b10 unused copy (SHIP_UNUSED_OK). B_CALLERNAMES_7 = O2_9+O2_9M (41, 17). SOUND_GETDEF_1 before gate.
+- 12:28 UTC (23rd): clear order agreed by A; correction kit for 21 landed pairs at the end (CLEAR_ORDER.md).
+- 12:28 UTC (23rd): B_CALLERNAMES_8 = O2_8 + K1_23 (36 rows, 10 names, 5 HOT) -> B7, before FILLN_1.
+- 12:43 UTC (23rd): B_CALLERNAMES_3 LANDED 6b573d6bac (31 today). B_SCRIPT_SLOTS_1 DROPPED (to C). OPEN 648 of 1621 (973 done).
+- 12:54 UTC (23rd): SOUND_GETDEF_1 rebuilt (2 rows: local std::__false_type), straight to gate. CAMERA_ANIMENTRY_1 regate (005e38c0 forceinline). O2_11A 24 rows, O2_11B 18, O2_GAPS 8 claimed.
+- 13:00 UTC (23rd): B_CALLERNAMES_9 = K1_16+K1_22 (37 rows, 10 names; +O2_GAPS) -> B6 after UIQUEST_1/CAMERA landed. 34 names in no plan at all -> SR24 (K5).
+- 13:06 UTC (23rd): K1_H READY (10 rows incl. 0041e6d3, 3 headers).
+- 13:11 UTC (23rd): B7: SOUND_GETDEF_1 -> CALLERNAMES_4 -> _10 (K1_H) -> ENGINETABLES_1 -> _5 -> _7 -> _8 -> FILLN_1.
+- 13:12 UTC (23rd): CAMERA_ANIMENTRY_1 51 rows (17 names), regate without rebuild. B_HEROABILITY_1 (5 rows, 1 name) after UIQUEST_1 (B4).
+- 13:13 UTC (23rd): B7 may merge _10 into _4 (78 rows, 37 names), ENGINETABLES_1 into _5, _7+_8. SOUND_GETDEF_1 rebuilt 13:1x, checks then gate.
+- 13:22 UTC (23rd): OPEN 646 (NE3_CONTAINERS_1 closed 2). O2_GAPS free for B6 with src2t/00858e00_test.cpp.
+- 13:26 UTC (23rd): K1_15 -> B7 in CALLERNAMES_5; O2_GAPS -> B6 in CALLERNAMES_6 (65 rows).
+- 13:32 UTC (23rd): B_BANKTREES_1 = O2_11A+B (42 rows, 18 names) -> B6 after CALLERNAMES_6. CALLERNAMES_2 GATE running (84 rows). ATEXIT_1 building.
+- 13:37 UTC (23rd): B_SHARED_1 = K3_SHARED + K_PERITEM (71 rows, 51 names) -> B6 after ATEXIT_1. B4: CAMERA(gate) UIQUEST EVENTVEC SCALARREAD(+SUPPORTEDTYPES) CHUNKEDFILE HEROABILITY TARGETSORT O2_10 CHUNKTABLES_1 _2.
+- 13:54 UTC (23rd): B_SHARED_1 now 70 rows (out: 00a3f470 no PDB instance; 00b97d90 00b98040 held by RC1). Later question to A/owner: ~pair instances without a PDB record of their own (177 + 435 others all flagged).
+- 14:24 UTC (23rd): B_SOUND_GETDEF_1 SHIPPED a3ad7d5fb5. BANKTREES_1 + K_PAIRDTOR(8) + K_VILLAGETASK(2) = 52 rows (B6). B_CHUNKEDFILE_1 = one kit of 84 rows (B4, last). K3_7 16 rows + K3_7B after C's 00cfa340; K3_6 after C_STLOPTIN_1. Disk 4.9G: builders cleaning.
+- 14:26 UTC (23rd): O2_12 READY (13 rows + 4 callers of 00877c40), 6 names with K5/K4; build with K5 as one kit after CALLERNAMES_2 landed. O2_12B (3 rows) after C_LOCALBODIES_1. B6 order: SHARED_1 (building 77) ATEXIT_1 (61) BANKTREES_1.
+- 14:30 UTC (23rd): K3_6 READY (24 rows, 24 names) after B_SHARED_1 + C_STLOPTIN_1 -> B6. 00ac96e0 defines 00ac92c0's name strongly (duplicate): later kit.
+- 14:41 UTC (23rd): CALLERNAMES_2 gate STOP 7b (false gain, 5 funclet rows): OPTION_S lines by hand, full regate. K3_HOT READY (37 rows, 12 names, no wait; VT_GONE file) -> B7 after CALLERNAMES_5.
+- 14:49 UTC (23rd): SOUND_GETDEF_1 LANDED 2734fc8240 (OPEN 599, 1022 done). SUPPORTEDTYPES_1 SHIPPED. K5 = 51 rows.
+- 15:02 UTC (23rd): K5 READY (53) + O2_12 (16) = B_CALLERNAMES_10 -> B7 after HOTNAMES_1 (needs SHARED_1, CALLERNAMES_2). K3_6 (24) + K3_8 (32) = B_HOTNAMES_2 -> B6 after BANKTREES_1. SOUNDBANK_1 -> B4 before chunk kit (CSoundManagerLH.h: ask C). K3_7 17 rows coming.
+- 15:12 UTC (23rd): CALLERNAMES_2 stopped at step 8 (006ed270 const) -> rebuild. B_CONSTRUCT_1 = K_STRCTOR 28 + K_CONSOLELINE 7 -> B4 after SOUNDBANK_1. K_VILLAGETASK_2 (3) -> BANKTREES_1. K5 54 rows (009fc700 in). CSoundManagerLH.h: B lands first.
+- 15:18 UTC (23rd): K3_8 33 rows/15 names READY -> B6 (B_HOTNAMES_2 alone); K3_6 waits for C_STLOPTIN_1 + C_LOCALBODIES_1; K3_HOT 38 rows; K3_7 17 rows/9 names READY -> B7 with/after CALLERNAMES_7. O2_CLEARA 42 rows READY, late (after O2_10).
+- 15:34 UTC (23rd): B_HOTNAMES_1 = K3_HOT 38 + O2_6B 15 + K3_14 2 = 55 (closes 18); K3_7 -> B_FILLN_1 (47, after CALLERNAMES_7); B_CALLERNAMES_10 = K5 54 + O2_12 16; B_IPTR_1 + 004d5995.
+- 15:49 UTC (23rd): B_CALLERNAMES_2 SHIPPED (e9ff061ee9). B_FILLN_1 50 rows (+K3_7B). B_SOUNDBANK_1 27 rows. B_CHUNKEDFILE_1 85 rows (+00aa7710).
+- 16:05 UTC (23rd): B_CALLERNAMES_4 rebuild with 81 rows (four copies cured, 2 thin rows). B_FILLN_1 51 rows. K3_6 waits only for C_LOCALBODIES_1 + SHARED_1.
+- 16:22 UTC (23rd): K5_IPTR 50 rows READY (closes 00a01b10; 00a01b50 after C's 00699090) -> B4 after TARGETSORT_1. CALLERNAMES_2 LANDED fdc67a886e: 563 open.
+- 16:26 UTC (23rd): SR29 K_LEFT_1 (16 rows/11 names) K_LEFT_2 (6/8) K_LEFT_3 (2/2) in work. B_LEFTOVER_1 (B4): 0045228f 004855a3 004b7980 004507a1. B_TARGETSORT_1 + K5_IPTR = 75 rows.
+- 16:29 UTC (23rd): HARMLESS (SR28): 0070aa50 -> B_CALLERNAMES_5; 009b71b0 (6 rows) -> B_LEFTOVER_1; 00a39a00 -> B_HOTNAMES_2; 00722130 00b96920 -> SR29 K_LEFT_3.
+- 16:32 UTC (23rd): K_LEFT_1+3 (17 rows, 9 names) -> B_LEFTOVER_1 (B4); K_LEFT_2 (5 rows, 5 names) -> B_STRONG_35 (B7). Asked A: 0057ae53 (K_WIVES), 005eda20 (B_IPTR_1).
+- 16:42 UTC (23rd): B_UIQUEST_1 SHIPPED (74 rows). 00458a4f released to A. MAY list with A (questions: ~CObservable, _$E2).
+- 16:48 UTC (23rd): K_VILLAGEFIND (7 rows) -> B_LEFTOVER_1. HL_1 waits for a tool change (new used differing copy; asked A). 00750e20 asked of A. C asked for CDefinitionManager.h opt-in. A questions: homes without inline place (LHNET, sort group), CMapInfo::operator=.
+- 16:49 UTC (23rd): B_ATEXIT_1 SELF_MULTI_OK with 14 _$E2 lines approved. Object-file evidence (PDB) for pick-any homes: asked A.
+- 16:52 UTC (23rd): MAY list yes for 007f9660 007f9e70 007f9480 00789238 00513bf0. SR28: tool patch for new used differing copies. A's queue: C_COUNTEDPTR_1 E1_SHARED_1 E2_COPY_2 B_UIQUEST_1.
+- 16:57 UTC (23rd): B_SCALARREAD_1 SHIPPED (20 rows, 4 names of the list).
+- 16:59 UTC (23rd): K_THINGOFFSET (3 rows, real fault) -> B_SOUNDBANK_1/LEFTOVER_1; K_WIVES (5) K_TWINS (4) -> B_LEFTOVER_1; K_STALELINES (6 names) asked of A; 7 names in A's range asked.
+- 17:00 UTC (23rd): order B4: EVENTVEC, CONSTRUCT_2, SOUNDBANK_1, HEROABILITY_1 (+K_THINGOFFSET), LEFTOVER_1, then TARGETSORT_1, SHAPES_1, CHUNKEDFILE_1.
+- 17:06 UTC (23rd): 557 open. K_STALELINES done by A. 6 libpk names -> SR29. Script over all wrong table lines asked of SR29.
+- 17:10 UTC (23rd): K6_WMAP -> B_LEFTOVER_1; K6_WAD after C_CTABLES; K6_EVX, K6_CLAN wait for A's header answers. O2_CLEARA handed to A.
+- 17:10 UTC (23rd): O2_CLEARA taken by A's ED1. After B_CALLERNAMES_4 lands: tell A that 00756d00 / 007560c0 / 007563e0 are free.
+- 17:12 UTC (23rd): K6_EVX, K6_CLAN approved by A -> B_LEFTOVER_1.
+- 17:18 UTC (23rd): B_UIQUEST_1 LANDED a275986edf; 527 open.
+- 17:21 UTC (23rd): K_STALELINES_2 deleted by A, E3_CTCTAB_1 landed 9d67ad3633; 524 open. 00c17400: A releases it if K_LIBPK is ready before NE4 wakes (then into B's kit). order_link.py has owner() for thin rows.
+- 17:22 UTC (23rd): B_LHNET_1 = 18 rows (15 of LHHttp.obj, all homes strong; + 0083f8b0 0083f980 008405f0), LHHttp2.h claimed; B_LHNET_2 = 31.
+- 17:25 UTC (23rd): MAY list B7 (11 homes) checked by main, sent to A: 00a5eb70 00a98640 00a986d0 0049d380 00419352 00419764 00455e59 0047955b 007d9ef0 006af2b0 00401400.
+- 17:26 UTC (23rd): B_SHARED_1 build 1 stopped 17:24 (ten HAND lines for 005c04bf missing); approved, build 2.
+- 17:27 UTC (23rd): MAY list: B7's 11 homes accepted by A; C_RESLOT_1 landed 37e6395f34; B_SCALARREAD_1 being checked at A; 524 open.
+- 17:28 UTC (23rd): K6_CLAN approved by A with the class header -> B_LEFTOVER_1.
+- 17:31 UTC (23rd): SR29 READY: K_SCANINCL (after CALLERNAMES_4 + HEROABILITY_1), K_PARTSYS (after ATEXIT_1), K_POOLINFO (after CALLERNAMES_7), K_FIXEDALLOC (waits for C). Harmless CThing models 0085eeb0 (15 rows) 009112a0 (3) 0091db50: end of list. lib_wide_string.obj unit (0099af00 0099af10 0099b6b0 0099be70 0099bf30 0099bff0 0099c120): end of list. CCombatManager.h, CTCInventoryQuests.h claimed.
+- 17:31 UTC (23rd): K_REST_1 (00a6b000 00a82ac0 00adb960 00abcc20 00ac4150 00f37d30) free, SR29 runs the checks; K_LIBPK + 00c3baf0.
+- 17:32 UTC (23rd): 0084b010 waits for A; 006b6180 written-out form first.
+- 17:34 UTC (23rd): B_SCALARREAD_1 LANDED b01faf2fb3; MAY: 00a0be10, 0084b010 accepted (1c999e2276); 520 open.
+- 17:38 UTC (23rd): C_LOCALBODIES_1 LANDED fc5c37f09b: O2_12B (009b54e0 claimed, 009b3a10 009b7b10) free -> with B_CALLERNAMES_10 (B7); K3_6 waits only for B_SHARED_1. K_LIBPK: five rows asked of A; 00c37f10 must not be implicit.
+- 17:40 UTC (23rd): B_ATEXIT_1 GATES PASS 17:40, main's review running. K_LIBPK: 00c37f10 written out. ppcmp.py repaired, K6 plans rechecked.
+- 17:42 UTC (23rd): A gave B 00c17400 00c37c90 00c379f0 00c37f10 00c37f20 for K_LIBPK.
+- 17:48 UTC (23rd): review B_ATEXIT_1 61/61, 307 refs 0 BAD; ships after B6's step 5 + overlap. harmless_patch at A. K_LIBPK +00c37990 +00c2bab0.
+- 17:49 UTC (23rd): O2_WIDE (009a64b0 00a3e4b0 00a3e800 0099cc80) asked of C.
+- 17:50 UTC (23rd): B_LEFTOVER_1 62 rows (00ae3c30 out, later with HL_2).
+- 17:52 UTC (23rd): harmless_copy.py merged by A; HL_1 + HL_2 = small kit for B7 when SR28 says READY.
+- 17:54 UTC (23rd): K3_10 (30 rows, 10 names) after K_LEFT_3 + B_FILLN_1, waits for C on 00b5bb00 00bc3410 00b21dd0 00bef580. K3_5 (14 rows) has 00abcc20 00ac4150 00adb960; K_REST_1 without them. B_ATEXIT_1: step 5 with new pk_all running, ships then.
+- 17:55 UTC (23rd): K3_10 without C's four rows: 22 rows, 9 names (K3_10 needs K_LEFT_3 + B_FILLN_1 landed first). 00f381f0 new text -> B7.
+- 17:57 UTC (23rd): C freed 00a662a0 00a663d0 00a66450 (K_FIXEDALLOC, names in log) and 00a3e4b0 00a3e800 0099cc80 (O2_WIDE; 009a64b0 stays in C_STRINGS_1). CUserProfileManager.h: C may add one block after B_ATEXIT_1 lands -> no B kit edits it until then.
+- 17:58 UTC (23rd): O2_WIDE 3 rows; 00a3e800 name open (writer argument sure; bool without return being tested), then tell C. HL_2 passes step 5.
+- 18:03 UTC (23rd): O2_WIDE 00a3e800 name settled, told C. HL_1 + HL_2 pass step 5.
+- 18:03 UTC (23rd): HL kit READY (4 rows 0070b240 0070aaf0 0070b350 00ae3c30) at B7, closes 0070aa50; 00ae3c30 after B_LEFTOVER_1 (009b71b0).
+- 18:04 UTC (23rd): new kit B_LEFTOVER_2 (B4, after LEFTOVER_1): K6_PUSH (11 rows, 004ad520, READY), K6_TEXTEQ, K_LIBPK, K_REST_1, K_FIXEDALLOC, K6_WAD as they become READY.
+- 18:06 UTC (23rd): B_ATEXIT_1 SHIPPED (57b2e0bc98).
+- 18:12 UTC (23rd): GetSubDef<CWeaponDef> (SR28): 008c0900 008f3100 close 0078b230 with a landed opt-in -> B_LEFTOVER_2.
+- 18:15 UTC (23rd): B_EVENTVEC_QUEST_1 SHIPPED.
+- 18:16 UTC (23rd): B_EVENTVEC_QUEST_1 queued at A (override for 2 local models given). Follow-up, end of list: 00721f70 onto the shared STLport header (local vector, __false_type), same in 0055cb10.
+- 18:18 UTC (23rd): K3_10 READY 30 rows/10 names (VT_GONE.tsv!) -> B7 after B_FILLN_1 + K_LEFT_3; K3_5 (14 rows/9 names) nearly READY -> B6.
+- 18:20 UTC (23rd): K3_10 = 26 rows + 00b5a0d0 (four of ParticleMeshGroup to C). K3_5 READY -> B6 (C3DGroup2.h also in B_RESIZE_1). K6_DECAL (SR24): 00bee420 00bee4e0.
+- 18:22 UTC (23rd): B_LEFTOVER_1 57 rows (~20 names); K6_WMAP + K6_CLAN -> B_LEFTOVER_2, need 00431020 / 00403c60 pick-any (asked of A, ED2). New READY check: newly emitted copy with a strong home = link stop. 008c0900 008f3100 stay in B_TARGETSORT_1 with SR28's opt-in.
+- 18:22 UTC (23rd): K_REST_1 READY (5 rows, 3 names) -> B_LEFTOVER_2, strong-home check still to come; kfl (B7) has the new 00f381f0 text.
+- 18:22 UTC (23rd): 00431020 + 00403c60 are B's (A 18:22) -> SR24 prepares both homes for B_LEFTOVER_2.
+- 18:23 UTC (23rd): K_REST_1 (5 rows/3 names) + K_POOLINFO cleared by the strong-home check.
+- 18:28 UTC (23rd): B_LEFTOVER_1 building, 56 rows / 19 names. Unit 005955ab + 00596cce 00597006 00599d5c -> B_LEFTOVER_2.
+- 18:32 UTC (23rd): K3_6 (24 rows/24 names) -> B6 right after B_SHARED_1; O2_12B (3 rows, 009b2620) -> B_LEFTOVER_2; GetSubDef<CWeaponDef> other 7 rows: note for A, end of list. SR28: list of names no plan closes.
+- 18:40 UTC (23rd): asked A: MAY 00415c10 00a98710 00a98680 (CALLERNAMES_5, HOTNAMES_1); row 007f9730 of ED2 (TARGETSORT_1). K3_5 READY. K3_10 = 26 rows, 00b5a0d0 -> K3_10B.
+- 18:42 UTC (23rd): MAY granted 00415c10 00a98710 00a98680; 007f9730 is B's. 006691c0 claimed (K_SCANINCL, 7 rows), MAY asked. CParticleEmitterInfo.h -> C's text, C_RES_1 brings it.
+- 18:43 UTC (23rd): MAY granted 006691c0.
+- 18:45 UTC (23rd): B_SHARED_1 built (77 rows proven), waits 6b precheck. B_QUADRICS_1 = K3_6 + 4 rows (28), claimed. B_CALLERNAMES_9 only after B_LEFTOVER_1. K3_5 = part 4 of B_BANKTREES_1 (71 rows).
+- 18:50 UTC (23rd): B_CONSTRUCT_2 SHIPPED (1973f64c53). B_LEFTOVER_1 built, 56 rows, 43 names (19 list), prechecks from 18:51. SR28: 491 of 520 covered, 29 left (OPEN_NOW_LEFT.tsv). SR28 writes the kit of new-work rows. 00414e30 asked of A. 00b88ed0/009bf5e0 asked of C. B_LEFTOVER_2 = 33 rows (k_l2).
+- 18:53 UTC (23rd): A gave 005130a0 (10 used differing copies; B7 looks for small way), 00a787d0 (closes 00a819b0), 00c46c40 00c46c80 (close 00c466b0) -> SR28's new-work kit. 00c17640 NE4 after K_LIBPK. Gate order: B_SHARED_1, B_LEFTOVER_1, B_CALLERNAMES_4 (rebuild).
+- 18:54 UTC (23rd): B_ATEXIT_1 LANDED (f5ce8629c4): 512 open, 1,109 done. K_PARTSYS, B_SHAPES_1 free. 00c46c60 00c46ca0 too (SR28).
+- 18:54 UTC (23rd): K_LIBPK READY (25 rows/6 names) -> B4 kit B_LIBPK_1; K_LEFT_4 READY (0047616e, closes 00450a3c) -> B_LEFTOVER_2. ndef.py: no outside strong definition in 7 kits.
+- 18:55 UTC (23rd): B_SHARED_1 stopped in 6b (005c0c24 copy in 005c1ecc), rebuild. clash6b.py (B6) is the quick check. Gate: B_LEFTOVER_1 first.
+- 18:55 UTC (23rd): K_FIXEDALLOC READY (8 rows/2 names) -> B4 (LEFTOVER_2 or LIBPK_1).
+- 18:58 UTC (23rd): K_SCANINCL READY (7 rows/3 names) -> B7. SR29: freshness check of all waiting plans, then K_SHOPDEF (005130a0).
+- 18:58 UTC (23rd): 004507a1 closes with B_LEFTOVER_1 (texts 00ada240 00adcb90 are in k_lo). 00c37c90 keeps its landed name COpinionState until 00c2bb10 is cured (cosmetic, later). K_PARTSYS tests to be rerun by B6.
+- 18:59 UTC (23rd): K3_7 (kfl) on HOLD: 4 strong clashes, +00cd2ae2 +00f37970 = 19 rows, SR30 reruns. K3_13 14 rows, rerun.
+- 18:59 UTC (23rd): B_SHARED_1 rebuilding on c62c8087c4; next B_BANKTREES_1 (77 rows incl. K_PARTSYS, K3_5); B_QUADRICS_1 (28 rows/24 names) ready once SHARED_1 landed.
+- 19:01 UTC (23rd): B4: LEFTOVER_1 prechecks 2nd run; LEFTOVER_2 39 rows; unit 005955ab -> B_PROFILES_1. Gate order LEFTOVER_1, HEROABILITY_1, SOUNDBANK_1 (+SHARED_1 when ready). Builder LEFTOVER_2, TARGETSORT_1, LIBPK_1, SHAPES_1, PROFILES_1, CHUNKEDFILE_1.
+- 19:03 UTC (23rd): B_CALLERNAMES_4 small way: 81 rows, 005003e0 005029a0 own rows; 00502b00 004ff750 005130a0 released. No K_SHOPDEF.
+- 19:05 UTC (23rd): OWNER via A: ED3's class tables (1,133 rows, editors/ROWS_TABLES_B.tsv, TABLES_TO_B.md) go to B AFTER the original list. K_LAST_1 (12 rows with 00b88ed0) SR28; 26 rows of K_LAST_2 -> C with texts; 00820e20 -> B6 k74, 0090f110 -> K_LAST_1.
+- 19:07 UTC (23rd): K3_10 on HOLD (27 rows): MAY 00bbbdb0 asked; 00b20b60 stays strong in unit 00b22530; after B_OWN_4 (ko4) because of 00b2efb0. K3_7 being rerun.
+- 19:09 UTC (23rd): MAY granted 00bbbdb0. B_EVENTVEC_QUEST_1 about to land.
+- 19:11 UTC (23rd): B_EVENTVEC_QUEST_1 LANDED (9706584a95): 494 open. B_TARGETSORT_1 free.
+- 19:11 UTC (23rd): K_LAST_1 = 15 rows (+0090f110 006d41f0 00a3f470 00b88ed0) -> builder B4 after LIBPK_1.
+- 19:11 UTC (23rd): B_LEFTOVER_1 kit tests running, gate next. LEFTOVER_2 prechecks pass, builds next. LIBPK_1 without HOME_CHANGE lines (README).
+- 19:13 UTC (23rd): K3_10 = 29 rows (00b22670 00b1f200 claimed), rerun. 009e2540 already on MAY.
+- 19:14 UTC (23rd): OWNER: pause the researchers to save usage. SR24 SR28 SR29 SR30 told to write ORIG_OPEN/PAUSE_SR*.md and end. Kit agents B4 B6 B7 go on, message only on gate pass / stop / claim. Do not start researchers again without need.
+- 19:15 UTC (23rd): LATER, question to the owner: 00a3f470 as ??1pair<pair<CCharString,CCharString>,CSoundAtmosChannelLH*> (best evidence, no PDB record of its own; text SR24 src3/SHARED/src/00a3f470.cpp). Keeps its name until then.
+- 19:16 UTC (23rd): SR24 PAUSED. B_SMALL_1 READY (00b6b700 00b6bab0 00b5a0d0, 2 names, waits for nothing) -> B4 together with K_LAST_1.
+- 19:17 UTC (23rd): SR29 PAUSED; PAUSE_SR29.md = freshness table, sent to B4 B6 B7. B_SOUNDDTORS_1 (k5o) and B_GETDEF_2 (k3a) dropped after B7's check. SR29 killed a B4 job by mistake (homefresh k_sb k_l2), B4 reruns.
+- 19:18 UTC (23rd): SR30 PAUSED (PAUSE_SR30.md). K3_5 READY. NOT READY: K3_7 (00cd3e7b outside uses own differing copy of 00cd2ae2), K3_10 (29 rows, 4 thin rows uncompiled; needs B_OWN_4 K_LEFT_3 FILLN_1), K3_13 (strong check + rerun 2 rows), K3_3B (no kit run). Resume SR30 when B7 reaches them.
+- 19:19 UTC (23rd): SR28 PAUSED (PAUSE_SR28.md). K_LAST_1 READY (15 rows/7 names) -> B4 after LIBPK_1, with B_SMALL_1. 474 of 494 covered by plans. All researchers paused.

@@ -1,5 +1,7 @@
 # O2_CLEARA and O2_CLEARB, STLport clear() pairs exchange their names (SR28, 2026-12-23)
 
+O2_CLEARB is dropped (main, 2026-12-23): 009aace0 and 009ef320 keep HEAD's names; reason in CLEAR_ORDER.md. O2_CLEARA is with account A's editor ED1.
+
 ## O2_CLEARA: STLport clear() pairs: _Rb_tree::clear at the lower address, map::clear or set::clear at the higher one
 
 READY TO BUILD (2026-12-23). 42 rows, all claimed: 20 pairs and the two callers. No wait, except that 00756d00 stands on the O2_10 text (B_CALLERNAMES_4): the text is src2/after_O2_10/00756d00.cpp; if O2_10 has not landed, build it together or leave the pair 007560c0 / 007563e0 and 00756d00 out. The two rows of a pair exchange their whole text apart from the address line, so both must land in one commit. Descriptive lines: <plans>/O2_CLEAR_descriptive.tsv (42 lines, two belong to part B). Table and trials: <plans>/CLEAR_ORDER.md.

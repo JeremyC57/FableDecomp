@@ -1,0 +1,6 @@
+row	kind	address	old	new	note
+00a39a00	self	00a39a00	(no line)	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	evidence FableWin
+00a39a00	source		00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp	<plans>/src2/00a39a00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a39a00	test		00/a3/CArray_DeallocateUnusedMemory_00a39a00_test.cpp	unchanged	PASS 2026-12-23 with the new source
+00a39a00	call	00a39610	??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	evidence none; is the self
+00a39610	move	00a39610	split_unknown	agree_std	

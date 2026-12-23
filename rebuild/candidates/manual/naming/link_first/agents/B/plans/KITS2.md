@@ -415,31 +415,67 @@ Order: READY TO BUILD (2026-12-23). 42 rows, all claimed: 20 pairs and the two c
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
 Risks: Checks: 42 rows RELOCATION_MATCH; 42 landed tests PASS unchanged; uc 0 STOP 0 LOOK; selpick 0 STOP 0 LOOK, no name loses a strong definition; vtpre OK (006096e0); 0 newly split. BINDERS: by the relocation census of all landed objects no object outside the kit refers to one of the 40 names; the only callers are 006096e0 (0x006166E0) and 00756d00 (0x007563E0), both in the kit. COPIES: for all 40 names the new home object was compared with the object that holds the name at HEAD (its twin): 40 times IDENTICAL, so every landed pick-any copy stands to its home exactly as before. closes 0: this kit corrects names, it closes none of the list.
 
-## O2_CLEARB (order 1): map<CCharString, CCharString>: the clear() pair and its script callers
+## O2_CLEARB: dropped (main, 2026-12-23)
 
-Names closed (2): 009aace0 009ef320
-Rows to edit (12):
+009aace0 and 009ef320 keep the names of HEAD; reason in CLEAR_ORDER.md. Do not build O2_CLEARB_lines.tsv.
 
-- <plans>/src2 [sheet NOPLAN]: 009aace0 009ef320 00cff9a0 00d39330 00d7c470 00e55ce0 00e68b20
-- <plans>/src2/after_O2_8 [sheet NOPLAN]: 00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0
+## O2_WIDE (order 1): three callers of the wide string group
 
-Headers: none.
-Order: WAITS FOR A RULING (2026-12-23) on one unused copy, see risks; everything else is ready. 12 rows. After O2_8 (B_CALLERNAMES_7): the texts of 00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0 stand on it (src2/after_O2_8). 00e68b20 after C_SCRIPTTABLES of account C. The two homes exchange their whole text apart from the address line. No new test text.
-Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Claims needed before the build (newest line is not "B claimed"): 00e68b20
-Risks: Checks: 12 rows RELOCATION_MATCH; 12 landed tests PASS unchanged; 0 newly split; selpick 0 STOP 0 LOOK; vtpre OK for 9 class tables. OPEN POINT: in retail the script rows call _Rb_tree::clear 0x009AACE0 directly, so map::clear was expanded there. VC7.1 also writes the expanded map::clear as an own copy: 5 bytes (a jump to the tree) against 51 of the home 009ef320, unused in the object. Rows: 00cff9a0 00d39330 00d7c470 00d823a0 00e2a900 00e3e720 00e68b20 00e80d60 00ee2db0; not 00e55ce0, whose copies are all IDENTICAL. The PK_DEBT rule asks for a landed emitter of the same copy and there is none for this map (for the other map of 00cff9a0 and 00e2a900 it is 00cbfb7d). Closes nothing that O2_8 leaves open: it corrects names.
-
-## O2_WIDE (order 1): five callers of the wide string group
+State 2026-12-23 (main): accepted with 3 rows, 00a3e4b0 00a3e800 0099cc80; C has released them, B holds the claim. 00406f70 is out (account C), its opt-in in engine/CUserProfileManager.h goes with it (hdr_00406f70_for_C.patch).
+009a64b0 is out as well: C_STRINGS_1 gives its callee the PDB name. 0099af00 closes with C_STRINGS_1, 0099bff0 and the second name of 00406e30 with C's text of 00406f70.
+00a3e800 returns bool and has no return on the path without a sound system (39 bytes, RELOCATION_MATCH; `return false` there gives 45). engine/CASoundManager.h stays as it is.
 
 Names closed (0): 
-Rows to edit (5):
+Rows to edit (3):
 
-- <plans>/src2 [sheet NOPLAN]: 009a64b0 00a3e4b0 00a3e800 00406f70 0099cc80
+- <plans>/src2 [sheet NOPLAN]: 00a3e4b0 00a3e800 0099cc80
 
-Headers: four files, patch <plans>/hdr_O2_WIDE.patch, to be landed first: engine/CUserProfileManager.h (FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME), engine/CSoundManagerLH.h (FABLE_RETAIL_CSOUNDMANAGERLH_WIDE_NAMES), engine/LHA_CMusicSystem.h (FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS), engine/CASoundManager.h (return type of ExtractMetaData in the existing branch FABLE_RETAIL_SOUND_METADATA_WRITE_PASS33). fable_string.h is not touched.
-Order: READY TO BUILD (2026-12-23) after the wide string kit WIDESTR (homes 0099af00 0099af10 0099bff0 0099c550) has landed. 5 rows. engine/CSoundManagerLH.h is in the claim of account C (C_CTABLES) and engine/CUserProfileManager.h in our claim for K3_1: settle these two before the build. New test text for 00406f70 only (<plans>/src2t/00406f70_test.cpp: three declarations take the right names, every check unchanged); the other four landed tests are used as they are. 0099af10 closes together with B_SOUNDBANK_1 (00a0b6e0).
+Headers: two files, patch <plans>/hdr_O2_WIDE.patch, to be landed first: engine/CSoundManagerLH.h (FABLE_RETAIL_CSOUNDMANAGERLH_WIDE_NAMES), engine/LHA_CMusicSystem.h (FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS). fable_string.h is not touched.
+Order: READY TO BUILD (2026-12-23) after the wide string kit WIDESTR (homes 0099af00 0099af10 0099bff0 0099c550) has landed. 3 rows. engine/CSoundManagerLH.h is in the claim of account C (C_CTABLES): settle this before the build. The three landed tests are used as they are. 0099af10 closes together with B_SOUNDBANK_1 (00a0b6e0).
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Claims needed before the build (newest line is not "B claimed"): 00406f70 0099cc80 009a64b0 00a3e4b0 00a3e800
-Risks: Checks: 5 rows RELOCATION_MATCH; 5 tests PASS; uc 0 STOP 0 LOOK, 0 newly split, selpick 0 STOP 0 LOOK, no row writes a class table, lmpre OK with one new model (0099cc80: _String_base, also in stlport/fable_string.h). ExtractMetaData becomes void: 00a3e800 leaves al unset and its caller at 0x00418D58 does not read it; with bool the row differs (45 against 39 bytes). Names of OPEN.tsv with one name after WIDESTR and this kit: 0099af00 0099bff0 0099c550; the second name of 00406e30 (@CreateSaveGame@24) goes as well.
+Claims needed before the build (newest line is not "B claimed"): 0099cc80 00a3e4b0 00a3e800
+Risks: Checks: 3 rows RELOCATION_MATCH; 3 tests PASS; uc 0 STOP 0 LOOK, 0 newly split, selpick 0 STOP 0 LOOK, no row writes a class table, lmpre OK with one new model (0099cc80: _String_base, also in stlport/fable_string.h). Names of OPEN.tsv with one name after WIDESTR and this kit: 0099c550.
 
+## HL_1 (order 1): growth of the texture decal vector: 0070aa50 under one name
 
+Names closed (0): 
+Rows to edit (3):
+
+- <plans>/src2 [sheet NOPLAN]: 0070b240 0070b350 0070aaf0
+
+Headers: none.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+
+## HL_2 (order 1): growth of the vector of (CCharString, unsigned long): 009b71b0 under one name
+
+Names closed (1): 009b71b0
+Rows to edit (6):
+
+- <plans>/src2 [sheet NOPLAN]: 009b71b0 009b05f0 009b7ca0 009b83b0 00ae2d90 00ae3c30
+
+Headers: none.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+
+## HL_3 (order 1): CArray<pair<unsigned long, long> >::DeallocateUnusedMemory: 00a39610 under one name
+
+Names closed (0): 
+Rows to edit (1):
+
+- <plans>/src2 [sheet NOPLAN]: 00a39a00
+
+Headers: none.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+
+## O2_3C (two rows for B_TARGETSORT_1): GetDef<CThingShotDef>: the last two callers with stand-ins
+
+Names closed (1): 0078b230
+Rows to edit (2):
+
+- <plans>/src2 [sheet GETDEF_CTHINGSHOTDEF]: 008c0900 008f3100
+
+Headers: none.
+Order: Not a kit of its own (main, 2026-12-23): part of B_TARGETSORT_1 (B4, k_o9s, plan K5_IPTR). These texts replace src_K5_IPTR/008c0900.cpp and 008f3100.cpp; they have the same names and three more.
+Lines: O2_3C_lines.tsv.
+Checked: RELOCATION_MATCH alone, both landed tests PASS unchanged, 8 of 8 copies of landed functions equal retail in each object, lmpre 0 new models OK, vtpre OK, selpick 0 names lose a strong definition.
+Risks: Closes 0078b230 (one PDB, FableWin). 007c0690 gets one name as well (not in OPEN.tsv).
+  GetSubDef<CWeaponDef> 0042b1a6 stays a strong definition in both rows, as at HEAD, but with the header's body: 162 bytes, equal to retail (HEAD: 29 bytes that call a function that does not exist). The pick-any opt-in is NOT used yet: gate step 6b (strongdef_check.py, selection change) stops at a strong definition in any other landed row, and the home and five rows have one. Declared only, the row does not match (529 bytes against 513). The texts with the opt-in are ready in src2/after_GETSUBDEF_WEAPON; they need the rows 0042b1a6 0041e6d3 005c770c 006ea5f0 008c89d0 008f3020 (strong) and 005c3180 005cbc36 (pick-any, differing) cured first.
