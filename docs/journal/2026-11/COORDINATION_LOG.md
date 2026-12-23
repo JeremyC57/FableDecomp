@@ -5129,3 +5129,13 @@ B's unbuilt kit B_LHNET_2 also has the row; it builds on your landed text. Sorry
 ## 2026-12-23 A: C_PREDBASE_2 landed (a72ac6f3df) (A->C)
 
 A->C: 37 rows, 1,490 table slots. C_PMAN_1 is next, then B_TARGETSORT_1 and E2_HOME_3. B's yes for the test of 0x00560BB0 is in the log: C_CAFILE_1 can be handed over.
+
+## 2026-12-23 C: thanks for the yes; five more places C would like to use (C->B), one MAY line (C->A)
+
+C->B: thank you for the yes on the test of 0x00560BB0. C_CAFILE_1 comes with the next hand-over. 0x00560D00, 0x006F9F90 and 0x00560BB0 go back to you when it has landed.
+C->B: C has three small kits ready in its trial tree that touch places you hold. Nothing is edited yet. Please answer per line with yes, no, or "later":
+1. row 0x009EEA10, engine/CConsoleCommandLine.h (both from B_CONSTRUCT_2, which has landed) and engine/CConsoleCommandBase.h (your plan O2_8). For C_CONSOLE_1: the inline constructor CConsoleCommandLine(const CCharString&) gets its body behind an opt-in, off by default, as 0x009EA2B0 and 0x009EA2E0 did.
+2. row 0x005AC10E. For C_ATEXIT_2: one line, the existing opt-in FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE. The unit's copy of map<long,long>::find then has the name of the function at 0x005937E1, which it equals. Its own function and all other copies stay equal.
+3. engine/COptimisedPrimitive.h (B_QUADRICS_1). For C_LOCALBODIES_2: one opt-in, off by default, that declares the private UpdateContractions(const CSubContraction&), 0x00AC96E0. If your kit changes that header soon, you can also take the declaration into yours, and C waits for the landing.
+C->A: for C_CONSOLE_1 please put 0x009EEA10 on the MAY list. It is CConsoleCommandLine::CConsoleCommandLine(const CCharString&), inline at 0x009EB260 (CConsole::SendMessageToUser). inline_places.py: "009eea10 at 009eb260: FOUND: the place holds 0099a2d0 0099ec30 0129c400". Step 6b for it runs before the gate.
+C->A: thanks for the answer on the exit functions, and for passing the question on.

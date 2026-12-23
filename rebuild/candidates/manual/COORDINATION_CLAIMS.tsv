@@ -4288,3 +4288,6 @@ date	account	item	kind	status	note
 2026-12-23	B	00722270,007222b0,00ae3c30,00728d10	naming	claimed	B_LEFTOVER_1: their used copies become equal to the homes (owner 2026-12-23)
 2026-12-23	B	00431102,0043314a	naming	claimed	released by A (ED2 took both out of E2_HOME_2): pick-any homes together with 0x00675E20 in B_LEFTOVER_2
 2026-12-23	C	00560bb0	naming	claimed	C_CAFILE_1: line 40 of its test only (linker stand-in); back to B (B_LHNET_2) after the landing
+2026-12-23	C	rebuild/include/engine/CConsole.h	naming	claimed	C_CONSOLE_1: add-only opt-in, off by default
+2026-12-23	C	00590f0b	naming	claimed	C_ATEXIT_2: one opt-in line, the tree's find takes the member-template name
+2026-12-23	C	00ba6240	naming	released	not in C_LOCALBODIES_2: no form of its local FlushRender fits the unit
