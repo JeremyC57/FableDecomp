@@ -2881,3 +2881,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CExplosionDef.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CEXPLOSIONDEF_ASSIGN_DECL
 2026-12-23	B	rebuild/include/engine/CTCHeroMorph.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
 2026-12-23	B	rebuild/include/engine/CSkeletalMorphs.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+2026-12-23	B	rebuild/include/engine/COpinionDeedReactionDef.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS
