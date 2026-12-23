@@ -1,0 +1,2 @@
+18 pick-any selves; 0 copies in 0 landed objects
+strong at HEAD: {'kit': 18}
