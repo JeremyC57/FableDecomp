@@ -1,0 +1,76 @@
+address	from	to	rule
+0047bde0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0050b420	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0070b930	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00579c35	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+006e6b60	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+006f46d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+006f4990	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0052ada0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin thing_manager.obj
+006f5610	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
+006f5650	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
+006f5ac0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
+00485400	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: tc_in_game_menu.obj (Ego_r, FableWin)
+00434870	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): two builds took it from different objects: subtitle_renderer.obj (Ego_d, FableWin), display_engine.obj (Ego_r)
+0041c800	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): static function of STLport's tree node, inline in _tree.h
+00487520	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0087c580 in player_global_event.obj
+004131a0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004131d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00415e50	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0042f7c1	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00431be0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00433f90	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004340d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00434240	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00436d30	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0043e3d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00441380	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00447bb0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c146	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c301	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c317	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c368	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c37e	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c394	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c3d8	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c5bd	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c5d3	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c5e9	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c5ff	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c615	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c62b	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c641	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c657	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c66d	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c683	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044c699	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0044f607	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00454eff	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00455572	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004556b8	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0045654c	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00456802	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0045686d	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00456de3	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004579f7	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00457efd	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00457f73	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004588fb	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00458c87	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0045933d	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00459537	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0045956c	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004595ff	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004596ee	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0045974e	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00459783	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0046a130	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0046f1b4	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+00473046	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+0047318d	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004784b3	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004935f8	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004b73a0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004c4160	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004d324b	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
+004d3291	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb

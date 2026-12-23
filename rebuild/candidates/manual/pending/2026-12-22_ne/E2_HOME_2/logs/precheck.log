@@ -1,0 +1,39 @@
+[gate_slot] slot 1 21:03:57 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/codex_review/kits/E2_HOME_2 $S/lanes/ED2/out_E2_HOME_2
+fatal: not a git repository (or any of the parent directories): .git
+[step 0] 21:03:58 +1s
+[step 0b] 21:04:09 +12s
+[step 0e] 21:04:09 +12s
+header snapshot: 80 staged sources / tests (0 new); HDR_AS_HEAD 62 rows
+[step 1] 21:04:10 +13s
+include_gate: 80 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 160 file(s)
+placeholder_gate: 80 staged files, 0 new placeholder identifiers
+[step 1e] 21:04:19 +22s
+header policy: 80 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 21:04:19 +22s
+oracle edits 0
+rows: 0; owners: 80
+[step 2] 21:04:19 +22s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 21:04:22 +25s
+strict headers: 80 rows, 62 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 80 owners, 0 the regrade refuses
+[step 3] 21:04:25 +28s
+table lines 11 to apply; 0 adds already in the table
+{'delete': 7, 'add': 4} misses 0
+multi-target before 26 after 26 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 756, now 756; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 26 (HEAD 26)
+[step 3b] 21:04:26 +29s
+# residual binders: 0
+[step 8] 21:04:29 +32s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 21:04:43 +46s
+KIT_E2_HOME_2_PRECHECK_PASS
