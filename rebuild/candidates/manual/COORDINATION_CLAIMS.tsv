@@ -3828,3 +3828,4 @@ date	account	item	kind	status	note
 2026-12-23	A	rebuild/include/libpk/CSoundEventManager.h	naming	claimed	NE3_BANK_CLASS_1: three lines, FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK in the second view (B_STRONG_31B has landed)
 2026-12-23	A	rebuild/include/engine/CString.h	naming	claimed	NE3_BANK_CLASS_1: operator<< at 0x00C0DF20 takes const void* (B_SUBEVENT_1 has landed)
 2026-12-23	C	00a91640,rebuild/include/engine/C3DClothPrimitive.h	naming	claimed	C_CLOTHREF: C3DClothPrimitive's constructor takes the PDB's reference (row 00ac3e00, caller 00a91640)
+2026-12-23	B	00a0bd00	naming	claimed	B_SOUNDBANK_1: CASoundBank constructor (released by C)
