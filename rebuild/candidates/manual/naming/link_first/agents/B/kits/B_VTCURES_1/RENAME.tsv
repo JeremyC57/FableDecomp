@@ -1,0 +1,11 @@
+old	new	address	note
+?FrameUpdate@CTCStockItem_Methods@@QAEXXZ	?FrameUpdate@CTCStockItem@@UAEXXZ	007f5070	the self (respell_batch)
+?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	007f5070	the call / reference to 0x007F4FC0 (respell_batch)
+?StartUpdate@CPSCBase@@QAEXH@Z	?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z	00af29c0	the self (respell_batch)
+?Update@CPSCBase@@QAEXHHH@Z	?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00af29d0	the self (respell_batch)
+?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00afe480	the self (respell_batch)
+?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b1b810	the self (respell_batch)
+?WriteBinary@CPSCDecalRenderer@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b1ba10	the self (respell_batch)
+?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z	?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00b1db00	the self (respell_batch)
+?PoolDecal@CPSCDecalRenderer@@QAE_NPAVCParticleSystem@@AAU?$_List_iterator@PAUCDecal@@@@@Z	?PoolDecal@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@AAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	00b1db00	the call / reference to 0x00B1D790 (respell_batch)
+?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z	?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z	00b1db00	the call / reference to 0x00AF5690 (respell_batch)

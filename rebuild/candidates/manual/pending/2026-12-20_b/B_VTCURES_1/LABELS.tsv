@@ -1,0 +1,8 @@
+address	name	evidence
+00af29c0	NParticleEngine::CPSCBase::StartUpdate	slot 8 of the vftable 0x0129F96C (and of 0x0129F3F4 0x0129F67C 0x0129FC1C 0x012A002C 0x012A04AC 0x012A0624 0x012A09BC); FableWin.pdb (one PDB); the overrides in Ego_r.pdb have the same signature
+00af29d0	NParticleEngine::CPSCBase::Update	slot 9 of the vftable 0x0129F96C (and of 0x0129F3F4 0x0129F67C 0x012A0374 0x012A0934 0x012A0B14); FableWin.pdb (one PDB); the overrides in Ego_r.pdb have the same signature
+00b1db00	NParticleEngine::CPSCDecalRenderer::Update	slot 9 of the vftable 0x012A09BC; Ego_r.pdb and FableWin.pdb
+00b1ba10	NParticleEngine::CPSCDecalRenderer::WriteBinary	slot 16 of the vftable 0x012A09BC; Ego_r.pdb and FableWin.pdb
+00b1b810	NParticleEngine::CPSCDecalRenderer::DatabaseCopy	slot 18 of the vftable 0x012A09BC; Ego_r.pdb and FableWin.pdb
+00afe480	NParticleEngine::CPSCRenderSprite::GetGUIName	slot 6 of the vftable 0x0129F67C; Ego_r.pdb and FableWin.pdb
+007f5070	CTCStockItem::FrameUpdate	slot 9 of the vftable 0x01240C1C; Ego_r.pdb and FableWin.pdb

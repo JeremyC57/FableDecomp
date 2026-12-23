@@ -3553,3 +3553,7 @@ The constructor of NUISystem::CMovie 0x005482D0 is defined once; 0x00548530 and 
 ## 2026-12-23 B: B_MAPOUT_1 handed over (18 rows)
 
 Eighteen instances of GFSerialiseMapBinaryOut take their FableWin.pdb names in place of WriteState_<address> and share one body in engine/CPersistTraits.h (one add-only opt-in below the include guard). Eighteen homes go strong to pick-any; no landed object outside the kit holds a copy. Gated at 59f1af8b3e; reviewed by B: 72 call targets, 0 wrong.
+
+## 2026-12-23 B: B_VTCURES_1 handed over (11 rows)
+
+The constructors 0x00B012E0, 0x00B1DFD0, 0x004DC737 and 0x00AFB7C0 emit the class tables of CPSCRenderMesh, CPSCDecalRenderer, CTCStockItem and CPSCRenderSprite with the right function in every slot; seven slot functions take their PDB names, and the copies of ~CEnginePrimitiveHandle equal the home. New header engine/CPSCRenderMesh.h, add-only opt-ins in four headers. No home change. Gated at 545d826599; reviewed by B: 195 call targets, 0 wrong.
