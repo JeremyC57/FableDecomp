@@ -4271,6 +4271,14 @@ date	account	item	kind	status	note
 2026-12-23	A	0077ee70,00781ce0	naming	claimed	editor ED1: E1_TABDTOR_1 (~CTCHeroCentre, ~CTCFlammable)
 2026-12-23	C	00401620	naming	claimed	C_CAFILE_1: new thin row of 0x00402510, ??1CAFile@@UAE@XZ (its own function; the binding leaves 0x0099A300)
 2026-12-23	C	00a45d20	naming	claimed	C_BASEDTOR_2: ~CCountedPointer<C3DSkeletalMorphParameter::CShared> gets its PDB name with its caller 0x00A46420
+2026-12-23	C	00ad9f10	naming	released	to B for B_BANKTREES_1 (two defines); back to C after its landing (InsertBlock unit with 0x00AD92E0)
+2026-12-23	C	00aca830	naming	released	to B for B_QUADRICS_1 (one extern template line, with the name of 0x00AD6740)
+2026-12-23	C	rebuild/include/fable_string.h	naming	claimed	C_STRINGS_2: opt-ins for the fill constructors and SetString, off by default
 2026-12-23	B	0083ff80,008410d0	naming	claimed	B_LHNET_1: 0083ff80 joins the one file of LHHttp.obj; 008410d0 takes a nested opt-in of LHHttp2.h
 2026-12-23	B	00aca830,0052c610	naming	claimed	00aca830: B_QUADRICS_1, released by C in the log; 0052c610: B_HOTNAMES_2, include row of 00523540
 2026-12-23	B	00523540	naming	claimed	released by A (editor ED2, no edit begun): B_HOTNAMES_2; back to A (ED2) when it has landed
+2026-12-23	B	00491ad2	naming	claimed	B_LEFTOVER_2: one inline word, so that its copy of 00403c60 is pick-any like the home
+2026-12-23	C	00ad9f10	naming	claimed	back to C: B_BANKTREES_1 does without it (InsertBlock unit with 0x00AD92E0)
+2026-12-23	C	00ad92e0	naming	claimed	C_INSERTBLOCK (unit with 0x00AD9F10)
+2026-12-23	C	rebuild/include/engine/CEnginePrimitiveRenderUtil.h	naming	claimed	C_BILLBOARD_1: one opt-in, constructor declared only, off by default
+2026-12-23	C	00b33b50	naming	claimed	C_USENAMES (constructor 0x00BBEAF0 takes a plain reference, named by A)

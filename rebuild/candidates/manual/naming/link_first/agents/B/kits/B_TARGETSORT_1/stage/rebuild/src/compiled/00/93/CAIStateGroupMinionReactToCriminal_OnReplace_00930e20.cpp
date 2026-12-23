@@ -1,0 +1,105 @@
+// CAIStateGroup_MinionReactToCriminal::OnReplace() -- drop creature mode 15; if this state group overrode the house locking and the (live, locked) home is not the creature's own home, unlock it again; stamp the leave frame
+// Grade: RELOCATION_MATCH -- the unlock is an inline member of the lock (`void Unlock() { Locked = 0; }`) called on the GetPItem() result: VC7.1 then clears the bit in place (`and byte ptr [eax+0D4h],0FEh`); the direct bitfield store on the call result is a load/and/store
+// Leaf: ?OnReplace@CAIStateGroup_MinionReactToCriminal@@UAEXXZ
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00930E20, length 179 bytes (+ int3 padding).
+// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x31 = CTCCreatureModeManager, bit 17 of
+// the dword at +0x24; miss path reads the never-written out slot), CTCCreatureModeManager::RemoveMode @ 0x0073ABA0,
+// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (IS_THING_ALIVE, the lock test, the creature's own home pointer at
+// +0x170, the compare and the unlock), CWorld::GetFrame @ 0x0049D870.
+// Shape: the creature's own home is a named local read before the PHome GetPItem it is compared with (held in edi);
+// the building lock flag is a 1-bit bitfield at +0xd4 (`test byte` / `and byte ..,0FEh` in place).
+// Engine header names (PHome +0x1c, FrameLastLeftStategroup +0x24, OverrodeLocking +0x2c); the header flattens the
+// base, so the class is modelled locally.
+// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#include "fable_compiler.h"
+class CTCBase;
+class CThing;
+class CWorld;
+
+// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CAIBrain { public:
+    unsigned char _pad[0x18];
+    CThing* PCreature;                          // +0x18
+};
+
+class CAIStateGroupBase { public:
+    virtual ~CAIStateGroupBase();               // slot 0
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual bool IsStillValid();                // slot 5  (+0x14)
+    virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void Cleanup();                     // slot 9  (+0x24)
+    virtual void OnReplace();                   // slot 10 (+0x28)
+    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+    virtual void Update();                      // slot 12 (+0x30)
+    virtual void InitStateGroup();              // slot 13 (+0x34)
+    CAIBrain* PBrain;                           // +0x04
+    long ScriptAIPriority;                      // +0x08
+    void* Name_PStringData;                     // +0x0c
+    unsigned char Terminated;                   // +0x10
+    unsigned char Priority;                     // +0x11
+    unsigned char Enabled;                      // +0x12
+    unsigned char _pad_0x13;
+};
+
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThingBuilding;
+class CThingPlayerCreature;
+
+
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+{
+    if (p.GetPItem() != 0) {
+        if (!((CThing*)p.GetPItem())->IsDead())
+            return true;
+    }
+    return false;
+}
+
+class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
+
+class CTCCreatureModeManager { public:
+    void RemoveMode(unsigned long mode);                 // 0x0073ABA0
+};
+struct CThingBuildingLock {
+    unsigned char _pad[0xd4];
+    unsigned char Locked : 1;                   // +0xd4 bit 0
+    void Unlock() { Locked = 0; }
+};
+struct CHomeOwner {
+    unsigned char _pad[0x170];
+    CIntelligentPointer<CThingBuilding> PHome;          // +0x170
+    CThing* GetPHome() { return (CThing*)PHome.GetPItem(); }
+};
+
+struct CAIStateGroup_MinionReactToCriminal : CAIStateGroupBase {
+    CIntelligentPointer<CThingPlayerCreature> PHero;          // +0x14 CIntelligentPointer<CThingPlayerCreature>
+    CIntelligentPointer<CThingBuilding> PHome;          // +0x1c CIntelligentPointer<CThingBuilding>
+    long FrameLastLeftStategroup;               // +0x24
+    long FrameToNextSpeak;                      // +0x28
+    bool OverrodeLocking;                       // +0x2c
+    bool HeroInsideHouse;                       // +0x2d
+    bool MeInsideHouse;                         // +0x2e
+    bool GuardInsideHouse;                      // +0x2f
+    virtual void OnReplace();
+};
+
+void CAIStateGroup_MinionReactToCriminal::OnReplace()
+{
+    CTCCreatureModeManager* modes;
+    PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+    modes->RemoveMode(0xf);
+    if (OverrodeLocking && IS_THING_ALIVE(PHome) && ((CThingBuildingLock*)PHome.GetPItem())->Locked) {
+        CThing* ownHome = ((CHomeOwner*)PBrain->PCreature)->GetPHome();
+        if ((CThing*)PHome.GetPItem() != ownHome)
+            ((CThingBuildingLock*)PHome.GetPItem())->Unlock();
+    }
+    FrameLastLeftStategroup = CWorld::GetFrame();
+}
