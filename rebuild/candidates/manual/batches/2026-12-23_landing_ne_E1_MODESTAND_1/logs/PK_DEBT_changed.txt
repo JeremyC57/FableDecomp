@@ -1,0 +1,3 @@
+008db030 no-home debt copy changed: ??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z
+008db0e0 no-home debt copy changed: ??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z
+008db190 no-home debt copy changed: ??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z

@@ -11,7 +11,7 @@
 // CParticleUpdateCCompareParamDesc<unsigned long> comparators.
 // Layout: as the constructor 0x006E24D0 / the landed CParticleEmitter: VectorParams +0x04 (data +4/+8, comparator
 // byte +0x10, Dirty +0x11), UpdateParams +0x14 (data +0x14/+0x18, comparator +0x20, Dirty +0x21).
-// Shape: each map's inline Sort() -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`; the comparator
+// Shape: each map's inline Update() -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`; the comparator
 // byte is zero-extended into the pushed dword.
 #include "engine/C3DVector.h"
 
@@ -30,7 +30,7 @@ template <class K, class V, class C> class CVectorMap { public:   // retail 16 b
     CVector<std::pair<K, V> > Data;                   // +0x00
     C                          Compare;                // +0x0c empty comparator
     bool                       Dirty;                  // +0x0d
-    void Sort()
+    void Update()                                     // 0x0076C360 / 0x0076C6B0, inline here
     {
         if (Dirty) {
             std::sort(Data.begin(), Data.end(), Compare);
@@ -58,8 +58,8 @@ template <class A, class B> class CParticleUpdateParameters { public:        // 
 
 template <class A, class B> void CParticleUpdateParameters<A, B>::Update()
 {
-    VectorParams.Sort();
-    UpdateParams.Sort();
+    VectorParams.Update();
+    UpdateParams.Update();
 }
 
 template void CParticleUpdateParameters<unsigned long, unsigned long>::Update();

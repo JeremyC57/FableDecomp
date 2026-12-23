@@ -73,7 +73,9 @@ public: float DamageForMaximumBlood;
 public: virtual void Transfer(CPersistContext & p0);
 public: CGlobalDef(const CGlobalDef & p0);
 public: CGlobalDef();
+#ifndef FABLE_RETAIL_CGLOBALDEF_DTOR_IMPLICIT
 public: virtual ~CGlobalDef();
+#endif
 public: CGlobalDef & operator=(const CGlobalDef & p0);
 };
 FABLE_STATIC_ASSERT(sizeof(CGlobalDef)==336);

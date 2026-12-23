@@ -1,52 +1,52 @@
-#include <stdio.h>
+// Behaviour test of Sort (0x00681420) on the row's own object: std::sort gets the map's first and last element and its compare object, then the
+// "needs sorting" flag at +0x0D is cleared. std::sort is a recording stand-in under its retail name.
+#include <cstdio>
 
-class CGuiVarTransferBool
-{ public:
-    void*         field0;
-    void*         field4;
-    int           field8;
-    bool          valueC;
-    unsigned char valueD;
-};
-
-static void*         g_lastSelf;
-static void*         g_lastEdx;
-static int           g_lastValue;
-static int           g_called;
-
-extern void __fastcall guivar_bool_helper(void* self, void* edx, bool value)
-{
-    g_lastSelf  = self;
-    g_lastEdx   = edx;
-    g_lastValue = value ? 1 : 0;
-    g_called++;
+enum EReactionSpeechType { SPEECH };
+template <class K, class V> class CKeyPairCompareLess { public: bool Flag; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class C> void __fastcall sort(I first, I last, C compare);
 }
+typedef EReactionSpeechType Key;
+typedef long Value;
+typedef CKeyPairCompareLess<EReactionSpeechType, long> Compare;
+typedef std::pair<Key, Value> Element;
+template <class K, class V, class C> class CVectorMap { public:
+    void Sort();
+    void Update();
+    std::pair<K, V>* Begin;      // +0x00
+    std::pair<K, V>* End;        // +0x04
+    std::pair<K, V>* Capacity;   // +0x08
+    C Less;                      // +0x0C
+    bool NeedsSorting;           // +0x0D
+};
+typedef CVectorMap<Key, Value, Compare> Map;
+template <> void Map::Sort();   // the row
 
-void __fastcall TransferToGui(CGuiVarTransferBool* self);
+static int g_calls; static void* g_first; static void* g_last; static bool g_flag;
+namespace std {
+template <> void __fastcall sort<Element*, Compare>(Element* first, Element* last, Compare compare)
+{
+    ++g_calls; g_first = first; g_last = last; g_flag = compare.Flag;
+}
+}
 
 int main()
 {
-    int a, b;
-    CGuiVarTransferBool o;
-    o.field0 = &a;
-    o.field4 = &b;
-    o.field8 = 0;
-    o.valueC = 1;
-    o.valueD = 0xEE;
-
-    TransferToGui(&o);
-
-    if (g_called == 1 &&
-        g_lastSelf == &a &&
-        g_lastEdx == &b &&
-        g_lastValue == 1 &&
-        o.valueD == 0)
-    {
-        printf("00681420_TEST PASS\n");
-    }
-    else
-    {
-        printf("FAIL called=%d value=%d valueD=%d\n", g_called, g_lastValue, (int)o.valueD);
-    }
+    static unsigned char room[256];
+    Element* elements = reinterpret_cast<Element*>(room);
+    Map map;
+    map.Begin = elements; map.End = elements + 3; map.Capacity = elements + 4; map.Less.Flag = true; map.NeedsSorting = true;
+    map.Sort();
+    if (g_calls != 1 || g_first != elements || g_last != elements + 3 || !g_flag || map.NeedsSorting) { printf("FAIL first\n"); return 1; }
+    map.Less.Flag = false;
+    map.Sort();                 // the flag is clear now
+    if (g_calls != 2 || map.NeedsSorting) { printf("FAIL second\n"); return 1; }
+    map.End = elements + 1; map.NeedsSorting = true;
+    map.Sort();
+    if (g_calls != 2 + 1 || g_last != elements + 1 || g_flag || map.NeedsSorting) { printf("FAIL third\n"); return 1; }
+    if (map.Begin != elements || map.Capacity != elements + 4) { printf("FAIL map\n"); return 1; }
+    printf("00681420_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,11 @@
+??$_Destroy@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@0@Z
+??$_Destroy@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@YAXPAU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@0@@Z
+??$_Destroy@VCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@@Z
+??$__destroy_aux@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@0ABU__false_type@0@@Z
+??1?$_Vector_base@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAE@XZ
+??1?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAE@XZ
+??1?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAE@XZ
+??1CHeroLogBookEntry@CHeroLogBook@@QAE@XZ
+??_GCHeroLogBookEntry@CHeroLogBook@@QAEPAXI@Z
+?_S_left@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@@Z
+?_S_right@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@@Z

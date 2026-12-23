@@ -1,0 +1,8 @@
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+004d6bc0	?Release@?$CDefPointer@$$CBVCLightningDef@@@@QAEXXZ
+004d799a	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+004d9b57	??1?$CDefPointer@$$CBVCLightningDef@@@@QAE@XZ
+004da6f7	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
+0076ada0	?_M_insert_overflow@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z
+007f47f0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV3@ABU__false_type@2@I_N@Z

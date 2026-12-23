@@ -1,0 +1,1 @@
+ROWDATA E1_TYPED_1: 97 rows read, 222 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

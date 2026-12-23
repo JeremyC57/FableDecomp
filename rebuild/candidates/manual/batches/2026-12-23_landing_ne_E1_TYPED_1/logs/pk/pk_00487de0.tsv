@@ -1,0 +1,12 @@
+# leaf ?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCGlobalDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCGlobalDef@@@@QAEXXZ
+EQ	EQ	0048c950	a,b	pickany	75	75	y	y	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCGlobalDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ

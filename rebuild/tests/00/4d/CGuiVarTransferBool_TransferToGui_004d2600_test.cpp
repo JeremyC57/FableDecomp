@@ -1,39 +1,52 @@
-#include <stdio.h>
+// Behaviour test of Sort (0x004D2600) on the row's own object: std::sort gets the map's first and last element and its compare object, then the
+// "needs sorting" flag at +0x0D is cleared. std::sort is a recording stand-in under its retail name.
+#include <cstdio>
 
-class CGuiVarTransferBool { public:
-    void* target;
-    void* context;
-    char  pad8[4];
-    bool  value;
-    unsigned char done;
-};
-
-static void* g_a;
-static void* g_b;
-static bool  g_c;
-static int   g_called;
-
-extern "C" void __fastcall Helper_4d2470(void* a, void* b, bool c)
-{
-    g_a = a; g_b = b; g_c = c; g_called = 1;
+enum EConversationAttitude { ATTITUDE };
+template <class K, class V> class CKeyPairCompareLess { public: bool Flag; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class C> void __fastcall sort(I first, I last, C compare);
 }
+typedef float Key;
+typedef EConversationAttitude Value;
+typedef CKeyPairCompareLess<float, EConversationAttitude> Compare;
+typedef std::pair<Key, Value> Element;
+template <class K, class V, class C> class CVectorMap { public:
+    void Sort();
+    void Update();
+    std::pair<K, V>* Begin;      // +0x00
+    std::pair<K, V>* End;        // +0x04
+    std::pair<K, V>* Capacity;   // +0x08
+    C Less;                      // +0x0C
+    bool NeedsSorting;           // +0x0D
+};
+typedef CVectorMap<Key, Value, Compare> Map;
+template <> void Map::Sort();   // the row
 
-void __fastcall TransferToGui(CGuiVarTransferBool* self);
+static int g_calls; static void* g_first; static void* g_last; static bool g_flag;
+namespace std {
+template <> void __fastcall sort<Element*, Compare>(Element* first, Element* last, Compare compare)
+{
+    ++g_calls; g_first = first; g_last = last; g_flag = compare.Flag;
+}
+}
 
 int main()
 {
-    CGuiVarTransferBool o;
-    o.target = (void*)0x1111;
-    o.context = (void*)0x2222;
-    o.value = true;
-    o.done = 0x77;
-
-    TransferToGui(&o);
-
-    if (g_called && g_a == (void*)0x1111 && g_b == (void*)0x2222
-        && g_c == true && o.done == 0)
-        printf("004d2600_TEST PASS\n");
-    else
-        printf("FAIL a=%p b=%p c=%d done=%d\n", g_a, g_b, (int)g_c, o.done);
+    static unsigned char room[256];
+    Element* elements = reinterpret_cast<Element*>(room);
+    Map map;
+    map.Begin = elements; map.End = elements + 3; map.Capacity = elements + 4; map.Less.Flag = true; map.NeedsSorting = true;
+    map.Sort();
+    if (g_calls != 1 || g_first != elements || g_last != elements + 3 || !g_flag || map.NeedsSorting) { printf("FAIL first\n"); return 1; }
+    map.Less.Flag = false;
+    map.Sort();                 // the flag is clear now
+    if (g_calls != 2 || map.NeedsSorting) { printf("FAIL second\n"); return 1; }
+    map.End = elements + 1; map.NeedsSorting = true;
+    map.Sort();
+    if (g_calls != 2 + 1 || g_last != elements + 1 || g_flag || map.NeedsSorting) { printf("FAIL third\n"); return 1; }
+    if (map.Begin != elements || map.Capacity != elements + 4) { printf("FAIL map\n"); return 1; }
+    printf("004d2600_TEST PASS\n");
     return 0;
 }

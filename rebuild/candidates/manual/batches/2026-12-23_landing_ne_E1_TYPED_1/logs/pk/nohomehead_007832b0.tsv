@@ -1,0 +1,10 @@
+??0iterator@CHeroCrowdMap@@QAE@PAU_Rb_tree_node_base@@@Z
+??9iterator@CHeroCrowdMap@@QBE_NABU01@@Z
+??Diterator@CHeroCrowdMap@@QBEAAU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@XZ
+??Eiterator@CHeroCrowdMap@@QAEAAU01@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+?begin@CHeroCrowdMap@@QAE?AUiterator@1@XZ
+?clear@CHeroCrowdMap@@QAEXXZ
+?end@CHeroCrowdMap@@QAE?AUiterator@1@XZ

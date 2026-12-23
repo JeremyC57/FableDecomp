@@ -1,0 +1,12 @@
+selection	2	2	same
+size	117	117	same
+value	0	0	same
+bytes	04095f2497186fad8d4ed32adbccf2b09d274a48	04095f2497186fad8d4ed32adbccf2b09d274a48	same
+relocs	6	6	same
+  reloc	+1a	type 20	?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@2@@Z
+  reloc	+34	type 20	??1CWideString@@QAE@XZ
+  reloc	+3c	type 20	??1CWideString@@QAE@XZ
+  reloc	+43	type 20	??1CWideString@@QAE@XZ
+  reloc	+57	type 20	_free
+  reloc	+60	type 20	_free
+IDENTICAL

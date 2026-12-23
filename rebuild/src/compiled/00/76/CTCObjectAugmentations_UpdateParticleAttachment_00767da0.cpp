@@ -159,8 +159,8 @@ public:
     CVectorMap() : Dirty(false) { }
     value_type* LowerBound(const K& key);                     // 0x0040F020 for the TC map
     void Insert(const value_type& value) { Data.push_back(value); Dirty = true; }
-    void Sort() { std::sort(Data.begin(), Data.end(), Compare); }
-    void Update() { if (Dirty) { Sort(); Dirty = false; } }
+    void Sort() { std::sort(Data.begin(), Data.end(), Compare); Dirty = false; }   // 0x0076C180 / 0x0076C380
+    void Update() { if (Dirty) Sort(); }                                           // 0x0076C360 / 0x0076C6B0
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 namespace NParticleEngine {

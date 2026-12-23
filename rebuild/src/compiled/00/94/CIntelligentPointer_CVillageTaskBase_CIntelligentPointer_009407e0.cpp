@@ -1,19 +1,15 @@
-// CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/94/CIntelligentPointer_CIntelligentPointer_009407e0.cpp: the constructor stores vtable 0x0125A8A4, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCVillageTaskBase@@@@` = CIntelligentPointer<CVillageTaskBase>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x009407E0, 37 bytes.
-#include <stddef.h>
-class CBaseObject;
-class CVillageTaskBase;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-template class CIntelligentPointer<CVillageTaskBase>;
+// CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskHorn>(CIntelligentPointer<CVillageTaskHorn>&) -- converting constructor:
+//   base constructor, this instance's table, then SetPItem(other's item)
+// Leaf: ??$?0VCVillageTaskHorn@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskHorn@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009407E0, 37 bytes. Callees: CBaseIntelligentPointer() 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90;
+//   table 0x0125A8A4.
+// Name: FableWin.pdb has seven instances of this constructor for CVillageTaskBase, one in the object of each task's state group; this row stands
+//   between functions of CVillageTaskHorn in retail.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CVILLAGETASKHORN
+#include "engine/CVillageTaskHorn.h"
+
+template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskHorn>&);
+

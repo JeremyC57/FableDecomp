@@ -1,0 +1,2101 @@
+diff --git a/rebuild/include/engine/CEngineLightingManager.h b/rebuild/include/engine/CEngineLightingManager.h
+index b0e90b3cf4..9299f96626 100644
+--- a/rebuild/include/engine/CEngineLightingManager.h
++++ b/rebuild/include/engine/CEngineLightingManager.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINELIGHTINGMANAGER
++#define FABLE_RETAIL_CENGINELIGHTINGMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINELIGHTINGMANAGER_H
+ #define FABLE_ENGINE_CENGINELIGHTINGMANAGER_H
+ #include "fable_compiler.h"
+@@ -110,7 +122,23 @@ enum ELightingManagerShadowMode { };
+ #else
+ class CEngineLocalLightArray;
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
++class CEngineComponentParams;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERendered;
++#endif
+ class CEngineLightingManager : public CEnginePrimitiveManager, public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
++public:
++    virtual ~CEngineLightingManager();                                                                                       // slot 0
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B484B0
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B47980
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_LIGHT_CACHE_SPHERE_PASS30
+     CEngineLocalLightArray* GetLightsInSphere(const C3DBoundingSphere& sphere, long max_lights,
+@@ -164,7 +192,9 @@ public:
+     // slots and CEngineComponent::PeekSceneFilterFlags (Ego_r.pdb / FableWin.pdb spellings).
+ #ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_FRAMESTART
+     // Retail opt-in (Codex pass22): both original PDBs, module983; native secondary-base slot012A2240.
++#ifndef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+     virtual void FrameStart(const CEngineComponentParams& comp_params);
++#endif
+     void UpdateShadowScene(const CEngineCamera& camera);
+ private:
+     void UpdateShadowedSpotLights();
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
+index 333a44cefd..2aa2cd7c9d 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h
+@@ -1,3 +1,45 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERFLARESPRITES
++#ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERFLARESPRITES_H
++#define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERFLARESPRITES_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERendered;
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++#endif
++#include "engine/CEnginePrimitiveManagerSprites.h"
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS
++#ifndef FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER
++#endif
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVertexShader.h"
++class CVertexBufferWin32;
++#endif
++class CEnginePrimitiveManagerFlareSprites : public CEnginePrimitiveManagerSprites {
++public:
++    virtual ~CEnginePrimitiveManagerFlareSprites();                                                                          // slot 0 0x00BCE630
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BCDF50
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BCE030
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);         // slot 7 0x00BCDF10
++public:   // members: flat class of this header
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS   // the two members with their PDB types (the destructor 0x00BCE160 destroys them)
++    std::map<unsigned long, CCountedPointer<CVertexBufferWin32> > FlareVertexBuffers;   // +0x0c
++    CVertexShader VertexShaderFlareTest;                     // +0x18
++#else
++    unsigned char FlareVertexBuffers[0xc];                   // +0x0c map<unsigned_long,CCountedPointer<CVertexBufferWin32>,std::less<unsigned_long>,std::allocator<std::pair<unsigned_long_const_,CCountedPointer<CVertexBufferWin32>_>_>_>
++    unsigned char VertexShaderFlareTest[0x8];                // +0x18 CVertexShader
++#endif
++    float         FadeInSpeed;                               // +0x20
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERFLARESPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERFLARESPRITES_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_CLASS
+@@ -17,7 +59,7 @@ public:
+ private:
+     unsigned char Unmodeled_0xc[0x24 - 0xc];
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManagerFlareSprites) == 0x24);
++FABLE_STATIC_ASSERT_AT(20, sizeof(CEnginePrimitiveManagerFlareSprites) == 0x24);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CEnginePrimitiveManagerFlareSprites = 0x28.
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerMeshBase.h b/rebuild/include/engine/CEnginePrimitiveManagerMeshBase.h
+index c6d7dbbcad..ce28a06a99 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerMeshBase.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerMeshBase.h
+@@ -16,7 +16,12 @@ template<class K,class V> class CKeyPairCompareLess;
+ template<class K,class V,class C> class CVectorMap;
+ class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
+ public:
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR
+     virtual ~CEnginePrimitiveManagerMeshBase();
++#else
++    // Opt-in (rows 0x00BEBC30 / 0x00BEDA90): the destructor is implicit in retail; the deleting destructor 0x00BEDA90 calls
++    // ~CEnginePrimitiveManagerOcclusionBase 0x00B38590 itself.
++#endif
+ #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+ // Original Ego_r/FableWin TPI and module916 call sites; private evidence in00ba115c.
+  static ERenderMode FABLE_FASTCALL GetAppropriateRenderMode(const C3DMeshMaterial*,unsigned long,unsigned long);
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerParticleGroup.h b/rebuild/include/engine/CEnginePrimitiveManagerParticleGroup.h
+index aead8f9481..d7e49148c2 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleGroup.h
+@@ -1,3 +1,9 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_H
+ // New header (chunk 2045, row 0x00BB8EF0): CEnginePrimitiveManagerParticleGroup : CEnginePrimitiveManager (Fable.exe RTTI
+@@ -11,16 +17,40 @@
+ #include "engine/CEnginePrimitiveManager.h"
+ #include "engine/C3DVector.h"
+ class CPixelShader;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ #pragma pack(push, 1)
+ class CEnginePrimitiveManagerParticleGroup : public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BBCEB0
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BBCF30
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BBC460
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);         // slot 7 0x00BBBF70
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR
+     // Retail opt-in (wfE7, row 0x00B33B50): ??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z (retail 0x00BBBF40,
+     // `new` of 0x28) and the three CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names). Declarations only.
+     CEnginePrimitiveManagerParticleGroup(CArray<CEngineScene*>& scenes);   // 0x00BBBF40
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
++#endif
+ #endif
+     long SetUpPointLights();                                             // 0x00BBC0B0
+     void SetupPixelShader(unsigned long index, const CPixelShader& stipple, const CPixelShader& normal);   // 0x00BBCC70
+@@ -34,7 +64,9 @@ public:
+     // ?RenderSubPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z (slot 5, 0x00BBC460) and
+     // the protected ?RenderSubPrimGroups@CEnginePrimitiveManagerParticleGroup@@IAEXAAVCEngineInternalPrimitiveBase@@W4ERenderPassType@@ABVCMatrix3x4@@@Z
+     // (0x00BBC130); the data protected for the derived 2D manager (0x00BE0EB0 writes PointLightsSet .. WriteZBuffer in place).
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub, ERenderPassType pass);           // 0x00BBC460
++#endif
+ protected:
+     void RenderSubPrimGroups(CEngineInternalPrimitiveBase& primitive, ERenderPassType pass, const class CMatrix3x4& transform);   // 0x00BBC130
+ #else
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h b/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
+index 632d8a8585..b406509f49 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
+@@ -9,10 +18,27 @@
+ #include "engine/CCountedPointer.h"
+ class CEnginePrimitiveManagerSpriteTrails;
+ class CEngineScene;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BBDDC0
++private:
++#endif
+ public:
+     CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
++#if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BBF1C0 stores no vftable of this class
+     virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+index 4159098761..14183e4833 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+@@ -1,3 +1,16 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CLASS
++#endif
++#undef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_TYPED_PASS26
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
+@@ -67,7 +80,25 @@ FABLE_STATIC_ASSERT_AT(43, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0x
+ #include "engine/CEnginePrimitiveManagerOcclusionBase.h"
+ #include "engine/CArray.h"
+ class CEngineScene;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOcclusionBase {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
++private:
++    virtual void FrameEnd();                                                                                                 // slot 4 0x00BAC320
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BAA4D0
++    virtual void RenderNonsortedPrimitives();                                                                                // slot 11 0x00BAC0F0
++private:
++#endif
+ public:
+     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);   // 0x00BABB50
+     virtual ~CEnginePrimitiveManagerRepeatedZSprites();
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerSprites.h
+index 65cc73b42f..43010fd1ce 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerSprites.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERSPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERSPRITES_H
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
+@@ -7,10 +16,27 @@
+ #include "engine/CEnginePrimitiveManager.h"
+ #include "engine/CArray.h"
+ class CEngineScene;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveManagerSprites : public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BAD2E0
++private:
++#endif
+ public:
+     CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& scenes);   // 0x00BACF70
++#if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BB18B0 calls ~CBaseClassNonCopyable
+     virtual ~CEnginePrimitiveManagerSprites();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+diff --git a/rebuild/src/compiled/00/98/CPixelShader_operator_00987e50.cpp b/rebuild/src/compiled/00/98/CPixelShader_operator_00987e50.cpp
+index 6522521ee3..8fb9c5fe8b 100644
+--- a/rebuild/src/compiled/00/98/CPixelShader_operator_00987e50.cpp
++++ b/rebuild/src/compiled/00/98/CPixelShader_operator_00987e50.cpp
+@@ -12,34 +12,15 @@
+ // Shape: the old data pointer is a LOCAL copy (`mov ecx,[esi+4] ; dec [ecx+8] ; jne ; mov eax,[ecx] ; push 1 ;
+ // call [eax]` -- the member form re-reads Data after the decrement); `delete` of the polymorphic object folds
+ // its own null test into the enclosing `if`; the new data is not null-tested before `inc [eax+8]`.
+-// Layouts = Ego_r.pdb: CPixelShader {vptr (CountReferences), CPixelShaderData* Data +4}; CPixelShaderData
+-// {vptr, IDirect3DPixelShader9* PixelShader +4, ReferenceCount +8, ConstCount +0xC, ConstIndices +0x10}.
++// The body stands in the class (engine/CPixelShader.h), as retail has it: other functions hold it expanded.
++//   The function here is the compiler's out-of-line copy of it, a pick-any COMDAT.
+ // Leaf: ??4CPixelShader@@QAEXABV0@@Z
++#include "engine/CPixelShader.h"
+ 
+-struct IDirect3DPixelShader9;
+-
+-struct CPixelShaderData {                        // Ego_r.pdb, 20 bytes
+-    virtual ~CPixelShaderData();                 // slot 0: the scalar deleting destructor (`push 1 ; call [eax]`)
+-    IDirect3DPixelShader9* PixelShader;          // +0x04
+-    unsigned long          ReferenceCount;       // +0x08
+-    unsigned long          ConstCount;           // +0x0C
+-    long*                  ConstIndices;         // +0x10
+-};
+-
+-class CPixelShader { public:
+-    virtual unsigned long CountReferences();     // slot 0
+-    CPixelShaderData* Data;                      // +0x04
+-    void operator=(const CPixelShader& other);
+-};
+-
+-void CPixelShader::operator=(const CPixelShader& other)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's inline operator= out of line. File-local; never called.
++void EmitCPixelShaderAssign(CPixelShader& shader, const CPixelShader& other)
+ {
+-    CPixelShaderData* data = Data;
+-    if (data) {
+-        if (--data->ReferenceCount == 0)
+-            delete data;
+-        Data = 0;
+-    }
+-    Data = other.Data;
+-    ++Data->ReferenceCount;
+-}
+\ No newline at end of file
++    shader = other;
++}
++}
+diff --git a/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp b/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
+index af5db12b76..a457210222 100644
+--- a/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
+@@ -17,6 +17,22 @@
+ //   trivially destroyed elements free their storage in reverse member order; then the second base's out-of-line
+ //   destructor, and the first base chain's compiler-generated destructors collapse to the CBaseClassNonCopyable tail jump.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14 (allocator::deallocate)
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ namespace std {
+ template <class _Tp> class allocator {
+ public:
+@@ -152,14 +168,42 @@ public:
+ 
+ class CEngineScene;
+ class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {   // Ego_r.pdb, 0xC bytes
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++   // Ego_r.pdb, 0xC bytes
+ public:
+     CArray<CEngineScene*>* SceneList;                   // +0x04
+     bool                   Enable;                      // +0x08
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -208,6 +252,13 @@ public:
+     class CLocalLightElementLink;
+     CEngineLightingManager();
+     virtual ~CEngineLightingManager();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     C3DVector                          SunVector;                       // +0x18
+     C3DVector                          MoonVector;                      // +0x24
+     C3DVector                          DiffuseVector;                   // +0x30
+diff --git a/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp b/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp
+index e91566914e..755292e557 100644
+--- a/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp
+@@ -10,6 +10,9 @@
+ // Shape: the members are built by their own inline constructors in declaration order (the STLport vector constructors with
+ //   their allocator temporaries, CShaderLightAttenuation's zeroed floats, the theme-channel desc, CEngineLocalLightArray's
+ //   LightCount); the body then clears both grids and sets the state in Ego_r.pdb member order.
++#ifndef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
++#define FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+diff --git a/rebuild/src/compiled/00/b4/CEngineLightingManager_scalardeletingdestructor_00b4a4a0.cpp b/rebuild/src/compiled/00/b4/CEngineLightingManager_scalardeletingdestructor_00b4a4a0.cpp
+index 800fd2f043..3df084b701 100644
+--- a/rebuild/src/compiled/00/b4/CEngineLightingManager_scalardeletingdestructor_00b4a4a0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineLightingManager_scalardeletingdestructor_00b4a4a0.cpp
+@@ -1,14 +1,7 @@
+-class CEngineLightingManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineLightingManager_dtor(CEngineLightingManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineLightingManager_scalar_deleting_destructor(CEngineLightingManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEngineLightingManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CEngineLightingManager::`scalar deleting destructor'(unsigned int) -- calls ~CEngineLightingManager, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineLightingManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B4A4A0.
++// Identity: 0x00B4A4A0 is slot 0 of the vftable 0x012A2274, which RTTI gives to CEngineLightingManager, and stands in no other table; the class is in the PDB name sets.
++// Option S thin row: the landed unit 0x00B482A0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp b/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
+index cd90d22c25..f8700e4cf1 100644
+--- a/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
++++ b/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
+@@ -1,42 +1,7 @@
+-// Leaf: ?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ
+-// [thunk] CMulti_00b4a4a0::Override_00b4a4a0 `adjustor{12}' -- second-base override entry: this -= 12, jump to CMulti_00b4a4a0::Override_00b4a4a0 @ 0x00B4A4A0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B4A480, oracle length 8 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub ecx,12 ; jmp CMulti_00b4a4a0::Override_00b4a4a0
+-// Compiler-generated adjustor thunk: CMulti_00b4a4a0 inherits two polymorphic bases that both declare the
+-// virtual; the override sits in the primary vtable and the SECOND base's vtable (at +12) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+-// the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+-// @ 0x00B4A4A0 (named from the manifest when its label is unique). The override itself is a
+-// separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+-// Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+-// and the second base's vtable gets this adjustor thunk.
+-struct CFirstBase {
+-    virtual void Override_00b4a4a0();
+-    unsigned char _body[0x8];           // the second base sits at +0xc
+-};
+-
+-struct CSecondBase {
+-    virtual void Override_00b4a4a0();
+-};
+-
+-struct CMulti_00b4a4a0 : CFirstBase, CSecondBase {
+-    virtual void Override_00b4a4a0();
+-};
+-
+-void CMulti_00b4a4a0::Override_00b4a4a0()
+-{
+-}
+-
+-// The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+-// constructs the object; this helper is that construction, nothing more. The lander grades the
+-// largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMulti_00b4a4a0;
+-}
+-}
+\ No newline at end of file
++// CEngineLightingManager::`vector deleting destructor' `adjustor{12}' -- the adjustor thunk of the second base: this -= 12, then the deleting destructor 0x00B4A4A0
++// Leaf: ??_ECEngineLightingManager@@WM@AEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B4A480.
++// Identity: 0x00B4A480 is slot 0 of the CEngineComponent table of CEngineLightingManager (0x012A223C) and stands in no other table; it jumps to 0x00B4A4A0. The spelling is in one PDB name set, Ego_d (carved names); ??_GCEngineLightingManager is in Ego_r.pdb and FableWin.pdb.
++// Option S thin row: the landed unit 0x00B482A0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp"
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
+index ce9588c103..0d23e45cc8 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp
+@@ -35,17 +35,46 @@ struct CPixelShaderData {
+     long          ReferenceCount;                  // +0x08
+     long RemoveReference() { return --ReferenceCount; }
+ };
++class C3DVector;
++class CCharString;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CShaderBase { public:                        // vtable 0x0129A030
++    // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;                                                  // slot 1  0x00987CF0
++private:
++    virtual unsigned long CountReferences() = 0;                                               // slot 2
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
++public:
++    // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();                                                   // slot 2  0x009BE210
++public:
++    
+     CVertexShaderData* Data;                       // +0x04
+ };
+ class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+     CPixelShader();                                // 0x00A5EC00
++public:
++    // 0x00A5EC00
+     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();                                                   // slot 2  0x00987EE0
++public:
++    
+     CPixelShaderData* Data;                        // +0x04
+ };
+ class CMemoryAllocator {
+@@ -54,8 +83,25 @@ public:
+ };
+ class CEngineScene;
+ template <class T> class CArray;
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };    // RTTI chain (Ego_r 4 bytes)
++class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {
++public:
++    virtual ~CEnginePrimitiveRenderUtil() { }                                                     // slot 0  0x00B8B600
++private: };    // RTTI chain (Ego_r 4 bytes)
+ class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {     // Ego_r 0xc
++public:
++    virtual ~CEnginePrimitiveManager() { }                                                        // slot 0  0x00BACDE0
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType) = 0;   // slot 1
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const = 0;                      // slot 2
++    virtual void FrameStart();                                                                 // slot 3  0x00BACD90
++    virtual void FrameEnd();                                                                   // slot 4  0x00BACDA0
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B4A450
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B4A460
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &) = 0; // slot 7
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase &);           // slot 8  0x00B38810
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B38820
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase &, CEngineSubPrimitiveChain &, ESubPrimitiveType); // slot 10  0x00B38830
++    virtual void RenderNonsortedPrimitives();                                                  // slot 11  0x00B38840
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase &, NEngineShadowRenderer::CShadowSceneContext &); // slot 12  0x00B38850
+ public:
+     CArray<CEngineScene*>* SceneList;              // +0x04
+     bool                   Enable;                 // +0x08
+@@ -63,7 +109,10 @@ public:
+ class C3DMesh2;
+ class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {   // Ego_r 0x20
+ public:
+-    virtual ~CEnginePrimitiveManagerOcclusionBase();   // 0x00B38590
++    virtual ~CEnginePrimitiveManagerOcclusionBase();
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B91340
++public:
++    
+     CVertexShader                   VertexShader;  // +0x0c
+     CCountedPointer<const C3DMesh2> UnitBox;       // +0x14
+     float                           SilhouetteTreshold;   // +0x1c
+@@ -72,7 +121,16 @@ struct CSIMDVariableBlock;
+ class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManagerOcclusionBase {
+ public:
+     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);
++public:
+     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType);       // slot 1  0x00B98E00
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const;                          // slot 2  0x00B9BFA0
++    virtual void FrameStart();                                                                 // slot 3  0x00B99B50
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B9AC30
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &); // slot 7  0x00B9A4A0
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B9BCC0
++public:
++    
+     CPixelShader        PixelShader;                                     // +0x20
+     CVertexShader       VertexShader;                                    // +0x28
+     CPixelShader        PixelShaderStippleAlpha;                         // +0x30
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
+index 0559b8c7a9..4f18979ffb 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp
+@@ -24,6 +24,7 @@
+ // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+@@ -37,7 +38,35 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CEnginePrimitiveManager { public:
++#include "engine/CEnginePrimitiveRenderUtil.h"
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:
+     virtual ~CEnginePrimitiveManager();
+     CEngineSceneArray* SceneList;                  // +0x04
+     bool               Enable;                     // +0x08
+@@ -45,7 +74,18 @@ class CEnginePrimitiveManager { public:
+     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80 ?AddEnableConsoleVariable@CEnginePrimitiveManager@@QAEXABVCCharString@@@Z (Ego_r / FableWin; the donor 2DSprites ctor calls it; self Leaf)
+ };
+ 
+-class CEnginePrimitiveManager2DSprites : public CEnginePrimitiveManager { public:   // vtable 0x012A5664
++class CEnginePrimitiveManager2DSprites : public CEnginePrimitiveManager {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++protected:
++    virtual void RenderClockPrim(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderSpritePrim(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++private:
++ public:   // vtable 0x012A5664
+     CVertexShader  VertexShader2DSprite;           // +0x0C
+     CVertexShader  VertexShader2DClockSprite;      // +0x14
+     CPixelShader   PixelShader2DClockSprite;       // +0x1C
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp
+index f8de22091e..8e85c9815c 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp
+@@ -12,6 +12,18 @@
+ //   the direct base declares its out-of-line destructor CEnginePrimitiveManagerStaticMeshesBase::~CEnginePrimitiveManagerStaticMeshesBase (0x00BA8C70, the landed self), so this unit emits the
+ //   deleting destructor exactly as retail (a call of the base destructor) for its Option S thin row, and no longer emits inline copies of the
+ //   intermediate base destructors (they were NEQ against their homes). The constructor's bytes are unchanged (LEAFEQ).
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CCharString { public:
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                // 0x0099EAE0
+@@ -20,24 +32,63 @@ class CCharString { public:
+ template <class T> class CArray;
+ class CEngineScene;
+ 
+-class CEnginePrimitiveManager { public:
++#include "engine/CEnginePrimitiveRenderUtil.h"
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:
+     virtual ~CEnginePrimitiveManager();
+     CArray<CEngineScene*>* SceneList;              // +0x04
+     bool                   Enable;                 // +0x08
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+ };
+-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager { public:
++class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++public:
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++private:
++ public:
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase { public:
++class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
++ public:
+     CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerStaticMeshesBase : public CEnginePrimitiveManagerMeshBase { public:
++class CEnginePrimitiveManagerStaticMeshesBase : public CEnginePrimitiveManagerMeshBase {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void FrameStart();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++private:
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++ public:
+     CEnginePrimitiveManagerStaticMeshesBase(CArray<CEngineScene*>& scenes);     // 0x00B9ECE0
+     virtual ~CEnginePrimitiveManagerStaticMeshesBase();                          // 0x00BA8C70
+ };
+-class CEnginePrimitiveManager2DStaticMeshes : public CEnginePrimitiveManagerStaticMeshesBase { public:   // vtable 0x012A5160
++class CEnginePrimitiveManager2DStaticMeshes : public CEnginePrimitiveManagerStaticMeshesBase {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++private:
++ public:   // vtable 0x012A5160
+     CEnginePrimitiveManager2DStaticMeshes(CArray<CEngineScene*>& scenes);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+index 06801678d9..36ef64d895 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp
+@@ -21,10 +21,24 @@
+ //   0x00AC1EE0, CVertexBufferWin32::Uninitialise 0x00A63200, ~CBaseClassNonCopyable 0x0099A300,
+ //   ~CEnginePrimitiveManagerOcclusionBase 0x00B38590.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CArray.h"
+ // Shader models as the landed 0x00BABB50 / 0x00BAD040 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 : CShaderBase
+ // 0x0129A030, 8 bytes each; Ego_r has no ??1 for any of the three, so their user dtors are inline). The shader data objects are
+ // intrusively counted (ReferenceCount +0x10 / +0x08) with a virtual deleting dtor.
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CCharString;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ struct CVertexShaderData {
+     virtual ~CVertexShaderData();                  // slot 0
+     void*         VertexDeclaration;               // +0x04
+@@ -41,15 +55,29 @@ struct CPixelShaderData {
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                       // +0x04
+ };
+ class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
+     CPixelShader();                                // 0x00A5EC00
+     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CPixelShaderData* Data;                        // +0x04
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC
+@@ -68,10 +96,11 @@ void operator delete(void* p);                          // 0x00BFE9BC
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ class CMovableResource {
+ public:
+-    virtual ~CMovableResource() { }                // inline in Ego_r (only FableWin lists ??1CMovableResource)
++    virtual ~CMovableResource() { }
+     virtual void RelocateData(long, void*, void*, long) = 0;
+     virtual bool CanRelocateData(long) const;
+     virtual unsigned long Verify() const;
++    
+ };
+ struct IDirect3DIndexBuffer9;
+ struct IDirect3DVertexBuffer9;
+@@ -82,6 +111,7 @@ public:
+     CIndexBuffer();                                // 0x00AC1EC0
+     virtual ~CIndexBuffer() { Uninitialise(); }
+     virtual void RelocateData(long, void*, void*, long);
++    
+     void Uninitialise();                           // 0x00AC1EE0
+     IDirect3DIndexBuffer9* PD3DIndexBuffer;        // +0x04
+     unsigned long          ByteLength;             // +0x08
+@@ -92,7 +122,12 @@ class CVertexCompressionParams { public:
+     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+ };
+-class CVertexBufferBase : public CBaseClassNonCopyable {   // 0x34
++class CVertexBufferBase : public CBaseClassNonCopyable {
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
++    virtual void DoUnlock() = 0;
++    virtual bool DoIsBusy() const = 0;
++    virtual unsigned long DoSizeof() const = 0;
++   // 0x34
+ public:
+     IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+     unsigned long            Length;               // +0x08
+@@ -104,6 +139,13 @@ class CVertexBufferWin32 : public CVertexBufferBase {     // vtable 0x0129BA20
+ public:
+     CVertexBufferWin32();
+     virtual ~CVertexBufferWin32() { Uninitialise(); }
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
++
+     void Uninitialise();                           // 0x00A63200
+ };
+ class CEngineScene;
+@@ -117,13 +159,32 @@ class CEngineBillboard { public:                   // 0x18
+     float     Scale;                               // +0x14
+ };
+ class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };    // RTTI chain (Ego_r 4 bytes)
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {     // Ego_r 0xc
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++     // Ego_r 0xc
+ public:
+     CArray<CEngineScene*>* SceneList;              // +0x04
+     bool                   Enable;                 // +0x08
+ };
+ class C3DMesh2;
+-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {   // Ego_r 0x20
++class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++public:
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++private:
++   // Ego_r 0x20
+ public:
+     virtual ~CEnginePrimitiveManagerOcclusionBase();   // 0x00B38590
+     CVertexShader                   VertexShader;  // +0x0c
+@@ -136,6 +197,15 @@ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOc
+ public:
+     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);
+     virtual ~CEnginePrimitiveManagerRepeatedZSprites();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++private:
++    virtual void FrameEnd();
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void RenderNonsortedPrimitives();
++
+     CVertexShader      VertexShader;               // +0x20
+     CPixelShader       PixelShader;                // +0x28
+     CPixelShader       PixelShaderNoStipple;       // +0x30
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive_00baa4d0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive_00baa4d0.cpp
+index f6eb22072c..7baf8f4117 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive_00baa4d0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive_00baa4d0.cpp
+@@ -1 +1,9 @@
+-void __stdcall CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive(int primitive, int arg1) {}
+\ No newline at end of file
++// CEnginePrimitiveManagerRepeatedZSprites::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType) -- empty: this manager draws no sub-primitives
++// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BAA4D0, 3 bytes (`ret 8`).
++// Identity: slot 5 of CEnginePrimitiveManagerRepeatedZSprites's vftable 0x012A5314 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
++#include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
++void CEnginePrimitiveManagerRepeatedZSprites::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType)
++{
++}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp
+index 3fb59687a6..df25ff7e7d 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp
+@@ -11,19 +11,11 @@
+ // Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+ //   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
+ 
+-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+-class CEngineScene;
+-class CEnginePrimitiveManager { public:
+-    virtual void v00();
+-    CEnginePrimitiveManager(CArray<CEngineScene*>& argument);            // 0x00BACDB0
+-};
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
++#include "engine/CEnginePrimitiveManagerSprites.h"
+ 
+-class CEnginePrimitiveManagerSprites : public CEnginePrimitiveManager { public:
+-    virtual void v00();
+-    CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& argument);
+-};
+-
+-CEnginePrimitiveManagerSprites::CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& argument)
+-    : CEnginePrimitiveManager(argument)
++CEnginePrimitiveManagerSprites::CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& scenes)
++    : CEnginePrimitiveManager(scenes)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager_CEnginePrimitiveManager_00bacdb0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager_CEnginePrimitiveManager_00bacdb0.cpp
+index 475abb48ab..c1d9779e11 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManager_CEnginePrimitiveManager_00bacdb0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManager_CEnginePrimitiveManager_00bacdb0.cpp
+@@ -7,13 +7,40 @@
+ //   the scene list by reference, stored as the Ego_r member SceneList (CArray<CEngineScene*>*, +4; Enable +8); was (long type).
+ template<class T> class CArray;
+ class CEngineScene;
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();   // 0x0099A300
+     CBaseClassNonCopyable();                                       // 0x0099A2F0
+ };
+ 
+-class CEnginePrimitiveManager : public CBaseClassNonCopyable { public:           // vtable 0x012A53E8
++class CEnginePrimitiveManager : public CBaseClassNonCopyable {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:           // vtable 0x012A53E8
+     CArray<CEngineScene*>* SceneList;             // +0x04 (Ego_r.pdb member)
+     bool Enable;                                   // +0x08 (Ego_r.pdb member)
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scene_list);
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
+index 25baa9e02e..47beb5c355 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp
+@@ -18,8 +18,12 @@
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_string.h"
+ #include "engine/CVertexShader.h"
++#include "engine/CVertexBufferWin32.h"
+ #include "engine/CPixelShader.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
+@@ -27,42 +31,40 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-struct IDirect3DVertexBuffer9;
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+-    unsigned long            Length;               // +0x08
+-    long                     Type;                 // +0x0c
+-    unsigned char            Stride;               // +0x10
+-    CVertexCompressionParams CompressionParams;    // +0x14
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-};
+-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+-    virtual void VSlot1();
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-};
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CIndexBuffer { public:                              // 0x14 bytes
+     void* _vtable;
+     unsigned char _body[0x10];
+     CIndexBuffer();                                // 0x00AC1EC0
+ };
+ class CEnginePrimitiveManager { public:                   // 0x0c bytes
++public:
++    // 0x0c bytes
+     virtual ~CEnginePrimitiveManager();
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType) = 0;   // slot 1
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const = 0;                      // slot 2
++    virtual void FrameStart();                                                                 // slot 3  0x00BACD90
++    virtual void FrameEnd();                                                                   // slot 4  0x00BACDA0
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B4A450
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B4A460
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &) = 0; // slot 7
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase &);           // slot 8  0x00B38810
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B38820
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase &, CEngineSubPrimitiveChain &, ESubPrimitiveType); // slot 10  0x00B38830
++    virtual void RenderNonsortedPrimitives();                                                  // slot 11  0x00B38840
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase &, NEngineShadowRenderer::CShadowSceneContext &); // slot 12  0x00B38850
++public:
++    
+     unsigned char _body[0x8];
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+@@ -85,7 +87,12 @@ class CEnginePrimitiveManagerParticleDecalGroup : public CEnginePrimitiveManager
+     CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0xdc
+     CIndexBuffer       MeshDecalIndexBuffer;                    // +0x110
+     CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes);
++public:
+     virtual ~CEnginePrimitiveManagerParticleDecalGroup();
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType);       // slot 1  0x00BB8690
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const;                          // slot 2  0x00BB8610
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00BB8EF0
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &); // slot 7  0x00BB6DE0
+ };
+ 
+ CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes)
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CEnginePrimitiveManagerParticleGroup_00bbbf40.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CEnginePrimitiveManagerParticleGroup_00bbbf40.cpp
+index 2ee5943084..2d599c766d 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CEnginePrimitiveManagerParticleGroup_00bbbf40.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CEnginePrimitiveManagerParticleGroup_00bbbf40.cpp
+@@ -13,6 +13,9 @@
+ //   (engine/CEnginePrimitiveManager.h) and FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR (engine/CEnginePrimitiveRenderUtil.h) leave them
+ //   implicit: this unit's ??_GCEnginePrimitiveManagerParticleGroup (EQ at 0x00BBD660, its Option S thin row) now calls
+ //   ~CBaseClassNonCopyable 0x0099A300 as retail does, not ??1CEnginePrimitiveManager. The constructor's bytes are unchanged.
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR
+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+index 7b3732752c..bd91b12cfd 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+@@ -18,10 +18,13 @@
+ // Name fix (NF189, 2026-11-20, q4566): the row-local CVertexShaderArray / _Vector_base / allocator stand-ins are replaced by the
+ // shared STLport vector<CVertexShader> (stlport/fable_containers.h); its one-argument resize 0x00B6CBD0 is declared only
+ // (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), as the stand-in's was.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // this unit also emits the implicit destructor (0x00BBF1C0) and the deleting one (0x00BBF1A0)
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CVertexShader.h"
+@@ -29,18 +32,15 @@
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+-struct CEngineSceneArray;
+-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+-class CEngineScene;
+-class CEnginePrimitiveManager { public:                   // 0x0c bytes
+-    virtual ~CEnginePrimitiveManager();
+-    unsigned char _body[0x8];
+-    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+-};
+-class CEnginePrimitiveManagerSpriteTrails;
++#include "engine/CEnginePrimitiveManager.h"
+ #include "engine/CCountedPointer.h"
++class CEnginePrimitiveManagerSpriteTrails;
+ 
+ class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager { public:   // vtable 0x012A5D94
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
+     std::vector<CVertexShader> VertexShadersSpriteTrailPointLights;   // +0x0c
+     CVertexShader      VertexShaderDisplacement;   // +0x18
+     CPixelShader       PixelShader;                // +0x20
+@@ -48,7 +48,6 @@ class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveM
+     CPixelShader       PixelShaderDisplacement;    // +0x30
+     CCountedPointer<CEnginePrimitiveManagerSpriteTrails> PTrailManager;   // +0x38
+     CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager);
+-    virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
+ };
+ 
+ CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager)
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbf1c0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbf1c0.cpp
+index 1254b73c5e..64ae06c5db 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbf1c0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbf1c0.cpp
+@@ -1,30 +1,10 @@
+-// CEnginePrimitiveManagerParticleSpriteTrailGroup::~CEnginePrimitiveManagerParticleSpriteTrailGroup -- drop trail manager, counted shaders, array and base; retail00bbf1c0 217bytes. RTTI012a5d94 slot0 deleting00bbf1a0 calls this body. Shared donor header CArray16 vs retail12 shifts fields after array by-4; lifecycle native view uses actual retail offsets. Shader headers are flat data records; native views supply genuine virtual destruction.
+-// Leaf: ??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView
+-#include "fable_compiler.h"
+-#ifdef _MSC_VER
+-#include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
+-#include "engine/CVertexShader.h"
+-#else
+-#define __declspec(x)
+-#define __forceinline inline
+-#define __fastcall
+-#endif
+-#include <stdlib.h>
+-class CBaseClassNonCopyable { public: protected: virtual ~CBaseClassNonCopyable(); public: }; // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBaseNativeView, naming wave 15)
+-struct CShaderBaseNativeView { virtual ~CShaderBaseNativeView(){} };
+-struct CPixelShaderDataNativeView { virtual ~CPixelShaderDataNativeView(); void* PixelShader;long ReferenceCount; };
+-struct CVertexShaderData { virtual ~CVertexShaderData();void* VertexDeclaration;void* VertexShader;const void* FormatDecl;long ReferenceCount; };
+-struct CPixelShaderNativeView:CShaderBaseNativeView { CPixelShaderDataNativeView* Data; FABLE_FORCEINLINE virtual ~CPixelShaderNativeView(){CPixelShaderDataNativeView* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
+-struct CVertexShaderNativeView:CShaderBaseNativeView { CVertexShaderData* Data; FABLE_FORCEINLINE virtual ~CVertexShaderNativeView(){CVertexShaderData* p=Data;if(p && --p->ReferenceCount==0)delete p;} };
+-struct CShaderArrayNativeView { CVertexShaderNativeView* Start;CVertexShaderNativeView* Finish;CVertexShaderNativeView* End; FABLE_FORCEINLINE ~CShaderArrayNativeView(){CVertexShaderNativeView* last=Finish;for(CVertexShaderNativeView* p=Start;p!=last;++p)p->~CVertexShaderNativeView();if(Start)free(Start);} };
+-struct CTrailManagerCountInfo {long ReferenceCount;void (__fastcall* Destroy)(void*);void* Object;};
+-struct CTrailManagerPointer { void* Data;CTrailManagerCountInfo* Info;FABLE_FORCEINLINE ~CTrailManagerPointer(){if(Info){--Info->ReferenceCount;if(Info->ReferenceCount==0){Info->Destroy(Info->Object);delete Info;}}Data=0;Info=0;} };
+-struct __declspec(novtable) CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView:CBaseClassNonCopyable {
+- unsigned long Type;bool Enabled;
+- CShaderArrayNativeView VertexShadersSpriteTrailPointLights;
+- CVertexShaderNativeView VertexShaderDisplacement;
+- CPixelShaderNativeView PixelShader,PixelShaderStipple,PixelShaderDisplacement;
+- CTrailManagerPointer PTrailManager;
+- virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView();
+-};
+-CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView::~CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView(){}
+\ No newline at end of file
++// CEnginePrimitiveManagerParticleSpriteTrailGroup::~CEnginePrimitiveManagerParticleSpriteTrailGroup() -- implicit: releases the trail manager pointer, the four shaders and the shader array, then the root base
++// Leaf: ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBF1C0.
++// Identity: its only caller is the deleting destructor 0x00BBF1A0, slot 0 of the vftable 0x012A5D94 that RTTI gives to the class; members as in the constructor 0x00BBEAF0. The spelling is in Ego_r.pdb and FableWin.pdb. Was a row-local ...NativeView model.
++// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag ~CEnginePrimitiveManagerParticleSpriteTrailGroup compgen=1; (2) the body stores only
++//   the table 0x0129B3D0 of its CVertexShader member and never its own 0x012A5D94, and ends in ~CBaseClassNonCopyable 0x0099A300; (3) the class declares no destructor
++//   and the compiler's own equals retail; (4) the PDB spelling, called by slot 0 of the class's table.
++// Option S thin row: the landed unit 0x00BBEAF0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp"
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive_00bbddc0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive_00bbddc0.cpp
+index af67f3b7a4..12c07355fd 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive_00bbddc0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive_00bbddc0.cpp
+@@ -1 +1,9 @@
+-void __stdcall CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive(int primitive, int arg1) {}
+\ No newline at end of file
++// CEnginePrimitiveManagerParticleSpriteTrailGroup::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType) -- empty: this manager draws no sub-primitives
++// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBDDC0, 3 bytes (`ret 8`).
++// Identity: slot 5 of CEnginePrimitiveManagerParticleSpriteTrailGroup's vftable 0x012A5D94 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
++#include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
++void CEnginePrimitiveManagerParticleSpriteTrailGroup::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType)
++{
++}
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp
+index 3798b82e32..b1d285d40f 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_scalardeletingdestructor_00bbf1a0.cpp
+@@ -1,14 +1,7 @@
+-class CEnginePrimitiveManagerParticleSpriteTrailGroup { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor(CEnginePrimitiveManagerParticleSpriteTrailGroup* group);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerParticleSpriteTrailGroup_scalar_deleting_destructor(CEnginePrimitiveManagerParticleSpriteTrailGroup* group, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor(group);
+-    if (flags & 1)
+-        operator delete(group);
+-    return group;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerParticleSpriteTrailGroup::`scalar deleting destructor'(unsigned int) -- calls ~CEnginePrimitiveManagerParticleSpriteTrailGroup 0x00BBF1C0, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBF1A0.
++// Identity: 0x00BBF1A0 is slot 0 of the vftable 0x012A5D94, which RTTI gives to CEnginePrimitiveManagerParticleSpriteTrailGroup, and stands in no other table; the class is in the PDB name sets.
++// Option S thin row: the landed unit 0x00BBEAF0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp"
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_scalardeletingdestructor_00bb18b0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_scalardeletingdestructor_00bb18b0.cpp
+index 1c7c85546a..24773e6f35 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_scalardeletingdestructor_00bb18b0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerSprites_scalardeletingdestructor_00bb18b0.cpp
+@@ -1,14 +1,7 @@
+-class CEnginePrimitiveManagerSprites { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveManagerSprites_dtor(CEnginePrimitiveManagerSprites* sprites);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerSprites_scalar_deleting_destructor(CEnginePrimitiveManagerSprites* sprites, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerSprites_dtor(sprites);
+-    if (flags & 1)
+-        operator delete(sprites);
+-    return sprites;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerSprites::`scalar deleting destructor'(unsigned int) -- the implicit destructor is empty down to CBaseClassNonCopyable, which it calls, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB18B0.
++// Identity: 0x00BB18B0 is slot 0 of the vftable 0x012A55B4, which RTTI gives to CEnginePrimitiveManagerSprites, and stands in no other table; the class is in the PDB name sets.
++// Option S thin row: the landed unit 0x00BACF70 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
+index 0adbfb67e7..4cff1e19e8 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp
+@@ -1,93 +1,19 @@
+-// CEnginePrimitiveManagerFlareSprites::~CEnginePrimitiveManagerFlareSprites() -- releases the flare-test vertex shader, clears and frees the vertex-buffer map, then the CBase destructor
++// CEnginePrimitiveManagerFlareSprites::~CEnginePrimitiveManagerFlareSprites() -- releases the flare-test vertex shader, clears and frees the vertex-buffer map, then the root destructor
++// Leaf: ??1CEnginePrimitiveManagerFlareSprites@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCE160, length 115 bytes.
+ // Callees: the shader data's virtual slot 0 (scalar deleting destructor, flag 1) when its count (+0x10) drops to zero,
+-// 0x00BCE4B0 the map tree's `_M_erase(root)`, 0x00BFEA14 free (the header node), 0x0099A300 CBaseClassNonCopyable::~CBaseClassNonCopyable() (tail jump;
+-// stores the root vtable 0x01231710).
++// 0x00BCE4B0 the map tree's `_M_erase(root)`, 0x00BFEA14 free (the header node), 0x0099A300 ~CBaseClassNonCopyable (tail jump).
+ // Vtables: 0x012A6C18 CEnginePrimitiveManagerFlareSprites, 0x0129B3D0 CVertexShader, 0x0129A030 CShaderBase.
+-// Layout: PDB CEnginePrimitiveManagerFlareSprites (0x28) with retail's 12-byte STLport map (header node, count,
+-// compare): FlareVertexBuffers +0xc, VertexShaderFlareTest +0x18 (CVertexShader: vptr + counted shader data at +0x1c),
+-// FadeInSpeed +0x20; the engine header carries the PDB offsets (map 0x10 bytes), so it is not used. The CBase root
+-// (out-of-line destructor) owns the vptr; CEnginePrimitiveManager in between stores no vtable (`__declspec(novtable)`).
+-// Shape: members are destroyed in reverse order: the CVertexShader's inline destructor (its vtable, the release of
+-// its data, then the inline CShaderBase destructor's vtable store), the STLport tree's inline destructor (clear():
+-// erase from the root and reset the header only when the count is non-zero; then the null-tested free of the
+-// header node), then the out-of-line base destructor as a tail jump. The shader release goes through a pointer
+-// local (`dec [ecx+10h] ; jne` on the loaded copy; a member re-read reloads it after the decrement).
+-// Leaf: ??1CEnginePrimitiveManagerFlareSprites
+-extern "C" void __cdecl free(void* block);               // 0x00BFEA14
+-
+-class CBaseClassNonCopyable {
+-protected:                                             // vtable 0x01231710
+-    virtual ~CBaseClassNonCopyable();                                    // 0x0099A300
+-};
+-class __declspec(novtable) CEnginePrimitiveManager : public CBaseClassNonCopyable {
+-public:
+-    void* SceneList;                                     // +0x04
+-    bool  Enable;                                        // +0x08
+-};
+-
+-class CShaderData {
+-public:
+-    virtual ~CShaderData();                              // slot 0: scalar deleting destructor
+-    unsigned char _pad04[0xc];
+-    long          RefCount;                              // +0x10
+-};
+-class CShaderBase {                                      // vtable 0x0129A030
+-public:
+-    virtual void v00();
+-    ~CShaderBase() { }
+-};
+-class CVertexShader : public CShaderBase {               // vtable 0x0129B3D0
+-public:
+-    CShaderData* Data;                                   // +0x04
+-    virtual void v00();
+-    ~CVertexShader()
+-    {
+-        CShaderData* data = Data;
+-        if (data) {
+-            if (--data->RefCount == 0)
+-                delete data;
+-        }
+-    }
+-};
+-
+-struct SVertexBufferTreeNode {                           // STLport _Rb_tree_node: colour, parent, left, right, value
+-    long                   m_colour;
+-    SVertexBufferTreeNode* m_parent;
+-    SVertexBufferTreeNode* m_left;
+-    SVertexBufferTreeNode* m_right;
+-};
+-struct CVertexBufferMap {                                // STLport map<unsigned long, CCountedPointer<CVertexBufferWin32>>
+-    SVertexBufferTreeNode* m_header;                     // +0x00
+-    unsigned long          m_nodeCount;                  // +0x04
+-    unsigned char          m_compare;                    // +0x08
+-    void Erase(SVertexBufferTreeNode* node);             // 0x00BCE4B0
+-    void clear()
+-    {
+-        if (m_nodeCount != 0) {
+-            Erase(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_nodeCount = 0;
+-        }
+-    }
+-    ~CVertexBufferMap()
+-    {
+-        clear();
+-        if (m_header)
+-            free(m_header);
+-    }
+-};
+-
+-class CEnginePrimitiveManagerFlareSprites : public CEnginePrimitiveManager {   // vtable 0x012A6C18
+-public:
+-    CVertexBufferMap FlareVertexBuffers;                 // +0x0c
+-    CVertexShader    VertexShaderFlareTest;              // +0x18
+-    float            FadeInSpeed;                        // +0x20
+-    virtual ~CEnginePrimitiveManagerFlareSprites();
+-};
++// Shape: this destructor is the class's own (it stores 0x012A6C18); those of CEnginePrimitiveManagerSprites, CEnginePrimitiveManager
++// and CEnginePrimitiveRenderUtil are implicit and store nothing. Members go in reverse order: the shader (its vtable, the release of
++// its data, CShaderBase's vtable), then the STLport map (clear() when the count is not zero, the null-tested free of the header).
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERFLARESPRITES
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the bases' destructors are implicit and store no vftable
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE                // CVertexShader: slot 1 is CShaderBase's
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY              // _M_erase is row 0x00BCE4B0
++#include "engine/CEnginePrimitiveManagerFlareSprites.h"
+ 
+ CEnginePrimitiveManagerFlareSprites::~CEnginePrimitiveManagerFlareSprites()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
+index 1c270568b1..65adbacf9d 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp
+@@ -23,9 +23,13 @@
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CVertexShader.h"
++#include "engine/CVertexBufferWin32.h"
+ #include "engine/CPixelShader.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
+@@ -33,42 +37,40 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-struct IDirect3DVertexBuffer9;
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+-    unsigned long            Length;               // +0x08
+-    long                     Type;                 // +0x0c
+-    unsigned char            Stride;               // +0x10
+-    CVertexCompressionParams CompressionParams;    // +0x14
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-};
+-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+-    virtual void VSlot1();
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-};
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CIndexBuffer { public:                              // 0x14 bytes
+     void* _vtable;
+     unsigned char _body[0x10];
+     CIndexBuffer();                                // 0x00AC1EC0
+ };
+ class CEnginePrimitiveManager { public:                   // 0x0c bytes
++public:
++    // 0x0c bytes
+     virtual ~CEnginePrimitiveManager();
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType) = 0;   // slot 1
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const = 0;                      // slot 2
++    virtual void FrameStart();                                                                 // slot 3  0x00BACD90
++    virtual void FrameEnd();                                                                   // slot 4  0x00BACDA0
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B4A450
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B4A460
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &) = 0; // slot 7
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase &);           // slot 8  0x00B38810
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B38820
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase &, CEngineSubPrimitiveChain &, ESubPrimitiveType); // slot 10  0x00B38830
++    virtual void RenderNonsortedPrimitives();                                                  // slot 11  0x00B38840
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase &, NEngineShadowRenderer::CShadowSceneContext &); // slot 12  0x00B38850
++public:
++    
+     unsigned char _body[0x8];
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+ };
+@@ -84,7 +86,12 @@ class CEnginePrimitiveManagerParticleLineGroup : public CEnginePrimitiveManager
+     CIndexBuffer       IndexBuffer;                // +0x6c
+     CEngineParticleConstantBlock ConstantBlock[30];    // +0x80
+     CEnginePrimitiveManagerParticleLineGroup(CArray<CEngineScene*>& scenes);
++public:
+     virtual ~CEnginePrimitiveManagerParticleLineGroup();
++    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType);       // slot 1  0x00BC4CD0
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const;                          // slot 2  0x00BC4C50
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00BC3F30
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &); // slot 7  0x00BC3E00
+     private:
+     void BuildBuffers();
+     public:
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp
+index ae34f3147d..97c6ed8560 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_scalardeletingdestructor_00bc5400.cpp
+@@ -1,14 +1,7 @@
+-class CEnginePrimitiveManagerParticleLineGroup { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnginePrimitiveManagerParticleLineGroup_dtor(CEnginePrimitiveManagerParticleLineGroup* group);
+-void operator delete(void*);
+-
+-void* __fastcall CEnginePrimitiveManagerParticleLineGroup_scalar_deleting_destructor(CEnginePrimitiveManagerParticleLineGroup* group, int edx_unused, unsigned int flags)
+-{
+-    CEnginePrimitiveManagerParticleLineGroup_dtor(group);
+-    if (flags & 1)
+-        operator delete(group);
+-    return group;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerParticleLineGroup::`scalar deleting destructor'(unsigned int) -- calls ~CEnginePrimitiveManagerParticleLineGroup 0x00BC5420, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC5400.
++// Identity: 0x00BC5400 is slot 0 of the vftable 0x012A6590, which RTTI gives to CEnginePrimitiveManagerParticleLineGroup, and stands in no other table; the class is in the PDB name sets.
++// Option S thin row: the landed unit 0x00BC4D90 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
+index 2adc7dcb63..0acf1c9b56 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp
+@@ -1,7 +1,7 @@
+-// CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CEngineSceneArray* scenes) -- constructs the particle mesh group manager: sizes the point-light vertex shader table to five and looks up the mesh-group vertex and pixel shaders by name
+-// Leaf: ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@PAUCEngineSceneArray@@@Z
++// CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& scenes) -- constructs the particle mesh group manager: sizes the point-light vertex shader table to five and looks up the mesh-group vertex and pixel shaders by name
++// Leaf: ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC34D0, length 1520 bytes (`ret 4`, no EH frame). Vtable 0x012A63B8.
+-// Callees: CEnginePrimitiveGroupManager ctor @ 0x00BEBC30, CVertexShader() @ 0x00A62FB0, CPixelShader() @ 0x00A5EC00,
++// Callees: CEnginePrimitiveManagerMeshBase ctor @ 0x00BEBC30, CVertexShader() @ 0x00A62FB0, CPixelShader() @ 0x00A5EC00,
+ //   vector<CVertexShader>::resize @ 0x00B6CBD0, CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, GetVertexShader @ 0x00A5D5F0 /
+ //   GetPixelShader @ 0x00A5D720.
+ // Layout: engine/CEnginePrimitiveManagerParticleMeshGroup.h has the PDB 16-byte CArray at +0x20; retail's STLport vector is 12 bytes,
+@@ -19,14 +19,17 @@
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CVertexShader.h"
+ #include "engine/CPixelShader.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR   // 0x00BC3C20 goes straight to ~CEnginePrimitiveManagerOcclusionBase 0x00B38590
++#include "engine/CEnginePrimitiveManagerMeshBase.h"   // the base chain: MeshBase 0x00BEBC30 : OcclusionBase : CEnginePrimitiveManager
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+-struct CEngineSceneArray;
+ struct CBase {
+     virtual void VSlot0();
+     CBase();                                       // 0x0099A2F0
+@@ -60,14 +63,9 @@ class CIndexBuffer { public:                              // 0x14 bytes
+     unsigned char _body[0x10];
+     CIndexBuffer();                                // 0x00AC1EC0
+ };
+-class CEnginePrimitiveGroupManager { public:              // 0x20 bytes
+-    virtual ~CEnginePrimitiveGroupManager();
+-    unsigned char _body[0x1c];
+-    CEnginePrimitiveGroupManager(CEngineSceneArray* scenes);   // 0x00BEBC30
+-};
+ struct CEngineParticleConstantBlock { unsigned char _body[0x10]; };
+ 
+-class CEnginePrimitiveManagerParticleMeshGroup : public CEnginePrimitiveGroupManager { public:   // vtable 0x012A63B8
++class CEnginePrimitiveManagerParticleMeshGroup : public CEnginePrimitiveManagerMeshBase { public:   // vtable 0x012A63B8
+     std::vector<CVertexShader> VertexShadersMeshPointLights;   // +0x20
+     CVertexShader      VertexShaderDisplacement;   // +0x2c
+     CPixelShader       PixelShader;                // +0x34
+@@ -76,12 +74,16 @@ class CEnginePrimitiveManagerParticleMeshGroup : public CEnginePrimitiveGroupMan
+     CPixelShader       PixelShaderAdditiveAlphaStipple;   // +0x4c
+     CPixelShader       PixelShaderDisplacement;    // +0x54
+     CEngineParticleConstantBlock ConstantBlock[40];    // +0x5c
+-    CEnginePrimitiveManagerParticleMeshGroup(CEngineSceneArray* scenes);
+-    virtual ~CEnginePrimitiveManagerParticleMeshGroup();
++    CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& scenes);
++    // The destructor is the compiler's own (compgen=1 in both PDBs): 0x00BC3C20 stores no table of this class; slot 0 is 0x00BC3C00.
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);                      // slot 1  0x00BC3410
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;                                         // slot 2  0x00BC3390
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub, ERenderPassType pass);                           // slot 5  0x00BC25F0
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7  0x00BC2470
+ };
+ 
+-CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CEngineSceneArray* scenes)
+-    : CEnginePrimitiveGroupManager(scenes)
++CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& scenes)
++    : CEnginePrimitiveManagerMeshBase(scenes)
+ {
+     VertexShadersMeshPointLights.resize(5);
+     VertexShadersMeshPointLights[0] = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)23)->GetVertexShader("VSHADER_MESH_GROUP_DIRLIGHT_FOG");
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc3c20.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc3c20.cpp
+index 5b8e43836d..9eeeca76bd 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc3c20.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc3c20.cpp
+@@ -18,97 +18,6 @@
+ //   store (FableWin ??1CShaderBase@@MAE@XZ, protected virtual, empty); VC7.1 keeps both vtable constants in ebx/edi.
+ // Callees: free 0x00BFEA14 (STLport allocator<T>::deallocate), ~CEnginePrimitiveManagerOcclusionBase 0x00B38590; vtables CPixelShader
+ //   0x0129A054, CShaderBase 0x0129A030, CVertexShader 0x0129B3D0.
+-// TU: the PDB ctor ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z is defined with an empty body
+-//   only to emit the vtable, the ??_G and this implicit ??1 (not graded).
+-#include "engine/CBaseClassNonCopyable.h"
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-#include "engine/CArray.h"
+-
+-#include "engine/CCountedPointer.h"
+-struct IDirect3DVertexDeclaration9;
+-struct IDirect3DVertexShader9;
+-struct IDirect3DPixelShader9;
+-struct _D3DVERTEXELEMENT9;
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    virtual ~CVertexShaderData();                           // private virtual (Ego_r / FableWin ??1CVertexShaderData@@EAE@XZ)
+-public:
+-    IDirect3DVertexDeclaration9* VertexDeclaration;         // +0x04
+-    IDirect3DVertexShader9*      VertexShader;              // +0x08
+-    _D3DVERTEXELEMENT9*          FormatDecl;                // +0x0C
+-    unsigned long                ReferenceCount;            // +0x10
+-};
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    virtual ~CPixelShaderData();                            // private virtual (Ego_r / FableWin ??1CPixelShaderData@@EAE@XZ)
+-public:
+-    IDirect3DPixelShader9* PixelShader;                     // +0x04
+-    unsigned long          ReferenceCount;                  // +0x08
+-    unsigned long          ConstCount;                      // +0x0C
+-    long*                  ConstIndices;                    // +0x10
+-};
+-class CShaderBase { public:                                 // vtable 0x0129A030
+-protected:
+-    CShaderBase() { }
+-    virtual ~CShaderBase() { }                              // FableWin ??1CShaderBase@@MAE@XZ (protected virtual)
+-};
+-class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
+-    CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-        }
+-    }
+-    CVertexShaderData* Data;                                // +0x04
+-};
+-class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
+-    CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader()
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-        }
+-    }
+-    CPixelShaderData* Data;                                 // +0x04
+-};
+-class CEngineScene;
+-class C3DMesh2;
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { public:
+-};
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
+-    CArray<CEngineScene*>* SceneList;                       // +0x04
+-    bool                   Enable;                          // +0x08
+-};
+-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager { public:
+-    CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& sceneList);
+-    virtual ~CEnginePrimitiveManagerOcclusionBase();        // 0x00B38590
+-    CVertexShader                    VertexShader;          // +0x0C
+-    CCountedPointer<const C3DMesh2>  UnitBox;               // +0x14
+-    float                            SilhouetteTreshold;    // +0x1C
+-};
+-class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase { public:
+-    CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& sceneList);
+-};
+-class CEngineParticleConstantBlock { public:
+-    float X, Y, Z, W;
+-};
+-class CEnginePrimitiveManagerParticleMeshGroup : public CEnginePrimitiveManagerMeshBase { public:   // vtable 0x012A63B8
+-    CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& sceneList);
+-    CArray<CVertexShader>        VertexShadersMeshPointLights;   // +0x20
+-    CVertexShader                VertexShaderDisplacement;  // +0x2C
+-    CPixelShader                 PixelShader;               // +0x34
+-    CPixelShader                 PixelShaderStipple;        // +0x3C
+-    CPixelShader                 PixelShaderAdditiveAlpha;  // +0x44
+-    CPixelShader                 PixelShaderAdditiveAlphaStipple;   // +0x4C
+-    CPixelShader                 PixelShaderDisplacement;   // +0x54
+-    CEngineParticleConstantBlock ConstantBlock[40];         // +0x5C
+-};
+-CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& sceneList)
+-    : CEnginePrimitiveManagerMeshBase(sceneList)
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the row of the constructor 0x00BC34D0 stores the class's table, so VC7.1 makes the deleting destructor and this destructor there
++//   as pick-any COMDATs, with retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_scalardeletingdestructor_00bc3c00.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_scalardeletingdestructor_00bc3c00.cpp
+index 1088b4904b..af47b836fc 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_scalardeletingdestructor_00bc3c00.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_scalardeletingdestructor_00bc3c00.cpp
+@@ -3,19 +3,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BC3C00, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c673): slot 0 of vtable 0x012A63B8; scalar form; FableWin.pdb ??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z.
+ // Callees: CEnginePrimitiveManagerParticleMeshGroup::~CEnginePrimitiveManagerParticleMeshGroup 0x00BC3C20 (??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CEnginePrimitiveManagerParticleMeshGroup_scalar_deleting_destructor
+-//   calling CEnginePrimitiveManagerParticleMeshGroup_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-template <class T> class CArray;
+-class CEngineScene;
+-
+-class CEnginePrimitiveManagerParticleMeshGroup {
+-public:
+-    CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>&);   // ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+-    virtual ~CEnginePrimitiveManagerParticleMeshGroup(); // 0x00BC3C20 (??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>&) { }
++// Option S thin row: the row of the constructor 0x00BC34D0 stores the class's table, so VC7.1 makes this function there as a pick-any COMDAT, with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp"
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
+index f6e6c044f1..480941df3e 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp
+@@ -13,6 +13,7 @@
+ //   engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR, which leaves its destructor implicit) over
+ //   CBaseClassNonCopyable. So this unit emits ??1CEnginePrimitiveManagerText (EQ at 0x00BC7B20) and ??_GCEnginePrimitiveManagerText (EQ at 0x00BC7B00),
+ //   which call ~CBaseClassNonCopyable 0x0099A300 as retail does; both become Option S thin rows of this unit in the follow-on kit N1_E1EN. The constructor's bytes are unchanged.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+@@ -28,14 +29,49 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:
+     CEngineSceneArray* SceneList;                  // +0x04
+     bool               Enable;                     // +0x08
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+     void RegisterEnable(const CCharString& name);  // 0x00BACD80
+ };
+ 
+-class CEnginePrimitiveManagerText : public CEnginePrimitiveManager { public:   // vtable 0x012A68B0
++class CEnginePrimitiveManagerText : public CEnginePrimitiveManager {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++private:
++ public:   // vtable 0x012A68B0
+     CVertexShader  VertexShaderText;               // +0x0C
+     CVertexShader  VertexShaderTextShadow;         // +0x14
+     CPixelShader   PixelShaderText;                // +0x1C
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp
+index aa09d0b23c..853458f5b1 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp
+@@ -12,6 +12,18 @@
+ //   the direct base declares its out-of-line destructor CEnginePrimitiveManagerAnimatedMeshesBase::~CEnginePrimitiveManagerAnimatedMeshesBase (0x00BD7EF0, the landed self), so this unit emits the
+ //   deleting destructor exactly as retail (a call of the base destructor) for its Option S thin row, and no longer emits inline copies of the
+ //   intermediate base destructors (they were NEQ against their homes). The constructor's bytes are unchanged (LEAFEQ).
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CCharString { public:
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                // 0x0099EAE0
+@@ -20,24 +32,62 @@ class CCharString { public:
+ template <class T> class CArray;
+ class CEngineScene;
+ 
+-class CEnginePrimitiveManager { public:
++#include "engine/CEnginePrimitiveRenderUtil.h"
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:
+     virtual ~CEnginePrimitiveManager();
+     CArray<CEngineScene*>* SceneList;              // +0x04
+     bool                   Enable;                 // +0x08
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+ };
+-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager { public:
++class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++public:
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++private:
++ public:
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase { public:
++class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
++ public:
+     CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerAnimatedMeshesBase : public CEnginePrimitiveManagerMeshBase { public:
++class CEnginePrimitiveManagerAnimatedMeshesBase : public CEnginePrimitiveManagerMeshBase {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void FrameStart();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++private:
++ public:
+     CEnginePrimitiveManagerAnimatedMeshesBase(CArray<CEngineScene*>& scenes);   // 0x00BCFF10
+     virtual ~CEnginePrimitiveManagerAnimatedMeshesBase();                        // 0x00BD7EF0
+ };
+-class CEnginePrimitiveManager2DAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase { public:   // vtable 0x012A7964
++class CEnginePrimitiveManager2DAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++private:
++ public:   // vtable 0x012A7964
+     CEnginePrimitiveManager2DAnimatedMeshes(CArray<CEngineScene*>& scenes);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp
+index 5576df8db3..cd855da167 100644
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp
+@@ -12,6 +12,18 @@
+ //   the direct base declares its out-of-line destructor CEnginePrimitiveManagerAnimatedMeshesBase::~CEnginePrimitiveManagerAnimatedMeshesBase (0x00BD7EF0, the landed self), so this unit emits the
+ //   deleting destructor exactly as retail (a call of the base destructor) for its Option S thin row, and no longer emits inline copies of the
+ //   intermediate base destructors (they were NEQ against their homes). The constructor's bytes are unchanged (LEAFEQ).
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CCharString { public:
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                // 0x0099EAE0
+@@ -20,24 +32,56 @@ class CCharString { public:
+ template <class T> class CArray;
+ class CEngineScene;
+ 
+-class CEnginePrimitiveManager { public:
++#include "engine/CEnginePrimitiveRenderUtil.h"
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:
+     virtual ~CEnginePrimitiveManager();
+     CArray<CEngineScene*>* SceneList;              // +0x04
+     bool                   Enable;                 // +0x08
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
+ };
+-class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager { public:
++class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++public:
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++private:
++ public:
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase { public:
++class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
++ public:
+     CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes);
+ };
+-class CEnginePrimitiveManagerAnimatedMeshesBase : public CEnginePrimitiveManagerMeshBase { public:
++class CEnginePrimitiveManagerAnimatedMeshesBase : public CEnginePrimitiveManagerMeshBase {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void FrameStart();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++private:
++ public:
+     CEnginePrimitiveManagerAnimatedMeshesBase(CArray<CEngineScene*>& scenes);   // 0x00BCFF10
+     virtual ~CEnginePrimitiveManagerAnimatedMeshesBase();                        // 0x00BD7EF0
+ };
+-class CEnginePrimitiveManagerAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase { public:   // vtable 0x012A7914
++class CEnginePrimitiveManagerAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase {
++ public:   // vtable 0x012A7914
+     CEnginePrimitiveManagerAnimatedMeshes(CArray<CEngineScene*>& scenes);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp
+index 170a023a8a..b83ae461a4 100644
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp
+@@ -11,19 +11,12 @@
+ // Name fix (PLAN3 S2_MBC, Ego_r.pdb / FableWin.pdb, both for both): this constructor and its base constructor CEnginePrimitiveManagerOcclusionBase
+ //   0x00B90270 take the scene list as `CArray<CEngineScene*>&` (as S2_PMC); the row passed a stand-in `void*` of the same width, so the bytes are unchanged.
+ 
+-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+-class CEngineScene;
+-struct CEnginePrimitiveManagerOcclusionBase {
+-    virtual void v00();
+-    CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& argument);            // 0x00B90270
+-};
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR
++#include "engine/CEnginePrimitiveManagerMeshBase.h"
+ 
+-struct CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase {
+-    virtual void v00();
+-    CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& argument);
+-};
+-
+-CEnginePrimitiveManagerMeshBase::CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& argument)
+-    : CEnginePrimitiveManagerOcclusionBase(argument)
++CEnginePrimitiveManagerMeshBase::CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes)
++    : CEnginePrimitiveManagerOcclusionBase(scenes)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp
+index 24704802c6..d3ddad3a43 100644
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_scalardeletingdestructor_00beda90.cpp
+@@ -1,8 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CEnginePrimitiveManagerMeshBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEnginePrimitiveManagerMeshBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEnginePrimitiveManagerMeshBase::`scalar deleting destructor'(unsigned int) -- the implicit destructor adds nothing to ~CEnginePrimitiveManagerOcclusionBase 0x00B38590, which it calls, then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEDA90.
++// Identity: 0x00BEDA90 is slot 0 of the vftable 0x012A815C, which RTTI gives to CEnginePrimitiveManagerMeshBase, and stands in no other table; the class is in the PDB name sets.
++// Option S thin row: the landed unit 0x00BEBC30 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp"

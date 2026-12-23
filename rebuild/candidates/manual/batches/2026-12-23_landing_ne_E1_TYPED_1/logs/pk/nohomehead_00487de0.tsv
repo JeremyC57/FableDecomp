@@ -1,0 +1,9 @@
+??0?$CDefPointer@$$CBVCGlobalDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCGlobalDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+?IsDead@CThing@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCGlobalDef@@@@QAEXXZ

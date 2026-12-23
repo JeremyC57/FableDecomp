@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@0ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	0074c8e0	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXXZ
+EQ	EQ	0074cc20	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z

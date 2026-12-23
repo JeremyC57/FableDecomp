@@ -1,0 +1,41 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14033 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 30224 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @CGlobalDef_dtor@4 @Helper_4d2470@12 @gui_bool_helper@12
+orphan check: preprocessor cache 30766 hits, 51 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30173 hits (593 of them thin rows read from their unit), 51 compiled ($S/orphan_cache)
+  ??0CConversationCameraMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase0047c6a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase0056de50@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase005e1f30@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase006f4c20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00782fe0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00824830@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CGlobalDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGlobalDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_0076c000@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_0076c1a0@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBoastingCrowdControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callee_Do@@YIXPAUCallee@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00783ff0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_0047c6a0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004da27f@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004da43b@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004da468@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_0056de50@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00782fe0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase0047c6a0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase0056de50@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase005e1f30@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase006f4c20@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00782fe0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00824830@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_00782fe0@CTreeOwner_00782fe0@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_Do@@YIXPAUInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CHeroCrowdMap@@QAEXPAU_Rb_tree_node_base@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?guivar_bool_helper@@YIXPAX0_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_86dd80@@YIHPAX0E@Z: 0 landed objects define or reference it, 0 not cleared
+  @CGlobalDef_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_4d2470@12: 0 landed objects define or reference it, 0 not cleared
+  @gui_bool_helper@12: 0 landed objects define or reference it, 0 not cleared

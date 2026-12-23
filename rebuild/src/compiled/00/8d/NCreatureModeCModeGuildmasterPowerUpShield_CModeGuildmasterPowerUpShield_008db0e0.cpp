@@ -5,20 +5,47 @@
 // Identity: proven; own RTTI 012685F0 and exact PDB NCreatureMode ctor(CThing&,float); original GLOBAL CModeStandBase ctor00861E00 and nested CTCCreatureModeManager::CModeBase; CAnimFilterOfGroup vtable01267568/GroupCRC+112; POWER_UP literal, real CCRC::Calc004014A0; own FPS global01375550 descriptive existing name.
 // Signature audit: original CCharString(const char*,long) uses PDB ??0CCharString@@QAE@PBDJ@Z; old int/H alias removed, actual test constructor corrected too.
 // Layout: generated mode header flattens original virtual base chain and uses donor vectors; local actual nested mode-base28/global stand-base104, Filter12/Timer4, vectors12 each. No CAnimFilterOfGroup/CAnimFilterBase headers; real virtual filter plus named Group/GroupCRC. Only CCharStringData first two fields accessed, remaining counted storage external.
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#endif
+// Classes: the shared CModeStandBase (declares its destructor 0x0073D860), CModeBase and CAnimFilterOfGroup; the row had its own copies of them.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // its deleting destructor as 0x0041CCE4
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/CModeStandBase.h"
+#include "stlport/fable_containers.h"
+class CThingAICreature;
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
 public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
-class CThing;class CThingAICreature;class CCharStringData{public:const char* PData;unsigned long StringLength;};class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const char*,long=-1);~CCharString();const CCharString& operator=(const CCharString&);long GetLength()const{return PStringData==0?0:(long)PStringData->StringLength;}const char* GetAsCharArray()const{return PStringData==0?"":PStringData->PData;}};class CCRC{public:static unsigned long __fastcall Calc(unsigned long,const void*,unsigned long);};
-class CAnimFilterBase{public:virtual ~CAnimFilterBase(){} };class CAnimFilterOfGroup:public CAnimFilterBase{public:CCharString Group;unsigned long GroupCRC;FABLE_FORCEINLINE CAnimFilterOfGroup(const CCharString& name):Group(){Group=name;GroupCRC=CCRC::Calc(0,name.GetAsCharArray(),name.GetLength());}};
-class CTCCreatureModeManager{public:class CModeBase{public:virtual ~CModeBase(){}CThing* ParentThing;unsigned char _unmodeled08[0x1c-8];};};class CModeStandBase:public CTCCreatureModeManager::CModeBase{public:unsigned char _unmodeled1C[0x68-0x1c];CModeStandBase(CThing&);};
-namespace std{template<class T>class allocator{};template<class V,class T,class Al>class _STLP_alloc_proxy:public Al{public:V _M_data;};template<class T,class Al>class _Vector_base{public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,Al> _M_end_of_storage;_Vector_base():_M_start(0),_M_finish(0){_M_end_of_storage._M_data=0;}};template<class T,class Al=allocator<T> >class vector:public _Vector_base<T,Al>{public:vector(){}};}
-template<class T>class CIntelligentPointer;
-namespace NCreatureMode{class CModeGuildmasterPowerUpShield:public CModeStandBase{public:CAnimFilterOfGroup Filter;long Timer;std::vector<CIntelligentPointer<CThing> > LightningBeamParticleEmitters;std::vector<CIntelligentPointer<CThingAICreature> > Guards;CModeGuildmasterPowerUpShield(CThing&,float);};CModeGuildmasterPowerUpShield::CModeGuildmasterPowerUpShield(CThing& thing,float seconds):CModeStandBase(thing),Filter("POWER_UP"){Timer=(long)(CMainGameComponent::GetConstantFPS()*seconds);}}
+namespace NCreatureMode{class CModeGuildmasterPowerUpShield:public CModeStandBase{
+public:
+    // slot 0: the implicit destructor, 0x007435E0
+    virtual unsigned long GetType() const;                                                     // slot 1  0x00742E40
+    virtual void FrameUpdate();                                                                // slot 3  0x008E20F0
+    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00742E50
+    virtual void OnActivate();                                                                 // slot 5  0x008E0060
+    virtual void OnDeactivate();                                                               // slot 6  0x008D7A90
+CAnimFilterOfGroup Filter;long Timer;std::vector<CIntelligentPointer<CThing> > LightningBeamParticleEmitters;std::vector<CIntelligentPointer<CThingAICreature> > Guards;CModeGuildmasterPowerUpShield(CThing&,float);};CModeGuildmasterPowerUpShield::CModeGuildmasterPowerUpShield(CThing& thing,float seconds):CModeStandBase(thing),Filter("POWER_UP"){Timer=(long)(CMainGameComponent::GetConstantFPS()*seconds);}}
