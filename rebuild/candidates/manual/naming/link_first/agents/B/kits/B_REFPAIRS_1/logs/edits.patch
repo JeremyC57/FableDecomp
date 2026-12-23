@@ -1,0 +1,499 @@
+diff --git a/rebuild/src/compiled/00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0.cpp b/rebuild/src/compiled/00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0.cpp
+index 4a9f892177..3913e55bb6 100644
+--- a/rebuild/src/compiled/00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0.cpp
++++ b/rebuild/src/compiled/00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0.cpp
+@@ -1,29 +1,11 @@
+-// std::__destroy_aux<CRecordWithCharStringAtC*>(first, last, const __false_type&) -- runs ~CCharString over a range of 0x10-byte records
+-// Leaf: __destroy_aux
++// std::__destroy_aux for std::pair<C3DVector, CCharString> -- STLport 4.6
++// Leaf: ??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z
+ // Retail: Fable.exe @ 0x00440BD0, 36 bytes, __fastcall (first in ecx, last in edx, the __false_type tag by reference on
+-// the stack, `ret 4`). Catalog label std::_Destroy_range<allocator<CSpeechFrame>> is wrong: the stride is 0x10 and each
+ // element's only destructor call is ~CCharString (0x0099EAE0) on +0x0C. Callers 0x0065685D/0x006568DD (inside
+-// CTCInventoryMap screen construction) are the STLport vector paths; out-of-line last step of
+-// _Destroy -> __destroy -> __destroy_aux(first, last, __false_type()).
+-// Layout: element is 0x10 bytes, 12 trivially destructible bytes then a CCharString at +0x0C; named behaviourally.
+-// Shape: /O2 loop with the `lea ebx,[ebx]` alignment pad before the loop head.
+-class CCharString {
+-public:
+-    void* PData;
+-    ~CCharString();                                      // 0x0099EAE0
+-};
+-struct CRecordWithCharStringAtC {
+-    long        Data[3];                                 // +0x00
+-    CCharString Name;                                    // +0x0c
+-};
+-namespace std {
+-struct __false_type {};
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class ForwardIter>
+-void __fastcall __destroy_aux(ForwardIter first, ForwardIter last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-template void __fastcall __destroy_aux<CRecordWithCharStringAtC*>(CRecordWithCharStringAtC*, CRecordWithCharStringAtC*, const __false_type&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++template void __fastcall std::__destroy_aux(std::pair<C3DVector, CCharString>*, std::pair<C3DVector, CCharString>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/4d/CCountedPointerCTCLightningNodeCLightningBranch_CCountedPointer_004da6f7.cpp b/rebuild/src/compiled/00/4d/CCountedPointerCTCLightningNodeCLightningBranch_CCountedPointer_004da6f7.cpp
+index 3f087d6441..6893af576e 100644
+--- a/rebuild/src/compiled/00/4d/CCountedPointerCTCLightningNodeCLightningBranch_CCountedPointer_004da6f7.cpp
++++ b/rebuild/src/compiled/00/4d/CCountedPointerCTCLightningNodeCLightningBranch_CCountedPointer_004da6f7.cpp
+@@ -1,4 +1,19 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_004d799a();
+-extern "C" void Forward() { ForwardTarget_004d799a(); }
+\ No newline at end of file
++// CCountedPointer<CTCLightningNode::CLightningBranch>::~CCountedPointer() -- the destructor: ReleaseData() (0x004D799A), tail-jumped
++// Leaf: ??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DA6F7.
++// Name: FableWin.pdb 0x01C3FE14 (one PDB name set). The only caller 0x007F2DC0 binds it.
++// Same body + jmp pair as the landed 0x004291DE / 0x00429C53 (CCountedPointer<NUISystem::CComponent>).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
++#define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
++#include "engine/CCountedPointer.h"
++#include "engine/CThing.h"
++#include "engine/CTCLightningNode.h"
++template CCountedPointer<CTCLightningNode::CLightningBranch>::~CCountedPointer();
+diff --git a/rebuild/src/compiled/00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a.cpp b/rebuild/src/compiled/00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a.cpp
+index da42a3b129..c31e42a201 100644
+--- a/rebuild/src/compiled/00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a.cpp
++++ b/rebuild/src/compiled/00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a.cpp
+@@ -1,14 +1,20 @@
+-#pragma optimize("s",on)
+-// CCountedPointer<CUnprovenPointee_004d799a>::~CCountedPointer() -- release one counted pointer
+-// Leaf: ??1?$CCountedPointer@VCUnprovenPointee_004d799a@@@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004D799A, 44 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
+-//
+-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
+-// freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
+-// ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
+-// order of the two stores is the destructor's, not ReleaseData's (Info first).
+-// T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
+-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
++// CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData() -- drop the shared count (at zero the DeleteFunc runs and the block is freed), then zero Data and Info
++// Leaf: ?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D799A.
++// Name: FableWin.pdb 0x01C43B66 (one PDB name set). 0x004DA6F7 = ~CCountedPointer of this type jumps here; the range destructor 0x004DFC27 of the same
++//   element is called by vector<CCountedPointer<CLightningBranch> >::_M_insert_overflow 0x007F47F0. Was ~CCountedPointer<CUnprovenPointee_004d799a>.
++// Same body + jmp pair as the landed 0x004291DE / 0x00429C53 (CCountedPointer<NUISystem::CComponent>).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
++#define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
+ #include "engine/CCountedPointer.h"
+-class CUnprovenPointee_004d799a;
+-template CCountedPointer<CUnprovenPointee_004d799a>::~CCountedPointer();
++#include "engine/CThing.h"
++#include "engine/CTCLightningNode.h"
++template void CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData();
+diff --git a/rebuild/src/compiled/00/53/CActiveFile_OnReadFinished_0053cda0.cpp b/rebuild/src/compiled/00/53/CActiveFile_OnReadFinished_0053cda0.cpp
+index f2658db8c6..c7a2bd32ce 100644
+--- a/rebuild/src/compiled/00/53/CActiveFile_OnReadFinished_0053cda0.cpp
++++ b/rebuild/src/compiled/00/53/CActiveFile_OnReadFinished_0053cda0.cpp
+@@ -1,19 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* p;   // +0x0
+-    void* q;   // +0x4
+-};
+-
+-// first callee: __fastcall(ecx, edx, stack &byte)
+-extern void __fastcall Consume_0053cc6a(void* a, void* b, char* out);
+-// second callee: __cdecl free-style, caller pops 1 arg
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    char status;
+-    Consume_0053cc6a(self->p, self->q, &status);
+-    if (self->p)
+-        free(self->p);
+-}
+\ No newline at end of file
++// std::vector<std::map<unsigned long, NUISystem::CUIState> >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0053CDA0, thiscall; size TU
++// Identity: its only caller is the landed _M_insert_overflow 0x0053CEF6 of this vector, which binds this spelling. Was CActiveFile::OnReadFinished, a propagated label.
++// Callees: __destroy_aux<map<unsigned long, CUIState>*> 0x0053CC6A, free 0x00BFEA14.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "engine/NUISystem_CUIState.h"
++#include "stlport/fable_map.h"
++template void std::vector<std::map<unsigned long, NUISystem::CUIState> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a.cpp b/rebuild/src/compiled/00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a.cpp
+index 79351b08a6..9301bc7ceb 100644
+--- a/rebuild/src/compiled/00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a.cpp
++++ b/rebuild/src/compiled/00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a.cpp
+@@ -1,20 +1,19 @@
+-#pragma optimize("s",on)
+-// Leaf: ?_Destroy_range_pair@@YIXPAUCAnimEntryPair@@0PAUAllocDummy@@@Z
+-// _Destroy_range<std::allocator<std::pair<unsigned_long,CAnimationEntry>>>
+-// retail 004dbe73, __fastcall(first, last, allocator&)
+-// loop over [first,last) stride 0xc calling element dtor via thiscall.
+-
+-struct CAnimEntryPair { unsigned long k; unsigned long a; unsigned long b; }; // 12 bytes
+-extern "C" void __fastcall Pair_Dtor(CAnimEntryPair* self);   // external dtor @0xa01c10 (thiscall)
+-
+-struct AllocDummy {};
+-
+-void __fastcall _Destroy_range_pair(CAnimEntryPair* first, CAnimEntryPair* last, AllocDummy* al)
+-{
+-    (void)al;
+-    while (first != last)
+-    {
+-        Pair_Dtor(first);
+-        ++first;
+-    }
+-}
+\ No newline at end of file
++// std::__destroy_aux<std::map<unsigned long, NUISystem::CUIState>*>(first, last, __false_type) -- STLport 4.6: destroy a range of state maps
++// Leaf: ??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0053CC6A, 27 bytes, __fastcall (first in ecx, last in edx), `ret 4`, size TU; stride 12.
++// Identity: the landed vector<map<unsigned long, CUIState> > members 0x0053CD46 (destructor) and 0x0053CD69 (erase) bind this name here. Each element goes through the
++//   landed ~_Rb_tree of the map, 0x0042B755. Was the stand-in _Destroy_range_pair (propagated label pair<unsigned long, CAnimationEntry>).
++// Form: explicit instantiation of the shared template, as the landed 0x005F939F; the tree destructor is declared only, so it stays the call retail makes.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/NUISystem_CUIState.h"
++#include "stlport/fable_map.h"
++namespace std {
++typedef map<unsigned long, NUISystem::CUIState> TStateMap;
++template void __destroy_aux<TStateMap*>(TStateMap*, TStateMap*, const __false_type&);
++}
+diff --git a/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp b/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp
+index f60ca697e2..067c0795c3 100644
+--- a/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp
++++ b/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp
+@@ -1,16 +1,10 @@
++// std::vector<std::vector<std::pair<long, long> > >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BC0A3, 35 bytes, thiscall; size TU
++// Identity: its only caller is the landed _M_insert_overflow 0x005BC0FB of this vector, which binds this spelling.
++// Callees: __destroy_aux<vector<pair<long, long> >*> 0x005BBDCC, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_005bbdcc(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_005bbdcc(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<std::vector<std::pair<long, long> > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9.cpp b/rebuild/src/compiled/00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9.cpp
+index 109570aee6..e91b5df9b6 100644
+--- a/rebuild/src/compiled/00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9.cpp
++++ b/rebuild/src/compiled/00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9.cpp
+@@ -1,19 +1,20 @@
+-#pragma optimize("s",on)
+-// Leaf: ?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z
+-// _Destroy_range<std::allocator<NCreatureHitNotification::CFlash>>
+-// Retail 0x005b26e9: __fastcall(first, last, alloc*, tag)
+-// Loops [first,last) stride 4 calling first->Dtor(0) via __fastcall.
+-
+-struct CFlash {
+-    void *vptr; // makes sizeof==4 so ++first strides by 4 (retail 'add esi,4')
+-    // one int arg (the retail 'push 0'): scalar-deleting-destructor style.
+-    void Dtor_005b1b5e(int flags);
+-};
+-
+-struct Alloc {};
+-
+-void __fastcall _Destroy_range_CFlash(CFlash *first, CFlash *last, Alloc *al)
+-{
+-    for (; first != last; ++first)
+-        first->Dtor_005b1b5e(0);
+-}
+\ No newline at end of file
++// std::__destroy_aux<CDefPointer<const CThingBaseDef>*>(first, last, __false_type) -- STLport 4.6: destroy a range of definition pointers
++// Leaf: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005B26E9, 29 bytes, __fastcall (first in ecx, last in edx), `ret 4`, size TU.
++// Identity: the landed vector members 0x005B31EC (_M_clear) and 0x00721150 (operator=) of vector<CDefPointer<const CThingBaseDef> > and 0x0071D940, 0x0076BF80 bind
++//   this name here. Each element goes through its deleting destructor 0x005B1B5E (??_G?$CDefPointer@$$CBVCThingBaseDef@@) with flags 0.
++// Was the stand-in _Destroy_range_CFlash (propagated label NCreatureHitNotification::CFlash).
++// Form: the landed 0x005F939F with the other element type (the same 29 bytes apart from the call target).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++namespace std {
++template void __destroy_aux<CDefPointer<const CThingBaseDef>*>(CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, const __false_type&);
++}
+diff --git a/rebuild/src/compiled/00/5b/stdvectorstdvectorstdpairlonglongstdallocatorstdpairlonglongstdallocatorstdvecto_vector_005bc080.cpp b/rebuild/src/compiled/00/5b/stdvectorstdvectorstdpairlonglongstdallocatorstdpairlonglongstdallocatorstdvecto_vector_005bc080.cpp
+index f60ca697e2..fa673a4cec 100644
+--- a/rebuild/src/compiled/00/5b/stdvectorstdvectorstdpairlonglongstdallocatorstdpairlonglongstdallocatorstdvecto_vector_005bc080.cpp
++++ b/rebuild/src/compiled/00/5b/stdvectorstdvectorstdpairlonglongstdallocatorstdpairlonglongstdallocatorstdvecto_vector_005bc080.cpp
+@@ -1,16 +1,10 @@
++// std::vector<std::vector<std::pair<long, long> > >::~vector() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ??1?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BC080, 35 bytes, thiscall; size TU
++// Identity: called by 0x005B76D1 and 0x005B8743, which bind this spelling. Twin: _M_clear 0x005BC0A3. FableWin.pdb has it.
++// Callees: __destroy_aux<vector<pair<long, long> >*> 0x005BBDCC, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_005bbdcc(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_005bbdcc(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template std::vector<std::vector<std::pair<long, long> > >::~vector();
+diff --git a/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp b/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
+index 8134827767..ed48cae83b 100644
+--- a/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
++++ b/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
+@@ -5,8 +5,8 @@
+ // (slot 0 of CTCHeroMorph's vtable 0x01265CF4); the catalog label "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip"
+ // is propagated.
+ // Callees: the map<CCharString, pair<long, CDateAndTime> > tree's STLport _M_erase @ 0x0071F8F0 (out of line), the 4-byte
+-//          element range destructor @ 0x005B26E9 (__fastcall first/last + allocator; landed under the name
+-//          _Destroy_range_CFlash, kept here so the address has one symbol -- the Tattoos elements are CDefPointers), the list
++//          element range destructor @ 0x005B26E9 (__fastcall first/last + allocator; std::__destroy_aux for the
++//          CDefPointer<const CThingBaseDef> elements of Tattoos), the list
+ //          clear @ 0x004B8050 (landed CRetailList_004b8050::clear_CRetailList_004b8050, x2), free @ 0x00BFEA14 (x4),
+ //          operator delete @ 0x00BFE9BC (the count block), CTCBase::~CTCBase @ 0x00686830.
+ // Layout: Ego_r.pdb CTCHeroMorph at retail offsets: PMeshMorphSet +0x0c (CCountedPointer), ParticleEmitters +0x14 and
+@@ -22,6 +22,8 @@
+ //   pick-any copies this unit still emits are identical to their homes 0x007208E0 / 0x00720E80.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL      // 0x005B26E9, declared only
++#include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+@@ -57,18 +59,17 @@ struct CRetailList_004b8050 {                               // STLport list<CInt
+     }
+ };
+ 
+-struct CFlash;                                              // the landed element name of 0x005B26E9
+-struct Alloc {};
+-void __fastcall _Destroy_range_CFlash(CFlash* first, CFlash* last, Alloc* al);   // 0x005B26E9
++class CThingBaseDef;
++template<class T> class CDefPointer;
++typedef CDefPointer<const CThingBaseDef> CThingBaseDefPointer;
+ 
+ struct CThingBaseDefPointerVector {                         // vector<CDefPointer<const CThingBaseDef>>
+-    CFlash* _M_start;
+-    CFlash* _M_finish;
+-    CFlash* _M_end_of_storage;
++    CThingBaseDefPointer* _M_start;
++    CThingBaseDefPointer* _M_finish;
++    CThingBaseDefPointer* _M_end_of_storage;
+     ~CThingBaseDefPointerVector()
+     {
+-        Alloc allocator;
+-        _Destroy_range_CFlash(_M_start, _M_finish, &allocator);
++        std::__destroy_aux(_M_start, _M_finish, std::__false_type());     // 0x005B26E9
+         if (_M_start)
+             free(_M_start);
+     }
+diff --git a/rebuild/src/compiled/00/72/stdvector_reserve_00721240.cpp b/rebuild/src/compiled/00/72/stdvector_reserve_00721240.cpp
+index 7cf5d014ee..de15ca04b1 100644
+--- a/rebuild/src/compiled/00/72/stdvector_reserve_00721240.cpp
++++ b/rebuild/src/compiled/00/72/stdvector_reserve_00721240.cpp
+@@ -23,7 +23,7 @@ inline void* operator new(PlacementSize,void* p){return p;}
+ class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
+ class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+-namespace std{struct __false_type{__false_type(){}};struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{};template<class T>FABLE_FORCEINLINE void _Destroy(T* p){p->~T();}template<class Iter>NOINLINE void __fastcall __destroy_aux(Iter first,Iter last,const __false_type&){for(;first!=last;++first)_Destroy(&*first);}template<class Input,class Output,class Distance>Output __fastcall __copy(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}template<class T,class V>FABLE_FORCEINLINE void _Construct(T* p,const V& value){new(p)T(value);}template<class Input,class Output>inline Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){Output current=result;for(;first!=last;++first,++current)_Construct(&*current,*first);return current;}}
++namespace std{struct __false_type{__false_type(){}};struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{};template<class T>FABLE_FORCEINLINE void _Destroy(T* p){p->~T();}template<class Iter>void __fastcall __destroy_aux(Iter first,Iter last,const __false_type&);template<class Input,class Output,class Distance>Output __fastcall __copy(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}template<class T,class V>FABLE_FORCEINLINE void _Construct(T* p,const V& value){new(p)T(value);}template<class Input,class Output>inline Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){Output current=result;for(;first!=last;++first,++current)_Construct(&*current,*first);return current;}}
+ namespace std{template<class T>class allocator{public:T* allocate(unsigned int,const void* =0);void deallocate(T*,unsigned int);};template<class V,class T,class Alloc>class _STLP_alloc_proxy:public Alloc{public:V _M_data;};template<class T,class Alloc>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,Alloc> _M_end_of_storage;};template<class T,class Alloc=allocator<T> >class vector:protected _Vector_base<T,Alloc>{public:typedef unsigned int size_type;typedef T* pointer;void reserve(size_type);protected:using _Vector_base<T,Alloc>::_M_start;using _Vector_base<T,Alloc>::_M_finish;using _Vector_base<T,Alloc>::_M_end_of_storage;template<class Input>T* _M_allocate_and_copy(size_type,Input,Input);void _M_insert_overflow(pointer,const T&,const __false_type&,size_type,bool);};}
+ class CThingBaseDef;
+ 
+@@ -41,7 +41,6 @@ template<class T,class Alloc> void vector<T,Alloc>::reserve(size_type n) { if(si
+ }
+ 
+ typedef CDefPointer<const CThingBaseDef> Element;
+-template void __fastcall std::__destroy_aux<Element*>(Element*,Element*,const std::__false_type&);
+ template void std::vector<Element>::reserve(unsigned int);
+ 
+ #ifdef _MSC_VER
+diff --git a/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp b/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
+index 3774c20a9b..cbca537735 100644
+--- a/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
++++ b/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
+@@ -1,9 +1,10 @@
+-// Leaf: ?DoNothing_00c540e0@T@@QAEXH@Z
+-// Name: DoNothing_00c540e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c540e0(int a0); };
+-void T::DoNothing_00c540e0(int a0) {}
+\ No newline at end of file
++// CSalReverb::AddSwInput(const int*) -- empty default: no reverb of this build takes a software input
++// Leaf: ?AddSwInput@CSalReverb@@UAEXPBH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C540E0, 3 bytes (ret 4). Slot 4 of the vftables 0x012B95A8 (CSalReverb), 0x012B95C4 (CSalBaseReverb),
++//   0x012B89C8 (CSalSwReverb) and 0x012BEDF4 (CSalOpenALReverb), inherited in the last three.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, SalSwReverb.obj and SalOpenALReverb.obj: same body, and all four tables there hold this one name.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalReverb::AddSwInput(const int*)
++{
++}
+diff --git a/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp b/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
+index 8f3c9f895b..03a712ea06 100644
+--- a/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
++++ b/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
+@@ -1,9 +1,9 @@
+-// Leaf: ?DoNothing_00c540f0@T@@QAEXH@Z
+-// Name: DoNothing_00c540f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c540f0(int a0); };
+-void T::DoNothing_00c540f0(int a0) {}
+\ No newline at end of file
++// CSalBaseReverb::GetFrame(short*) -- the base class has no frame to give; CSalOpenALReverb overrides it (0x00C71750)
++// Leaf: ?GetFrame@CSalBaseReverb@@UAEXPAF@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C540F0, 3 bytes (ret 4). Slot 7 of the vftables 0x012B95C4 (CSalBaseReverb) and 0x012B89C8 (CSalSwReverb), inherited in the second.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, in the last slot of the class's table; CSalSwReverb's table holds it too.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalBaseReverb::GetFrame(short*)
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
+index ba1ab6947a..12d925bae3 100644
+--- a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
++++ b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
+@@ -1,9 +1,10 @@
+-// Leaf: ?DoNothing_00c6ac00@T@@QAEXXZ
+-// Name: DoNothing_00c6ac00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c6ac00(); };
+-void T::DoNothing_00c6ac00() {}
+\ No newline at end of file
++// CSalReverb::Release() -- nothing to release in the base class
++// Leaf: ?Release@CSalReverb@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AC00, 1 byte (ret). Slot 2 of the vftables 0x012B95A8 (CSalReverb) and 0x012B95C4 (CSalBaseReverb), inherited in the second.
++// Name: that of the derived classes' overrides in the same slot: slot 2 of 0x012B95C4 against slot 2 of 0x012B89C8 (0x00C54170 CSalSwReverb::Release)
++//   and of 0x012BEDF4 (0x00C71820 CSalOpenALReverb::Release). The GameCODA 2.10 SDK has no body for the base class: there the slot is pure in both base tables.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalReverb::Release()
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
+index b26e4463c7..449a8fafd4 100644
+--- a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
++++ b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?ReturnFalse_00c6ac10@T@@QAE_NXZ
+-// Name: ReturnFalse_00c6ac10 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnFalse) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns false. __fastcall this=ecx.
+-struct T { bool ReturnFalse_00c6ac10(); };
+-bool T::ReturnFalse_00c6ac10() { return false; }
+\ No newline at end of file
++// CSalReverb::IsSoftware() const -- false: only the software reverb overrides it (0x00C54100 returns true)
++// Leaf: ?IsSoftware@CSalReverb@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AC10, 3 bytes (xor al,al ; ret). Slot 3 of the vftables 0x012B95A8 (CSalReverb), 0x012B95C4 (CSalBaseReverb)
++//   and 0x012BEDF4 (CSalOpenALReverb), inherited in the last two.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj and SalOpenALReverb.obj: same body, and all three tables there hold this one name.
++#include "engine/CSalOpenALReverb.h"
++
++bool CSalReverb::IsSoftware() const
++{
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
+index 0a93a62e12..e9f157bcd1 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
+@@ -1,9 +1,9 @@
+-// Leaf: ?DoNothing_00c71740@T@@QAEXXZ
+-// Name: DoNothing_00c71740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c71740(); };
+-void T::DoNothing_00c71740() {}
+\ No newline at end of file
++// CSalOpenALReverb::Process() -- empty: the reverb runs in the EAX driver, nothing is mixed in software
++// Leaf: ?Process@CSalOpenALReverb@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71740, 1 byte (ret). Slot 6 of the vftable 0x012BEDF4, its only reference; pure in both base tables.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has this body and name in the slot after Update.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalOpenALReverb::Process()
++{
++}

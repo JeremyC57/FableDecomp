@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (005bc080,005bc0a3)
+delete	?Consume_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cda0	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (0053cda0)
+delete	?DoNothing_00c540e0@T@@QAEXH@Z	00c540e0	00c540e0	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (00c540e0)
+delete	?DoNothing_00c540f0@T@@QAEXH@Z	00c540f0	00c540f0	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (00c540f0)
+delete	?DoNothing_00c6ac00@T@@QAEXXZ	00c6ac00	00c6ac00	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (00c6ac00)
+delete	?DoNothing_00c71740@T@@QAEXXZ	00c71740	00c71740	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (00c71740)
+delete	?Dtor_005b1b5e@CFlash@@QAEXH@Z	005b1b5e	005b26e9	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (005b26e9)
+delete	?ReturnFalse_00c6ac10@T@@QAE_NXZ	00c6ac10	00c6ac10	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (00c6ac10)
+delete	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	005b26e9	007223d0	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (005b26e9,007223d0)
+delete	@Pair_Dtor@4	0042b755	0053cc6a	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (0053cc6a)
+delete	_ForwardTarget_004d799a	004d799a	004da6f7	respell_batch B_REFPAIRS_1: every binder of this spelling is respelt (004da6f7)
+add	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z	005b1b5e	005b26e9	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 005b26e9
+add	??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z	005bbdcc	005bc080	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 005bc080
+add	?AddSwInput@CSalReverb@@UAEXPBH@Z	00c540e0	00c540e0	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 00c540e0
+add	?GetFrame@CSalBaseReverb@@UAEXPAF@Z	00c540f0	00c540f0	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 00c540f0
+add	?Release@CSalReverb@@UAEXXZ	00c6ac00	00c6ac00	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 00c6ac00
+add	?IsSoftware@CSalReverb@@UBE_NXZ	00c6ac10	00c6ac10	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 00c6ac10
+add	?Process@CSalOpenALReverb@@UAEXXZ	00c71740	00c71740	respell_batch B_REFPAIRS_1: the PDB spelling, bound by 00c71740

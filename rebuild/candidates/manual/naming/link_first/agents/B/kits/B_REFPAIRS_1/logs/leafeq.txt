@@ -1,0 +1,16 @@
+00440bd0 EQUAL LEAFEQ PASS (36 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+004d799a EQUAL LEAFEQ PASS (44 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+004da6f7 EQUAL LEAFEQ PASS (5 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0053cc6a EQUAL LEAFEQ PASS (27 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0053cda0 EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+005b26e9 EQUAL LEAFEQ PASS (29 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+005bc080 EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+005bc0a3 EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00721240 EQUAL LEAFEQ PASS (129 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+007223d0 EQUAL LEAFEQ PASS (204 bytes, 11 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_GCTCHeroMorph@@UAEPAXI@Z
+00c540e0 EQUAL LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00c540f0 EQUAL LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00c6ac00 EQUAL LEAFEQ PASS (1 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00c6ac10 EQUAL LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00c71740 EQUAL LEAFEQ PASS (1 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+LEAFEQ 15 rows, 0 not equal

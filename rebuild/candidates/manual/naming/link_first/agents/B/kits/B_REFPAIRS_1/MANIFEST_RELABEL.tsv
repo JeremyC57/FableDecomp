@@ -1,0 +1,12 @@
+address	module	name	manifest_name_now	manifest_module_now
+00440bd0	std	__destroy_aux	ForEachElem0x10__CCharString_00440bd0	_global
+004d799a	CCountedPointer<CTCLightningNode::CLightningBranch>	ReleaseData	CCountedPointer_Release_004d799a	_global
+0053cc6a	std	__destroy_aux	ForEachElem0xc_OnReadFinished_0053cc6a	_global
+0053cda0	std::vector<std::map<unsigned long,NUISystem::CUIState> >	_M_clear	StdList_Dtor_0053cda0	_global
+005b26e9	std	__destroy_aux	ForEachElem0x4__scalar_deleting_destruct_005b26e9	_global
+005bc0a3	std::vector<std::vector<std::pair<long,long> > >	_M_clear	StdList_Dtor_005bc0a3	_global
+00c540e0	CSalReverb	AddSwInput	sub_00c540e0	_global
+00c540f0	CSalBaseReverb	GetFrame	sub_00c540f0	_global
+00c6ac00	CSalReverb	Release	sub_00c6ac00	_global
+00c6ac10	CSalReverb	IsSoftware	sub_00c6ac10	_global
+00c71740	CSalOpenALReverb	Process	sub_00c71740	_global

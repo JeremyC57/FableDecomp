@@ -3352,3 +3352,8 @@ Twenty-two rows stop emitting wrong pick-any copies of ~CEnginePrimitiveHandle (
 ## 2026-12-23, B: kit B_LINKREPAIR_2 handed over (16 rows and four landed header users, 5 moves, three headers)
 
 The second kit for `link_first/LINK_ROWS_TO_REPAIR.tsv`: 0x009F2550, 0x009F2660, 0x0090D030, 0x00F39ED0, 0x00F3A2E0, 0x00F3A5D0, 0x00F3A710, 0x00F3A890. CMemoryAllocator::AllocatorInfo[30], CRangeCompressor::BlockSizeMasks[5], TotalDecompressTime and TotalDecompressData (each in all three PDBs) replace made-up globals, and GossipInteractions gets its nine elements. engine/CMemoryAllocator.h loses the wrong global table, as agreed with A; its four other users are regraded in the kit. Reviewed by the main session: all rows match, 0 wrong references; table sizes, the masks and the two accepted data relocations read in the exe, the names read in the PDBs.
+
+## 2026-12-23, B: kit B_REFPAIRS_1 handed over (15 rows, 14 moves)
+
+Five slot functions of the CODA reverb classes (SDK names; CSalReverb::Release by slot position) and eight STLport / CCountedPointer functions get their names, with three callers. DIFFCOPY_REF.tsv holds the eleven referenced pairs A agreed to; DIFFCOPY_OK.txt names all fifteen outside copies. Six homes go from strong to pick-any. Reviewed by the main session: 15 of 15 match, 26 references, 0 wrong, no differing copy in any object of the kit.
+`agents/B/state/WIP/` is a rescue copy of B's unfinished kits and lane scripts, made because A's container was replaced.
