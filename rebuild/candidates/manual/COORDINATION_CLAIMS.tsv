@@ -4084,3 +4084,5 @@ date	account	item	kind	status	note
 2026-12-23	B	00f0c140	naming	claimed	B_FILLN_1 (plan K3_7B): row with a copy of ~vector<TeleportData>
 2026-12-23	A	00854500,00854540	naming	claimed	editor ED3: class tables (RS1 G07_ENGINE_FILL)
 2026-12-23	C	00af2a30,00af2ac0,00b0a140,00b0fbe0,00b16210,00b17910,00b17990,00b18060,00b18760,00b1a640,00b1ae40,00b1ae90,00b1af40,00b1b030,00b1b470,00b1b490,00b202c0,00b21530,00b215a0,00b230c0,rebuild/include/engine/CPSCSpline.h,rebuild/include/engine/CPSCOrbit.h,rebuild/include/engine/CPSCAttractor.h	naming	claimed	C_CTABLES group PSC: class tables of the particle components (plan C5)
+2026-12-23	C	rebuild/include/engine/NParticleEngine_CPSCOrbit.h	naming	claimed	C_CTABLES group PSC: CPSCOrbit's shared header has this file name (engine/CPSCOrbit.h does not exist)
+2026-12-23	C	rebuild/include/engine/CPSCOrbit.h	naming	released	this file does not exist; the header is engine/NParticleEngine_CPSCOrbit.h
