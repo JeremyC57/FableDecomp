@@ -2972,3 +2972,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CSalSwReverb.h	naming	claimed	B_SALREVERB_1: add-only opt-ins, members and private functions
 2026-12-23	B	rebuild/include/engine/CFloatReverbEngine.h	naming	claimed	B_SALREVERB_1: add-only opt-ins
 2026-12-23	B	rebuild/include/engine/CFloatReverbParameterTranslator.h	naming	claimed	B_SALREVERB_1: add-only opt-in, constructor
+2026-12-23	B	00c54510	naming	claimed	B_SALREVERB_1: CSalSwReverb::Initialize (A released it)
