@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00f3a890.obj : error LNK2005: "private: void __thiscall CRangeCompressor::TestRangeBias(class CArray<unsigned long> const &,class CArray<unsigned long> &,struct CRangeCompressor::CScriptEntry &,long)" (?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z) already defined in 00f3a5d0.obj
+00f3a890.obj : error LNK2005: "private: void __thiscall CRangeCompressor::TestRedundantBitStrip(class CArray<unsigned long> const &,class CArray<unsigned long> &,struct CRangeCompressor::CScriptEntry &,long)" (?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z) already defined in 00f3a710.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_LINKREPAIR_2\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

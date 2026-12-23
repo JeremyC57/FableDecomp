@@ -23,7 +23,7 @@ unsigned long CMemoryAllocator::GetTotalMemoryAllocated()
     unsigned long total = 0;
     EnterCriticalSection(g_allocatorLock);
     for (unsigned long i = 0; i < NoAllocators; ++i)
-        total += g_AllocatorInfo[i].PAllocator->GetTotalMemoryAllocated();
+        total += AllocatorInfo[i].PAllocator->GetTotalMemoryAllocated();
     LeaveCriticalSection(g_allocatorLock);
     return total;
 }

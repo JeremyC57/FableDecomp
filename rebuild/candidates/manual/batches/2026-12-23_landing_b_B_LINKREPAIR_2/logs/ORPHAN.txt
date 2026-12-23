@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14353 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?g_AllocatorInfo@@3PAUCAllocatorInfo@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_RangeCompressorByteMasks@@3QBKB: 0 landed objects define or reference it, 0 not cleared
+  ?g_RangeDecompressBytes@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_RangeDecompressTime@@3NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A: 0 landed objects define or reference it, 0 not cleared

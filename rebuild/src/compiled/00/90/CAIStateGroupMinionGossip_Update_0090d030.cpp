@@ -100,7 +100,7 @@ extern const char* GossipGreetingsNear[];          // 0x0138C3C4 (2 entries)
 extern const char* GossipGreetingsFar[];           // 0x0138C3CC (4)
 extern const char* GossipTalkAnimsRare[];          // 0x0138C3DC (1)
 extern const char* GossipTalkAnims[];              // 0x0138C3E0 (10)
-extern const char* GossipInteractions[];           // 0x0138C408 (9)
+extern const char* GossipInteractions[9];          // 0x0138C408 (9)
 
 void CAIStateGroup_MinionGossip::Update()
 {

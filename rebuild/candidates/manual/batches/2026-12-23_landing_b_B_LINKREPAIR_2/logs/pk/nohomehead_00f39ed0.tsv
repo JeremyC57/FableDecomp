@@ -1,0 +1,4 @@
+?GetBlockSizeFromFlags@CRangeCompressor@@QAEJK@Z
+?IsValidBitCount@CRangeCompressor@@SA_N_J@Z
+?ReadValue@CRangeCompressor@@QAEKPBEJ@Z
+?WriteValue@CRangeCompressor@@QAEXPAEKJ@Z

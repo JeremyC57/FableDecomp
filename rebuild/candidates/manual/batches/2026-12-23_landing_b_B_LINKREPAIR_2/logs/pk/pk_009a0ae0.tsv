@@ -1,0 +1,3 @@
+# leaf ??_GCMemoryAllocator@@IAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Destroy@CMemoryAllocator@@KIXXZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?Reference@CMemoryAllocatorDestroyReference@?A0xcdf03fed@@SAXXZ

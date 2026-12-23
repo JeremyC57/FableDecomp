@@ -17,6 +17,7 @@
 // body is visible (FABLE_RETAIL_STLP_VECTOR_C) as in retail. CalcBitsNeeded uses CalcMemoryNeededBitCompressed's
 // `bits = bit + 1; break;` form (xor esi,esi preset, lea esi,[ecx+1]); that also gives bestIndex edi and i a frame slot.
 #define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
 #include "engine/CRangeCompressor.h"
 
 inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
@@ -55,7 +56,6 @@ inline long CRangeCompressor::CalcBitsNeeded(const CArray<unsigned long>& values
 }
 
 #pragma auto_inline(off)
-extern const unsigned long g_RangeCompressorByteMasks[];   // 0x013AC944 {0, 0xff, 0xffff, 0xffffff, 0xffffffff}
 
 long CRangeCompressor::CalcMemoryNeededBitCompressed(const CArray<unsigned long>& values)   // 0x00F3A270 (landed)
 {
@@ -92,10 +92,10 @@ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& values, CArray
     }
     unsigned long bias = minU;
     if (maxU - minU > (unsigned long)(maxS - minS))
-        bias = minS & g_RangeCompressorByteMasks[bytes];
+        bias = minS & BlockSizeMasks[bytes];
     work.resize(values.size());
     for (unsigned long j = 0; j < values.size(); ++j)
-        work[j] = (values[j] - bias) & g_RangeCompressorByteMasks[bytes];
+        work[j] = (values[j] - bias) & BlockSizeMasks[bytes];
     if (!(entry.Flags & 0x10)) {
         entry.RangeBias = bias;
         entry.Flags |= 1;
@@ -106,7 +106,7 @@ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& values, CArray
 
 void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes)   // 0x00F3A710 (landed)
 {
-    unsigned long allClear = g_RangeCompressorByteMasks[bytes];
+    unsigned long allClear = BlockSizeMasks[bytes];
     unsigned long allSet = allClear;
     work.resize(values.size(), 0);
     for (unsigned long i = 0; i < values.size(); ++i) {
@@ -150,7 +150,7 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values
             }
             if (setAfterClear) {
                 entry.Flags |= 4;
-                entry.ShuffleMask = ~redundant & g_RangeCompressorByteMasks[bytes];
+                entry.ShuffleMask = ~redundant & BlockSizeMasks[bytes];
                 entry.Flags &= ~2;
                 return;
             }

@@ -1,0 +1,29 @@
+addr       parity           behav  name
+0090d030   RELOCATION_MATCH PASS   Update
+009f1f90   RELOCATION_MATCH PASS   operator delete
+00f3a890   RELOCATION_MATCH PASS   CalcBestCompressionForBlock
+009f2660   RELOCATION_MATCH PASS   ConsolidateFreeAreas
+
+WINS: 4
+  0090d030 RELOCATION_MATCH CAIStateGroup_MinionGossip::?Update@CAIStateGroup_MinionGossip@@MAEXXZ
+  009f1f90 RELOCATION_MATCH CMemoryAllocator::??3CMemoryAllocator@@KIXPAX@Z
+  00f3a890 RELOCATION_MATCH CRangeCompressor::?CalcBestCompressionForBlock@CRangeCompressor@@AAEJABV?$CArray@K@@JAAUCScriptEntry@1@@Z
+  009f2660 RELOCATION_MATCH CMemoryAllocator::?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
+addr       parity           behav  name
+009a0ae0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009f20b0   RELOCATION_MATCH PASS   CMemoryAllocator
+0122a9a0   RELOCATION_MATCH PASS   DestroyDeallocator
+
+WINS: 3
+  009a0ae0 RELOCATION_MATCH CMemoryAllocator::??_GCMemoryAllocator@@IAEPAXI@Z
+  009f20b0 RELOCATION_MATCH CMemoryAllocator::??0CMemoryAllocator@@IAE@PAX@Z
+  0122a9a0 RELOCATION_MATCH CMemoryAllocator::_$E2
+addr       parity           behav  name
+009af7a0   RELOCATION_MATCH PASS   SaveBinaryDefinitions
+009f2450   RELOCATION_MATCH PASS   GetTotalMemoryAllocated
+009f2550   RELOCATION_MATCH PASS   GetNoAllocatedAreas
+
+WINS: 3
+  009af7a0 RELOCATION_MATCH CDefinitionManager::?SaveBinaryDefinitions@CDefinitionManager@@QAEXAAVCDataOutputStream@@@Z
+  009f2450 RELOCATION_MATCH CMemoryAllocator::?GetTotalMemoryAllocated@CMemoryAllocator@@QAEKXZ
+  009f2550 RELOCATION_MATCH CMemoryAllocator::?GetNoAllocatedAreas@CMemoryAllocator@@QAEKXZ

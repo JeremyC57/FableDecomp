@@ -1,0 +1,3 @@
+?GetBlockSizeFromFlags@CRangeCompressor@@AAEJK@Z
+?ReadVarSizedUInt@CRangeCompressor@@AAEKPBEJ@Z
+?WriteVarSizedUInt@CRangeCompressor@@AAEXKPAEJ@Z

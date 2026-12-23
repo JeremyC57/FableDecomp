@@ -4201,4 +4201,36 @@ namespace std { template<> vector<long>& vector<long>::operator=(const vector<lo
 // TU gets one binder2nd whichever of the two headers it includes first.
 #include "stlport/member_binders.h"
 #endif
+#ifdef FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS
+// Per-TU opt-in (rows 0x00F3A5D0 / 0x00F3A710 CRangeCompressor): the two members keep STLport's bodies, and the out-of-line copies are the
+// size-optimized ones of the owners 0x00464931 (resize) and 0x0046496F (erase, with a frame pointer), as in retail. It needs
+// FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27, so that the erase copy expands the two copy helpers, as the row 0x0046496F does.
+// This block ends with optimize("", on). Set any TU optimization pragma after including this header.
+#ifndef FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
+#ifdef _MSC_VER   // cl 13.10 under Wine hangs on #error and prints nothing; C2065 ends at once and prints the name
+typedef char FableStlpVectorUlongResizeEraseGuard[FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS_needs_ERASE_COPY_PASS27];
+#else
+#error FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS needs FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
+#endif
+#endif
+namespace std {
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#endif
+template<> inline vector<unsigned long>::iterator vector<unsigned long>::erase(iterator first,iterator last) {
+    iterator result=__copy_ptrs(last,this->_M_finish,first,_IsPODType());
+    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
+}
+#ifdef _MSC_VER
+#pragma optimize("y", on)
+#endif
+template<> inline void vector<unsigned long>::resize(size_type n,const unsigned long& x) {
+    if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+}
+#endif
 #endif

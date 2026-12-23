@@ -1,0 +1,14 @@
+# leaf ?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QAEAAKI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QBEABKI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAKPAK@std@@YAPAKPAK00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAKK@std@@YAXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAK@std@@YAXPAK0@Z
+NEQ	NEQ	0046496f	b,c	pickany	58	52	n	n	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+NEQ	NEQ	00464931	a,b	pickany	87	62	y	y	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z

@@ -1,0 +1,6 @@
+# leaf ?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@K@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QAEAAKK@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QBEABKK@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyDown@?$CArray@K@@SAPAKPAK00@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?resize@?$CArray@K@@QAEXKABK@Z

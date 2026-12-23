@@ -1,0 +1,5 @@
+# leaf ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetBlockSizeFromFlags@CRangeCompressor@@AAEJK@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?ReadVarSizedUInt@CRangeCompressor@@AAEKPBEJ@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?WriteVarSizedUInt@CRangeCompressor@@AAEXKPAEJ@Z
+NOADDR	NOADDR	-	-	static	41	-	n	n	?IsValidBitCount@@YA_N_J@Z

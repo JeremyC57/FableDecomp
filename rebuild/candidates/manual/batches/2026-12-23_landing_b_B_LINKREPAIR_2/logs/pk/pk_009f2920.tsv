@@ -1,0 +1,3 @@
+# leaf ?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetAllocatorID@@YAEPAX@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetDebugInfo@@YAPAUSDebugInfo@@PAVCMemoryAllocator@@PAX@Z

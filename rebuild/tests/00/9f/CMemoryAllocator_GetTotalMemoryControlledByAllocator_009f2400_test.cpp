@@ -50,16 +50,16 @@ virtual unsigned long GetHeaderOverhead(){return 0;}
 unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
 };
 struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
-extern CAllocatorInfo g_AllocatorInfo[];
+// Layout: existing table CMemoryAllocator::AllocatorInfo 0x01396868 has original PAllocator at+24, stride28; the name is in Ego_r.pdb and FableWin.pdb. Critical-section name is an established descriptive binding.
+extern CAllocatorInfo AllocatorInfo[];
 class CMemoryAllocator {public:
  unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
  unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
 };
-unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();LeaveCriticalSection(g_allocatorLock);return total;}
+unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();LeaveCriticalSection(g_allocatorLock);return total;}
 
-unsigned char g_allocatorLock[24];CAllocatorInfo g_AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
+unsigned char g_allocatorLock[24];CAllocatorInfo AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
 extern "C" void __stdcall EnterCriticalSection(void* p){if(p!=g_allocatorLock||locked)++errors;locked=1;++entered;}
 extern "C" void __stdcall LeaveCriticalSection(void* p){if(p!=g_allocatorLock||!locked)++errors;locked=0;++left;}
 struct Allocator:CMemoryAllocatorBase {unsigned long Value;virtual unsigned long GetTotalMemoryControlledByAllocator(){if(!locked)++errors;++calls;if(shorten)owner->NoAllocators=1;return Value;}};
-int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;g_AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetTotalMemoryControlledByAllocator()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2400_TEST PASS":"009f2400_TEST FAIL");return ok?0:1;}
+int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetTotalMemoryControlledByAllocator()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2400_TEST PASS":"009f2400_TEST FAIL");return ok?0:1;}

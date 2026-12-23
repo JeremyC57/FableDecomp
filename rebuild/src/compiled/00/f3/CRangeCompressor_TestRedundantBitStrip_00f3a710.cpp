@@ -9,26 +9,15 @@
 // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
 // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#include "engine/CArray.h"
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27          // copies of vector<unsigned long>::erase 0x0046496F and
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // resize 0x00464931 as retail has them (size-optimized)
+#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
+#include "engine/CRangeCompressor.h"
 
-extern const unsigned long g_RangeCompressorByteMasks[];
-
-struct CRangeCompressor {
-    struct CScriptEntry {
-        unsigned long Flags;        // +0x00
-        long Pad04[2];
-        long GapStart;              // +0x0C
-        unsigned long KeptMask;     // +0x10
-        unsigned long SetMask;      // +0x14
-    };
-    private:
-    void TestRedundantBitStrip(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes);
-    public:
-};
 
 void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes)
 {
-    unsigned long allClear = g_RangeCompressorByteMasks[bytes];
+    unsigned long allClear = BlockSizeMasks[bytes];
     unsigned long allSet = allClear;
     out.resize(in.size(), 0);
     for (unsigned long i = 0; i < in.size(); ++i) {
@@ -53,7 +42,7 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CA
     }
     if (allSet) {
         entry.Flags |= 8;
-        entry.SetMask = allSet;
+        entry.OrMask = allSet;
     }
     bool seenClear = false;
     bool setAfterClear = false;
@@ -67,12 +56,12 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CA
         } else {
             if (seenSet && !gapRecorded) {
                 entry.Flags |= 2;
-                entry.GapStart = bit;
+                entry.RangeShift = bit;
                 gapRecorded = true;
             }
             if (setAfterClear) {
                 entry.Flags |= 4;
-                entry.KeptMask = ~redundant & g_RangeCompressorByteMasks[bytes];
+                entry.ShuffleMask = ~redundant & BlockSizeMasks[bytes];
                 entry.Flags &= ~2;
                 return;
             }

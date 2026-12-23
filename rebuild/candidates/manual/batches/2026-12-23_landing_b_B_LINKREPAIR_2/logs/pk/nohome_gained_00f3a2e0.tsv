@@ -1,0 +1,5 @@
+??A?$CArray@UCScriptEntry@CRangeCompressor@@@@QBEABUCScriptEntry@CRangeCompressor@@I@Z
+?GetBlockSizeFromFlags@CRangeCompressor@@AAEJK@Z
+?ReadVarSizedUInt@CRangeCompressor@@AAEKPBEJ@Z
+?WriteVarSizedUInt@CRangeCompressor@@AAEXKPAEJ@Z
+?size@?$vector@UCScriptEntry@CRangeCompressor@@V?$allocator@UCScriptEntry@CRangeCompressor@@@std@@@std@@QBEIXZ

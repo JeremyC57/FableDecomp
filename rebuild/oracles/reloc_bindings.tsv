@@ -3248,7 +3248,6 @@ _atexit	004012bc	009f0240
 ?Erase@CSectionDescriptorMap@@QAEXPAUCSectionMapNode@@@Z	009f0d40	009f1560
 ??0CGameEvent@@QAE@XZ	004159a0	009f1a80
 ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z	00a66750	009f2310
-?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	01396868	009f2310
 ?g_allocatorLock@@3PAEA	013caa70	009f2310
 ?g_pRegionEnd@@3PAEA	013caaa8	009f2390
 ?g_pRegionStart@@3PAEA	013caaa4	009f2390
@@ -6111,8 +6110,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	00ec29f0	00ec1910
 ?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	00ec2240	00ec1910
 ?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z	00f39e50	00f39ed0
-?g_RangeDecompressBytes@@3KA	0143e978	00f39ed0
-?g_RangeDecompressTime@@3NA	0143e970	00f39ed0
 ??0CSBAgents@@QAE@H@Z	00c1b950	00c094a0
 ??0CSBDefaultAgents@@QAE@H@Z	00c1ac40	00c094a0
 ??0CSteeringList@@QAE@XZ	00c0a6d0	00c094a0
@@ -27224,7 +27221,6 @@ _wcscpy	00bfed76	00999850
 ?ProcessSongsMorality@CV_TalentlessBardScript@NScript@@QAEXXZ	00eda9b0	00ed99d0
 ?ProcessSongsQuestComplete@CV_TalentlessBardScript@NScript@@QAEXXZ	00ed9b40	00ed99d0
 ?ProcessSongsRenown@CV_TalentlessBardScript@NScript@@QAEXXZ	00edaad0	00ed99d0
-?g_RangeCompressorByteMasks@@3QBKB	013ac944	00f3a710
 ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0084e420	00636e90
 ??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
 ??_7CMoveOnCylinder@NCameraModes@@6B@	0125a064	00636e90
@@ -41799,7 +41795,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	006e71b0
 ?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c	00c191b0
 ?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	00c3dcd0
-?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A	01396880	009f2550
 ?g_three@@3MA	0122ded4	0092b800
 ?g_value_0125aab8@@3MA	0125aab8	00661cc0
 ?g_value_0129f198@@3MA	0129f198	00aeaa30
@@ -47524,3 +47519,7 @@ _g_pFilterLibHeadphones	0143bc20	00c33770
 ??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	00b3aae0	00b3aae0
 ?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z	00bbcf70	00bbcf70
 ??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	00bfbd80	00bfbd80
+?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A	01396868	009f20b0
+?BlockSizeMasks@CRangeCompressor@@0PAKA	013ac944	00f39ed0
+?TotalDecompressTime@CRangeCompressor@@0NA	0143e970	00f39ed0
+?TotalDecompressData@CRangeCompressor@@0JA	0143e978	00f39ed0

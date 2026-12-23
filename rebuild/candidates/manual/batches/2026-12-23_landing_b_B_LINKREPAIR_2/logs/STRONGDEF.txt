@@ -1,0 +1,1 @@
+HEAD	00f3a890 (strong) v 0x00F3A270 (strong): ?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z

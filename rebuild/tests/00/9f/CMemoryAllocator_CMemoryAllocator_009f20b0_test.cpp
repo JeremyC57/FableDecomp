@@ -33,7 +33,7 @@ struct CAllocSizeToAllocator {
     unsigned char ID;
 };
 
-static CAllocatorInfo g_AllocatorInfo[30];
+static CAllocatorInfo AllocatorInfo[30];
 static int g_initLock, g_enterLock, g_leaveLock, g_initSystem, g_mallocs;
 
 static void* TestMalloc(unsigned int size)
@@ -69,7 +69,7 @@ class CMemoryAllocator { public:
         MemoryAllocated = 0;
         NoAllocators = 30;
         for (unsigned long i = 0; i < NoAllocators; ++i) {
-            CAllocatorInfo& info = g_AllocatorInfo[i];
+            CAllocatorInfo& info = AllocatorInfo[i];
             if (info.MaxAllocSize == 0)
                 continue;
             bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
@@ -96,14 +96,14 @@ class CMemoryAllocator { public:
             AllocSizeToAllocator[type] = (CAllocSizeToAllocator*)TestMalloc((maxSize + 2) * sizeof(CAllocSizeToAllocator));
             for (long size = 0; size <= maxSize + 1; ++size) {
                 for (long a = 0; (unsigned long)a < NoAllocators; ++a) {
-                    CAllocatorInfo& info = g_AllocatorInfo[a];
+                    CAllocatorInfo& info = AllocatorInfo[a];
                     if (info.Flags != (unsigned long)type)
                         continue;
                     bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
                     if (fixedSize) {
                         long minSize = 0;
                         if (a > 0)
-                            minSize = g_AllocatorInfo[a - 1].MaxAllocSize + 1;
+                            minSize = AllocatorInfo[a - 1].MaxAllocSize + 1;
                         if (size >= minSize && size <= info.MaxAllocSize) {
                             AllocSizeToAllocator[type][size].PAllocator = info.PAllocator;
                             AllocSizeToAllocator[type][size].ID = (unsigned char)a;
@@ -124,15 +124,15 @@ class CMemoryAllocator { public:
 
 static void SetInfo(int index, long maxAlloc, long alignment, unsigned long type, bool fixedSize)
 {
-    CAllocatorInfo& info = g_AllocatorInfo[index];
+    CAllocatorInfo& info = AllocatorInfo[index];
     info.MaxAllocSize = maxAlloc; info.MinChunkSize = 0x1000; info.InitialSize = 0; info.Alignment = alignment;
     info.Flags = type; info.InternalFlags = fixedSize ? 3 : 1;      // bit 1 = fixed size; bit 0 is unrelated noise
     info.PAllocator = 0;
 }
 static void ResetTable()
 {
-    std::memset(g_AllocatorInfo, 0, sizeof(g_AllocatorInfo));
-    for (int i = 0; i < 30; ++i) g_AllocatorInfo[i].Flags = 14;   // unused records: type 14, MaxAllocSize 0
+    std::memset(AllocatorInfo, 0, sizeof(AllocatorInfo));
+    for (int i = 0; i < 30; ++i) AllocatorInfo[i].Flags = 14;   // unused records: type 14, MaxAllocSize 0
     g_initLock = g_enterLock = g_leaveLock = g_initSystem = g_mallocs = 0;
 }
 static bool Unwritten(const CAllocSizeToAllocator& e)
@@ -181,30 +181,30 @@ int main()
     if (g_model.MaxFixedAllocationSizes[0] != 32 || g_model.MaxFixedAllocationSizes[1] != 0 ||
         g_model.MaxFixedAllocationSizes[2] != 12) return Fail("MaxFixedAllocationSizes");
     if (g_mallocs != 3) return Fail("malloc count");
-    if (g_AllocatorInfo[4].PAllocator != 0 || g_AllocatorInfo[7].PAllocator != 0) return Fail("unused record got an allocator");
-    if (g_AllocatorInfo[6].MaxAllocSize != 12 || g_AllocatorInfo[0].MaxAllocSize != 8) return Fail("fixed MaxAllocSize update");
-    if (g_AllocatorInfo[3].MaxAllocSize != 0x7fffffff || g_AllocatorInfo[5].MaxAllocSize != 5) return Fail("variable MaxAllocSize kept");
+    if (AllocatorInfo[4].PAllocator != 0 || AllocatorInfo[7].PAllocator != 0) return Fail("unused record got an allocator");
+    if (AllocatorInfo[6].MaxAllocSize != 12 || AllocatorInfo[0].MaxAllocSize != 8) return Fail("fixed MaxAllocSize update");
+    if (AllocatorInfo[3].MaxAllocSize != 0x7fffffff || AllocatorInfo[5].MaxAllocSize != 5) return Fail("variable MaxAllocSize kept");
     for (int r = 0; r < 7; ++r) {
         if (r == 4) continue;
-        CMemoryAllocatorBase* p = g_AllocatorInfo[r].PAllocator;
+        CMemoryAllocatorBase* p = AllocatorInfo[r].PAllocator;
         if (!p || p->SeenHeap != heap || p->Fixed != (r != 3 && r != 5)) return Fail("sub-allocator kind/heap");
     }
     // type 0: sizes 0..8 -> record 0, 9..16 -> record 1, 17..32 -> record 2, 33 -> record 3 (variable)
     for (long size = 0; size <= 33; ++size) {
         int expect = size <= 8 ? 0 : size <= 16 ? 1 : size <= 32 ? 2 : 3;
         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[0][size];
-        if (e.ID != expect || e.PAllocator != g_AllocatorInfo[expect].PAllocator) return Fail("type 0 lookup");
+        if (e.ID != expect || e.PAllocator != AllocatorInfo[expect].PAllocator) return Fail("type 0 lookup");
     }
     // type 1: no fixed allocator -> two entries, both the variable record 5
     for (long size1 = 0; size1 <= 1; ++size1) {
         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[1][size1];
-        if (e.ID != 5 || e.PAllocator != g_AllocatorInfo[5].PAllocator) return Fail("type 1 lookup");
+        if (e.ID != 5 || e.PAllocator != AllocatorInfo[5].PAllocator) return Fail("type 1 lookup");
     }
     // type 2: record 6 covers [record 5's max + 1, 12] = 6..12; sizes 0..5 and 13 find nothing and stay unwritten
     for (long size2 = 0; size2 <= 13; ++size2) {
         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[2][size2];
         if (size2 >= 6 && size2 <= 12) {
-            if (e.ID != 6 || e.PAllocator != g_AllocatorInfo[6].PAllocator) return Fail("type 2 lookup");
+            if (e.ID != 6 || e.PAllocator != AllocatorInfo[6].PAllocator) return Fail("type 2 lookup");
         } else if (!Unwritten(e)) {
             return Fail("type 2 entry written without a match");
         }

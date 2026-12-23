@@ -11,22 +11,10 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsign
 // Retail opt-in (wf14f, row 0x009F20B0): with this macro the class carries its Ego_r.pdb storage (0x49c bytes), the
 // allocator-info records and the protected constructor, so the constructor row can be written against this header.
 class CMemoryAllocatorBase;
-struct CAllocatorInfo {                          // Ego_r.pdb: 28 bytes
-    long                  MaxAllocSize;          // +0x00
-    long                  MinChunkSize;          // +0x04
-    long                  InitialSize;           // +0x08
-    long                  Alignment;             // +0x0c
-    unsigned long         Flags;                 // +0x10 allocator type index (0..14)
-    unsigned long         InternalFlags;         // +0x14 bit 1: fixed-size allocator
-    CMemoryAllocatorBase* PAllocator;            // +0x18
-};
 struct CAllocSizeToAllocator {                   // Ego_r.pdb: 8 bytes
     CMemoryAllocatorBase* PAllocator;            // +0x00
     unsigned char         ID;                    // +0x04
 };
-// The allocator-info table (retail 0x01396868, 30 records). No PDB name was found for it: descriptive name, the same
-// spelling the landed CMemoryAllocator rows use.
-extern CAllocatorInfo g_AllocatorInfo[];
 #endif
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_SYNCHRONISATION_PASS30
 #include "engine/Win32Types.h"
@@ -46,6 +34,18 @@ protected:
  bool                   AllocatorExists[15];                 // +0x415
  long                   MaxFixedAllocationSizes[15];         // +0x424
  CAllocSizeToAllocator* AllocSizeToAllocator[15];            // +0x460
+ // The allocator-info table, retail 0x01396868: Ego_r.pdb / FableWin.pdb ?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A, a protected
+ // static of 840 bytes = 30 records of the nested struct.
+ struct CAllocatorInfo {                         // Ego_r.pdb: 28 bytes
+  long                  MaxAllocSize;            // +0x00
+  long                  MinChunkSize;            // +0x04
+  long                  InitialSize;             // +0x08
+  long                  Alignment;               // +0x0c
+  unsigned long         Flags;                   // +0x10 allocator type index (0..14)
+  unsigned long         InternalFlags;           // +0x14 bit 1: fixed-size allocator
+  CMemoryAllocatorBase* PAllocator;              // +0x18
+ };
+ static CAllocatorInfo AllocatorInfo[30];
  // Ego_r.pdb ??0CMemoryAllocator@@IAE@PAX@Z (retail 0x009F20B0).
  CMemoryAllocator(void* heap);
 #endif
@@ -65,6 +65,12 @@ public:
  // Both exact original PDB PUBLICs; actual debug caller confirms these two statistics.
  unsigned long GetTotalMemoryAllocated();
  unsigned long GetNoAllocatedAreas();
+#endif
+#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_STATISTICS
+ // Opt-in (rows 0x009F2400 / 0x009F2500 / 0x009F2610): the other statistics members, public in Ego_r.pdb and FableWin.pdb. Declarations only.
+ unsigned long GetTotalMemoryControlledByAllocator();                    // 0x009F2400
+ unsigned long GetNoFreeAreas();                                         // 0x009F2500
+ unsigned long GetHeaderOverhead();                                      // 0x009F2610
 #endif
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
  // Original FableWin Get018a4e40; OnFailedAllocation030bf3a0.

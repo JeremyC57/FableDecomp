@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	01396868	agree_descriptive	->	agree_pdb	1	
+MOVE	01396880	standin	->	-	None	None
+MOVE	013ac944	agree_descriptive	->	agree_pdb	1	
+MOVE	0143e970	agree_descriptive	->	agree_pdb	1	
+MOVE	0143e978	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

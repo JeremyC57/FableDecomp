@@ -1,0 +1,30 @@
+addr       parity           behav  name
+009f2310   WARN RELOC_NAME: ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z -> 00a66750 labelled 'CMemoryAllocator::operator_delete'
+009f2310   RELOCATION_MATCH PASS   ~CMemoryAllocator
+009f2500   RELOCATION_MATCH PASS   GetNoFreeAreas
+00f39ed0   RELOCATION_MATCH PASS   Decompress
+00f3a710   RELOCATION_MATCH PASS   TestRedundantBitStrip
+
+WINS: 4
+  009f2310 RELOCATION_MATCH CMemoryAllocator::??1CMemoryAllocator@@IAE@XZ
+  009f2500 RELOCATION_MATCH CMemoryAllocator::?GetNoFreeAreas@CMemoryAllocator@@QAEKXZ
+  00f39ed0 RELOCATION_MATCH CRangeCompressor::?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z
+  00f3a710 RELOCATION_MATCH CRangeCompressor::?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z
+addr       parity           behav  name
+009f2390   RELOCATION_MATCH PASS   GetAllocationSize
+009f2610   RELOCATION_MATCH PASS   GetHeaderOverhead
+00f3a2e0   RELOCATION_MATCH PASS   Compress
+
+WINS: 3
+  009f2390 RELOCATION_MATCH CMemoryAllocator::?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z
+  009f2610 RELOCATION_MATCH CMemoryAllocator::?GetHeaderOverhead@CMemoryAllocator@@QAEKXZ
+  00f3a2e0 RELOCATION_MATCH CRangeCompressor::?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z
+addr       parity           behav  name
+009f2400   RELOCATION_MATCH PASS   GetTotalMemoryControlledByAllocator
+009f2920   RELOCATION_MATCH PASS   InternalDeallocate
+00f3a5d0   RELOCATION_MATCH PASS   TestRangeBias
+
+WINS: 3
+  009f2400 RELOCATION_MATCH CMemoryAllocator::?GetTotalMemoryControlledByAllocator@CMemoryAllocator@@QAEKXZ
+  009f2920 RELOCATION_MATCH CMemoryAllocator::?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z
+  00f3a5d0 RELOCATION_MATCH CRangeCompressor::?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z

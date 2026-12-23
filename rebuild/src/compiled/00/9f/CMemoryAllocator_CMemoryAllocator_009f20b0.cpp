@@ -7,7 +7,7 @@
 //   CMemoryAllocatorVariableSize ctor 0x00A65930; CMemoryAllocatorBase virtual slot 3 (+0xc) GetAllocationSize(void*);
 //   __allmul 0x00BFEB50 (compiler helper for the 64-bit size product); malloc 0x00BFEA0E.
 // Layout: engine/CMemoryAllocator.h with FABLE_RETAIL_CMEMORYALLOCATOR_CTOR (Ego_r.pdb storage, 0x49c bytes; CAllocatorInfo
-//   0x1c bytes, table g_AllocatorInfo at 0x01396868: Flags +0x10 is the allocator type index 0..14, InternalFlags bit 1 =
+//   0x1c bytes, table AllocatorInfo at 0x01396868: Flags +0x10 is the allocator type index 0..14, InternalFlags bit 1 =
 //   fixed size; CAllocSizeToAllocator 8 bytes). The Heap member (+0x408) is never written by this constructor.
 // Shape: MemoryAllocated is zeroed twice (initialiser list, then the body after the table clears). Loop 1 creates the
 //   sub-allocators; a fixed-size one reports its real area size (GetAllocationSize(0)), which becomes the record's
@@ -19,7 +19,7 @@
 //   into one block after register allocation, and only with both arms present does `size` outrank `a` (size -> edx,
 //   a -> ebx), which in turn splits the zero constant early so that it keeps ebx through loop 1 (heap, i and the fixed-size
 //   flag stay in memory: the flag's store at [esp+0x13] is dead).
-// Names: g_allocatorLock / g_AllocatorInfo are descriptive (no PDB name found; same spellings as the landed sibling rows).
+// Names: AllocatorInfo is Ego_r.pdb / FableWin.pdb ?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A; g_allocatorLock is descriptive (the sibling rows' spelling).
 #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
 #define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_NEW
 #define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
@@ -52,7 +52,7 @@ CMemoryAllocator::CMemoryAllocator(void* heap)
     MemoryAllocated = 0;
     NoAllocators = 30;
     for (unsigned long i = 0; i < NoAllocators; ++i) {
-        CAllocatorInfo& info = g_AllocatorInfo[i];
+        CAllocatorInfo& info = AllocatorInfo[i];
         if (info.MaxAllocSize == 0)
             continue;
         bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
@@ -79,14 +79,14 @@ CMemoryAllocator::CMemoryAllocator(void* heap)
         AllocSizeToAllocator[type] = (CAllocSizeToAllocator*)malloc((maxSize + 2) * sizeof(CAllocSizeToAllocator));
         for (long size = 0; size <= maxSize + 1; ++size) {
             for (long a = 0; (unsigned long)a < NoAllocators; ++a) {
-                CAllocatorInfo& info = g_AllocatorInfo[a];
+                CAllocatorInfo& info = AllocatorInfo[a];
                 if (info.Flags != (unsigned long)type)
                     continue;
                 bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
                 if (fixedSize) {
                     long minSize = 0;
                     if (a > 0)
-                        minSize = g_AllocatorInfo[a - 1].MaxAllocSize + 1;
+                        minSize = AllocatorInfo[a - 1].MaxAllocSize + 1;
                     if (size >= minSize && size <= info.MaxAllocSize) {
                         AllocSizeToAllocator[type][size].PAllocator = info.PAllocator;
                         AllocSizeToAllocator[type][size].ID = (unsigned char)a;

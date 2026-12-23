@@ -1,0 +1,6 @@
+# leaf _$E2  source_a=yes  
+EQ	EQ	009f1f90	b	pickany	15	15	n	n	??3CMemoryAllocator@@KIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??_GCMemoryAllocator@@IAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?Destroy@CMemoryAllocator@@KIXXZ
+NOADDR	NOADDR	-	-	strong	61	-	n	n	??1CDeallocator@CMemoryAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	static	12	-	n	n	_$E1

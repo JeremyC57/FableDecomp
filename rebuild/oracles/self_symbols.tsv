@@ -17946,8 +17946,8 @@ address	symbol	status	leaf_given
 009f1a80	??0CGameEventPackageSet@@QAE@XZ	RELOCATION_MATCH	??0CGameEventPackageSet
 009f1c80	?GetSizeVal@?A0x08693d4c@@YIIPBD0@Z	RELOCATION_MATCH	?GetSizeVal@
 009f2310	??1CMemoryAllocator@@IAE@XZ	RELOCATION_MATCH	??1CMemoryAllocator@@IAE@XZ
-009f2390	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z	RELOCATION_MATCH	GetAllocationSize
-009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ	RELOCATION_MATCH	ConsolidateFreeAreas
+009f2390	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z	RELOCATION_MATCH	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z
+009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ	RELOCATION_MATCH	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
 009f26b0	?ClearPerformanceStats@CMemoryAllocator@@QAEXXZ	RELOCATION_MATCH	?ClearPerformanceStats@CMemoryAllocator@@QAEXXZ
 009f28d0	?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z	RELOCATION_MATCH	?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z
 009f2920	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z	RELOCATION_MATCH	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z
@@ -25534,7 +25534,7 @@ address	symbol	status	leaf_given
 00f39ca0	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z
 00f39d10	?ScalarDeletingDestructor@CSurfaceCompositor@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00f39e50	?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z	MATCH	?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z
-00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	RELOCATION_MATCH	Decompress
+00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	RELOCATION_MATCH	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z
 00f3a270	?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z	MATCH	?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z
 00f3a2e0	?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z	RELOCATION_MATCH	?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z
 00f3a5d0	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	RELOCATION_MATCH	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z

@@ -1,0 +1,6 @@
+# leaf ?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetBlockSizeFromFlags@CRangeCompressor@@QAEJK@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?WriteValue@CRangeCompressor@@QAEXPAEKJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?ReadValue@CRangeCompressor@@QAEKPBEJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?Size@?$CArray@UCScriptEntry@CRangeCompressor@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCScriptEntry@CRangeCompressor@@@@QBEABUCScriptEntry@CRangeCompressor@@K@Z

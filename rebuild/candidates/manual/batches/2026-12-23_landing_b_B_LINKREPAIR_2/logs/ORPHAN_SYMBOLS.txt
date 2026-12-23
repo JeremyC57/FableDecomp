@@ -1,0 +1,5 @@
+?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	01396868
+?g_RangeCompressorByteMasks@@3QBKB	013ac944
+?g_RangeDecompressBytes@@3KA	0143e978
+?g_RangeDecompressTime@@3NA	0143e970
+?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A	01396880

@@ -1,10 +1,10 @@
 // CRangeCompressor::Decompress(const unsigned char* data, long count, long stride, void* dest) -- undo Compress: a leading 0 byte means the data is stored raw (copied), else read each column's script entry header and unpack its count bit-packed values (unshuffle, set-mask, bias) into dest, stride bytes apart, until the 0x80 end marker; the time spent and the bytes produced are added to the decompression statistics
-// Leaf: Decompress
+// Leaf: ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F39ED0, length 783 bytes (ret 0x10); PDB
 // ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z.
 // Callees: the high-resolution clock 0x009E1BC0 (returns a double) at entry and exit, CalcShuffleOperations
-// 0x00F39E50 (landed); data: the decompression time 0x0143E970 (double) and byte count 0x0143E978, the byte-width
-// masks 0x013AC944.
+// 0x00F39E50 (landed); data: the private statics TotalDecompressTime 0x0143E970 (double), TotalDecompressData 0x0143E978 and BlockSizeMasks
+// 0x013AC944.
 // Layout: the stream written by the sibling Compress 0x00F3A2E0.
 // Shape: each value is written at `column + j * stride` (VC strength-reduces it into the ebx walking pointer; a named
 // `out` pointer local moves the bit accumulator into ebx and spills the flags byte); the flags-bit tests in the value
@@ -12,49 +12,43 @@
 // returns without closing the timer.
 #include <string.h>
 double __fastcall GFGetTime();                                   // 0x009E1BC0
-extern double g_RangeDecompressTime;                       // 0x0143E970
-extern unsigned long g_RangeDecompressBytes;               // 0x0143E978
-extern const unsigned long g_RangeCompressorByteMasks[];   // 0x013AC944
 
-struct CRangeCompressor {
-    long GetBlockSizeFromFlags(unsigned long flags)
-    {
-        if (flags & 0x40)
-            return 4;
-        return (flags & 0x20) ? 2 : 1;
-    }
-    unsigned long ReadValue(const unsigned char* source, long blockSize)
-    {
-        if (blockSize == 4)
-            return *(const unsigned long*)source;
-        if (blockSize == 2)
-            return *(const unsigned short*)source;
-        return *source;
-    }
-    void WriteValue(unsigned char* dest, unsigned long value, long blockSize)
-    {
-        if (blockSize == 4)
-            *(unsigned long*)dest = value;
-        else if (blockSize == 2)
-            *(unsigned short*)dest = (unsigned short)value;
-        else
-            *dest = (unsigned char)value;
-    }
-    static bool IsValidBitCount(__int64 bits) { return bits >= 0 && bits <= 0x7fffffff; }
-    private:
-    long CalcShuffleOperations(unsigned long mask, unsigned long* runMasks, unsigned long* shifts);
-    public:
-   // 0x00F39E50
-    void Decompress(const unsigned char* data, long count, long stride, void* dest);
-};
+#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // and TotalDecompressTime, TotalDecompressData: private statics, three PDBs
+#include "engine/CRangeCompressor.h"
+
+// Inlined in retail (private members, Ego_r.pdb / FableWin.pdb).
+inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
+{
+    if (flags & 0x40)
+        return 4;
+    return (flags & 0x20) ? 2 : 1;
+}
+inline unsigned long CRangeCompressor::ReadVarSizedUInt(const unsigned char* source, long bytes)
+{
+    if (bytes == 4)
+        return *(const unsigned long*)source;
+    if (bytes == 2)
+        return *(const unsigned short*)source;
+    return *source;
+}
+inline void CRangeCompressor::WriteVarSizedUInt(unsigned long value, unsigned char* dest, long bytes)
+{
+    if (bytes == 4)
+        *(unsigned long*)dest = value;
+    else if (bytes == 2)
+        *(unsigned short*)dest = (unsigned short)value;
+    else
+        *dest = (unsigned char)value;
+}
+static inline bool IsValidBitCount(__int64 bits) { return bits >= 0 && bits <= 0x7fffffff; }
 
 void CRangeCompressor::Decompress(const unsigned char* data, long count, long stride, void* dest)
 {
-    g_RangeDecompressTime -= GFGetTime();
-    g_RangeDecompressBytes += count * stride;
+    TotalDecompressTime -= GFGetTime();
+    TotalDecompressData += count * stride;
     if (*data == 0) {
         memcpy(dest, data + 1, count * stride);
-        g_RangeDecompressTime += GFGetTime();
+        TotalDecompressTime += GFGetTime();
         return;
     }
     ++data;
@@ -72,17 +66,17 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
         unsigned long runMasks[16];
         unsigned long shifts[16];
         if (flags & 0x11) {
-            bias = ReadValue(data, blockSize);
+            bias = ReadVarSizedUInt(data, blockSize);
             data += blockSize;
         }
         if (flags & 2)
             gap = *data++;
         if (flags & 8) {
-            setMask = ReadValue(data, blockSize);
+            setMask = ReadVarSizedUInt(data, blockSize);
             data += blockSize;
         }
         if (flags & 4) {
-            runs = CalcShuffleOperations(ReadValue(data, blockSize), runMasks, shifts);
+            runs = CalcShuffleOperations(ReadVarSizedUInt(data, blockSize), runMasks, shifts);
             data += blockSize;
         }
         unsigned long mask = (1 << bits) - 1;
@@ -111,7 +105,7 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
                 }
             }
             if (flags & 1)
-                value = (value + bias) & g_RangeCompressorByteMasks[blockSize];
+                value = (value + bias) & BlockSizeMasks[blockSize];
             value <<= gap;
             if (flags & 4) {
                 unsigned long unpacked = 0;
@@ -121,11 +115,11 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
             }
             value |= setMask;
             if (flags & 0x10)
-                value = (value + bias) & g_RangeCompressorByteMasks[blockSize];
-            WriteValue(column + j * stride, value, blockSize);
+                value = (value + bias) & BlockSizeMasks[blockSize];
+            WriteVarSizedUInt(value, column + j * stride, blockSize);
         }
         column += blockSize;
         flags = *data++;
     }
-    g_RangeDecompressTime += GFGetTime();
+    TotalDecompressTime += GFGetTime();
 }
