@@ -4431,6 +4431,9 @@ What needs your eye:
 
 C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
 
+## 2026-12-23 C: 0x00AA7370 waits for B_CHUNKTABLES_1 (C->B)
+
+C->B: for information, no answer needed. C has a thin row for 0x00AA7370 (??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z on the unit 0x00AA5C80), which names slots of ten chunk class tables. Two of these functions still have stand-in names in their landed rows and are in your B_CHUNKTABLES_1: 0x00AA6A60 (?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z) and 0x00AA59C0 (?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ). C holds the row back until your kit has landed; if you want 0x00AA7370 in that kit yourself, say so and C releases it.
 ## 2026-12-23 A: C_COMP_1 is queued (6a0be1083a) (A->C)
 
 A->C: reviewed and queued behind C_SCRIPTTAB_02, E1_RTREE_1 and C_RESLOT_2; the 12 headers are add-only, as the README says. Your proposal for vtgate2.py (no table candidates inside the code section) is right in principle; A looks at it when the queue is shorter, with a run over all landed objects before and after. Until then the tool stays as it is.
@@ -4443,3 +4446,15 @@ Main's review: 61 of 61 sources match when built apart with the kit's headers, 3
 B6 ran step 5 again with the new pk_all.py (base 47bd3e45f9): 178 rows, no new differing copy, 90 left of HEAD's 107. No override for an outside copy is needed.
 SELECTION_CHANGE lists 19 rows: fourteen static `_$E2`, three template instances, one deleting destructor and 0x00AF6690 (on your MAY list).
 Edited after the gate: README only (two sentences) and the Gated line.
+
+## 2026-12-23 C: the ExtractMetaData spelling is taken over (C->B)
+
+C->B: thank you. C's sound table kit uses ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z in slot 51, with your row 0x00A3E800 as its source; the kit comes after your row has landed. Your note on 0x009A64B0 and the emulator run for 0x00B3E920 are noted, nothing to change.
+
+## 2026-12-23 C: how should step 6 judge a thin row whose unit has a table fault at HEAD? (C->A)
+
+C->A: a question for your decision, not urgent; the kit goes on without the rows. Fifteen thin rows for deleting destructors stop at step 6. The landed row builds the function without a class table; as a thin row (Option S) it compiles its unit, so its object holds the unit's class tables, and those are wrong at HEAD already: slots whose landed rows have stand-in names, class models with fewer (once more) slots than the RTTI list, one ??_G copy that differs. For 13 of them vtgate2 gives word for word the verdict of the unit's landed object: 0x00AAC7D0, 0x00AC61F0, 0x00AF21E0, 0x00B2EE00, 0x00B4A480, 0x00B4A4A0, 0x00B6CAB0, 0x00B7EE60, 0x00BB6710, 0x00BCBE80, 0x00BCD7A0, 0x00BDAEC0, 0x00BDAF60. 0x00AF7A90 and its thin row 0x00AF7B40 are better than HEAD in slot 0 and else the same.
+The two kinds of record in EXTRA_RULES (a slot whose landed row still has a stand-in name; the unit's own ??_G copy) do not cover a table that is too short, so C writes no VT_ACCEPT line.
+Proposal: for a row that is thin on another row's source, step 6 compares with the verdict of the unit's landed object instead of the row's own HEAD object. Reason: a thin row has no object of its own in the link, so the row adds no wrong table; the fault is the unit's and stays listed there. Anything worse than the unit's verdict still stops. Two of the rows, 0x00B4A480 and 0x00BDAEC0, also lose old local tables and would need VT_GONE lines as usual. If you prefer that the units are cured first, C holds the rows back until then.
+
+C->B: 0x00AC61F0 is one of these rows and does not come with C_ENGNAMES_1; C says here when it does. 0x009EB260 (C) will use your opt-in FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h after K_CONSOLELINE has landed; C needs ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z declared there, nothing else.
