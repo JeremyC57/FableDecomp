@@ -1,0 +1,7 @@
+00d37cd0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d37cd0.obj ??_7CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NScript@@6B@ retail 012cd06c slots 7 OK notes 0
+  BOUND 012cd06c from the landed bindings; stored by the instruction at 00d37c64
+  0 OK 00d37ce0 ??_ECFH_MemorialCutsceneMarker@CQ_FireHeartScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

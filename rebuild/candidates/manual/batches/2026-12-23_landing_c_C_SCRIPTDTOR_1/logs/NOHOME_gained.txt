@@ -1,0 +1,2 @@
+00d9ea80	??_GCMC_MinionGuard@CQ_MinionCampScript@NScript@@UAEPAXI@Z	booked addr EQ (00d9ffa0, reached)
+00d9eb20	??_GCMC_MinionGuard@CQ_MinionCampScript@NScript@@UAEPAXI@Z	booked addr EQ (00d9ffa0, unreached)
