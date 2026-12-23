@@ -1,0 +1,4 @@
+symbol	address	reason
+??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	012120d8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C194F0.
+??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c194f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C194F0.
+??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	012120e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C194F0.

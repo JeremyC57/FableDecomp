@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	??_7CActionParamString@@6B@	012b4e80	00c32ba0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32ba0)
+delete	??_7CResourceArray_00c32bf0@@6B@	012b4e80	00c32bf0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32bf0)
+delete	??_7CResourceBase_00c32bf0@@6B@	012b2db0	00c32bf0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32bf0)
+delete	??_7PKCTRAllocator_00c18b20@@6B@	012b2f60	00c194f0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c194f0)
+delete	??_7PKCTRRedblackTree_00c18b20@@6B@	012b2f0c	00c194f0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c194f0)
+delete	?CountNodes@PKCTRRedblackTree_00c18df0@@QAEXPAUPKCTRRedblackNode_00c18df0@@PAJ@Z	00c18df0	00c18df0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18df0,00c19130)
+delete	?DoNothing_00c18a60@T@@QAEXH@Z	00c18a60	00c18a60	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18a60)
+delete	?DoNothing_00c18a70@T@@QAEXH@Z	00c18a70	00c18a70	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18a70)
+delete	?DoNothing_00c32150@T@@QAEXH@Z	00c32150	00c32150	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32150)
+delete	?Dtor_00c32bf0@T@@QAEXXZ	00c32bf0	00c32f10	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32f10)
+delete	?FindNth@PKCTRRedblackTree_00c18d90@@QAEPAXPAUPKCTRRedblackNode_00c18d90@@JPAJ@Z	00c18d90	00c18d90	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18d90)
+delete	?FindNthInSubtree@CVtable_012b2f0c@@QAEPAXPAUSNode@@JPAJ@Z	00c18d90	00c190f0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c190f0)
+delete	?GetIntMember_00c18a50@T@@QAEHXZ	00c18a50	00c18a50	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18a50)
+delete	?GetIntMember_00c32130@T@@QAEHXZ	00c32130	00c32130	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32130)
+delete	?GetIntMember_00c325e0@T@@QAEHXZ	00c325e0	00c325e0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c325e0)
+delete	?ReturnZero_00c18a40@T@@QAEHXZ	00c18a40	00c18a40	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18a40)
+delete	?ReturnZero_00c32140@T@@QAEHXZ	00c32140	00c32140	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32140)
+delete	?RotateLeft@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	00c18a80	00c18b20	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18b20)
+delete	?RotateLeft_00c18a80@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z	00c18a80	00c18a80	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18a80)
+delete	?RotateRight@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z	00c18ad0	00c18b20	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18b20)
+delete	?RotateRight_00c18ad0@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z	00c18ad0	00c18ad0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18ad0)
+delete	?Set@CActionParamString@@QAEXPBD@Z	00c32b80	00c32ba0	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32ba0)
+delete	?Sibling_00c32950@CUserProfileManager@@QAEXI@Z	00c32950	00c32b80	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c32b80)
+delete	?VisitInOrder@PKCTRRedblackTree_00c18d50@@QAEXPAUPKCTRRedblackNode_00c18d50@@PAVPKCTRVisitor_00c18d50@@@Z	00c18d50	00c18d50	respell_batch NE3_CONTAINERS_1: every binder of this spelling is respelt (00c18d50,00c19110)
+add	?IsArray@PKCTRRedblackTree@@UAEHXZ	00c18a40	00c18a40	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18a40
+add	?IsTree@PKCTRRedblackTree@@UAEHXZ	00c18a50	00c18a50	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18a50
+add	?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z	00c18a60	00c18a60	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18a60
+add	?Reserve@PKCTRRedblackTree@@UAEXJ@Z	00c18a70	00c18a70	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18a70
+add	?VisitInOrder@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAX@Z	00c18d50	00c18d50	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18d50
+add	?FindNth@PKCTRRedblackTree@@QAEPAXPAUPKCTRRedblackNode@@JPAJ@Z	00c18d90	00c18d90	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18d90
+add	?CountNodes@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAJ@Z	00c18df0	00c18df0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c18df0
+add	?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z	00c19010	00c19010	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19010
+add	?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z	00c19080	00c19080	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19080
+add	?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z	00c190f0	00c190f0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c190f0
+add	?ForEach@PKCTRRedblackTree@@UAEXPAX@Z	00c19110	00c19110	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19110
+add	?GetCount@PKCTRRedblackTree@@UAEJXZ	00c19130	00c19130	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19130
+add	?GetFirst@PKCTRRedblackTree@@UAEPAXXZ	00c19150	00c19150	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19150
+add	?GetLast@PKCTRRedblackTree@@UAEPAXXZ	00c19180	00c19180	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c19180
+add	??_7PKCTRAllocator@@6B@	012b2f60	00c194f0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c194f0
+add	?IsArray@PKCTRArray@@UAEHXZ	00c32130	00c32130	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32130
+add	?IsTree@PKCTRArray@@UAEHXZ	00c32140	00c32140	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32140
+add	?MorphToArray@PKCTRArray@@UAEXPAX@Z	00c32150	00c32150	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32150
+add	?GetCount@PKCTRArray@@UAEJXZ	00c325e0	00c325e0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c325e0
+add	?Reserve@PKCTRArray@@UAEXJ@Z	00c32b80	00c32b80	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32b80
+add	?ResizeAllocation@PKCTRArray@@QAEXK@Z	00c32950	00c32b80	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32b80
+add	??_7PKCTRArray@@6B@	012b4e80	00c32ba0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32ba0
+add	??1PKCTRArray@@UAE@XZ	00c32bf0	00c32bf0	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32bf0
+add	??_GPKCTRArray@@UAEPAXI@Z	00c32f10	00c32f10	respell_batch NE3_CONTAINERS_1: the PDB spelling, bound by 00c32f10

@@ -1,0 +1,27 @@
+address	name	evidence
+00c18a40	PKCTRRedblackTree::IsArray	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B2F0C; the name of that slot in the container interface
+00c18a50	PKCTRRedblackTree::IsTree	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B2F0C; the name of that slot in the container interface
+00c18a60	PKCTRRedblackTree::MorphToTree	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B2F0C; the name of that slot in the container interface
+00c18a70	PKCTRRedblackTree::Reserve	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2F0C; the name of that slot in the container interface
+00c18a80	PKCTRRedblackTree::RotateLeft	descriptive (libpk, no PDB or RTTI): left rotation of the tree
+00c18ad0	PKCTRRedblackTree::RotateRight	descriptive (libpk, no PDB or RTTI): right rotation of the tree
+00c18b20	PKCTRRedblackTree::InsertFixup	descriptive (libpk, no PDB or RTTI): restores the red-black properties after Add 0x00C18E20
+00c18d50	PKCTRRedblackTree::VisitInOrder	descriptive (libpk, no PDB or RTTI): the walk in order of ForEach 0x00C19110
+00c18d90	PKCTRRedblackTree::FindNth	descriptive (libpk, no PDB or RTTI): the search by index of GetItemByIndex 0x00C190F0
+00c18df0	PKCTRRedblackTree::CountNodes	descriptive (libpk, no PDB or RTTI): the count of GetCount 0x00C19130
+00c19010	PKCTRRedblackTree::FindByKey	descriptive (libpk, no PDB or RTTI): slot 8 of table 0x012B2F0C; the name of that slot in the container interface
+00c19080	PKCTRRedblackTree::Find	descriptive (libpk, no PDB or RTTI): slot 7 of table 0x012B2F0C; the name of that slot in the container interface
+00c190f0	PKCTRRedblackTree::GetItemByIndex	descriptive (libpk, no PDB or RTTI): slot 9 of table 0x012B2F0C; the name of that slot in the container interface
+00c19110	PKCTRRedblackTree::ForEach	descriptive (libpk, no PDB or RTTI): slot 13 of table 0x012B2F0C; the name of that slot in the container interface
+00c19130	PKCTRRedblackTree::GetCount	descriptive (libpk, no PDB or RTTI): slot 10 of table 0x012B2F0C; the name of that slot in the container interface
+00c19150	PKCTRRedblackTree::GetFirst	descriptive (libpk, no PDB or RTTI): slot 11 of table 0x012B2F0C; the name of that slot in the container interface
+00c19180	PKCTRRedblackTree::GetLast	descriptive (libpk, no PDB or RTTI): slot 12 of table 0x012B2F0C; the name of that slot in the container interface
+00c194f0	PKCTRRedblackTree::PKCTRRedblackTree	descriptive (libpk, no PDB or RTTI): stores table 0x012B2F0C and logs as .\PKCTRRedblackTree.cpp
+00c32130	PKCTRArray::IsArray	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B4E80; the name of that slot in the container interface
+00c32140	PKCTRArray::IsTree	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B4E80; the name of that slot in the container interface
+00c32150	PKCTRArray::MorphToArray	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B4E80; the name of that slot in the container interface
+00c325e0	PKCTRArray::GetCount	descriptive (libpk, no PDB or RTTI): slot 10 of table 0x012B4E80; the name of that slot in the container interface
+00c32b80	PKCTRArray::Reserve	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B4E80; the name of that slot in the container interface
+00c32ba0	PKCTRArray::PKCTRArray	descriptive (libpk, no PDB or RTTI): stores table 0x012B4E80 and calls slot 4 of it
+00c32bf0	PKCTRArray::~PKCTRArray	descriptive (libpk, no PDB or RTTI): stores table 0x012B4E80 and logs as .\PKCTRArray.cpp
+00c32f10	PKCTRArray::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 14 of table 0x012B4E80; the name of that slot in the container interface
