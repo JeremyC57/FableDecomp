@@ -110,6 +110,12 @@ LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True),
        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
        'S': ('public', True), 'T': ('public', True)}   # (access, static); U..Z / E / M (virtual) are not letters-only edits here
 PER_TU = re.compile(r'^(_\$E\d+|\?\$S\d+@|.*\?A0x[0-9a-f]{8}@)')
+def owner_definers(lines, ok, selfs):
+    """landed rows outside the kit whose own name is a new own name of the kit (OWNER_DEFINERS.txt: step 7b links them beside the kit's rows).
+    A `_$E<n>` is static in every object (C_ATEXIT_1, 2026-12-23): two of them cannot clash, and the 140 rows that share the few names only bring their units in twice."""
+    new = {p for p in selfs if not per_file(p)}
+    return {q[0].lower() for q in (l.split('\t') for l in lines) if len(q) > 1 and q[0].lower() not in ok and q[1] in new}
+
 def per_file(p):
     """(account B, 2026-12-23; first case B_PRIMHANDLE_4) True for `_$E<n>`, the name VC7.1 numbers anew in each file: many functions have it, so an add line
     would give one name several addresses in reloc_bindings.tsv and the booking refuses the kit. The row's line in self_symbols.tsv is its record."""
@@ -1093,10 +1099,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         p = 'rebuild/src/compiled/' + ent[o]['Source']; hb = head_bytes(p).decode('utf-8', 'replace')
         if HG.warnings(hb, p, HG.module_of(p, cat)): hah.append(o)
     open(os.path.join(out, 'HDR_AS_HEAD.txt'), 'w').write(''.join(o + '\n' for o in hah))
-    defs = set()
-    for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]:
-        q = l.split('\t')
-        if len(q) > 1 and q[0].lower() not in ok and any(q[1] == p for o, (x, p) in selfs.items()): defs.add(q[0].lower())
+    defs = owner_definers(open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:], ok, [p for o, (x, p) in selfs.items()])
     open(os.path.join(out, 'OWNER_DEFINERS.txt'), 'w').write(''.join(d + '\n' for d in sorted(defs)))
     for fn in ('DEFINERS.txt', 'ROWS.txt', 'BOOK_EXTRA.txt'): open(os.path.join(out, fn), 'w').write('')
     open(os.path.join(out, 'rows.txt'), 'w').write(''.join(o + '\n' for o in ok))

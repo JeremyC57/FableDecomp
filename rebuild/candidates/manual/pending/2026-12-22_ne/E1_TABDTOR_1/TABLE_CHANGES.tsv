@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z	00781ce0	00781cc0	respell_batch E1_TABDTOR_1: every binder of this spelling is respelt (00781cc0)
+delete	?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z	0077ee70	0077ee50	respell_batch E1_TABDTOR_1: every binder of this spelling is respelt (0077ee50)
+delete	?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	007817b0	00781ce0	respell_batch E1_TABDTOR_1: every binder of this spelling is respelt (00781ce0)
+add	??_GCTCHeroCentre@@UAEPAXI@Z	0077ee50	0077ee50	respell_batch E1_TABDTOR_1: the PDB spelling, bound by 0077ee50
+add	??1CTCHeroCentre@@UAE@XZ	0077ee70	0077ee50	respell_batch E1_TABDTOR_1: the PDB spelling, bound by 0077ee50
+add	??_GCTCFlammable@@UAEPAXI@Z	00781cc0	00781cc0	respell_batch E1_TABDTOR_1: the PDB spelling, bound by 00781cc0
+add	??1CTCFlammable@@UAE@XZ	00781ce0	00781cc0	respell_batch E1_TABDTOR_1: the PDB spelling, bound by 00781cc0

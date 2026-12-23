@@ -1,0 +1,2 @@
+source	address	unit	reason
+C_IPRIM_2	0x00485B18	pick-any debt (copy)	unreferenced pick-any NEQ copy ?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z gained by row 0x00BEBE90 (only its own .debug$F / associative sections refer to it), emitted by 1 row(s): 00bebe90, comdat_cmp IDENTICAL to landed 0x004A21F0's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

@@ -1,0 +1,2 @@
+address	name	evidence
+00bebe90	CEngineInternalPrimitiveMorphInfo::SetHiddenMaterials	Ego_r / FableWin ?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@...@@Z; called by the three Update functions 0x00B9E570, 0x00BD2B70 and 0x00BD2D50 on their member Morph

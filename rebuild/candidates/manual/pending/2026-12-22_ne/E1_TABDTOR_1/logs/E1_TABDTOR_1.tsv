@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0077ee50	ED1	self	self	hand_port	??_GCTCHeroCentre@@UAEPAXI@Z	0077ee50	
+0077ee70	ED1	self	self	hand_port	??1CTCHeroCentre@@UAE@XZ	0077ee70	
+00781cc0	ED1	self	self	hand_port	??_GCTCFlammable@@UAEPAXI@Z	00781cc0	
+00781ce0	ED1	self	self	hand_port	??1CTCFlammable@@UAE@XZ	00781ce0	
