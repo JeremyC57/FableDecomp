@@ -1,6 +1,6 @@
 # E1_TYPED_1: tree destructors, clear(), _M_erase, CVectorMap members and pointer constructors get their own names
 
-Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits.patch`). No function byte changes. HEADERLINE
+Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits.patch`). No function byte changes. Two shared headers get one opt-in each: engine/CGlobalDef.h and engine/CTCBoastingCrowdControl.h; nothing else in them changes.
 
 **Problem.** These rows carried names of other classes or invented ones (`~CRetailTree_erase<address>`, `?CTCCarryable_OnKill@@`, `?CGuiVarTransferBool_TransferToGui@@`, one copy constructor for six converting ones), several of them on more than one address. A call by such a name could reach another function.
 
@@ -8,7 +8,13 @@ Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits
 
 | _M_erase | tree destructor | container destructor | container | FableWin.pdb object |
 |---|---|---|---|---|
-DTABLE
+| 0x0047C6A0 | 0x0048D6E0 | 0x0048D770 | `std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry, std::allocat` | player.obj |
+| 0x004AA650 | 0x004AC4E0 | 0x004AD1D0 | `std::map<void*, CBulletTimeManager::CBulletTimeInfo, std::less<void*>, std::allocator<std::pair<void* const, C` | world.obj |
+| 0x0056DE50 | 0x0056E450 | 0x0056E4E0 | `std::map<long, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> >, std::less<long>, ` | tc_boast_ui.obj |
+| 0x005E1F30 | 0x005E2980 | 0x005E30C0 | `std::map<CCharString, CIVCountedPointer<CAnimComponentBase>, std::less<CCharString>, std::allocator<std::pair<` | animation_set.obj |
+| 0x006F4C20 | 0x006F4DF0 | 0x006F5040 | `std::map<unsigned __int64, CCombatantInfo, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __in` | combat_manager.obj |
+| 0x00782FE0 | 0x00783E60 | 0x00783FF0 | `std::map<unsigned __int64, CIntelligentPointer<CThing>, std::less<unsigned __int64>, std::allocator<std::pair<` | tc_boasting_crowd_control.obj |
+| 0x00824830 | 0x00825830 | 0x00825F20 | `std::set<unsigned __int64, std::less<unsigned __int64>, std::allocator<unsigned __int64> >; callee 0x00824830` | edit_control_centre.obj |
 
 Order: the lower address is the tree's (VC7.1 writes a called function before its caller, EXTRA_RULES 2026-12-23). In five pairs the container's constructor also stands directly before the higher address; not so for 0x004AD1D0 and 0x00825F20. 0x0056E4E0 and 0x00783FF0 have a caller, and it destroys a map.
 
@@ -16,13 +22,25 @@ Order: the lower address is the tree's (VC7.1 writes a called function before it
 
 **C. Five clear() rows** left over from E1_CLEAR_1 because they call the three rows of B: 0x0047C880 (tree) / 0x0047CAE0 (map), 0x00783D90 (tree) / 0x00783E20 (map), 0x0056DFE0 (tree, alone with its `_M_erase`).
 
-**D. Two callers.** CTCBoastingCrowdControl::Shutdown 0x007832B0 and the constructor 0x007837C0 had a local map class (`CHeroCrowdMap`); they use engine/CTCBoastingCrowdControl.h with its std::map now. For 0x007837C0 this also closes RS2's class-table finding (the local class had no virtual functions).
+**D. Two callers.** CTCBoastingCrowdControl::Shutdown 0x007832B0 and the constructor 0x007837C0 had a local map class (`CHeroCrowdMap`); they use engine/CTCBoastingCrowdControl.h with its std::map now. For 0x007837C0 this also closes RS2's class-table finding (the local class had no virtual functions). The class's destructor is compiler-generated in Ego_r.pdb, Ego_d.pdb and FableWin.pdb, and retail expands it in the deleting destructor 0x00784180 (the map 0x00783FF0, then ~CTCBase 0x00686830; no store of its own vftable). So the constructor's unit makes it implicitly (`FABLE_RETAIL_CTCBOASTINGCROWDCONTROL_DTOR_IMPLICIT`), and 0x00784180 is a thin row on that unit, `??_GCTCBoastingCrowdControl@@UAEPAXI@Z`. That row had no claim; taken here.
 
 **E. Eight CVectorMap members** (Sort, Update): 0x004D2600, 0x005E3CB0, 0x00681420, 0x0076C180, 0x0076C360, 0x0076C380, 0x0076C6B0, 0x0086E090. Each is called by, or calls the same sort as, a landed member of the same map; the names are FableWin.pdb instances (one PDB set). Basis per row: its `// Name:` line.
 
-**F. Six converting constructors** of CIntelligentPointer<CVillageTaskBase>: 0x0093E870, 0x0093EDB0, 0x0093FA90, 0x009405A0, 0x009407E0, 0x00943AA0. All six carried the copy constructor's name. FableWin.pdb has exactly seven instances, retail seven functions; each row stands between functions of its own task class. That is evidence by place: the bytes are the same for all.
+**F. Six converting constructors** of CIntelligentPointer<CVillageTaskBase>: 0x0093E870, 0x0093EDB0, 0x0093FA90, 0x009405A0, 0x009407E0, 0x00943AA0. All six carried the copy constructor's name. FableWin.pdb has exactly seven instances, retail seven functions; each row stands between functions of its own task class. That is evidence by place: the bytes are the same for all. They use the shared task classes. The unit also emits the pointer's deleting destructor; `#pragma optimize("s", on)` behind the constructor makes that copy equal to its home 0x0065E3A3.
 
-CGLOBALDEF
+**G. CGlobalDef.** The destructor 0x00458A4F was a free function `CGlobalDef_dtor`, the deleting destructor 0x00458A33 another. Both are thin rows (Option S) on the constructor 0x00458994 now, whose unit stores the vftable and emits all three. The four conditions of the 2026-12-19 rule for an implicit destructor:
+1. PDB flag: `tpi_flags.py '^CGlobalDef$'` marks ~CGlobalDef as compiler-generated in Ego_r.pdb and in FableWin.pdb.
+2. Retail bytes: 0x00458A4F stores no vftable; it destroys seven members and jumps to ~CParentDefClassBase 0x00430300.
+3. Match: the implicit form is equal to retail, the deleting destructor too.
+4. Name: `??1CGlobalDef@@UAE@XZ` in both PDBs (definition_manager.obj); slot 0 of CGlobalDef's vftable 0x01234C8C is 0x00458A33, which calls 0x00458A4F.
+The class declares no destructor under `FABLE_RETAIL_CGLOBALDEF_DTOR_IMPLICIT`.
+
+**H. ~CModeStandBase 0x0073D860** gets the virtual spelling `??1CModeStandBase@@UAE@XZ` (Ego_r.pdb, FableWin.pdb) found by editor ED2. The row uses engine/CModeStandBase.h and engine/CTCCreatureModeManager.h now; its own copies of the two classes are gone, and the class table it stores has the right slots.
+
+**I. Three map::clear rows held out of E1_CLEAR_1:** 0x006DAEC0, 0x00801570, 0x008015B0. They leave the shared name `?CTCCarryable_OnKill@@`. Each object also emits a copy of the tree's clear, 51 bytes; the landed home is the 41-byte size form. Nothing refers to the copy, and it does the same as the home (DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt).
+- Cures tried for 0x006DAEC0 0x004DB88A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- Cures tried for 0x00801570 0x004DBC3A: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
+- Cures tried for 0x008015B0 0x004DBBED: force-inlining the tree's clear leaves the copy in the object (51 bytes, map::clear 51 bytes); declaring it without a body, or `extern template` for it, takes the copy away but turns map::clear into a 5-byte jump where retail has 51 bytes.
 
 HOMES
 

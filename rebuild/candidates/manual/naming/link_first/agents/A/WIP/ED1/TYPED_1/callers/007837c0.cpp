@@ -15,6 +15,9 @@
 //   body: `HeroCrowdThings.clear()` (the inlined STLport clear: `if (_M_node_count != 0) { _M_erase(root); ... }`) and
 //   the two flag clears (body assignments: an initialiser for Active, declared before the map, would precede it).
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL_DTOR_IMPLICIT   // compiler-generated in Ego_r, Ego_d and FableWin; retail expands it in 0x00784180
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
