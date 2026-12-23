@@ -85,3 +85,10 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
   file-private pairs TIME_TO_LEAVE_* (0094b740/01221cc0, 0093dfc0/01221c10, 0096eb40/01223c80) and GFontTextureCache (009a23e0, 009a25d0, 009a3640 / 0122a600).
 - GEN_TICK_1: respell_batch build reads an empty HAND.tsv without an exit (read in the source, not run). edits.patch does not apply before CODA, as expected.
 - Tool: openscan.py (list line against today's census pairs, claims, kits), syms.py (data symbols of an object).
+- 2026-12-23 05:3x: GEN_OPEN_1 repaired after the refusal in gate step 4: the four rows with a local CString take engine/CString.h, two short leaf lines completed, the test of 00c62e60 fitted.
+  Built at 3704a31caf; pre-check PASS 21/21, tests 21/21, strict regrade 29/29 (strict6.sh = gate step 4), leafeq 21, 0 clashes, orphans 0.
+- patches/GEN6_header_policy.patch: gate step 2b (hdr_gate.py listed: HEADER_POLICY and LEAF_MISMATCH before the regrade, also in a pre-check), handown.py lists rows whose HEAD text has the same warning,
+  test_hdr_listed.py (16 tests). Tried on 16 finished kits: only GEN_OPEN_1 and GEN_CODA_1 as first queued are refused; B_REVERB_2 only when judged against a later tree.
+- Every later kit: run strict6.sh before the hand-over. The three CODA rows with local models (00c42dd0, 00c52980, 00c271f0): shared headers later, not now.
+- 2026-12-23 05:4x: GEN_CODA_1 landed 5f46dd2e79. GEN_TICK_1 rebased (retick.sh), built at c788d20bcb and handed over: pre-check PASS 8/8, tests 6/6, strict regrade 6/6, leafeq 6, header includers 330 with 0 different,
+  0 clashes, orphans 0, ship dry rc 0. An empty HAND.tsv works.

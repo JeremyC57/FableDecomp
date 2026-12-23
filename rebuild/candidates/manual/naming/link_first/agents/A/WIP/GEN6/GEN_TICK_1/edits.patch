@@ -1,8 +1,8 @@
 diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
-index c99d1f1..43010a6 100644
+index fe2ea1ffda..611cf07090 100644
 --- a/rebuild/include/libpk/CSoundEventManager.h
 +++ b/rebuild/include/libpk/CSoundEventManager.h
-@@ -112,6 +112,9 @@ struct CVtable_012b401c;                                 // +0x7B8 helper: ctor
+@@ -130,6 +130,9 @@ struct CVtable_012b401c;                                 // +0x7B8 helper: ctor
  class CTimerHost;                                        // +0x7C4: ctor 0x00C25B10 (0x18 bytes), dtor 0x00C25C20
  struct CSoundEventManager {                              // vtable 0x012B2748
   virtual void SetHeadroomBits(unsigned int);             // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
@@ -13,7 +13,7 @@ index c99d1f1..43010a6 100644
   ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
   void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
 diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/CSoundSystemOwner.h
-index 9770df2..0abc310 100644
+index 9770df2830..0abc3106cf 100644
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
 @@ -29,11 +29,21 @@ struct CVtable_012b1c98 : CSoundList {
@@ -63,7 +63,7 @@ index 9770df2..0abc310 100644
      unsigned int Capacity;
  };
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Close00c092d0_00c092d0.cpp b/rebuild/src/compiled/00/c0/unattributed_Close00c092d0_00c092d0.cpp
-index 6e1dc84..e5ddab0 100644
+index 6e1dc84947..e5ddab04c5 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Close00c092d0_00c092d0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Close00c092d0_00c092d0.cpp
 @@ -1,38 +1,27 @@
@@ -126,10 +126,12 @@ index 6e1dc84..e5ddab0 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp b/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
-index 74b2a67..ea924e4 100644
+index 1838e89f7c..ea924e4d7b 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
-@@ -1,38 +1,27 @@
+@@ -1,40 +1,27 @@
+-// Leaf: ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ
+-// Flags: /O2 /Oy /W3 /EHsc
 -// CAIStateGroup_JackOfBladesBase_00c1c110::Shutdown() -- EH-framed: a first scoped lock over the global @ 0x0143BAFC around CODA_Process (0x00C336A0, no EH state because it cannot throw), then a second lock over the global @ 0x0143BB14 around the owner's release (@ 0x00C11F50) and its device's close (@ 0x00C092D0)
 -// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1C110, oracle length 129 bytes. Built under /EHsc.
@@ -189,7 +191,7 @@ index 74b2a67..ea924e4 100644
 +    PManager->Owner->TimerUpdate();
 +}
 diff --git a/rebuild/src/compiled/00/c1/unattributed_Update00c15c70_00c15c70.cpp b/rebuild/src/compiled/00/c1/unattributed_Update00c15c70_00c15c70.cpp
-index 6b89c16..3c87dce 100644
+index 6b89c164d1..3c87dce4e0 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_Update00c15c70_00c15c70.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_Update00c15c70_00c15c70.cpp
 @@ -1,26 +1,18 @@
@@ -235,7 +237,7 @@ index 6b89c16..3c87dce 100644
 +    Instances->Update();
 +}
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01210b6c_01210b6c.cpp b/rebuild/src/compiled/01/21/global_Unwind01210b6c_01210b6c.cpp
-index 3aa2401..f43ffd3 100644
+index 3aa24016f4..f43ffd3cf2 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01210b6c_01210b6c.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01210b6c_01210b6c.cpp
 @@ -1,4 +1,4 @@
@@ -245,7 +247,7 @@ index 3aa2401..f43ffd3 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211c18_01211c18.cpp b/rebuild/src/compiled/01/21/global_Unwind01211c18_01211c18.cpp
-index 9d9e390..690a92c 100644
+index 9d9e3905dd..690a92ce0c 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01211c18_01211c18.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211c18_01211c18.cpp
 @@ -1,4 +1,4 @@
@@ -255,7 +257,7 @@ index 9d9e390..690a92c 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212460_01212460.cpp b/rebuild/src/compiled/01/21/global_Unwind01212460_01212460.cpp
-index 89aab4c..dda1928 100644
+index 284a71f774..a04e5e5b89 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212460_01212460.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01212460_01212460.cpp
 @@ -1,4 +1,4 @@
