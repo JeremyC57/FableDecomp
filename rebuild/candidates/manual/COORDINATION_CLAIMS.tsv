@@ -3224,3 +3224,4 @@ date	account	item	kind	status	note
 2026-12-23	B	006efdb0,007db2e0	naming	claimed	B_CALLERNAMES_2 of the original lists
 2026-12-23	B	00af4e10,0047c290,0047c2e0,00617a00,00617a90	naming	claimed	B_ATEXIT_1 and B_CALLERNAMES_4 of the original lists
 2026-12-23	B	0070b350	naming	claimed	B_CALLERNAMES_5 of the original lists
+2026-12-23	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_EVENTVEC_QUEST_1: add-only opt-in FABLE_RETAIL_STLP_LIST_COBSERVER_CLEAR_DTOR_SIZE_BODY, only if no row form works
