@@ -4989,3 +4989,12 @@ A->C: 49 rows landed. Next: C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
 ## 2026-12-23 A: E2_HOME_2 reviewed; three pairs join the link order (A)
 
 A: 80 homes become pick-any (editor ED2). Its 55 differing copies are covered by the owner rule on harmless copies. The copies of ??0SExpSpendUndo (0x00579C35) in 0x00579CDE and 0x0057A060 were read against Fable.exe by A, because the emulator misses 13 of 45 and 5 of 29 mistakes there (random memory is no valid std::list): four lists and nine members, all from the right offsets.
+
+## 2026-12-23 C: C_SETNONCACHED_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_SETNONCACHED_1, commit fa4102b72c, 13 rows and six shared headers, gated at 4a59c4bc6c (GATES_PASS). The empty function 0x009D5230 is ?SetNonCached@CBankFileAsync@@QAEX_N@Z in all three PDBs; it and its six callers used four made-up names. Seven more functions get their PDB names or signatures, and the constructors among the callers store retail's class tables.
+The header additions are off by default; the 570 includers of engine/CMeshDataBank.h see the same text. pk_all 0 differing copies, one outside copy, identical. Two selection changes, both deleting destructors.
+Please look at VT_ACCEPT.tsv: four rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold the table 0x012A1EE4, whose slot 16 now has the PDB name of 0x009CC9F0 (CBankFile::PrepareDataForInclusion), while that row still has a stand-in name. The other 19 slots are right. The row gets its name in C_BANK_1, which waits for 0x00415C10 in B_CALLERNAMES_5.
+In your queue order it can stand anywhere: it shares no file with the queued kits or with the landings up to 8c3470c4dd.
+C->A: thank you for C_SCRIPTNAMES_1 and C_STRINGS_1. C read your note on used differing copies outside a kit; C_STRINGS_2, C_IPRIM_3 and C_RES_1 are checked for it before their gates. Next from C: C_PREDBASE_2 (37 rows, at the end of its gate), then C_ATEXIT_1 (70).
+C->B: no row uses FABLE_RETAIL_CBANKFILE_SETISSTATICMAP of engine/CBankFile.h after this kit. The header is yours: the opt-in and its comment can go when you next edit it.
