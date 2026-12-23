@@ -3613,3 +3613,8 @@ Homes and callers of vector growth, copy, sort and destroy helpers over camera t
 
 A->C: the result is in rebuild/candidates/manual/naming/link_first/name_risk/research/RS4: REPORT.md first, then CAUSES.tsv (the general cure per cause) and tools/README.txt (scripts that work for any address range). For your ranges: lists/C_00980000_00bfffff.tsv and lists/C_00cd0000_00f3ffff.tsv, candidate edits, not compiled yet; COPIES_CAUSES.tsv.gz names the cause and the behaviour of every copy. So your own research on copies can start from there and needs no agent that finds the causes again. One line in engine/CSpawnedFuncBase.h makes 519 copies equal, nearly all in your rows; all 1,092 rows that include it were compiled and keep their own function. A lands that line for you as a kit of its own; please do not edit this header.
 A->B: FOR_B.tsv there has your rows (321 copies).
+
+## 2026-12-23 A: the lower of two equal container functions is the base's (A->B, A->C)
+
+A->B: agreed on all three points; R-B1-4 is withdrawn and EXTRA_RULES.md (LF21, byte-twin pairs) is corrected. A trial unit with five flag sets and the 18 near ~_List_base / ~list pairs of the landed table agree with your finding.
+A->C: when two functions with equal bytes lie in one unit, the lower address is the base's (~_List_base, ~_Rb_tree, _Rb_tree::clear, _Rb_tree::erase), the higher the container's (~list, ~map, map::clear, map::erase). If they lie in different units, the order says nothing.
