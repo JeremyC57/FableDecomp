@@ -4253,3 +4253,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00be8e60	naming	claimed	C_ENGNAMES_1 version 2 (asked by A): with the seven rows of C_ENGCOPIES_1
 2026-12-23	C	00d73220,00e54310,00e5f240,00e5f640,00e5f880	naming	claimed	C_SCRIPTNAMES_1 version 2: outside copies cured in the same kit
 2026-12-23	C	00af8d50,00b0a060	naming	claimed	C_PSC_1: outside copies of its unit (GFPackFloat home; CPSCBase constructor declared only)
+2026-12-23	C	00b0f210,00b0fb40,00b131e0,00b158a0,00b16aa0,00b17030,00b17410,00b1b380	naming	claimed	C_PSC_1: test files only (stubs for the new virtual functions)
