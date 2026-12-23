@@ -1,0 +1,6 @@
+??$_Destroy@PAVCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@0@Z
+??$_Destroy@VCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@@Z
+??$__destroy@PAVCMusicSetEntry@@V1@@std@@YAXPAVCMusicSetEntry@@00@Z
+??$__destroy_aux@PAVCMusicSetEntry@@@std@@YAXPAVCMusicSetEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCMusicSetEntry@@@std@@QAEXPAVCMusicSetEntry@@I@Z

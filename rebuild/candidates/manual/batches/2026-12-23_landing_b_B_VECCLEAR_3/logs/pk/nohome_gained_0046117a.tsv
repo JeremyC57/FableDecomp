@@ -1,0 +1,6 @@
+??$_Destroy@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0@Z
+??$_Destroy@VCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@@Z
+??$__destroy@PAVCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@00@Z
+??$__destroy_aux@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@I@Z

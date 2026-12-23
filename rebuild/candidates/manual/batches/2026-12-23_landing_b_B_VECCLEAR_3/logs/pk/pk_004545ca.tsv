@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCDegradableInfo@@@std@@QAEXPAVCDegradableInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0@Z

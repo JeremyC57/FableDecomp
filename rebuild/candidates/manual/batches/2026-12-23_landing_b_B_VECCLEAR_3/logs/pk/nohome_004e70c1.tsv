@@ -1,0 +1,6 @@
+??$_Destroy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0@Z
+??$_Destroy@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@@Z
+??$__destroy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00@Z
+??$__destroy_aux@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@I@Z

@@ -1,0 +1,11 @@
+stand-in 00454467 -> 00454586 ??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo | home self ?AllocateAndCopy_SElement28@@YGPAUSElement28@@KPAU1@0@Z
+stand-in 0045baaa -> 0045bbc5 ??$_M_allocate_and_copy@PBVCRGBColour@@@?$vector@VCRGBColour@@V?$alloc | home self ?_M_allocate_and_copy@?$vector@VCRGBColour@@U?$allocator@VCRGBColour@@
+stand-in 00460aca -> 00460bec ??$_M_allocate_and_copy@PBVCSoundBankEntry@@@?$vector@VCSoundBankEntry | home self ?_M_allocate_and_copy@?$vector@VCSoundBankEntry@@U?$allocator@VCSoundB
+stand-in 00461017 -> 00461136 ??$_M_allocate_and_copy@PBVCReverbEnvironmentEntry@@@?$vector@VCReverb | home self ?_M_allocate_and_copy@?$vector@VCReverbEnvironmentEntry@@U?$allocator@
+stand-in 00471a77 -> 00471b73 ??4?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOff | home self ??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z
+stand-in 004940e3 -> 00440ba0 ??$__destroy_aux@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YIXPAV | home self ??$__destroy_aux@PAUCRecordWithWideStringAt0@@@std@@YIXPAUCRecordWithW
+stand-in 004e5f70 -> 004e6088 ??$_M_allocate_and_copy@PBVCEngineGraphic@@@?$vector@VCEngineGraphic@@ | home self ?_M_allocate_and_copy@?$vector@UCEngineGraphic@std@@@std@@QAEPAUCEngin
+stand-in 004e6f74 -> 004e70cf ??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCTextureMorphEntr | home self ?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCTexture
+stand-in 004e711e -> 004e7279 ??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCEntry@CParticleM | home self ?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCParticl
+stand-in 004e72c8 -> 004e741d ??$_M_allocate_and_copy@PBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@?$v | home self ?_M_allocate_and_copy@?$vector@U?$pair@KUCSkeletalMorphEntry@std@@@std
+CALLTARGETS B_VECCLEAR_3: 64 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

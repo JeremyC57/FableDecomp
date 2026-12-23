@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0@Z

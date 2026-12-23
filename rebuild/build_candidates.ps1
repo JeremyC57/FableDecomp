@@ -7501,14 +7501,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00460ea7'
-        Module = '_global'
+        Module = 'std::vector<CMusicEntry>'
         Source = '00/46/global_OnReadFinished_00460ea7.cpp'
         TestSource = '00/46/global_OnReadFinished_00460ea7_test.cpp'
         PassPattern = 'OK_460ea7'
     }
     [pscustomobject]@{
         Address = '00461009'
-        Module = '_global'
+        Module = 'std::vector<CMusicSetEntry>'
         Source = '00/46/global_OnReadFinished_00461009.cpp'
         TestSource = '00/46/global_OnReadFinished_00461009_test.cpp'
         PassPattern = 'OK_461009'
@@ -7550,7 +7550,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046324a'
-        Module = '_global'
+        Module = 'std::vector<std::pair<EReactionSpeechType, long> >'
         Source = '00/46/global_OnReadFinished_0046324a.cpp'
         TestSource = '00/46/global_OnReadFinished_0046324a_test.cpp'
         PassPattern = 'PASS_46324a_OK'
@@ -7718,7 +7718,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045bbb7'
-        Module = '_global'
+        Module = 'std::vector<CRGBColour>'
         Source = '00/45/global_OnReadFinished_0045bbb7.cpp'
         TestSource = '00/45/global_OnReadFinished_0045bbb7_test.cpp'
         PassPattern = 'OK_0045bbb7'
@@ -17519,7 +17519,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004940e3'
-        Module = '_global'
+        Module = 'std::vector<CSubtitleRenderer::CEmbeddedHighlight>'
         Source = '00/49/CActiveFile_OnReadFinished_004940e3.cpp'
         TestSource = '00/49/CActiveFile_OnReadFinished_004940e3_test.cpp'
         PassPattern = 'AUTO_TINY_004940e3_TEST PASS'
@@ -33349,7 +33349,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e70c1'
-        Module = '_global'
+        Module = 'std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >'
         Source = '00/4e/CActiveFile_OnReadFinished_004e70c1.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e70c1_test.cpp'
         PassPattern = '004e70c1_TEST PASS'
@@ -33363,7 +33363,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e740f'
-        Module = '_global'
+        Module = 'std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >'
         Source = '00/4e/CActiveFile_OnReadFinished_004e740f.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e740f_test.cpp'
         PassPattern = '004e740f_TEST PASS'
@@ -33398,7 +33398,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004f962f'
-        Module = '_global'
+        Module = 'std::vector<std::pair<EAttackHistoryType, EDamageAttribute> >'
         Source = '00/4f/CActiveFile_OnReadFinished_004f962f.cpp'
         TestSource = '00/4f/CActiveFile_OnReadFinished_004f962f_test.cpp'
         PassPattern = '004f962f_TEST PASS'
@@ -84189,7 +84189,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00456389'
-        Module = '_unattributed'
+        Module = 'std::vector<CTextureReplacementDef::CEntry>'
         Source = '00/45/_unattributed_ReleaseFirstMember_00456389_00456389.cpp'
         TestSource = '00/45/_unattributed_ReleaseFirstMember_00456389_00456389_test.cpp'
         PassPattern = '00456389_TEST PASS'
@@ -84217,7 +84217,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046117a'
-        Module = '_unattributed'
+        Module = 'std::vector<CReverbEnvironmentEntry>'
         Source = '00/46/_unattributed_ReleaseFirstMember_0046117a_0046117a.cpp'
         TestSource = '00/46/_unattributed_ReleaseFirstMember_0046117a_0046117a_test.cpp'
         PassPattern = '0046117a_TEST PASS'
@@ -84273,14 +84273,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e3088'
-        Module = '_unattributed'
+        Module = 'std::vector<CExplosionRing>'
         Source = '00/4e/_unattributed_ReleaseFirstMember_004e3088_004e3088.cpp'
         TestSource = '00/4e/_unattributed_ReleaseFirstMember_004e3088_004e3088_test.cpp'
         PassPattern = '004e3088_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e60ca'
-        Module = '_unattributed'
+        Module = 'std::vector<CEngineGraphic>'
         Source = '00/4e/_unattributed_ReleaseFirstMember_004e60ca_004e60ca.cpp'
         TestSource = '00/4e/_unattributed_ReleaseFirstMember_004e60ca_004e60ca_test.cpp'
         PassPattern = '004e60ca_TEST PASS'
@@ -94113,7 +94113,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004545ca'
-        Module = '_unattributed'
+        Module = 'std::vector<CDegradableInfo>'
         Source = '00/45/_unattributed_ReleaseFirstMember_004545ca_004545ca.cpp'
         TestSource = '00/45/_unattributed_ReleaseFirstMember_004545ca_004545ca_test.cpp'
         PassPattern = '004545ca_TEST PASS'
@@ -246812,7 +246812,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454467'
-        Module = 'CDegradableInfoVector'
+        Module = 'std::vector<CDegradableInfo>'
         Source = '00/45/CDegradableInfoVector_operator_00454467.cpp'
         TestSource = '00/45/CDegradableInfoVector_operator_00454467_test.cpp'
         PassPattern = '00454467_TEST PASS'
@@ -246833,7 +246833,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e5f70'
-        Module = 'CEngineGraphicVector'
+        Module = 'std::vector<CEngineGraphic>'
         Source = '00/4e/CEngineGraphicVector_operator_004e5f70.cpp'
         TestSource = '00/4e/CEngineGraphicVector_operator_004e5f70_test.cpp'
         PassPattern = '004e5f70_TEST PASS'
@@ -267501,14 +267501,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e6f74'
-        Module = 'CTextureMorphEntryVector'
+        Module = 'std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >'
         Source = '00/4e/CTextureMorphEntryVector_operator_004e6f74.cpp'
         TestSource = '00/4e/CTextureMorphEntryVector_operator_004e6f74_test.cpp'
         PassPattern = '004e6f74_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e72c8'
-        Module = 'CSkeletalMorphEntryVector'
+        Module = 'std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >'
         Source = '00/4e/CSkeletalMorphEntryVector_operator_004e72c8.cpp'
         TestSource = '00/4e/CSkeletalMorphEntryVector_operator_004e72c8_test.cpp'
         PassPattern = '004e72c8_TEST PASS'
@@ -274590,7 +274590,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00460aca'
-        Module = 'Vector<Record20_00460aca>'
+        Module = 'std::vector<CSoundBankEntry>'
         Source = '00/46/VectorRecord2000460aca_Assign_00460aca.cpp'
         TestSource = '00/46/VectorRecord2000460aca_Assign_00460aca_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
@@ -274637,10 +274637,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e711e'
-        Module = 'Vector<Record40_004e711e>'
+        Module = 'std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >'
         Source = '00/4e/VectorRecord40004e711e_Assign_004e711e.cpp'
         TestSource = '00/4e/VectorRecord40004e711e_Assign_004e711e_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '004e711e_TEST PASS'
     }
     [pscustomobject]@{

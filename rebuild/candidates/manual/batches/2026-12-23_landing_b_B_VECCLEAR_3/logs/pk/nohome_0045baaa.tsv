@@ -1,0 +1,13 @@
+??$_Destroy@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0@Z
+??$_Destroy@VCRGBColour@@@std@@YAXPAVCRGBColour@@@Z
+??$__copy@PBVCRGBColour@@PAV1@H@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCRGBColour@@V1@@std@@YAXPAVCRGBColour@@00@Z
+??$__destroy_aux@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ
+?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ

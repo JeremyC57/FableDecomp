@@ -1,164 +1,78 @@
-// Behaviour test for 004e72c8: src/004e72c8.cpp copied verbatim, callees stubbed below so calls and arguments are observable.
-// CSkeletalMorphEntryVector::operator=(const CSkeletalMorphEntryVector&)
-#include "fable_compiler.h"
+// Behaviour test for 0x004E72C8 std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
+// Links with the row's object: operator= is declared only; _M_allocate_and_copy and _M_clear are counting stubs.
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CSkeletalMorphEntryVector::operator=(const CSkeletalMorphEntryVector&) -- STLport vector<CSkeletalMorphEntry> assignment: reallocate when the source outgrows the capacity, else copy over the live elements and copy-construct the tail; returns *this
-// Leaf: ??4CSkeletalMorphEntryVector
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E72C8, length 325 bytes (`ret 4`); size-optimised def TU (`push N ; pop reg` constants, ebp frame).
-// Pragma: #pragma optimize("s", on)
-// Callees: CSkeletalMorphEntryVector::_M_allocate_and_copy @ 0x004E7407 and _M_clear @ 0x004E7419 (both out of line; manifest labels
-//          "CActiveFile::operator_assign" / "CActiveFile::OnReadFinished" are propagated across these byte-twin bodies).
-// Shape: the landed CEngineGraphicVector::operator= (0x004E5F70) model: STLport 4.x `vector::operator=` verbatim over the
-//          12-byte retail vector; `__copy` is the counted random-access loop (whole-element copies), `__uninitialized_copy`
-//          placement-copies the tail through the element copy constructor, hence the null test on the destination. The element
-//          is 12 bytes (`push 0Ch ; pop esi`, `lea eax,[eax+eax*2] ; shl 2`): whole-element assignments are three `movsd`, and the
-//          placement copy goes through a member-wise copy constructor (the first word, then the 8-byte block), which also gives
-//          retail's frame, spills and rotated tail loop (twin of 0x004E6F74).
-#pragma optimize("s", on)
-#include <new>
 
-struct CSkeletalMorphData { unsigned char Bytes[0x8]; };
-struct CSkeletalMorphEntry {                 // 12 bytes: a word then two words (the placement copy writes them apart)
-    long               Index;                   // +0x00
-    CSkeletalMorphData Data;                    // +0x04 (descriptive)
-    CSkeletalMorphEntry(const CSkeletalMorphEntry& other) : Index(other.Index), Data(other.Data) {}
+class CSkeletalMorphs { public: class CEntry { public: unsigned long Words[2]; }; };
+namespace std {
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    vector& operator=(const vector&);
+protected:
+    template <class _ForwardIter> _Tp* _M_allocate_and_copy(unsigned int, _ForwardIter, _ForwardIter);
+    void _M_clear();
 };
+}
+typedef std::pair<unsigned long, CSkeletalMorphs::CEntry> Element;
+typedef char ElementSize[sizeof(Element) == 12 ? 1 : -1];
 
-struct random_access_iterator_tag {};
-
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last,
-                                 _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+static int g_allocated = 0, g_cleared = 0;
+static Element g_block[3];
+namespace std {
+template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
+template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(unsigned int n, const Element* first, const Element* last)
 {
-    for (_Distance __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
+    ++g_allocated;
+    if (n != 3 || last - first != 3) return 0;
+    memcpy(g_block, first, sizeof(g_block));
+    return g_block;
+}
+template <> void vector<Element>::_M_clear() { ++g_cleared; }
 }
 
-template <class _InputIter, class _ForwardIter>
-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result)
+static void Fill(Element* p, int n, int seed)
 {
-    _ForwardIter __cur = __result;
-    for ( ; __first != __last; ++__first, ++__cur)
-        new (&*__cur) CSkeletalMorphEntry(*__first);
-    return __cur;
+    unsigned char* b = (unsigned char*)p;
+    for (unsigned int i = 0; i < n * sizeof(Element); ++i) b[i] = (unsigned char)(seed + i * 5);
 }
-
-struct CSkeletalMorphEntryVector {                     // retail std::vector<CSkeletalMorphEntry> (12 bytes)
-    typedef CSkeletalMorphEntry* pointer;
-    typedef const CSkeletalMorphEntry* const_pointer;
-    pointer _M_start;
-    pointer _M_finish;
-    pointer _M_end_of_storage;
-
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    pointer _M_allocate_and_copy(unsigned int __n, const_pointer __first, const_pointer __last);   // 0x004E7407
-    void _M_clear();                                                                              // 0x004E7419
-    CSkeletalMorphEntryVector& operator=(const CSkeletalMorphEntryVector& __x);
-};
-
-CSkeletalMorphEntryVector& CSkeletalMorphEntryVector::operator=(const CSkeletalMorphEntryVector& __x)
+static bool Same(const std::vector<Element>& v, const Element* from, int n)
 {
-    if (&__x != this) {
-        const unsigned int __xlen = __x.size();
-        if (__xlen > capacity()) {
-            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
-            _M_clear();
-            _M_start = __tmp;
-            _M_end_of_storage = _M_start + __xlen;
-        }
-        else if (size() >= __xlen) {
-            __copy((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0, _M_start, random_access_iterator_tag(), (int*)0);
-        }
-        else {
-            __copy((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), _M_start, random_access_iterator_tag(), (int*)0);
-            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0, _M_finish);
-        }
-        _M_finish = _M_start + __xlen;
-    }
-    return *this;
+    return v._M_finish - v._M_start == n && memcmp(v._M_start, from, n * sizeof(Element)) == 0;
 }
-
-// ---- stubs ----
-static long g_allocRaw[16 * 3];
-#define g_alloc ((CSkeletalMorphEntry*)g_allocRaw)
-static int g_allocCalls = 0, g_clearCalls = 0;
-static unsigned int g_allocN = 0;
-static const CSkeletalMorphEntry* g_allocFirst = 0;
-static const CSkeletalMorphEntry* g_allocLast = 0;
-CSkeletalMorphEntryVector::pointer CSkeletalMorphEntryVector::_M_allocate_and_copy(unsigned int n, const_pointer first, const_pointer last)
-{
-    ++g_allocCalls; g_allocN = n; g_allocFirst = first; g_allocLast = last;
-    memcpy(g_alloc, first, (last - first) * sizeof(CSkeletalMorphEntry));
-    return g_alloc;
-}
-void CSkeletalMorphEntryVector::_M_clear() { ++g_clearCalls; }
-
-static void Fill(CSkeletalMorphEntry* p, int n, int base)
-{
-    for (int i = 0; i < n; ++i) {
-        p[i].Index = base + i;
-        for (int k = 0; k < 0x8; ++k)
-            p[i].Data.Bytes[k] = (unsigned char)(base + i * 7 + k);
-    }
-}
-static bool Same(const CSkeletalMorphEntry& a, const CSkeletalMorphEntry& b) { return memcmp(&a, &b, sizeof(a)) == 0; }
+#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
 
 int main()
 {
-    char buf[64];
-    static long srcRaw[6 * 3], dstRaw[8 * 3];
-    CSkeletalMorphEntry* srcItems = (CSkeletalMorphEntry*)srcRaw;
-    CSkeletalMorphEntry* dstItems = (CSkeletalMorphEntry*)dstRaw;
-    Fill(srcItems, 6, 100);
-    CSkeletalMorphEntryVector x;
-    x._M_start = srcItems; x._M_finish = srcItems + 6; x._M_end_of_storage = srcItems + 6;
+    static Element data[4], other[5], old[2];
+    std::vector<Element> source, target;
+    Fill(data, 4, 11);
+    source._M_start = data; source._M_finish = data + 3; source._M_end_of_storage = data + 4;
 
-    // self assignment: nothing changes
-    CSkeletalMorphEntryVector* r = &(x = x);
-    CHECK(r == &x && x._M_finish == srcItems + 6 && g_allocCalls == 0);
+    Fill(old, 2, 90);                                    // grow: two elements, room for two
+    target._M_start = old; target._M_finish = old + 2; target._M_end_of_storage = old + 2;
+    CHECK(&(target = source) == &target);
+    CHECK(g_allocated == 1 && g_cleared == 1 && target._M_start == g_block && target._M_end_of_storage == g_block + 3 && Same(target, data, 3));
 
-    // grows past capacity: reallocate
-    CSkeletalMorphEntryVector v;
-    Fill(dstItems, 8, 1);
-    v._M_start = dstItems; v._M_finish = dstItems + 2; v._M_end_of_storage = dstItems + 3;
-    r = &(v = x);
-    CHECK(r == &v);
-    CHECK(g_allocCalls == 1 && g_clearCalls == 1 && g_allocN == 6);
-    CHECK(g_allocFirst == srcItems && g_allocLast == srcItems + 6);
-    CHECK(v._M_start == g_alloc && v._M_finish == g_alloc + 6 && v._M_end_of_storage == g_alloc + 6);
+    target = target;                                     // self assignment
+    CHECK(g_allocated == 1 && g_cleared == 1 && Same(target, data, 3));
 
-    // shrinks: copy over the live elements
-    CSkeletalMorphEntryVector w;
-    Fill(dstItems, 8, 1);
-    w._M_start = dstItems; w._M_finish = dstItems + 8; w._M_end_of_storage = dstItems + 8;
-    CSkeletalMorphEntryVector y;
-    y._M_start = srcItems; y._M_finish = srcItems + 3; y._M_end_of_storage = srcItems + 6;
-    w = y;
-    CHECK(w._M_start == dstItems && w._M_finish == dstItems + 3 && w._M_end_of_storage == dstItems + 8);
-    for (int i = 0; i < 3; ++i) CHECK(Same(dstItems[i], srcItems[i]));
-    CHECK(dstItems[3].Index == 4);
-    CHECK(g_allocCalls == 1 && g_clearCalls == 1);
+    Fill(other, 5, 40);                                  // shrink: five elements, three remain
+    Element fourth = other[3];
+    target._M_start = other; target._M_finish = other + 5; target._M_end_of_storage = other + 5;
+    target = source;
+    CHECK(target._M_start == other && target._M_end_of_storage == other + 5 && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
 
-    // grows within capacity: copy size() elements, construct the rest
-    Fill(dstItems, 8, 1);
-    w._M_start = dstItems; w._M_finish = dstItems + 2; w._M_end_of_storage = dstItems + 8;
-    w = x;
-    CHECK(w._M_finish == dstItems + 6);
-    for (int i = 0; i < 6; ++i) CHECK(Same(dstItems[i], srcItems[i]));
-    CHECK(dstItems[6].Index == 7);
-    CHECK(g_allocCalls == 1);
+    Fill(other, 5, 40);                                  // fill in place: one element, room for five
+    target._M_finish = other + 1;
+    target = source;
+    CHECK(target._M_start == other && Same(target, data, 3) && memcmp(&other[3], &fourth, sizeof(Element)) == 0);
+    CHECK(g_allocated == 1 && g_cleared == 1);
 
-    _snprintf(buf, sizeof(buf), "004e72c8_TEST %s", fails ? "FAIL" : "PASS");
-    printf("%s\n", buf);
-    return fails;
+    printf("004e72c8_TEST PASS\n");
+    return 0;
 }

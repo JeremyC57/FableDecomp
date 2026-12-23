@@ -1,0 +1,6 @@
+??$_Destroy@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0@Z
+??$_Destroy@VCExplosionRing@@@std@@YAXPAVCExplosionRing@@@Z
+??$__destroy@PAVCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@00@Z
+??$__destroy_aux@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCExplosionRing@@@std@@QAEXPAVCExplosionRing@@I@Z

@@ -1,15 +1,16 @@
-// _unattributed::ReleaseFirstMember_0046117a() -- call 0x00BFEA14 on the first member when it is set (a release/free helper; owner unknown)
-// Leaf: ?ReleaseFirstMember_0046117a@CFirstMemberOwner_0046117a@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/46/CActiveFile_OnReadFinished_0046117a.cpp: 14-byte `if (first member) call 0x00BFEA14(member)` (size-optimised: pop ecx); neither the owner nor the callee's class is recoverable from the bytes; the propagated OnReadFinished label is wrong (no vtable, no CFileInstaller caller); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0046117A, 14 bytes.
+// std::vector<CReverbEnvironmentEntry>::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
+// Leaf: ?_M_clear@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046117A, 14 bytes, thiscall; size TU
+// Identity: its only caller is operator= 0x00461017 of this vector; CSoundDef::operator= 0x00460A61 calls it for ReverbEnvironmentEntries (Ego_r.pdb).
+// Callees: free 0x00BFEA14.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSoundDef.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CFirstMemberOwner_0046117a {
-    void* m_pFirst;                                  // +0x00
-    void ReleaseFirstMember_0046117a();
-};
-void CFirstMemberOwner_0046117a::ReleaseFirstMember_0046117a()
-{
-    if (m_pFirst)
-        free(m_pFirst);
-}
+template void std::vector<CReverbEnvironmentEntry>::_M_clear();

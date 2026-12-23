@@ -5,6 +5,15 @@
 #ifdef FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
 #include "engine/CExplosionRing.h"
 #endif
+#ifdef FABLE_RETAIL_CEXPLOSIONDEF_ASSIGN_DECL
+#ifdef _MSC_VER
+enum EQuakeStrength;                                             // Ego_r.pdb enums (MS forward declarations; enumerators not modelled)
+enum EQuakeLength;
+#else
+enum EQuakeStrength { };
+enum EQuakeLength { };
+#endif
+#endif
 class CExplosionDef : public CSubDefClassBase {
 public:
 #ifdef FABLE_RETAIL_CEXPLOSIONDEF_MEMBERS
@@ -31,7 +40,15 @@ public:
     unsigned char _pad_0x25[0x3f];
 #endif
     bool ExplosionShouldKnockdown,CauseFireEffectOnHitCreatures,CausesRumble;
+#ifdef FABLE_RETAIL_CEXPLOSIONDEF_ASSIGN_DECL
+    // Opt-in (row 0x004E2ECF CExplosionDef::operator=): the last two members by their Ego_r.pdb names at +0x68 and +0x6C, where the row reads
+    // and writes them, and the declaration of the row itself. Same offsets, same size.
+    EQuakeStrength RumbleStrength;                               // +0x68
+    EQuakeLength RumbleLength;                                   // +0x6C
+    CExplosionDef& operator=(const CExplosionDef&);
+#else
     unsigned char _pad_0x67[9];
+#endif
 #ifdef FABLE_RETAIL_CEXPLOSIONDEF_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

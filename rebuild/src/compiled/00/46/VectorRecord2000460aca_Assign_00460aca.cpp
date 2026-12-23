@@ -1,42 +1,26 @@
-// 00460aca Vector<Record20_00460aca>::Assign
-// Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 00460aca reads vector pointers at +0,+4,+8; signed pointer differences divide by 20. Element identity remains uncertain.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include <new>
-struct Record20_00460aca {
- unsigned first; unsigned rest[4];
- Record20_00460aca() {}
-};
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
-  return result;
- }
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    Copy(other.begin_,other.end_,begin_);
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<Record20_00460aca>& Vector<Record20_00460aca>::Assign(const Vector<Record20_00460aca>&);
+// std::vector<CSoundBankEntry>::operator=(const vector&) -- STLport 4.6 _vector.c: reallocate when the source outgrows the capacity, else copy over the live elements and construct the tail; returns *this
+// Leaf: ??4?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEAAV01@ABV01@@Z
+// Flags: /O2 /Oy /W3 /O1 /Oy-
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00460ACA, 290 bytes, thiscall, `ret 4`; size TU
+// Identity: CSoundDef::operator= 0x00460A61 calls it for SoundBankEntries (Ego_r.pdb).
+// Callees: _M_allocate_and_copy 0x00460BEC and _M_clear 0x00460C33, both out of line.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was Assign of a made-up class Vector<Record20_00460aca>.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSoundDef.h"
+template std::vector<CSoundBankEntry>& std::vector<CSoundBankEntry>::operator=(const std::vector<CSoundBankEntry>&);

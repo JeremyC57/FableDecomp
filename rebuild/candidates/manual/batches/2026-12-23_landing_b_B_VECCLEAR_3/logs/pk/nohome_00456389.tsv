@@ -1,0 +1,6 @@
+??$_Destroy@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0@Z
+??$_Destroy@VCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@@Z
+??$__destroy@PAVCEntry@CTextureReplacementDef@@V12@@std@@YAXPAVCEntry@CTextureReplacementDef@@00@Z
+??$__destroy_aux@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@I@Z

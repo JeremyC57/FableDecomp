@@ -1,0 +1,4 @@
+# leaf ?Assign@?$Vector@URecord20_00460aca@@@@QAEAAV1@ABV1@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Copy@?$Vector@URecord20_00460aca@@@@SAPAURecord20_00460aca@@PBU2@0PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?Construct@?$Vector@URecord20_00460aca@@@@SAPAURecord20_00460aca@@PBU2@0PAU2@@Z

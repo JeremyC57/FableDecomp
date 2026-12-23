@@ -38,6 +38,12 @@ public:
     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
 private:
     CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
+#ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+    // Opt-in (row 0x004E6F0B CHeroMorphDef::operator=): the member-wise assignment expanded at the call, as FABLE_RETAIL_CVECTORMAP_ASSIGN
+    // does for the map; left implicit, VC7.1 calls it out of line under optimize("s"), and Fable.exe has no such function.
+public:
+    FABLE_FORCEINLINE CTextureMorphs& operator=(const CTextureMorphs& other) { Morphs = other.Morphs; return *this; }
+#endif
 };
 #include "engine/CSkeletalMorphs.h"
 enum EMeshLocationPoint { MESH_LOCATION_NONE, MESH_LOCATION_POS, MESH_LOCATION_DUMMY, MESH_LOCATION_HELPER };
@@ -58,6 +64,12 @@ public:
     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CEntry>& entries) const;               // 0x0081B160
 private:
     CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > Morphs;
+#ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+    // Opt-in (row 0x004E6F0B CHeroMorphDef::operator=): the member-wise assignment expanded at the call, as FABLE_RETAIL_CVECTORMAP_ASSIGN
+    // does for the map; left implicit, VC7.1 calls it out of line under optimize("s"), and Fable.exe has no such function.
+public:
+    FABLE_FORCEINLINE CParticleMorphs& operator=(const CParticleMorphs& other) { Morphs = other.Morphs; return *this; }
+#endif
 };
 class CHeroMorphDef : public CSubDefClassBase {
 public:
@@ -69,6 +81,10 @@ public:
     CSkeletalMorphs SkeletalMorphs;                     // +0x38
     CParticleMorphs ParticleMorphs;                     // +0x48
     CParticleMorphs IdleParticleMorphs;                 // +0x58
+#ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+    // Opt-in (row 0x004E6F0B, landed as a definition of its own): the declaration of CHeroMorphDef::operator=. No layout change.
+    CHeroMorphDef& operator=(const CHeroMorphDef&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(84, sizeof(CTextureMorphEntry) == 0x14);
 FABLE_STATIC_ASSERT_AT(85, sizeof(CParticleMorphs::CEntry) == 0x24);

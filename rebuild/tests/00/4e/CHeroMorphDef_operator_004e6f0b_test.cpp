@@ -1,46 +1,46 @@
-// behaviour test for CHeroMorphDef::operator= (0x004E6F0B): every member copied, base assignment called, *this returned
-#include <cstdio>
-static int g_base = 0, g_ops = 0;
-class CDefClassBase { public: unsigned char _body[0x25]; CDefClassBase& operator=(const CDefClassBase& o) { ++g_base; for (int i = 0; i < 0x25; ++i) _body[i] = o._body[i]; return *this; } };
+// Behaviour test for 0x004E6F0B CHeroMorphDef::operator=: the base part and the containers are assigned in order, each member from its own place in the source; the plain fields are copied.
+// Links with the row's object: the function is declared only; the called assignments are stubs that log what they get.
+#include <stdio.h>
+#include <string.h>
 
-struct CKeyPairCompareLess {};
-struct CTextureMorphEntryVector { void* m_first; void* m_last; void* m_end; CTextureMorphEntryVector& operator=(const CTextureMorphEntryVector& o) { ++g_ops; m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; return *this; } };
-struct CSkeletalMorphEntryVector { void* m_first; void* m_last; void* m_end; CSkeletalMorphEntryVector& operator=(const CSkeletalMorphEntryVector& o) { ++g_ops; m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; return *this; } };
-struct CParticleMorphEntryVector { void* m_first; void* m_last; void* m_end; CParticleMorphEntryVector& operator=(const CParticleMorphEntryVector& o) { ++g_ops; m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; return *this; } };
-template<class V> class CVectorMap { public: V m_vector; CKeyPairCompareLess m_compare; bool m_sorted; };
-class CTextureMorphs { public: CVectorMap<CTextureMorphEntryVector> Morphs; };
-class CSkeletalMorphs { public: CVectorMap<CSkeletalMorphEntryVector> Morphs; };
-class CParticleMorphs { public: CVectorMap<CParticleMorphEntryVector> Morphs; };
-class CHeroMorphDef : public CDefClassBase { public:
-    CTextureMorphs TextureMorphs;
-    CSkeletalMorphs SkeletalMorphs;
-    CParticleMorphs ParticleMorphs;
-    CParticleMorphs IdleParticleMorphs;
-    CHeroMorphDef& operator=(const CHeroMorphDef& other);
-};
-CHeroMorphDef& CHeroMorphDef::operator=(const CHeroMorphDef& other)
-{
-    CDefClassBase::operator=(other);
-    TextureMorphs = other.TextureMorphs;
-    SkeletalMorphs = other.SkeletalMorphs;
-    ParticleMorphs = other.ParticleMorphs;
-    IdleParticleMorphs = other.IdleParticleMorphs;
-    return *this;
+class CDefClassBase { public: CDefClassBase& operator=(const CDefClassBase&); };
+enum EHeroMorphType { };
+class CTextureMorphEntry;
+class CSkeletalMorphs { public: class CEntry; };
+class CParticleMorphs { public: class CEntry; };
+namespace std {
+template <class _T1, class _T2> struct pair;
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: vector& operator=(const vector&); };
+template <class _Tp, class _Alloc = allocator<_Tp> > class list { public: list& operator=(const list&); };
 }
+class CHeroMorphDef { public: CHeroMorphDef& operator=(const CHeroMorphDef&); };
+
+static int g_calls = 0;
+static const char* g_to[8];
+static const char* g_from[8];
+static void Log(const void* to, const void* from) { if (g_calls < 8) { g_to[g_calls] = (const char*)to; g_from[g_calls] = (const char*)from; } ++g_calls; }
+CDefClassBase& CDefClassBase::operator=(const CDefClassBase& other) { Log(this, &other); return *this; }
+namespace std {
+template <> vector<std::pair<EHeroMorphType, CTextureMorphEntry> >& vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::operator=(const vector<std::pair<EHeroMorphType, CTextureMorphEntry> >& other) { Log(this, &other); return *this; }
+template <> vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >& vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::operator=(const vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >& other) { Log(this, &other); return *this; }
+template <> vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >& vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::operator=(const vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >& other) { Log(this, &other); return *this; }
+}
+#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    CHeroMorphDef a, b;
-    unsigned char* pa = (unsigned char*)&a; unsigned char* pb = (unsigned char*)&b;
-    for (unsigned int i = 0; i < sizeof(a); ++i) { pa[i] = (unsigned char)(i * 7 + 3); pb[i] = 0; }
-    a.TextureMorphs.Morphs.m_sorted = true; a.SkeletalMorphs.Morphs.m_sorted = false; a.ParticleMorphs.Morphs.m_sorted = true; a.IdleParticleMorphs.Morphs.m_sorted = true;
-    CHeroMorphDef* r = &(b = a);
-    int bad = (r != &b) || g_base != 1 || g_ops != 4;
-    if (a.TextureMorphs.Morphs.m_vector.m_first != b.TextureMorphs.Morphs.m_vector.m_first || a.TextureMorphs.Morphs.m_vector.m_end != b.TextureMorphs.Morphs.m_vector.m_end || a.TextureMorphs.Morphs.m_sorted != b.TextureMorphs.Morphs.m_sorted) bad = 1;
-    if (a.SkeletalMorphs.Morphs.m_vector.m_first != b.SkeletalMorphs.Morphs.m_vector.m_first || a.SkeletalMorphs.Morphs.m_vector.m_end != b.SkeletalMorphs.Morphs.m_vector.m_end || a.SkeletalMorphs.Morphs.m_sorted != b.SkeletalMorphs.Morphs.m_sorted) bad = 1;
-    if (a.ParticleMorphs.Morphs.m_vector.m_first != b.ParticleMorphs.Morphs.m_vector.m_first || a.ParticleMorphs.Morphs.m_vector.m_end != b.ParticleMorphs.Morphs.m_vector.m_end || a.ParticleMorphs.Morphs.m_sorted != b.ParticleMorphs.Morphs.m_sorted) bad = 1;
-    if (a.IdleParticleMorphs.Morphs.m_vector.m_first != b.IdleParticleMorphs.Morphs.m_vector.m_first || a.IdleParticleMorphs.Morphs.m_vector.m_end != b.IdleParticleMorphs.Morphs.m_vector.m_end || a.IdleParticleMorphs.Morphs.m_sorted != b.IdleParticleMorphs.Morphs.m_sorted) bad = 1;
-    for (int i = 0; i < 0x25; ++i) if (a._body[i] != b._body[i]) bad = 1;
-    if (bad) { std::printf("004e6f0b_TEST FAIL\n"); return 1; }
-    std::printf("004e6f0b_TEST PASS\n");
+    static unsigned long fromWords[26], toWords[26];
+    char* from = (char*)fromWords;
+    char* to = (char*)toWords;
+    static const int offsets[5] = { 0, 0x28, 0x38, 0x48, 0x58 };          // the base part, then the containers, in call order
+    static const int copied[][2] = { { 0x35, 1 }, { 0x45, 1 }, { 0x55, 1 }, { 0x65, 1 } };          // first byte and length of the plain fields
+    for (int i = 0; i < 104; ++i) { from[i] = (char)(i * 7 + 1); to[i] = (char)0xEE; }
+    CHECK(&(*(CHeroMorphDef*)to = *(const CHeroMorphDef*)from) == (CHeroMorphDef*)to);
+    CHECK(g_calls == 5);
+    for (int c = 0; c < 5; ++c) CHECK(g_to[c] == to + offsets[c] && g_from[c] == from + offsets[c]);
+    for (int r = 0; r < (int)(sizeof(copied) / sizeof(copied[0])); ++r) CHECK(memcmp(to + copied[r][0], from + copied[r][0], copied[r][1]) == 0);
+
+    printf("004e6f0b_TEST PASS\n");
     return 0;
 }

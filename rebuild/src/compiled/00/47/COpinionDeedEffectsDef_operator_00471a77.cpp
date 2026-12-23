@@ -1,55 +1,19 @@
-// COpinionDeedEffectsDef::operator= -- copy deed timing, reactions and eleven policy bits.
-// Retail00471a77 length252; Copy00471a72 gives identity. Actual donor header
-// included. Native parent39 vs3d, list4 vs12, vectors12 vs16 map donor90->7c.
-// Callees431ed0 parent,471b73 list<OpinionTransientOffset> (24-byte elements),
-// 471cc5 vector<OpinionDeedReactionDef> (native80-byte),432ee9 vector<CCharString>.
-#pragma optimize("s",on)
-#define COpinionDeedEffectsDef COpinionDeedEffectsDefDonor
-#include "engine/_quarantine/COpinionDeedEffectsDef.h"
-#undef COpinionDeedEffectsDef
-#define CParentDefClassBase CParentDefClassBaseDonor
-#include "engine/CParentDefClassBase.h"
-#undef CParentDefClassBase
-#ifdef _MSC_VER
-typedef long S32;
-#else
-typedef int S32;
-#endif
-#pragma pack(push,1)
-class CParentDefClassBase { public:
-    void* __vftable;
-    unsigned char DefClassBase[0x21]; // donor named flattened base, actual bytes4..24
-    S32 InstantiationName_TablePos;
-    unsigned char SubDefInfoMap[0x10]; // native vector12 + comparison/flags4
-    CParentDefClassBase& operator=(const CParentDefClassBase&); // 0x00431ed0
-};
-#pragma pack(pop)
+// COpinionDeedEffectsDef::operator=(const COpinionDeedEffectsDef&) -- memberwise copy: deed timing, the effects list, reactions, warning texts and eleven one-bit flags; returns *this
+// Leaf: ??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00471A77, 252 bytes; size TU
+// Identity: the 5-byte jump 0x00471A72 to it is COpinionDeedEffectsDef::Copy.
+// Callees: CParentDefClassBase::operator= 0x00431ED0, list<COpinionTransientOffset>::operator= 0x00471B73,
+//   vector<COpinionDeedReactionDef>::operator= 0x00471CC5, vector<CCharString>::operator= 0x00432EE9.
+// Form: engine/COpinionDeedEffectsDef.h.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
+#include "fable_string.h"
+#include "engine/COpinionDeedEffectsDef.h"
 
-class COpinionTransientOffset;
-struct OpinionOffsetNode;
-struct OpinionOffsetList { OpinionOffsetNode* Head; OpinionOffsetList& operator=(const OpinionOffsetList&); }; // 00471b73
-class COpinionDeedReactionDef; class CCharString;
-struct ReactionVector { COpinionDeedReactionDef *Start,*Finish,*End; ReactionVector& operator=(const ReactionVector&); }; // 00471cc5
-struct WarningVector { CCharString *Start,*Finish,*End; WarningVector& operator=(const WarningVector&); }; // 00432ee9
-class COpinionDeedEffectsDef : public CParentDefClassBase { public:
-    S32 KnowledgeLifeInSeconds,MinimumSecondsBetweenPostings,MinimumSecondsBetweenEffectsForIndividual;
-    float PreReactionDelayIgnoreOnDelay; OpinionOffsetList Effects;
-    S32 ReactionPriority; ReactionVector Reaction;
-    S32 ReactionDialogueLayer; WarningVector WarningText;
-    S32 CrimeSeverity,CrimeFineAmount,Tutorial;
-    bool CanBeHeard:1;
-    bool ReactionRestrictToTarget:1;
-    bool AllowSimultaneousReactionDialogue:1;
-    bool CanApologise:1;
-    bool MustNotRunWhenWarned:1;
-    bool OnlyGetFinedForOneInstance:1;
-    bool IsFlirting:1;
-    bool OnReactSetGreeted:1;
-    bool AllowSpeechOnNonPureAISpeaker:1;
-    bool AllowIndirectReactWhileCarrying:1;
-    bool BlockWhileFollowingPlayer:1;
-    COpinionDeedEffectsDef& operator=(const COpinionDeedEffectsDef&);
-};
 COpinionDeedEffectsDef& COpinionDeedEffectsDef::operator=(const COpinionDeedEffectsDef& o) {
     CParentDefClassBase::operator=(o);
     KnowledgeLifeInSeconds=o.KnowledgeLifeInSeconds;

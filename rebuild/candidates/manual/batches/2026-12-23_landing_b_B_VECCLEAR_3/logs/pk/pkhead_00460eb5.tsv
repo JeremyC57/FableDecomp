@@ -1,0 +1,6 @@
+# leaf ??4CMusicSetEntryVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CMusicSetEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@CMusicSetEntryVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$__copy@PBVCMusicSetEntry@@PAV1@H@@YAPAVCMusicSetEntry@@PBV0@0PAV0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PBVCMusicSetEntry@@PAV1@@@YAPAVCMusicSetEntry@@PBV0@0PAV0@@Z

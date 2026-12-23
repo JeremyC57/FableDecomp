@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCEntry@CTextureReplacementDef@@V12@@std@@YAXPAVCEntry@CTextureReplacementDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0@Z

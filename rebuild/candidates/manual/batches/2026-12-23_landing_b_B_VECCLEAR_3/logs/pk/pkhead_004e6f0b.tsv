@@ -1,0 +1,7 @@
+# leaf ??4CHeroMorphDef@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@UCTextureMorphEntryVector@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@UCSkeletalMorphEntryVector@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@UCParticleMorphEntryVector@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CTextureMorphs@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CSkeletalMorphs@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CParticleMorphs@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,6 @@
+??$_Destroy@PAVCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@0@Z
+??$_Destroy@VCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@@Z
+??$__destroy@PAVCEngineGraphic@@V1@@std@@YAXPAVCEngineGraphic@@00@Z
+??$__destroy_aux@PAVCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCEngineGraphic@@@std@@QAEXPAVCEngineGraphic@@I@Z

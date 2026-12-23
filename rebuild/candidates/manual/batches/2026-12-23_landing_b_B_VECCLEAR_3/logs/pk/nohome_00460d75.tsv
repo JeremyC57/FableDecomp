@@ -1,0 +1,14 @@
+??$_Construct@VCMusicEntry@@V1@@std@@YAXPAVCMusicEntry@@ABV1@@Z
+??$_Destroy@PAVCMusicEntry@@@std@@YAXPAVCMusicEntry@@0@Z
+??$_Destroy@VCMusicEntry@@@std@@YAXPAVCMusicEntry@@@Z
+??$__copy@PBVCMusicEntry@@PAV1@H@std@@YAPAVCMusicEntry@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCMusicEntry@@PAV1@@std@@YAPAVCMusicEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCMusicEntry@@V1@@std@@YAXPAVCMusicEntry@@00@Z
+??$__destroy_aux@PAVCMusicEntry@@@std@@YAXPAVCMusicEntry@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCMusicEntry@@PAV1@@std@@YAPAVCMusicEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QBEIXZ
+?size@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QBEIXZ

@@ -1,0 +1,14 @@
+??$_Construct@VCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@ABV1@@Z
+??$_Destroy@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0@Z
+??$_Destroy@VCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@@Z
+??$__copy@PBVCSoundBankEntry@@PAV1@H@std@@YAPAVCSoundBankEntry@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCSoundBankEntry@@PAV1@@std@@YAPAVCSoundBankEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@00@Z
+??$__destroy_aux@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCSoundBankEntry@@PAV1@@std@@YAPAVCSoundBankEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QBEIXZ
+?size@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QBEIXZ

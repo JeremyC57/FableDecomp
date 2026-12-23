@@ -29,10 +29,16 @@ public:
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
+#ifdef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS
+    // Opt-in (row 0x00471CC5 vector<COpinionDeedReactionDef>::operator=): declarations of the copy constructor and the assignment, both landed
+    // with definitions of their own. Without them a TU that copies the element emits pick-any copies of the two. No layout change.
+    COpinionDeedReactionDef(const COpinionDeedReactionDef&);                // 0x00471F60
+    COpinionDeedReactionDef& operator=(const COpinionDeedReactionDef&);     // 0x00471E17
+#endif
     std::vector<EOpinionAttitudeType> Attitudes;                                // +0x3C
     CDefString    Animation;                                // +0x48
     unsigned long DialogueTag;                              // +0x4C
 };
-FABLE_STATIC_ASSERT(sizeof(COpinionDeedReactionDef) == 0x50);
+FABLE_STATIC_ASSERT_AT(36, sizeof(COpinionDeedReactionDef) == 0x50);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_COPINIONDEEDREACTIONDEF_H
